@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3530 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3165; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3532 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3167; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -387,7 +387,7 @@ Tổng: 3530 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3165)
+## Còn lại (3167)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2618,7 +2618,6 @@ Tổng: 3530 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `authProfileTzHanoi` | auth | (nhóm: auth) | Hà Nội · Asia/Ho_Chi_Minh (UTC+7) | Hanoi · Asia/Ho_Chi_Minh (UTC+7) | ハノイ · Asia/Ho_Chi_Minh (UTC+7) |  |  |
 | `authProfileTzTokyo` | auth | (nhóm: auth) | 東京 · Asia/Tokyo (UTC+9) | Tokyo · Asia/Tokyo (UTC+9) | 東京 · Asia/Tokyo (UTC+9) |  | ja giống vi |
 | `authProfileTitle` | auth | (nhóm: auth) | Hồ sơ | Profile | プロフィール |  |  |
-| `authProfileOwnerBadge` | auth | (nhóm: auth) | Chủ sở hữu | Owner | オーナー |  |  |
 | `authProfileName` | auth | (nhóm: auth) | Tên hiển thị | Display name | 表示名 |  |  |
 | `authProfileEmailHelp` | auth | (nhóm: auth) | Lấy từ tài khoản Google, không sửa ở đây. | Taken from your Google account; not editable here. | Googleアカウントから取得しており、ここでは編集できません。 |  |  |
 | `authProfileLanguage` | auth | (nhóm: auth) | Ngôn ngữ | Language | 言語 |  |  |
@@ -2628,6 +2627,9 @@ Tổng: 3530 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `authProfileLogout` | auth | (nhóm: auth) | Đăng xuất | Sign out | ログアウト |  |  |
 | `authProfileUndo` | auth | (nhóm: auth) | Hoàn tác | Undo | 元に戻す |  |  |
 | `authProfileSave` | auth | (nhóm: auth) | Lưu | Save | 保存 |  |  |
+| `authProfileSaved` | auth | (nhóm: auth) | Đã lưu hồ sơ | Profile saved | プロフィールを保存しました |  |  |
+| `authProfileNameEmpty` | auth | (nhóm: auth) | Vui lòng nhập tên hiển thị | Please enter a display name | 表示名を入力してください |  |  |
+| `authProfileNameTooLong` | auth | (nhóm: auth) | Tên quá dài (tối đa 40 ký tự) | Name is too long (40 characters max) | 名前が長すぎます（最大40文字） |  |  |
 | `authExpiredDeletedTitle` | auth | (nhóm: auth) | Tài khoản không còn tồn tại | This account no longer exists | アカウントは存在しません |  |  |
 | `authExpiredTitle` | auth | (nhóm: auth) | Phiên đăng nhập đã hết hạn | Your session expired | セッションの有効期限が切れました |  |  |
 | `authExpiredDeletedLead` | auth | (nhóm: auth) | Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác. | This account was deleted so you can't continue. You can sign in with another account. | このアカウントは削除されたため続行できません。別のアカウントでログインできます。 |  |  |

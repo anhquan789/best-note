@@ -14961,12 +14961,6 @@ abstract class AppLocalizations {
   /// **'Hồ sơ'**
   String get authProfileTitle;
 
-  /// No description provided for @authProfileOwnerBadge.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chủ sở hữu'**
-  String get authProfileOwnerBadge;
-
   /// No description provided for @authProfileName.
   ///
   /// In vi, this message translates to:
@@ -15020,6 +15014,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lưu'**
   String get authProfileSave;
+
+  /// No description provided for @authProfileSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu hồ sơ'**
+  String get authProfileSaved;
+
+  /// No description provided for @authProfileNameEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vui lòng nhập tên hiển thị'**
+  String get authProfileNameEmpty;
+
+  /// No description provided for @authProfileNameTooLong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên quá dài (tối đa 40 ký tự)'**
+  String get authProfileNameTooLong;
 
   /// No description provided for @authExpiredDeletedTitle.
   ///

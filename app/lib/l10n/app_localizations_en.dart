@@ -8549,9 +8549,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authProfileTitle => 'Profile';
 
   @override
-  String get authProfileOwnerBadge => 'Owner';
-
-  @override
   String get authProfileName => 'Display name';
 
   @override
@@ -8578,6 +8575,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authProfileSave => 'Save';
+
+  @override
+  String get authProfileSaved => 'Profile saved';
+
+  @override
+  String get authProfileNameEmpty => 'Please enter a display name';
+
+  @override
+  String get authProfileNameTooLong => 'Name is too long (40 characters max)';
 
   @override
   String get authExpiredDeletedTitle => 'This account no longer exists';

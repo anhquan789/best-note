@@ -3,6 +3,7 @@ import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import '../db/outbox_op.dart';
 import '../models/member.dart';
+import '../profile/profile_name.dart';
 import '../repositories/members_repository.dart';
 import '../sync/outbox_recorder.dart';
 
@@ -25,6 +26,12 @@ class DriftMembersRepository implements MembersRepository {
         if (cur.role != expected) throw MemberException.conflict(cur);
         await db.members.setRole(id, to);
         await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.update, payload: {'role': to.name, 'expected': expected.name}, baseRevision: -1);
+      });
+
+  @override
+  Future<void> setDisplayName(String id, String name) => db.transaction(() async {
+        if (await db.members.setName(id, name, profileInitial(name)) == 0) throw MemberException(ErrCode.memberGone.msg);
+        await outbox?.record(entity: 'member', entityId: id, kind: OutboxKind.update, payload: {'name': name}, baseRevision: -1);
       });
 
   @override
