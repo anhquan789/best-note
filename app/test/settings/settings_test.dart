@@ -180,6 +180,10 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(current().languageCode, 'ja');
+    // BestNoteApp giờ cũng nghe lịch để lập lịch nhắc: hủy cây và container ngay để không còn hẹn giờ treo.
+    await tester.pumpWidget(const SizedBox.shrink());
+    c.dispose();
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('chữ 200% không tràn, mục chạm ≥ 44dp', (tester) async {

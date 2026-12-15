@@ -5,7 +5,6 @@ import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart' show sessionProvider;
 import 'package:best_note/data/fake/fake_file_share_gateway.dart';
 import 'package:best_note/data/fake/fake_notifications_gateway.dart';
-import 'package:best_note/data/export/note_export.dart';
 import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
