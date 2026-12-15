@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3539 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3174; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3541 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3176; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -387,7 +387,7 @@ Tổng: 3539 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3174)
+## Còn lại (3176)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1339,6 +1339,7 @@ Tổng: 3539 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `settingsAccountSignedOut` | settings | (nhóm: settings) | Bạn chưa đăng nhập. | You're not signed in. | サインインしていません。 |  |  |
 | `settingsAccountViaGoogle` | settings | (nhóm: settings) | Đăng nhập bằng Google | Signed in with Google | Googleでサインイン中 |  |  |
 | `settingsAccountViaApple` | settings | (nhóm: settings) | Đăng nhập bằng Apple | Signed in with Apple | Appleでサインイン中 |  |  |
+| `settingsAccountLocal` | settings | (nhóm: settings) | Tài khoản trên máy này | Account on this device | この端末のアカウント |  |  |
 | `settingsAccountNoPassword` | settings | (nhóm: settings) | Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi. | You signed in with Google or Apple, so there's no separate password to change. | GoogleまたはAppleでサインインしているため、変更できる別のパスワードはありません。 |  |  |
 | `settingsRegionTitle` | settings | (nhóm: settings) | Ngôn ngữ và khu vực | Language and region | 言語と地域 |  |  |
 | `settingsRegionLanguage` | settings | (nhóm: settings) | Ngôn ngữ giao diện | Interface language | 表示言語 |  |  |
@@ -3427,6 +3428,7 @@ Tổng: 3539 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `errAgendaNeedsItem` | err | (nhóm: err) | Chương trình họp cần ít nhất một mục | The meeting agenda needs at least one item | ミーティングのアジェンダには項目が1つ以上必要です |  |  |
 | `errConflictNoLonger` | err | (nhóm: err) | Xung đột này không còn cần xử lý. | This conflict no longer needs handling. | この競合はもう対応不要です。 |  |  |
 | `errServerUnreachable` | err | (nhóm: err) | Không kết nối được máy chủ | Couldn't reach the server | サーバーに接続できません |  |  |
+| `errFeatureUnavailable` | err | (nhóm: err) | Tính năng này chưa khả dụng ở bản này. | This feature isn't available in this version yet. | この機能はこのバージョンではまだ利用できません。 |  |  |
 | `errNotRejectedAnymore` | err | (nhóm: err) | Thay đổi này không còn bị từ chối. | This change is no longer rejected. | この変更はもう拒否されていません。 |  |  |
 | `errCalendarLoadFail` | err | (nhóm: err) | Chưa tải được lịch. Thử lại khi có mạng. | Couldn't load the calendar. Try again when you're online. | カレンダーを読み込めませんでした。オンラインになってからもう一度お試しください。 |  |  |
 | `errNoPermViewCalendar` | err | (nhóm: err) | Bạn chưa có quyền xem lịch của không gian này | You don't have permission to view this workspace's calendar | このワークスペースのカレンダーを閲覧する権限がありません |  |  |
