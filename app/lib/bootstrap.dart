@@ -7,6 +7,7 @@ import 'core/widgets/app_lock_gate.dart';
 import 'core/widgets/text_scale_scope.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/env/app_env.dart';
@@ -21,7 +22,9 @@ import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
+import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier;
 import 'data/providers/error_providers.dart';
+import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
 import 'data/providers/reminder_tap_providers.dart';
 import 'l10n/formats.dart';
 
@@ -51,11 +54,15 @@ Future<void> bootstrap(AppEnv env) async {
       errorLogProvider.overrideWithValue(log),
       crashReporterProvider.overrideWithValue(reporter),
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
-      if (kDebugMode) currentRoleProvider.overrideWith(_DebugOwner.new),
+      bootRoleOverride(),
     ]);
     runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
   });
 }
+
+/// Vai trò lúc khởi động: debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng [LocalModeRoleNotifier] (chủ sở hữu khi chạy
+/// cục bộ, ít quyền nhất khi có đăng nhập thật tới khi nối vai trò thành viên). Tách riêng để test smoke dùng đúng cách nối này.
+Override bootRoleOverride({bool debug = kDebugMode}) => debug ? currentRoleProvider.overrideWith(_DebugOwner.new) : currentRoleProvider.overrideWith(LocalModeRoleNotifier.new);
 
 const _errorLogKey = 'pref.errorLog';
 
@@ -71,6 +78,7 @@ class BestNoteApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final env = ref.watch(appEnvProvider);
     ref.watch(remoteFlagsBootProvider); // tải cờ tính năng từ xa một lần khi mở app
+    ref.watch(reminderAutoSyncProvider); // lịch/việc đổi → lập lại lịch nhắc của hệ điều hành
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     return MaterialApp.router(

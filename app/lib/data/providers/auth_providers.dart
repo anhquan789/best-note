@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/models/workspace_role.dart';
 import '../../core/router/guards.dart';
+import '../../core/state/app_state.dart' show CurrentRoleNotifier;
 import '../fake/fake_auth_repository.dart';
 import '../local/local_auth_repository.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
@@ -15,6 +17,13 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 /// Đang dùng phiên cục bộ (chưa nối đăng nhập đám mây): màn đăng nhập chỉ cho "Dùng trên máy này", không giả vờ có Google/Apple.
 final localAuthModeProvider = Provider<bool>((ref) => ref.watch(authRepositoryProvider) is LocalAuthRepository);
+
+/// Vai trò ở bản chưa có đăng nhập đám mây: người dùng duy nhất của máy là Chủ sở hữu dữ liệu cục bộ của mình (nếu để mặc định
+/// "chỉ xem" thì sau khi tạo không gian vẫn không tạo/sửa được gì). Có đăng nhập thật thì vai trò phải đọc từ thành viên (M1) nên giữ mặc định.
+class LocalModeRoleNotifier extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => ref.watch(localAuthModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
+}
 
 /// Trạng thái giao diện của luồng đăng nhập: đang chờ ([busy]) hoặc lỗi gần nhất ([error]; null kể cả khi người dùng tự hủy).
 class AuthUiState {

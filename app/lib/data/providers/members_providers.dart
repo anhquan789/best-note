@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_members_repository.dart';
+import 'auth_providers.dart' show localAuthModeProvider;
 import 'database_providers.dart';
 import '../fake/fake_members_repository.dart';
 import '../models/member.dart';
@@ -15,12 +16,16 @@ import '../repositories/members_repository.dart';
 
 /// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
 final membersRepositoryProvider = Provider<MembersRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftMembersRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider));
+  if (ref.watch(useLocalDataProvider)) {
+    // Phiên cục bộ: người dùng duy nhất của máy là Chủ sở hữu, chưa có tên (tự đặt ở Hồ sơ).
+    final me = ref.watch(localAuthModeProvider) ? Member(id: ref.watch(meIdProvider), name: '', initial: '?', colorIndex: 0, role: WorkspaceRole.owner) : null;
+    return DriftMembersRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider), ensureMe: me);
+  }
   return FakeMembersRepository();
 });
 
-/// Id của người đang dùng app. TODO(M1): lấy từ Firebase Auth uid.
-final meIdProvider = Provider<String>((ref) => FakeMembersRepository.meId);
+/// Id của người đang dùng app. Phiên cục bộ dùng id người dùng cục bộ; TODO(M1): lấy từ Firebase Auth uid.
+final meIdProvider = Provider<String>((ref) => ref.watch(localAuthModeProvider) ? ref.watch(currentUserIdProvider) : FakeMembersRepository.meId);
 
 /// Vai trò [actor] được phép gán cho [target] đang giữ [from]? Chủ sở hữu không đổi được qua đây (dùng "Chuyển quyền chủ sở hữu").
 /// Chủ sở hữu: admin, editor, commenter, viewer. Quản trị viên: chỉ editor, commenter, viewer và chỉ cho người đang ở các vai trò đó.
