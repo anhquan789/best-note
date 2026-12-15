@@ -26,6 +26,7 @@ final fakeNotesStoreProvider = Provider<FakeNotesStore>((_) => FakeNotesStore())
 /// `dependencies` để ProviderScope lồng nhau (kịch bản debug) ghi đè được repository.
 final notesProvider = FutureProvider.autoDispose<NotesSnapshot>(
   (ref) async {
+    ref.watch(localWriteTickProvider); // ghi vào DB cục bộ → đọc lại danh sách
     final snap = await ref.watch(notesRepositoryProvider).loadNotes();
     final locks = ref.watch(noteLockSettingsProvider);
     if (locks.isEmpty) return snap;

@@ -8,12 +8,20 @@ import '../repositories/members_repository.dart';
 import '../sync/outbox_recorder.dart';
 
 class DriftMembersRepository implements MembersRepository {
-  DriftMembersRepository(this.db, {this.outbox});
+  DriftMembersRepository(this.db, {this.outbox, this.ensureMe});
   final AppDatabase db;
   final OutboxRecorder? outbox;
 
+  /// Thành viên của chính người dùng máy này, được tạo nếu chưa có (bản cục bộ chưa có đăng nhập đám mây: không ai thêm họ vào bảng,
+  /// nên không có hồ sơ để xem/đổi tên). Đã có thì giữ nguyên (không ghi đè tên đã đổi).
+  final Member? ensureMe;
+
   @override
-  Future<List<Member>> load() => db.members.all();
+  Future<List<Member>> load() async {
+    final me = ensureMe;
+    if (me != null && !(await db.members.all()).any((m) => m.id == me.id)) await db.members.upsert(me);
+    return db.members.all();
+  }
 
   /// TODO(M1): lời mời chờ nằm ở máy chủ (Firestore), chưa có bảng cục bộ nên trả rỗng.
   @override

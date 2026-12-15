@@ -18,8 +18,11 @@ import 'workspace_admin_providers.dart';
 /// Bảng chia sẻ tệp của hệ điều hành (`share_plus`); test ghi đè bằng cổng giả.
 final fileShareGatewayProvider = Provider<FileShareGateway>((ref) => SharePlusGateway());
 
+/// Thư mục tạm để ghi tệp xuất trước khi chia sẻ (plugin `path_provider`); test ghi đè bằng thư mục thật của máy chạy test.
+final exportTempDirProvider = Provider<TempDirProvider>((_) => getTemporaryDirectory);
+
 /// Nơi chia sẻ tệp xuất: release dùng bản thật (ghi tệp tạm rồi mở bảng chia sẻ/lưu), debug/test dùng bản giả.
-final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseModeProvider) ? LocalNoteFileSink(ref.watch(fileShareGatewayProvider), tempDir: getTemporaryDirectory) : FakeNoteFileSink());
+final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseModeProvider) ? LocalNoteFileSink(ref.watch(fileShareGatewayProvider), tempDir: ref.watch(exportTempDirProvider)) : FakeNoteFileSink());
 
 /// Tạo tệp zip xuất không gian đang mở từ DB trên máy. Ghi chú khóa + ẩn xem trước bị che nội dung. Ghi đè được trong test.
 typedef WorkspaceArchiveRunner = Future<ExportedNote> Function(ExportInclude include, ExportFormat format);

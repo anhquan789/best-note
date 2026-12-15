@@ -23,8 +23,21 @@ final appDatabaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
+/// Tăng mỗi lần có ghi vào DB cục bộ (qua outbox). Danh sách ghi chú đọc lại khi số này đổi, nên ghi chú vừa tạo/sửa/xóa ở màn khác
+/// hiện ngay khi quay về danh sách (danh sách nằm sẵn bên dưới màn tạo nên không tự dựng lại).
+class LocalWriteTick extends Notifier<int> {
+  @override
+  int build() => 0;
+  void bump() => state++;
+}
+
+final localWriteTickProvider = NotifierProvider<LocalWriteTick, int>(LocalWriteTick.new);
+
 /// Xếp thao tác ghi vào outbox (cùng giao dịch với bản ghi) cho các repository Drift ở release; mã thao tác là UUID máy khách.
 final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>(
   (ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid, // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
-      onRecorded: () => Zone.root.run(() => ref.read(syncCoordinatorProvider).onLocalWrite())),
+      onRecorded: () => Zone.root.run(() {
+        ref.read(localWriteTickProvider.notifier).bump();
+        ref.read(syncCoordinatorProvider).onLocalWrite();
+      })),
 );
