@@ -22,7 +22,7 @@ import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
-import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier;
+import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider;
 import 'data/providers/error_providers.dart';
 import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
 import 'data/providers/reminder_tap_providers.dart';
@@ -78,6 +78,7 @@ class BestNoteApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final env = ref.watch(appEnvProvider);
     ref.watch(remoteFlagsBootProvider); // tải cờ tính năng từ xa một lần khi mở app
+    ref.watch(authControllerProvider); // khôi phục phiên có sẵn (cục bộ) khi mở lại app
     ref.watch(reminderAutoSyncProvider); // lịch/việc đổi → lập lại lịch nhắc của hệ điều hành
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)

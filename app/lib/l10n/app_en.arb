@@ -2382,7 +2382,6 @@
   "attachmentActionFailed": "Couldn't do that. Try again later.",
   "imageDeleteFailed": "Couldn't remove the image. Try again later.",
   "authChooseSignedIn": "Signed in",
-  "authDemoUserName": "Quân Phạm",
   "authChooseTitle": "How do you want to start?",
   "authChooseLead": "You need a workspace to keep calendars and notes together with your team.",
   "authChooseLater": "Later — go to the app first",
@@ -3630,5 +3629,8 @@
   "exportEstimateNone": "Nothing selected",
   "unreadBadgeLabel": "{count, plural, =1{1 unread} other{{count} unread}}",
   "unreadElsewhereLabel": "{count} unread in other workspaces",
-  "errExportWriteFailed": "Couldn't create the file to share. Check free storage and try again."
+  "errExportWriteFailed": "Couldn't create the file to share. Check free storage and try again.",
+  "wsDefaultName": "My workspace",
+  "authChooseLocalUser": "This device's user",
+  "authProfileEmailLocal": "Your data stays on this device and isn't linked to any account."
 }

@@ -6,6 +6,7 @@ import '../../core/state/app_state.dart';
 import '../fake/fake_share_repository.dart';
 import '../local/unavailable_share_repository.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
+import 'workspace_admin_providers.dart' show currentWorkspaceProvider;
 import '../models/share_link.dart';
 import '../repositories/share_repository.dart';
 
@@ -85,4 +86,4 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
 final shareProvider = AsyncNotifierProvider.autoDispose.family<ShareNotifier, ShareState, String>(ShareNotifier.new, retry: (_, _) => null);
 
 /// Tên không gian đang mở. TODO(M1): lấy từ không gian hiện tại (workspaces/{wid}.name) khi có Firebase.
-final currentWorkspaceNameProvider = Provider<String>((ref) => 'Studio Hoa Mai');
+final currentWorkspaceNameProvider = Provider<String>((ref) => ref.watch(currentWorkspaceProvider)?.name ?? '');

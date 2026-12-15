@@ -9,6 +9,7 @@ import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../data/providers/workspace_admin_providers.dart' show workspacesProvider;
 import 'providers.dart';
 import 'widgets.dart';
 import '../../core/theme/app_motion.dart';
@@ -77,6 +78,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
     setState(() => _busy = true);
     try {
       await ref.read(workspaceRepositoryProvider).createWorkspace(name: _ctrl.text.trim(), colorIndex: _color, icon: _icon);
+      ref.invalidate(workspacesProvider); // danh sách không gian đọc lại để đầu danh sách ghi đúng tên
       if (!mounted) return;
       ref.read(hapticsProvider).success();
       setState(() {

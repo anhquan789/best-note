@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/prefs.dart';
@@ -83,8 +84,10 @@ class QuickSettingsPage extends ConsumerWidget {
         children: [
           Text(context.l10n.settingsM2QuickLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           const SizedBox(height: AppTokens.s2),
-          Text(context.l10n.settingsM2QuickProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          const SizedBox(height: AppTokens.s4),
+          if (!ref.watch(releaseModeProvider)) ...[
+            Text(context.l10n.settingsM2QuickProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+            const SizedBox(height: AppTokens.s4),
+          ],
           LayoutBuilder(
             builder: (context, c) {
               final w = (c.maxWidth - AppTokens.s3) / 2;

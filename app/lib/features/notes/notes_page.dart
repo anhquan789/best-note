@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
+import '../../data/workspace/workspace_policy.dart' show initialOf;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/providers/scoped_settings_providers.dart';
@@ -195,8 +196,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
               children: [
                 LoadPhaseAnnouncer(phase: phase),
                 NotesAppBar(
-                  workspaceName: ws?.name ?? 'Studio Hoa Mai',
-                  workspaceInitial: ws?.initial ?? 'H',
+                  workspaceName: ws?.name ?? context.l10n.wsDefaultName,
+                  workspaceInitial: ws?.initial ?? initialOf(context.l10n.wsDefaultName),
                   workspaceColor: context.tokens.eventColors[(ws?.colorIndex ?? 0) % context.tokens.eventColors.length],
                   onWorkspaceTap: () => showWorkspaceSwitcher(context),
                   unread: ref.watch(inboxUnreadProvider),

@@ -2382,7 +2382,6 @@
   "attachmentActionFailed": "実行できませんでした。後でもう一度お試しください。",
   "imageDeleteFailed": "画像を削除できませんでした。後でもう一度お試しください。",
   "authChooseSignedIn": "ログインしました",
-  "authDemoUserName": "Quân Phạm",
   "authChooseTitle": "どのように始めますか？",
   "authChooseLead": "チームでカレンダーとノートを共有するには、ワークスペースが必要です。",
   "authChooseLater": "あとで — まずアプリへ",
@@ -3630,5 +3629,8 @@
   "exportEstimateNone": "未選択",
   "unreadBadgeLabel": "未読{count}件",
   "unreadElsewhereLabel": "他のワークスペースに未読{count}件",
-  "errExportWriteFailed": "共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。"
+  "errExportWriteFailed": "共有するファイルを作成できませんでした。空き容量を確認して、もう一度お試しください。",
+  "wsDefaultName": "マイワークスペース",
+  "authChooseLocalUser": "この端末のユーザー",
+  "authProfileEmailLocal": "データはこの端末にあり、どのアカウントにも紐付いていません。"
 }

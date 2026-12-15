@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../data/providers/reminder_providers.dart' show releaseModeProvider;
 
 import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
@@ -61,8 +62,10 @@ class _SetupPageState extends ConsumerState<SetupPage> {
       body: SettingsSubpage(
         title: context.l10n.settingsM2SetupTitle,
         children: [
-          Text(context.l10n.settingsM2SetupProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-          const SizedBox(height: AppTokens.s3),
+          if (!ref.watch(releaseModeProvider)) ...[
+            Text(context.l10n.settingsM2SetupProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+            const SizedBox(height: AppTokens.s3),
+          ],
           if (step != null) ...[
             Semantics(liveRegion: true, child: Text(context.l10n.settingsM2SetupStepOf(step.index + 1, SetupStep.values.length), key: const Key('setup-progress'), style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
             const SizedBox(height: AppTokens.s1),
