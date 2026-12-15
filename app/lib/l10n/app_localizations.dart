@@ -6364,6 +6364,12 @@ abstract class AppLocalizations {
   /// **'Đăng nhập bằng Apple'**
   String get settingsAccountViaApple;
 
+  /// No description provided for @settingsAccountLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản trên máy này'**
+  String get settingsAccountLocal;
+
   /// No description provided for @settingsAccountNoPassword.
   ///
   /// In vi, this message translates to:
@@ -20407,6 +20413,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không kết nối được máy chủ'**
   String get errServerUnreachable;
+
+  /// No description provided for @errFeatureUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng này chưa khả dụng ở bản này.'**
+  String get errFeatureUnavailable;
 
   /// No description provided for @errNotRejectedAnymore.
   ///

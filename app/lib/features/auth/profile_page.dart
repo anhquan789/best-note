@@ -174,7 +174,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                         const SizedBox(height: AppTokens.s2),
                         Wrap(spacing: AppTokens.s1h, runSpacing: AppTokens.s1h, children: [
                           _Badge(context.l10n.roleName(role), role == WorkspaceRole.owner ? t.warnSoft : t.surface2, role == WorkspaceRole.owner ? t.warn : t.ink2),
-                          if (account != null) _Badge(account.provider == AuthProviderKind.google ? 'Google' : 'Apple', t.successSoft, t.success, icon: 'check'),
+                          if (account != null && account.provider != AuthProviderKind.local) _Badge(account.provider == AuthProviderKind.google ? 'Google' : 'Apple', t.successSoft, t.success, icon: 'check'),
                         ]),
                       ]),
                     ),

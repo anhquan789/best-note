@@ -1,17 +1,16 @@
 import 'package:best_note/bootstrap.dart';
-import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/router/guards.dart';
-import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/share_note_sheet.dart';
 import 'package:best_note/data/fake/fake_auth_repository.dart';
 import 'package:best_note/data/fake/fake_share_repository.dart';
 import 'package:best_note/data/fake/fake_workspace_repository.dart';
-import 'package:best_note/data/models/invite.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/share_providers.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/sync/unconfigured_gateway.dart';
 import 'package:best_note/data/repositories/auth_repository.dart';
 import 'package:best_note/data/repositories/share_repository.dart';
 import 'package:best_note/features/workspace/providers.dart';
@@ -125,6 +124,10 @@ void main() {
       expect(find.textContaining('Exception'), findsNothing);
       expect(tester.takeException(), isNull);
     });
+  });
+
+  test('đồng bộ ở release tắt rõ ràng: cổng máy chủ là "chưa kết nối", không có cổng giả báo thành công', () {
+    expect(release().read(remoteGatewayProvider), isA<UnconfiguredRemoteGateway>());
   });
 
   testWidgets('mở app ở release: /login → đăng nhập cục bộ → /notes không có ngoại lệ chưa bắt', (tester) async {

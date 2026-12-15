@@ -3484,6 +3484,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsAccountViaApple => 'Đăng nhập bằng Apple';
 
   @override
+  String get settingsAccountLocal => 'Tài khoản trên máy này';
+
+  @override
   String get settingsAccountNoPassword =>
       'Tài khoản đăng nhập qua Google hoặc Apple nên không có mật khẩu riêng để đổi.';
 
@@ -11355,6 +11358,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errServerUnreachable => 'Không kết nối được máy chủ';
+
+  @override
+  String get errFeatureUnavailable => 'Tính năng này chưa khả dụng ở bản này.';
 
   @override
   String get errNotRejectedAnymore => 'Thay đổi này không còn bị từ chối.';

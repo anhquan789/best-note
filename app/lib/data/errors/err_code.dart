@@ -74,6 +74,7 @@ enum ErrCode {
   agendaNeedsItem,
   conflictNoLonger,
   serverUnreachable,
+  featureUnavailable,
   notRejectedAnymore,
   calendarLoadFail,
   noPermViewCalendar,

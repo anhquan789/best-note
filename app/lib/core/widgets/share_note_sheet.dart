@@ -116,7 +116,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
       body = StateBlock(
         art: const ToneArt(icon: 'cloud_off', tone: NoteTone.warn),
         title: context.l10n.shareSheetTitle,
-        text: '${share.error}',
+        text: share.error is ShareException ? context.l10n.errMsg((share.error! as ShareException).message) : '${share.error}',
         actions: [PillButton(label: context.l10n.shareRetry, expand: false, onTap: () => ref.invalidate(shareProvider(widget.noteId)))],
       );
     } else {
