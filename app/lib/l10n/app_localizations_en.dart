@@ -7825,6 +7825,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Picking files isn\'t available in this version.';
 
   @override
+  String get attachmentPermDenied =>
+      'File access isn\'t allowed yet. Allow it in your device Settings and try again.';
+
+  @override
+  String get imageCameraUnsupported =>
+      'Taking a photo isn\'t available in this version yet. Pick a photo from your library instead.';
+
+  @override
   String get attachmentNoteFallback => 'Note';
 
   @override

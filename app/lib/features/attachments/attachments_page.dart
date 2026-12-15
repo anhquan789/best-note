@@ -15,6 +15,7 @@ import '../../data/models/note_attachment.dart';
 import '../../data/providers/attachments_providers.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/repositories/attachments_repository.dart';
+import '../../data/repositories/file_picker_service.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/collab_l10n.dart';
 
@@ -42,13 +43,20 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
       _toast(context.l10n.attachmentPickerUnavailable);
       return;
     }
-    final f = await picker.pickFile();
-    if (f == null || !mounted) return;
+    PickedFile? f;
     try {
-      await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
+      f = await picker.pickFile();
+    } on PickerDeniedException {
+      if (mounted) _toast(context.l10n.attachmentPermDenied);
+      return;
+    }
+    if (f == null || !mounted) return;
+    final file = f;
+    try {
+      await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: file.name, sizeBytes: file.sizeBytes, localPath: file.path);
       if (mounted) setState(() => _problem = null);
     } on AttachmentException catch (e) {
-      if (mounted) setState(() => _problem = context.l10n.attachmentProblemText(e.problem, f.name));
+      if (mounted) setState(() => _problem = context.l10n.attachmentProblemText(e.problem, file.name));
     } on AttachmentDeniedException catch (e) {
       if (mounted) _toast(context.l10n.errMsg(e.message));
     }

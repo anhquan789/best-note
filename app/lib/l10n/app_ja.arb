@@ -2309,6 +2309,8 @@
   "attachmentWaiting": "アップロードのためネットワーク接続を待機中",
   "attachmentFailed": "アップロードに失敗しました — ノートには影響ありません",
   "attachmentPickerUnavailable": "このバージョンではファイルの選択は利用できません。",
+  "attachmentPermDenied": "ファイルへのアクセスが許可されていません。端末の設定で許可してからもう一度お試しください。",
+  "imageCameraUnsupported": "このバージョンではまだ写真を撮影できません。ライブラリから写真を選んでください。",
   "attachmentNoteFallback": "ノート",
   "imageTitle": "ノート内の画像",
   "imageLibrary": "ライブラリ",

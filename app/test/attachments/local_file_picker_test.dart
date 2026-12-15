@@ -47,7 +47,7 @@ Future<String> makeFile(String name, int bytes) async {
   return f.path;
 }
 
-LocalFilePickerService svc(_Raw raw) => LocalFilePickerService(raw: raw, storeDir: () async => store, newId: () => 'id1');
+LocalFilePickerService svc(RawFilePicker raw) => LocalFilePickerService(raw: raw, storeDir: () async => store, newId: () => 'id1');
 
 /// Q146 (R0): bộ chọn tệp/ảnh thật cho bản release: sao chép vào kho cục bộ, hủy/từ chối không tạo gì.
 void main() {
@@ -146,15 +146,17 @@ void main() {
 
     Future<void> tapAdd(WidgetTester tester) async {
       await tester.tap(find.byKey(const Key('att-add')));
-      for (var i = 0; i < 4; i++) {
-        await tester.pump(const Duration(milliseconds: 300));
+      // Việc đọc/sao chép tệp là I/O thật gồm nhiều bước: xen kẽ chờ thật (ngoài đồng hồ giả) và dựng lại giao diện.
+      for (var i = 0; i < 8; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
+        await tester.pump(const Duration(milliseconds: 100));
       }
     }
 
     testWidgets('chọn xong tệp: tạo bản ghi đính kèm với đường dẫn trong kho', (tester) async {
       final src = await tester.runAsync(() => makeFile('Hop-dong.pdf', 2048));
       final repo = await pump(tester, svc(_Raw([RawPick(name: 'Hop-dong.pdf', path: src!)])));
-      await tester.runAsync(() => tapAdd(tester));
+      await tapAdd(tester);
       final list = await tester.runAsync(() => repo.list('n1'));
       expect(list, hasLength(1));
       expect((list!.single.name, list.single.sizeBytes), ('Hop-dong.pdf', 2048));
@@ -164,21 +166,21 @@ void main() {
     testWidgets('quá giới hạn dung lượng: báo lý do, không tạo bản ghi', (tester) async {
       final src = await tester.runAsync(() => makeFile('lon.pdf', attachmentMaxBytes + 1));
       final repo = await pump(tester, svc(_Raw([RawPick(name: 'lon.pdf', path: src!)])));
-      await tester.runAsync(() => tapAdd(tester));
+      await tapAdd(tester);
       expect(await tester.runAsync(() => repo.list('n1')), isEmpty);
       expect(find.textContaining('lon.pdf'), findsWidgets);
     });
 
     testWidgets('hủy: không tạo bản ghi và không ném', (tester) async {
       final repo = await pump(tester, svc(_Raw(const [])));
-      await tester.runAsync(() => tapAdd(tester));
+      await tapAdd(tester);
       expect(await tester.runAsync(() => repo.list('n1')), isEmpty);
       expect(tester.takeException(), isNull);
     });
 
     testWidgets('từ chối quyền: không tạo bản ghi, không ném, hiện hướng dẫn cấp quyền', (tester) async {
       final repo = await pump(tester, svc(_Raw(const [], error: const PickerDeniedException())));
-      await tester.runAsync(() => tapAdd(tester));
+      await tapAdd(tester);
       expect(await tester.runAsync(() => repo.list('n1')), isEmpty);
       expect(tester.takeException(), isNull);
       expect(find.text('Chưa được phép truy cập tệp. Hãy cho phép trong Cài đặt của máy rồi thử lại.'), findsOneWidget);

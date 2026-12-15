@@ -3707,6 +3707,8 @@
   "attachmentWaiting": "Chờ mạng để tải lên",
   "attachmentFailed": "Tải lên thất bại — ghi chú không bị ảnh hưởng",
   "attachmentPickerUnavailable": "Chọn tệp chưa khả dụng trên bản này.",
+  "attachmentPermDenied": "Chưa được phép truy cập tệp. Hãy cho phép trong Cài đặt của máy rồi thử lại.",
+  "imageCameraUnsupported": "Chụp ảnh trực tiếp chưa có ở bản này. Hãy chọn ảnh từ thư viện.",
   "attachmentNoteFallback": "Ghi chú",
   "imageTitle": "Ảnh trong ghi chú",
   "imageLibrary": "Thư viện",
