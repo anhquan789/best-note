@@ -11504,4 +11504,53 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCalViewList => 'リスト';
+
+  @override
+  String get authLoginEmailLabel => 'メールアドレス';
+
+  @override
+  String get authLoginPasswordLabel => 'パスワード';
+
+  @override
+  String get authLoginSubmitIn => 'ログイン';
+
+  @override
+  String get authLoginSubmitUp => 'アカウントを作成';
+
+  @override
+  String get authLoginToggleToUp => 'アカウントをお持ちでない方は登録';
+
+  @override
+  String get authLoginToggleToIn => 'アカウントをお持ちの方はログイン';
+
+  @override
+  String get authLoginForgot => 'パスワードをお忘れですか？';
+
+  @override
+  String get authLoginResetSent =>
+      'このメールアドレスにアカウントがある場合、パスワード再設定のメールを送信しました。受信トレイをご確認ください。';
+
+  @override
+  String get authLoginErrEmail => 'メールアドレスの形式が正しくありません。';
+
+  @override
+  String get authLoginErrPasswordShort => 'パスワードは6文字以上にしてください。';
+
+  @override
+  String get authLoginErrWrong => 'メールアドレスまたはパスワードが正しくありません。';
+
+  @override
+  String get authLoginErrEmailInUse => 'このメールアドレスは登録済みです。ログインしてください。';
+
+  @override
+  String get authLoginErrWeak => 'パスワードが弱すぎます。6文字以上にしてください。';
+
+  @override
+  String get authLoginErrTooMany => '試行回数が多すぎます。しばらくしてからもう一度お試しください。';
+
+  @override
+  String get authLoginErrDisabled => 'このアカウントは無効になっています。';
+
+  @override
+  String get settingsAccountViaEmail => 'メールでログイン中';
 }

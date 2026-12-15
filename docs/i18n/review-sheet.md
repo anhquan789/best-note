@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3561 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3193; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3577 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3209; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3561 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3193)
+## Còn lại (3209)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3587,3 +3587,19 @@ Tổng: 3561 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `settingsCalViewWeek` | settings | (nhóm: settings) | Tuần | Week | 週 |  |  |
 | `settingsCalViewDay` | settings | (nhóm: settings) | Ngày | Day | 日 |  |  |
 | `settingsCalViewList` | settings | (nhóm: settings) | Danh sách | List | リスト |  |  |
+| `authLoginEmailLabel` | auth | (nhóm: auth) | Email | Email | メールアドレス |  | en giống vi |
+| `authLoginPasswordLabel` | auth | (nhóm: auth) | Mật khẩu | Password | パスワード |  |  |
+| `authLoginSubmitIn` | auth | (nhóm: auth) | Đăng nhập | Sign in | ログイン |  |  |
+| `authLoginSubmitUp` | auth | (nhóm: auth) | Tạo tài khoản | Create account | アカウントを作成 |  |  |
+| `authLoginToggleToUp` | auth | (nhóm: auth) | Chưa có tài khoản? Đăng ký | No account yet? Sign up | アカウントをお持ちでない方は登録 |  |  |
+| `authLoginToggleToIn` | auth | (nhóm: auth) | Đã có tài khoản? Đăng nhập | Already have an account? Sign in | アカウントをお持ちの方はログイン |  |  |
+| `authLoginForgot` | auth | (nhóm: auth) | Quên mật khẩu? | Forgot password? | パスワードをお忘れですか？ |  |  |
+| `authLoginResetSent` | auth | (nhóm: auth) | Nếu email này có tài khoản, chúng tôi đã gửi thư đặt lại mật khẩu. Hãy kiểm tra hộp thư. | If this email has an account, we sent a password reset message. Check your inbox. | このメールアドレスにアカウントがある場合、パスワード再設定のメールを送信しました。受信トレイをご確認ください。 |  |  |
+| `authLoginErrEmail` | auth | (nhóm: auth) | Email chưa đúng định dạng. | That email doesn't look right. | メールアドレスの形式が正しくありません。 |  |  |
+| `authLoginErrPasswordShort` | auth | (nhóm: auth) | Mật khẩu cần ít nhất 6 ký tự. | The password needs at least 6 characters. | パスワードは6文字以上にしてください。 |  |  |
+| `authLoginErrWrong` | auth | (nhóm: auth) | Email hoặc mật khẩu chưa đúng. | The email or password is incorrect. | メールアドレスまたはパスワードが正しくありません。 |  |  |
+| `authLoginErrEmailInUse` | auth | (nhóm: auth) | Email này đã có tài khoản. Hãy đăng nhập. | This email already has an account. Sign in instead. | このメールアドレスは登録済みです。ログインしてください。 |  |  |
+| `authLoginErrWeak` | auth | (nhóm: auth) | Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự. | That password is too weak. Use at least 6 characters. | パスワードが弱すぎます。6文字以上にしてください。 |  |  |
+| `authLoginErrTooMany` | auth | (nhóm: auth) | Thử quá nhiều lần. Hãy đợi một lúc rồi thử lại. | Too many attempts. Wait a while and try again. | 試行回数が多すぎます。しばらくしてからもう一度お試しください。 |  |  |
+| `authLoginErrDisabled` | auth | (nhóm: auth) | Tài khoản này đã bị khóa. | This account has been disabled. | このアカウントは無効になっています。 |  |  |
+| `settingsAccountViaEmail` | settings | (nhóm: settings) | Đăng nhập bằng email | Signed in with email | メールでログイン中 |  |  |

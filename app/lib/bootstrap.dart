@@ -22,7 +22,7 @@ import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
-import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider;
+import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseReadyProvider;
 import 'data/providers/error_providers.dart';
 import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
 import 'data/providers/reminder_tap_providers.dart';
@@ -35,7 +35,7 @@ Future<void> bootstrap(AppEnv env) async {
   await runGuarded(reporter, () async {
     WidgetsFlutterBinding.ensureInitialized();
     // Firebase theo flavor; lỗi hoặc thiếu cấu hình (prod) thì app vẫn chạy ngoại tuyến.
-    await initFirebase(env, onError: (e, s) => reporter.record(ErrorSource.platform, e, s));
+    final firebaseReady = await initFirebase(env, onError: (e, s) => reporter.record(ErrorSource.platform, e, s));
     // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
     final prefs = await SharedPreferences.getInstance();
     await initFormats();
@@ -51,6 +51,7 @@ Future<void> bootstrap(AppEnv env) async {
     container = ProviderContainer(overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appEnvProvider.overrideWithValue(env),
+      firebaseReadyProvider.overrideWithValue(firebaseReady), // đăng nhập thật chỉ khi Firebase khởi tạo được (dev/staging)
       errorLogProvider.overrideWithValue(log),
       crashReporterProvider.overrideWithValue(reporter),
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).

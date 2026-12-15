@@ -12398,4 +12398,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCalViewList => 'List';
+
+  @override
+  String get authLoginEmailLabel => 'Email';
+
+  @override
+  String get authLoginPasswordLabel => 'Password';
+
+  @override
+  String get authLoginSubmitIn => 'Sign in';
+
+  @override
+  String get authLoginSubmitUp => 'Create account';
+
+  @override
+  String get authLoginToggleToUp => 'No account yet? Sign up';
+
+  @override
+  String get authLoginToggleToIn => 'Already have an account? Sign in';
+
+  @override
+  String get authLoginForgot => 'Forgot password?';
+
+  @override
+  String get authLoginResetSent =>
+      'If this email has an account, we sent a password reset message. Check your inbox.';
+
+  @override
+  String get authLoginErrEmail => 'That email doesn\'t look right.';
+
+  @override
+  String get authLoginErrPasswordShort =>
+      'The password needs at least 6 characters.';
+
+  @override
+  String get authLoginErrWrong => 'The email or password is incorrect.';
+
+  @override
+  String get authLoginErrEmailInUse =>
+      'This email already has an account. Sign in instead.';
+
+  @override
+  String get authLoginErrWeak =>
+      'That password is too weak. Use at least 6 characters.';
+
+  @override
+  String get authLoginErrTooMany =>
+      'Too many attempts. Wait a while and try again.';
+
+  @override
+  String get authLoginErrDisabled => 'This account has been disabled.';
+
+  @override
+  String get settingsAccountViaEmail => 'Signed in with email';
 }

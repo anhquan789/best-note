@@ -4,17 +4,24 @@ import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/router/guards.dart' show sessionProvider;
 import '../../core/utils/ids.dart';
 import '../db/app_database.dart';
 import '../sync/outbox_recorder.dart';
+import 'auth_providers.dart' show authRepositoryProvider;
 import 'sync_providers.dart';
 import '../db/open_database.dart';
 
 /// Bật repository thật cục bộ (Drift). Mặc định chỉ bản release; test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
 final useLocalDataProvider = Provider<bool>((_) => kReleaseMode);
 
-/// Người dùng hiện tại (ghi vào `deletedBy`, tác giả). TODO(M1): lấy từ Firebase Auth; tới lúc đó là một người dùng cục bộ duy nhất.
-final currentUserIdProvider = Provider<String>((_) => 'local');
+/// Người dùng hiện tại (ghi vào `deletedBy`, tác giả): `uid` của Firebase Auth khi đã đăng nhập, ngược lại 'local' (phiên cục bộ).
+/// Dựng lại mỗi khi trạng thái đăng nhập đổi. Lưu ý: DB cục bộ chưa tách theo người dùng (việc của thiết kế đồng bộ).
+final currentUserIdProvider = Provider<String>((ref) {
+  ref.watch(sessionProvider.select((s) => s.signedIn));
+  final id = ref.watch(authRepositoryProvider).currentUser?.id;
+  return id == null || id.isEmpty ? 'local' : id;
+});
 
 /// DB cục bộ dùng chung cho mọi repository thật. Release mở file SQLite trong thư mục dữ liệu app; debug/test dùng bộ nhớ. Đóng khi provider bị hủy.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {

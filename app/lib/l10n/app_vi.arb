@@ -5975,5 +5975,21 @@
   "settingsCalViewMonth": "Tháng",
   "settingsCalViewWeek": "Tuần",
   "settingsCalViewDay": "Ngày",
-  "settingsCalViewList": "Danh sách"
+  "settingsCalViewList": "Danh sách",
+  "authLoginEmailLabel": "Email",
+  "authLoginPasswordLabel": "Mật khẩu",
+  "authLoginSubmitIn": "Đăng nhập",
+  "authLoginSubmitUp": "Tạo tài khoản",
+  "authLoginToggleToUp": "Chưa có tài khoản? Đăng ký",
+  "authLoginToggleToIn": "Đã có tài khoản? Đăng nhập",
+  "authLoginForgot": "Quên mật khẩu?",
+  "authLoginResetSent": "Nếu email này có tài khoản, chúng tôi đã gửi thư đặt lại mật khẩu. Hãy kiểm tra hộp thư.",
+  "authLoginErrEmail": "Email chưa đúng định dạng.",
+  "authLoginErrPasswordShort": "Mật khẩu cần ít nhất 6 ký tự.",
+  "authLoginErrWrong": "Email hoặc mật khẩu chưa đúng.",
+  "authLoginErrEmailInUse": "Email này đã có tài khoản. Hãy đăng nhập.",
+  "authLoginErrWeak": "Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự.",
+  "authLoginErrTooMany": "Thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.",
+  "authLoginErrDisabled": "Tài khoản này đã bị khóa.",
+  "settingsAccountViaEmail": "Đăng nhập bằng email"
 }
