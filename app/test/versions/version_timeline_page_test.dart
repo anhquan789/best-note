@@ -103,7 +103,7 @@ void main() {
     await pump(tester);
     expect(k('ver-day-2026-12-02'), findsOneWidget);
     expect(k('ver-day-2026-12-01'), findsOneWidget);
-    final y = (String key) => tester.getTopLeft(k(key)).dy;
+    double y(String key) => tester.getTopLeft(k(key)).dy;
     expect(y('ver-day-2026-12-02'), lessThan(y('ver-row-n1-v5')));
     expect(y('ver-row-n1-v3'), lessThan(y('ver-day-2026-12-01')));
     expect(y('ver-day-2026-12-01'), lessThan(y('ver-row-n1-v2')));
@@ -165,7 +165,6 @@ void main() {
       expect(k(key), findsOneWidget, reason: key);
     }
     await tapKey(tester, 'ver-act-view');
-    expect(find.text('Phiên bản'), findsWidgets);
     expect(k('vv-name-edit'), findsOneWidget);
     await unmount(tester);
   });

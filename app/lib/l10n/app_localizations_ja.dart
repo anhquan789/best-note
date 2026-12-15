@@ -9346,6 +9346,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get edVerCompareChip => '比較';
 
   @override
+  String get edVerInfo => 'バージョンは自動で保存され、編集した人の名前が記録されます。タップして表示します。';
+
+  @override
+  String get edVerFilterAll => 'すべて';
+
+  @override
+  String get edVerFilterNamed => '名前付き';
+
+  @override
+  String get edVerNamedEmpty =>
+      '名前付きのバージョンはまだありません。バージョンを開いて「名前を付ける」をタップしてください。';
+
+  @override
+  String get edVerMenuOptions => 'バージョンのオプション';
+
+  @override
+  String get edVerMenuView => 'このバージョンを表示';
+
+  @override
+  String get edVerMenuCompare => '現在のバージョンと比較';
+
+  @override
   String get edVerScrubChip => 'タイムライン';
 
   @override

@@ -10048,6 +10048,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get edVerCompareChip => 'Compare';
 
   @override
+  String get edVerInfo =>
+      'Versions are saved automatically at checkpoints, with the names of the people who edited. Tap one to view it.';
+
+  @override
+  String get edVerFilterAll => 'All';
+
+  @override
+  String get edVerFilterNamed => 'Named';
+
+  @override
+  String get edVerNamedEmpty =>
+      'No versions have been named yet. Open one and tap “Name”.';
+
+  @override
+  String get edVerMenuOptions => 'Version options';
+
+  @override
+  String get edVerMenuView => 'View this version';
+
+  @override
+  String get edVerMenuCompare => 'Compare with current';
+
+  @override
   String get edVerScrubChip => 'Timeline';
 
   @override
