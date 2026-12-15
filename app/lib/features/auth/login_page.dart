@@ -57,12 +57,17 @@ class LoginPage extends ConsumerWidget {
               Text(context.l10n.authLoginTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.12, ls: -0.7)),
               Text(context.l10n.authLoginLead, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5, ls: -0.1)),
               const SizedBox(height: AppTokens.s5),
-              ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
-              const SizedBox(height: AppTokens.s3),
-              ProviderButton(google: false, onTap: () => signIn(AuthProviderKind.apple)),
-              const SizedBox(height: AppTokens.s3),
-              Text(context.l10n.authLoginNoPassword,
-                  textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
+              if (ref.watch(localAuthModeProvider)) ...[
+                KeyedSubtree(key: const Key('login-local'), child: PillButton(label: context.l10n.authLoginLocalButton, leading: 'user', onTap: () => signIn(AuthProviderKind.local))),
+                const SizedBox(height: AppTokens.s3),
+                KeyedSubtree(key: const Key('login-local-note'), child: Text(context.l10n.authLoginLocalNote, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
+              ] else ...[
+                ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
+                const SizedBox(height: AppTokens.s3),
+                ProviderButton(google: false, onTap: () => signIn(AuthProviderKind.apple)),
+                const SizedBox(height: AppTokens.s3),
+                Text(context.l10n.authLoginNoPassword, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
+              ],
               const SizedBox(height: AppTokens.d28),
               Wrap(
                 alignment: WrapAlignment.center,

@@ -14979,6 +14979,18 @@ abstract class AppLocalizations {
   /// **'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.'**
   String get authLoginNoPassword;
 
+  /// No description provided for @authLoginLocalButton.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng trên máy này'**
+  String get authLoginLocalButton;
+
+  /// No description provided for @authLoginLocalNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú và dữ liệu của bạn ở lại trong máy này, chưa đồng bộ lên đám mây. Đăng nhập tài khoản sẽ có khi bản này hỗ trợ đồng bộ.'**
+  String get authLoginLocalNote;
+
   /// No description provided for @authLoginAgreePre.
   ///
   /// In vi, this message translates to:

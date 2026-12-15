@@ -8572,6 +8572,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'No new password needed. We only receive your name and email when you allow it.';
 
   @override
+  String get authLoginLocalButton => 'Use on this device';
+
+  @override
+  String get authLoginLocalNote =>
+      'Your notes and data stay on this device and aren’t synced to the cloud yet. Signing in with an account will come when this version supports sync.';
+
+  @override
   String get authLoginAgreePre => 'By continuing, you agree to the ';
 
   @override
