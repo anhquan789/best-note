@@ -1,13 +1,15 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/guards.dart';
 import '../fake/fake_auth_repository.dart';
+import '../local/local_auth_repository.dart';
+import 'reminder_providers.dart' show releaseModeProvider;
 import '../repositories/auth_repository.dart';
 
 /// Bản release phải nối Firebase Auth thật (M1); chỉ debug/test/flavor dev dùng bản giả.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('AuthRepository thật chưa được nối (M1). Ghi đè authRepositoryProvider.');
+  // Release chưa nối Firebase Auth: phiên cục bộ một người dùng (R0), không dùng bản giả mạo danh.
+  if (ref.watch(releaseModeProvider)) return LocalAuthRepository();
   return FakeAuthRepository();
 });
 

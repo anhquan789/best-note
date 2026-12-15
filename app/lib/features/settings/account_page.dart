@@ -43,7 +43,7 @@ class AccountPage extends ConsumerWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1h),
                 decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                child: Text(user.provider == AuthProviderKind.google ? context.l10n.settingsAccountViaGoogle : context.l10n.settingsAccountViaApple, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                child: Text(switch (user.provider) { AuthProviderKind.google => context.l10n.settingsAccountViaGoogle, AuthProviderKind.apple => context.l10n.settingsAccountViaApple, AuthProviderKind.local => context.l10n.settingsAccountLocal }, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
               ),
             ]),
           ),

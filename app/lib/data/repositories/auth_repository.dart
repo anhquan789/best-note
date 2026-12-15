@@ -1,5 +1,6 @@
 /// Nhà cung cấp đăng nhập (không dùng mật khẩu của app).
-enum AuthProviderKind { google, apple }
+/// [local]: phiên cục bộ của bản chưa nối đăng nhập đám mây (không phải Google/Apple).
+enum AuthProviderKind { google, apple, local }
 
 class AuthUser {
   const AuthUser({required this.id, required this.name, required this.email, required this.provider});

@@ -123,6 +123,7 @@ extension ErrorL10n on AppLocalizations {
         ErrCode.agendaNeedsItem => errAgendaNeedsItem,
         ErrCode.conflictNoLonger => errConflictNoLonger,
         ErrCode.serverUnreachable => errServerUnreachable,
+        ErrCode.featureUnavailable => errFeatureUnavailable,
         ErrCode.notRejectedAnymore => errNotRejectedAnymore,
         ErrCode.calendarLoadFail => errCalendarLoadFail,
         ErrCode.noPermViewCalendar => errNoPermViewCalendar,

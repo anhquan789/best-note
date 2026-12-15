@@ -3366,6 +3366,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsAccountViaApple => 'Appleでサインイン中';
 
   @override
+  String get settingsAccountLocal => 'この端末のアカウント';
+
+  @override
   String get settingsAccountNoPassword =>
       'GoogleまたはAppleでサインインしているため、変更できる別のパスワードはありません。';
 
@@ -10921,6 +10924,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errServerUnreachable => 'サーバーに接続できません';
+
+  @override
+  String get errFeatureUnavailable => 'この機能はこのバージョンではまだ利用できません。';
 
   @override
   String get errNotRejectedAnymore => 'この変更はもう拒否されていません。';

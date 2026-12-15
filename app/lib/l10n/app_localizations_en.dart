@@ -3531,6 +3531,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAccountViaApple => 'Signed in with Apple';
 
   @override
+  String get settingsAccountLocal => 'Account on this device';
+
+  @override
   String get settingsAccountNoPassword =>
       'You signed in with Google or Apple, so there\'s no separate password to change.';
 
@@ -11746,6 +11749,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errServerUnreachable => 'Couldn\'t reach the server';
+
+  @override
+  String get errFeatureUnavailable =>
+      'This feature isn\'t available in this version yet.';
 
   @override
   String get errNotRejectedAnymore => 'This change is no longer rejected.';

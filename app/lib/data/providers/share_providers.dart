@@ -1,16 +1,18 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/env/app_env.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_share_repository.dart';
+import '../local/unavailable_share_repository.dart';
+import 'reminder_providers.dart' show releaseModeProvider;
 import '../models/share_link.dart';
 import '../repositories/share_repository.dart';
 
 /// Bản release phải nối repository thật (M4); chỉ debug/test dùng bản giả.
 final shareRepositoryProvider = Provider<ShareRepository>((ref) {
-  if (kReleaseMode) throw UnimplementedError('ShareRepository thật chưa được nối (M4). Ghi đè shareRepositoryProvider.');
+  // Release chưa có máy chủ chia sẻ: báo "chưa khả dụng" có lý do thay vì ném ngoại lệ lạ (R0).
+  if (ref.watch(releaseModeProvider)) return UnavailableShareRepository();
   return FakeShareRepository();
 });
 

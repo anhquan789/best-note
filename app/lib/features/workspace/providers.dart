@@ -1,8 +1,9 @@
-import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/guards.dart';
 import '../../data/fake/fake_workspace_repository.dart';
+import '../../data/local/local_workspace_repository.dart';
+import '../../data/providers/reminder_providers.dart' show releaseModeProvider;
 import '../../data/models/invite.dart';
 import '../../data/repositories/workspace_repository.dart';
 
@@ -13,9 +14,8 @@ export '../../data/repositories/workspace_repository.dart';
 
 /// Bản release phải được nối repository thật (M1); chỉ debug/test mới dùng bản giả để khỏi chấp nhận mọi token.
 final workspaceRepositoryProvider = Provider<WorkspaceRepository>((ref) {
-  if (kReleaseMode) {
-    throw UnimplementedError('The real WorkspaceRepository is not wired yet (M1). Override workspaceRepositoryProvider.');
-  }
+  // Release chưa nối máy chủ: không gian cá nhân cục bộ, lời mời báo chưa khả dụng (R0).
+  if (ref.watch(releaseModeProvider)) return LocalWorkspaceRepository();
   return FakeWorkspaceRepository();
 });
 
