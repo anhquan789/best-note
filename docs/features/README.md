@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 159 thư mục chức năng.
+Tổng: 160 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -148,6 +148,7 @@ Tổng: 159 thư mục chức năng.
 | [time-format](time-format/README.md) | Định dạng giờ 12/24 |  |  |
 | [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
+| [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |
 | [week-drag-hint](week-drag-hint/README.md) | Lịch tuần: gợi ý lần đầu "kéo để tạo, giữ rồi kéo để dời" |  | `SCR-CAL-WEEK` |
 | [whats-new](whats-new/README.md) | Có gì mới (ghi chú phát hành) |  |  |

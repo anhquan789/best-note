@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3532 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3167; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3539 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3174; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -387,7 +387,7 @@ Tổng: 3532 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3167)
+## Còn lại (3174)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3009,6 +3009,13 @@ Tổng: 3532 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `edVerToNote` | ed | (nhóm: ed) | Về ghi chú | Back to note | ノートに戻る |  |  |
 | `edVerSeeHistory` | ed | (nhóm: ed) | Xem lịch sử | View history | 履歴を見る |  |  |
 | `edVerCompareChip` | ed | (nhóm: ed) | So sánh | Compare | 比較 |  |  |
+| `edVerInfo` | ed | (nhóm: ed) | Phiên bản được lưu tự động theo mốc thời gian, ghi tên những người đã sửa. Chạm một bản để xem. | Versions are saved automatically at checkpoints, with the names of the people who edited. Tap one to view it. | バージョンは自動で保存され、編集した人の名前が記録されます。タップして表示します。 |  |  |
+| `edVerFilterAll` | ed | (nhóm: ed) | Tất cả | All | すべて |  |  |
+| `edVerFilterNamed` | ed | (nhóm: ed) | Bản đặt tên | Named | 名前付き |  |  |
+| `edVerNamedEmpty` | ed | (nhóm: ed) | Chưa có bản nào được đặt tên. Mở một bản rồi chạm “Đặt tên”. | No versions have been named yet. Open one and tap “Name”. | 名前付きのバージョンはまだありません。バージョンを開いて「名前を付ける」をタップしてください。 |  |  |
+| `edVerMenuOptions` | ed | (nhóm: ed) | Tùy chọn phiên bản | Version options | バージョンのオプション |  |  |
+| `edVerMenuView` | ed | (nhóm: ed) | Xem phiên bản này | View this version | このバージョンを表示 |  |  |
+| `edVerMenuCompare` | ed | (nhóm: ed) | So sánh với bản hiện tại | Compare with current | 現在のバージョンと比較 |  |  |
 | `edVerScrubChip` | ed | (nhóm: ed) | Dòng thời gian | Timeline | タイムライン |  |  |
 | `edVerNotNamed` | ed | (nhóm: ed) | Chưa đặt tên | Unnamed | 名前なし |  |  |
 | `edVerNameAdd` | ed | (nhóm: ed) | Đặt tên | Name it | 名前を付ける |  |  |
