@@ -87,18 +87,15 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
           ...rows,
         ]);
 
-    Widget row(String id, String icon, String title, String sub, {VoidCallback? onTap, bool danger = false, bool disabled = false}) => Semantics(
+    Widget row(String id, String icon, String title, String sub, {VoidCallback? onTap, bool danger = false}) => Semantics(
           button: true,
-          enabled: !disabled,
           label: '$title, $sub',
           excludeSemantics: true,
           child: GestureDetector(
             key: Key('row-$id'),
             behavior: HitTestBehavior.opaque,
-            onTap: disabled ? () => _toast(context.l10n.wsAdminSoon) : onTap,
-            child: Opacity(
-              opacity: disabled ? .6 : 1,
-              child: Container(
+            onTap: onTap,
+            child: Container(
                 constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
                 alignment: Alignment.centerLeft,
                 margin: const EdgeInsets.only(bottom: AppTokens.s2),
@@ -116,7 +113,6 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
                   AppIcon.sm('chevron_r', color: t.ink3),
                 ]),
               ),
-            ),
           ),
         );
 
@@ -246,10 +242,10 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
         header,
         group(context.l10n.wsAdminPeople, [
           row('members', 'users', context.l10n.wsAdminMembers, '${members.length}', onTap: () => context.push('/settings/members')),
-          if (canEdit) row('invite-links', 'link', context.l10n.wsAdminInviteLinks, context.l10n.wsAdminInviteLinksSub, disabled: true),
+          if (canEdit) row('invite-links', 'link', context.l10n.wsAdminInviteLinks, context.l10n.wsAdminInviteLinksSub, onTap: () => context.push('/settings/members/invite')),
           row('roles', 'shield', context.l10n.wsAdminRolesRow, context.l10n.wsAdminRolesSub, onTap: () => context.push('/settings/members/roles')),
         ]),
-        group(context.l10n.wsAdminData, [row('export', 'download', context.l10n.wsAdminExport, context.l10n.wsAdminExportSub, disabled: true)]),
+        group(context.l10n.wsAdminData, [row('export', 'download', context.l10n.wsAdminExport, context.l10n.wsAdminExportSub, onTap: () => context.push('/settings/export'))]),
         group(context.l10n.wsAdminOwnership, [
           if (canTransferOwnership(role)) ...[
             row('transfer', 'crown', context.l10n.wsAdminTransfer, context.l10n.wsAdminTransferSub, onTap: () => context.push('/settings/workspace/transfer')),
