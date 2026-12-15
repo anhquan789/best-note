@@ -16,6 +16,9 @@ abstract class MembersRepository {
   /// Khác thì ném [MemberException.conflict] kèm thành viên ở bản mới; từ chối khác (mất quyền, đã rời…) ném [MemberException].
   Future<void> setRole(String id, {required WorkspaceRole expected, required WorkspaceRole to});
 
+  /// Đổi tên hiển thị của thành viên [id] (người dùng sửa hồ sơ của chính mình). Không còn thì ném [MemberException].
+  Future<void> setDisplayName(String id, String name);
+
   /// Xóa thành viên [id] khỏi không gian. Ghi chú họ đã tạo vẫn ở lại cho team. Không còn thì ném [MemberException].
   Future<void> remove(String id);
 }

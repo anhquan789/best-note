@@ -8288,9 +8288,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authProfileTitle => 'Hồ sơ';
 
   @override
-  String get authProfileOwnerBadge => 'Chủ sở hữu';
-
-  @override
   String get authProfileName => 'Tên hiển thị';
 
   @override
@@ -8318,6 +8315,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authProfileSave => 'Lưu';
+
+  @override
+  String get authProfileSaved => 'Đã lưu hồ sơ';
+
+  @override
+  String get authProfileNameEmpty => 'Vui lòng nhập tên hiển thị';
+
+  @override
+  String get authProfileNameTooLong => 'Tên quá dài (tối đa 40 ký tự)';
 
   @override
   String get authExpiredDeletedTitle => 'Tài khoản không còn tồn tại';

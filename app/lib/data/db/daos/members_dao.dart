@@ -19,5 +19,8 @@ class MembersDao {
 
   Future<void> setRole(String id, WorkspaceRole role) => (_db.update(_db.memberRows)..where((t) => t.id.equals(id))).write(MemberRowsCompanion(role: Value(role.index)));
 
+  /// Đổi tên hiển thị và chữ cái đầu; trả số dòng đã đổi (0 nếu không có người đó).
+  Future<int> setName(String id, String name, String initial) => (_db.update(_db.memberRows)..where((t) => t.id.equals(id))).write(MemberRowsCompanion(name: Value(name), initial: Value(initial)));
+
   Future<int> delete(String id) => (_db.delete(_db.memberRows)..where((t) => t.id.equals(id))).go();
 }

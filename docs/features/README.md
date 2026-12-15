@@ -117,6 +117,7 @@ Tổng: 158 thư mục chức năng.
 | [perf-search-5000](perf-search-5000/README.md) | Đo tìm kiếm với 5.000 ghi chú và quyết định về `NoteSearchIndex` | WP-19 | `SCR-SEARCH` |
 | [perf-startup](perf-startup/README.md) | Ngân sách hiệu năng và danh sách ghi chú dựng lười (Q50) |  |  |
 | [plans-limits](plans-limits/README.md) | Gói và giới hạn: gói hiện tại, so sánh/nâng cấp, chạm giới hạn |  |  |
+| [profile-real-save](profile-real-save/README.md) | Hồ sơ: nối dữ liệu thật, Lưu ghi thật, kiểm tên | WP-19 | `SCR-AUTH-PROFILE` |
 | [prototype-token-burndown](prototype-token-burndown/README.md) | Giảm ngoại lệ màu hardcode ở prototype (components.css) | WP-19 |  |
 | [prototype-token-guard](prototype-token-guard/README.md) | Q101: test cấm hardcode màu trong prototype | WP-19 |  |
 | [quick-parse-dates](quick-parse-dates/README.md) | Q66: câu nhập nhanh hiểu ngày cụ thể, "tuần sau" và khoảng giờ | WP-18 |  |

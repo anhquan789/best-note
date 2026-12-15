@@ -277,3 +277,29 @@ class BoldTextNotifier extends _BoolPref {
 
 final reduceMotionProvider = NotifierProvider<ReduceMotionNotifier, bool>(ReduceMotionNotifier.new);
 final boldTextProvider = NotifierProvider<BoldTextNotifier, bool>(BoldTextNotifier.new);
+
+/// Múi giờ mặc định của người xem khi chưa chọn trong Hồ sơ.
+const defaultViewerTz = 'Asia/Ho_Chi_Minh';
+
+/// Múi giờ chọn được ở Hồ sơ (SCR-AUTH-PROFILE).
+const profileTimeZones = [defaultViewerTz, 'Asia/Tokyo', 'Asia/Singapore', 'UTC'];
+
+const _viewerTzKey = 'pref.viewerTz';
+
+/// Múi giờ người xem chọn ở Hồ sơ, lưu trên máy; `null` = chưa chọn (dùng [defaultViewerTz]). Giá trị lưu lạ bị bỏ.
+/// `viewerTzProvider` (app_state.dart) đọc từ đây nên đổi ở Hồ sơ đổi giờ hiển thị ở khắp app.
+class ProfileTzNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    final saved = ref.read(sharedPreferencesProvider)?.getString(_viewerTzKey);
+    return profileTimeZones.contains(saved) ? saved : null;
+  }
+
+  void set(String tz) {
+    if (!profileTimeZones.contains(tz)) return;
+    state = tz;
+    _save(ref.read(sharedPreferencesProvider), _viewerTzKey, tz);
+  }
+}
+
+final profileTzProvider = NotifierProvider<ProfileTzNotifier, String?>(ProfileTzNotifier.new);
