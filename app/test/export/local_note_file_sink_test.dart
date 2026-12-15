@@ -58,14 +58,14 @@ void main() {
       expect(s.name, 'Ghi chú.md');
       expect(s.mimeType, 'text/markdown');
       expect(utf8.decode(s.bytesAtShare), 'nội dung');
-      expect(File(s.path).parent.path, dir.path);
+      expect(File(s.path).parent.parent.path, dir.path); // thư mục con riêng của lần chia sẻ
     });
     test('tên nguy hiểm thành tên an toàn, tệp nằm trong thư mục tạm', () async {
       final gw = FakeFileShareGateway();
       final sink = LocalNoteFileSink(gw, tempDir: () async => dir);
       await sink.share(note('../../evil.md'));
       expect(gw.shares.single.name, 'evil.md');
-      expect(File(gw.shares.single.path).parent.path, dir.path);
+      expect(File(gw.shares.single.path).parent.parent.path, dir.path);
     });
     test('xong thì xóa tệp tạm (không để nội dung ghi chú nằm lại)', () async {
       final gw = FakeFileShareGateway();
