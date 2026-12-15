@@ -55,6 +55,13 @@ class NoteVersionsStrings {
   String get seeHistory => l.edVerSeeHistory;
   String get compareChip => l.edVerCompareChip;
   String get scrubChip => l.edVerScrubChip;
+  String get info => l.edVerInfo;
+  String get filterAll => l.edVerFilterAll;
+  String get filterNamed => l.edVerFilterNamed;
+  String get namedEmpty => l.edVerNamedEmpty;
+  String get menuOptions => l.edVerMenuOptions;
+  String get menuView => l.edVerMenuView;
+  String get menuCompare => l.edVerMenuCompare;
   String get notNamed => l.edVerNotNamed;
   String get nameAdd => l.edVerNameAdd;
   String get nameEdit => l.edVerNameEdit;

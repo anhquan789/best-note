@@ -9721,6 +9721,29 @@ class AppLocalizationsVi extends AppLocalizations {
   String get edVerCompareChip => 'So sánh';
 
   @override
+  String get edVerInfo =>
+      'Phiên bản được lưu tự động theo mốc thời gian, ghi tên những người đã sửa. Chạm một bản để xem.';
+
+  @override
+  String get edVerFilterAll => 'Tất cả';
+
+  @override
+  String get edVerFilterNamed => 'Bản đặt tên';
+
+  @override
+  String get edVerNamedEmpty =>
+      'Chưa có bản nào được đặt tên. Mở một bản rồi chạm “Đặt tên”.';
+
+  @override
+  String get edVerMenuOptions => 'Tùy chọn phiên bản';
+
+  @override
+  String get edVerMenuView => 'Xem phiên bản này';
+
+  @override
+  String get edVerMenuCompare => 'So sánh với bản hiện tại';
+
+  @override
   String get edVerScrubChip => 'Dòng thời gian';
 
   @override
