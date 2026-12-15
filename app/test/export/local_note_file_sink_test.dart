@@ -102,6 +102,7 @@ void main() {
       final sink = LocalNoteFileSink(FakeFileShareGateway(), tempDir: () async => throw const FileSystemException('no dir'));
       await expectLater(sink.share(note('a.md')), throwsA(isA<ExportFileException>()));
     });
+    test('ExportFileException.toString là thông báo', () => expect(ExportFileException('x').toString(), 'x'));
     test('plugin chia sẻ lỗi: dọn tệp tạm rồi báo lỗi', () async {
       final gw = FakeFileShareGateway()..throwOnShare = true;
       await expectLater(LocalNoteFileSink(gw, tempDir: () async => dir).share(note('a.md')), throwsA(isA<ExportFileException>()));
