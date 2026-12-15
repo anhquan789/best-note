@@ -1,8 +1,4 @@
-import 'dart:io';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
 import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
@@ -32,7 +28,7 @@ final filePickerProvider = Provider<FilePickerService?>((ref) {
   if (!ref.watch(releaseModeProvider)) return FakeFilePicker();
   return LocalFilePickerService(
     raw: FilePickerPlugin(),
-    storeDir: () async => Directory(p.join((await getApplicationDocumentsDirectory()).path, 'attachments')),
+    storeDir: attachmentsStoreDir,
     newId: newUuid,
   );
 });

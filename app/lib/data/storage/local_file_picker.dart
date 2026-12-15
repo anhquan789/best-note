@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
 import '../repositories/file_picker_service.dart';
 
@@ -15,6 +16,11 @@ class RawPick {
 abstract class RawFilePicker {
   Future<List<RawPick>> pick({required bool images, required bool multiple});
 }
+
+// coverage:ignore-start
+/// Thư mục kho tệp đính kèm trong thư mục tài liệu của app (cần nền tảng thật, không chạy trong test).
+Future<Directory> attachmentsStoreDir() async => Directory(p.join((await getApplicationDocumentsDirectory()).path, 'attachments'));
+// coverage:ignore-end
 
 /// Bộ chọn tệp/ảnh thật cho bản release: mỗi tệp được chọn SAO CHÉP vào kho cục bộ của app (không phụ thuộc thư mục tạm của bộ chọn),
 /// rồi trả tên gốc, cỡ thật và đường dẫn trong kho. Hủy trả null/rỗng, từ chối quyền ném [PickerDeniedException] (không tạo gì).

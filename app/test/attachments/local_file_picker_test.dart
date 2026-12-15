@@ -8,7 +8,9 @@ import 'package:best_note/data/fake/fake_attachments_repository.dart';
 import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/repositories/file_picker_service.dart';
+import 'package:best_note/data/storage/file_picker_plugin.dart';
 import 'package:best_note/data/storage/local_file_picker.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:best_note/features/attachments/attachments_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -110,6 +112,34 @@ void main() {
     test('chụp ảnh chưa hỗ trợ ở bản này: ném PickerUnsupportedException (không im lặng)', () async {
       await expectLater(svc(_Raw(const [])).takePhoto(), throwsA(isA<PickerUnsupportedException>()));
     });
+  });
+
+  group('FilePickerPlugin (phần bọc quanh plugin, plugin giả)', () {
+    NativePick pick(String name, {String? path, List<int> bytes = const [1, 2, 3]}) => (name: name, path: path, bytes: () => Stream.value(bytes));
+    FilePickerPlugin plugin(Future<List<NativePick>> Function() f) => FilePickerPlugin(native: ({required bool images, required bool multiple}) => f());
+
+    test('có đường dẫn cục bộ: trả đúng tên và đường dẫn', () async {
+      final r = await plugin(() async => [pick('a.pdf', path: '/tmp/a.pdf')]).pick(images: false, multiple: true);
+      expect((r.single.name, r.single.path), ('a.pdf', '/tmp/a.pdf'));
+    });
+    test('chọn một tệp (multiple = false): chỉ lấy tệp đầu', () async {
+      final r = await plugin(() async => [pick('a.pdf', path: '/tmp/a.pdf'), pick('b.pdf', path: '/tmp/b.pdf')]).pick(images: false, multiple: false);
+      expect(r.map((e) => e.name), ['a.pdf']);
+    });
+    test('không có đường dẫn cục bộ: ghi luồng byte ra tệp tạm có đúng nội dung', () async {
+      final r = (await plugin(() async => [pick('luong.bin', bytes: [9, 8, 7, 6])]).pick(images: false, multiple: false)).single;
+      expect(File(r.path).readAsBytesSync(), [9, 8, 7, 6]);
+      expect(p.basename(r.path), 'luong.bin');
+    });
+    test('hủy: danh sách rỗng', () async {
+      expect(await plugin(() async => const []).pick(images: true, multiple: true), isEmpty);
+    });
+    test('lỗi quyền của nền tảng đổi thành PickerDeniedException; lỗi khác ném lại nguyên', () async {
+      await expectLater(plugin(() async => throw PlatformException(code: 'read_external_storage_denied')).pick(images: true, multiple: true), throwsA(isA<PickerDeniedException>()));
+      await expectLater(plugin(() async => throw PlatformException(code: 'permission_missing')).pick(images: false, multiple: false), throwsA(isA<PickerDeniedException>()));
+      await expectLater(plugin(() async => throw PlatformException(code: 'unknown_error')).pick(images: false, multiple: false), throwsA(isA<PlatformException>()));
+    });
+    test('PickerUnsupportedException có chữ để ghi log', () => expect(const PickerUnsupportedException().toString(), 'PickerUnsupportedException'));
   });
 
   test('filePickerProvider ở release trả dịch vụ thật (không null, không phải bản giả); ngoài release vẫn là bản giả', () {
