@@ -4,6 +4,8 @@ import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/data/firebase/firebase_init.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('dev và staging dùng chung project nhưng khác ứng dụng', () {
     final dev = firebaseOptionsFor(Flavor.dev)!;
     final staging = firebaseOptionsFor(Flavor.staging)!;
@@ -35,5 +37,12 @@ void main() {
     final ok = await initFirebase(AppEnv.staging, initializer: (_) async => throw StateError('x'), onError: (e, _) => err = e);
     expect(ok, isFalse);
     expect(err, isA<StateError>());
+  });
+
+  test('bộ khởi tạo mặc định gọi SDK thật; không có plugin (môi trường test) thì lỗi được bắt, app vẫn chạy', () async {
+    Object? err;
+    final ok = await initFirebase(AppEnv.dev, onError: (e, _) => err = e);
+    expect(ok, isFalse);
+    expect(err, isNotNull);
   });
 }
