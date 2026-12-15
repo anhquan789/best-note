@@ -141,7 +141,7 @@ void main() {
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 400));
     }
-    await tester.tap(find.text('Đăng nhập bằng Google'));
+    await tester.tap(find.text('Dùng trên máy này'));
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 400));
     }
