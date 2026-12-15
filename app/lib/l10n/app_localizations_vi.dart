@@ -11959,4 +11959,55 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCalViewList => 'Danh sách';
+
+  @override
+  String get authLoginEmailLabel => 'Email';
+
+  @override
+  String get authLoginPasswordLabel => 'Mật khẩu';
+
+  @override
+  String get authLoginSubmitIn => 'Đăng nhập';
+
+  @override
+  String get authLoginSubmitUp => 'Tạo tài khoản';
+
+  @override
+  String get authLoginToggleToUp => 'Chưa có tài khoản? Đăng ký';
+
+  @override
+  String get authLoginToggleToIn => 'Đã có tài khoản? Đăng nhập';
+
+  @override
+  String get authLoginForgot => 'Quên mật khẩu?';
+
+  @override
+  String get authLoginResetSent =>
+      'Nếu email này có tài khoản, chúng tôi đã gửi thư đặt lại mật khẩu. Hãy kiểm tra hộp thư.';
+
+  @override
+  String get authLoginErrEmail => 'Email chưa đúng định dạng.';
+
+  @override
+  String get authLoginErrPasswordShort => 'Mật khẩu cần ít nhất 6 ký tự.';
+
+  @override
+  String get authLoginErrWrong => 'Email hoặc mật khẩu chưa đúng.';
+
+  @override
+  String get authLoginErrEmailInUse =>
+      'Email này đã có tài khoản. Hãy đăng nhập.';
+
+  @override
+  String get authLoginErrWeak => 'Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự.';
+
+  @override
+  String get authLoginErrTooMany =>
+      'Thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.';
+
+  @override
+  String get authLoginErrDisabled => 'Tài khoản này đã bị khóa.';
+
+  @override
+  String get settingsAccountViaEmail => 'Đăng nhập bằng email';
 }

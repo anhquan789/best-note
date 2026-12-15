@@ -3639,5 +3639,21 @@
   "settingsCalViewMonth": "Month",
   "settingsCalViewWeek": "Week",
   "settingsCalViewDay": "Day",
-  "settingsCalViewList": "List"
+  "settingsCalViewList": "List",
+  "authLoginEmailLabel": "Email",
+  "authLoginPasswordLabel": "Password",
+  "authLoginSubmitIn": "Sign in",
+  "authLoginSubmitUp": "Create account",
+  "authLoginToggleToUp": "No account yet? Sign up",
+  "authLoginToggleToIn": "Already have an account? Sign in",
+  "authLoginForgot": "Forgot password?",
+  "authLoginResetSent": "If this email has an account, we sent a password reset message. Check your inbox.",
+  "authLoginErrEmail": "That email doesn't look right.",
+  "authLoginErrPasswordShort": "The password needs at least 6 characters.",
+  "authLoginErrWrong": "The email or password is incorrect.",
+  "authLoginErrEmailInUse": "This email already has an account. Sign in instead.",
+  "authLoginErrWeak": "That password is too weak. Use at least 6 characters.",
+  "authLoginErrTooMany": "Too many attempts. Wait a while and try again.",
+  "authLoginErrDisabled": "This account has been disabled.",
+  "settingsAccountViaEmail": "Signed in with email"
 }

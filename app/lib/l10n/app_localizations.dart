@@ -21475,6 +21475,102 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Danh sách'**
   String get settingsCalViewList;
+
+  /// No description provided for @authLoginEmailLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email'**
+  String get authLoginEmailLabel;
+
+  /// No description provided for @authLoginPasswordLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu'**
+  String get authLoginPasswordLabel;
+
+  /// No description provided for @authLoginSubmitIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập'**
+  String get authLoginSubmitIn;
+
+  /// No description provided for @authLoginSubmitUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo tài khoản'**
+  String get authLoginSubmitUp;
+
+  /// No description provided for @authLoginToggleToUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có tài khoản? Đăng ký'**
+  String get authLoginToggleToUp;
+
+  /// No description provided for @authLoginToggleToIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có tài khoản? Đăng nhập'**
+  String get authLoginToggleToIn;
+
+  /// No description provided for @authLoginForgot.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quên mật khẩu?'**
+  String get authLoginForgot;
+
+  /// No description provided for @authLoginResetSent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu email này có tài khoản, chúng tôi đã gửi thư đặt lại mật khẩu. Hãy kiểm tra hộp thư.'**
+  String get authLoginResetSent;
+
+  /// No description provided for @authLoginErrEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email chưa đúng định dạng.'**
+  String get authLoginErrEmail;
+
+  /// No description provided for @authLoginErrPasswordShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu cần ít nhất 6 ký tự.'**
+  String get authLoginErrPasswordShort;
+
+  /// No description provided for @authLoginErrWrong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email hoặc mật khẩu chưa đúng.'**
+  String get authLoginErrWrong;
+
+  /// No description provided for @authLoginErrEmailInUse.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email này đã có tài khoản. Hãy đăng nhập.'**
+  String get authLoginErrEmailInUse;
+
+  /// No description provided for @authLoginErrWeak.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu quá yếu. Hãy dùng ít nhất 6 ký tự.'**
+  String get authLoginErrWeak;
+
+  /// No description provided for @authLoginErrTooMany.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử quá nhiều lần. Hãy đợi một lúc rồi thử lại.'**
+  String get authLoginErrTooMany;
+
+  /// No description provided for @authLoginErrDisabled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này đã bị khóa.'**
+  String get authLoginErrDisabled;
+
+  /// No description provided for @settingsAccountViaEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập bằng email'**
+  String get settingsAccountViaEmail;
 }
 
 class _AppLocalizationsDelegate

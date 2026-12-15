@@ -7,10 +7,20 @@ import '../../core/state/app_state.dart' show CurrentRoleNotifier;
 import '../fake/fake_auth_repository.dart';
 import '../local/local_auth_repository.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
+import '../firebase/firebase_auth_gateway.dart';
+import '../firebase/firebase_auth_repository.dart';
+import '../firebase/plugin_firebase_auth_gateway.dart';
 import '../repositories/auth_repository.dart';
 
-/// Bản release phải nối Firebase Auth thật (M1); chỉ debug/test/flavor dev dùng bản giả.
+/// Firebase đã khởi tạo thành công và flavor có project (dev/staging); `bootstrap` ghi đè bằng kết quả `initFirebase`. Prod và khi khởi tạo lỗi: false.
+final firebaseReadyProvider = Provider<bool>((_) => false);
+
+/// Cổng tới Firebase Auth; chỉ được dựng khi [firebaseReadyProvider] true. Test ghi đè bằng cổng giả.
+final firebaseAuthGatewayProvider = Provider<FirebaseAuthGateway>((_) => PluginFirebaseAuthGateway());
+
+/// Đăng nhập: Firebase Auth khi Firebase đã khởi tạo (dev/staging), ngược lại release dùng phiên cục bộ và debug/test dùng bản giả.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
+  if (ref.watch(firebaseReadyProvider)) return FirebaseAuthRepository(ref.watch(firebaseAuthGatewayProvider));
   // Release chưa nối Firebase Auth: phiên cục bộ một người dùng (R0), không dùng bản giả mạo danh.
   if (ref.watch(releaseModeProvider)) return LocalAuthRepository(prefs: ref.watch(sharedPreferencesProvider));
   return FakeAuthRepository();
@@ -19,12 +29,25 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 /// Đang dùng phiên cục bộ (chưa nối đăng nhập đám mây): màn đăng nhập chỉ cho "Dùng trên máy này", không giả vờ có Google/Apple.
 final localAuthModeProvider = Provider<bool>((ref) => ref.watch(authRepositoryProvider) is LocalAuthRepository);
 
-/// Vai trò ở bản chưa có đăng nhập đám mây: người dùng duy nhất của máy là Chủ sở hữu dữ liệu cục bộ của mình (nếu để mặc định
-/// "chỉ xem" thì sau khi tạo không gian vẫn không tạo/sửa được gì). Có đăng nhập thật thì vai trò phải đọc từ thành viên (M1) nên giữ mặc định.
+/// Vai trò khi người dùng duy nhất của máy ([soleUserModeProvider]) là Chủ sở hữu dữ liệu trên máy của mình (nếu để mặc định "chỉ xem" thì
+/// sau khi tạo không gian vẫn không tạo/sửa được gì). Khi có thành viên thật (R3) vai trò phải đọc từ `members/{uid}`.
 class LocalModeRoleNotifier extends CurrentRoleNotifier {
   @override
-  WorkspaceRole build() => ref.watch(localAuthModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
+  WorkspaceRole build() => ref.watch(soleUserModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
 }
+
+/// Đăng nhập bằng email/mật khẩu, null khi không dùng Firebase.
+final emailAuthProvider = Provider<EmailPasswordAuth?>((ref) {
+  final r = ref.watch(authRepositoryProvider);
+  return r is EmailPasswordAuth ? r as EmailPasswordAuth : null;
+});
+
+/// Người dùng duy nhất của máy: phiên cục bộ hoặc Firebase (chưa có thành viên thật `members/{uid}`; R3 mới có nhiều người). Họ là Chủ sở hữu
+/// dữ liệu trên máy của mình. Bản giả (debug/test) thì không.
+final soleUserModeProvider = Provider<bool>((ref) {
+  final r = ref.watch(authRepositoryProvider);
+  return r is LocalAuthRepository || r is FirebaseAuthRepository;
+});
 
 /// Trạng thái giao diện của luồng đăng nhập: đang chờ ([busy]) hoặc lỗi gần nhất ([error]; null kể cả khi người dùng tự hủy).
 class AuthUiState {
@@ -59,6 +82,28 @@ class AuthController extends Notifier<AuthUiState> {
 
   /// Đăng nhập lại bằng nhà cung cấp trước đó (màn phiên hết hạn).
   Future<bool> reauthenticate() => _run(() => ref.read(authRepositoryProvider).reauthenticate());
+
+  EmailPasswordAuth _email() => ref.read(emailAuthProvider) ?? (throw const AuthException(AuthErrorCode.unknown));
+
+  Future<bool> signInWithEmail(String email, String password) => _run(() async => _email().signInWithEmail(email, password));
+
+  Future<bool> signUpWithEmail(String email, String password) => _run(() async => _email().signUpWithEmail(email, password));
+
+  /// Gửi thư đặt lại mật khẩu. Không đổi phiên; lỗi để lại trong [AuthUiState.error].
+  Future<bool> sendPasswordReset(String email) async {
+    state = const AuthUiState(busy: true);
+    try {
+      await _email().sendPasswordReset(email);
+      if (ref.mounted) state = const AuthUiState();
+      return true;
+    } on AuthException catch (e) {
+      if (ref.mounted) state = AuthUiState(error: e.code);
+      return false;
+    } catch (_) {
+      if (ref.mounted) state = const AuthUiState(error: AuthErrorCode.unknown);
+      return false;
+    }
+  }
 
   Future<bool> _run(Future<AuthUser> Function() op) => _inFlight ??= _attempt(op).whenComplete(() => _inFlight = null);
 

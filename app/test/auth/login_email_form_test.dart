@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
@@ -139,8 +141,11 @@ void main() {
     final g = FakeFirebaseAuthGateway()..addAccount('lan@example.com', 'secret1');
     await pump(tester, gw: g);
     await fill(tester, 'lan@example.com', 'secret1');
+    g.gate = Completer<void>();
     await tester.tap(k('login-submit'));
     await tester.tap(k('login-submit'));
+    await tester.pump(const Duration(milliseconds: 100));
+    g.gate!.complete();
     await tester.pump(const Duration(milliseconds: 400));
     expect(g.calls, ['signIn']);
   });

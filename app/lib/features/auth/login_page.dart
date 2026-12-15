@@ -7,13 +7,7 @@ import '../../data/providers/auth_providers.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../core/theme/tokens.dart';
 import 'widgets/auth_widgets.dart';
-
-String _message(BuildContext context, AuthErrorCode code) => switch (code) {
-      AuthErrorCode.network => context.l10n.authLoginErrNetwork,
-      AuthErrorCode.accountDeleted => context.l10n.authLoginErrDeleted,
-      AuthErrorCode.sessionExpired => context.l10n.authLoginErrExpired,
-      AuthErrorCode.cancelled || AuthErrorCode.unknown => context.l10n.authLoginErrUnknown,
-    };
+import 'widgets/email_auth_form.dart';
 
 /// SCR-AUTH-LOGIN — Google/Apple qua [AuthController] (bản giả ở dev; Firebase Auth thật ở M1). Hủy không báo lỗi; lỗi mạng và lỗi lạ có thông báo.
 class LoginPage extends ConsumerWidget {
@@ -34,7 +28,7 @@ class LoginPage extends ConsumerWidget {
       if (code != null) {
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(_message(context, code))));
+          ..showSnackBar(SnackBar(content: Text(authErrorMessage(context, code))));
       }
     }
     Widget link(String s, String tab) => GestureDetector(
@@ -61,6 +55,8 @@ class LoginPage extends ConsumerWidget {
                 KeyedSubtree(key: const Key('login-local'), child: PillButton(label: context.l10n.authLoginLocalButton, leading: 'user', onTap: () => signIn(AuthProviderKind.local))),
                 const SizedBox(height: AppTokens.s3),
                 KeyedSubtree(key: const Key('login-local-note'), child: Text(context.l10n.authLoginLocalNote, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
+              ] else if (ref.watch(emailAuthProvider) != null) ...[
+                EmailAuthForm(onDone: () => context.go('/consent')),
               ] else ...[
                 ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
                 const SizedBox(height: AppTokens.s3),
