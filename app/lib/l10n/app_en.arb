@@ -3632,5 +3632,12 @@
   "errExportWriteFailed": "Couldn't create the file to share. Check free storage and try again.",
   "wsDefaultName": "My workspace",
   "authChooseLocalUser": "This device's user",
-  "authProfileEmailLocal": "Your data stays on this device and isn't linked to any account."
+  "authProfileEmailLocal": "Your data stays on this device and isn't linked to any account.",
+  "settingsCalOpenWith": "When you open the calendar",
+  "settingsCalView": "Default view",
+  "settingsCalViewHint": "The calendar opens like this the first time each time you open the app; you can still switch inside it.",
+  "settingsCalViewMonth": "Month",
+  "settingsCalViewWeek": "Week",
+  "settingsCalViewDay": "Day",
+  "settingsCalViewList": "List"
 }

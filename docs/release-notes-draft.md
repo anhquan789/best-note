@@ -129,6 +129,7 @@
 
 ## Trợ năng và hiệu năng
 
+- (đang chọn "Tuần"). _(nguồn: docs/features/calendar-default-view)_
 - Danh sách bình luận chỉ có ba chip "Đang mở / Đã xử lý / Tất cả" không số, và thẻ luồng chỉ có tên, nội dung, "N trả lời". _(nguồn: docs/features/comments-filters-counts)_
 - Bình luận neo theo đoạn nhưng trong trình soạn thảo không thấy đoạn nào đang có bình luận, và lối vào bình luận chỉ nằm trong nhóm nút tắt. _(nguồn: docs/features/editor-comment-underline)_
 - Khối ~12 nút tắt ở đầu màn soạn ghi chú chiếm khoảng 40% chiều cao màn trước khi tới nội dung. _(nguồn: docs/features/editor-header-compact)_

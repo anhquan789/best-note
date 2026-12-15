@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3554 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3186; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3561 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3193; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3554 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3186)
+## Còn lại (3193)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3580,3 +3580,10 @@ Tổng: 3554 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `wsDefaultName` | ws | (nhóm: ws) | Không gian của tôi | My workspace | マイワークスペース |  |  |
 | `authChooseLocalUser` | auth | (nhóm: auth) | Người dùng trên máy này | This device's user | この端末のユーザー |  |  |
 | `authProfileEmailLocal` | auth | (nhóm: auth) | Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào. | Your data stays on this device and isn't linked to any account. | データはこの端末にあり、どのアカウントにも紐付いていません。 |  |  |
+| `settingsCalOpenWith` | settings | (nhóm: settings) | Khi mở lịch | When you open the calendar | カレンダーを開いたとき |  |  |
+| `settingsCalView` | settings | (nhóm: settings) | Kiểu xem mặc định | Default view | 既定のビュー |  |  |
+| `settingsCalViewHint` | settings | (nhóm: settings) | Lịch mở ở kiểu này lần đầu mỗi lần vào app; vẫn đổi nhanh được trong lịch. | The calendar opens like this the first time each time you open the app; you can still switch inside it. | アプリを開くたびに、最初はこの表示でカレンダーが開きます。中でいつでも切り替えられます。 |  |  |
+| `settingsCalViewMonth` | settings | (nhóm: settings) | Tháng | Month | 月 |  |  |
+| `settingsCalViewWeek` | settings | (nhóm: settings) | Tuần | Week | 週 |  |  |
+| `settingsCalViewDay` | settings | (nhóm: settings) | Ngày | Day | 日 |  |  |
+| `settingsCalViewList` | settings | (nhóm: settings) | Danh sách | List | リスト |  |  |

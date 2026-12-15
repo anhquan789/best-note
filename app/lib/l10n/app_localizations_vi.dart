@@ -11937,4 +11937,26 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authProfileEmailLocal =>
       'Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào.';
+
+  @override
+  String get settingsCalOpenWith => 'Khi mở lịch';
+
+  @override
+  String get settingsCalView => 'Kiểu xem mặc định';
+
+  @override
+  String get settingsCalViewHint =>
+      'Lịch mở ở kiểu này lần đầu mỗi lần vào app; vẫn đổi nhanh được trong lịch.';
+
+  @override
+  String get settingsCalViewMonth => 'Tháng';
+
+  @override
+  String get settingsCalViewWeek => 'Tuần';
+
+  @override
+  String get settingsCalViewDay => 'Ngày';
+
+  @override
+  String get settingsCalViewList => 'Danh sách';
 }

@@ -21433,6 +21433,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào.'**
   String get authProfileEmailLocal;
+
+  /// No description provided for @settingsCalOpenWith.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi mở lịch'**
+  String get settingsCalOpenWith;
+
+  /// No description provided for @settingsCalView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểu xem mặc định'**
+  String get settingsCalView;
+
+  /// No description provided for @settingsCalViewHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch mở ở kiểu này lần đầu mỗi lần vào app; vẫn đổi nhanh được trong lịch.'**
+  String get settingsCalViewHint;
+
+  /// No description provided for @settingsCalViewMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng'**
+  String get settingsCalViewMonth;
+
+  /// No description provided for @settingsCalViewWeek.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tuần'**
+  String get settingsCalViewWeek;
+
+  /// No description provided for @settingsCalViewDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày'**
+  String get settingsCalViewDay;
+
+  /// No description provided for @settingsCalViewList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách'**
+  String get settingsCalViewList;
 }
 
 class _AppLocalizationsDelegate

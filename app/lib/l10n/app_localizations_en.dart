@@ -12376,4 +12376,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authProfileEmailLocal =>
       'Your data stays on this device and isn\'t linked to any account.';
+
+  @override
+  String get settingsCalOpenWith => 'When you open the calendar';
+
+  @override
+  String get settingsCalView => 'Default view';
+
+  @override
+  String get settingsCalViewHint =>
+      'The calendar opens like this the first time each time you open the app; you can still switch inside it.';
+
+  @override
+  String get settingsCalViewMonth => 'Month';
+
+  @override
+  String get settingsCalViewWeek => 'Week';
+
+  @override
+  String get settingsCalViewDay => 'Day';
+
+  @override
+  String get settingsCalViewList => 'List';
 }
