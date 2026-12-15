@@ -21415,6 +21415,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{count} chưa đọc ở không gian khác'**
   String unreadElsewhereLabel(int count);
+
+  /// No description provided for @errExportWriteFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại.'**
+  String get errExportWriteFailed;
 }
 
 class _AppLocalizationsDelegate

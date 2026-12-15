@@ -10,6 +10,8 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/export/note_export.dart';
+import '../../data/export/note_file_sink.dart' show ExportFileException;
+import '../../l10n/error_l10n.dart';
 import '../../data/export/workspace_archive.dart';
 import '../../data/providers/export_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
@@ -66,8 +68,14 @@ class _ExportPageState extends ConsumerState<ExportPage> {
   Future<void> _share() async {
     final sink = ref.read(noteFileSinkProvider);
     if (sink == null) return setState(() => _msg = context.l10n.settingsPrefsExportUnavailable);
-    final ok = await sink.share(_file!);
-    if (mounted) setState(() => _msg = ok ? context.l10n.settingsPrefsExportShared : context.l10n.settingsPrefsExportNotShared);
+    final l = context.l10n;
+    String msg;
+    try {
+      msg = await sink.share(_file!) ? l.settingsPrefsExportShared : l.settingsPrefsExportNotShared;
+    } on ExportFileException catch (e) {
+      msg = l.errMsg(e.message);
+    }
+    if (mounted) setState(() => _msg = msg);
   }
 
   @override

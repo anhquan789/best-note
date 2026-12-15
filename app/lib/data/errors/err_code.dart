@@ -75,6 +75,7 @@ enum ErrCode {
   conflictNoLonger,
   serverUnreachable,
   featureUnavailable,
+  exportWriteFailed,
   notRejectedAnymore,
   calendarLoadFail,
   noPermViewCalendar,

@@ -124,6 +124,7 @@ extension ErrorL10n on AppLocalizations {
         ErrCode.conflictNoLonger => errConflictNoLonger,
         ErrCode.serverUnreachable => errServerUnreachable,
         ErrCode.featureUnavailable => errFeatureUnavailable,
+        ErrCode.exportWriteFailed => errExportWriteFailed,
         ErrCode.notRejectedAnymore => errNotRejectedAnymore,
         ErrCode.calendarLoadFail => errCalendarLoadFail,
         ErrCode.noPermViewCalendar => errNoPermViewCalendar,
