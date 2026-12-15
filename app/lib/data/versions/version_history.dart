@@ -107,3 +107,43 @@ List<ScrubPoint> scrubPoints(List<DocVersion> history, {required String tz}) {
   }
   return out;
 }
+
+/// Các phiên bản của một ngày (giờ người xem), mới nhất trước.
+class VersionDay {
+  const VersionDay(this.day, this.versions);
+  final DateTime day;
+  final List<DocVersion> versions;
+}
+
+/// Nhóm lịch sử theo ngày của người xem ([tz]): ngày mới trước, trong ngày bản mới trước. Không sửa [history] gốc.
+List<VersionDay> groupVersionsByDay(List<DocVersion> history, {required String tz}) {
+  final out = <VersionDay>[];
+  for (final v in newestFirst(history)) {
+    final w = wallTime(v.createdAt, tz);
+    final d = DateTime(w.year, w.month, w.day);
+    if (out.isNotEmpty && out.last.day == d) {
+      out.last.versions.add(v);
+    } else {
+      out.add(VersionDay(d, [v]));
+    }
+  }
+  return out;
+}
+
+/// Số khối thêm và xóa của mỗi phiên bản so với bản liền trước theo thời gian (bản đầu: số khối là phần thêm). Khóa là id phiên bản.
+Map<String, ({int added, int removed})> versionDeltas(List<DocVersion> history) {
+  final asc = [...history]..sort(_byTime);
+  final out = <String, ({int added, int removed})>{};
+  for (var i = 0; i < asc.length; i++) {
+    if (i == 0) {
+      out[asc[i].id] = (added: asc[i].doc.blocks.length, removed: 0);
+    } else {
+      final d = diffDocuments(asc[i - 1].doc, asc[i].doc);
+      out[asc[i].id] = (added: d.added, removed: d.removed);
+    }
+  }
+  return out;
+}
+
+/// Chỉ các phiên bản đã đặt tên, giữ thứ tự.
+List<DocVersion> namedOnly(List<DocVersion> history) => [for (final v in history) if (v.name != null) v];

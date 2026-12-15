@@ -17529,6 +17529,48 @@ abstract class AppLocalizations {
   /// **'So sánh'**
   String get edVerCompareChip;
 
+  /// No description provided for @edVerInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên bản được lưu tự động theo mốc thời gian, ghi tên những người đã sửa. Chạm một bản để xem.'**
+  String get edVerInfo;
+
+  /// No description provided for @edVerFilterAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get edVerFilterAll;
+
+  /// No description provided for @edVerFilterNamed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản đặt tên'**
+  String get edVerFilterNamed;
+
+  /// No description provided for @edVerNamedEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bản nào được đặt tên. Mở một bản rồi chạm “Đặt tên”.'**
+  String get edVerNamedEmpty;
+
+  /// No description provided for @edVerMenuOptions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tùy chọn phiên bản'**
+  String get edVerMenuOptions;
+
+  /// No description provided for @edVerMenuView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem phiên bản này'**
+  String get edVerMenuView;
+
+  /// No description provided for @edVerMenuCompare.
+  ///
+  /// In vi, this message translates to:
+  /// **'So sánh với bản hiện tại'**
+  String get edVerMenuCompare;
+
   /// No description provided for @edVerScrubChip.
   ///
   /// In vi, this message translates to:
