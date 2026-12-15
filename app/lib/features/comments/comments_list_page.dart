@@ -7,6 +7,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/sheet_parts.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
@@ -34,6 +35,9 @@ class CommentsListPage extends ConsumerStatefulWidget {
 
 class _CommentsListPageState extends ConsumerState<CommentsListPage> {
   bool? _resolved = false; // false = đang mở (mặc định), true = đã xử lý, null = tất cả
+  CommentScope _scope = CommentScope.all;
+
+  void _toggleScope(CommentScope s) => setState(() => _scope = _scope == s ? CommentScope.all : s);
 
   void _back() => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}');
 
@@ -72,14 +76,23 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
     if (state != null) {
       body = state;
     } else {
-      final groups = groupThreads(threads.value!, doc.value!.blocks, resolved: _resolved);
+      final counts = countThreads(threads.value!);
+      final meName = members[me]?.name ?? '';
+      final scoped = filterByScope(threads.value!, doc.value!.blocks, _scope, meId: me, meName: meName);
+      final groups = groupThreads(scoped, doc.value!.blocks, resolved: _resolved);
       body = ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
         children: [
           Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-            _Filter(key: const Key('cmt-filter-open'), label: context.l10n.commentsFilterOpen, on: _resolved == false, onTap: () => setState(() => _resolved = false)),
-            _Filter(key: const Key('cmt-filter-resolved'), label: context.l10n.commentsFilterResolved, on: _resolved == true, onTap: () => setState(() => _resolved = true)),
+            _Filter(key: const Key('cmt-filter-open'), label: context.l10n.commentsCountOpen(counts.open), on: _resolved == false, onTap: () => setState(() => _resolved = false)),
+            _Filter(key: const Key('cmt-filter-resolved'), label: context.l10n.commentsCountResolved(counts.resolved), on: _resolved == true, onTap: () => setState(() => _resolved = true)),
             _Filter(key: const Key('cmt-filter-all'), label: context.l10n.commentsFilterAll, on: _resolved == null, onTap: () => setState(() => _resolved = null)),
+          ]),
+          const SizedBox(height: AppTokens.s2),
+          Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+            _Filter(key: const Key('cmt-scope-mine'), label: context.l10n.commentsFilterMine, on: _scope == CommentScope.mine, onTap: () => _toggleScope(CommentScope.mine)),
+            _Filter(key: const Key('cmt-scope-mention'), label: context.l10n.commentsFilterMentions, on: _scope == CommentScope.mentionsMe, onTap: () => _toggleScope(CommentScope.mentionsMe)),
+            _Filter(key: const Key('cmt-scope-orphan'), label: context.l10n.commentsFilterOrphan, on: _scope == CommentScope.orphan, onTap: () => _toggleScope(CommentScope.orphan)),
           ]),
           const SizedBox(height: AppTokens.s3),
           if (groups.total == 0)
@@ -88,13 +101,13 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
               child: Column(children: [
                 AppIcon('note', size: AppTokens.s10, color: t.ink3),
                 const SizedBox(height: AppTokens.s2),
-                Text(_resolved == true ? context.l10n.commentsEmptyResolved : context.l10n.commentsEmptyTitle, key: const Key('cmt-empty'), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
-                if (_resolved != true) Text(context.l10n.commentsEmptyText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+                Text(_scope != CommentScope.all ? context.l10n.commentsEmptyScope : (_resolved == true ? context.l10n.commentsEmptyResolved : context.l10n.commentsEmptyTitle), key: Key(_scope != CommentScope.all ? 'cmt-empty-scope' : 'cmt-empty'), style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
+                if (_resolved != true && _scope == CommentScope.all) Text(context.l10n.commentsEmptyText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
               ]),
             ),
           for (final g in groups.blocks) ...[
             Padding(key: Key('cmt-block-${g.block.id}'), padding: const EdgeInsets.only(bottom: AppTokens.s2), child: QuoteCard(text: quoteOf(g.block))),
-            for (final th in g.threads) _ThreadCard(thread: th, members: members, me: me, now: now, tz: tz, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
+            for (final th in g.threads) _ThreadCard(thread: th, members: members, me: me, now: now, tz: tz, orphan: false, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
             const SizedBox(height: AppTokens.s3),
           ],
           if (groups.orphans.isNotEmpty) ...[
@@ -103,8 +116,8 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
             Text(context.l10n.commentsOrphansHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
             const SizedBox(height: AppTokens.s2),
             for (final th in groups.orphans) ...[
-              QuoteCard(text: th.quote, orphan: true),
-              _ThreadCard(thread: th, members: members, me: me, now: now, tz: tz, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
+              QuoteCard(key: Key('cmt-quote-orphan-${th.id}'), text: th.quote, orphan: true),
+              _ThreadCard(thread: th, members: members, me: me, now: now, tz: tz, orphan: true, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
               const SizedBox(height: AppTokens.s3),
             ],
           ],
@@ -163,11 +176,12 @@ class _Filter extends StatelessWidget {
 }
 
 class _ThreadCard extends StatelessWidget {
-  const _ThreadCard({required this.thread, required this.members, required this.me, required this.now, required this.tz, required this.onTap});
+  const _ThreadCard({required this.thread, required this.members, required this.me, required this.now, required this.tz, required this.orphan, required this.onTap});
   final CommentThread thread;
   final Map<String, Member> members;
   final String me, tz;
   final DateTime now;
+  final bool orphan;
   final VoidCallback onTap;
 
   @override
@@ -178,7 +192,7 @@ class _ThreadCard extends StatelessWidget {
     final author = authorName(context.l10n, members, first.authorId, me);
     return Semantics(
       button: true,
-      label: '$author, ${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}',
+      label: '$author, ${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}${orphan ? ', ${context.l10n.commentsOrphanBadge}' : ''}',
       excludeSemantics: true,
       child: GestureDetector(
         key: Key('cmt-thread-${thread.id}'),
@@ -192,6 +206,14 @@ class _ThreadCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(author, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700))),
+              if (orphan)
+                Container(
+                  key: Key('cmt-orphan-badge-${thread.id}'),
+                  margin: const EdgeInsetsDirectional.only(end: AppTokens.s2),
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
+                  decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                  child: Text(context.l10n.commentsOrphanBadge, style: ts(t.danger, AppTokens.tXs, w: FontWeight.w700)),
+                ),
               if (thread.resolved)
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.sHalf),
@@ -204,10 +226,43 @@ class _ThreadCard extends StatelessWidget {
             const SizedBox(height: AppTokens.s1),
             Text(first.deleted ? context.l10n.commentsDeletedComment : first.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(first.deleted ? t.ink3 : t.ink, AppTokens.tBody, h: 1.4)),
             const SizedBox(height: AppTokens.s1),
-            Text(context.l10n.commentsRepliesText(replies < 0 ? 0 : replies), style: ts(t.ink3, AppTokens.tXs)),
+            Row(children: [
+              KeyedSubtree(key: Key('cmt-avatars-${thread.id}'), child: _AvatarStack(ids: threadParticipants(thread), members: members)),
+              const SizedBox(width: AppTokens.s2),
+              Expanded(child: Text(context.l10n.commentsMeta(commentCount(thread), context.l10n.noteTimeText(commentWhen(thread.comments.last.createdAt, now, tz))), key: Key('cmt-meta-${thread.id}'), style: ts(t.ink3, AppTokens.tXs))),
+            ]),
           ]),
         ),
       ),
+    );
+  }
+}
+
+/// Chồng avatar người tham gia luồng (tối đa 3, chồng lên nhau).
+class _AvatarStack extends StatelessWidget {
+  const _AvatarStack({required this.ids, required this.members});
+  final List<String> ids;
+  final Map<String, Member> members;
+
+  @override
+  Widget build(BuildContext context) {
+    final shown = ids.take(3).toList();
+    const size = AppTokens.d28;
+    final step = size - AppTokens.s2;
+    final overlaps = shown.skip(1).length; // số avatar chồng lên avatar đầu
+    return SizedBox(
+      width: size + step * overlaps,
+      height: size,
+      child: Stack(children: [
+        for (final (i, id) in shown.indexed)
+          Positioned(
+            left: step * i,
+            child: Container(
+              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: context.tokens.surface, width: AppTokens.d1p5)),
+              child: SheetAvatar(initial: members[id]?.initial ?? '?', colorIndex: members[id]?.colorIndex ?? 0, size: size - AppTokens.s1),
+            ),
+          ),
+      ]),
     );
   }
 }

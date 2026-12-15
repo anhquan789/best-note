@@ -3651,9 +3651,39 @@
   "commentsNoAccessTitle": "Không có quyền truy cập",
   "commentsNoAccessText": "Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị.",
   "commentsToNotes": "Về danh sách ghi chú",
-  "commentsFilterOpen": "Đang mở",
-  "commentsFilterResolved": "Đã xử lý",
   "commentsFilterAll": "Tất cả",
+  "commentsFilterMine": "Tôi đã viết",
+  "commentsFilterMentions": "@ Nhắc tôi",
+  "commentsFilterOrphan": "Mất neo",
+  "commentsCountOpen": "Đang mở · {n}",
+  "@commentsCountOpen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsCountResolved": "Đã xử lý · {n}",
+  "@commentsCountResolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsMeta": "{n} bình luận · {when}",
+  "@commentsMeta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsEmptyScope": "Không có luồng nào khớp bộ lọc này.",
+  "commentsOrphanBadge": "Mất neo",
   "commentsEmptyTitle": "Chưa có bình luận",
   "commentsEmptyText": "Thêm bình luận vào một đoạn để góp ý đúng chỗ.",
   "commentsEmptyResolved": "Chưa có bình luận nào đã xử lý.",

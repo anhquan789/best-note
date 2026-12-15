@@ -13377,23 +13377,59 @@ abstract class AppLocalizations {
   /// **'Về danh sách ghi chú'**
   String get commentsToNotes;
 
-  /// No description provided for @commentsFilterOpen.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đang mở'**
-  String get commentsFilterOpen;
-
-  /// No description provided for @commentsFilterResolved.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã xử lý'**
-  String get commentsFilterResolved;
-
   /// No description provided for @commentsFilterAll.
   ///
   /// In vi, this message translates to:
   /// **'Tất cả'**
   String get commentsFilterAll;
+
+  /// No description provided for @commentsFilterMine.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã viết'**
+  String get commentsFilterMine;
+
+  /// No description provided for @commentsFilterMentions.
+  ///
+  /// In vi, this message translates to:
+  /// **'@ Nhắc tôi'**
+  String get commentsFilterMentions;
+
+  /// No description provided for @commentsFilterOrphan.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mất neo'**
+  String get commentsFilterOrphan;
+
+  /// No description provided for @commentsCountOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang mở · {n}'**
+  String commentsCountOpen(int n);
+
+  /// No description provided for @commentsCountResolved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xử lý · {n}'**
+  String commentsCountResolved(int n);
+
+  /// No description provided for @commentsMeta.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} bình luận · {when}'**
+  String commentsMeta(int n, String when);
+
+  /// No description provided for @commentsEmptyScope.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có luồng nào khớp bộ lọc này.'**
+  String get commentsEmptyScope;
+
+  /// No description provided for @commentsOrphanBadge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mất neo'**
+  String get commentsOrphanBadge;
 
   /// No description provided for @commentsEmptyTitle.
   ///

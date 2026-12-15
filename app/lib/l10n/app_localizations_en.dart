@@ -7646,13 +7646,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commentsToNotes => 'Back to notes';
 
   @override
-  String get commentsFilterOpen => 'Open';
-
-  @override
-  String get commentsFilterResolved => 'Resolved';
-
-  @override
   String get commentsFilterAll => 'All';
+
+  @override
+  String get commentsFilterMine => 'Written by me';
+
+  @override
+  String get commentsFilterMentions => '@ Mentions me';
+
+  @override
+  String get commentsFilterOrphan => 'Orphaned';
+
+  @override
+  String commentsCountOpen(int n) {
+    return 'Open · $n';
+  }
+
+  @override
+  String commentsCountResolved(int n) {
+    return 'Resolved · $n';
+  }
+
+  @override
+  String commentsMeta(int n, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n comments',
+      one: '1 comment',
+    );
+    return '$_temp0 · $when';
+  }
+
+  @override
+  String get commentsEmptyScope => 'No threads match this filter.';
+
+  @override
+  String get commentsOrphanBadge => 'Orphaned';
 
   @override
   String get commentsEmptyTitle => 'No comments yet';

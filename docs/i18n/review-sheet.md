@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3543 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3178; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3549 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3181; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3543 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (312)
+## Chuỗi có tham số hoặc số nhiều (315)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -259,6 +259,9 @@ Tổng: 3543 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `featureOffTitle` | feature | (nhóm: feature) | {name} tạm thời tắt | {name} is temporarily off | {name}は一時的にオフです | {name} |  |
 | `logoutUnsynced` | logout | (nhóm: logout) | {n} thay đổi chưa đồng bộ | {n, plural, =1{1 unsynced change} other{{n} unsynced changes}} | 未同期の変更が{n}件 | {n} |  |
 | `logoutDiscard` | logout | (nhóm: logout) | Đăng xuất, bỏ {n} thay đổi | Sign out, discard {n, plural, =1{1 change} other{{n} changes}} | サインアウトして{n}件の変更を破棄 | {n} |  |
+| `commentsCountOpen` | comments | (nhóm: comments) | Đang mở · {n} | Open · {n} | 未解決 · {n} | {n} |  |
+| `commentsCountResolved` | comments | (nhóm: comments) | Đã xử lý · {n} | Resolved · {n} | 解決済み · {n} | {n} |  |
+| `commentsMeta` | comments | (nhóm: comments) | {n} bình luận · {when} | {n, plural, =1{1 comment} other{{n} comments}} · {when} | コメント{n}件 · {when} | {n}, {when} |  |
 | `commentsReplies` | comments | (nhóm: comments) | {n} trả lời | {n, plural, =1{1 reply} other{{n} replies}} | 返信{n}件 | {n} |  |
 | `commentsResolvedBy` | comments | (nhóm: comments) | Đã xử lý bởi {name} | Resolved by {name} | {name}が解決しました | {name} |  |
 | `attachmentCount` | attachment | (nhóm: attachment) | {n} tệp · {size} | {n, plural, =1{1 file} other{{n} files}} · {size} | {n}件のファイル · {size} | {n}, {size} |  |
@@ -387,7 +390,7 @@ Tổng: 3543 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3178)
+## Còn lại (3181)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2417,9 +2420,12 @@ Tổng: 3543 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `commentsNoAccessTitle` | comments | (nhóm: comments) | Không có quyền truy cập | No access | アクセス権がありません |  |  |
 | `commentsNoAccessText` | comments | (nhóm: comments) | Bạn không có quyền xem ghi chú này nên bình luận không được hiển thị. | You don't have permission to view this note, so its comments aren't shown. | このノートを閲覧する権限がないため、コメントは表示されません。 |  |  |
 | `commentsToNotes` | comments | (nhóm: comments) | Về danh sách ghi chú | Back to notes | ノート一覧に戻る |  |  |
-| `commentsFilterOpen` | comments | (nhóm: comments) | Đang mở | Open | 未解決 |  |  |
-| `commentsFilterResolved` | comments | (nhóm: comments) | Đã xử lý | Resolved | 解決済み |  |  |
 | `commentsFilterAll` | comments | (nhóm: comments) | Tất cả | All | すべて |  |  |
+| `commentsFilterMine` | comments | (nhóm: comments) | Tôi đã viết | Written by me | 自分が書いた |  |  |
+| `commentsFilterMentions` | comments | (nhóm: comments) | @ Nhắc tôi | @ Mentions me | @ 自分宛て |  |  |
+| `commentsFilterOrphan` | comments | (nhóm: comments) | Mất neo | Orphaned | アンカー切れ |  |  |
+| `commentsEmptyScope` | comments | (nhóm: comments) | Không có luồng nào khớp bộ lọc này. | No threads match this filter. | このフィルターに一致するスレッドはありません。 |  |  |
+| `commentsOrphanBadge` | comments | (nhóm: comments) | Mất neo | Orphaned | アンカー切れ |  |  |
 | `commentsEmptyTitle` | comments | (nhóm: comments) | Chưa có bình luận | No comments yet | コメントはまだありません |  |  |
 | `commentsEmptyText` | comments | (nhóm: comments) | Thêm bình luận vào một đoạn để góp ý đúng chỗ. | Add a comment to a paragraph to give feedback right where it matters. | 段落にコメントを追加して、該当箇所に直接意見を伝えましょう。 |  |  |
 | `commentsEmptyResolved` | comments | (nhóm: comments) | Chưa có bình luận nào đã xử lý. | No resolved comments yet. | 解決済みのコメントはまだありません。 |  |  |
