@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3541 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3176; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3543 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3178; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -387,7 +387,7 @@ Tổng: 3541 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3176)
+## Còn lại (3178)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2473,6 +2473,8 @@ Tổng: 3541 chuỗi; pháp lý 53; có tham số/số nhiều 312; còn lại 3
 | `attachmentWaiting` | attachment | (nhóm: attachment) | Chờ mạng để tải lên | Waiting for a connection to upload | アップロードのためネットワーク接続を待機中 |  |  |
 | `attachmentFailed` | attachment | (nhóm: attachment) | Tải lên thất bại — ghi chú không bị ảnh hưởng | Upload failed — the note is not affected | アップロードに失敗しました — ノートには影響ありません |  |  |
 | `attachmentPickerUnavailable` | attachment | (nhóm: attachment) | Chọn tệp chưa khả dụng trên bản này. | Picking files isn't available in this version. | このバージョンではファイルの選択は利用できません。 |  |  |
+| `attachmentPermDenied` | attachment | (nhóm: attachment) | Chưa được phép truy cập tệp. Hãy cho phép trong Cài đặt của máy rồi thử lại. | File access isn't allowed yet. Allow it in your device Settings and try again. | ファイルへのアクセスが許可されていません。端末の設定で許可してからもう一度お試しください。 |  |  |
+| `imageCameraUnsupported` | image | (nhóm: image) | Chụp ảnh trực tiếp chưa có ở bản này. Hãy chọn ảnh từ thư viện. | Taking a photo isn't available in this version yet. Pick a photo from your library instead. | このバージョンではまだ写真を撮影できません。ライブラリから写真を選んでください。 |  |  |
 | `attachmentNoteFallback` | attachment | (nhóm: attachment) | Ghi chú | Note | ノート |  |  |
 | `imageTitle` | image | (nhóm: image) | Ảnh trong ghi chú | Images in the note | ノート内の画像 |  |  |
 | `imageLibrary` | image | (nhóm: image) | Thư viện | Library | ライブラリ |  |  |
