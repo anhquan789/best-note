@@ -19,6 +19,7 @@ import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
+import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
 import 'data/providers/error_providers.dart';
 import 'l10n/formats.dart';
@@ -29,7 +30,8 @@ Future<void> bootstrap(AppEnv env) async {
   CrashReporter reporter = LocalCrashReporter(log: ErrorLog(), now: DateTime.now);
   await runGuarded(reporter, () async {
     WidgetsFlutterBinding.ensureInitialized();
-    // TODO(M0): Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
+    // Firebase theo flavor; lỗi hoặc thiếu cấu hình (prod) thì app vẫn chạy ngoại tuyến.
+    await initFirebase(env, onError: (e, s) => reporter.record(ErrorSource.platform, e, s));
     // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
     final prefs = await SharedPreferences.getInstance();
     await initFormats();
