@@ -11,19 +11,59 @@ import 'settings_l10n.dart';
 
 /// SCR-SET-CALENDAR — phần "Sự kiện mới": thời lượng mặc định của sự kiện tạo nhanh. Chọn là áp dụng ngay.
 /// Phần "Hiển thị": công tắc hiện số tuần ISO ở lịch tháng.
-/// TODO: kiểu xem mặc định, lời nhắc mặc định (chờ nhắc nhở chạy ở release), giờ làm việc của prototype.
+/// Phần "Khi mở lịch": kiểu xem mặc định (Tháng/Tuần/Ngày/Danh sách).
+/// TODO: lời nhắc mặc định (chờ nhắc nhở chạy ở release), giờ làm việc của prototype.
 class CalendarSettingsPage extends ConsumerWidget {
   const CalendarSettingsPage({super.key});
+
+  static String _viewLabel(BuildContext context, CalendarViewKind k) => switch (k) {
+        CalendarViewKind.month => context.l10n.settingsCalViewMonth,
+        CalendarViewKind.week => context.l10n.settingsCalViewWeek,
+        CalendarViewKind.day => context.l10n.settingsCalViewDay,
+        CalendarViewKind.list => context.l10n.settingsCalViewList,
+      };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
+    final view = ref.watch(defaultCalendarViewProvider);
     final current = ref.watch(defaultEventDurationProvider);
     final weekNum = ref.watch(showWeekNumbersProvider);
     void toggleWeekNum() => ref.read(showWeekNumbersProvider.notifier).set(!weekNum);
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(title: context.l10n.settingsCalTitle, children: [
+        Padding(padding: const EdgeInsets.only(top: AppTokens.s2, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(context.l10n.settingsCalOpenWith, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
+        Text(context.l10n.settingsCalView, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+        const SizedBox(height: AppTokens.s1),
+        Text(context.l10n.settingsCalViewHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+        const SizedBox(height: AppTokens.s3),
+        Semantics(
+          container: true,
+          label: context.l10n.settingsCalView,
+          child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+            for (final k in CalendarViewKind.values)
+              Semantics(
+                button: true,
+                inMutuallyExclusiveGroup: true,
+                selected: view == k,
+                label: _viewLabel(context, k),
+                excludeSemantics: true,
+                child: GestureDetector(
+                  key: Key('cal-view-${k.name}'),
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () => ref.read(defaultCalendarViewProvider.notifier).set(k),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.d64),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                    decoration: BoxDecoration(color: view == k ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                    child: Center(widthFactor: 1, child: Text(_viewLabel(context, k), style: ts(view == k ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+        const SizedBox(height: AppTokens.s4),
         Padding(padding: const EdgeInsets.only(top: AppTokens.s2, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(context.l10n.settingsCalNewEvents, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
         Text(context.l10n.settingsCalDuration, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s1),

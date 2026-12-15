@@ -5968,5 +5968,12 @@
   "errExportWriteFailed": "Không tạo được tệp để chia sẻ. Hãy kiểm tra dung lượng trống rồi thử lại.",
   "wsDefaultName": "Không gian của tôi",
   "authChooseLocalUser": "Người dùng trên máy này",
-  "authProfileEmailLocal": "Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào."
+  "authProfileEmailLocal": "Dữ liệu nằm trên máy này, chưa gắn với tài khoản nào.",
+  "settingsCalOpenWith": "Khi mở lịch",
+  "settingsCalView": "Kiểu xem mặc định",
+  "settingsCalViewHint": "Lịch mở ở kiểu này lần đầu mỗi lần vào app; vẫn đổi nhanh được trong lịch.",
+  "settingsCalViewMonth": "Tháng",
+  "settingsCalViewWeek": "Tuần",
+  "settingsCalViewDay": "Ngày",
+  "settingsCalViewList": "Danh sách"
 }

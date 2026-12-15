@@ -46,7 +46,7 @@ class CalendarPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = _scenarios[scenario];
-    if (!kDebugMode || s == null) return _CalendarView(initialDay: initialDay);
+    if (!kDebugMode || s == null) return _CalendarView(initialDay: initialDay, openDefaultView: scenario.isEmpty && initialDay == null);
     return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _CalendarView(initialDay: initialDay));
   }
 }
@@ -54,8 +54,11 @@ class CalendarPage extends StatelessWidget {
 const _basePage = 1200;
 
 class _CalendarView extends ConsumerStatefulWidget {
-  const _CalendarView({this.initialDay});
+  const _CalendarView({this.initialDay, this.openDefaultView = false});
   final DateTime? initialDay;
+
+  /// Mở thẳng từ tab Lịch (không có ngày/kịch bản chỉ định): lần đầu mỗi lần vào app thì chuyển sang kiểu xem mặc định đã chọn.
+  final bool openDefaultView;
 
   @override
   ConsumerState<_CalendarView> createState() => _CalendarViewState();
@@ -74,6 +77,14 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     _month = firstOfMonth(_start);
     _selected = _start;
     _pages = PageController(initialPage: _basePage + (_start.year - _today.year) * 12 + _start.month - _today.month);
+    if (widget.openDefaultView) {
+      // Sau khung hình đầu (không đổi provider trong initState): lần đầu mỗi lần vào app thì chuyển sang kiểu xem mặc định.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !ref.read(calendarOpenedProvider.notifier).take()) return;
+        final kind = ref.read(defaultCalendarViewProvider);
+        if (kind != CalendarViewKind.month) context.go(kind.route);
+      });
+    }
   }
 
   @override
