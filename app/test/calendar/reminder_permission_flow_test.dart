@@ -141,7 +141,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     bool? result;
     await tester.pumpWidget(ProviderScope(
-      overrides: [allowFakeRemindersProvider.overrideWithValue(false)],
+      overrides: [allowFakeRemindersProvider.overrideWithValue(false), reminderSchedulerProvider.overrideWithValue(null), reminderPermissionServiceProvider.overrideWithValue(null)],
       child: MaterialApp(
         theme: buildTheme(Brightness.light),
         home: Scaffold(

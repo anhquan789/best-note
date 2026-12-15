@@ -90,7 +90,7 @@ Future<Harness> open(
       clockProvider.overrideWithValue(() => now ?? _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
-      if (remindersAvailable) reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(permission)) else allowFakeRemindersProvider.overrideWithValue(false),
+      if (remindersAvailable) reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(permission)) else ...[allowFakeRemindersProvider.overrideWithValue(false), reminderSchedulerProvider.overrideWithValue(null), reminderPermissionServiceProvider.overrideWithValue(null)],
     ],
     child: Builder(builder: (context) {
       container = ProviderScope.containerOf(context);

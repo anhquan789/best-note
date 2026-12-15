@@ -173,13 +173,13 @@ void main() {
     expect(magicStrokes(src), isEmpty);
   });
 
-  testWidgets('bản chưa có dịch vụ thông báo thật (release): thẻ quyền báo chưa khả dụng, không có nút bật', (tester) async {
+  testWidgets('chưa có dịch vụ thông báo nào được cấp: thẻ quyền báo chưa khả dụng, không có nút bật', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(prefs), allowFakeRemindersProvider.overrideWithValue(false)],
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs), allowFakeRemindersProvider.overrideWithValue(false), reminderSchedulerProvider.overrideWithValue(null), reminderPermissionServiceProvider.overrideWithValue(null)],
       child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: NotificationSettingsPage())),
     ));
     await tester.pumpAndSettle();
