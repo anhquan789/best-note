@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/utils/share_origin.dart';
 import 'package:best_note/data/export/local_note_file_sink.dart';
 import 'package:best_note/data/export/note_export.dart';
