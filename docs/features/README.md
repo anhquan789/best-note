@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 170 thư mục chức năng.
+Tổng: 171 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Tổng: 170 thư mục chức năng.
 | [app-lock](app-lock/README.md) | Khóa ứng dụng |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
 | [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
+| [calendar-default-view](calendar-default-view/README.md) | Kiểu xem mặc định của Lịch | WP-19 |  |
 | [calendar-editor-shortcuts](calendar-editor-shortcuts/README.md) | Q89: phím tắt màn Lịch (và phần soạn thảo) | WP-15/WP-08/WP-02 | `SCR-SET-SHORTCUTS`, `SCR-CAL-MONTH` |
 | [calendar-meeting-marks](calendar-meeting-marks/README.md) | Họp và ghi chú: dấu ghi chú trên lịch và bộ lọc | WP-10 | `SCR-MEET-MARKS` |
 | [calendar-settings](calendar-settings/README.md) | Cài đặt lịch (thời lượng mặc định) |  |  |
