@@ -249,8 +249,9 @@ class _AvatarStack extends StatelessWidget {
     final shown = ids.take(3).toList();
     const size = AppTokens.d28;
     final step = size - AppTokens.s2;
+    final overlaps = shown.skip(1).length; // số avatar chồng lên avatar đầu
     return SizedBox(
-      width: size + step * (shown.length - 1),
+      width: size + step * overlaps,
       height: size,
       child: Stack(children: [
         for (final (i, id) in shown.indexed)
