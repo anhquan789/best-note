@@ -168,7 +168,9 @@ void main() {
     // 5. Sự kiện có nhắc → đúng một thông báo được lên lịch ở hệ điều hành (qua đồng bộ tự động của app).
     c.read(routerProvider).go('/calendar');
     await settle(tester, 8);
-    final start = DateTime.now().toUtc().add(const Duration(days: 2));
+    final n = DateTime.now().toUtc();
+    // Cố định 12:00 giờ Việt Nam (05:00 UTC) của 2 ngày sau để không dính giờ yên lặng mặc định (22:00-07:00) theo giờ chạy test.
+    final start = DateTime.utc(n.year, n.month, n.day + 2, 5);
     await T(c.read(calendarProvider.future));
     final ev = (await T(c.read(calendarProvider.notifier).createTimed(title: 'Gặp khách', startUtc: start, endUtc: start.add(const Duration(hours: 1)), tz: 'Asia/Ho_Chi_Minh', reminders: const [10])))!;
     await settle(tester, 8);
@@ -230,7 +232,9 @@ void main() {
       ..signIn()
       ..consent()
       ..chooseWorkspace();
-    final start = DateTime.now().toUtc().add(const Duration(days: 2));
+    final n = DateTime.now().toUtc();
+    // Cố định 12:00 giờ Việt Nam (05:00 UTC) của 2 ngày sau để không dính giờ yên lặng mặc định (22:00-07:00) theo giờ chạy test.
+    final start = DateTime.utc(n.year, n.month, n.day + 2, 5);
     await tester.runAsync(() => c.read(calendarProvider.future));
     final ev = (await tester.runAsync(() => c.read(calendarProvider.notifier).createTimed(title: 'Gặp khách', startUtc: start, endUtc: start.add(const Duration(hours: 1)), tz: 'Asia/Ho_Chi_Minh')))!;
     c.read(routerProvider).go('/calendar/event/${ev.id}/edit');
