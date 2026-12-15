@@ -1,7 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/core/widgets/app_widgets.dart' show PillButton;
 import 'package:best_note/data/comments/comments.dart';
 import 'package:best_note/data/fake/fake_comments_repository.dart';
 import 'package:best_note/data/models/note_document.dart';
@@ -189,8 +188,8 @@ void main() {
     await pump(tester, start: '/notes/edit/n1/comments', seed: seed);
     expect(k('cmt-avatars-t1'), findsOneWidget);
     expect(find.descendant(of: k('cmt-avatars-t1'), matching: find.byType(Container)), findsWidgets);
-    expect(find.descendant(of: k('cmt-meta-t1'), matching: find.textContaining('2 bình luận')), findsOneWidget);
-    expect(find.descendant(of: k('cmt-meta-t2'), matching: find.textContaining('1 bình luận')), findsOneWidget);
+    expect(tester.widget<Text>(k('cmt-meta-t1')).data, startsWith('2 bình luận · '));
+    expect(tester.widget<Text>(k('cmt-meta-t2')).data, startsWith('1 bình luận · '));
     expect(k('cmt-orphan-badge-t4'), findsOneWidget);
     expect(k('cmt-orphan-badge-t1'), findsNothing);
   });

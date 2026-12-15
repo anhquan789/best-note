@@ -7127,13 +7127,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String get commentsToNotes => 'ノート一覧に戻る';
 
   @override
-  String get commentsFilterOpen => '未解決';
-
-  @override
-  String get commentsFilterResolved => '解決済み';
-
-  @override
   String get commentsFilterAll => 'すべて';
+
+  @override
+  String get commentsFilterMine => '自分が書いた';
+
+  @override
+  String get commentsFilterMentions => '@ 自分宛て';
+
+  @override
+  String get commentsFilterOrphan => 'アンカー切れ';
+
+  @override
+  String commentsCountOpen(int n) {
+    return '未解決 · $n';
+  }
+
+  @override
+  String commentsCountResolved(int n) {
+    return '解決済み · $n';
+  }
+
+  @override
+  String commentsMeta(int n, String when) {
+    return 'コメント$n件 · $when';
+  }
+
+  @override
+  String get commentsEmptyScope => 'このフィルターに一致するスレッドはありません。';
+
+  @override
+  String get commentsOrphanBadge => 'アンカー切れ';
 
   @override
   String get commentsEmptyTitle => 'コメントはまだありません';

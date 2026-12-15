@@ -28,7 +28,7 @@ class QuoteCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border(left: BorderSide(color: orphan ? t.warn : t.primary, width: AppTokens.strokeStrong * 2))),
-      child: Text(text.isEmpty ? context.l10n.commentsEmptyBlock : text, maxLines: 3, overflow: TextOverflow.ellipsis, style: ts(orphan ? t.ink3 : t.ink2, AppTokens.tSm, h: 1.45)),
+      child: Text(text.isEmpty ? context.l10n.commentsEmptyBlock : text, maxLines: 3, overflow: TextOverflow.ellipsis, style: ts(orphan ? t.ink3 : t.ink2, AppTokens.tSm, h: 1.45).copyWith(decoration: orphan ? TextDecoration.lineThrough : null)),
     );
   }
 }

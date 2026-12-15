@@ -2253,9 +2253,39 @@
   "commentsNoAccessTitle": "アクセス権がありません",
   "commentsNoAccessText": "このノートを閲覧する権限がないため、コメントは表示されません。",
   "commentsToNotes": "ノート一覧に戻る",
-  "commentsFilterOpen": "未解決",
-  "commentsFilterResolved": "解決済み",
   "commentsFilterAll": "すべて",
+  "commentsFilterMine": "自分が書いた",
+  "commentsFilterMentions": "@ 自分宛て",
+  "commentsFilterOrphan": "アンカー切れ",
+  "commentsCountOpen": "未解決 · {n}",
+  "@commentsCountOpen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsCountResolved": "解決済み · {n}",
+  "@commentsCountResolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsMeta": "コメント{n}件 · {when}",
+  "@commentsMeta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsEmptyScope": "このフィルターに一致するスレッドはありません。",
+  "commentsOrphanBadge": "アンカー切れ",
   "commentsEmptyTitle": "コメントはまだありません",
   "commentsEmptyText": "段落にコメントを追加して、該当箇所に直接意見を伝えましょう。",
   "commentsEmptyResolved": "解決済みのコメントはまだありません。",

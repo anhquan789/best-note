@@ -7414,13 +7414,37 @@ class AppLocalizationsVi extends AppLocalizations {
   String get commentsToNotes => 'Về danh sách ghi chú';
 
   @override
-  String get commentsFilterOpen => 'Đang mở';
-
-  @override
-  String get commentsFilterResolved => 'Đã xử lý';
-
-  @override
   String get commentsFilterAll => 'Tất cả';
+
+  @override
+  String get commentsFilterMine => 'Tôi đã viết';
+
+  @override
+  String get commentsFilterMentions => '@ Nhắc tôi';
+
+  @override
+  String get commentsFilterOrphan => 'Mất neo';
+
+  @override
+  String commentsCountOpen(int n) {
+    return 'Đang mở · $n';
+  }
+
+  @override
+  String commentsCountResolved(int n) {
+    return 'Đã xử lý · $n';
+  }
+
+  @override
+  String commentsMeta(int n, String when) {
+    return '$n bình luận · $when';
+  }
+
+  @override
+  String get commentsEmptyScope => 'Không có luồng nào khớp bộ lọc này.';
+
+  @override
+  String get commentsOrphanBadge => 'Mất neo';
 
   @override
   String get commentsEmptyTitle => 'Chưa có bình luận';

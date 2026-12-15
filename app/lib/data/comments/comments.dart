@@ -1,5 +1,6 @@
 // Bình luận neo đoạn (WP-07 lát 1). Logic thuần: mô hình, neo vào khối, bình luận mồ côi khi đoạn bị xóa, thao tác và quyền.
 import '../../core/models/workspace_role.dart';
+import '../../core/utils/text_fold.dart';
 import '../models/note_document.dart';
 
 const commentBodyMax = 2000;
@@ -148,3 +149,48 @@ bool canAddComment(WorkspaceRole r) => r != WorkspaceRole.viewer;
 bool canResolveThread(WorkspaceRole r) => r != WorkspaceRole.viewer;
 bool canEditComment(WorkspaceRole r, Comment c, String meId) => canAddComment(r) && !c.deleted && c.authorId == meId;
 bool canDeleteComment(WorkspaceRole r, Comment c, String meId) => canEditComment(r, c, meId);
+
+/// Bộ lọc phụ của danh sách bình luận, áp dụng cùng với trạng thái Đang mở/Đã xử lý.
+enum CommentScope { all, mine, mentionsMe, orphan }
+
+/// [body] có nhắc [memberName] không: `@` đứng đầu một từ, theo sau là MỘT từ của tên (bỏ dấu, không phân biệt hoa thường), kết thúc ở ranh giới từ.
+bool mentionsMember(String body, String memberName) {
+  final words = [for (final w in foldText(memberName).text.split(RegExp(r'\s+'))) if (w.isNotEmpty) w];
+  if (words.isEmpty) return false;
+  final folded = foldText(body).text;
+  for (final m in RegExp(r'(?:^|[^\p{L}\p{N}])@([\p{L}\p{N}]+)', unicode: true).allMatches(folded)) {
+    if (words.contains(m.group(1))) return true;
+  }
+  return false;
+}
+
+/// Số luồng đang mở và đã xử lý (bỏ luồng mà mọi bình luận đã xóa).
+({int open, int resolved}) countThreads(List<CommentThread> threads) {
+  var open = 0, resolved = 0;
+  for (final t in threads) {
+    if (t.isEmpty) continue;
+    if (t.resolved) {
+      resolved++;
+    } else {
+      open++;
+    }
+  }
+  return (open: open, resolved: resolved);
+}
+
+/// Lọc theo [scope] ("Tôi đã viết": có bình luận còn lại của mình; "Nhắc tôi": có bình luận của NGƯỜI KHÁC nhắc tên mình; "Mất neo": đoạn gốc đã xóa).
+List<CommentThread> filterByScope(List<CommentThread> threads, List<DocBlock> blocks, CommentScope scope, {required String meId, required String meName}) {
+  bool live(Comment c) => !c.deleted;
+  return switch (scope) {
+    CommentScope.all => threads,
+    CommentScope.mine => [for (final t in threads) if (t.comments.any((c) => live(c) && c.authorId == meId)) t],
+    CommentScope.mentionsMe => [for (final t in threads) if (t.comments.any((c) => live(c) && c.authorId != meId && mentionsMember(c.body, meName))) t],
+    CommentScope.orphan => [for (final t in threads) if (anchorOf(t, blocks) == AnchorState.orphan) t],
+  };
+}
+
+/// Người tham gia luồng theo thứ tự xuất hiện, không lặp, bỏ bình luận đã xóa.
+List<String> threadParticipants(CommentThread t) => {for (final c in t.comments) if (!c.deleted) c.authorId}.toList();
+
+/// Số bình luận còn lại của luồng (không tính bình luận đã xóa).
+int commentCount(CommentThread t) => t.comments.where((c) => !c.deleted).length;

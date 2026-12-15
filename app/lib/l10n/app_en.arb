@@ -2253,9 +2253,39 @@
   "commentsNoAccessTitle": "No access",
   "commentsNoAccessText": "You don't have permission to view this note, so its comments aren't shown.",
   "commentsToNotes": "Back to notes",
-  "commentsFilterOpen": "Open",
-  "commentsFilterResolved": "Resolved",
   "commentsFilterAll": "All",
+  "commentsFilterMine": "Written by me",
+  "commentsFilterMentions": "@ Mentions me",
+  "commentsFilterOrphan": "Orphaned",
+  "commentsCountOpen": "Open · {n}",
+  "@commentsCountOpen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsCountResolved": "Resolved · {n}",
+  "@commentsCountResolved": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "commentsMeta": "{n, plural, =1{1 comment} other{{n} comments}} · {when}",
+  "@commentsMeta": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "commentsEmptyScope": "No threads match this filter.",
+  "commentsOrphanBadge": "Orphaned",
   "commentsEmptyTitle": "No comments yet",
   "commentsEmptyText": "Add a comment to a paragraph to give feedback right where it matters.",
   "commentsEmptyResolved": "No resolved comments yet.",
