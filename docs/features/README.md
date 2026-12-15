@@ -49,6 +49,7 @@ Tổng: 171 thư mục chức năng.
 | [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
 | [export-file-sink](export-file-sink/README.md) | Xuất ghi chú ra tệp thật ở bản release |  |  |
 | [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
+| [firebase-emulator-rules](firebase-emulator-rules/README.md) | Nền Firebase: .firebaserc đúng project và chạy test Rules bằng Emulator |  |  |
 | [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
 | [font-size-ts-helper](font-size-ts-helper/README.md) | Q59: cỡ chữ cứng trong `ts(màu, cỡ)` thành token (WP-19 lát 7) |  |  |
 | [gcal-readonly](gcal-readonly/README.md) | Lịch Google chỉ đọc (WP-17) |  |  |
