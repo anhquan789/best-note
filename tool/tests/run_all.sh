@@ -24,6 +24,8 @@ echo "== release_notes_draft_fresh_test.py (bản nháp Có gì mới khớp doc
 python3 release_notes_draft_fresh_test.py || rc=1
 echo "== release_notes_draft_test.py"
 python3 release_notes_draft_test.py || rc=1
+echo "== firebase_config_test.py (.firebaserc trỏ teamnotes-dev, README chạy Rules bằng Emulator, không có tệp bí mật)"
+python3 firebase_config_test.py || rc=1
 echo "== dead_code_scan_test.py"
 python3 dead_code_scan_test.py || rc=1
 echo "== dead_code_allow_guard_test.py (danh sách ngoại lệ không thừa, đủ lý do và gói WP)"
