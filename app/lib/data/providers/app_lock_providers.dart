@@ -5,15 +5,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/prefs.dart';
 import '../fake/fake_app_lock_service.dart';
+import '../../l10n/app_localizations.dart';
+import '../../l10n/note_text_l10n.dart';
 import '../security/app_lock.dart';
+import '../security/local_auth_app_lock_service.dart';
+import '../security/plugin_device_authenticator.dart';
 import 'reminder_providers.dart';
 
 const _key = 'pref.appLock';
 
-/// Dịch vụ xác thực hệ điều hành. Debug/test dùng bản giả; bản release trả null ("chưa khả dụng") cho tới khi nối `local_auth`
+/// Cổng tới sinh trắc học/mật mã của thiết bị (`local_auth`); test ghi đè bằng cổng giả.
+final deviceAuthenticatorProvider = Provider<DeviceAuthenticator>((ref) => PluginDeviceAuthenticator());
+
+/// Dịch vụ xác thực hệ điều hành. Debug/test dùng bản giả; release dùng bản thật qua `local_auth`
 /// (không bao giờ rơi âm thầm về bản giả ở release).
-/// TODO: `LocalAuthAppLockService` (local_auth) cho release.
-final appLockServiceProvider = Provider<AppLockService?>((ref) => ref.watch(allowFakeRemindersProvider) ? FakeAppLockService() : null);
+final appLockServiceProvider = Provider<AppLockService?>((ref) {
+  if (ref.watch(allowFakeRemindersProvider)) return FakeAppLockService();
+  return LocalAuthAppLockService(ref.watch(deviceAuthenticatorProvider), reasonText: (r) => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).authReasonText(r));
+});
 
 class AppLockState {
   const AppLockState({this.enabled = false, this.locked = false, this.obscure = false, this.available = true, this.timeout = LockTimeout.oneMinute, this.retryAfter});
