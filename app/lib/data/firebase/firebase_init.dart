@@ -14,7 +14,7 @@ FirebaseOptions? firebaseOptionsFor(Flavor flavor) => switch (flavor) {
 
 typedef FirebaseInitializer = Future<Object?> Function(FirebaseOptions options);
 
-Future<Object?> _defaultInitializer(FirebaseOptions options) => Firebase.initializeApp(options: options); // coverage:ignore-line — gọi SDK thật, chỉ chạy được khi có plugin Firebase; hành vi quanh nó đã được test qua `initializer`.
+Future<Object?> _defaultInitializer(FirebaseOptions options) => Firebase.initializeApp(options: options);
 
 /// Khởi tạo Firebase cho [env]. Trả true khi thành công; false khi flavor chưa có cấu hình hoặc khởi tạo lỗi.
 /// Lỗi không làm sập app (offline-first): báo qua [onError] rồi chạy tiếp ở chế độ cục bộ.
