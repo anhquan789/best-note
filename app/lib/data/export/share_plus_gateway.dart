@@ -2,7 +2,7 @@
 // Lớp mỏng duy nhất gọi `share_plus` (cần nền tảng thật, không chạy được trong test); logic nằm ở `local_note_file_sink.dart`.
 import 'package:share_plus/share_plus.dart';
 
-import 'file_share_gateway.dart';
+import 'local_note_file_sink.dart' show FileShareGateway;
 
 class SharePlusGateway implements FileShareGateway {
   @override

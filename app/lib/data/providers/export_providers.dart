@@ -3,7 +3,6 @@ import 'package:path_provider/path_provider.dart' show getTemporaryDirectory;
 
 import '../export/json_export.dart';
 import '../export/note_export.dart';
-import '../export/file_share_gateway.dart';
 import '../export/local_note_file_sink.dart';
 import '../export/note_file_sink.dart';
 import '../export/share_plus_gateway.dart';

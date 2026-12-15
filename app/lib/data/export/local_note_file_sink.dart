@@ -2,10 +2,15 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import '../errors/err_code.dart';
-import 'file_share_gateway.dart';
 import 'note_export.dart';
 import 'note_file_sink.dart';
 import 'safe_file_name.dart';
+
+/// Cổng mỏng tới bảng chia sẻ/lưu tệp của hệ điều hành (bản thật: `share_plus`), để phần còn lại test được không cần plugin.
+abstract class FileShareGateway {
+  /// Mở bảng chia sẻ cho tệp ở [path]; true nếu người dùng đã chọn nơi gửi/lưu (hoặc nền tảng không cho biết), false nếu đóng bảng.
+  Future<bool> shareFile({required String path, required String name, required String mimeType});
+}
 
 typedef TempDirProvider = Future<Directory> Function();
 typedef FileWriter = Future<void> Function(File file, Uint8List bytes);

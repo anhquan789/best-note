@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import '../export/file_share_gateway.dart';
+import '../export/local_note_file_sink.dart' show FileShareGateway;
 
 /// Một lần "chia sẻ" ở cổng giả; [bytesAtShare] là nội dung tệp đọc ngay lúc chia sẻ.
 class FakeShare {
