@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/utils/share_origin.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -65,13 +66,13 @@ class _ExportPageState extends ConsumerState<ExportPage> {
     }
   }
 
-  Future<void> _share() async {
+  Future<void> _share(Rect? origin) async {
     final sink = ref.read(noteFileSinkProvider);
     if (sink == null) return setState(() => _msg = context.l10n.settingsPrefsExportUnavailable);
     final l = context.l10n;
     String msg;
     try {
-      msg = await sink.share(_file!) ? l.settingsPrefsExportShared : l.settingsPrefsExportNotShared;
+      msg = await sink.share(_file!, origin: origin) ? l.settingsPrefsExportShared : l.settingsPrefsExportNotShared;
     } on ExportFileException catch (e) {
       msg = l.errMsg(e.message);
     }
@@ -179,7 +180,7 @@ class _ExportPageState extends ConsumerState<ExportPage> {
                 ),
               ]),
               const SizedBox(height: AppTokens.s4),
-              PillButton(key: const Key('export-share'), label: context.l10n.settingsPrefsExportShare, leading: 'share', onTap: _share),
+              Builder(builder: (btn) => PillButton(key: const Key('export-share'), label: context.l10n.settingsPrefsExportShare, leading: 'share', onTap: () => _share(shareOriginOf(btn)))),
               const SizedBox(height: AppTokens.s2),
               PillButton(key: const Key('export-again'), label: context.l10n.settingsPrefsExportAgain, kind: BtnKind.tonal, onTap: () => setState(() {
                     _phase = _Phase.form;

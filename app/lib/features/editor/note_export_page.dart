@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../../core/utils/share_origin.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -52,13 +53,13 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
     });
   }
 
-  Future<void> _share() async {
+  Future<void> _share(Rect? origin) async {
     final f = _file, sink = ref.read(noteFileSinkProvider);
     if (f == null || sink == null) return;
     final l = context.l10n, s = context.edExp;
     String msg;
     try {
-      msg = await sink.share(f) ? s.shared : s.shareFailed;
+      msg = await sink.share(f, origin: origin) ? s.shared : s.shareFailed;
     } on ExportFileException catch (e) {
       msg = l.errMsg(e.message);
     }
@@ -125,7 +126,7 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
               child: Text(preview, maxLines: 8, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, h: 1.5).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback)),
             ),
             const SizedBox(height: AppTokens.s4),
-            if (sink == null) NoteBox(key: Key('ex-share-unavailable'), icon: 'info', text: context.edExp.shareUnavailable) else PillButton(key: const Key('ex-share'), label: context.edExp.share, leading: 'share', onTap: _share),
+            if (sink == null) NoteBox(key: Key('ex-share-unavailable'), icon: 'info', text: context.edExp.shareUnavailable) else Builder(builder: (btn) => PillButton(key: const Key('ex-share'), label: context.edExp.share, leading: 'share', onTap: () => _share(shareOriginOf(btn)))),
             const SizedBox(height: AppTokens.s2),
             PillButton(key: const Key('ex-again'), label: context.edExp.again, kind: BtnKind.text, onTap: () => setState(() => _file = null)),
           ]);

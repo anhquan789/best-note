@@ -5,13 +5,14 @@ import 'package:best_note/data/providers/export_providers.dart';
 import 'package:best_note/features/settings/export_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import '../settings_prefs/support.dart';
 import '../support/test_fonts.dart';
 
 class _Throwing implements NoteFileSink {
   @override
-  Future<bool> share(ExportedNote file) async => throw ExportFileException(ErrCode.exportWriteFailed.msg);
+  Future<bool> share(ExportedNote file, {Rect? origin}) async => throw ExportFileException(ErrCode.exportWriteFailed.msg);
 }
 
 void main() {
