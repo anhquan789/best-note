@@ -31,6 +31,7 @@ Future<ProviderContainer> boot({bool offline = false, bool release = false}) asy
     sharedPreferencesProvider.overrideWithValue(prefs),
     offlineProvider.overrideWith(() => _Offline(offline)),
     releaseModeProvider.overrideWithValue(release),
+    if (release) workspaceAdminRepositoryProvider.overrideWithValue(null), // ý của test: chưa có cổng máy chủ
   ]);
   addTearDown(c.dispose);
   c.listen(scopedSettingsProvider, (_, _) {});

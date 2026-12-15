@@ -69,7 +69,7 @@ Future<ProviderContainer> pump(
     releaseModeProvider.overrideWithValue(release),
     if (meId != null) meIdProvider.overrideWithValue(meId),
     membersRepositoryProvider.overrideWithValue(members ?? FakeMembersRepository()),
-    if (admin != null) workspaceAdminRepositoryProvider.overrideWithValue(admin),
+    if (admin != null) workspaceAdminRepositoryProvider.overrideWithValue(admin) else if (release) workspaceAdminRepositoryProvider.overrideWithValue(null), // ý của test: chưa có cổng máy chủ
   ]);
   addTearDown(c.dispose);
   final router = GoRouter(initialLocation: start, routes: [
