@@ -140,7 +140,7 @@ void main() {
       expect(find.byKey(const Key('cmt-block-c')), findsNothing, reason: 'luồng của đoạn c đã xử lý, bị lọc ở chế độ đang mở');
       expect(tester.getTopLeft(find.byKey(const Key('cmt-block-a'))).dy < tester.getTopLeft(find.byKey(const Key('cmt-block-b'))).dy, isTrue);
       expect(find.byKey(const Key('cmt-thread-t1')), findsOneWidget);
-      expect(find.text('1 trả lời'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('cmt-meta-t1'))).data, startsWith('2 bình luận · '), reason: 'thẻ nay ghi số bình luận và thời gian thay cho "1 trả lời"');
       expect(find.byKey(const Key('cmt-orphans')), findsOneWidget);
       expect(find.byKey(const Key('cmt-thread-t4')), findsOneWidget);
     });
