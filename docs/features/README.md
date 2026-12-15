@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 166 thư mục chức năng.
+Tổng: 167 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -46,6 +46,7 @@ Tổng: 166 thư mục chức năng.
 | [event-note-series](event-note-series/README.md) | Chuỗi họp, so với lần trước, ghi chú của sự kiện đã xóa (lát 2) | WP-09 | `SCR-EVN-SERIES`, `SCR-EVN-PREVIOUS`, `SCR-EVN-DELETED`, `SCR-MEET-SERIES` |
 | [event-note-sheet](event-note-sheet/README.md) | Ghi chú gắn với sự kiện (lát 1) | WP-09 | `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-OFFLINE` |
 | [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
+| [export-file-sink](export-file-sink/README.md) | Xuất ghi chú ra tệp thật ở bản release |  |  |
 | [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
 | [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
 | [font-size-ts-helper](font-size-ts-helper/README.md) | Q59: cỡ chữ cứng trong `ts(màu, cỡ)` thành token (WP-19 lát 7) |  |  |
