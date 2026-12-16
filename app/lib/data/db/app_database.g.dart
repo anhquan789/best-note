@@ -6018,6 +6018,273 @@ class NoteAttachmentRowsCompanion extends UpdateCompanion<NoteAttachmentRow> {
   }
 }
 
+class $SyncCursorRowsTable extends SyncCursorRows
+    with TableInfo<$SyncCursorRowsTable, SyncCursorRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncCursorRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUsMeta = const VerificationMeta(
+    'updatedAtUs',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUs = GeneratedColumn<int>(
+    'updated_at_us',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _docIdMeta = const VerificationMeta('docId');
+  @override
+  late final GeneratedColumn<String> docId = GeneratedColumn<String>(
+    'doc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [entity, updatedAtUs, docId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_cursors';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncCursorRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('updated_at_us')) {
+      context.handle(
+        _updatedAtUsMeta,
+        updatedAtUs.isAcceptableOrUnknown(
+          data['updated_at_us']!,
+          _updatedAtUsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUsMeta);
+    }
+    if (data.containsKey('doc_id')) {
+      context.handle(
+        _docIdMeta,
+        docId.isAcceptableOrUnknown(data['doc_id']!, _docIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_docIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entity};
+  @override
+  SyncCursorRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncCursorRow(
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      updatedAtUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_us'],
+      )!,
+      docId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}doc_id'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncCursorRowsTable createAlias(String alias) {
+    return $SyncCursorRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncCursorRow extends DataClass implements Insertable<SyncCursorRow> {
+  final String entity;
+  final int updatedAtUs;
+  final String docId;
+  const SyncCursorRow({
+    required this.entity,
+    required this.updatedAtUs,
+    required this.docId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity'] = Variable<String>(entity);
+    map['updated_at_us'] = Variable<int>(updatedAtUs);
+    map['doc_id'] = Variable<String>(docId);
+    return map;
+  }
+
+  SyncCursorRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncCursorRowsCompanion(
+      entity: Value(entity),
+      updatedAtUs: Value(updatedAtUs),
+      docId: Value(docId),
+    );
+  }
+
+  factory SyncCursorRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncCursorRow(
+      entity: serializer.fromJson<String>(json['entity']),
+      updatedAtUs: serializer.fromJson<int>(json['updatedAtUs']),
+      docId: serializer.fromJson<String>(json['docId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entity': serializer.toJson<String>(entity),
+      'updatedAtUs': serializer.toJson<int>(updatedAtUs),
+      'docId': serializer.toJson<String>(docId),
+    };
+  }
+
+  SyncCursorRow copyWith({String? entity, int? updatedAtUs, String? docId}) =>
+      SyncCursorRow(
+        entity: entity ?? this.entity,
+        updatedAtUs: updatedAtUs ?? this.updatedAtUs,
+        docId: docId ?? this.docId,
+      );
+  SyncCursorRow copyWithCompanion(SyncCursorRowsCompanion data) {
+    return SyncCursorRow(
+      entity: data.entity.present ? data.entity.value : this.entity,
+      updatedAtUs: data.updatedAtUs.present
+          ? data.updatedAtUs.value
+          : this.updatedAtUs,
+      docId: data.docId.present ? data.docId.value : this.docId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncCursorRow(')
+          ..write('entity: $entity, ')
+          ..write('updatedAtUs: $updatedAtUs, ')
+          ..write('docId: $docId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entity, updatedAtUs, docId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncCursorRow &&
+          other.entity == this.entity &&
+          other.updatedAtUs == this.updatedAtUs &&
+          other.docId == this.docId);
+}
+
+class SyncCursorRowsCompanion extends UpdateCompanion<SyncCursorRow> {
+  final Value<String> entity;
+  final Value<int> updatedAtUs;
+  final Value<String> docId;
+  final Value<int> rowid;
+  const SyncCursorRowsCompanion({
+    this.entity = const Value.absent(),
+    this.updatedAtUs = const Value.absent(),
+    this.docId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncCursorRowsCompanion.insert({
+    required String entity,
+    required int updatedAtUs,
+    required String docId,
+    this.rowid = const Value.absent(),
+  }) : entity = Value(entity),
+       updatedAtUs = Value(updatedAtUs),
+       docId = Value(docId);
+  static Insertable<SyncCursorRow> custom({
+    Expression<String>? entity,
+    Expression<int>? updatedAtUs,
+    Expression<String>? docId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entity != null) 'entity': entity,
+      if (updatedAtUs != null) 'updated_at_us': updatedAtUs,
+      if (docId != null) 'doc_id': docId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncCursorRowsCompanion copyWith({
+    Value<String>? entity,
+    Value<int>? updatedAtUs,
+    Value<String>? docId,
+    Value<int>? rowid,
+  }) {
+    return SyncCursorRowsCompanion(
+      entity: entity ?? this.entity,
+      updatedAtUs: updatedAtUs ?? this.updatedAtUs,
+      docId: docId ?? this.docId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (updatedAtUs.present) {
+      map['updated_at_us'] = Variable<int>(updatedAtUs.value);
+    }
+    if (docId.present) {
+      map['doc_id'] = Variable<String>(docId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncCursorRowsCompanion(')
+          ..write('entity: $entity, ')
+          ..write('updatedAtUs: $updatedAtUs, ')
+          ..write('docId: $docId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6034,6 +6301,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $EventNoteRowsTable eventNoteRows = $EventNoteRowsTable(this);
   late final $NoteAttachmentRowsTable noteAttachmentRows =
       $NoteAttachmentRowsTable(this);
+  late final $SyncCursorRowsTable syncCursorRows = $SyncCursorRowsTable(this);
   late final Index idxNotesFolder = Index(
     'idx_notes_folder',
     'CREATE INDEX idx_notes_folder ON notes (folder_id)',
@@ -6087,6 +6355,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     outboxRows,
     eventNoteRows,
     noteAttachmentRows,
+    syncCursorRows,
     idxNotesFolder,
     idxNotesDeletedAt,
     idxNoteTagsTag,
@@ -10301,6 +10570,181 @@ typedef $$NoteAttachmentRowsTableProcessedTableManager =
       NoteAttachmentRow,
       PrefetchHooks Function({bool noteId})
     >;
+typedef $$SyncCursorRowsTableCreateCompanionBuilder =
+    SyncCursorRowsCompanion Function({
+      required String entity,
+      required int updatedAtUs,
+      required String docId,
+      Value<int> rowid,
+    });
+typedef $$SyncCursorRowsTableUpdateCompanionBuilder =
+    SyncCursorRowsCompanion Function({
+      Value<String> entity,
+      Value<int> updatedAtUs,
+      Value<String> docId,
+      Value<int> rowid,
+    });
+
+class $$SyncCursorRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncCursorRowsTable> {
+  $$SyncCursorRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUs => $composableBuilder(
+    column: $table.updatedAtUs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncCursorRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncCursorRowsTable> {
+  $$SyncCursorRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUs => $composableBuilder(
+    column: $table.updatedAtUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncCursorRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncCursorRowsTable> {
+  $$SyncCursorRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAtUs => $composableBuilder(
+    column: $table.updatedAtUs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get docId =>
+      $composableBuilder(column: $table.docId, builder: (column) => column);
+}
+
+class $$SyncCursorRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncCursorRowsTable,
+          SyncCursorRow,
+          $$SyncCursorRowsTableFilterComposer,
+          $$SyncCursorRowsTableOrderingComposer,
+          $$SyncCursorRowsTableAnnotationComposer,
+          $$SyncCursorRowsTableCreateCompanionBuilder,
+          $$SyncCursorRowsTableUpdateCompanionBuilder,
+          (
+            SyncCursorRow,
+            BaseReferences<_$AppDatabase, $SyncCursorRowsTable, SyncCursorRow>,
+          ),
+          SyncCursorRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncCursorRowsTableTableManager(
+    _$AppDatabase db,
+    $SyncCursorRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncCursorRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncCursorRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncCursorRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> entity = const Value.absent(),
+                Value<int> updatedAtUs = const Value.absent(),
+                Value<String> docId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncCursorRowsCompanion(
+                entity: entity,
+                updatedAtUs: updatedAtUs,
+                docId: docId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String entity,
+                required int updatedAtUs,
+                required String docId,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncCursorRowsCompanion.insert(
+                entity: entity,
+                updatedAtUs: updatedAtUs,
+                docId: docId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncCursorRowsTable, SyncCursorRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncCursorRowsTable,
+                    SyncCursorRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncCursorRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncCursorRowsTable,
+      SyncCursorRow,
+      $$SyncCursorRowsTableFilterComposer,
+      $$SyncCursorRowsTableOrderingComposer,
+      $$SyncCursorRowsTableAnnotationComposer,
+      $$SyncCursorRowsTableCreateCompanionBuilder,
+      $$SyncCursorRowsTableUpdateCompanionBuilder,
+      (
+        SyncCursorRow,
+        BaseReferences<_$AppDatabase, $SyncCursorRowsTable, SyncCursorRow>,
+      ),
+      SyncCursorRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10329,4 +10773,6 @@ class $AppDatabaseManager {
       $$EventNoteRowsTableTableManager(_db, _db.eventNoteRows);
   $$NoteAttachmentRowsTableTableManager get noteAttachmentRows =>
       $$NoteAttachmentRowsTableTableManager(_db, _db.noteAttachmentRows);
+  $$SyncCursorRowsTableTableManager get syncCursorRows =>
+      $$SyncCursorRowsTableTableManager(_db, _db.syncCursorRows);
 }

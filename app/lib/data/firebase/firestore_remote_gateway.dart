@@ -137,7 +137,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
       switch (op.kind) {
         case OutboxKind.create:
           if (cur != null) return PushConflict(_remoteJson(op.entityId, cur));
-          txn.set(path, {...fields, 'format': 'blocksV1', 'purged': false, 'trashedAt': null, ...meta}, merge: false);
+          txn.set(path, {'purged': false, 'trashedAt': null, ...fields, 'format': 'blocksV1', ...meta}, merge: false); // mặc định đứng TRƯỚC để payload gộp (create + thùng rác) không bị ghi đè
           return PushOk(base + bumps);
         case OutboxKind.update:
           if (cur == null) return const PushRejected('note_not_found');

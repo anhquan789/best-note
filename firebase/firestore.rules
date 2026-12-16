@@ -83,7 +83,8 @@ service cloud.firestore {
         allow update: if canWrite(wid) && noteShape(request.resource.data)
           && resource.data.get('purged', false) == false
           && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
-        allow delete: if canWrite(wid);
+        // Chỉ dọn tombstone (tài liệu đã purged); ghi chú còn sống không xóa cứng được (xóa hẳn = tombstone, Q159).
+        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
       }
 
       match /{coll}/{doc} {

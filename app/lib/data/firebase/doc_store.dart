@@ -11,6 +11,10 @@ abstract class DocStore {
   /// Các tài liệu trong bộ sưu tập [collectionPath] có trường [field] đúng bằng [isEqualTo] (null khớp giá trị null tường minh).
   Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo);
 
+  /// Các tài liệu của bộ sưu tập [collectionPath] có trường `updatedAt`, sắp theo `(updatedAt, mã tài liệu)` tăng dần, nằm SAU HẲN [after]
+  /// (null = từ đầu), tối đa [limit]. Tài liệu thiếu `updatedAt` không có mặt. Dùng để kéo về theo con trỏ (SYNC-DESIGN §3.1).
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit});
+
   /// Áp dụng tất cả hoặc không gì cả.
   Future<void> commit(List<DocWrite> writes);
 
@@ -25,6 +29,13 @@ abstract class DocTxn {
 
   /// Xếp một lần ghi; áp dụng khi giao dịch cam kết.
   void set(String path, Map<String, Object?> data, {bool merge = true});
+}
+
+/// Vị trí trong thứ tự `(updatedAt, mã tài liệu)`; mã tài liệu phá hòa khi nhiều tài liệu cùng giờ máy chủ.
+class DocCursor {
+  const DocCursor(this.updatedAt, this.docId);
+  final DateTime updatedAt;
+  final String docId;
 }
 
 class DocSnap {
