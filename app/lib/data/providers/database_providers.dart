@@ -1,5 +1,6 @@
 import 'dart:async' show Zone;
 
+import 'package:drift/drift.dart' show QueryExecutor;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,16 +17,25 @@ import '../db/open_database.dart';
 final useLocalDataProvider = Provider<bool>((_) => kReleaseMode);
 
 /// Người dùng hiện tại (ghi vào `deletedBy`, tác giả): `uid` của Firebase Auth khi đã đăng nhập, ngược lại 'local' (phiên cục bộ).
-/// Dựng lại mỗi khi trạng thái đăng nhập đổi. Lưu ý: DB cục bộ chưa tách theo người dùng (việc của thiết kế đồng bộ).
+/// Dựng lại mỗi khi trạng thái đăng nhập đổi.  DB cục bộ tách theo giá trị này (`appDatabaseProvider`).
 final currentUserIdProvider = Provider<String>((ref) {
   ref.watch(sessionProvider.select((s) => s.signedIn));
   final id = ref.watch(authRepositoryProvider).currentUser?.id;
   return id == null || id.isEmpty ? 'local' : id;
 });
 
-/// DB cục bộ dùng chung cho mọi repository thật. Release mở file SQLite trong thư mục dữ liệu app; debug/test dùng bộ nhớ. Đóng khi provider bị hủy.
+/// Cách mở DB cho một người dùng (`uid`, hoặc 'local' khi chưa đăng nhập). Release mở tệp SQLite riêng của người đó trong thư mục
+/// dữ liệu app; debug/test dùng bộ nhớ. Tách ra để test kiểm việc mở theo người dùng mà không chạm đĩa.
+final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((ref) {
+  final onDisk = ref.watch(useLocalDataProvider) && kReleaseMode;
+  return (String uid) => onDisk ? openAppDatabase(uid) : NativeDatabase.memory();
+});
+
+/// DB cục bộ dùng chung cho mọi repository thật, **riêng cho từng người dùng** (SYNC-DESIGN lát 0): đổi tài khoản trên cùng máy thì
+/// mở DB khác (mọi repository dựng lại theo) và đóng DB cũ, nên người sau không thấy dữ liệu của người trước. Đóng khi provider bị hủy.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  final db = AppDatabase(ref.watch(useLocalDataProvider) && kReleaseMode ? openAppDatabase() : NativeDatabase.memory());
+  final uid = ref.watch(currentUserIdProvider);
+  final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid));
   ref.onDispose(db.close);
   return db;
 });
