@@ -72,11 +72,11 @@ void main() {
       await r.update(f.id, name: 'Họp tuần', colorIndex: 5);
       await r.delete(f.id, notesToTrash: true);
       final l = await pending();
-      expect(shape(l), [('folder', 'id-0', OutboxKind.create), ('folder', 'id-0', OutboxKind.update), ('folder', 'id-0', OutboxKind.delete)]);
-      expect(l.map((o) => o.baseRevision), [-1, -1, -1]);
-      expect(body(l[0]), {'id': 'id-0', 'name': 'Họp', 'colorIndex': 2});
-      expect(body(l[1]), {'id': 'id-0', 'name': 'Họp tuần', 'colorIndex': 5});
-      expect(body(l[2]), {'notesToTrash': true});
+      // Q155: update gộp vào create chưa gửi (payload theo trường, bản sau thắng); delete đứng riêng.
+      expect(shape(l), [('folder', 'id-0', OutboxKind.create), ('folder', 'id-0', OutboxKind.delete)]);
+      expect(l.map((o) => o.baseRevision), [-1, -1]);
+      expect(body(l[0]), {'id': 'id-0', 'name': 'Họp tuần', 'colorIndex': 5});
+      expect(body(l[1]), {'notesToTrash': true});
     });
 
     test('sắp xếp lại xếp MỘT thao tác thứ tự cuối cùng (kể cả thư mục không được nêu ở cuối)', () async {
@@ -113,9 +113,9 @@ void main() {
       await r.update(t.id, name: 'retro', colorIndex: 1);
       await r.delete(t.id);
       final l = await pending();
-      expect(shape(l), [('tag', 'id-0', OutboxKind.create), ('tag', 'id-0', OutboxKind.update), ('tag', 'id-0', OutboxKind.delete)]);
-      expect(body(l[0]), {'id': 'id-0', 'name': 'kế-hoạch', 'colorIndex': 3});
-      expect(l.map((o) => o.baseRevision), [-1, -1, -1]);
+      expect(shape(l), [('tag', 'id-0', OutboxKind.create), ('tag', 'id-0', OutboxKind.delete)], reason: 'update gộp vào create chưa gửi (Q155)');
+      expect(body(l[0]), {'id': 'id-0', 'name': 'retro', 'colorIndex': 1});
+      expect(l.map((o) => o.baseRevision), [-1, -1]);
     });
 
     test('gộp thẻ xếp thao tác xóa thẻ nguồn kèm thẻ đích; gộp thẻ không tồn tại không xếp gì', () async {
@@ -155,12 +155,13 @@ void main() {
       await r.delete(t.id);
       await r.restore(t, index: 0);
       final l = await pending();
-      expect(shape(l), [('template', 'id-0', OutboxKind.create), ('template', 'id-0', OutboxKind.update), ('template', 'id-0', OutboxKind.delete), ('template', 'id-0', OutboxKind.create)]);
+      // Q155: đổi tên (update) gộp vào create chưa gửi; delete và create khôi phục đứng riêng.
+      expect(shape(l), [('template', 'id-0', OutboxKind.create), ('template', 'id-0', OutboxKind.delete), ('template', 'id-0', OutboxKind.create)]);
       expect(body(l[0])['createdBy'], 'Quân');
+      expect(body(l[0])['name'], 'Họp 1-1');
       expect(((body(l[0])['blocks'] as List).first as Map)['text'], 'Mục tiêu');
-      expect(body(l[1]), {'id': 'id-0', 'name': 'Họp 1-1'});
-      expect(body(l[3])['index'], 0);
-      expect(l.map((o) => o.baseRevision), [-1, -1, -1, -1]);
+      expect(body(l[2])['index'], 0);
+      expect(l.map((o) => o.baseRevision), [-1, -1, -1]);
     });
 
     test('đổi tên/xóa mẫu không tồn tại không xếp gì', () async {
@@ -187,7 +188,7 @@ void main() {
     await folders.delete(f.id, notesToTrash: false);
     final g = FakeRemoteGateway();
     final r = await SyncEngine(db: db, gateway: g, now: () => DateTime.utc(2026, 11, 20, 8), jitter: () => 1).syncOnce();
-    expect((r.pushed, r.conflicts, r.rejected, r.failed), (5, 0, 0, 0));
+    expect((r.pushed, r.conflicts, r.rejected, r.failed), (3, 0, 0, 0), reason: 'create+update của thư mục và của thẻ mỗi cái gộp thành một; xóa thư mục đứng riêng (Q155)');
     expect((await db.outbox.counts()).total, 0);
   });
 }
