@@ -60,6 +60,16 @@ class FirestoreRemoteGateway implements RemoteGateway {
           return await _folderOrder(op);
         case ('note', _):
           return await _note(op);
+        case ('event', _):
+          return await _event(op);
+        case ('task', _):
+          return await _task(op);
+        case ('tag', _):
+          return await _tag(op);
+        case ('template', _):
+          return await _template(op);
+        case ('event_note', _):
+          return await _eventNote(op);
         default:
           return PushRejected('unsupported_entity:${op.entity}');
       }
@@ -118,14 +128,17 @@ class FirestoreRemoteGateway implements RemoteGateway {
   /// Tối đa số mã thao tác gần nhất nhớ trong tài liệu để nhận ra gửi trùng (khớp Rules `noteSync.maxOpIds`).
   static const maxOpIds = 20;
 
-  Future<PushResult> _note(OutboxOp op) async {
+  Future<PushResult> _note(OutboxOp op) => _revisioned(op, _Kind.note);
+
+  /// Đẩy một bản ghi CÓ revision (ghi chú, sự kiện, việc) bằng giao dịch so sánh-và-đặt (SYNC-DESIGN §1.3–§1.5).
+  Future<PushResult> _revisioned(OutboxOp op, _Kind k) async {
     final bumps = op.bumps < 1 ? 1 : op.bumps;
     if (isSyncExcluded?.call(op.entity, op.entityId) ?? false) return PushOk(op.baseRevision < 0 ? 0 : op.baseRevision + bumps);
-    final path = '$_base/notes/${op.entityId}';
+    final path = '$_base/${k.collection}/${op.entityId}';
     final isDelete = op.kind == OutboxKind.delete;
     final p = isDelete ? const <String, Object?>{} : _payload(op);
-    if (!isDelete && utf8.encode(op.payload).length > noteMaxBytes) return const PushRejected('note_too_large');
-    final fields = isDelete ? const <String, Object?>{} : _noteFields(p);
+    if (!isDelete && utf8.encode(op.payload).length > noteMaxBytes) return PushRejected('${k.name}_too_large');
+    final fields = isDelete ? const <String, Object?>{} : k.fields(this, p);
     return store.runTransaction<PushResult>((txn) async {
       final cur = await txn.get(path);
       final ids = [for (final e in (cur?['opIds'] as List? ?? const [])) '$e'];
@@ -136,23 +149,83 @@ class FirestoreRemoteGateway implements RemoteGateway {
       final meta = <String, Object?>{'revision': base + bumps, 'lastBumps': bumps, 'opIds': opIds, 'updatedAt': serverTimestamp, 'updatedBy': uid};
       switch (op.kind) {
         case OutboxKind.create:
-          if (cur != null) return PushConflict(_remoteJson(op.entityId, cur));
-          txn.set(path, {'purged': false, 'trashedAt': null, ...fields, 'format': 'blocksV1', ...meta}, merge: false); // mặc định đứng TRƯỚC để payload gộp (create + thùng rác) không bị ghi đè
+          if (cur != null) return PushConflict(_remoteJson(k, op.entityId, cur));
+          txn.set(path, {...k.defaults, ...fields, ...k.stamp, ...meta}, merge: false); // mặc định đứng TRƯỚC để payload gộp (create + thùng rác) không bị ghi đè
           return PushOk(base + bumps);
         case OutboxKind.update:
-          if (cur == null) return const PushRejected('note_not_found');
-          if (cur['purged'] == true) return const PushRejected('note_purged');
-          if (cur['revision'] != base) return PushConflict(_remoteJson(op.entityId, cur));
-          txn.set(path, {...fields, if (fields.containsKey('title') || fields.containsKey('blocks')) 'format': 'blocksV1', ...meta});
+          if (cur == null) return PushRejected('${k.name}_not_found');
+          if (cur['purged'] == true) return PushRejected('${k.name}_purged');
+          if (cur['revision'] != base) return PushConflict(_remoteJson(k, op.entityId, cur));
+          txn.set(path, {...fields, if (k.touchesContent(fields)) ...k.stamp, ...meta});
           return PushOk(base + bumps);
         case OutboxKind.delete:
           if (cur == null || cur['purged'] == true) return PushOk((cur?['revision'] as int?) ?? base);
-          if (cur['revision'] != base) return PushConflict(_remoteJson(op.entityId, cur));
+          if (cur['revision'] != base) return PushConflict(_remoteJson(k, op.entityId, cur));
           // Tombstone: xóa nội dung (riêng tư, tiết kiệm chỗ) nhưng giữ tài liệu để máy ngoại tuyến lâu biết "đã xóa".
-          txn.set(path, {'purged': true, 'title': '', 'blocks': <Object?>[], 'tagIds': <Object?>[], ...meta});
+          txn.set(path, {'purged': true, ...k.scrub, ...meta});
           return PushOk(base + bumps);
       }
     });
+  }
+
+  Future<PushResult> _event(OutboxOp op) => _revisioned(op, _Kind.event);
+  Future<PushResult> _task(OutboxOp op) => _revisioned(op, _Kind.task);
+
+  /// Bản ghi KHÔNG có revision (thẻ, mẫu, liên kết sự kiện–ghi chú): người ghi sau thắng, `set(merge)` tự idempotent; xóa = tombstone.
+  Future<PushResult> _stamped(OutboxOp op, {required String collection, required String docId, required Map<String, Object?> Function(Map<String, Object?>) fields, required Map<String, Object?> scrub}) async {
+    final path = '$_base/$collection/$docId';
+    final stamp = <String, Object?>{'updatedAt': serverTimestamp, 'updatedBy': uid};
+    switch (op.kind) {
+      case OutboxKind.create:
+      case OutboxKind.update:
+        final p = _payload(op);
+        if (utf8.encode(op.payload).length > noteMaxBytes) return PushRejected('${op.entity}_too_large');
+        await store.commit([DocWrite.set(path, {...fields(p), if (op.kind == OutboxKind.create) 'purged': false, ...stamp})]);
+      case OutboxKind.delete:
+        final p = _payload(op);
+        await store.commit([
+          DocWrite.set(path, {'purged': true, ...scrub, if (op.entity == 'tag' && p['mergeInto'] is String) 'mergedInto': p['mergeInto'], ...stamp}),
+        ]);
+    }
+    return const PushOk(0);
+  }
+
+  Future<PushResult> _tag(OutboxOp op) => _stamped(op, collection: 'tags', docId: op.entityId, scrub: const {}, fields: (p) {
+        final name = p['name'];
+        if (op.kind == OutboxKind.create && (name is! String || name.isEmpty)) throw const _BadPayload('tag_name');
+        return {if (p.containsKey('name')) 'name': _str(p, 'name'), if (p.containsKey('colorIndex')) 'colorIndex': _int(p, 'colorIndex')};
+      });
+
+  Future<PushResult> _template(OutboxOp op) => _stamped(op, collection: 'templates', docId: op.entityId, scrub: const {}, fields: (p) {
+        if (op.kind == OutboxKind.create && (p['name'] is! String || (p['name']! as String).isEmpty)) throw const _BadPayload('template_name');
+        final out = <String, Object?>{};
+        for (final k in const ['name', 'description', 'icon', 'createdBy']) {
+          if (p.containsKey(k)) out[k] = _str(p, k);
+        }
+        if (p.containsKey('colorIndex')) out['colorIndex'] = _int(p, 'colorIndex');
+        if (p.containsKey('index')) out['index'] = _int(p, 'index');
+        if (p.containsKey('blocks')) {
+          final b = p['blocks'];
+          if (b is! List || b.any((e) => e is! Map)) throw const _BadPayload('blocks');
+          out['blocks'] = b;
+        }
+        return out;
+      });
+
+  Future<PushResult> _eventNote(OutboxOp op) => _stamped(op, collection: 'eventNotes', docId: encodeEventNoteDocId(op.entityId), scrub: const {'noteId': ''}, fields: (p) {
+        if (p['eventId'] is! String || p['noteId'] is! String) throw const _BadPayload('event_note');
+        final occ = p['occurrenceUtc'];
+        if (occ != null && occ is! String) throw const _BadPayload('occurrenceUtc');
+        return {'eventId': p['eventId'], 'occurrenceUtc': occ, 'noteId': p['noteId']};
+      });
+
+  String _str(Map<String, Object?> p, String k) => p[k] is String ? p[k]! as String : throw _BadPayload(k);
+  int _int(Map<String, Object?> p, String k) => p[k] is int ? p[k]! as int : throw _BadPayload(k);
+
+  /// Trường của sự kiện/việc mà máy chủ lưu: chỉ khóa trong danh sách cho phép (khóa lạ bị bỏ, tương thích về sau), `title` bắt buộc đúng kiểu.
+  Map<String, Object?> _plainFields(Map<String, Object?> p, Set<String> allowed) {
+    if (p.containsKey('title') && p['title'] is! String) throw const _BadPayload('title');
+    return {for (final e in p.entries) if (allowed.contains(e.key)) e.key: e.value};
   }
 
   /// Các trường của payload ghi chú mà máy chủ lưu. Nội dung (`title`, `folderId`, `blocks`) hoặc thuộc tính (`tagIds`, `colorIndex`, `icon`),
@@ -192,17 +265,22 @@ class FirestoreRemoteGateway implements RemoteGateway {
   }
 
   /// Bản máy chủ dạng JSON cho người dùng gộp (BẮT BUỘC có `revision`); chỉ gồm trường nội dung/thuộc tính, không lộ trường nội bộ.
-  String _remoteJson(String id, Map<String, Object?> d) => jsonEncode({
-        'id': id,
-        'title': d['title'] ?? '',
-        'folderId': d['folderId'] ?? '',
-        'blocks': d['blocks'] ?? const <Object?>[],
-        if (d['tagIds'] != null) 'tagIds': d['tagIds'],
-        if (d['colorIndex'] != null) 'colorIndex': d['colorIndex'],
-        if (d['icon'] != null) 'icon': d['icon'],
-        if (d['trashedAt'] is DateTime) 'deletedAt': (d['trashedAt']! as DateTime).toUtc().toIso8601String(),
-        'revision': d['revision'] ?? 0,
-      });
+  String _remoteJson(_Kind k, String id, Map<String, Object?> d) {
+    if (k != _Kind.note) {
+      return jsonEncode({'id': id, for (final f in k.remoteFields) if (d.containsKey(f)) f: d[f], 'revision': d['revision'] ?? 0});
+    }
+    return jsonEncode({
+      'id': id,
+      'title': d['title'] ?? '',
+      'folderId': d['folderId'] ?? '',
+      'blocks': d['blocks'] ?? const <Object?>[],
+      if (d['tagIds'] != null) 'tagIds': d['tagIds'],
+      if (d['colorIndex'] != null) 'colorIndex': d['colorIndex'],
+      if (d['icon'] != null) 'icon': d['icon'],
+      if (d['trashedAt'] is DateTime) 'deletedAt': (d['trashedAt']! as DateTime).toUtc().toIso8601String(),
+      'revision': d['revision'] ?? 0,
+    });
+  }
 
   Future<PushResult> _folderOrder(OutboxOp op) async {
     final ids = _payload(op)['ids'];
@@ -220,4 +298,49 @@ class FirestoreRemoteGateway implements RemoteGateway {
 class _BadPayload implements Exception {
   const _BadPayload(this.why);
   final String why;
+}
+
+/// Mã tài liệu Firestore từ khóa liên kết sự kiện–ghi chú ("sự kiện|mili giây UTC" hoặc "sự kiện|series"): mã hóa phần trăm
+/// để không có `/`, không trùng giữa hai khóa khác nhau (`|` trong mã sự kiện cũng được mã hóa), không bắt đầu bằng `__`.
+String encodeEventNoteDocId(String key) {
+  final e = Uri.encodeComponent(key).replaceAll('.', '%2E').replaceAll('_', '%5F');
+  return e;
+}
+
+/// Loại bản ghi có revision: bộ sưu tập, bộ đọc trường, mặc định khi tạo, trường bị xóa ở tombstone.
+enum _Kind {
+  note('notes'),
+  event('events'),
+  task('tasks');
+
+  const _Kind(this.collection);
+
+  /// Tên bộ sưu tập Firestore; [name] (tên của enum) trùng tên thực thể trong outbox (`note`, `event`, `task`).
+  final String collection;
+
+  static const _eventFields = {'title', 'colorIndex', 'noteId', 'allDay', 'startDate', 'endDate', 'startUtc', 'endUtc', 'tz', 'rrule', 'exdates', 'location', 'attendees', 'reminders'};
+  static const _taskFields = {'title', 'done', 'dueDate', 'dueUtc', 'tz', 'assigneeId', 'noteId', 'blockId', 'remindMinutes'};
+
+  Map<String, Object?> fields(FirestoreRemoteGateway g, Map<String, Object?> p) => switch (this) {
+        _Kind.note => g._noteFields(p),
+        _Kind.event => g._plainFields(p, _eventFields),
+        _Kind.task => g._plainFields(p, _taskFields),
+      };
+
+  /// Mặc định khi TẠO (đứng trước trường của payload).
+  Map<String, Object?> get defaults => this == _Kind.note ? const {'purged': false, 'trashedAt': null} : const {'purged': false};
+
+  /// Trường luôn ghi khi tạo.
+  Map<String, Object?> get stamp => this == _Kind.note ? const {'format': 'blocksV1'} : const {};
+
+  bool touchesContent(Map<String, Object?> fields) => this == _Kind.note && (fields.containsKey('title') || fields.containsKey('blocks'));
+
+  /// Trường bị xóa/ẩn đi ở tombstone.
+  Map<String, Object?> get scrub => switch (this) {
+        _Kind.note => const {'title': '', 'blocks': <Object?>[], 'tagIds': <Object?>[]},
+        _Kind.event => const {'title': '', 'location': '', 'attendees': <Object?>[], 'noteId': ''},
+        _Kind.task => const {'title': '', 'noteId': ''},
+      };
+
+  Set<String> get remoteFields => this == _Kind.event ? _eventFields : _taskFields;
 }
