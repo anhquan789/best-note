@@ -66,7 +66,7 @@ void main() {
 
   /// [real]: Firebase Auth khả dụng; [signedIn]/[consented]/[enabled]: ba điều kiện còn lại.
   Future<(ProviderContainer, String)> make({bool real = true, bool signedIn = true, bool consented = true, bool? enabled, Map<String, Object> prefs = const {}}) async {
-    SharedPreferences.setMockInitialValues({if (enabled != null) 'pref.syncEnabled': enabled, ...prefs});
+    SharedPreferences.setMockInitialValues({'pref.syncEnabled': ?enabled, ...prefs});
     final sp = await SharedPreferences.getInstance();
     store = CountingStore();
     sched = FakeScheduler();
