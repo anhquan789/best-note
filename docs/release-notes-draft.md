@@ -173,6 +173,7 @@
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
+- Hai máy sửa cùng một bản ghi khi ngoại tuyến rồi đồng bộ lại thì hội tụ mà **không mất chữ của người dùng**; chỉ khi hai bên sửa CÙNG một khối nội dung mới chờ người dùng chọn. _(nguồn: docs/features/sync-conflicts)_
 - Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân. _(nguồn: docs/features/sync-gateway-contract)_
 - Đẩy ghi chú lên Firestore (cổng + Rules CAS). _(nguồn: docs/features/sync-notes)_
 - Kéo dữ liệu về theo con trỏ (pull). _(nguồn: docs/features/sync-pull)_
