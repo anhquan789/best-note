@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 178 thư mục chức năng.
+Tổng: 179 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -159,6 +159,7 @@ Tổng: 178 thư mục chức năng.
 | [sync-gateway-contract](sync-gateway-contract/README.md) | Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân |  |  |
 | [sync-merge-no-loss](sync-merge-no-loss/README.md) | Q60: gộp ba bên không mất chữ (kiểm an toàn cho tự gộp) |  |  |
 | [sync-notes](sync-notes/README.md) | Đẩy ghi chú lên Firestore (cổng + Rules CAS) |  |  |
+| [sync-pull](sync-pull/README.md) | Kéo dữ liệu về theo con trỏ (pull) |  |  |
 | [sync-states](sync-states/README.md) | Trạng thái kết nối: ngoại tuyến, cần mạng, khung chờ mở app |  |  |
 | [sync-status](sync-status/README.md) | Trạng thái đồng bộ (lối vào từ Cài đặt) |  |  |
 | [sync-three-way](sync-three-way/README.md) | Gộp ba bên khi đồng bộ (Q55, WP-07 lát 4) |  |  |
