@@ -1,0 +1,41 @@
+import '../firebase/doc_store.dart';
+
+/// Kho tài liệu trong bộ nhớ, cùng hợp đồng với bản Emulator (test chung ở `test/data/firebase/doc_store_contract.dart`).
+class InMemoryDocStore implements DocStore {
+  InMemoryDocStore({DateTime Function()? now}) : _now = now ?? (() => DateTime.now().toUtc());
+  final DateTime Function() _now;
+  final _docs = <String, Map<String, Object?>>{};
+
+  Object? _copy(Object? v) {
+    if (v is List) return [for (final e in v) _copy(e)];
+    if (v is Map) return {for (final e in v.entries) '${e.key}': _copy(e.value)};
+    return v;
+  }
+
+  @override
+  Future<Map<String, Object?>?> get(String path) async {
+    final d = _docs[path];
+    return d == null ? null : _copy(d)! as Map<String, Object?>;
+  }
+
+  @override
+  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async => [
+        for (final e in _docs.entries)
+          if (_parent(e.key) == collectionPath && e.value.containsKey(field) && e.value[field] == isEqualTo) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+      ];
+
+  String _parent(String path) => path.substring(0, path.lastIndexOf('/'));
+
+  @override
+  Future<void> commit(List<DocWrite> writes) async {
+    final stamp = _now();
+    for (final w in writes) {
+      final data = <String, Object?>{for (final e in w.data.entries) e.key: e.value is ServerTimestamp ? stamp : _copy(e.value)};
+      if (w.merge) {
+        _docs[w.path] = {...?_docs[w.path], ...data};
+      } else {
+        _docs[w.path] = data;
+      }
+    }
+  }
+}

@@ -18,6 +18,17 @@ npm test
 
 CI: job `rules` trong `.github/workflows/ci.yml` chạy đúng lệnh trên mỗi PR.
 
+## Test hợp đồng cổng đồng bộ trên Emulator
+
+Test Dart gắn tag `emulator` (cổng `FirestoreRemoteGateway`, kho `DocStore`) chạy trên cùng Emulator; không có `FIRESTORE_EMULATOR_HOST` thì tự bỏ qua:
+
+```bash
+cd firebase/rules-tests
+npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note "cd ../../app && flutter test --tags emulator"
+```
+
+CI: job `emulator` trong `.github/workflows/ci.yml`.
+
 ## Chạy Emulator để thử app (Auth, Firestore, Storage)
 
 ```bash
