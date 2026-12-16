@@ -17,6 +17,10 @@ import 'firestore_remote_gateway_contract.dart' show op;
 /// Hợp đồng đẩy SỰ KIỆN, VIỆC (có revision, CAS + bumps như ghi chú) và THẺ, MẪU, LIÊN KẾT SỰ KIỆN–GHI CHÚ (không revision, người ghi sau thắng)
 /// của [FirestoreRemoteGateway] trên một [DocStore] bất kỳ (bộ nhớ và Emulator).
 void entityGatewayContract(String name, Future<DocStore> Function() fresh, {Object? skip}) {
+  group('thực thể — $name', () => _entityTests(name, fresh), skip: skip);
+}
+
+void _entityTests(String name, Future<DocStore> Function() fresh) {
   late DocStore store;
   late FirestoreRemoteGateway gw;
   late String uid, base;
@@ -60,7 +64,8 @@ void entityGatewayContract(String name, Future<DocStore> Function() fresh, {Obje
           expect(d[k], p[k], reason: 'trường $k');
         }
         expect(d.containsKey('id'), false);
-        expect((d['revision'], d['lastBumps'], d['opIds'], d['updatedBy'], d['purged']), (1, 1, ['c1'], uid, false));
+        expect(d['opIds'], ['c1']);
+        expect((d['revision'], d['lastBumps'], d['updatedBy'], d['purged']), (1, 1, uid, false));
         expect(d['updatedAt'], isA<DateTime>());
       });
 
@@ -103,8 +108,8 @@ void entityGatewayContract(String name, Future<DocStore> Function() fresh, {Obje
       test('lùi và vượt revision đều xung đột; tạo khi đã có (mã thao tác khác) xung đột', () async {
         await create('x1', opId: 'c1');
         await update('x1', {'title': 'a'}, base: 1);
-        expect(await update('x1', {'title': 'x'}, base: 1), isA<PushConflict>());
-        expect(await update('x1', {'title': 'x'}, base: 9), isA<PushConflict>());
+        expect(await update('x1', {'title': 'x'}, base: 1, opId: 'lui'), isA<PushConflict>());
+        expect(await update('x1', {'title': 'x'}, base: 9, opId: 'vuot'), isA<PushConflict>());
         expect(await create('x1', opId: 'khac'), isA<PushConflict>());
       });
 
@@ -236,7 +241,8 @@ void entityGatewayContract(String name, Future<DocStore> Function() fresh, {Obje
       expect(((await doc(link))!['purged'], (await doc(link))!['noteId']), (false, 'n1'));
       await gw.push(op('event_note', eventNoteKey(series), OutboxKind.create, eventNotePayload(series), base: 0, opId: 'c3'));
       final s = (await doc(series))!;
-      expect((s['occurrenceUtc'], s['noteId']), (isNull, 'n2'));
+      expect(s['occurrenceUtc'], isNull);
+      expect(s['noteId'], 'n2');
     });
 
     test('payload sai: PushRejected', () async {
