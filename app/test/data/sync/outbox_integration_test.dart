@@ -65,7 +65,8 @@ void main() {
       final list = await ops();
       expect(list, hasLength(1), reason: 'create chưa gửi nên đầu hàng vẫn là create; update xếp sau nhưng chờ');
       final all = [...await db.outbox.byStatus(OutboxStatus.pending)];
-      expect(all.map((o) => (o.kind, o.baseRevision)), [(OutboxKind.create, 0), (OutboxKind.update, 1)]);
+      // Q155: create chưa gửi + update liền sau gộp thành MỘT create (base 0), gánh 2 lần tăng revision.
+      expect(all.map((o) => (o.kind, o.baseRevision, o.bumps)), [(OutboxKind.create, 0, 2)]);
       expect(body(all.last)['title'], 'Mới');
       expect(body(all.last)['done'], true);
     });
@@ -75,7 +76,7 @@ void main() {
       final v1 = await r.create(task('k1'));
       await r.update(v1.copyWith(title: 'V2'));
       await expectLater(r.update(v1.copyWith(title: 'Cũ')), throwsA(isA<TaskException>()));
-      expect((await db.outbox.counts()).total, 2);
+      expect((await db.outbox.counts()).total, 1, reason: 'create + update gộp thành một; lần sửa xung đột không xếp thêm');
     });
 
     test('xếp hàng lỗi thì việc cũng không được lưu (cùng một giao dịch)', () async {
@@ -100,7 +101,7 @@ void main() {
       final v2 = await r.updateEvent(v1.copyWith(title: 'Mới'));
       await r.deleteEvent('e1', revision: v2.revision);
       final all = await db.outbox.byStatus(OutboxStatus.pending);
-      expect(all.map((o) => (o.entity, o.kind, o.baseRevision)), [('event', OutboxKind.create, 0), ('event', OutboxKind.update, 1), ('event', OutboxKind.delete, 2)]);
+      expect(all.map((o) => (o.entity, o.kind, o.baseRevision)), [('event', OutboxKind.create, 0), ('event', OutboxKind.delete, 2)], reason: 'update gộp vào create chưa gửi (Q155); delete không bao giờ gộp');
       expect(body(all.first)['rrule'], 'FREQ=WEEKLY');
       expect(body(all.first)['tz'], 'Asia/Tokyo');
       expect(body(all.first)['startUtc'], '2026-11-20T02:00:00.000Z');
@@ -112,7 +113,7 @@ void main() {
       final v1 = await r.createEvent(ev('e1'));
       await r.updateEvent(v1.copyWith(title: 'V2'));
       await expectLater(r.deleteEvent('e1', revision: v1.revision), throwsA(isA<CalendarException>()));
-      expect((await db.outbox.counts()).total, 2);
+      expect((await db.outbox.counts()).total, 1, reason: 'create + update gộp thành một; lần xóa xung đột không xếp thêm');
     });
 
     test('gửi lại createEvent cùng id không xếp hàng thêm', () async {
@@ -132,9 +133,10 @@ void main() {
       final v1 = await r.create(draft);
       await r.save(v1.copyWith(title: 'Họp 2'));
       final all = await db.outbox.byStatus(OutboxStatus.pending);
-      expect(all.map((o) => (o.entity, o.entityId, o.kind, o.baseRevision)), [('note', 'n1', OutboxKind.create, 0), ('note', 'n1', OutboxKind.update, 1)]);
+      expect(all.map((o) => (o.entity, o.entityId, o.kind, o.baseRevision)), [('note', 'n1', OutboxKind.create, 0)], reason: 'update gộp vào create chưa gửi (Q155)');
       expect(((body(all.first)['blocks'] as List).single as Map)['text'], 'Nội dung');
-      expect(body(all.last)['title'], 'Họp 2');
+      expect(body(all.first)['title'], 'Họp 2');
+      expect(all.first.bumps, 2);
     });
 
     test('bỏ ghi chú khi thao tác tạo CHƯA gửi: hủy hết thao tác chờ của ghi chú, không gửi gì lên máy chủ', () async {
@@ -165,7 +167,7 @@ void main() {
       final v1 = await r.create(draft);
       await r.save(v1.copyWith(title: 'V2'));
       await expectLater(r.save(v1.copyWith(title: 'Cũ')), throwsA(isA<Object>()));
-      expect((await db.outbox.counts()).total, 2);
+      expect((await db.outbox.counts()).total, 1, reason: 'create + save gộp thành một; lần lưu xung đột không xếp thêm');
     });
   });
 
@@ -178,12 +180,12 @@ void main() {
     final n2 = await notes.save(n1.copyWith(title: 'Họp 2'));
     final g = FakeRemoteGateway();
     final r = await SyncEngine(db: db, gateway: g, now: () => now, jitter: () => 1).syncOnce();
-    expect((r.pushed, r.conflicts, r.rejected, r.failed), (4, 0, 0, 0));
+    expect((r.pushed, r.conflicts, r.rejected, r.failed), (2, 0, 0, 0)); // mỗi bản ghi: create + update gộp thành MỘT thao tác (Q155)
     // Chỉ thứ tự trên MỘT bản ghi được đảm bảo (các bản ghi khác nhau có thể xen kẽ giữa các đợt).
     List<String> of(String entity) => [for (final o in g.applied.where((o) => o.entity == entity)) o.kind.name];
-    expect(of('task'), ['create', 'update']);
-    expect(of('note'), ['create', 'update']);
-    expect(g.applied, hasLength(4));
+    expect(of('task'), ['create']);
+    expect(of('note'), ['create']);
+    expect(g.applied, hasLength(2));
     expect(g.revisionOf('task', 'k1'), t2.revision);
     expect(g.revisionOf('note', 'n1'), n2.revision);
     expect((await db.outbox.counts()).total, 0);

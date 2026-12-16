@@ -123,6 +123,6 @@ void outboxWiringTests() {
     await c.read(trashRepositoryProvider).restore('n1');
     await db.members.upsert(const Member(id: 'u2', name: 'L', initial: 'L', colorIndex: 0, role: WorkspaceRole.editor));
     await c.read(membersRepositoryProvider).setRole('u2', expected: WorkspaceRole.editor, to: WorkspaceRole.viewer);
-    expect((await db.outbox.counts()).pending, 3, reason: 'create ghi chú + restore + đổi vai trò');
+    expect((await db.outbox.counts()).pending, 2, reason: 'create ghi chú (restore gộp vào create chưa gửi, Q155) + đổi vai trò');
   });
 }
