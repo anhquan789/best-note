@@ -6,6 +6,7 @@ import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
+import 'package:best_note/data/db/database_file_name.dart' show encodeUidForKey;
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
@@ -66,7 +67,12 @@ void main() {
 
   /// [real]: Firebase Auth khả dụng; [signedIn]/[consented]/[enabled]: ba điều kiện còn lại.
   Future<(ProviderContainer, String)> make({bool real = true, bool signedIn = true, bool consented = true, bool? enabled, Map<String, Object> prefs = const {}}) async {
-    SharedPreferences.setMockInitialValues({'pref.syncEnabled': ?enabled, ...prefs});
+    // Lựa chọn đồng bộ lưu theo TỪNG tài khoản (review #477): cổng giả cấp mã 'uid-1' cho tài khoản đầu tiên, phiên cục bộ là 'local'.
+    final who = encodeUidForKey(real && signedIn ? 'uid-1' : 'local');
+    SharedPreferences.setMockInitialValues({
+      'pref.syncEnabled.$who': ?enabled,
+      for (final e in prefs.entries) e.key.startsWith('pref.sync') ? '${e.key}.$who' : e.key: e.value,
+    });
     final sp = await SharedPreferences.getInstance();
     store = CountingStore();
     sched = FakeScheduler();
@@ -112,7 +118,8 @@ void main() {
       c.read(syncOptInProvider.notifier).enable();
       await settle();
       final sp = c.read(sharedPreferencesProvider)!;
-      expect((sp.getBool('pref.syncEnabled'), sp.getBool('pref.syncAsked')), (true, true));
+      final who = encodeUidForKey('uid-1');
+      expect((sp.getBool('pref.syncEnabled.$who'), sp.getBool('pref.syncAsked.$who')), (true, true));
       final (c2, _) = await make(prefs: {'pref.syncAsked': true}, enabled: true);
       expect((c2.read(syncOptInProvider).enabled, c2.read(syncOptInProvider).asked), (true, true));
       c2.read(syncOptInProvider.notifier).disable();
@@ -123,6 +130,71 @@ void main() {
       final (c, _) = await make();
       c.read(syncOptInProvider.notifier).markAsked();
       expect((c.read(syncOptInProvider).enabled, c.read(syncOptInProvider).asked), (false, true));
+    });
+  });
+
+  group('lựa chọn theo từng tài khoản (review #477)', () {
+    Future<void> signOut(ProviderContainer c) async {
+      await c.read(authRepositoryProvider).signOut();
+      c.read(sessionProvider.notifier).signOut();
+    }
+
+    Future<String> signInAs(ProviderContainer c, String email) async {
+      final u = await c.read(emailAuthProvider)!.signUpWithEmail(email, 'secret-1');
+      c.read(sessionProvider.notifier).signIn();
+      c.read(sessionProvider.notifier).consent();
+      return u.id;
+    }
+
+    test('A bật rồi đăng xuất, B đăng nhập thật và đồng ý: với B đồng bộ vẫn TẮT, chưa hỏi, không có lượt đẩy/kéo nào', () async {
+      final (c, uidA) = await make();
+      c.read(syncOptInProvider.notifier).enable();
+      await signOut(c);
+      final uidB = await signInAs(c, 'b@example.com');
+      expect(uidB, isNot(uidA));
+      expect(c.read(syncOptInProvider).enabled, false);
+      expect(c.read(syncOptInProvider).asked, false, reason: 'tờ hỏi phải hiện cho B');
+      expect(c.read(syncBlockProvider), SyncBlock.disabled);
+      await writeNote(c, 'cua-b');
+      await sched.fire();
+      await c.read(syncCoordinatorProvider).syncNow();
+      await settle();
+      expect(store.touches, 0);
+      expect(await store.get('workspaces/p_$uidB/notes/cua-b'), isNull);
+    });
+
+    test('A đăng nhập lại: vẫn bật và đã hỏi (không hỏi lại)', () async {
+      final (c, _) = await make();
+      c.read(syncOptInProvider.notifier).enable();
+      await signOut(c);
+      await signInAs(c, 'b@example.com');
+      await signOut(c);
+      // FakeFirebaseAuthGateway cấp lại cùng mã cho cùng email
+      await c.read(emailAuthProvider)!.signInWithEmail('a@example.com', 'secret-1');
+      c.read(sessionProvider.notifier).signIn();
+      c.read(sessionProvider.notifier).consent();
+      expect(c.read(syncOptInProvider).enabled, true);
+      expect(c.read(syncOptInProvider).asked, true);
+    });
+
+    test('B bật không ảnh hưởng A; khóa lưu riêng từng tài khoản và mã hóa an toàn', () async {
+      final (c, _) = await make();
+      await signOut(c);
+      await signInAs(c, 'b@example.com');
+      c.read(syncOptInProvider.notifier).enable();
+      final keys = c.read(sharedPreferencesProvider)!.getKeys().where((k) => k.startsWith('pref.sync')).toList();
+      expect(keys.every((k) => RegExp(r'^pref\.sync(Enabled|Asked)\.[a-z0-9_]+$').hasMatch(k)), true, reason: '$keys');
+      await signOut(c);
+      await c.read(emailAuthProvider)!.signInWithEmail('a@example.com', 'secret-1');
+      c.read(sessionProvider.notifier).signIn();
+      expect(c.read(syncOptInProvider).enabled, false);
+    });
+
+    test('mã tài khoản thành khóa: không trùng giữa hai mã khác nhau (kể cả chỉ khác hoa/thường hay ký tự lạ)', () {
+      expect(encodeUidForKey('AbC'), isNot(encodeUidForKey('abc')));
+      expect(encodeUidForKey('a/b'), isNot(encodeUidForKey('a_b')));
+      expect(encodeUidForKey('abc123'), 'abc123');
+      expect(encodeUidForKey('../x'), isNot(contains('.')));
     });
   });
 
@@ -248,6 +320,36 @@ void main() {
     });
   });
 
+  group('Rules chưa deploy (permission_denied) không được im lặng', () {
+    test('máy chủ từ chối ghi: trạng thái lỗi kèm mã "permission" (không phải lỗi mạng chung chung), dữ liệu vẫn nằm trong hàng đợi', () async {
+      final (c, _) = await make(enabled: true);
+      // Thay kho bằng kho từ chối mọi ghi như Rules chưa deploy.
+      final denied = _DeniedStore();
+      final c2 = ProviderContainer(parent: c, overrides: [docStoreProvider.overrideWithValue(denied)]);
+      addTearDown(c2.dispose);
+      await writeNote(c2, 'n1');
+      final r = await c2.read(syncCoordinatorProvider).syncNow();
+      await settle();
+      final st = c2.read(syncCoordinatorProvider).status;
+      expect(st.mode, SyncMode.error);
+      expect(st.errorCode, 'permission');
+      expect(r, isNull);
+      expect((await c2.read(appDatabaseProvider).outbox.counts()).total, greaterThan(0));
+    });
+
+    test('lỗi mạng thông thường không mang mã permission', () async {
+      final (c, _) = await make(enabled: true);
+      final down = _DownStore();
+      final c2 = ProviderContainer(parent: c, overrides: [docStoreProvider.overrideWithValue(down)]);
+      addTearDown(c2.dispose);
+      await writeNote(c2, 'n1');
+      await c2.read(syncCoordinatorProvider).syncNow();
+      await settle();
+      expect(c2.read(syncCoordinatorProvider).status.mode, SyncMode.error);
+      expect(c2.read(syncCoordinatorProvider).status.errorCode, isNull);
+    });
+  });
+
   group('SyncCoordinator: điều kiện nằm ngay trong bộ điều phối', () {
     test('eligible=false: syncNow (kể cả bấm tay) không chạy lượt nào; trạng thái "disabled"', () async {
       final (c, _) = await make();
@@ -305,3 +407,19 @@ Map<String, Object?> _remote(String title) => {
     };
 
 NoteRecord _local(String id, String title) => NoteRecord(doc: NoteDocument(id: id, title: title, blocks: const [], revision: 1), updatedAt: DateTime.utc(2026, 12, 17));
+
+class _DeniedStore extends InMemoryDocStore {
+  @override
+  Future<void> commit(List<DocWrite> writes) async => throw const DocPermissionDenied();
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async => throw const DocPermissionDenied();
+}
+
+class _DownStore extends InMemoryDocStore {
+  @override
+  Future<void> commit(List<DocWrite> writes) async => throw const DocUnavailable();
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async => throw const DocUnavailable();
+  @override
+  Future<Map<String, Object?>?> get(String path) async => throw const DocUnavailable();
+}

@@ -86,7 +86,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 600));
       expect(c.read(syncOptInProvider).enabled, false);
       expect(c.read(syncOptInProvider).asked, true);
-      await pump(tester, const SyncOptInHost(child: Text('HOME')), prefs: {'pref.syncAsked': true});
+      await pump(tester, const SyncOptInHost(child: Text('HOME')), prefs: {'pref.syncAsked.local': true});
       expect(find.byKey(const Key('sync-optin')), findsNothing);
     });
 
@@ -124,7 +124,7 @@ void main() {
     });
 
     testWidgets('đã bật và đủ điều kiện: công tắc bật, ghi đang đồng bộ', (tester) async {
-      await pump(tester, const SyncSettingsPage(), block: SyncBlock.none, prefs: {'pref.syncEnabled': true});
+      await pump(tester, const SyncSettingsPage(), block: SyncBlock.none, prefs: {'pref.syncEnabled.local': true});
       expect(find.text(vi.syncAccountSubOn), findsOneWidget);
       expect(tester.widget<Switch>(find.byKey(const Key('sync-account-switch'))).value, true);
     });
@@ -142,7 +142,7 @@ void main() {
     });
 
     testWidgets('đã bật nhưng chưa có máy chủ: công tắc bật + báo chưa kết nối được máy chủ (vẫn tắt được)', (tester) async {
-      final c = await pump(tester, const SyncSettingsPage(), block: SyncBlock.noServer, prefs: {'pref.syncEnabled': true});
+      final c = await pump(tester, const SyncSettingsPage(), block: SyncBlock.noServer, prefs: {'pref.syncEnabled.local': true});
       expect(find.text(vi.syncAccountNoServer), findsOneWidget);
       await tester.tap(find.byKey(const Key('sync-account-row')));
       await tester.pump();
