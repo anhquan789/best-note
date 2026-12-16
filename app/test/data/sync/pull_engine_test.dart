@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
@@ -14,6 +13,7 @@ import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/sync/pull_engine.dart';
 import 'package:best_note/data/sync/remote_gateway.dart';
 import 'package:best_note/data/sync/sync_engine.dart';
+import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../db/db_helper.dart';
@@ -56,6 +56,7 @@ class Device {
 Future<List<String>> titles(AppDatabase db) async => [for (final n in await db.notes.listActive()) n.doc.title]..sort();
 
 void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true; // mỗi "máy" trong test là một DB bộ nhớ riêng
   late InMemoryDocStore store;
   setUp(() => store = InMemoryDocStore());
 
@@ -274,7 +275,8 @@ void main() {
       final r = await b.pull.pull();
       expect(r.applied, 1);
       final got = (await b.db.notes.byId('n1'))!;
-      expect((got.doc.folderId, got.tagIds), ('', isEmpty));
+      expect(got.doc.folderId, '');
+      expect(got.tagIds, isEmpty);
       expect(await b.db.raw('pragma foreign_key_check'), isEmpty);
     });
 

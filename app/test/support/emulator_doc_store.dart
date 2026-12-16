@@ -72,6 +72,35 @@ class EmulatorDocStore implements DocStore {
   }
 
   @override
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    final i = collectionPath.lastIndexOf('/');
+    final parent = collectionPath.substring(0, i), coll = collectionPath.substring(i + 1);
+    final r = await _post(Uri.parse('http://$_host/v1/$_docs/$parent:runQuery'), {
+      'structuredQuery': {
+        'from': [{'collectionId': coll}],
+        'orderBy': [
+          {'field': {'fieldPath': 'updatedAt'}, 'direction': 'ASCENDING'},
+          {'field': {'fieldPath': '__name__'}, 'direction': 'ASCENDING'},
+        ],
+        if (after != null)
+          'startAt': {
+            'values': [
+              _encode(after.updatedAt),
+              {'referenceValue': '$_docs/$collectionPath/${after.docId}'},
+            ],
+            'before': false,
+          },
+        'limit': limit,
+      },
+    });
+    return [
+      for (final row in r['_'] as List)
+        if ((row as Map)['document'] != null)
+          DocSnap(path: ((row['document'] as Map)['name'] as String).split('/documents/').last, data: _decodeFields((row['document'] as Map)['fields'] as Map?)),
+    ];
+  }
+
+  @override
   Future<void> commit(List<DocWrite> writes) async {
     await _post(_url(':commit'), {'writes': _encodeWrites(writes)});
   }
