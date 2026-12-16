@@ -11,9 +11,13 @@ String? get emulatorHost => Platform.environment['FIRESTORE_EMULATOR_HOST'];
 String? get emulatorSkipReason => emulatorHost == null ? 'cần FIRESTORE_EMULATOR_HOST (chạy bằng firebase emulators:exec)' : null;
 
 class EmulatorDocStore implements DocStore {
-  EmulatorDocStore({String? host, this.project = 'demo-best-note'}) : _host = host ?? emulatorHost!;
+  EmulatorDocStore({String? host, this.project = 'demo-best-note'}) : _host = host ?? emulatorHost! {
+    // flutter_test chặn mọi HttpClient (trả 400); Emulator là máy cục bộ nên gỡ chặn cho riêng nhóm test gắn tag `emulator`.
+    HttpOverrides.global = null;
+    _client = HttpClient();
+  }
   final String _host, project;
-  final _client = HttpClient();
+  late final HttpClient _client;
 
   String get _docs => 'projects/$project/databases/(default)/documents';
   Uri _url(String suffix) => Uri.parse('http://$_host/v1/$_docs$suffix');
@@ -52,7 +56,9 @@ class EmulatorDocStore implements DocStore {
     final r = await _post(Uri.parse('http://$_host/v1/$_docs/$parent:runQuery'), {
       'structuredQuery': {
         'from': [{'collectionId': coll}],
-        'where': {'fieldFilter': {'field': {'fieldPath': field}, 'op': 'EQUAL', 'value': _encode(isEqualTo)}},
+        'where': isEqualTo == null
+            ? {'unaryFilter': {'field': {'fieldPath': field}, 'op': 'IS_NULL'}}
+            : {'fieldFilter': {'field': {'fieldPath': field}, 'op': 'EQUAL', 'value': _encode(isEqualTo)}},
       },
     });
     return [
