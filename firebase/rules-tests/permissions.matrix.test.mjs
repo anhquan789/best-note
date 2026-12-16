@@ -13,9 +13,9 @@ const MEMBER_ROLES = capabilities.member;
 const OPS = ['get', 'list', 'create', 'update', 'delete'];
 
 /** Ghi chú có Rules CAS nên cần thân hợp lệ (permissions.json → noteSync.matrixBodies); mọi bộ sưu tập khác dùng {x:..}. */
-const bodies = matrix.noteSync.matrixBodies;
+const bodies = { notes: matrix.noteSync.matrixBodies, ...matrix.docSync.matrixBodies };
 const fill = (b, uid) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v === '$ts' ? serverTimestamp() : v === '$uid' ? uid : v]));
-const bodyOf = (name, kind, uid, fallback) => (name === 'notes' ? fill(bodies[kind], uid) : fallback);
+const bodyOf = (name, kind, uid, fallback) => (bodies[name] ? fill(bodies[name][kind], uid) : fallback);
 
 const uidOf = (role) => (role === 'anonymous' ? null : `${role}1`); // stranger1 không phải thành viên
 

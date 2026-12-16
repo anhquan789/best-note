@@ -30,6 +30,33 @@ service cloud.firestore {
         && d.get('format', 'blocksV1') in ['blocksV1']
         && d.get('purged', false) is bool;
     }
+    // Sự kiện, việc (Q160): cùng kiểu CAS với ghi chú. Thẻ, mẫu, liên kết sự kiện–ghi chú: không revision, chỉ tem updatedAt/updatedBy.
+    function stamped(d) {
+      return d.keys().hasAll(['updatedAt', 'updatedBy']) && d.updatedAt == request.time && d.updatedBy == request.auth.uid && d.get('purged', false) is bool;
+    }
+    function casMeta(d) {
+      return d.keys().hasAll(['revision', 'lastBumps', 'opIds']) && stamped(d)
+        && d.revision is int && d.lastBumps is int && d.lastBumps >= 1 && d.lastBumps <= 100
+        && d.opIds is list && d.opIds.size() <= 20;
+    }
+    function eventShape(d) {
+      return d.keys().hasOnly(['title', 'colorIndex', 'noteId', 'allDay', 'startDate', 'endDate', 'startUtc', 'endUtc', 'tz', 'rrule', 'exdates', 'location', 'attendees', 'reminders', 'revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy', 'purged'])
+        && casMeta(d) && d.get('title', '') is string;
+    }
+    function taskShape(d) {
+      return d.keys().hasOnly(['title', 'done', 'dueDate', 'dueUtc', 'tz', 'assigneeId', 'noteId', 'blockId', 'remindMinutes', 'revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy', 'purged'])
+        && casMeta(d) && d.get('title', '') is string;
+    }
+    function tagShape(d) {
+      return d.keys().hasOnly(['name', 'colorIndex', 'mergedInto', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('name', '') is string;
+    }
+    function templateShape(d) {
+      return d.keys().hasOnly(['name', 'description', 'icon', 'colorIndex', 'createdBy', 'blocks', 'index', 'updatedAt', 'updatedBy', 'purged'])
+        && stamped(d) && d.get('name', '') is string && d.get('blocks', []) is list;
+    }
+    function eventNoteShape(d) {
+      return d.keys().hasOnly(['eventId', 'occurrenceUtc', 'noteId', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('noteId', '') is string;
+    }
     function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
 
     match /users/{uid} {
@@ -87,9 +114,48 @@ service cloud.firestore {
         allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
       }
 
+      match /events/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && eventShape(request.resource.data)
+          && request.resource.data.revision == request.resource.data.lastBumps && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && eventShape(request.resource.data) && resource.data.get('purged', false) == false
+          && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
+        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+      }
+
+      match /tasks/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && taskShape(request.resource.data)
+          && request.resource.data.revision == request.resource.data.lastBumps && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && taskShape(request.resource.data) && resource.data.get('purged', false) == false
+          && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
+        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+      }
+
+      match /tags/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && tagShape(request.resource.data) && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && tagShape(request.resource.data);
+        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+      }
+
+      match /templates/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && templateShape(request.resource.data) && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && templateShape(request.resource.data);
+        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+      }
+
+      match /eventNotes/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && eventNoteShape(request.resource.data) && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && eventNoteShape(request.resource.data);
+        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+      }
+
       match /{coll}/{doc} {
-        allow read: if isMember(wid) && coll in ['folders', 'events', 'tasks'];
-        allow write: if canWrite(wid) && coll in ['folders', 'events', 'tasks'];
+        allow read: if isMember(wid) && coll in ['folders'];
+        allow write: if canWrite(wid) && coll in ['folders'];
       }
 
       match /notes/{nid}/{sub}/{doc} {
