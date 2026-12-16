@@ -61,7 +61,7 @@ class SyncEngine {
                 pushed++;
               case PushConflict(:final remotePayload):
                 await db.outbox.markConflict(op.opId, remotePayload: remotePayload);
-                if (op.entity == 'note' && await autoMerge?.call(op.opId) == true) {
+                if (await autoMerge?.call(op.opId) == true) {
                   autoMerged++; // bản gộp đã xếp lại thành thao tác chờ; vòng sau sẽ gửi
                 } else {
                   conflicts++;

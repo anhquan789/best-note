@@ -83,3 +83,31 @@ String eventNoteKey(EventNoteLink l) => '${l.eventId}|${l.occurrenceStartUtc?.to
 Map<String, Object?> eventNotePayload(EventNoteLink l) => {'eventId': l.eventId, 'occurrenceUtc': l.occurrenceStartUtc == null ? null : _utc(l.occurrenceStartUtc!), 'noteId': l.noteId};
 
 Map<String, Object?> attachmentPayload(NoteAttachment a) => {'id': a.id, 'noteId': a.noteId, 'name': a.name, 'sizeBytes': a.sizeBytes, 'addedBy': a.addedBy};
+
+// ---- Ngược lại: dựng mô hình từ JSON của thao tác/bản máy chủ. Dữ liệu sai kiểu không làm sập: dùng giá trị mặc định. ----
+
+String _s(Object? v) => v is String ? v : '';
+DateTime? _dt(Object? v) => v is String ? DateTime.tryParse(v)?.toUtc() : null;
+
+CalendarEvent eventFromPayload(Map<String, Object?> p, {required int revision}) {
+  final ex = [for (final e in (p['exdates'] as List? ?? const [])) if (_dt(e) != null) _dt(e)!];
+  final att = [for (final e in (p['attendees'] as List? ?? const [])) if (e is String) e];
+  final rem = [for (final e in (p['reminders'] as List? ?? const [])) if (e is int) e];
+  final color = p['colorIndex'] is int ? p['colorIndex']! as int : 0;
+  final start = _dt(p['startDate']);
+  if (p['allDay'] == true && start != null) {
+    return CalendarEvent.allDay(id: _s(p['id']), title: _s(p['title']), startDate: start, endDate: _dt(p['endDate']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: p['rrule'] as String?, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
+  }
+  final su = _dt(p['startUtc']) ?? DateTime.utc(1970);
+  return CalendarEvent.timed(id: _s(p['id']), title: _s(p['title']), startUtc: su, endUtc: _dt(p['endUtc']) ?? su, tz: _s(p['tz']).isEmpty ? 'UTC' : _s(p['tz']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: p['rrule'] as String?, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
+}
+
+DayTask taskFromPayload(Map<String, Object?> p, {required int revision}) {
+  final due = _dt(p['dueUtc']);
+  final remind = p['remindMinutes'] is int ? p['remindMinutes']! as int : null;
+  if (due != null) {
+    return DayTask.timed(id: _s(p['id']), title: _s(p['title']), dueUtc: due, tz: _s(p['tz']).isEmpty ? 'UTC' : _s(p['tz']), done: p['done'] == true, revision: revision, assigneeId: _s(p['assigneeId']), noteId: _s(p['noteId']), blockId: _s(p['blockId']), remindMinutes: remind);
+  }
+  return DayTask.dated(id: _s(p['id']), title: _s(p['title']), dueDate: _dt(p['dueDate']) ?? DateTime.utc(1970), done: p['done'] == true, revision: revision, assigneeId: _s(p['assigneeId']), noteId: _s(p['noteId']), blockId: _s(p['blockId']), remindMinutes: remind);
+}
+

@@ -6285,6 +6285,608 @@ class SyncCursorRowsCompanion extends UpdateCompanion<SyncCursorRow> {
   }
 }
 
+class $SyncDeferredRowsTable extends SyncDeferredRows
+    with TableInfo<$SyncDeferredRowsTable, SyncDeferredRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncDeferredRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _docIdMeta = const VerificationMeta('docId');
+  @override
+  late final GeneratedColumn<String> docId = GeneratedColumn<String>(
+    'doc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [entity, docId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_deferred';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncDeferredRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('doc_id')) {
+      context.handle(
+        _docIdMeta,
+        docId.isAcceptableOrUnknown(data['doc_id']!, _docIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_docIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {entity, docId};
+  @override
+  SyncDeferredRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncDeferredRow(
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      docId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}doc_id'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncDeferredRowsTable createAlias(String alias) {
+    return $SyncDeferredRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncDeferredRow extends DataClass implements Insertable<SyncDeferredRow> {
+  final String entity;
+  final String docId;
+  const SyncDeferredRow({required this.entity, required this.docId});
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['entity'] = Variable<String>(entity);
+    map['doc_id'] = Variable<String>(docId);
+    return map;
+  }
+
+  SyncDeferredRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncDeferredRowsCompanion(
+      entity: Value(entity),
+      docId: Value(docId),
+    );
+  }
+
+  factory SyncDeferredRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncDeferredRow(
+      entity: serializer.fromJson<String>(json['entity']),
+      docId: serializer.fromJson<String>(json['docId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'entity': serializer.toJson<String>(entity),
+      'docId': serializer.toJson<String>(docId),
+    };
+  }
+
+  SyncDeferredRow copyWith({String? entity, String? docId}) => SyncDeferredRow(
+    entity: entity ?? this.entity,
+    docId: docId ?? this.docId,
+  );
+  SyncDeferredRow copyWithCompanion(SyncDeferredRowsCompanion data) {
+    return SyncDeferredRow(
+      entity: data.entity.present ? data.entity.value : this.entity,
+      docId: data.docId.present ? data.docId.value : this.docId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncDeferredRow(')
+          ..write('entity: $entity, ')
+          ..write('docId: $docId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(entity, docId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncDeferredRow &&
+          other.entity == this.entity &&
+          other.docId == this.docId);
+}
+
+class SyncDeferredRowsCompanion extends UpdateCompanion<SyncDeferredRow> {
+  final Value<String> entity;
+  final Value<String> docId;
+  final Value<int> rowid;
+  const SyncDeferredRowsCompanion({
+    this.entity = const Value.absent(),
+    this.docId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncDeferredRowsCompanion.insert({
+    required String entity,
+    required String docId,
+    this.rowid = const Value.absent(),
+  }) : entity = Value(entity),
+       docId = Value(docId);
+  static Insertable<SyncDeferredRow> custom({
+    Expression<String>? entity,
+    Expression<String>? docId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (entity != null) 'entity': entity,
+      if (docId != null) 'doc_id': docId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncDeferredRowsCompanion copyWith({
+    Value<String>? entity,
+    Value<String>? docId,
+    Value<int>? rowid,
+  }) {
+    return SyncDeferredRowsCompanion(
+      entity: entity ?? this.entity,
+      docId: docId ?? this.docId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (docId.present) {
+      map['doc_id'] = Variable<String>(docId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncDeferredRowsCompanion(')
+          ..write('entity: $entity, ')
+          ..write('docId: $docId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncLogRowsTable extends SyncLogRows
+    with TableInfo<$SyncLogRowsTable, SyncLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncLogRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _atUsMeta = const VerificationMeta('atUs');
+  @override
+  late final GeneratedColumn<int> atUs = GeneratedColumn<int>(
+    'at_us',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detailMeta = const VerificationMeta('detail');
+  @override
+  late final GeneratedColumn<String> detail = GeneratedColumn<String>(
+    'detail',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    atUs,
+    kind,
+    entity,
+    entityId,
+    detail,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at_us')) {
+      context.handle(
+        _atUsMeta,
+        atUs.isAcceptableOrUnknown(data['at_us']!, _atUsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_atUsMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('detail')) {
+      context.handle(
+        _detailMeta,
+        detail.isAcceptableOrUnknown(data['detail']!, _detailMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      atUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}at_us'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      detail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}detail'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncLogRowsTable createAlias(String alias) {
+    return $SyncLogRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncLogRow extends DataClass implements Insertable<SyncLogRow> {
+  final int id;
+  final int atUs;
+  final String kind;
+  final String entity;
+  final String entityId;
+  final String detail;
+  const SyncLogRow({
+    required this.id,
+    required this.atUs,
+    required this.kind,
+    required this.entity,
+    required this.entityId,
+    required this.detail,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at_us'] = Variable<int>(atUs);
+    map['kind'] = Variable<String>(kind);
+    map['entity'] = Variable<String>(entity);
+    map['entity_id'] = Variable<String>(entityId);
+    map['detail'] = Variable<String>(detail);
+    return map;
+  }
+
+  SyncLogRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncLogRowsCompanion(
+      id: Value(id),
+      atUs: Value(atUs),
+      kind: Value(kind),
+      entity: Value(entity),
+      entityId: Value(entityId),
+      detail: Value(detail),
+    );
+  }
+
+  factory SyncLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      atUs: serializer.fromJson<int>(json['atUs']),
+      kind: serializer.fromJson<String>(json['kind']),
+      entity: serializer.fromJson<String>(json['entity']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      detail: serializer.fromJson<String>(json['detail']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'atUs': serializer.toJson<int>(atUs),
+      'kind': serializer.toJson<String>(kind),
+      'entity': serializer.toJson<String>(entity),
+      'entityId': serializer.toJson<String>(entityId),
+      'detail': serializer.toJson<String>(detail),
+    };
+  }
+
+  SyncLogRow copyWith({
+    int? id,
+    int? atUs,
+    String? kind,
+    String? entity,
+    String? entityId,
+    String? detail,
+  }) => SyncLogRow(
+    id: id ?? this.id,
+    atUs: atUs ?? this.atUs,
+    kind: kind ?? this.kind,
+    entity: entity ?? this.entity,
+    entityId: entityId ?? this.entityId,
+    detail: detail ?? this.detail,
+  );
+  SyncLogRow copyWithCompanion(SyncLogRowsCompanion data) {
+    return SyncLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      atUs: data.atUs.present ? data.atUs.value : this.atUs,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      detail: data.detail.present ? data.detail.value : this.detail,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncLogRow(')
+          ..write('id: $id, ')
+          ..write('atUs: $atUs, ')
+          ..write('kind: $kind, ')
+          ..write('entity: $entity, ')
+          ..write('entityId: $entityId, ')
+          ..write('detail: $detail')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, atUs, kind, entity, entityId, detail);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncLogRow &&
+          other.id == this.id &&
+          other.atUs == this.atUs &&
+          other.kind == this.kind &&
+          other.entity == this.entity &&
+          other.entityId == this.entityId &&
+          other.detail == this.detail);
+}
+
+class SyncLogRowsCompanion extends UpdateCompanion<SyncLogRow> {
+  final Value<int> id;
+  final Value<int> atUs;
+  final Value<String> kind;
+  final Value<String> entity;
+  final Value<String> entityId;
+  final Value<String> detail;
+  const SyncLogRowsCompanion({
+    this.id = const Value.absent(),
+    this.atUs = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.detail = const Value.absent(),
+  });
+  SyncLogRowsCompanion.insert({
+    this.id = const Value.absent(),
+    required int atUs,
+    required String kind,
+    required String entity,
+    required String entityId,
+    this.detail = const Value.absent(),
+  }) : atUs = Value(atUs),
+       kind = Value(kind),
+       entity = Value(entity),
+       entityId = Value(entityId);
+  static Insertable<SyncLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? atUs,
+    Expression<String>? kind,
+    Expression<String>? entity,
+    Expression<String>? entityId,
+    Expression<String>? detail,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (atUs != null) 'at_us': atUs,
+      if (kind != null) 'kind': kind,
+      if (entity != null) 'entity': entity,
+      if (entityId != null) 'entity_id': entityId,
+      if (detail != null) 'detail': detail,
+    });
+  }
+
+  SyncLogRowsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? atUs,
+    Value<String>? kind,
+    Value<String>? entity,
+    Value<String>? entityId,
+    Value<String>? detail,
+  }) {
+    return SyncLogRowsCompanion(
+      id: id ?? this.id,
+      atUs: atUs ?? this.atUs,
+      kind: kind ?? this.kind,
+      entity: entity ?? this.entity,
+      entityId: entityId ?? this.entityId,
+      detail: detail ?? this.detail,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (atUs.present) {
+      map['at_us'] = Variable<int>(atUs.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (detail.present) {
+      map['detail'] = Variable<String>(detail.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncLogRowsCompanion(')
+          ..write('id: $id, ')
+          ..write('atUs: $atUs, ')
+          ..write('kind: $kind, ')
+          ..write('entity: $entity, ')
+          ..write('entityId: $entityId, ')
+          ..write('detail: $detail')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6302,6 +6904,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $NoteAttachmentRowsTable noteAttachmentRows =
       $NoteAttachmentRowsTable(this);
   late final $SyncCursorRowsTable syncCursorRows = $SyncCursorRowsTable(this);
+  late final $SyncDeferredRowsTable syncDeferredRows = $SyncDeferredRowsTable(
+    this,
+  );
+  late final $SyncLogRowsTable syncLogRows = $SyncLogRowsTable(this);
   late final Index idxNotesFolder = Index(
     'idx_notes_folder',
     'CREATE INDEX idx_notes_folder ON notes (folder_id)',
@@ -6356,6 +6962,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     eventNoteRows,
     noteAttachmentRows,
     syncCursorRows,
+    syncDeferredRows,
+    syncLogRows,
     idxNotesFolder,
     idxNotesDeletedAt,
     idxNoteTagsTag,
@@ -10745,6 +11353,386 @@ typedef $$SyncCursorRowsTableProcessedTableManager =
       SyncCursorRow,
       PrefetchHooks Function()
     >;
+typedef $$SyncDeferredRowsTableCreateCompanionBuilder =
+    SyncDeferredRowsCompanion Function({
+      required String entity,
+      required String docId,
+      Value<int> rowid,
+    });
+typedef $$SyncDeferredRowsTableUpdateCompanionBuilder =
+    SyncDeferredRowsCompanion Function({
+      Value<String> entity,
+      Value<String> docId,
+      Value<int> rowid,
+    });
+
+class $$SyncDeferredRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncDeferredRowsTable> {
+  $$SyncDeferredRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncDeferredRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncDeferredRowsTable> {
+  $$SyncDeferredRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncDeferredRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncDeferredRowsTable> {
+  $$SyncDeferredRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get docId =>
+      $composableBuilder(column: $table.docId, builder: (column) => column);
+}
+
+class $$SyncDeferredRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncDeferredRowsTable,
+          SyncDeferredRow,
+          $$SyncDeferredRowsTableFilterComposer,
+          $$SyncDeferredRowsTableOrderingComposer,
+          $$SyncDeferredRowsTableAnnotationComposer,
+          $$SyncDeferredRowsTableCreateCompanionBuilder,
+          $$SyncDeferredRowsTableUpdateCompanionBuilder,
+          (
+            SyncDeferredRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SyncDeferredRowsTable,
+              SyncDeferredRow
+            >,
+          ),
+          SyncDeferredRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncDeferredRowsTableTableManager(
+    _$AppDatabase db,
+    $SyncDeferredRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncDeferredRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncDeferredRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncDeferredRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> entity = const Value.absent(),
+                Value<String> docId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncDeferredRowsCompanion(
+                entity: entity,
+                docId: docId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String entity,
+                required String docId,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncDeferredRowsCompanion.insert(
+                entity: entity,
+                docId: docId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncDeferredRowsTable, SyncDeferredRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncDeferredRowsTable,
+                    SyncDeferredRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncDeferredRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncDeferredRowsTable,
+      SyncDeferredRow,
+      $$SyncDeferredRowsTableFilterComposer,
+      $$SyncDeferredRowsTableOrderingComposer,
+      $$SyncDeferredRowsTableAnnotationComposer,
+      $$SyncDeferredRowsTableCreateCompanionBuilder,
+      $$SyncDeferredRowsTableUpdateCompanionBuilder,
+      (
+        SyncDeferredRow,
+        BaseReferences<_$AppDatabase, $SyncDeferredRowsTable, SyncDeferredRow>,
+      ),
+      SyncDeferredRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncLogRowsTableCreateCompanionBuilder =
+    SyncLogRowsCompanion Function({
+      Value<int> id,
+      required int atUs,
+      required String kind,
+      required String entity,
+      required String entityId,
+      Value<String> detail,
+    });
+typedef $$SyncLogRowsTableUpdateCompanionBuilder =
+    SyncLogRowsCompanion Function({
+      Value<int> id,
+      Value<int> atUs,
+      Value<String> kind,
+      Value<String> entity,
+      Value<String> entityId,
+      Value<String> detail,
+    });
+
+class $$SyncLogRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncLogRowsTable> {
+  $$SyncLogRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get atUs => $composableBuilder(
+    column: $table.atUs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncLogRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncLogRowsTable> {
+  $$SyncLogRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get atUs => $composableBuilder(
+    column: $table.atUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncLogRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncLogRowsTable> {
+  $$SyncLogRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get atUs =>
+      $composableBuilder(column: $table.atUs, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get detail =>
+      $composableBuilder(column: $table.detail, builder: (column) => column);
+}
+
+class $$SyncLogRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncLogRowsTable,
+          SyncLogRow,
+          $$SyncLogRowsTableFilterComposer,
+          $$SyncLogRowsTableOrderingComposer,
+          $$SyncLogRowsTableAnnotationComposer,
+          $$SyncLogRowsTableCreateCompanionBuilder,
+          $$SyncLogRowsTableUpdateCompanionBuilder,
+          (
+            SyncLogRow,
+            BaseReferences<_$AppDatabase, $SyncLogRowsTable, SyncLogRow>,
+          ),
+          SyncLogRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncLogRowsTableTableManager(_$AppDatabase db, $SyncLogRowsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncLogRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncLogRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncLogRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> atUs = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String> detail = const Value.absent(),
+              }) => SyncLogRowsCompanion(
+                id: id,
+                atUs: atUs,
+                kind: kind,
+                entity: entity,
+                entityId: entityId,
+                detail: detail,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int atUs,
+                required String kind,
+                required String entity,
+                required String entityId,
+                Value<String> detail = const Value.absent(),
+              }) => SyncLogRowsCompanion.insert(
+                id: id,
+                atUs: atUs,
+                kind: kind,
+                entity: entity,
+                entityId: entityId,
+                detail: detail,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncLogRowsTable, SyncLogRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncLogRowsTable, SyncLogRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncLogRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncLogRowsTable,
+      SyncLogRow,
+      $$SyncLogRowsTableFilterComposer,
+      $$SyncLogRowsTableOrderingComposer,
+      $$SyncLogRowsTableAnnotationComposer,
+      $$SyncLogRowsTableCreateCompanionBuilder,
+      $$SyncLogRowsTableUpdateCompanionBuilder,
+      (
+        SyncLogRow,
+        BaseReferences<_$AppDatabase, $SyncLogRowsTable, SyncLogRow>,
+      ),
+      SyncLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -10775,4 +11763,8 @@ class $AppDatabaseManager {
       $$NoteAttachmentRowsTableTableManager(_db, _db.noteAttachmentRows);
   $$SyncCursorRowsTableTableManager get syncCursorRows =>
       $$SyncCursorRowsTableTableManager(_db, _db.syncCursorRows);
+  $$SyncDeferredRowsTableTableManager get syncDeferredRows =>
+      $$SyncDeferredRowsTableTableManager(_db, _db.syncDeferredRows);
+  $$SyncLogRowsTableTableManager get syncLogRows =>
+      $$SyncLogRowsTableTableManager(_db, _db.syncLogRows);
 }

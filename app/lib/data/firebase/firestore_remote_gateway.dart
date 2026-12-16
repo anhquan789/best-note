@@ -278,6 +278,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
       if (d['colorIndex'] != null) 'colorIndex': d['colorIndex'],
       if (d['icon'] != null) 'icon': d['icon'],
       if (d['trashedAt'] is DateTime) 'deletedAt': (d['trashedAt']! as DateTime).toUtc().toIso8601String(),
+      if (d['trashedAt'] is DateTime && d['deletedBy'] is String) 'deletedBy': d['deletedBy'],
       'revision': d['revision'] ?? 0,
     });
   }

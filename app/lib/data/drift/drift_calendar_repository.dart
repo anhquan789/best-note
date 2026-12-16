@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../db/app_database.dart';
 import '../errors/err_code.dart';
 import 'event_note_cleanup.dart';
@@ -43,7 +45,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventPayload(saved), baseRevision: event.revision);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventPayload(saved), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventPayload(cur)));
         return saved;
       });
 
@@ -75,7 +77,7 @@ class DriftCalendarRepository implements CalendarRepository {
           if (e.id == sid) {
             final s = e.copyWith(revision: cur!.revision + 1);
             await db.events.upsert(s);
-            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventPayload(s), baseRevision: cur.revision);
+            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventPayload(s), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventPayload(cur)));
             saved.add(s);
             continue;
           }
@@ -100,4 +102,11 @@ class DriftCalendarRepository implements CalendarRepository {
         await _links.restore(change.restoreLinks);
         return saved;
       });
+
+  /// Bản gốc để gộp theo trường khi xung đột: bản ngay trước lần sửa chưa đồng bộ ĐẦU TIÊN (sửa tiếp thì giữ bản gốc đã lưu ở thao tác chờ).
+  Future<Map<String, Object?>?> _baseDoc(String id, Map<String, Object?> before) async {
+    if (outbox == null) return null;
+    final prior = await db.outbox.pendingBaseDoc('event', id);
+    return prior == null ? before : jsonDecode(prior) as Map<String, Object?>;
+  }
 }
