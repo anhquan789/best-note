@@ -179,6 +179,16 @@ void main() {
       await unmount(tester);
     });
 
+    testWidgets('Q162: ghi chú khóa hiện nhãn "Chỉ ở máy này" (không đồng bộ); chưa khóa thì không có nhãn', (tester) async {
+      await pumpWith(tester, const NoteLockPage(noteId: 'n1'));
+      expect(find.byKey(const Key('nl-local-only')), findsNothing);
+      await tapKey(tester, 'nl-switch');
+      expect(find.byKey(const Key('nl-local-only')), findsOneWidget);
+      expect(find.textContaining('Chỉ ở máy này'), findsOneWidget);
+      expect(find.textContaining('không được đồng bộ lên tài khoản'), findsOneWidget);
+      await unmount(tester);
+    });
+
     testWidgets('bật khóa khi đang xem ghi chú: không bị khóa văng ngay (đã coi là mở)', (tester) async {
       await pumpWith(tester, const NoteLockPage(noteId: 'n1'));
       await tapKey(tester, 'nl-switch');
