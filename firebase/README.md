@@ -14,7 +14,7 @@ npm ci
 npm test
 ```
 
-`npm test` chạy `firebase emulators:exec --only firestore --project demo-best-note "node --test"`: project `demo-*` nên **không gọi mạng và không chạm `teamnotes-dev`**. Gồm: `firestore.rules.test.mjs` (các kịch bản cụ thể) và `permissions.matrix.test.mjs` (ma trận vai trò × thao tác × bộ sưu tập sinh từ `permissions.json`, cùng file mà test Dart đọc, kèm kiểm đồng bộ ma trận ↔ rules). Kết quả hiện tại: 422 test, 0 lỗi.
+`npm test` chạy `firebase emulators:exec --only firestore --project demo-best-note "node --test"`: project `demo-*` nên **không gọi mạng và không chạm `teamnotes-dev`**. Gồm: `firestore.rules.test.mjs` (các kịch bản cụ thể) và `permissions.matrix.test.mjs` (ma trận vai trò × thao tác × bộ sưu tập sinh từ `permissions.json`, cùng file mà test Dart đọc, kèm kiểm đồng bộ ma trận ↔ rules). Gồm cả `personal-workspace.test.mjs` (Rules phương án B: tạo đúng một không gian cá nhân `p_<uid>`, các ca tấn công). Kết quả hiện tại: 451 test, 0 lỗi.
 
 CI: job `rules` trong `.github/workflows/ci.yml` chạy đúng lệnh trên mỗi PR.
 
@@ -29,6 +29,6 @@ Cổng theo `firebase.json`: Auth 9099, Firestore 8080, Storage 9199, giao diệ
 
 ## Việc chỉ chủ dự án làm (agent chỉ đề xuất lệnh)
 
-- Triển khai rules lên `teamnotes-dev`: `firebase deploy --only firestore:rules --project teamnotes-dev` (chưa chạy; rules hiện **chưa** được triển khai).
+- Triển khai rules lên `teamnotes-dev`: `firebase deploy --only firestore:rules --project teamnotes-dev` (chưa chạy; rules, kể cả phần không gian cá nhân `p_<uid>`, hiện **chưa** được triển khai; đồng bộ thật chỉ chạy được sau khi chủ dự án chạy lệnh này).
 - Nâng Blaze (cần cho Cloud Functions), tạo project prod, đổi nhà cung cấp đăng nhập, hạn chế khóa API.
 - Không bao giờ commit `google-services.json`, `GoogleService-Info.plist`, khóa service account hay mật khẩu (kho công khai); `tool/tests/firebase_config_test.py` kiểm điều này.
