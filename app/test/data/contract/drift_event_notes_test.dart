@@ -29,7 +29,8 @@ void main() {
       await repo.link(link('e1', 'n1', DateTime.utc(2026, 11, 2, 2)));
       await repo.link(link('e1', 'n2', DateTime.utc(2026, 11, 2, 2)));
       await repo.link(link('e1', 'ser'));
-      expect(await ops(), [('e1|${DateTime.utc(2026, 11, 2, 2).millisecondsSinceEpoch}', OutboxKind.create), ('e1|${DateTime.utc(2026, 11, 2, 2).millisecondsSinceEpoch}', OutboxKind.update), ('e1|series', OutboxKind.create)]);
+      // Gắn lại cùng khóa khi thao tác tạo chưa gửi: update gộp vào create (Q155), nên chỉ còn hai thao tác create.
+      expect(await ops(), [('e1|${DateTime.utc(2026, 11, 2, 2).millisecondsSinceEpoch}', OutboxKind.create), ('e1|series', OutboxKind.create)]);
     });
 
     test('gỡ theo sự kiện/ghi chú → một thao tác delete cho MỖI liên kết bị gỡ; không có gì để gỡ thì không ghi gì', () async {

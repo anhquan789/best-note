@@ -53,10 +53,11 @@ void main() {
       await editLocal([b('a', 'A1'), b('b', 'B0'), b('c', 'C0')]);
       await editLocal([b('a', 'A2'), b('b', 'B0'), b('c', 'C0')]);
       final q = await db.outbox.byStatus(OutboxStatus.pending);
-      expect(q, hasLength(2));
+      expect(q, hasLength(1), reason: 'hai lần sửa liên tiếp chưa gửi được gộp thành một (Q155)');
       final base0 = jsonDecode(q[0].baseDoc!) as Map<String, Object?>;
-      expect(documentFromPayload(base0, revision: 1).blocks.map((x) => x.text), ['A0', 'B0', 'C0']);
-      expect(q[1].baseDoc, q[0].baseDoc, reason: 'hai lần sửa chưa đồng bộ cùng xuất phát từ một bản gốc');
+      expect(documentFromPayload(base0, revision: 1).blocks.map((x) => x.text), ['A0', 'B0', 'C0'], reason: 'thao tác gộp giữ bản gốc của lần sửa ĐẦU TIÊN');
+      expect(q[0].bumps, 2);
+      expect(documentFromPayload(jsonDecode(q[0].payload) as Map<String, Object?>, revision: 3).blocks.map((x) => x.text), ['A2', 'B0', 'C0'], reason: 'nội dung là lần sửa sau cùng');
     });
 
     test('đã đồng bộ xong thì lần sửa kế tiếp lấy bản vừa đồng bộ làm gốc', () async {

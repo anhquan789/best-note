@@ -184,7 +184,8 @@ void main() {
     final cur = await notes.load('n1');
     await notes.save(cur.copyWith(title: 'Sau khôi phục'));
     final r = await e.syncOnce();
-    expect((r.pushed, r.conflicts, r.rejected), (2, 0, 0));
+    // Khôi phục và lưu tiếp là hai lần sửa liên tiếp chưa gửi: gộp thành MỘT thao tác gánh hai lần tăng revision (Q155), máy chủ vẫn lên đúng 3.
+    expect((r.pushed, r.conflicts, r.rejected), (1, 0, 0));
     expect(g.revisionOf('note', 'n1'), 3);
     expect((await notes.load('n1')).revision, 3);
   });
