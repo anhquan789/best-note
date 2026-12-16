@@ -7,6 +7,9 @@ import 'doc_store.dart';
 /// Mã không gian cá nhân của một người: cố định theo `uid` (SYNC-DESIGN §2.3, phương án B) nên mỗi người chỉ có đúng một.
 String personalWorkspaceId(String uid) => 'p_$uid';
 
+/// Độ dài tên không gian tối đa mà Rules cho phép (khớp `personalWorkspace.nameMaxLength` trong `firebase/permissions.json`).
+const personalWorkspaceNameMax = 80;
+
 /// Cổng đẩy thao tác lên Firestore (không gian cá nhân `workspaces/p_<uid>`), nói chuyện qua [DocStore].
 ///
 /// Lát 1 mới hỗ trợ **thư mục** (`folder`, và thứ tự `folders/order`): thực thể không revision, người ghi sau thắng, nên `set(merge)`
@@ -28,10 +31,13 @@ class FirestoreRemoteGateway implements RemoteGateway {
   /// Tạo không gian cá nhân + thành viên chủ sở hữu trong một lần ghi; đã có thì không làm gì. Trả true nếu vừa tạo.
   /// Cần Rules của phương án B (lát 2): trước đó Rules hiện hành từ chối ([DocPermissionDenied]).
   Future<bool> ensurePersonalWorkspace(String name) async {
+    final clean = name.trim();
+    if (clean.isEmpty) throw ArgumentError.value(name, 'name', 'empty workspace name');
+    final shown = String.fromCharCodes(clean.runes.take(personalWorkspaceNameMax)); // theo ký tự Unicode, không chẻ cặp thay thế
     try {
       if (await store.get(_base) != null) return false;
       await store.commit([
-        DocWrite.set(_base, {'name': name, 'ownerUid': uid, 'plan': 'free', 'kind': 'personal', 'createdAt': serverTimestamp}, merge: false),
+        DocWrite.set(_base, {'name': shown, 'ownerUid': uid, 'plan': 'free', 'kind': 'personal', 'createdAt': serverTimestamp}, merge: false),
         DocWrite.set('$_base/members/$uid', {'role': 'owner', 'joinedAt': serverTimestamp}, merge: false),
       ]);
       return true;
