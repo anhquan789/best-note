@@ -13,6 +13,8 @@ String personalWorkspaceId(String uid) => 'p_$uid';
 /// tự idempotent. Thực thể khác trả [PushRejected] (kèm lý do) cho tới khi lát của chúng tới; cổng chưa được nối vào app
 /// (`remoteGatewayProvider` vẫn là cổng "chưa kết nối"), nên chưa thao tác thật nào bị từ chối.
 ///
+/// Lý do của [PushRejected] là mã kỹ thuật (`unsupported_entity:<tên>`, `permission_denied`, `bad_payload:<mã>`), không phải chữ hiện cho người dùng.
+///
 /// Chưa có giao dịch/so sánh-và-đặt: xóa thư mục tăng `revision` của ghi chú bằng đọc-rồi-ghi (an toàn cho một người một máy);
 /// lát 3 thay bằng giao dịch cùng CAS của ghi chú.
 class FirestoreRemoteGateway implements RemoteGateway {
@@ -47,14 +49,14 @@ class FirestoreRemoteGateway implements RemoteGateway {
         case ('folders', 'order'):
           return await _folderOrder(op);
         default:
-          return PushRejected('Chưa hỗ trợ đồng bộ "${op.entity}"');
+          return PushRejected('unsupported_entity:${op.entity}');
       }
     } on DocUnavailable {
       throw const RemoteUnavailable();
     } on DocPermissionDenied {
-      return const PushRejected('Bạn không có quyền ghi vào không gian này');
+      return const PushRejected('permission_denied');
     } on _BadPayload catch (e) {
-      return PushRejected('Dữ liệu thao tác không hợp lệ: ${e.why}');
+      return PushRejected('bad_payload:${e.why}');
     }
   }
 
@@ -63,7 +65,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
       final v = jsonDecode(op.payload);
       if (v is Map<String, Object?>) return v;
     } catch (_) {}
-    throw const _BadPayload('không phải JSON đối tượng');
+    throw const _BadPayload('not_a_json_object');
   }
 
   Future<PushResult> _folder(OutboxOp op) async {
@@ -73,7 +75,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
       case OutboxKind.create:
       case OutboxKind.update:
         final name = p['name'];
-        if (name is! String || name.isEmpty) throw const _BadPayload('thiếu tên thư mục');
+        if (name is! String || name.isEmpty) throw const _BadPayload('folder_name_missing');
         final color = p['colorIndex'];
         await store.commit([
           DocWrite.set(path, {'name': name, 'colorIndex': color is int ? color : 0, 'purged': false, 'updatedAt': serverTimestamp, 'updatedBy': uid}),
@@ -100,7 +102,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
 
   Future<PushResult> _folderOrder(OutboxOp op) async {
     final ids = _payload(op)['ids'];
-    if (ids is! List || ids.any((e) => e is! String)) throw const _BadPayload('danh sách thứ tự sai');
+    if (ids is! List || ids.any((e) => e is! String)) throw const _BadPayload('order_ids_invalid');
     final writes = <DocWrite>[];
     for (var i = 0; i < ids.length; i++) {
       final path = '$_base/folders/${ids[i]}';
