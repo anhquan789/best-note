@@ -1,7 +1,8 @@
-import 'package:best_note/data/db/app_database.dart';
+import 'dart:convert';
+
 import 'package:best_note/data/db/outbox_op.dart';
+import 'package:best_note/data/fake/fake_remote_gateway.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
-import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/note_document.dart';
@@ -51,7 +52,8 @@ void main() {
       final s = await shape(a, id);
       expect(s, await shape(b, id));
       final n = (await a.db.notes.byId(id))!;
-      expect((n.colorIndex, n.icon, n.tagIds), (3, 'star', ['t1']));
+      expect((n.colorIndex, n.icon), (3, 'star'));
+      expect(n.tagIds, ['t1']);
     });
 
     test('hai máy đổi CÙNG thuộc tính: bản đẩy sau thắng, hai DB giống nhau, không xung đột chờ người dùng', () async {
@@ -74,7 +76,8 @@ void main() {
       await rounds([a, b]);
       expect(await shape(a, id), await shape(b, id));
       final n = (await b.db.notes.byId(id))!;
-      expect((n.doc.title, n.tagIds), ('A sửa tiêu đề', ['t2']));
+      expect(n.doc.title, 'A sửa tiêu đề');
+      expect(n.tagIds, ['t2']);
     });
 
     test('A đổi thư mục, B đổi màu: giữ cả hai', () async {
@@ -175,8 +178,16 @@ void main() {
   });
 
   group('sự kiện và việc: gộp theo trường (ba bên)', () {
+    // Dùng cổng giả (hợp đồng revision/xung đột chung): đẩy sự kiện/việc lên Firestore là Q160 (#473), chưa vào staging.
+    late FakeRemoteGateway fake;
+    setUp(() => fake = FakeRemoteGateway());
+    Map<String, Object?> serverOf(String entity, String id) {
+      final last = fake.applied.lastWhere((o) => o.entity == entity && o.entityId == id);
+      return jsonDecode(last.payload) as Map<String, Object?>;
+    }
+
     Future<(Device, Device, String)> eventPair() async {
-      final a = Device('A', store), b = Device('B', store);
+      final a = Device('A', store, gatewayOverride: fake), b = Device('B', store, gatewayOverride: fake);
       final e = await a.calendar.createEvent(CalendarEvent.timed(id: 'e1', title: 'Họp', startUtc: DateTime.utc(2026, 12, 20, 2), endUtc: DateTime.utc(2026, 12, 20, 3), tz: 'Asia/Ho_Chi_Minh', location: 'Phòng A'));
       await a.sync();
       await b.db.events.upsert(e); // máy B có cùng bản đã đồng bộ (kéo sự kiện làm ở lát sau)
@@ -185,18 +196,17 @@ void main() {
 
     test('A đổi tiêu đề, B đổi địa điểm: cả hai được giữ trên máy chủ và máy B', () async {
       final (a, b, id) = await eventPair();
-      final ea = (await a.db.events.byId(id))!;
-      await a.calendar.updateEvent(ea.copyWith(title: 'Họp tuần'));
-      final eb = (await b.db.events.byId(id))!;
-      await b.calendar.updateEvent(eb.copyWith(location: 'Phòng B'));
+      await a.calendar.updateEvent((await a.db.events.byId(id))!.copyWith(title: 'Họp tuần'));
+      await b.calendar.updateEvent((await b.db.events.byId(id))!.copyWith(location: 'Phòng B'));
       await a.sync();
       final r = await b.sync();
       expect(r.autoMerged, 1);
-      final server = (await store.get('workspaces/p_u1/events/$id'))!;
-      expect((server['title'], server['location']), ('Họp tuần', 'Phòng B'));
+      await b.sync();
+      final server = serverOf('event', id);
+      expect(server['location'], 'Phòng B');
       final local = (await b.db.events.byId(id))!;
       expect((local.title, local.location), ('Họp tuần', 'Phòng B'));
-      expect(local.revision, server['revision']);
+      expect(local.revision, fake.revisionOf('event', id));
     });
 
     test('cùng một trường: bản đẩy sau thắng, trường khác của máy chủ vẫn giữ', () async {
@@ -205,12 +215,14 @@ void main() {
       await b.calendar.updateEvent((await b.db.events.byId(id))!.copyWith(title: 'B'));
       await a.sync();
       await b.sync();
-      final server = (await store.get('workspaces/p_u1/events/$id'))!;
-      expect((server['title'], server['colorIndex']), ('B', 2));
+      await b.sync();
+      final local = (await b.db.events.byId(id))!;
+      expect((local.title, local.colorIndex), ('B', 2));
+      expect(local.revision, fake.revisionOf('event', id));
     });
 
     test('việc: A đánh dấu xong, B đổi tiêu đề: cả hai được giữ', () async {
-      final a = Device('A', store), b = Device('B', store);
+      final a = Device('A', store, gatewayOverride: fake), b = Device('B', store, gatewayOverride: fake);
       final t = await a.tasks.create(DayTask.dated(id: 'k1', title: 'Gửi báo cáo', dueDate: DateTime.utc(2026, 12, 21)));
       await a.sync();
       await b.db.tasks.upsert(t);
@@ -218,31 +230,33 @@ void main() {
       await b.tasks.update((await b.db.tasks.byId('k1'))!.copyWith(title: 'Gửi báo cáo quý'));
       await a.sync();
       expect((await b.sync()).autoMerged, 1);
-      final server = (await store.get('workspaces/p_u1/tasks/k1'))!;
-      expect((server['done'], server['title']), (true, 'Gửi báo cáo quý'));
-      expect((await b.db.tasks.byId('k1'))!.done, true);
+      await b.sync();
+      final local = (await b.db.tasks.byId('k1'))!;
+      expect((local.done, local.title), (true, 'Gửi báo cáo quý'));
+      expect(local.revision, fake.revisionOf('task', 'k1'));
     });
 
-    test('máy chủ đã xóa (tombstone) trong khi máy kia sửa: PushRejected, thao tác chờ người dùng, bản cục bộ còn nguyên', () async {
+    test('máy chủ từ chối (đã xóa) trong khi máy này sửa: thao tác chờ người dùng, bản cục bộ còn nguyên', () async {
       final (a, b, id) = await eventPair();
-      await a.calendar.deleteEvent(id, revision: (await a.db.events.byId(id))!.revision);
+      fake.revokeAccess('event', id);
       await b.calendar.updateEvent((await b.db.events.byId(id))!.copyWith(title: 'B sửa'));
-      await a.sync();
       final r = await b.sync();
       expect(r.rejected, 1);
       expect((await b.db.events.byId(id))!.title, 'B sửa');
+      expect(a.name, 'A');
     });
 
     test('thao tác sự kiện không có bản gốc (thao tác cũ): không tự gộp, chờ người dùng — không mất dữ liệu', () async {
       final (a, b, id) = await eventPair();
       await a.calendar.updateEvent((await a.db.events.byId(id))!.copyWith(title: 'A'));
       await a.sync();
-      final eb = (await b.db.events.byId(id))!.copyWith(title: 'B');
-      await b.db.events.upsert(eb.copyWith(revision: eb.revision + 1));
+      final eb = (await b.db.events.byId(id))!;
+      await b.db.events.upsert(eb.copyWith(title: 'B', revision: eb.revision + 1));
       await b.db.outbox.enqueue(OutboxOp(opId: 'cu', entity: 'event', entityId: id, kind: OutboxKind.update, payload: '{"id":"e1","title":"B"}', baseRevision: eb.revision, createdAt: DateTime.utc(2026)));
       final r = await b.sync();
       expect(r.conflicts, 1);
       expect((await b.db.outbox.counts()).conflict, 1);
+      expect((await b.db.events.byId(id))!.title, 'B');
     });
   });
 

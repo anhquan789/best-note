@@ -1,5 +1,6 @@
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
+import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:flutter_test/flutter_test.dart';
@@ -51,23 +52,24 @@ void main() {
     expect(await b.db.syncDeferred.all('notes'), isEmpty);
   });
 
-  test('thao tác chờ đã gửi xong: bản từ xa cũ hơn bản vừa đẩy nên không ghi đè; danh sách nhớ được dọn', () async {
+  test('thao tác chờ được tự gộp và gửi xong: danh sách nhớ được dọn và máy này khớp máy chủ', () async {
     final a = Device('A', store), b = Device('B', store);
     final n = await a.create('Gốc');
     await a.sync();
     await b.pull.pull();
-    await b.notes.save((await b.notes.load(n.id)).copyWith(title: 'B sửa'));
+    final cur = await b.notes.load(n.id);
+    await b.notes.save(cur.copyWith(blocks: [DocBlock(id: 'moi', kind: DocBlockKind.paragraph, text: 'B thêm khối')])); // B sửa khối, A sửa tiêu đề: khác phần nên tự gộp
     await a.notes.save((await a.notes.load(n.id)).copyWith(title: 'A sửa'));
     await a.sync();
     await b.pull.pull(); // bỏ qua vì còn thao tác chờ
     expect(await b.db.syncDeferred.all('notes'), [n.id]);
-    final r = await b.sync(); // xung đột, tự gộp (khác khối hay không): sau khi gộp và gửi, bản máy chủ là bản gộp
-    expect(r.conflicts + r.autoMerged, greaterThanOrEqualTo(1));
+    await b.sync();
     await b.sync();
     await b.pull.pull();
     expect(await b.db.syncDeferred.all('notes'), isEmpty);
     final local = (await b.db.notes.byId(n.id))!;
     expect((await store.get('workspaces/p_u1/notes/${n.id}'))!['revision'], local.doc.revision);
+    expect(local.doc.title, 'A sửa');
   });
 
   test('tài liệu bị bỏ qua rồi máy chủ xóa hẳn (tombstone): lượt sau xóa bản cục bộ khi hết thao tác chờ', () async {
