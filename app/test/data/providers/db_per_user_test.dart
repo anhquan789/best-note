@@ -6,7 +6,7 @@ import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
-import 'package:drift/drift.dart' show QueryExecutor, QueryInterceptor;
+import 'package:drift/drift.dart' show ApplyInterceptor, QueryExecutor, QueryInterceptor;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -110,6 +110,7 @@ void main() {
       await c.read(emailAuthProvider)!.signUpWithEmail('a@example.com', 'secret1');
       c.read(sessionProvider.notifier).signIn();
       c.read(appDatabaseProvider);
+      await pumpEventQueue();
       expect(closed.length, 1);
     });
 
