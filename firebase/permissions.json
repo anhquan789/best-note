@@ -11,7 +11,7 @@
     "none": []
   },
   "personalWorkspace": {
-    "$comment": "Phương án B (docs/SYNC-DESIGN.md §2.3): client tự tạo đúng MỘT không gian cá nhân có mã p_<uid> cùng thành viên owner trong một batch. Rules (firestore.rules) và app (firestore_remote_gateway.dart) cùng theo khối này; test Node (personal-workspace.test.mjs) và test Dart (personal_workspace_matrix_test.dart) kiểm khớp. Không gian chia sẻ (R3) vẫn chỉ do Functions tạo.",
+    "$comment": "Phương án B (docs/SYNC-DESIGN.md §2.3): client tự tạo đúng MỘT không gian cá nhân có mã p_<uid> cùng thành viên owner trong một batch. Rules (firestore.rules) và app (firestore_remote_gateway.dart) cùng theo khối này; test Node (personal-workspace.test.mjs) kiểm Rules theo khối này. Không gian chia sẻ (R3) vẫn chỉ do Functions tạo.",
     "idPrefix": "p_",
     "workspaceFields": ["name", "ownerUid", "plan", "kind", "createdAt"],
     "memberFields": ["role", "joinedAt"],
