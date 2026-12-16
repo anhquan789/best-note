@@ -66,7 +66,7 @@ void main() {
   }
 
   /// [real]: Firebase Auth khả dụng; [signedIn]/[consented]/[enabled]: ba điều kiện còn lại.
-  Future<(ProviderContainer, String)> make({bool real = true, bool signedIn = true, bool consented = true, bool? enabled, Map<String, Object> prefs = const {}}) async {
+  Future<(ProviderContainer, String)> make({bool real = true, bool signedIn = true, bool consented = true, bool? enabled, Map<String, Object> prefs = const {}, DocStore? serverStore}) async {
     // Lựa chọn đồng bộ lưu theo TỪNG tài khoản (review #477): cổng giả cấp mã 'uid-1' cho tài khoản đầu tiên, phiên cục bộ là 'local'.
     final who = encodeUidForKey(real && signedIn ? 'uid-1' : 'local');
     SharedPreferences.setMockInitialValues({
@@ -84,7 +84,7 @@ void main() {
       firebaseAuthGatewayProvider.overrideWithValue(gw),
       bootRoleOverride(debug: false),
       sharedPreferencesProvider.overrideWithValue(sp),
-      docStoreProvider.overrideWithValue(store),
+      docStoreProvider.overrideWithValue(serverStore ?? store),
       syncSchedulerProvider.overrideWithValue(sched),
       connectivityServiceProvider.overrideWithValue(FakeConnectivityService()),
       syncJitterProvider.overrideWithValue(() => 1),
@@ -322,11 +322,8 @@ void main() {
 
   group('Rules chưa deploy (permission_denied) không được im lặng', () {
     test('máy chủ từ chối ghi: trạng thái lỗi kèm mã "permission" (không phải lỗi mạng chung chung), dữ liệu vẫn nằm trong hàng đợi', () async {
-      final (c, _) = await make(enabled: true);
-      // Thay kho bằng kho từ chối mọi ghi như Rules chưa deploy.
-      final denied = _DeniedStore();
-      final c2 = ProviderContainer(parent: c, overrides: [docStoreProvider.overrideWithValue(denied)]);
-      addTearDown(c2.dispose);
+      // Kho từ chối mọi ghi, như Rules chưa deploy.
+      final (c2, _) = await make(enabled: true, serverStore: _DeniedStore());
       await writeNote(c2, 'n1');
       final r = await c2.read(syncCoordinatorProvider).syncNow();
       await settle();
@@ -338,10 +335,7 @@ void main() {
     });
 
     test('lỗi mạng thông thường không mang mã permission', () async {
-      final (c, _) = await make(enabled: true);
-      final down = _DownStore();
-      final c2 = ProviderContainer(parent: c, overrides: [docStoreProvider.overrideWithValue(down)]);
-      addTearDown(c2.dispose);
+      final (c2, _) = await make(enabled: true, serverStore: _DownStore());
       await writeNote(c2, 'n1');
       await c2.read(syncCoordinatorProvider).syncNow();
       await settle();
