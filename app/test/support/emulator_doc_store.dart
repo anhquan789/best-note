@@ -22,6 +22,9 @@ class EmulatorDocStore implements DocStore {
   String get _docs => 'projects/$project/databases/(default)/documents';
   Uri _url(String suffix) => Uri.parse('http://$_host/v1/$_docs$suffix');
 
+  /// Đường dẫn tài liệu trong URL: mã hóa từng đoạn (mã tài liệu có thể chứa `%`, `|`), còn trong thân JSON thì dùng tên thô.
+  static String _seg(String path) => path.split('/').map(Uri.encodeComponent).join('/');
+
   Future<Map<String, Object?>> _post(Uri url, Object body) async {
     final req = await _client.postUrl(url);
     req.headers
@@ -39,7 +42,7 @@ class EmulatorDocStore implements DocStore {
 
   @override
   Future<Map<String, Object?>?> get(String path) async {
-    final req = await _client.getUrl(_url('/$path'));
+    final req = await _client.getUrl(_url('/${_seg(path)}'));
     req.headers.set('Authorization', 'Bearer owner');
     final res = await req.close();
     final text = await utf8.decodeStream(res);
@@ -53,7 +56,7 @@ class EmulatorDocStore implements DocStore {
   Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async {
     final i = collectionPath.lastIndexOf('/');
     final parent = collectionPath.substring(0, i), coll = collectionPath.substring(i + 1);
-    final r = await _post(Uri.parse('http://$_host/v1/$_docs/$parent:runQuery'), {
+    final r = await _post(Uri.parse('http://$_host/v1/$_docs/${_seg(parent)}:runQuery'), {
       'structuredQuery': {
         'from': [{'collectionId': coll}],
         'where': isEqualTo == null
@@ -75,7 +78,7 @@ class EmulatorDocStore implements DocStore {
   Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
     final i = collectionPath.lastIndexOf('/');
     final parent = collectionPath.substring(0, i), coll = collectionPath.substring(i + 1);
-    final r = await _post(Uri.parse('http://$_host/v1/$_docs/$parent:runQuery'), {
+    final r = await _post(Uri.parse('http://$_host/v1/$_docs/${_seg(parent)}:runQuery'), {
       'structuredQuery': {
         'from': [{'collectionId': coll}],
         'orderBy': [
