@@ -56,7 +56,7 @@ describe('đường đi hợp lệ', () => {
     assert.equal(ws.data().plan, 'free');
     assert.equal(ws.data().kind, 'personal');
     await assertSucceeds(setDoc(doc(db, 'workspaces/p_a/folders/f1'), { name: 'Việc' }));
-    await assertSucceeds(setDoc(doc(db, 'workspaces/p_a/notes/n1'), { title: 'x' }));
+    await assertSucceeds(setDoc(doc(db, 'workspaces/p_a/notes/n1'), { title: 'x', folderId: '', blocks: [], format: 'blocksV1', revision: 1, lastBumps: 1, opIds: ['o1'], updatedAt: serverTimestamp(), updatedBy: 'a', purged: false }));
     await assertSucceeds(updateDoc(doc(db, 'workspaces/p_a'), { name: 'Đổi tên' }));
   });
 });
