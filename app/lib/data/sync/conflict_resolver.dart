@@ -44,7 +44,8 @@ class ConflictResolver {
     final Object? mineJson = local == null ? jsonDecode(op.payload) : null;
     final mine = local?.doc ?? documentFromPayload(mineJson is Map<String, Object?> ? mineJson : const {}, revision: op.baseRevision);
     // Có bản gốc chung (lưu lúc sửa) thì gộp ba bên: biết ai sửa, ai xóa. Thao tác cũ không có bản gốc thì gộp hai bên như trước.
-    final base = _baseOf(op);
+    final gathered = await _gather(op.entityId);
+    final base = gathered.baseDoc == null ? _baseOf(op) : _decodeBase(gathered.baseDoc!, op.baseRevision);
     return NoteConflict(op, base == null ? mergeDocuments(mine, theirs) : mergeThreeWay(base, mine, theirs));
   }
 
@@ -59,13 +60,43 @@ class ConflictResolver {
     }
   }
 
-  /// Tự gộp khi có bản gốc và KHÔNG còn chỗ trùng nào (hai bên sửa khối khác nhau, một bên xóa bên kia không đụng, tiêu đề không xung đột):
-  /// xếp bản gộp để gửi và trả true. Còn chỗ trùng, thiếu bản gốc hoặc không phải xung đột ghi chú thì không làm gì và trả false (người dùng gộp ở màn xung đột).
+  /// Tự gộp khi KHÔNG còn chỗ trùng nào. Thao tác chỉ đổi thuộc tính (thẻ, màu, biểu tượng, thư mục, thùng rác) luôn tự gộp theo trường (bản đẩy sau thắng,
+  /// riêng thùng rác thì "đã xóa" thắng). Thao tác có nội dung chỉ tự gộp khi có bản gốc và không có chỗ trùng (hai bên sửa khối khác nhau, một bên xóa bên kia không đụng...).
+  /// Còn lại trả false: người dùng gộp ở màn xung đột. Gộp xong xếp bản gộp để gửi, ghi nhật ký đồng bộ (chỉ mã, không nội dung) và trả true.
   Future<bool> tryAutoMerge(String opId) async {
     final c = await load(opId);
-    if (c == null || c.op.baseDoc == null || c.merge.conflictCount != 0) return false;
+    if (c == null) return false;
+    final g = await _gather(c.op.entityId);
+    if (g.content && (g.baseDoc == null || c.merge.conflictCount != 0)) return false;
     await resolve(opId);
+    await db.syncLog.add('auto_merged', 'note', c.op.entityId, detail: [if (g.content) 'content', ...g.attrs.keys.where((k) => k != 'deletedBy')].join(','), at: now());
     return true;
+  }
+
+  static const _attrKeys = {'tagIds', 'colorIndex', 'icon', 'folderId', 'deletedAt', 'deletedBy'};
+
+  /// Thay đổi của tôi đang chờ gửi cho một ghi chú: có sửa nội dung không, thuộc tính nào đã đổi (bản sau thắng), và bản gốc chung (của lần sửa nội dung đầu).
+  Future<_Mine> _gather(String id) async {
+    final ops = [for (final s in [OutboxStatus.pending, OutboxStatus.conflict]) ...await db.outbox.byStatus(s)].where((o) => o.entity == 'note' && o.entityId == id).toList()..sort((a, b) => a.seq.compareTo(b.seq));
+    var content = false;
+    String? base;
+    final attrs = <String, Object?>{};
+    for (final o in ops) {
+      Map<String, Object?> p = const {};
+      try {
+        final d = jsonDecode(o.payload);
+        if (d is Map<String, Object?>) p = d;
+      } catch (_) {}
+      final isContent = o.kind == OutboxKind.create || p.containsKey('title') || p.containsKey('blocks');
+      if (isContent) {
+        content = true;
+        base ??= o.baseDoc;
+      }
+      for (final e in p.entries) {
+        if (_attrKeys.contains(e.key) && !(isContent && e.key == 'folderId')) attrs[e.key] = e.value;
+      }
+    }
+    return _Mine(content: content, attrs: attrs, baseDoc: base);
   }
 
   Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError(ErrCode.conflictNoLonger.msg));
@@ -73,31 +104,107 @@ class ConflictResolver {
   /// Gộp theo lựa chọn của người dùng (xem [applyMerge]) rồi xếp một thao tác lưu bản gộp.
   Future<void> resolve(String opId, {Map<String, MergeChoice> choices = const {}, MergeChoice title = MergeChoice.both}) async {
     final c = await _require(opId);
-    await _apply(c, applyMerge(c.merge, choices, title: title), enqueue: true);
+    final g = await _gather(c.op.entityId);
+    await _apply(c, g.content ? applyMerge(c.merge, choices, title: title) : c.merge.theirsDoc, enqueue: true, mine: g);
   }
 
   /// Mọi chỗ trùng lấy bản của tôi (khối mới của máy chủ vẫn được giữ).
   Future<void> keepMine(String opId) async {
     final c = await _require(opId);
     final choices = {for (final s in c.merge.segments.whereType<ConflictBlock>()) s.blockId: MergeChoice.mine};
-    await _apply(c, applyMerge(c.merge, choices, title: MergeChoice.mine), enqueue: true);
+    await _apply(c, applyMerge(c.merge, choices, title: MergeChoice.mine), enqueue: true, mine: await _gather(c.op.entityId));
   }
 
   /// Bỏ thay đổi của tôi, dùng nguyên bản máy chủ (không gửi gì). Phần bỏ đi vẫn còn trong lịch sử phiên bản của máy chủ.
   Future<void> keepTheirs(String opId) async {
     final c = await _require(opId);
-    await _apply(c, c.merge.theirsDoc, enqueue: false);
+    await _apply(c, c.merge.theirsDoc, enqueue: false, mine: const _Mine(content: false, attrs: {}, baseDoc: null));
   }
 
-  Future<void> _apply(NoteConflict c, NoteDocument merged, {required bool enqueue}) => db.transaction(() async {
+  Future<void> _apply(NoteConflict c, NoteDocument merged, {required bool enqueue, required _Mine mine}) => db.transaction(() async {
         final id = c.op.entityId;
+        final remote = _remoteMap(c.op) ?? const <String, Object?>{};
+        final rev = c.merge.theirsDoc.revision;
         await db.outbox.removeForEntity('note', id);
-        final saved = merged.copyWith(revision: enqueue ? merged.revision + 1 : merged.revision);
         final local = await db.notes.byId(id);
-        await db.notes.upsert(local?.copyWith(doc: saved, updatedAt: now().toUtc()) ?? NoteRecord(doc: saved, updatedAt: now().toUtc()));
+
+        // Thuộc tính: mặc định theo máy chủ; trường tôi đã đổi thắng (bản đẩy sau thắng), riêng thùng rác thì "đã xóa" thắng.
+        final remoteTrashed = remote['deletedAt'] is String;
+        final fin = <String, Object?>{
+          'tagIds': remote['tagIds'] ?? const <Object?>[],
+          'colorIndex': remote['colorIndex'] ?? 0,
+          'icon': remote['icon'] ?? '',
+          'folderId': remote['folderId'] ?? '',
+          'deletedAt': remote['deletedAt'],
+          'deletedBy': remote['deletedBy'],
+        };
+        final attrs = {...mine.attrs};
+        if (enqueue && mine.content) {
+          // Nội dung tôi sửa mang theo thư mục của tôi; chỉ coi là "tôi đổi thư mục" khi khác bản gốc (hoặc không có bản gốc).
+          final base = mine.baseDoc == null ? null : _decodeBase(mine.baseDoc!, rev);
+          if (base == null || merged.folderId != base.folderId) attrs['folderId'] = merged.folderId;
+        }
+        if (enqueue) {
+          for (final e in attrs.entries) {
+            if (e.key == 'deletedBy') continue;
+            if (e.key == 'deletedAt') {
+              if (e.value == null) {
+                if (!remoteTrashed) fin['deletedAt'] = null; // khôi phục: chỉ khi máy chủ chưa xóa (đã xóa thắng)
+              } else {
+                fin['deletedAt'] = e.value;
+                fin['deletedBy'] = attrs['deletedBy'];
+              }
+            } else {
+              fin[e.key] = e.value;
+            }
+          }
+        }
+        String j(Object? v) => jsonEncode(v);
+        final payload = <String, Object?>{};
+        if (enqueue && mine.content) payload.addAll(documentPayload(merged.copyWith(folderId: fin['folderId']! as String)));
+        if (enqueue) {
+          for (final k in const ['tagIds', 'colorIndex', 'icon']) {
+            if (j(fin[k]) != j(remote[k] ?? (k == 'tagIds' ? const <Object?>[] : (k == 'icon' ? '' : 0)))) payload[k] = fin[k];
+          }
+          if (!mine.content && j(fin['folderId']) != j(remote['folderId'] ?? '')) payload['folderId'] = fin['folderId'];
+          if (j(fin['deletedAt']) != j(remote['deletedAt'])) {
+            payload['deletedAt'] = fin['deletedAt'];
+            if (fin['deletedBy'] != null) payload['deletedBy'] = fin['deletedBy'];
+          }
+        }
+        final send = enqueue && payload.isNotEmpty;
+
+        // Bản cục bộ = đúng thứ máy chủ sẽ có sau khi gửi xong (revision = máy chủ, +1 nếu còn gì để gửi).
+        final folderId = fin['folderId']! as String;
+        final folderOk = folderId.isEmpty || await (db.select(db.folderRows)..where((t) => t.id.equals(folderId))).getSingleOrNull() != null;
+        final wantTags = [for (final t in (fin['tagIds'] as List)) if (t is String) t];
+        final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags))).get()) r.id};
+        final doc = merged.copyWith(folderId: folderOk ? folderId : '', revision: send ? rev + 1 : rev);
+        final at = now().toUtc();
+        final base = local ?? NoteRecord(doc: doc, updatedAt: at);
+        final trashed = fin['deletedAt'] is String ? DateTime.tryParse(fin['deletedAt']! as String)?.toUtc() : null;
+        await db.notes.upsert(base.copyWith(
+          doc: doc,
+          updatedAt: at,
+          colorIndex: fin['colorIndex'] is int ? fin['colorIndex']! as int : 0,
+          icon: fin['icon'] is String ? fin['icon']! as String : '',
+          tagIds: [for (final t in wantTags) if (haveTags.contains(t)) t],
+          deletedAt: trashed,
+          deletedBy: trashed == null ? '' : '${fin['deletedBy'] ?? ''}',
+          clearDeleted: trashed == null,
+        ));
         // Bản gốc của lần gửi sau là bản MÁY CHỦ vừa thấy (nguyên văn), để lần xung đột sau gộp ba bên đúng.
-        if (enqueue) await recorder.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: documentPayload(merged), baseRevision: merged.revision, baseDoc: _remoteMap(c.op));
+        if (send) await recorder.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: payload, baseRevision: rev, baseDoc: remote.isEmpty ? null : remote);
       });
+
+  NoteDocument? _decodeBase(String raw, int revision) {
+    try {
+      final d = jsonDecode(raw);
+      return d is Map<String, Object?> ? documentFromPayload(d, revision: revision) : null;
+    } catch (_) {
+      return null;
+    }
+  }
 
   Map<String, Object?>? _remoteMap(OutboxOp op) {
     try {
@@ -107,4 +214,12 @@ class ConflictResolver {
       return null;
     }
   }
+}
+
+/// Những gì tôi đã đổi và chưa gửi cho một ghi chú (xem [ConflictResolver._gather]).
+class _Mine {
+  const _Mine({required this.content, required this.attrs, required this.baseDoc});
+  final bool content;
+  final Map<String, Object?> attrs;
+  final String? baseDoc;
 }

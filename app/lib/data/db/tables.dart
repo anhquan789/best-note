@@ -259,3 +259,31 @@ class SyncCursorRows extends Table {
   @override
   Set<Column> get primaryKey => {entity};
 }
+
+/// Tài liệu từ xa bị BỎ QUA khi kéo vì bản cục bộ còn thao tác chờ (SYNC-DESIGN §3.1, Q161): ghi nhớ để thử lại khi thao tác đó không còn,
+/// vì con trỏ kéo về đã đi qua tài liệu này.
+@DataClassName('SyncDeferredRow')
+class SyncDeferredRows extends Table {
+  @override
+  String get tableName => 'sync_deferred';
+
+  TextColumn get entity => text()();
+  TextColumn get docId => text().named('doc_id')();
+  @override
+  Set<Column> get primaryKey => {entity, docId};
+}
+
+/// Nhật ký đồng bộ: mỗi lần tự gộp ghi một dòng chỉ có loại, thực thể và mã (KHÔNG có nội dung người dùng). Giữ 200 dòng gần nhất.
+@DataClassName('SyncLogRow')
+class SyncLogRows extends Table {
+  @override
+  String get tableName => 'sync_log';
+
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get atUs => integer().named('at_us')();
+  TextColumn get kind => text()();
+  TextColumn get entity => text()();
+  TextColumn get entityId => text().named('entity_id')();
+  TextColumn get detail => text().withDefault(const Constant(''))();
+}
+

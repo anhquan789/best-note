@@ -7,6 +7,8 @@ import 'daos/folders_dao.dart';
 import 'daos/members_dao.dart';
 import 'daos/outbox_dao.dart';
 import 'daos/sync_cursors_dao.dart';
+import 'daos/sync_deferred_dao.dart';
+import 'daos/sync_log_dao.dart';
 import 'daos/notes_dao.dart';
 import 'daos/tags_dao.dart';
 import 'daos/tasks_dao.dart';
@@ -20,6 +22,8 @@ export 'daos/folders_dao.dart';
 export 'daos/members_dao.dart';
 export 'daos/outbox_dao.dart';
 export 'daos/sync_cursors_dao.dart';
+export 'daos/sync_deferred_dao.dart';
+export 'daos/sync_log_dao.dart';
 export 'daos/notes_dao.dart';
 export 'daos/tags_dao.dart';
 export 'daos/tasks_dao.dart';
@@ -33,13 +37,13 @@ part 'app_database.g.dart';
 ///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
 ///  - v3: bảng `outbox` (hàng đợi gửi, A3).
 @DriftDatabase(
-  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows],
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
   @override
-  int get schemaVersion => 13;
+  int get schemaVersion => 14;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -53,6 +57,8 @@ class AppDatabase extends _$AppDatabase {
   late final OutboxDao outbox = OutboxDao(this);
   late final AttachmentsDao attachments = AttachmentsDao(this);
   late final SyncCursorsDao syncCursors = SyncCursorsDao(this);
+  late final SyncDeferredDao syncDeferred = SyncDeferredDao(this);
+  late final SyncLogDao syncLog = SyncLogDao(this);
 
   /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
   Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
@@ -111,6 +117,10 @@ class AppDatabase extends _$AppDatabase {
             },
             from12To13: (m, schema) async {
               await m.create(schema.syncCursors);
+            },
+            from13To14: (m, schema) async {
+              await m.create(schema.syncDeferred);
+              await m.create(schema.syncLog);
             },
           )(m, from, to);
         },
