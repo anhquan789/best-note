@@ -42,6 +42,6 @@ Sau khi vào khung chính (đã đăng nhập thật, đồng ý, chọn không 
 - Các test nối dây đồng bộ cũ nay ghi đè `syncEligibleProvider=true` (có ghi chú trong commit `test(fix)`).
 
 ## Ghi chú / việc còn lại
-- **Chưa kiểm:** Firebase thật. **Rules chưa deploy** (chủ dự án tự chạy; agent không deploy) nên bật đồng bộ trên bản thật hiện sẽ bị Rules từ chối (`permission_denied`) cho tới khi deploy. `PluginDocStore` (đặc biệt truy vấn `orderBy(updatedAt).orderBy(documentId).startAfter`, giao dịch, ánh xạ lỗi) và bản dựng iOS/Android với `cloud_firestore` chỉ kiểm bằng biên dịch (xem PR).
+- **Chưa kiểm:** Firebase thật. **Rules chưa deploy** (chủ dự án tự chạy; agent không deploy) nên bật đồng bộ trên bản thật hiện sẽ bị Rules từ chối (`permission_denied`) cho tới khi deploy. `PluginDocStore` (đặc biệt truy vấn `orderBy(updatedAt).orderBy(documentId).startAfter`, giao dịch, ánh xạ lỗi) chỉ kiểm bằng biên dịch: **bản dựng iOS simulator (flavor staging) với `cloud_firestore` thành công**; Android chưa dựng được ở máy này (thiếu SDK android-37, đã ghi từ trước).
 - Kéo về mới có thư mục và ghi chú (sự kiện, việc, thẻ, mẫu chưa kéo về). Màn nhật ký đồng bộ, xóa dữ liệu đám mây khi tắt đồng bộ (lát 9) và App Check chưa làm.
 - Tắt đồng bộ chỉ ngừng đẩy/kéo; dữ liệu đã lên máy chủ giữ nguyên (xóa đám mây là lát 9).
