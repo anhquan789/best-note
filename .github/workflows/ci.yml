@@ -63,6 +63,29 @@ jobs:
       - run: npm run lint
       - run: npm run build
 
+  # Hợp đồng cổng đồng bộ (DocStore, FirestoreRemoteGateway) chạy trên Firestore Emulator thật; project demo-* nên không gọi mạng, không chạm teamnotes-dev.
+  emulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm, cache-dependency-path: firebase/rules-tests/package-lock.json }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/firebase/emulators
+          key: firebase-emulators-${{ hashFiles('firebase/rules-tests/package-lock.json') }}
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.47.9, channel: stable, cache: true }
+      - run: npm ci
+        working-directory: firebase/rules-tests
+      - run: flutter pub get
+        working-directory: app
+      - name: Test gắn tag emulator
+        working-directory: firebase/rules-tests
+        run: npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note "cd ../../app && flutter test --tags emulator"
+
   # Security Rules chạy trên Firebase Emulator: ma trận vai trò × thao tác × bộ sưu tập sinh từ firebase/permissions.json (cùng file test Dart đọc). TODO: Storage rules.
   rules:
     runs-on: ubuntu-latest
