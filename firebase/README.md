@@ -14,7 +14,7 @@ npm ci
 npm test
 ```
 
-`npm test` chạy `firebase emulators:exec --only firestore --project demo-best-note "node --test"`: project `demo-*` nên **không gọi mạng và không chạm `teamnotes-dev`**. Gồm: `firestore.rules.test.mjs` (các kịch bản cụ thể) và `permissions.matrix.test.mjs` (ma trận vai trò × thao tác × bộ sưu tập sinh từ `permissions.json`, cùng file mà test Dart đọc, kèm kiểm đồng bộ ma trận ↔ rules). Gồm cả `personal-workspace.test.mjs` (Rules phương án B: tạo đúng một không gian cá nhân `p_<uid>`, các ca tấn công). Kết quả hiện tại: 451 test, 0 lỗi.
+`npm test` chạy `firebase emulators:exec --only firestore --project demo-best-note "node --test"`: project `demo-*` nên **không gọi mạng và không chạm `teamnotes-dev`**. Gồm: `firestore.rules.test.mjs` (các kịch bản cụ thể) và `permissions.matrix.test.mjs` (ma trận vai trò × thao tác × bộ sưu tập sinh từ `permissions.json`, cùng file mà test Dart đọc, kèm kiểm đồng bộ ma trận ↔ rules). Gồm cả `personal-workspace.test.mjs` (Rules phương án B: tạo đúng một không gian cá nhân `p_<uid>`, các ca tấn công). `notes-cas.test.mjs` (Rules CAS ghi chú). Kết quả hiện tại: 486 test, 0 lỗi.
 
 CI: job `rules` trong `.github/workflows/ci.yml` chạy đúng lệnh trên mỗi PR.
 
