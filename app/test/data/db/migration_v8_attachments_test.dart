@@ -140,7 +140,9 @@ void main() {
       final idx = {for (final e in entities) if (e['type'] == 'index') (e['data'] as Map)['name'] as String};
       final dbTables = {for (final r in await db.raw("select name from sqlite_master where type='table' and name not like 'sqlite_%'")) r['name']! as String};
       final dbIdx = {for (final r in await db.raw("select name from sqlite_master where type='index' and name not like 'sqlite_%'")) r['name']! as String};
-      expect(dbTables, tables);
+      // Bảng thêm SAU v8 (v13: sync_cursors) không thuộc file schema v8 nên không tính là thừa; mọi bảng của v8 vẫn phải có đủ và đúng.
+      const addedAfterV8 = {'sync_cursors'};
+      expect(dbTables.difference(addedAfterV8), tables);
       expect(dbIdx, idx);
     });
   });
