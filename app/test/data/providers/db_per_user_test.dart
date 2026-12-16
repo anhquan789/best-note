@@ -6,12 +6,22 @@ import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
-import 'package:drift/drift.dart' show QueryExecutor;
+import 'package:drift/drift.dart' show QueryExecutor, QueryInterceptor;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// LOGIC-FIRST SYNC-DESIGN lát 0: DB cục bộ tách theo người dùng, người sau không thấy dữ liệu của người trước.
+class _CloseSpy extends QueryInterceptor {
+  _CloseSpy(this.closed);
+  final List<int> closed;
+  @override
+  Future<void> close(QueryExecutor inner) {
+    closed.add(1);
+    return inner.close();
+  }
+}
+
 void main() {
   group('databaseFileNameFor', () {
     test('phiên cục bộ giữ tên tệp cũ để không mất dữ liệu đang có', () {
@@ -40,7 +50,7 @@ void main() {
     late List<String> opened;
     late FakeFirebaseAuthGateway gw;
 
-    ProviderContainer make() {
+    ProviderContainer make({List<int>? closed}) {
       opened = [];
       gw = FakeFirebaseAuthGateway();
       final c = ProviderContainer(overrides: [
@@ -50,7 +60,7 @@ void main() {
         bootRoleOverride(debug: false),
         appDatabaseOpenerProvider.overrideWithValue((String uid) {
           opened.add(uid);
-          return NativeDatabase.memory();
+          return closed == null ? NativeDatabase.memory() : NativeDatabase.memory().interceptWith(_CloseSpy(closed));
         }),
       ]);
       addTearDown(c.dispose);
@@ -91,15 +101,16 @@ void main() {
     });
 
     test('DB của người trước được đóng khi đổi người dùng', () async {
-      final c = make();
+      final closed = <int>[];
+      final c = make(closed: closed);
       c.read(sessionProvider);
       final dbLocal = c.read(appDatabaseProvider);
       await putMember(dbLocal, 'x');
+      expect(closed, isEmpty);
       await c.read(emailAuthProvider)!.signUpWithEmail('a@example.com', 'secret1');
       c.read(sessionProvider.notifier).signIn();
       c.read(appDatabaseProvider);
-      // Đã đóng: truy vấn tiếp trên DB cũ phải lỗi.
-      await expectLater(dbLocal.select(dbLocal.memberRows).get(), throwsA(anything));
+      expect(closed.length, 1);
     });
 
     test('đổi trạng thái nhưng cùng uid thì không mở lại DB', () {
