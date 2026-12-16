@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../db/app_database.dart';
 import '../errors/err_code.dart';
 import '../db/outbox_op.dart';
@@ -39,7 +41,14 @@ class DriftTasksRepository implements TasksRepository {
         if (cur.revision != task.revision) throw TaskException.conflict(cur);
         final saved = task.copyWith(revision: cur.revision + 1);
         await db.tasks.upsert(saved);
-        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: taskPayload(saved), baseRevision: task.revision);
+        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: taskPayload(saved), baseRevision: task.revision, baseDoc: await _baseDoc(saved.id, taskPayload(cur)));
         return saved;
       });
+
+  /// Bản gốc để gộp theo trường khi xung đột (xem `DriftCalendarRepository`).
+  Future<Map<String, Object?>?> _baseDoc(String id, Map<String, Object?> before) async {
+    if (outbox == null) return null;
+    final prior = await db.outbox.pendingBaseDoc('task', id);
+    return prior == null ? before : jsonDecode(prior) as Map<String, Object?>;
+  }
 }

@@ -24,6 +24,7 @@ import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../db/outbox_op.dart';
 import '../sync/conflict_resolver.dart';
+import '../sync/field_conflict_resolver.dart';
 import '../sync/note_merge.dart';
 import '../sync/rejected_resolver.dart';
 import '../sync/remote_gateway.dart';
@@ -159,7 +160,7 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
   final db = ref.watch(appDatabaseProvider);
   DateTime now() => DateTime.now().toUtc();
   final coordinator = SyncCoordinator(
-    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) => ref.read(conflictResolverProvider).tryAutoMerge(opId)),
+    engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) async => await ref.read(conflictResolverProvider).tryAutoMerge(opId) || await ref.read(fieldConflictResolverProvider).tryAutoMerge(opId)),
     db: db,
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
@@ -218,6 +219,11 @@ final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () asyn
 
 final Provider<ConflictResolver> conflictResolverProvider = Provider<ConflictResolver>(
   (ref) => ConflictResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc()),
+);
+
+/// Tự gộp xung đột sự kiện/việc theo từng trường (xem `FieldConflictResolver`).
+final Provider<FieldConflictResolver> fieldConflictResolverProvider = Provider<FieldConflictResolver>(
+  (ref) => FieldConflictResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc()),
 );
 
 /// Xung đột ghi chú đã dựng sẵn để gộp; null khi thao tác không còn là xung đột (đã xử lý ở nơi khác) hoặc không gộp được.

@@ -47,6 +47,9 @@ class PullEngine {
   Future<PullReport> pull() async {
     var pages = 0, applied = 0, removed = 0, skipped = 0;
     for (final entity in const ['folders', 'notes']) {
+      final retried = await _retryDeferred(entity);
+      applied += retried.applied;
+      removed += retried.removed;
       var cursor = await db.syncCursors.get(entity);
       while (true) {
         final List<DocSnap> page;
@@ -61,16 +64,21 @@ class PullEngine {
         await db.transaction(() async {
           for (final d in page) {
             try {
-              switch (entity == 'folders' ? await _folder(d) : await _note(d)) {
+              final outcome = entity == 'folders' ? await _folder(d) : await _note(d);
+              switch (outcome) {
                 case _Outcome.applied:
                   applied++;
                 case _Outcome.removed:
                   removed++;
                 case _Outcome.skipped:
                   skipped++;
+                case _Outcome.deferred:
+                  skipped++;
+                  await db.syncDeferred.add(entity, d.id); // con trỏ đi qua tài liệu này nên phải nhớ để thử lại
                 case _Outcome.unchanged:
                   break;
               }
+              if (outcome == _Outcome.applied || outcome == _Outcome.removed || outcome == _Outcome.unchanged) await db.syncDeferred.remove(entity, d.id);
             } on Exception {
               skipped++; // tài liệu hỏng không làm hỏng cả trang
             }
@@ -85,19 +93,51 @@ class PullEngine {
     return PullReport(pages: pages, applied: applied, removed: removed, skipped: skipped);
   }
 
-  Future<_Outcome> _note(DocSnap d) async {
+  /// Thử lại các tài liệu đã bị bỏ qua vì thao tác chờ: hết thao tác thì áp dụng bản từ xa HIỆN CÓ (đọc trực tiếp, không phụ thuộc con trỏ).
+  /// Tài liệu không còn trên máy chủ thì quên; mất mạng thì giữ nguyên danh sách và báo [RemoteUnavailable].
+  Future<({int applied, int removed})> _retryDeferred(String entity) async {
+    var applied = 0, removed = 0;
+    for (final id in await db.syncDeferred.all(entity)) {
+      if (await db.outbox.hasOps(entity == 'folders' ? 'folder' : 'note', id)) continue;
+      final path = '$_base/$entity/$id';
+      final Map<String, Object?>? data;
+      try {
+        data = await store.get(path);
+      } on DocUnavailable {
+        throw const RemoteUnavailable();
+      }
+      if (data == null) {
+        await db.syncDeferred.remove(entity, id);
+        continue;
+      }
+      await db.transaction(() async {
+        try {
+          final o = entity == 'folders' ? await _folder(DocSnap(path: path, data: data!), force: true) : await _note(DocSnap(path: path, data: data!), force: true);
+          if (o == _Outcome.applied) applied++;
+          if (o == _Outcome.removed) removed++;
+          if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(entity, id);
+        } on Exception {
+          await db.syncDeferred.remove(entity, id); // tài liệu hỏng: không thử lại mãi
+        }
+      });
+    }
+    return (applied: applied, removed: removed);
+  }
+
+  /// [force]: thử lại tài liệu đã bỏ qua. Trùng số revision KHÔNG có nghĩa là cùng nội dung (thao tác chờ đã bị bỏ thì bản cục bộ lệch nhưng số có thể trùng) nên luôn áp dụng.
+  Future<_Outcome> _note(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;
     if (isSyncExcluded?.call('note', id) ?? false) return _Outcome.skipped;
     final rev = data['revision'];
     if (rev is! int || data['title'] is! String && data['title'] != null) throw const FormatException('note');
-    if (await db.outbox.hasOps('note', id)) return _Outcome.skipped;
+    if (await db.outbox.hasOps('note', id)) return _Outcome.deferred;
     final existing = await db.notes.byId(id);
     if (data['purged'] == true) {
       if (existing == null) return _Outcome.unchanged;
       await db.notes.purge(id);
       return _Outcome.removed;
     }
-    if (existing != null && existing.doc.revision == rev) return _Outcome.unchanged; // tiếng vọng của chính mình / đã có bản này
+    if (!force && existing != null && existing.doc.revision == rev) return _Outcome.unchanged; // tiếng vọng của chính mình / đã có bản này
     final folderId = data['folderId'] is String ? data['folderId']! as String : '';
     final folderOk = folderId.isEmpty || (await (db.select(db.folderRows)..where((t) => t.id.equals(folderId))).getSingleOrNull()) != null;
     final wantTags = [for (final t in (data['tagIds'] as List? ?? const [])) if (t is String) t];
@@ -118,9 +158,9 @@ class PullEngine {
     return _Outcome.applied;
   }
 
-  Future<_Outcome> _folder(DocSnap d) async {
+  Future<_Outcome> _folder(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;
-    if (await db.outbox.hasOps('folder', id)) return _Outcome.skipped;
+    if (await db.outbox.hasOps('folder', id)) return _Outcome.deferred;
     final existing = (await (db.select(db.folderRows)..where((t) => t.id.equals(id))).getSingleOrNull());
     if (data['purged'] == true) {
       if (existing == null) return _Outcome.unchanged;
@@ -133,7 +173,7 @@ class PullEngine {
     final sort = data['sortIndex'];
     if (existing == null) {
       await db.folders.insert(Folder(id: id, name: name, count: 0, colorIndex: color));
-    } else if (existing.name == name && existing.colorIndex == color && (sort is! int || existing.position == sort)) {
+    } else if (!force && existing.name == name && existing.colorIndex == color && (sort is! int || existing.position == sort)) {
       return _Outcome.unchanged;
     } else {
       await db.folders.update(id, name: name, colorIndex: color);
@@ -143,4 +183,4 @@ class PullEngine {
   }
 }
 
-enum _Outcome { applied, removed, skipped, unchanged }
+enum _Outcome { applied, removed, skipped, deferred, unchanged }

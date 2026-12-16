@@ -1,0 +1,17 @@
+import 'package:drift/drift.dart';
+
+import '../app_database.dart';
+
+/// Tài liệu từ xa đã bị bỏ qua khi kéo (bản cục bộ còn thao tác chờ) và cần thử lại (xem `PullEngine`).
+class SyncDeferredDao {
+  SyncDeferredDao(this._db);
+  final AppDatabase _db;
+
+  Future<void> add(String entity, String docId) => _db.into(_db.syncDeferredRows).insertOnConflictUpdate(SyncDeferredRowsCompanion.insert(entity: entity, docId: docId));
+
+  Future<void> remove(String entity, String docId) => (_db.delete(_db.syncDeferredRows)..where((t) => t.entity.equals(entity) & t.docId.equals(docId))).go();
+
+  Future<List<String>> all(String entity) async => [for (final r in await (_db.select(_db.syncDeferredRows)..where((t) => t.entity.equals(entity))).get()) r.docId];
+
+  Future<void> clear() => _db.delete(_db.syncDeferredRows).go();
+}
