@@ -24,6 +24,25 @@ class InMemoryDocStore implements DocStore {
           if (_parent(e.key) == collectionPath && e.value.containsKey(field) && e.value[field] == isEqualTo) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
       ];
 
+  @override
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    final all = <DocSnap>[
+      for (final e in _docs.entries)
+        if (_parent(e.key) == collectionPath && e.value['updatedAt'] is DateTime) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+    ]..sort((a, b) {
+        final c = (a.data['updatedAt']! as DateTime).compareTo(b.data['updatedAt']! as DateTime);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
+    Iterable<DocSnap> rest = all;
+    if (after != null) {
+      rest = all.where((d) {
+        final c = (d.data['updatedAt']! as DateTime).compareTo(after.updatedAt);
+        return c > 0 || (c == 0 && d.id.compareTo(after.docId) > 0);
+      });
+    }
+    return rest.take(limit).toList();
+  }
+
   String _parent(String path) => path.substring(0, path.lastIndexOf('/'));
 
   @override

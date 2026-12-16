@@ -68,6 +68,35 @@ void docStoreContract(String name, Future<DocStore> Function() fresh, {Object? s
       expect(await s.where('$root/notes', 'folderId', 'zzz'), isEmpty);
     });
 
+    test('pageByUpdated: duyệt hết theo (updatedAt, mã tài liệu), mọi trang liền nhau, không sót không trùng, kể cả khi nhiều tài liệu cùng giờ', () async {
+      // Cùng một commit = cùng giờ máy chủ: buộc con trỏ phải phá hòa bằng mã tài liệu.
+      await s.commit([for (final id in ['e', 'b', 'd', 'a', 'c']) DocWrite.set('$root/notes/$id', {'updatedAt': serverTimestamp, 'k': id})]);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await s.commit([for (final id in ['z', 'x', 'y']) DocWrite.set('$root/notes/$id', {'updatedAt': serverTimestamp, 'k': id})]);
+      await s.commit([DocWrite.set('$root/notes/khong-gio', {'k': 'thiếu updatedAt'}), DocWrite.set('$root/folders/f1', {'updatedAt': serverTimestamp})]);
+      final seen = <String>[];
+      DocCursor? cursor;
+      var pages = 0;
+      while (true) {
+        final page = await s.pageByUpdated('$root/notes', after: cursor, limit: 3);
+        if (page.isEmpty) break;
+        pages++;
+        expect(page.length, lessThanOrEqualTo(3));
+        seen.addAll(page.map((e) => e.id));
+        cursor = DocCursor(page.last.data['updatedAt']! as DateTime, page.last.id);
+      }
+      expect(seen, ['a', 'b', 'c', 'd', 'e', 'x', 'y', 'z'], reason: 'cùng giờ thì theo mã; tài liệu thiếu updatedAt và bộ sưu tập khác không lẫn vào');
+      expect(pages, 3);
+      expect(await s.pageByUpdated('$root/notes', after: cursor, limit: 3), isEmpty, reason: 'sau tài liệu cuối không còn gì');
+    });
+
+    test('pageByUpdated: after là LỚN HƠN hẳn con trỏ (không trả lại chính tài liệu ở con trỏ)', () async {
+      await s.commit([for (final id in ['a', 'b']) DocWrite.set('$root/notes/$id', {'updatedAt': serverTimestamp})]);
+      final first = (await s.pageByUpdated('$root/notes', limit: 1)).single;
+      final next = await s.pageByUpdated('$root/notes', after: DocCursor(first.data['updatedAt']! as DateTime, first.id), limit: 5);
+      expect(next.map((e) => e.id), ['b']);
+    });
+
     test('transaction: đọc rồi ghi, trả giá trị của thân hàm, ghi chỉ có hiệu lực khi thân hàm xong', () async {
       await s.commit([DocWrite.set('$root/notes/n1', {'revision': 1})]);
       final out = await s.runTransaction((t) async {

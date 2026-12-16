@@ -245,3 +245,17 @@ class OutboxRows extends Table {
   /// Bản gốc chung của ghi chú (JSON như `payload`): bản người dùng đã thấy NGAY TRƯỚC lần sửa chưa đồng bộ đầu tiên. Dùng để gộp ba bên khi xung đột; rỗng ở thao tác cũ hoặc không phải ghi chú.
   TextColumn get baseDoc => text().nullable()();
 }
+
+/// Con trỏ kéo về theo từng bộ sưu tập (SYNC-DESIGN §3.1): `(updatedAt, docId)` của tài liệu cuối đã áp dụng.
+/// `updatedAt` lưu bằng micro giây kể từ epoch (UTC) để không mất độ chính xác của giờ máy chủ.
+@DataClassName('SyncCursorRow')
+class SyncCursorRows extends Table {
+  @override
+  String get tableName => 'sync_cursors';
+
+  TextColumn get entity => text()();
+  IntColumn get updatedAtUs => integer().named('updated_at_us')();
+  TextColumn get docId => text().named('doc_id')();
+  @override
+  Set<Column> get primaryKey => {entity};
+}

@@ -117,8 +117,15 @@ describe('sửa ghi chú (so sánh-và-đặt)', () => {
     await assertSucceeds(getDoc(ref(dbOf('viewer1'))));
     await assertFails(getDoc(ref(dbOf('stranger'))));
   });
-  test('xóa cứng giữ nguyên quyền theo ma trận (editor được, viewer không)', async () => {
+  test('không xóa cứng ghi chú còn sống (chỉ tombstone); viewer/người ngoài không xóa được gì', async () => {
+    await assertFails(deleteDoc(ref(dbOf('editor1'))));
+    await assertFails(deleteDoc(ref(dbOf('owner1'))));
     await assertFails(deleteDoc(ref(dbOf('viewer1'))));
+  });
+  test('dọn tombstone: editor xóa cứng được tài liệu đã purged; viewer và người ngoài thì không', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => updateDoc(ref(ctx.firestore()), { purged: true }));
+    await assertFails(deleteDoc(ref(dbOf('viewer1'))));
+    await assertFails(deleteDoc(ref(dbOf('stranger'))));
     await assertSucceeds(deleteDoc(ref(dbOf('editor1'))));
   });
 });

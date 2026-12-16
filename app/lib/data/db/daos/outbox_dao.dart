@@ -145,6 +145,10 @@ class OutboxDao {
     return (await q.getSingleOrNull())?.baseDoc;
   }
 
+  /// Bản ghi còn BẤT KỲ thao tác nào trong hàng đợi (chờ, xung đột hay bị từ chối): bản cục bộ chưa được máy chủ chấp nhận nên kéo về không được ghi đè.
+  Future<bool> hasOps(String entity, String entityId) async =>
+      (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId))..limit(1)).get()).isNotEmpty;
+
   /// Còn thao tác `create` CHƯA gửi của bản ghi: máy chủ chưa biết bản ghi này nên bỏ nó chỉ cần hủy hàng đợi, không cần gửi xóa.
   Future<bool> hasUnsentCreate(String entity, String entityId) async =>
       (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get()).isNotEmpty;
