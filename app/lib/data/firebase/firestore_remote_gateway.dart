@@ -33,7 +33,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
   Future<bool> ensurePersonalWorkspace(String name) async {
     final clean = name.trim();
     if (clean.isEmpty) throw ArgumentError.value(name, 'name', 'empty workspace name');
-    final shown = clean.length > personalWorkspaceNameMax ? clean.substring(0, personalWorkspaceNameMax) : clean;
+    final shown = String.fromCharCodes(clean.runes.take(personalWorkspaceNameMax)); // theo ký tự Unicode, không chẻ cặp thay thế
     try {
       if (await store.get(_base) != null) return false;
       await store.commit([
