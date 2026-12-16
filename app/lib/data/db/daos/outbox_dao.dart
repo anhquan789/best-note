@@ -37,12 +37,30 @@ class OutboxDao {
     return true;
   }
 
+  /// Khóa dành riêng trong payload ĐÃ LƯU để nhớ số lần sửa đã gộp (không cần đổi lược đồ DB). [_toOp] tách nó ra khỏi payload.
+  static const _bumpsKey = '_bumps';
+
   static String? _mergePayload(String older, String newer) {
     try {
       final a = jsonDecode(older), b = jsonDecode(newer);
-      if (a is Map<String, Object?> && b is Map<String, Object?>) return jsonEncode({...a, ...b});
+      if (a is Map<String, Object?> && b is Map<String, Object?>) {
+        final bumps = ((a[_bumpsKey] as int?) ?? 1) + 1;
+        return jsonEncode({...a, ...b, _bumpsKey: bumps});
+      }
     } catch (_) {}
     return null;
+  }
+
+  /// Tách số lần gộp khỏi payload đã lưu: (payload sạch, bumps).
+  static (String, int) _splitBumps(String stored) {
+    try {
+      final m = jsonDecode(stored);
+      if (m is Map<String, Object?> && m[_bumpsKey] is int) {
+        final bumps = m[_bumpsKey]! as int;
+        return (jsonEncode({...m}..remove(_bumpsKey)), bumps);
+      }
+    } catch (_) {}
+    return (stored, 1);
   }
 
   /// Xếp hàng; cùng [OutboxOp.opId] đã có thì KHÔNG ghi đè và trả về số thứ tự cũ (idempotent). Trả về `seq`.
@@ -147,13 +165,19 @@ class OutboxDao {
     return OutboxCounts(pending: of(OutboxStatus.pending), conflict: of(OutboxStatus.conflict), rejected: of(OutboxStatus.rejected));
   }
 
-  OutboxOp _toOp(OutboxRow r) => OutboxOp(
+  OutboxOp _toOp(OutboxRow r) {
+    final (payload, bumps) = _splitBumps(r.payload);
+    return _build(r, payload, bumps);
+  }
+
+  OutboxOp _build(OutboxRow r, String payload, int bumps) => OutboxOp(
+        bumps: bumps,
         seq: r.seq,
         opId: r.opId,
         entity: r.entity,
         entityId: r.entityId,
         kind: OutboxKind.values[r.kind],
-        payload: r.payload,
+        payload: payload,
         baseRevision: r.baseRevision,
         createdAt: r.createdAt.toUtc(),
         status: OutboxStatus.values[r.status],

@@ -45,6 +45,34 @@ void main() {
     expect(notified, 50, reason: 'vẫn báo bộ điều phối ở mỗi lần ghi');
   });
 
+  test('thao tác gộp ghi nhớ số lần sửa (bumps), payload không lộ khóa nội bộ', () async {
+    for (var i = 0; i < 5; i++) {
+      await upd('n1', {'title': 'v$i'});
+    }
+    final op = (await all()).single;
+    expect(op.bumps, 5);
+    expect(pl(op).containsKey('_bumps'), false);
+    await create('n2', {'title': 'a'});
+    await upd('n2', {'title': 'b'}, base: 0);
+    expect((await all()).last.bumps, 2, reason: 'create gánh thêm một lần sửa');
+    await upd('n3', {'title': 'x'});
+    expect((await all()).last.bumps, 1, reason: 'thao tác lẻ gánh một lần');
+  });
+
+  test('cổng giả đặt revision = base + bumps nên lần gửi sau (base = revision cục bộ) không xung đột', () async {
+    final gw = FakeRemoteGateway();
+    final engine = SyncEngine(db: db, gateway: gw, now: () => DateTime.utc(2026, 12, 1), jitter: () => 0.5);
+    for (var i = 0; i < 4; i++) {
+      await upd('n1', {'title': 'v$i'}, base: 0); // 4 lần lưu cục bộ: revision 0 → 4
+    }
+    await engine.syncOnce();
+    expect(gw.revisionOf('note', 'n1'), 4);
+    await upd('n1', {'title': 'sau'}, base: 4);
+    final r = await engine.syncOnce();
+    expect((r.pushed, r.conflicts), (1, 0));
+    expect(gw.revisionOf('note', 'n1'), 5);
+  });
+
   test('payload gộp theo trường: trường mới ghi đè, trường cũ không bị mất', () async {
     await upd('n1', {'title': 'A', 'pinned': true});
     await upd('n1', {'title': 'B'});
