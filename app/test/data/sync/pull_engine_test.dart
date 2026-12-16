@@ -9,6 +9,10 @@ import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/drift/drift_calendar_repository.dart';
+import 'package:best_note/data/drift/drift_tasks_repository.dart';
+import 'package:best_note/data/sync/conflict_resolver.dart';
+import 'package:best_note/data/sync/field_conflict_resolver.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/sync/pull_engine.dart';
 import 'package:best_note/data/sync/remote_gateway.dart';
@@ -30,7 +34,11 @@ class Device {
     trash = DriftTrashRepository(db, now: () => DateTime.utc(2026, 12, 16), actorId: () => 'u1', outbox: rec);
     folders = DriftFoldersRepository(db, now: () => DateTime.utc(2026, 12, 16), actorId: () => 'u1', newId: () => '$name-f${ids++}', outbox: rec);
     gateway = FirestoreRemoteGateway(store: store, uid: uid, isSyncExcluded: excluded);
-    push = SyncEngine(db: db, gateway: gateway, now: () => DateTime.utc(2026, 12, 16, 9), jitter: () => 0.5);
+    calendar = DriftCalendarRepository(db, timeZone: () => 'Asia/Ho_Chi_Minh', outbox: rec);
+    tasks = DriftTasksRepository(db, timeZone: () => 'Asia/Ho_Chi_Minh', outbox: rec);
+    conflicts = ConflictResolver(db, recorder: rec, now: () => DateTime.utc(2026, 12, 16, 9));
+    fieldConflicts = FieldConflictResolver(db, recorder: rec, now: () => DateTime.utc(2026, 12, 16, 9));
+    push = SyncEngine(db: db, gateway: gateway, now: () => DateTime.utc(2026, 12, 16, 9), jitter: () => 0.5, autoMerge: (id) async => await conflicts.tryAutoMerge(id) || await fieldConflicts.tryAutoMerge(id));
     pull = PullEngine(db: db, store: store, uid: uid, pageSize: pageSize, isSyncExcluded: excluded);
   }
   final String name;
@@ -44,6 +52,10 @@ class Device {
   late final DriftTrashRepository trash;
   late final DriftFoldersRepository folders;
   late final FirestoreRemoteGateway gateway;
+  late final DriftCalendarRepository calendar;
+  late final DriftTasksRepository tasks;
+  late final ConflictResolver conflicts;
+  late final FieldConflictResolver fieldConflicts;
   late final SyncEngine push;
   late final PullEngine pull;
 
