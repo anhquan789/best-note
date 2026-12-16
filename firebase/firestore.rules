@@ -17,6 +17,19 @@ service cloud.firestore {
     // Phương án B (SYNC-DESIGN §2.3): mã không gian cá nhân gắn với uid nên không ai tạo được không gian mang mã của người khác.
     function personalWid(uid) { return 'p_' + uid; }
     function validName(n) { return n is string && n.size() >= 1 && n.size() <= 80; }
+    // Ghi chú (SYNC-DESIGN §1.4, Q158): so sánh-và-đặt theo revision; mỗi thao tác của outbox có thể gánh `lastBumps` lần sửa đã gộp (1..100).
+    function noteShape(d) {
+      return d.keys().hasOnly(['title', 'folderId', 'blocks', 'format', 'revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy', 'createdAt', 'purged', 'trashedAt', 'deletedBy', 'tagIds', 'colorIndex', 'icon'])
+        && d.keys().hasAll(['revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy'])
+        && d.revision is int && d.lastBumps is int && d.lastBumps >= 1 && d.lastBumps <= 100
+        && d.opIds is list && d.opIds.size() <= 20
+        && d.updatedAt == request.time
+        && d.updatedBy == request.auth.uid
+        && d.get('title', '') is string
+        && d.get('blocks', []) is list
+        && d.get('format', 'blocksV1') in ['blocksV1']
+        && d.get('purged', false) is bool;
+    }
     function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
 
     match /users/{uid} {
@@ -62,9 +75,20 @@ service cloud.firestore {
         allow read, write: if false; // chỉ Functions
       }
 
+      match /notes/{nid} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && noteShape(request.resource.data)
+          && request.resource.data.revision == request.resource.data.lastBumps
+          && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && noteShape(request.resource.data)
+          && resource.data.get('purged', false) == false
+          && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
+        allow delete: if canWrite(wid);
+      }
+
       match /{coll}/{doc} {
-        allow read: if isMember(wid) && coll in ['folders', 'notes', 'events', 'tasks'];
-        allow write: if canWrite(wid) && coll in ['folders', 'notes', 'events', 'tasks'];
+        allow read: if isMember(wid) && coll in ['folders', 'events', 'tasks'];
+        allow write: if canWrite(wid) && coll in ['folders', 'events', 'tasks'];
       }
 
       match /notes/{nid}/{sub}/{doc} {
