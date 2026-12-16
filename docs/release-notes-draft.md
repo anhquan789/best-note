@@ -168,6 +168,7 @@
 - Phần tính lời nhắc, đồng bộ và xin quyền đã có, nhưng ở release không có bộ lập lịch thật nên lời nhắc "chưa khả dụng": không có thông báo nào hiện. _(nguồn: docs/features/local-reminders)_
 - Đăng nhập trung thực khi chưa có đăng nhập đám mây. _(nguồn: docs/features/login-local-mode-honest)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
+- Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
