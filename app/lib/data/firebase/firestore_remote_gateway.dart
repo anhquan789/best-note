@@ -18,9 +18,13 @@ String personalWorkspaceId(String uid) => 'p_$uid';
 /// Chưa có giao dịch/so sánh-và-đặt: xóa thư mục tăng `revision` của ghi chú bằng đọc-rồi-ghi (an toàn cho một người một máy);
 /// lát 3 thay bằng giao dịch cùng CAS của ghi chú.
 class FirestoreRemoteGateway implements RemoteGateway {
-  FirestoreRemoteGateway({required this.store, required this.uid});
+  FirestoreRemoteGateway({required this.store, required this.uid, this.isSyncExcluded});
   final DocStore store;
   final String uid;
+
+  /// Hỏi "bản ghi này có bị loại khỏi đồng bộ không" (ghi chú đang khóa, SYNC-DESIGN §4): nếu có, thao tác được coi như đã áp dụng
+  /// (để hàng đợi không kẹt) nhưng KHÔNG BAO GIỜ ghi gì lên máy chủ. Cờ cục bộ do lát cài đặt đồng bộ (lát 8) cung cấp.
+  final bool Function(String entity, String id)? isSyncExcluded;
 
   String get workspaceId => personalWorkspaceId(uid);
   String get _base => 'workspaces/$workspaceId';
@@ -48,6 +52,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
           return await _folder(op);
         case ('folders', 'order'):
           return await _folderOrder(op);
+        case ('note', _):
+          return await _note(op);
         default:
           return PushRejected('unsupported_entity:${op.entity}');
       }
@@ -99,6 +105,98 @@ class FirestoreRemoteGateway implements RemoteGateway {
     }
     return const PushOk(0);
   }
+
+  /// Ghi chú lớn hơn mức này (UTF-8 của payload) không đẩy được: tài liệu Firestore tối đa 1 MiB, chừa chỗ cho trường khác.
+  static const noteMaxBytes = 900 * 1024;
+
+  /// Tối đa số mã thao tác gần nhất nhớ trong tài liệu để nhận ra gửi trùng (khớp Rules `noteSync.maxOpIds`).
+  static const maxOpIds = 20;
+
+  Future<PushResult> _note(OutboxOp op) async {
+    final bumps = op.bumps < 1 ? 1 : op.bumps;
+    if (isSyncExcluded?.call(op.entity, op.entityId) ?? false) return PushOk(op.baseRevision < 0 ? 0 : op.baseRevision + bumps);
+    final path = '$_base/notes/${op.entityId}';
+    final isDelete = op.kind == OutboxKind.delete;
+    final p = isDelete ? const <String, Object?>{} : _payload(op);
+    if (!isDelete && utf8.encode(op.payload).length > noteMaxBytes) return const PushRejected('note_too_large');
+    final fields = isDelete ? const <String, Object?>{} : _noteFields(p);
+    return store.runTransaction<PushResult>((txn) async {
+      final cur = await txn.get(path);
+      final ids = [for (final e in (cur?['opIds'] as List? ?? const [])) '$e'];
+      if (cur != null && ids.contains(op.opId)) return PushOk((cur['revision'] as int?) ?? 0); // gửi trùng: đã áp dụng
+      final base = op.baseRevision < 0 ? 0 : op.baseRevision;
+      final next = [...ids, op.opId];
+      final opIds = next.length > maxOpIds ? next.sublist(next.length - maxOpIds) : next;
+      final meta = <String, Object?>{'revision': base + bumps, 'lastBumps': bumps, 'opIds': opIds, 'updatedAt': serverTimestamp, 'updatedBy': uid};
+      switch (op.kind) {
+        case OutboxKind.create:
+          if (cur != null) return PushConflict(_remoteJson(op.entityId, cur));
+          txn.set(path, {...fields, 'format': 'blocksV1', 'purged': false, 'trashedAt': null, ...meta}, merge: false);
+          return PushOk(base + bumps);
+        case OutboxKind.update:
+          if (cur == null) return const PushRejected('note_not_found');
+          if (cur['purged'] == true) return const PushRejected('note_purged');
+          if (cur['revision'] != base) return PushConflict(_remoteJson(op.entityId, cur));
+          txn.set(path, {...fields, if (fields.containsKey('title') || fields.containsKey('blocks')) 'format': 'blocksV1', ...meta});
+          return PushOk(base + bumps);
+        case OutboxKind.delete:
+          if (cur == null || cur['purged'] == true) return PushOk((cur?['revision'] as int?) ?? base);
+          if (cur['revision'] != base) return PushConflict(_remoteJson(op.entityId, cur));
+          // Tombstone: xóa nội dung (riêng tư, tiết kiệm chỗ) nhưng giữ tài liệu để máy ngoại tuyến lâu biết "đã xóa".
+          txn.set(path, {'purged': true, 'title': '', 'blocks': <Object?>[], 'tagIds': <Object?>[], ...meta});
+          return PushOk(base + bumps);
+      }
+    });
+  }
+
+  /// Các trường của payload ghi chú mà máy chủ lưu. Nội dung (`title`, `folderId`, `blocks`) hoặc thuộc tính (`tagIds`, `colorIndex`, `icon`),
+  /// thùng rác (`deletedAt` → `trashedAt`, `deletedBy`). Một thao tác `create` đã gộp có thể mang cả hai nhóm nên dùng chung một bộ đọc.
+  Map<String, Object?> _noteFields(Map<String, Object?> p) {
+    final out = <String, Object?>{};
+    T? typed<T>(String k) {
+      if (!p.containsKey(k)) return null;
+      final v = p[k];
+      if (v is T) return v;
+      throw _BadPayload(k);
+    }
+
+    if (p.containsKey('title')) out['title'] = typed<String>('title');
+    if (p.containsKey('folderId')) out['folderId'] = typed<String>('folderId');
+    if (p.containsKey('blocks')) out['blocks'] = typed<List>('blocks');
+    if (p.containsKey('tagIds')) {
+      final t = typed<List>('tagIds')!;
+      if (t.any((e) => e is! String)) throw const _BadPayload('tagIds');
+      out['tagIds'] = t;
+    }
+    if (p.containsKey('colorIndex')) out['colorIndex'] = typed<int>('colorIndex');
+    if (p.containsKey('icon')) out['icon'] = typed<String>('icon');
+    if (p.containsKey('deletedBy')) out['deletedBy'] = p['deletedBy'] == null ? null : typed<String>('deletedBy');
+    if (p.containsKey('deletedAt')) {
+      final v = p['deletedAt'];
+      if (v == null) {
+        out['trashedAt'] = null;
+        out['deletedBy'] = null;
+      } else if (v is String && DateTime.tryParse(v) != null) {
+        out['trashedAt'] = DateTime.parse(v).toUtc();
+      } else {
+        throw const _BadPayload('deletedAt');
+      }
+    }
+    return out;
+  }
+
+  /// Bản máy chủ dạng JSON cho người dùng gộp (BẮT BUỘC có `revision`); chỉ gồm trường nội dung/thuộc tính, không lộ trường nội bộ.
+  String _remoteJson(String id, Map<String, Object?> d) => jsonEncode({
+        'id': id,
+        'title': d['title'] ?? '',
+        'folderId': d['folderId'] ?? '',
+        'blocks': d['blocks'] ?? const <Object?>[],
+        if (d['tagIds'] != null) 'tagIds': d['tagIds'],
+        if (d['colorIndex'] != null) 'colorIndex': d['colorIndex'],
+        if (d['icon'] != null) 'icon': d['icon'],
+        if (d['trashedAt'] is DateTime) 'deletedAt': (d['trashedAt']! as DateTime).toUtc().toIso8601String(),
+        'revision': d['revision'] ?? 0,
+      });
 
   Future<PushResult> _folderOrder(OutboxOp op) async {
     final ids = _payload(op)['ids'];

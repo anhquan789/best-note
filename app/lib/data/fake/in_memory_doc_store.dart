@@ -38,4 +38,24 @@ class InMemoryDocStore implements DocStore {
       }
     }
   }
+
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
+    final txn = _MemTxn(this);
+    final out = await body(txn);
+    await commit(txn.writes);
+    return out;
+  }
+}
+
+class _MemTxn implements DocTxn {
+  _MemTxn(this._store);
+  final InMemoryDocStore _store;
+  final writes = <DocWrite>[];
+
+  @override
+  Future<Map<String, Object?>?> get(String path) => _store.get(path);
+
+  @override
+  void set(String path, Map<String, Object?> data, {bool merge = true}) => writes.add(DocWrite.set(path, data, merge: merge));
 }
