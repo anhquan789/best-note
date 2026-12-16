@@ -63,7 +63,8 @@ void noteGatewayContract(String name, Future<DocStore> Function() fresh, {Object
       expect(rev(await create('n1', bumps: 3, payload: merged)), 3);
       final d = (await doc('n1'))!;
       expect(d['trashedAt'], DateTime.utc(2026, 12, 1, 3, 4, 5), reason: 'không bị mặc định trashedAt=null ghi đè');
-      expect((d['tagIds'], d['colorIndex'], d['icon'], d['deletedBy'], d['purged']), (['t1'], 4, 'star', 'u9', false));
+      expect(d['tagIds'], ['t1']);
+      expect((d['colorIndex'], d['icon'], d['deletedBy'], d['purged']), (4, 'star', 'u9', false));
     });
 
     test('tạo gộp (bumps 2): revision 2 để bằng revision cục bộ', () async {
