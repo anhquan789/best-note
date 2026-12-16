@@ -222,5 +222,14 @@ Mỗi lát hoàn thành khi: test hợp đồng xanh cho cả bản giả và Em
 
 **Điểm dừng:** tôi (agent developer) dừng ở đây, không viết mã L3b. Khi chủ dự án trả lời mục 7, Tech Lead đưa các lát ở mục 6 vào hàng đợi.
 
+### Quyết định của chủ dự án (16/12/2026)
+
+Chủ dự án **chốt cả 10 mục trên theo đúng cột "Khuyến nghị"**. Không còn câu hỏi mở ở mục 7; Tech Lead đưa các lát mục 6 vào hàng đợi. Điểm cần nhớ khi làm:
+
+- Phương án B (không Blaze, không Functions) cho R2; nâng Blaze chỉ khi bắt đầu R3. Vùng giữ `asia-east1`.
+- Ghi chú khóa không đồng bộ ("Chỉ ở máy này"); đồng bộ mặc định tắt, hỏi một lần; DB cục bộ tách theo `uid` trước khi bật đồng bộ (lát 0).
+- Tệp đính kèm và project prod hoãn.
+- **Agent không deploy Rules lên `teamnotes-dev`**: chủ dự án tự chạy lệnh trong `firebase/README.md`; agent chỉ kiểm bằng Emulator. App Check do chủ dự án cấu hình khi chuẩn bị phát hành rộng.
+
 ## 8. Ngoài phạm vi (ghi để khỏi quên)
 R3 (mời, vai trò, chuyển quyền: cần Functions), R4 (Yjs; `format: yjsV1`, `updates/`), R5 (FCM, liên kết công khai), R6 (thanh toán, Lịch Google), R7 (xóa tài khoản đầy đủ, xuất, `emptyTrash`). Hồ sơ `users/{uid}` (tên hiển thị) đọc/ghi ở lát 8 hoặc lát riêng sau L2.
