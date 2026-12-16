@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3577 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3209; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3596 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3228; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3577 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3209)
+## Còn lại (3228)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3603,3 +3603,22 @@ Tổng: 3577 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `authLoginErrTooMany` | auth | (nhóm: auth) | Thử quá nhiều lần. Hãy đợi một lúc rồi thử lại. | Too many attempts. Wait a while and try again. | 試行回数が多すぎます。しばらくしてからもう一度お試しください。 |  |  |
 | `authLoginErrDisabled` | auth | (nhóm: auth) | Tài khoản này đã bị khóa. | This account has been disabled. | このアカウントは無効になっています。 |  |  |
 | `settingsAccountViaEmail` | settings | (nhóm: settings) | Đăng nhập bằng email | Signed in with email | メールでログイン中 |  |  |
+| `syncHeadDisabled` | sync | (nhóm: sync) | Chưa bật đồng bộ | Sync is off | 同期はオフです |  |  |
+| `syncHeadDisabledText` | sync | (nhóm: sync) | Ghi chú, lịch và việc của bạn đang được lưu an toàn trên máy này. Bật đồng bộ để dùng trên nhiều máy. | Your notes, calendar and tasks are stored safely on this device. Turn on sync to use them on several devices. | メモ・カレンダー・タスクはこの端末に安全に保存されています。複数の端末で使うには同期をオンにしてください。 |  |  |
+| `syncHeadDisabledAccountText` | sync | (nhóm: sync) | Đồng bộ cần đăng nhập bằng tài khoản. Hiện bạn đang dùng bản lưu trên máy này. | Sync needs an account sign-in. You are currently using the copy stored on this device. | 同期にはアカウントでのサインインが必要です。現在はこの端末内のデータを使っています。 |  |  |
+| `syncHeadDisabledConsentText` | sync | (nhóm: sync) | Cần đồng ý các điều khoản trước khi đồng bộ. | You need to accept the terms before syncing. | 同期する前に利用規約への同意が必要です。 |  |  |
+| `syncHeadDisabledNoServerText` | sync | (nhóm: sync) | Chưa kết nối được máy chủ nên chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy. | Can't reach the server, so sync isn't available. Your data is still safe on this device. | サーバーに接続できないため同期できません。データはこの端末に安全に保存されています。 |  |  |
+| `syncEnableBtn` | sync | (nhóm: sync) | Bật đồng bộ | Turn on sync | 同期をオンにする |  |  |
+| `syncChipDisabled` | sync | (nhóm: sync) | Chưa bật đồng bộ | Sync is off | 同期オフ |  |  |
+| `syncAccountTitle` | sync | (nhóm: sync) | Đồng bộ lên tài khoản | Sync to your account | アカウントに同期 |  |  |
+| `syncAccountSubOn` | sync | (nhóm: sync) | Đang đồng bộ ghi chú, lịch và việc với tài khoản của bạn | Syncing notes, calendar and tasks with your account | メモ・カレンダー・タスクをアカウントと同期しています |  |  |
+| `syncAccountSubOff` | sync | (nhóm: sync) | Đang tắt: dữ liệu chỉ ở trên máy này | Off: your data stays on this device only | オフ：データはこの端末のみに保存されます |  |  |
+| `syncAccountNeedAccount` | sync | (nhóm: sync) | Cần đăng nhập bằng tài khoản email để dùng | Sign in with an email account to use this | メールアカウントでサインインすると使えます |  |  |
+| `syncAccountNeedConsent` | sync | (nhóm: sync) | Cần đồng ý các điều khoản trước | Accept the terms first | 先に利用規約への同意が必要です |  |  |
+| `syncAccountNoServer` | sync | (nhóm: sync) | Chưa kết nối được máy chủ | Can't reach the server | サーバーに接続できません |  |  |
+| `syncOptInTitle` | sync | (nhóm: sync) | Đồng bộ lên tài khoản của bạn? | Sync to your account? | アカウントに同期しますか？ |  |  |
+| `syncOptInText` | sync | (nhóm: sync) | Nếu bật, ghi chú, lịch và việc của bạn được lưu thêm trên máy chủ Google Cloud (Firebase, Đài Loan), gắn với tài khoản của bạn, để dùng trên nhiều máy. Ghi chú đang khóa không bao giờ rời khỏi máy này. Bạn có thể tắt bất cứ lúc nào trong Cài đặt › Đồng bộ. | If you turn this on, your notes, calendar and tasks are also stored on a Google Cloud server (Firebase, Taiwan) tied to your account, so you can use them on several devices. Locked notes never leave this device. You can turn it off any time in Settings › Sync. | オンにすると、メモ・カレンダー・タスクがアカウントに紐づけてGoogle Cloudのサーバー（Firebase、台湾）にも保存され、複数の端末で使えます。ロック中のメモはこの端末から出ることはありません。設定 › 同期でいつでもオフにできます。 |  |  |
+| `syncOptInEnable` | sync | (nhóm: sync) | Bật đồng bộ | Turn on sync | 同期をオンにする |  |  |
+| `syncOptInLater` | sync | (nhóm: sync) | Để sau, chỉ lưu trên máy | Not now, keep on this device | 今はしない（この端末のみ） |  |  |
+| `syncLocalOnly` | sync | (nhóm: sync) | Chỉ ở máy này | This device only | この端末のみ |  |  |
+| `syncLocalOnlyHint` | sync | (nhóm: sync) | Ghi chú đang khóa không được đồng bộ lên tài khoản. | Locked notes are not synced to your account. | ロック中のメモはアカウントに同期されません。 |  |  |
