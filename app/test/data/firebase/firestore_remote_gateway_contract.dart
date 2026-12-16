@@ -6,7 +6,8 @@ import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/sync/remote_gateway.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-OutboxOp op(String entity, String id, OutboxKind kind, Object payload, {String? opId, int base = -1}) => OutboxOp(
+OutboxOp op(String entity, String id, OutboxKind kind, Object payload, {String? opId, int base = -1, int bumps = 1}) => OutboxOp(
+      bumps: bumps,
       opId: opId ?? 'op-$entity-$id-${kind.name}',
       entity: entity,
       entityId: id,
