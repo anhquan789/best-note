@@ -32,4 +32,13 @@ void main() {
     expect(((await store.get('workspaces/p_u1'))!['name'] as String).length, max);
     await expectLater(FirestoreRemoteGateway(store: InMemoryDocStore(), uid: 'u2').ensurePersonalWorkspace('   '), throwsArgumentError);
   });
+
+  test('cắt theo ký tự Unicode, không chẻ đôi cặp thay thế (emoji)', () async {
+    final max = p['nameMaxLength'] as int;
+    final store = InMemoryDocStore();
+    await FirestoreRemoteGateway(store: store, uid: 'u1').ensurePersonalWorkspace('😀' * (max + 5));
+    final name = (await store.get('workspaces/p_u1'))!['name'] as String;
+    expect(name.runes.length, max);
+    expect(name.runes.every((r) => r == 0x1F600), true);
+  });
 }
