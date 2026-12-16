@@ -27,7 +27,8 @@ void main() {
       rec.record(entity: entity, entityId: id, kind: OutboxKind.update, payload: p, baseRevision: base, baseDoc: baseDoc);
   Future<void> create(String id, Map<String, Object?> p, {String entity = 'note'}) => rec.record(entity: entity, entityId: id, kind: OutboxKind.create, payload: p, baseRevision: 0);
   Future<void> del(String id, {String entity = 'note'}) => rec.record(entity: entity, entityId: id, kind: OutboxKind.delete, payload: {}, baseRevision: 5);
-  Future<List<OutboxOp>> all() => db.outbox.ready(DateTime.utc(2030));
+  /// Mọi thao tác đang chờ theo `seq` (khác `ready`, vốn chỉ trả thao tác đầu hàng của mỗi bản ghi).
+  Future<List<OutboxOp>> all() => db.outbox.byStatus(OutboxStatus.pending);
   Map<String, Object?> pl(OutboxOp o) => jsonDecode(o.payload) as Map<String, Object?>;
 
   test('gõ 50 lần chỉ còn 1 thao tác; giữ baseRevision và baseDoc của lần đầu, payload là bản mới nhất', () async {
@@ -155,10 +156,10 @@ void main() {
     test('gõ trong lúc đang gửi: bản đang gửi không bị đổi giữa chừng, bản gõ thêm vẫn tới nơi', () async {
       final gw = _SlowGateway();
       final engine = SyncEngine(db: db, gateway: gw, now: () => DateTime.utc(2026, 12, 1), jitter: () => 0.5);
-      await upd('n1', {'title': 'A'}, base: 0);
+      await upd('n1', {'title': 'A'}, base: -1);
       final running = engine.syncOnce();
       await gw.started.future;
-      await upd('n1', {'title': 'B'}, base: 0); // gõ tiếp khi A đang bay
+      await upd('n1', {'title': 'B'}, base: -1); // gõ tiếp khi A đang bay
       gw.release.complete();
       await running;
       await engine.syncOnce();
