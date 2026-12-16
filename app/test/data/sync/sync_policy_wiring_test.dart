@@ -36,6 +36,7 @@ void main() {
     final c = ProviderContainer(overrides: [
       useLocalDataProvider.overrideWithValue(true),
       remoteGatewayProvider.overrideWithValue(gateway),
+      syncEligibleProvider.overrideWithValue(true), // đồng bộ chỉ chạy khi đủ ba điều kiện (Q162); các test này kiểm đường đồng bộ nên coi như đủ
       syncSchedulerProvider.overrideWithValue(sched),
       connectivityServiceProvider.overrideWithValue(net),
       syncJitterProvider.overrideWithValue(() => 1),

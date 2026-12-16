@@ -36,6 +36,7 @@ void main() {
     final c = ProviderContainer(overrides: [
       useLocalDataProvider.overrideWithValue(true),
       remoteGatewayProvider.overrideWithValue(gateway),
+      syncEligibleProvider.overrideWithValue(true), // đồng bộ chỉ chạy khi đủ ba điều kiện (Q162); các test này kiểm đường đồng bộ nên coi như đủ
       syncSchedulerProvider.overrideWithValue(sched),
       connectivityServiceProvider.overrideWithValue(net),
       syncJitterProvider.overrideWithValue(() => 1),
@@ -99,9 +100,27 @@ void main() {
     expect(gateway.applied.map((o) => o.entityId), ['k9']);
   });
 
-  test('chưa cấu hình máy chủ (mặc định ở release): ghi vẫn thành công, hàng đợi tích lũy, trạng thái lỗi nhưng không sập, thử lại có lùi thời gian', () async {
+  test('mặc định (đồng bộ tắt, Q162): ghi vẫn thành công, hàng đợi tích lũy, trạng thái "chưa bật", không gọi máy chủ và không hẹn thử lại', () async {
     final c = ProviderContainer(overrides: [
       useLocalDataProvider.overrideWithValue(true),
+      syncSchedulerProvider.overrideWithValue(sched = FakeScheduler()),
+      connectivityServiceProvider.overrideWithValue(FakeConnectivityService()),
+      syncJitterProvider.overrideWithValue(() => 1),
+    ]);
+    addTearDown(c.dispose);
+    await c.read(tasksRepositoryProvider).create(_task('k1'));
+    await sched.fire(upTo: const Duration(seconds: 2));
+    await settle();
+    final s = c.read(syncCoordinatorProvider).status;
+    expect((s.mode, s.pending), (SyncMode.disabled, 1));
+    expect(sched.active, isEmpty, reason: 'chưa đủ điều kiện nên không hẹn gì');
+    expect((await c.read(appDatabaseProvider).outbox.counts()).pending, 1);
+  });
+
+  test('đủ điều kiện nhưng chưa kết nối máy chủ (cổng "chưa kết nối"): trạng thái lỗi nhưng không sập, thử lại có lùi thời gian', () async {
+    final c = ProviderContainer(overrides: [
+      useLocalDataProvider.overrideWithValue(true),
+      syncEligibleProvider.overrideWithValue(true),
       syncSchedulerProvider.overrideWithValue(sched = FakeScheduler()),
       connectivityServiceProvider.overrideWithValue(FakeConnectivityService()),
       syncJitterProvider.overrideWithValue(() => 1),
