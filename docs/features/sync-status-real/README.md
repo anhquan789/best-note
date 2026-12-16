@@ -42,6 +42,8 @@ Sau khi vào khung chính (đã đăng nhập thật, đồng ý, chọn không 
 - Các test nối dây đồng bộ cũ nay ghi đè `syncEligibleProvider=true` (có ghi chú trong commit `test(fix)`).
 
 ## Ghi chú / việc còn lại
+- **Lựa chọn theo từng tài khoản** (sửa theo review #477): khóa lưu `pref.syncEnabled.<uid>` / `pref.syncAsked.<uid>` (mã tài khoản mã hóa an toàn bằng `encodeUidForKey`, dùng chung với tên tệp DB). Người đăng nhập sau trên cùng máy không thừa hưởng lựa chọn của người trước: với họ đồng bộ vẫn tắt, tờ hỏi hiện riêng, không có lượt đẩy/kéo nào; người trước đăng nhập lại vẫn thấy lựa chọn cũ.
+- **Rules chưa deploy hiện rõ, không im lặng:** máy chủ từ chối (`permission-denied`) làm trạng thái đồng bộ ở "Lỗi" kèm lời giải thích riêng ("Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng)…", vi/en/ja), phân biệt với lỗi mạng; thao tác vẫn an toàn trong hàng đợi.
 - **Chưa kiểm:** Firebase thật. **Rules chưa deploy** (chủ dự án tự chạy; agent không deploy) nên bật đồng bộ trên bản thật hiện sẽ bị Rules từ chối (`permission_denied`) cho tới khi deploy. `PluginDocStore` (đặc biệt truy vấn `orderBy(updatedAt).orderBy(documentId).startAfter`, giao dịch, ánh xạ lỗi) chỉ kiểm bằng biên dịch: **bản dựng iOS simulator (flavor staging) với `cloud_firestore` thành công**; Android chưa dựng được ở máy này (thiếu SDK android-37, đã ghi từ trước).
 - Kéo về mới có thư mục và ghi chú (sự kiện, việc, thẻ, mẫu chưa kéo về). Màn nhật ký đồng bộ, xóa dữ liệu đám mây khi tắt đồng bộ (lát 9) và App Check chưa làm.
 - Tắt đồng bộ chỉ ngừng đẩy/kéo; dữ liệu đã lên máy chủ giữ nguyên (xóa đám mây là lát 9).

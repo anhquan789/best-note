@@ -3674,5 +3674,6 @@
   "syncOptInEnable": "Turn on sync",
   "syncOptInLater": "Not now, keep on this device",
   "syncLocalOnly": "This device only",
-  "syncLocalOnlyHint": "Locked notes are not synced to your account."
+  "syncLocalOnlyHint": "Locked notes are not synced to your account.",
+  "syncHeadErrorPermissionText": "The server isn't allowing sync yet (server setup isn't ready). Your changes are still safe on this device and will be sent once the server is ready."
 }

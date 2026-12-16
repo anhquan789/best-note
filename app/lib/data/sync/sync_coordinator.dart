@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../db/app_database.dart';
+import '../firebase/doc_store.dart' show DocPermissionDenied;
 import 'sync_engine.dart';
 import 'sync_policy.dart';
 
@@ -18,8 +19,11 @@ abstract class SyncTimer {
 enum SyncMode { pending, syncing, synced, offline, error, disabled }
 
 class SyncStatus {
-  const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt});
+  const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt, this.errorCode});
   final SyncMode mode;
+
+  /// Chỉ khi [mode] là `error`: `permission` = máy chủ từ chối quyền ghi/đọc (ví dụ Rules chưa được triển khai), null = lỗi mạng chung.
+  final String? errorCode;
 
   /// Thao tác chờ gửi (kể cả đang chờ thử lại), xung đột cần gộp, và bị từ chối.
   final int pending, conflicts, rejected;
@@ -178,12 +182,14 @@ class SyncCoordinator {
     _retry?.cancel();
     SyncReport? report;
     var failed = false;
+    String? errorCode;
     if (!_prepared && prepare != null) {
       try {
         await prepare!();
         _prepared = true;
-      } catch (_) {
+      } catch (e) {
         failed = true;
+        if (e is DocPermissionDenied) errorCode = 'permission';
       }
     }
     do {
@@ -202,8 +208,9 @@ class SyncCoordinator {
         try {
           await pull!();
           _lastPull = now();
-        } catch (_) {
+        } catch (e) {
           failed = true;
+          if (e is DocPermissionDenied) errorCode = 'permission';
         }
       }
     } while (_again && _online && !_disposed && !failed);
@@ -217,7 +224,7 @@ class SyncCoordinator {
         : failed
             ? SyncMode.error
             : (c.total == 0 ? SyncMode.synced : SyncMode.pending);
-    _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt));
+    _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt, errorCode: mode == SyncMode.error ? errorCode : null));
     final next = await db.outbox.nextRetryAt();
     if (next != null && _online && !_disposed) {
       final wait = next.difference(now());

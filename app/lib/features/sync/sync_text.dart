@@ -92,7 +92,7 @@ SyncHeadline syncHeadline(AppLocalizations l, SyncStatus s) {
     case SyncMode.offline:
       return SyncHeadline(l.syncHeadOffline, s.pending > 0 ? l.syncHeadOfflineWaiting(s.pending) : l.syncHeadOfflineNone);
     case SyncMode.error:
-      return SyncHeadline(l.syncHeadError, l.syncHeadErrorText);
+      return SyncHeadline(l.syncHeadError, s.errorCode == 'permission' ? l.syncHeadErrorPermissionText : l.syncHeadErrorText);
     case SyncMode.disabled:
       return SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText);
   }
@@ -121,7 +121,7 @@ SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
   return switch (s.mode) {
     SyncMode.syncing => SyncHeadline(l.syncSending, l.syncPHeadSyncingText),
     SyncMode.offline => SyncHeadline(l.syncPHeadOffline(s.pending), l.syncPHeadOfflineText),
-    SyncMode.error => SyncHeadline(l.syncPHeadError, l.syncPHeadErrorText),
+    SyncMode.error => SyncHeadline(l.syncPHeadError, s.errorCode == 'permission' ? l.syncHeadErrorPermissionText : l.syncPHeadErrorText),
     SyncMode.disabled => SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText),
     _ => SyncHeadline(l.syncHeadPending(s.pending), l.syncPHeadPendingText),
   };

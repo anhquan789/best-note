@@ -21685,6 +21685,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ghi chú đang khóa không được đồng bộ lên tài khoản.'**
   String get syncLocalOnlyHint;
+
+  /// No description provided for @syncHeadErrorPermissionText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng.'**
+  String get syncHeadErrorPermissionText;
 }
 
 class _AppLocalizationsDelegate

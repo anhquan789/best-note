@@ -11614,4 +11614,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get syncLocalOnlyHint => 'ロック中のメモはアカウントに同期されません。';
+
+  @override
+  String get syncHeadErrorPermissionText =>
+      'サーバー側の設定がまだ整っておらず、同期が許可されていません。変更はこの端末に安全に保存されており、準備ができ次第送信されます。';
 }

@@ -12075,4 +12075,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get syncLocalOnlyHint =>
       'Ghi chú đang khóa không được đồng bộ lên tài khoản.';
+
+  @override
+  String get syncHeadErrorPermissionText =>
+      'Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng.';
 }

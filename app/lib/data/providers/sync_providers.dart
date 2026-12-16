@@ -6,6 +6,7 @@ import '../../core/router/guards.dart' show sessionProvider;
 import '../../core/state/prefs.dart' show effectiveLocaleProvider, sharedPreferencesProvider;
 import '../../l10n/app_localizations.dart';
 import '../db/app_database.dart' show AppDatabase;
+import '../db/database_file_name.dart' show encodeUidForKey;
 import '../firebase/doc_store.dart';
 import '../firebase/firebase_auth_repository.dart';
 import '../firebase/firestore_remote_gateway.dart';
@@ -67,11 +68,16 @@ class SyncOptIn {
   final bool enabled, asked;
 }
 
+/// Lựa chọn lưu THEO TỪNG TÀI KHOẢN (khóa kèm mã tài khoản đã mã hóa): người đăng nhập sau trên cùng máy không thừa hưởng lựa chọn của người trước
+/// (không bị đồng bộ khi chưa từng được hỏi) và được hỏi riêng. Đổi tài khoản thì dựng lại.
 class SyncOptInNotifier extends Notifier<SyncOptIn> {
-  static const _enabledKey = 'pref.syncEnabled', _askedKey = 'pref.syncAsked';
+  String get _enabledKey => 'pref.syncEnabled.${encodeUidForKey(_uid)}';
+  String get _askedKey => 'pref.syncAsked.${encodeUidForKey(_uid)}';
+  late String _uid;
 
   @override
   SyncOptIn build() {
+    _uid = ref.watch(currentUserIdProvider);
     final p = ref.read(sharedPreferencesProvider);
     return SyncOptIn(enabled: p?.getBool(_enabledKey) ?? false, asked: p?.getBool(_askedKey) ?? false);
   }

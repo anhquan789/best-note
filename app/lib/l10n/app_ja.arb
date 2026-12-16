@@ -3674,5 +3674,6 @@
   "syncOptInEnable": "同期をオンにする",
   "syncOptInLater": "今はしない（この端末のみ）",
   "syncLocalOnly": "この端末のみ",
-  "syncLocalOnlyHint": "ロック中のメモはアカウントに同期されません。"
+  "syncLocalOnlyHint": "ロック中のメモはアカウントに同期されません。",
+  "syncHeadErrorPermissionText": "サーバー側の設定がまだ整っておらず、同期が許可されていません。変更はこの端末に安全に保存されており、準備ができ次第送信されます。"
 }

@@ -12516,4 +12516,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get syncLocalOnlyHint =>
       'Locked notes are not synced to your account.';
+
+  @override
+  String get syncHeadErrorPermissionText =>
+      'The server isn\'t allowing sync yet (server setup isn\'t ready). Your changes are still safe on this device and will be sent once the server is ready.';
 }

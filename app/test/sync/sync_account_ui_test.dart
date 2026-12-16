@@ -63,6 +63,7 @@ Future<ProviderContainer> pump(
 
 void main() {
   setUpAll(loadTestFonts);
+  permissionTests();
 
   group('hỏi một lần sau đăng nhập thật', () {
     testWidgets('chưa bật và chưa hỏi: hiện câu giải thích; "Bật đồng bộ" bật; đã ghi nhận đã hỏi', (tester) async {
@@ -175,5 +176,22 @@ void main() {
         expect(find.text(text), findsOneWidget);
       });
     }
+  });
+}
+
+void permissionTests() {
+  group('lỗi quyền máy chủ (Rules chưa deploy) hiện rõ', () {
+    for (final lang in ['vi', 'en', 'ja']) {
+      testWidgets('trung tâm đồng bộ ($lang): lời giải thích riêng, không phải "không kết nối được"', (tester) async {
+        await pump(tester, const SyncStatusPage(), lang: lang, status: const SyncStatus(mode: SyncMode.error, pending: 1, errorCode: 'permission'));
+        final l = {'vi': vi, 'en': en, 'ja': ja}[lang]!;
+        expect(find.text(l.syncHeadErrorPermissionText), findsOneWidget);
+        expect(find.text(l.syncHeadErrorText), findsNothing);
+      });
+    }
+    testWidgets('lỗi mạng thường vẫn dùng lời cũ', (tester) async {
+      await pump(tester, const SyncStatusPage(), status: const SyncStatus(mode: SyncMode.error, pending: 1));
+      expect(find.text(vi.syncHeadErrorText), findsOneWidget);
+    });
   });
 }
