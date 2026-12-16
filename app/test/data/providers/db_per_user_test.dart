@@ -76,7 +76,7 @@ void main() {
       await putMember(dbA, 'only-a');
       expect(opened.last, authA.id);
 
-      await c.read(emailAuthProvider)!.signOut();
+      await c.read(authRepositoryProvider).signOut();
       c.read(sessionProvider.notifier).signOut();
       final dbLocal = c.read(appDatabaseProvider);
       expect(identical(dbLocal, dbA), isFalse);
