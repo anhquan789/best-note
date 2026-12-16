@@ -6,7 +6,8 @@ import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/sync/remote_gateway.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-OutboxOp op(String entity, String id, OutboxKind kind, Object payload, {String? opId, int base = -1}) => OutboxOp(
+OutboxOp op(String entity, String id, OutboxKind kind, Object payload, {String? opId, int base = -1, int bumps = 1}) => OutboxOp(
+      bumps: bumps,
       opId: opId ?? 'op-$entity-$id-${kind.name}',
       entity: entity,
       entityId: id,
@@ -134,9 +135,9 @@ void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? sk
     });
 
     test('thực thể chưa hỗ trợ: PushRejected có lý do (không kẹt hàng đợi vô hạn)', () async {
-      final r = await gw.push(op('note', 'n1', OutboxKind.create, {'title': 'x'}, base: 0));
+      final r = await gw.push(op('event', 'e1', OutboxKind.create, {'title': 'x'}, base: 0));
       expect(r, isA<PushRejected>());
-      expect((r as PushRejected).reason, contains('note'));
+      expect((r as PushRejected).reason, contains('event'));
     });
 
     test('payload hỏng: PushRejected', () async {

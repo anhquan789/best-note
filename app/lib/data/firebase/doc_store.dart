@@ -13,6 +13,18 @@ abstract class DocStore {
 
   /// Áp dụng tất cả hoặc không gì cả.
   Future<void> commit(List<DocWrite> writes);
+
+  /// Giao dịch đọc-rồi-ghi: mọi lần đọc qua [DocTxn.get] đi TRƯỚC mọi lần ghi; các lần ghi chỉ có hiệu lực (nguyên tử) khi [body] hoàn tất,
+  /// ném lỗi thì không ghi gì và lỗi được ném lại. Nếu tài liệu đã đọc bị người khác đổi trước lúc cam kết, bản thật sẽ chạy lại [body].
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body);
+}
+
+/// Một giao dịch đang chạy (xem [DocStore.runTransaction]).
+abstract class DocTxn {
+  Future<Map<String, Object?>?> get(String path);
+
+  /// Xếp một lần ghi; áp dụng khi giao dịch cam kết.
+  void set(String path, Map<String, Object?> data, {bool merge = true});
 }
 
 class DocSnap {

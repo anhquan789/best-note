@@ -67,5 +67,45 @@ void docStoreContract(String name, Future<DocStore> Function() fresh, {Object? s
       expect((await s.where('$root/notes', 'folderId', null)).map((e) => e.id), ['n4']);
       expect(await s.where('$root/notes', 'folderId', 'zzz'), isEmpty);
     });
+
+    test('transaction: đọc rồi ghi, trả giá trị của thân hàm, ghi chỉ có hiệu lực khi thân hàm xong', () async {
+      await s.commit([DocWrite.set('$root/notes/n1', {'revision': 1})]);
+      final out = await s.runTransaction((t) async {
+        final cur = (await t.get('$root/notes/n1'))!;
+        t.set('$root/notes/n1', {'revision': (cur['revision'] as int) + 1, 'at': serverTimestamp});
+        return 'xong';
+      });
+      expect(out, 'xong');
+      final d = (await s.get('$root/notes/n1'))!;
+      expect(d['revision'], 2);
+      expect(d['at'], isA<DateTime>());
+    });
+
+    test('transaction: thân hàm ném lỗi thì không ghi gì và lỗi được ném lại nguyên vẹn', () async {
+      await s.commit([DocWrite.set('$root/notes/n1', {'revision': 1})]);
+      await expectLater(
+        s.runTransaction((t) async {
+          await t.get('$root/notes/n1');
+          t.set('$root/notes/n1', {'revision': 99});
+          throw StateError('hỏng giữa chừng');
+        }),
+        throwsA(isA<StateError>()),
+      );
+      expect((await s.get('$root/notes/n1'))!['revision'], 1);
+    });
+
+    test('transaction: đọc tài liệu chưa có trả null; ghi nhiều tài liệu cùng lúc', () async {
+      await s.runTransaction((t) async {
+        expect(await t.get('$root/notes/moi'), isNull);
+        t.set('$root/notes/moi', {'a': 1});
+        t.set('$root/notes/moi2', {'a': 2});
+      });
+      expect((await s.get('$root/notes/moi'))!['a'], 1);
+      expect((await s.get('$root/notes/moi2'))!['a'], 2);
+    });
+
+    test('transaction không ghi gì (chỉ đọc) vẫn chạy được', () async {
+      expect(await s.runTransaction((t) async => (await t.get('$root/notes/khong-co')) == null), true);
+    });
   }, skip: skip);
 }
