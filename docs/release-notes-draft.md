@@ -171,6 +171,7 @@
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
+- Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân. _(nguồn: docs/features/sync-gateway-contract)_
 - Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
