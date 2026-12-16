@@ -20,6 +20,19 @@
     "memberRole": "owner",
     "nameMaxLength": 80
   },
+  "noteSync": {
+    "$comment": "Rules CAS cho ghi chú (SYNC-DESIGN §1.4, Q158): revision mới = revision cũ + lastBumps (1..maxBumps); opIds tối đa maxOpIds; updatedAt do máy chủ; updatedBy là chính người ghi. Bộ test Node (notes-cas.test.mjs) kiểm khớp Rules.",
+    "format": "blocksV1",
+    "maxBumps": 100,
+    "maxOpIds": 20,
+    "fields": ["title", "folderId", "blocks", "format", "revision", "lastBumps", "opIds", "updatedAt", "updatedBy", "createdAt", "purged", "trashedAt", "deletedBy", "tagIds", "colorIndex", "icon"],
+    "matrixBodies": {
+      "$comment": "Thân tài liệu hợp lệ cho ma trận vai trò × thao tác (notes không còn nhận {x:1}). \"$ts\" = serverTimestamp, \"$uid\" = uid người ghi.",
+      "seed": { "title": "Gốc", "folderId": "", "blocks": [], "format": "blocksV1", "revision": 3, "lastBumps": 1, "opIds": ["o1"], "updatedAt": "$ts", "updatedBy": "seed", "purged": false, "trashedAt": null },
+      "create": { "title": "Mới", "folderId": "", "blocks": [], "format": "blocksV1", "revision": 1, "lastBumps": 1, "opIds": ["o1"], "updatedAt": "$ts", "updatedBy": "$uid", "purged": false, "trashedAt": null },
+      "update": { "title": "Đổi", "revision": 4, "lastBumps": 1, "opIds": ["o1", "o2"], "updatedAt": "$ts", "updatedBy": "$uid" }
+    }
+  },
   "collections": {
     "workspace": { "path": "workspaces/{w}", "get": "member", "create": "none", "update": "none", "delete": "none" },
     "members": { "path": "workspaces/{w}/members/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
