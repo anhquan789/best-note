@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../app_database.dart';
@@ -9,6 +11,39 @@ class OutboxDao {
   final AppDatabase _db;
 
   $OutboxRowsTable get _t => _db.outboxRows;
+
+  /// Mã các thao tác đang được bộ đồng bộ gửi (hoặc nằm trong lượt đang gửi): KHÔNG được gộp thêm vào, nếu không bản đang bay bị đổi
+  /// giữa chừng rồi bị xóa khi gửi xong và mất lần sửa mới.
+  final _inFlight = <String>{};
+  void beginPush(Iterable<String> opIds) => _inFlight.addAll(opIds);
+  void endPush(Iterable<String> opIds) => _inFlight.removeAll(opIds);
+
+  /// Gộp một thao tác `update` MỚI vào thao tác CUỐI CÙNG của hàng đợi nếu nó cùng thực thể + id, còn chờ (chưa xung đột/bị từ chối),
+  /// chưa gửi, là `update` hoặc `create` (SYNC-DESIGN §3.3). Giữ mã, `baseRevision`, `baseDoc`, `seq` của thao tác cũ; payload gộp theo trường
+  /// (trường mới ghi đè, kể cả null). Không gộp qua thao tác khác xen giữa (đổi thứ tự thao tác), không gộp `delete`, không gộp payload không phải JSON đối tượng.
+  /// Trả true nếu đã gộp (khi đó KHÔNG xếp thao tác mới).
+  Future<bool> coalesceUpdate(OutboxOp op) async {
+    if (op.kind != OutboxKind.update) return false;
+    final last = await (_db.select(_t)
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (last == null || last.entity != op.entity || last.entityId != op.entityId) return false;
+    if (last.status != OutboxStatus.pending.index || _inFlight.contains(last.opId)) return false;
+    if (last.kind != OutboxKind.update.index && last.kind != OutboxKind.create.index) return false;
+    final merged = _mergePayload(last.payload, op.payload);
+    if (merged == null) return false;
+    await (_db.update(_t)..where((r) => r.opId.equals(last.opId))).write(OutboxRowsCompanion(payload: Value(merged)));
+    return true;
+  }
+
+  static String? _mergePayload(String older, String newer) {
+    try {
+      final a = jsonDecode(older), b = jsonDecode(newer);
+      if (a is Map<String, Object?> && b is Map<String, Object?>) return jsonEncode({...a, ...b});
+    } catch (_) {}
+    return null;
+  }
 
   /// Xếp hàng; cùng [OutboxOp.opId] đã có thì KHÔNG ghi đè và trả về số thứ tự cũ (idempotent). Trả về `seq`.
   Future<int> enqueue(OutboxOp op) async {

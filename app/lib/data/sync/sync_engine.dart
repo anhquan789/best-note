@@ -49,28 +49,35 @@ class SyncEngine {
     while (true) {
       final ops = await db.outbox.ready(now());
       if (ops.isEmpty) return report();
-      for (final op in ops) {
-        try {
-          switch (await gateway.push(op)) {
-            case PushOk():
-              await db.outbox.markDone(op.opId);
-              pushed++;
-            case PushConflict(:final remotePayload):
-              await db.outbox.markConflict(op.opId, remotePayload: remotePayload);
-              if (op.entity == 'note' && await autoMerge?.call(op.opId) == true) {
-                autoMerged++; // bản gộp đã xếp lại thành thao tác chờ; vòng sau sẽ gửi
-              } else {
-                conflicts++;
-              }
-            case PushRejected(:final reason):
-              await db.outbox.markRejected(op.opId, reason: reason);
-              rejected++;
+      // Cả lượt coi là đang gửi: thao tác ghi thêm trong lúc này không gộp vào chúng (xem OutboxDao.coalesceUpdate).
+      final ids = [for (final o in ops) o.opId];
+      db.outbox.beginPush(ids);
+      try {
+        for (final op in ops) {
+          try {
+            switch (await gateway.push(op)) {
+              case PushOk():
+                await db.outbox.markDone(op.opId);
+                pushed++;
+              case PushConflict(:final remotePayload):
+                await db.outbox.markConflict(op.opId, remotePayload: remotePayload);
+                if (op.entity == 'note' && await autoMerge?.call(op.opId) == true) {
+                  autoMerged++; // bản gộp đã xếp lại thành thao tác chờ; vòng sau sẽ gửi
+                } else {
+                  conflicts++;
+                }
+              case PushRejected(:final reason):
+                await db.outbox.markRejected(op.opId, reason: reason);
+                rejected++;
+            }
+          } catch (e) {
+            // Lỗi mạng hoặc lỗi bất ngờ đều không được làm sập bộ đồng bộ: ghi lỗi, hẹn thử lại, dừng lượt.
+            await db.outbox.markFailed(op.opId, error: e.toString(), retryAt: now().add(backoffDelay(op.attempts + 1, jitter: jitter())));
+            return report(failed: 1, stopped: true);
           }
-        } catch (e) {
-          // Lỗi mạng hoặc lỗi bất ngờ đều không được làm sập bộ đồng bộ: ghi lỗi, hẹn thử lại, dừng lượt.
-          await db.outbox.markFailed(op.opId, error: e.toString(), retryAt: now().add(backoffDelay(op.attempts + 1, jitter: jitter())));
-          return report(failed: 1, stopped: true);
         }
+      } finally {
+        db.outbox.endPush(ids);
       }
     }
   }
