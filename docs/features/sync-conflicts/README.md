@@ -20,8 +20,8 @@ Con trỏ kéo về đi qua cả tài liệu bị BỎ QUA vì bản cục bộ 
 ![Kết quả test (tối)](screenshots/conflicts-tests-dark.png)
 
 ## Kiểm thử
-- `test/data/sync/pull_deferred_test.dart` (6 ca), `conflict_merge_test.dart` (ghi chú: thuộc tính khác/cùng, nội dung A + thẻ B, thư mục + màu, thùng rác, khác/cùng khối, xóa hẳn so với sửa; sự kiện/việc: khác trường/cùng trường/việc/bị từ chối/không có bản gốc; nhật ký), `migration_v14_test.dart`; hai `AppDatabase` hội tụ trên bộ nhớ và **Firestore Emulator** (`emulator_pull_test.dart`: thuộc tính + thùng rác, khác/cùng khối, kéo lại tài liệu bị bỏ qua). Emulator: 49 test đạt.
-- Ca sự kiện/việc dùng **cổng giả** vì đẩy sự kiện/việc lên Firestore là Q160 (#473), chưa vào `staging`; sau khi #473 merge nên thêm bản Emulator cho các ca này.
+- `test/data/sync/pull_deferred_test.dart` (6 ca), `conflict_merge_test.dart` (ghi chú: thuộc tính khác/cùng, nội dung A + thẻ B, thư mục + màu, thùng rác, khác/cùng khối, xóa hẳn so với sửa; sự kiện/việc: khác trường/cùng trường/việc/bị từ chối/không có bản gốc; nhật ký), `migration_v14_test.dart`; hai `AppDatabase` hội tụ trên bộ nhớ và **Firestore Emulator** (`emulator_pull_test.dart`: thuộc tính + thùng rác, khác/cùng khối, kéo lại tài liệu bị bỏ qua). 
+- Ca sự kiện/việc chạy với **cổng giả** (nhanh, kiểm logic gộp) và hai ca với **cổng Firestore thật trên Emulator** (sau khi Q160 #473 vào `staging`). Emulator: 80 test đạt.
 
 ## Ghi chú / việc còn lại
 - **Chưa kiểm:** Firestore thật; nối vào app (Q162); màn nhật ký đồng bộ; kéo về cho sự kiện/việc/thẻ/mẫu (PullEngine mới có thư mục và ghi chú, nên ca sự kiện/việc dựng sẵn bản đồng bộ ở máy thứ hai).
