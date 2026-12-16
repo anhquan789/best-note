@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3596 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3228; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3597 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3229; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3596 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3228)
+## Còn lại (3229)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3622,3 +3622,4 @@ Tổng: 3596 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `syncOptInLater` | sync | (nhóm: sync) | Để sau, chỉ lưu trên máy | Not now, keep on this device | 今はしない（この端末のみ） |  |  |
 | `syncLocalOnly` | sync | (nhóm: sync) | Chỉ ở máy này | This device only | この端末のみ |  |  |
 | `syncLocalOnlyHint` | sync | (nhóm: sync) | Ghi chú đang khóa không được đồng bộ lên tài khoản. | Locked notes are not synced to your account. | ロック中のメモはアカウントに同期されません。 |  |  |
+| `syncHeadErrorPermissionText` | sync | (nhóm: sync) | Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng. | The server isn't allowing sync yet (server setup isn't ready). Your changes are still safe on this device and will be sent once the server is ready. | サーバー側の設定がまだ整っておらず、同期が許可されていません。変更はこの端末に安全に保存されており、準備ができ次第送信されます。 |  |  |
