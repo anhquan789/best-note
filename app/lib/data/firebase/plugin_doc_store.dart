@@ -1,0 +1,93 @@
+// coverage:ignore-file
+import 'package:cloud_firestore/cloud_firestore.dart' as fs;
+
+import 'doc_store.dart';
+
+/// [DocStore] thật trên plugin `cloud_firestore` (lớp mỏng: chuyển đổi kiểu và ánh xạ lỗi). Hợp đồng được kiểm bằng bản trong bộ nhớ và Emulator
+/// qua REST (`test/data/firebase/*_contract.dart`); lớp này CHƯA được kiểm trên Firestore thật (cần Rules đã deploy bởi chủ dự án).
+class PluginDocStore implements DocStore {
+  PluginDocStore([fs.FirebaseFirestore? db]) : _db = db ?? fs.FirebaseFirestore.instance;
+  final fs.FirebaseFirestore _db;
+
+  static Object? _out(Object? v) {
+    if (v is fs.Timestamp) return v.toDate().toUtc();
+    if (v is List) return [for (final e in v) _out(e)];
+    if (v is Map) return {for (final e in v.entries) '${e.key}': _out(e.value)};
+    return v;
+  }
+
+  static Object? _in(Object? v) {
+    if (v is ServerTimestamp) return fs.FieldValue.serverTimestamp();
+    if (v is DateTime) return fs.Timestamp.fromDate(v.toUtc());
+    if (v is List) return [for (final e in v) _in(e)];
+    if (v is Map) return {for (final e in v.entries) '${e.key}': _in(e.value)};
+    return v;
+  }
+
+  static Map<String, Object?> _map(Map<String, dynamic> m) => {for (final e in m.entries) e.key: _out(e.value)};
+  static Map<String, Object?> _enc(Map<String, Object?> m) => {for (final e in m.entries) e.key: _in(e.value)};
+
+  Future<T> _guard<T>(Future<T> Function() body) async {
+    try {
+      return await body();
+    } on fs.FirebaseException catch (e) {
+      switch (e.code) {
+        case 'unavailable':
+        case 'deadline-exceeded':
+        case 'network-request-failed':
+        case 'aborted':
+          throw const DocUnavailable();
+        case 'permission-denied':
+        case 'unauthenticated':
+          throw const DocPermissionDenied();
+      }
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<String, Object?>?> get(String path) => _guard(() async {
+        final d = await _db.doc(path).get();
+        return d.exists ? _map(d.data()!) : null;
+      });
+
+  @override
+  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) => _guard(() async {
+        final q = isEqualTo == null ? _db.collection(collectionPath).where(field, isNull: true) : _db.collection(collectionPath).where(field, isEqualTo: _in(isEqualTo));
+        return [for (final d in (await q.get()).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
+      });
+
+  @override
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) => _guard(() async {
+        var q = _db.collection(collectionPath).orderBy('updatedAt').orderBy(fs.FieldPath.documentId);
+        if (after != null) q = q.startAfter([fs.Timestamp.fromDate(after.updatedAt.toUtc()), after.docId]);
+        return [for (final d in (await q.limit(limit).get()).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
+      });
+
+  @override
+  Future<void> commit(List<DocWrite> writes) => _guard(() async {
+        final b = _db.batch();
+        for (final w in writes) {
+          b.set(_db.doc(w.path), _enc(w.data), fs.SetOptions(merge: w.merge));
+        }
+        await b.commit();
+      });
+
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => _guard(() => _db.runTransaction((tx) async => body(_Txn(_db, tx))));
+}
+
+class _Txn implements DocTxn {
+  _Txn(this._db, this._tx);
+  final fs.FirebaseFirestore _db;
+  final fs.Transaction _tx;
+
+  @override
+  Future<Map<String, Object?>?> get(String path) async {
+    final d = await _tx.get(_db.doc(path));
+    return d.exists ? PluginDocStore._map(d.data()!) : null;
+  }
+
+  @override
+  void set(String path, Map<String, Object?> data, {bool merge = true}) => _tx.set(_db.doc(path), PluginDocStore._enc(data), fs.SetOptions(merge: merge));
+}

@@ -93,6 +93,8 @@ SyncHeadline syncHeadline(AppLocalizations l, SyncStatus s) {
       return SyncHeadline(l.syncHeadOffline, s.pending > 0 ? l.syncHeadOfflineWaiting(s.pending) : l.syncHeadOfflineNone);
     case SyncMode.error:
       return SyncHeadline(l.syncHeadError, l.syncHeadErrorText);
+    case SyncMode.disabled:
+      return SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText);
   }
 }
 
@@ -120,6 +122,7 @@ SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
     SyncMode.syncing => SyncHeadline(l.syncSending, l.syncPHeadSyncingText),
     SyncMode.offline => SyncHeadline(l.syncPHeadOffline(s.pending), l.syncPHeadOfflineText),
     SyncMode.error => SyncHeadline(l.syncPHeadError, l.syncPHeadErrorText),
+    SyncMode.disabled => SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText),
     _ => SyncHeadline(l.syncHeadPending(s.pending), l.syncPHeadPendingText),
   };
 }

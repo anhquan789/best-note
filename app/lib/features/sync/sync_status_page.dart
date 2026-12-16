@@ -47,6 +47,8 @@ class SyncStatusPage extends ConsumerWidget {
         now: now,
         tz: tz,
         onSync: ref.read(syncNowActionProvider),
+        block: ref.watch(syncBlockProvider),
+        onEnable: () => ref.read(syncOptInProvider.notifier).enable(),
         onOpenConflict: () async {
           final ids = await ref.read(conflictOpIdsProvider.future);
           if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/conflict/${ids.first}');
@@ -86,7 +88,11 @@ class SyncStatusPage extends ConsumerWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected});
+  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected, required this.block, required this.onEnable});
+
+  /// Vì sao chưa đồng bộ (khi `status.mode == disabled`) và hành động "Bật đồng bộ".
+  final SyncBlock block;
+  final VoidCallback onEnable;
   final SyncStatus status;
   final List<OutboxOp> queue;
   final DateTime now;
@@ -105,6 +111,7 @@ class _Content extends StatelessWidget {
       SyncMode.synced => (t.success, 'check', 1.0),
       SyncMode.offline => (t.warn, 'cloud_off', .08),
       SyncMode.error => (t.danger, 'alert', 1.0),
+      SyncMode.disabled => (t.ink3, 'cloud_off', .0),
     };
     final action = switch (mode) {
       SyncMode.pending => PillButton(label: context.l10n.syncSyncNow, leading: 'refresh', onTap: onSync),
@@ -112,7 +119,17 @@ class _Content extends StatelessWidget {
       SyncMode.synced => PillButton(label: context.l10n.syncRecheck, kind: BtnKind.tonal, leading: 'refresh', onTap: onSync),
       SyncMode.offline => PillButton(label: context.l10n.syncWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off'),
       SyncMode.error => PillButton(label: context.l10n.syncRetry, leading: 'refresh', onTap: onSync),
+      // Chỉ nút "Bật đồng bộ" khi bật được ngay; cần tài khoản/đồng ý/máy chủ thì không có nút (lý do nằm ở lời giải thích).
+      SyncMode.disabled => block == SyncBlock.disabled ? PillButton(key: const Key('sync-enable'), label: context.l10n.syncEnableBtn, leading: 'cloud', onTap: onEnable) : const SizedBox.shrink(),
     };
+    final headText = mode == SyncMode.disabled
+        ? switch (block) {
+            SyncBlock.notRealAccount => context.l10n.syncHeadDisabledAccountText,
+            SyncBlock.noConsent => context.l10n.syncHeadDisabledConsentText,
+            SyncBlock.noServer => context.l10n.syncHeadDisabledNoServerText,
+            _ => head.text,
+          }
+        : head.text;
     return Column(children: [
       const SizedBox(height: AppTokens.s4),
       Semantics(
@@ -122,7 +139,7 @@ class _Content extends StatelessWidget {
           _Ring(color: modeColor, track: t.surface3, progress: progress, icon: icon, spin: mode == SyncMode.syncing),
           const SizedBox(height: AppTokens.s4),
           Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
-          Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(head.text, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.45))),
+          Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(headText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.45))),
         ]),
       ),
       Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),

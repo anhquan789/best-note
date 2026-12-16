@@ -11,7 +11,7 @@ import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/note_lock_providers.dart';
-import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/security/note_lock.dart';
@@ -84,6 +84,7 @@ void main() {
       syncJitterProvider.overrideWithValue(() => 1),
     ]);
     addTearDown(c.dispose);
+    c.listen(syncBootProvider, (_, _) {}); // như BestNoteApp: theo dõi để bộ điều phối được dựng lại ngay khi điều kiện đổi
     c.read(sessionProvider);
     var uid = 'local';
     if (real && signedIn) {

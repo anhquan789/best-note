@@ -74,6 +74,7 @@ class NoteLockPage extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
               children: [
                 if (!available) ...[NoteBox(key: Key('nl-unavailable'), icon: 'lock', text: context.edLock.unavailable), const SizedBox(height: AppTokens.s3)],
+                if (s.enabled) ...[NoteBox(key: const Key('nl-local-only'), icon: 'cloud_off', text: '${context.l10n.syncLocalOnly}. ${context.l10n.syncLocalOnlyHint}'), const SizedBox(height: AppTokens.s3)],
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                   decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),

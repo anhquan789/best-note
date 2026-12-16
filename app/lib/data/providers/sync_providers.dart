@@ -1,5 +1,18 @@
 import 'dart:async';
 import 'dart:math';
+import 'dart:ui' show Locale;
+
+import '../../core/router/guards.dart' show sessionProvider;
+import '../../core/state/prefs.dart' show effectiveLocaleProvider, sharedPreferencesProvider;
+import '../../l10n/app_localizations.dart';
+import '../db/app_database.dart' show AppDatabase;
+import '../firebase/doc_store.dart';
+import '../firebase/firebase_auth_repository.dart';
+import '../firebase/firestore_remote_gateway.dart';
+import '../firebase/plugin_doc_store.dart';
+import '../sync/pull_engine.dart';
+import 'auth_providers.dart';
+import 'note_lock_providers.dart';
 
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
@@ -44,8 +57,78 @@ class NetworkKindNotifier extends Notifier<NetworkKind> {
 
 final networkKindProvider = NotifierProvider<NetworkKindNotifier, NetworkKind>(NetworkKindNotifier.new);
 
-/// Cổng tới máy chủ. TODO(M1): `FirestoreRemoteGateway` sau khi chủ dự án gửi `firebase_options`; tới lúc đó dùng cổng "chưa kết nối".
-final remoteGatewayProvider = Provider<RemoteGateway>((ref) => UnconfiguredRemoteGateway());
+/// Kho tài liệu Firestore thật khi Firebase đã khởi tạo (dev/staging); null khi chưa (cục bộ, bản giả, prod chưa có project). Test ghi đè bằng kho trong bộ nhớ.
+final docStoreProvider = Provider<DocStore?>((ref) => ref.watch(firebaseReadyProvider) ? PluginDocStore() : null);
+
+/// Lựa chọn "Đồng bộ lên tài khoản" của người dùng. Mặc định TẮT; `asked` ghi nhận đã hỏi MỘT lần sau lần đăng nhập thật đầu tiên.
+class SyncOptIn {
+  const SyncOptIn({this.enabled = false, this.asked = false});
+  final bool enabled, asked;
+}
+
+class SyncOptInNotifier extends Notifier<SyncOptIn> {
+  static const _enabledKey = 'pref.syncEnabled', _askedKey = 'pref.syncAsked';
+
+  @override
+  SyncOptIn build() {
+    final p = ref.read(sharedPreferencesProvider);
+    return SyncOptIn(enabled: p?.getBool(_enabledKey) ?? false, asked: p?.getBool(_askedKey) ?? false);
+  }
+
+  void enable() => _set(const SyncOptIn(enabled: true, asked: true));
+  void disable() => _set(SyncOptIn(enabled: false, asked: state.asked));
+
+  /// Đã hỏi (dù chọn gì): không hỏi lại. Không bật đồng bộ.
+  void markAsked() => _set(SyncOptIn(enabled: state.enabled, asked: true));
+
+  void _set(SyncOptIn s) {
+    state = s;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setBool(_enabledKey, s.enabled);
+        await p.setBool(_askedKey, s.asked);
+      } catch (_) {}
+    }();
+  }
+}
+
+final syncOptInProvider = NotifierProvider<SyncOptInNotifier, SyncOptIn>(SyncOptInNotifier.new);
+
+/// Vì sao đồng bộ chưa chạy (hoặc [none] khi đủ điều kiện). Thứ tự kiểm: tài khoản thật → đã đồng ý → đã bật → có máy chủ.
+enum SyncBlock { none, notRealAccount, noConsent, disabled, noServer }
+
+/// Ba điều kiện bắt buộc (SYNC-DESIGN §4): (1) đăng nhập THẬT bằng Firebase Auth (không phải phiên cục bộ/bản giả), (2) đã đồng ý, (3) người dùng đã bật.
+final syncBlockProvider = Provider<SyncBlock>((ref) {
+  final session = ref.watch(sessionProvider);
+  final real = ref.watch(authRepositoryProvider) is FirebaseAuthRepository;
+  if (!real || !session.signedIn) return SyncBlock.notRealAccount;
+  if (!session.consented) return SyncBlock.noConsent;
+  if (!ref.watch(syncOptInProvider).enabled) return SyncBlock.disabled;
+  if (ref.watch(docStoreProvider) == null) return SyncBlock.noServer;
+  return SyncBlock.none;
+});
+
+final syncEligibleProvider = Provider<bool>((ref) => ref.watch(syncBlockProvider) == SyncBlock.none);
+
+/// Giữ bộ điều phối sống (và dựng lại ngay khi điều kiện đổi) CHỈ khi đủ điều kiện đồng bộ; chưa đủ thì không dựng gì, không hẹn giờ.
+/// `BestNoteApp` theo dõi provider này.
+final syncBootProvider = Provider<void>((ref) {
+  if (ref.watch(syncEligibleProvider)) ref.watch(syncCoordinatorProvider);
+});
+
+/// Bản ghi nào bị loại khỏi đồng bộ (ghi chú đang khóa: khóa là chặn mở trên máy, không phải mã hóa, nên nội dung không rời máy).
+final syncExcludedProvider = Provider<bool Function(String entity, String id)>((ref) {
+  return (entity, id) => entity == 'note' && ref.read(noteLockSettingsProvider).containsKey(id);
+});
+
+/// Cổng tới máy chủ: Firestore (không gian cá nhân `p_<uid>`) khi đủ điều kiện, ngược lại cổng "chưa kết nối".
+final remoteGatewayProvider = Provider<RemoteGateway>((ref) {
+  final store = ref.watch(docStoreProvider);
+  if (store == null || !ref.watch(syncEligibleProvider)) return UnconfiguredRemoteGateway();
+  return FirestoreRemoteGateway(store: store, uid: ref.watch(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider));
+});
 
 final syncSchedulerProvider = Provider<SyncScheduler>((ref) => TimerSyncScheduler());
 
@@ -54,6 +137,21 @@ final syncJitterProvider = Provider<double Function()>((ref) {
   final rng = Random();
   return rng.nextDouble;
 });
+
+/// Tạo không gian cá nhân trên máy chủ (một lần; đã có thì không làm gì) trước lượt đồng bộ đầu tiên.
+Future<void> _prepareWorkspace(Ref ref) async {
+  final store = ref.read(docStoreProvider);
+  if (store == null) return;
+  final code = ref.read(effectiveLocaleProvider).languageCode;
+  final l = lookupAppLocalizations(Locale(AppLocalizations.supportedLocales.any((x) => x.languageCode == code) ? code : 'vi'));
+  await FirestoreRemoteGateway(store: store, uid: ref.read(currentUserIdProvider)).ensurePersonalWorkspace(l.wsDefaultName);
+}
+
+Future<void> _pullAll(Ref ref, AppDatabase db) async {
+  final store = ref.read(docStoreProvider);
+  if (store == null) return;
+  await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
+}
 
 /// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.
 /// Được tạo lười ở lần ghi đầu tiên hoặc khi một màn hình đọc trạng thái.
@@ -66,6 +164,9 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
     online: !ref.read(offlineProvider),
+    eligible: () => ref.read(syncEligibleProvider),
+    prepare: () => _prepareWorkspace(ref),
+    pull: () => _pullAll(ref, db),
     gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
     onFinished: (ok) => ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'}),
   );

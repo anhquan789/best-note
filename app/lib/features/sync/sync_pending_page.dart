@@ -45,6 +45,7 @@ class SyncPendingPage extends ConsumerWidget {
         SyncMode.offline => PillButton(label: context.l10n.syncWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off'),
         SyncMode.syncing => PillButton(label: context.l10n.syncSending, kind: BtnKind.outline),
         SyncMode.error => PillButton(label: context.l10n.syncRetry, leading: 'refresh', onTap: ref.read(syncNowActionProvider)),
+        SyncMode.disabled => PillButton(label: context.l10n.syncHeadDisabled, kind: BtnKind.outline, leading: 'cloud_off'),
         _ => PillButton(label: context.l10n.syncSyncNow, leading: 'refresh', onTap: ref.read(syncNowActionProvider)),
       };
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

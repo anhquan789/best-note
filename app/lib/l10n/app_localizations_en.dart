@@ -12451,4 +12451,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAccountViaEmail => 'Signed in with email';
+
+  @override
+  String get syncHeadDisabled => 'Sync is off';
+
+  @override
+  String get syncHeadDisabledText =>
+      'Your notes, calendar and tasks are stored safely on this device. Turn on sync to use them on several devices.';
+
+  @override
+  String get syncHeadDisabledAccountText =>
+      'Sync needs an account sign-in. You are currently using the copy stored on this device.';
+
+  @override
+  String get syncHeadDisabledConsentText =>
+      'You need to accept the terms before syncing.';
+
+  @override
+  String get syncHeadDisabledNoServerText =>
+      'Can\'t reach the server, so sync isn\'t available. Your data is still safe on this device.';
+
+  @override
+  String get syncEnableBtn => 'Turn on sync';
+
+  @override
+  String get syncChipDisabled => 'Sync is off';
+
+  @override
+  String get syncAccountTitle => 'Sync to your account';
+
+  @override
+  String get syncAccountSubOn =>
+      'Syncing notes, calendar and tasks with your account';
+
+  @override
+  String get syncAccountSubOff => 'Off: your data stays on this device only';
+
+  @override
+  String get syncAccountNeedAccount =>
+      'Sign in with an email account to use this';
+
+  @override
+  String get syncAccountNeedConsent => 'Accept the terms first';
+
+  @override
+  String get syncAccountNoServer => 'Can\'t reach the server';
+
+  @override
+  String get syncOptInTitle => 'Sync to your account?';
+
+  @override
+  String get syncOptInText =>
+      'If you turn this on, your notes, calendar and tasks are also stored on a Google Cloud server (Firebase, Taiwan) tied to your account, so you can use them on several devices. Locked notes never leave this device. You can turn it off any time in Settings › Sync.';
+
+  @override
+  String get syncOptInEnable => 'Turn on sync';
+
+  @override
+  String get syncOptInLater => 'Not now, keep on this device';
+
+  @override
+  String get syncLocalOnly => 'This device only';
+
+  @override
+  String get syncLocalOnlyHint =>
+      'Locked notes are not synced to your account.';
 }

@@ -21571,6 +21571,120 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đăng nhập bằng email'**
   String get settingsAccountViaEmail;
+
+  /// No description provided for @syncHeadDisabled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa bật đồng bộ'**
+  String get syncHeadDisabled;
+
+  /// No description provided for @syncHeadDisabledText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú, lịch và việc của bạn đang được lưu an toàn trên máy này. Bật đồng bộ để dùng trên nhiều máy.'**
+  String get syncHeadDisabledText;
+
+  /// No description provided for @syncHeadDisabledAccountText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ cần đăng nhập bằng tài khoản. Hiện bạn đang dùng bản lưu trên máy này.'**
+  String get syncHeadDisabledAccountText;
+
+  /// No description provided for @syncHeadDisabledConsentText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần đồng ý các điều khoản trước khi đồng bộ.'**
+  String get syncHeadDisabledConsentText;
+
+  /// No description provided for @syncHeadDisabledNoServerText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối được máy chủ nên chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.'**
+  String get syncHeadDisabledNoServerText;
+
+  /// No description provided for @syncEnableBtn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật đồng bộ'**
+  String get syncEnableBtn;
+
+  /// No description provided for @syncChipDisabled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa bật đồng bộ'**
+  String get syncChipDisabled;
+
+  /// No description provided for @syncAccountTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ lên tài khoản'**
+  String get syncAccountTitle;
+
+  /// No description provided for @syncAccountSubOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đồng bộ ghi chú, lịch và việc với tài khoản của bạn'**
+  String get syncAccountSubOn;
+
+  /// No description provided for @syncAccountSubOff.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tắt: dữ liệu chỉ ở trên máy này'**
+  String get syncAccountSubOff;
+
+  /// No description provided for @syncAccountNeedAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần đăng nhập bằng tài khoản email để dùng'**
+  String get syncAccountNeedAccount;
+
+  /// No description provided for @syncAccountNeedConsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần đồng ý các điều khoản trước'**
+  String get syncAccountNeedConsent;
+
+  /// No description provided for @syncAccountNoServer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối được máy chủ'**
+  String get syncAccountNoServer;
+
+  /// No description provided for @syncOptInTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ lên tài khoản của bạn?'**
+  String get syncOptInTitle;
+
+  /// No description provided for @syncOptInText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu bật, ghi chú, lịch và việc của bạn được lưu thêm trên máy chủ Google Cloud (Firebase, Đài Loan), gắn với tài khoản của bạn, để dùng trên nhiều máy. Ghi chú đang khóa không bao giờ rời khỏi máy này. Bạn có thể tắt bất cứ lúc nào trong Cài đặt › Đồng bộ.'**
+  String get syncOptInText;
+
+  /// No description provided for @syncOptInEnable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bật đồng bộ'**
+  String get syncOptInEnable;
+
+  /// No description provided for @syncOptInLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau, chỉ lưu trên máy'**
+  String get syncOptInLater;
+
+  /// No description provided for @syncLocalOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ ở máy này'**
+  String get syncLocalOnly;
+
+  /// No description provided for @syncLocalOnlyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đang khóa không được đồng bộ lên tài khoản.'**
+  String get syncLocalOnlyHint;
 }
 
 class _AppLocalizationsDelegate

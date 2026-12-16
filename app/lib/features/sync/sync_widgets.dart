@@ -176,6 +176,7 @@ class SyncQueueRow extends StatelessWidget {
     final (label, tone, chipIcon) = switch (mode) {
       SyncMode.syncing => (context.l10n.syncChipSending, NoteTone.info, 'refresh'),
       SyncMode.error => (context.l10n.syncChipError, NoteTone.danger, 'alert'),
+      SyncMode.disabled => (context.l10n.syncChipDisabled, NoteTone.neutral, 'cloud_off'),
       _ => (context.l10n.syncChipWaiting, NoteTone.warn, 'clock'),
     };
     final (bg, fg) = syncToneColors(t, tone);
