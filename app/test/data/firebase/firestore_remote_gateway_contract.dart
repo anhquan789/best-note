@@ -135,9 +135,9 @@ void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? sk
     });
 
     test('thực thể chưa hỗ trợ: PushRejected có lý do (không kẹt hàng đợi vô hạn)', () async {
-      final r = await gw.push(op('note', 'n1', OutboxKind.create, {'title': 'x'}, base: 0));
+      final r = await gw.push(op('event', 'e1', OutboxKind.create, {'title': 'x'}, base: 0));
       expect(r, isA<PushRejected>());
-      expect((r as PushRejected).reason, contains('note'));
+      expect((r as PushRejected).reason, contains('event'));
     });
 
     test('payload hỏng: PushRejected', () async {

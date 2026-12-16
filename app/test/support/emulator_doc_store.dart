@@ -73,17 +73,46 @@ class EmulatorDocStore implements DocStore {
 
   @override
   Future<void> commit(List<DocWrite> writes) async {
+    await _post(_url(':commit'), {'writes': _encodeWrites(writes)});
+  }
+
+  List<Map<String, Object?>> _encodeWrites(List<DocWrite> writes) {
     final out = <Map<String, Object?>>[];
     for (final w in writes) {
       final plain = <String, Object?>{}, stamps = <String>[];
-      w.data.forEach((k, v) => identical(v, serverTimestamp) ? stamps.add(k) : plain[k] = v);
+      w.data.forEach((k, v) => v is ServerTimestamp ? stamps.add(k) : plain[k] = v);
       out.add({
         'update': {'name': '$_docs/${w.path}', 'fields': {for (final e in plain.entries) e.key: _encode(e.value)}},
         if (w.merge) 'updateMask': {'fieldPaths': [for (final k in plain.keys) '`$k`']},
         if (stamps.isNotEmpty) 'updateTransforms': [for (final k in stamps) {'fieldPath': '`$k`', 'setToServerValue': 'REQUEST_TIME'}],
       });
     }
-    await _post(_url(':commit'), {'writes': out});
+    return out;
+  }
+
+  /// Đọc trong giao dịch bằng batchGet (GET kèm `transaction` treo ở Emulator).
+  Future<Map<String, Object?>?> _getInTxn(String path, String txnId) async {
+    final r = await _post(_url(':batchGet'), {'documents': ['$_docs/$path'], 'transaction': txnId});
+    final row = (r['_'] as List).first as Map;
+    final found = row['found'] as Map?;
+    return found == null ? null : _decodeFields(found['fields'] as Map?);
+  }
+
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
+    final begin = await _post(_url(':beginTransaction'), <String, Object?>{});
+    final id = ((begin['_'] as Map)['transaction']) as String;
+    final txn = _EmuTxn(this, id);
+    final T out;
+    try {
+      out = await body(txn);
+    } catch (_) {
+      // Emulator khóa các tài liệu đã đọc tới khi giao dịch kết thúc: phải hủy, nếu không các lần ghi sau chờ hết hạn khóa.
+      await _post(_url(':rollback'), {'transaction': id});
+      rethrow;
+    }
+    await _post(_url(':commit'), {'writes': _encodeWrites(txn.writes), 'transaction': id});
+    return out;
   }
 
   void close() => _client.close(force: true);
@@ -113,4 +142,17 @@ class EmulatorDocStore implements DocStore {
   }
 
   static Map<String, Object?> _decodeFields(Map? f) => {for (final e in (f ?? const {}).entries) '${e.key}': _decode(e.value as Map)};
+}
+
+class _EmuTxn implements DocTxn {
+  _EmuTxn(this._store, this._id);
+  final EmulatorDocStore _store;
+  final String _id;
+  final writes = <DocWrite>[];
+
+  @override
+  Future<Map<String, Object?>?> get(String path) => _store._getInTxn(path, _id);
+
+  @override
+  void set(String path, Map<String, Object?> data, {bool merge = true}) => writes.add(DocWrite.set(path, data, merge: merge));
 }

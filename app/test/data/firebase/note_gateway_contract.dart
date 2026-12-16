@@ -98,7 +98,8 @@ void noteGatewayContract(String name, Future<DocStore> Function() fresh, {Object
       await update('n1', {'colorIndex': 2, 'icon': 'bolt'}, base: 2);
       await update('n1', {'folderId': 'f9'}, base: 3);
       final d = (await doc('n1'))!;
-      expect((d['tagIds'], d['colorIndex'], d['icon'], d['folderId'], d['title']), (['a', 'b'], 2, 'bolt', 'f9', 'Họp'));
+      expect(d['tagIds'], ['a', 'b']);
+      expect((d['colorIndex'], d['icon'], d['folderId'], d['title']), (2, 'bolt', 'f9', 'Họp'));
       expect(d['revision'], 4);
     });
 
