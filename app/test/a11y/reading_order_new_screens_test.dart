@@ -145,9 +145,7 @@ void main() {
   for (final e in _newer.entries) {
     for (final lang in e.value.langs) {
       for (final (dark, scale) in [(false, 100), (true, 100), (false, 200), (true, 200)]) {
-        // Đã biết, chưa sửa (việc lớn, ghi cho Tech Lead ở PR Q137): ở 200% lưới tháng bị bảng ngày bên dưới ép còn ~17dp mỗi hàng nên ô ngày dưới 44dp.
-        final knownMonth200 = e.key.startsWith('Lịch tháng') && scale == 200;
-        testWidgets('${e.key} ($lang, ${dark ? 'tối' : 'sáng'}, $scale%)', skip: knownMonth200, (tester) async {
+        testWidgets('${e.key} ($lang, ${dark ? 'tối' : 'sáng'}, $scale%)', (tester) async {
           final handle = tester.ensureSemantics();
           await _open(tester, e.value, lang, dark: dark, scale: scale);
           expect(tester.takeException(), isNull, reason: '[$lang] ${e.key} ($scale%): tràn bố cục');
