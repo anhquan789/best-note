@@ -168,11 +168,12 @@ void main() {
       expect(c.read(syncOptInProvider).enabled, true);
     });
 
-    for (final e in {SyncBlock.notRealAccount: 'syncHeadDisabledAccountText', SyncBlock.noConsent: 'syncHeadDisabledConsentText', SyncBlock.noServer: 'syncHeadDisabledNoServerText'}.entries) {
+    // Test không khởi tạo Firebase (firebaseReady mặc định false) nên lý do 'chưa có tài khoản thật' là lời giải thích Firebase; ca Firebase sẵn sàng nằm ở sync_error_reason_ui_test.
+    for (final e in {SyncBlock.notRealAccount: 'syncHeadDisabledFirebaseText', SyncBlock.noConsent: 'syncHeadDisabledConsentText', SyncBlock.noServer: 'syncHeadDisabledNoServerText'}.entries) {
       testWidgets('lý do ${e.key.name}: giải thích đúng và KHÔNG có nút bật', (tester) async {
         await pump(tester, const SyncStatusPage(), status: disabled, block: e.key);
         expect(find.byKey(const Key('sync-enable')), findsNothing);
-        final text = {'syncHeadDisabledAccountText': vi.syncHeadDisabledAccountText, 'syncHeadDisabledConsentText': vi.syncHeadDisabledConsentText, 'syncHeadDisabledNoServerText': vi.syncHeadDisabledNoServerText}[e.value]!;
+        final text = {'syncHeadDisabledFirebaseText': vi.syncHeadDisabledFirebaseText, 'syncHeadDisabledConsentText': vi.syncHeadDisabledConsentText, 'syncHeadDisabledNoServerText': vi.syncHeadDisabledNoServerText}[e.value]!;
         expect(find.text(text), findsOneWidget);
       });
     }
