@@ -59,6 +59,10 @@ const _largeTextScale = 1.3;
 /// Chỗ dành cho hàng tên thứ và dòng "tháng chưa tải" trên lưới khi bố cục cuộn một khối.
 const _monthChromeH = AppTokens.touch * 2;
 
+/// Chiều cao vùng lưới tháng khi chữ lớn: đủ 6 hàng, mỗi hàng ≥ vùng chạm tối thiểu + khoảng hở, cộng chỗ cho tên thứ.
+const _monthRows = 6;
+const _monthLargeGridH = _monthRows * (AppTokens.touchMin + 2 * _cellGap) + _monthChromeH;
+
 class _CalendarView extends ConsumerStatefulWidget {
   const _CalendarView({this.initialDay, this.openDefaultView = false});
   final DateTime? initialDay;
@@ -238,7 +242,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(children: [
-                      SizedBox(height: 6 * (AppTokens.touchMin + 2 * _cellGap) + _monthChromeH, child: monthPages),
+                      SizedBox(height: _monthLargeGridH, child: monthPages),
                       drawer(inline: true),
                     ]),
                   ),
