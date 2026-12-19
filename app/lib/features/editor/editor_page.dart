@@ -1167,8 +1167,8 @@ class _BlockRow extends StatelessWidget {
                   height: AppTokens.touch,
                   child: Center(
                     child: Container(
-                      width: 24,
-                      height: 24,
+                      width: AppTokens.s6,
+                      height: AppTokens.s6,
                       decoration: BoxDecoration(color: block.done ? t.success : Colors.transparent, borderRadius: BorderRadius.circular(AppTokens.d7), border: Border.all(color: block.done ? t.success : t.ink3, width: AppTokens.strokeStrong)),
                       child: block.done ? AppIcon('check', size: 16, color: t.onColor) : null,
                     ),
@@ -1374,7 +1374,7 @@ class _TaskChip extends StatelessWidget {
       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (who != null) ...[
-          Container(width: 20, height: 20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, AppTokens.tMicro, w: FontWeight.w800, h: 1))),
+          Container(width: AppTokens.d20, height: AppTokens.d20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, AppTokens.tMicro, w: FontWeight.w800, h: 1))),
           const SizedBox(width: AppTokens.s1h),
         ],
         Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),

@@ -253,7 +253,7 @@ class _TemplateCard extends StatelessWidget {
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: active ? t.primary : t.line, width: active ? 1.5 : 1), boxShadow: active ? t.elev2 : t.elev1),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Container(width: 36, height: 36, alignment: Alignment.center, decoration: BoxDecoration(color: palette[template.colorIndex % palette.length], shape: BoxShape.circle), child: AppIcon.sm(template.icon, color: t.onColor)),
+            Container(width: AppTokens.d36, height: AppTokens.d36, alignment: Alignment.center, decoration: BoxDecoration(color: palette[template.colorIndex % palette.length], shape: BoxShape.circle), child: AppIcon.sm(template.icon, color: t.onColor)),
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -310,7 +310,7 @@ class _Block extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 16, height: 16, margin: const EdgeInsets.only(top: AppTokens.sHalf), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: 1.5), borderRadius: BorderRadius.circular(AppTokens.d4))),
+            Container(width: AppTokens.s4, height: AppTokens.s4, margin: const EdgeInsets.only(top: AppTokens.sHalf), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: 1.5), borderRadius: BorderRadius.circular(AppTokens.d4))),
             const SizedBox(width: AppTokens.s2),
             Expanded(child: Text(block.text, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
           ]),

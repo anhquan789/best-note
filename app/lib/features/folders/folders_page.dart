@@ -264,8 +264,8 @@ class _FixedRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
         child: Row(children: [
           Container(
-            width: 40,
-            height: 40,
+            width: AppTokens.s10,
+            height: AppTokens.s10,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: primary ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: AppIcon(icon, color: primary ? t.primary : t.ink2),
@@ -295,8 +295,8 @@ class _FolderRow extends StatelessWidget {
         padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, canEdit ? AppTokens.s1 : AppTokens.s4, AppTokens.s2),
         child: Row(children: [
           Container(
-            width: 40,
-            height: 40,
+            width: AppTokens.s10,
+            height: AppTokens.s10,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
             child: AppIcon('folder', color: palette[folder.colorIndex % palette.length]),
