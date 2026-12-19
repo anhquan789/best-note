@@ -87,7 +87,7 @@ class _AppLockGateState extends ConsumerState<AppLockGate> with WidgetsBindingOb
           padding: const EdgeInsets.all(AppTokens.s6),
           child: s.locked
               ? Column(mainAxisSize: MainAxisSize.min, children: [
-                  Container(width: 72, height: 72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('lock', size: 32, color: t.primary)),
+                  Container(width: AppTokens.d72, height: AppTokens.d72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('lock', size: 32, color: t.primary)),
                   const SizedBox(height: AppTokens.s4),
                   Semantics(header: true, child: Text(context.l10n.appLockLockedTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
                   const SizedBox(height: AppTokens.s2),

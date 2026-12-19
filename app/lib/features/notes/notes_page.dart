@@ -343,8 +343,8 @@ class _Fab extends StatelessWidget {
         onTap: onTap,
         onLongPress: onLongPress,
         child: Container(
-          width: 56,
-          height: 56,
+          width: AppTokens.d56,
+          height: AppTokens.d56,
           decoration: BoxDecoration(
             color: t.primary,
             borderRadius: BorderRadius.circular(AppTokens.d18),

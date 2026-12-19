@@ -231,7 +231,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                 label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: AppTokens.d56, height: AppTokens.d56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),

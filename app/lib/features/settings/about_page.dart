@@ -68,7 +68,7 @@ class AboutPage extends ConsumerWidget {
         if (offline) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: const Key('about-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: l.aboutOffline)),
         Center(
           child: Column(children: [
-            Container(width: 72, height: 72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('calendar', size: 36, color: t.primary)),
+            Container(width: AppTokens.d72, height: AppTokens.d72, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rXl)), child: AppIcon('calendar', size: 36, color: t.primary)),
             const SizedBox(height: AppTokens.s3),
             Text(name, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)),
             const SizedBox(height: AppTokens.s1),

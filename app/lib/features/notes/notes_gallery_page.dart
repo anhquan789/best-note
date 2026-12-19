@@ -202,7 +202,7 @@ class _Card extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Container(
-              height: 84,
+              height: AppTokens.d84,
               padding: const EdgeInsets.all(AppTokens.s3),
               color: t.surface2,
               child: hidden

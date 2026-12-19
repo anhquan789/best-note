@@ -548,7 +548,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                         child: Row(children: [
-                          Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(calendarColorGlyphs[_color % calendarColorGlyphs.length], style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800))),
+                          Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: palette[_color % palette.length], shape: BoxShape.circle), child: Text(calendarColorGlyphs[_color % calendarColorGlyphs.length], style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800))),
                           const SizedBox(width: AppTokens.s3),
                           Expanded(child: Text(context.l10n.calColorNames[_color % context.l10n.calColorNames.length], key: const Key('edit-color-summary'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           AppIcon.sm('chevron_r', color: t.ink3),

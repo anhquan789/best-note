@@ -152,8 +152,8 @@ class _NavItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
-                width: 64,
-                height: 32,
+                width: AppTokens.d64,
+                height: AppTokens.s8,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: active ? t.primarySoft : Colors.transparent,

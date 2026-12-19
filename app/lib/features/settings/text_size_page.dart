@@ -153,7 +153,7 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
             Text(context.l10n.settingsTextPreviewBody, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.s3),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Container(width: 24, height: 24, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle), child: AppIcon.sm('check', color: t.primaryInk)),
+              Container(width: AppTokens.s6, height: AppTokens.s6, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle), child: AppIcon.sm('check', color: t.primaryInk)),
               const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(context.l10n.settingsTextPreviewTask, style: ts(t.ink, AppTokens.tBody))),
             ]),

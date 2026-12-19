@@ -29,8 +29,8 @@ class AccountPage extends ConsumerWidget {
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
             child: Column(children: [
               Container(
-                width: 72,
-                height: 72,
+                width: AppTokens.d72,
+                height: AppTokens.d72,
                 alignment: Alignment.center,
                 decoration: BoxDecoration(color: t.primarySoft, shape: BoxShape.circle),
                 child: Text(user.name.trim().isEmpty ? '?' : user.name.trim().substring(0, 1).toUpperCase(), key: const Key('account-initial'), style: ts(t.primary, AppTokens.tDisplay, w: FontWeight.w800)),

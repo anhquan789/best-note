@@ -199,7 +199,7 @@ class _Row extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: 64),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
       child: Row(children: [
-        Container(width: 44, height: 44, alignment: Alignment.center, decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w800))),
+        Container(width: AppTokens.touchMin, height: AppTokens.touchMin, alignment: Alignment.center, decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(label, style: ts(fg, AppTokens.tXs, w: FontWeight.w800))),
         const SizedBox(width: AppTokens.s3),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
