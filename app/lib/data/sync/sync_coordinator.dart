@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kReleaseMode;
+
 import '../db/app_database.dart';
 import '../firebase/doc_store.dart' show DocPermissionDenied;
 import 'sync_engine.dart';
@@ -19,10 +21,21 @@ abstract class SyncTimer {
 enum SyncMode { pending, syncing, synced, offline, error, disabled }
 
 /// Mô tả lỗi đồng bộ cho người đọc: `Kiểu: thông điệp`, cắt ở [maxLen] ký tự.
-String describeSyncError(Object e, {int maxLen = 280}) {
-  final text = '${e.runtimeType}: $e'.replaceAll(RegExp(r'\s+'), ' ').trim();
+/// [redact] (mặc định bật ở bản release): cắt uid, mã tài liệu dài và email, giữ kiểu lỗi, thao tác và tên bộ sưu tập,
+/// vì thông điệp Firestore có thể chứa đường dẫn tài liệu (có uid).
+String describeSyncError(Object e, {int maxLen = 280, bool redact = kReleaseMode}) {
+  var text = '${e.runtimeType}: $e'.replaceAll(RegExp(r'\s+'), ' ').trim();
+  if (redact) text = _redactIds(text);
   return text.length <= maxLen ? text : '${text.substring(0, maxLen - 1)}…';
 }
+
+/// Mã dài ≥ 20 ký tự có ít nhất một chữ số (uid, UUID, mã tài liệu) và email → `…`; giữ tiền tố `p_`. Tên kiểu lỗi không có chữ số nên không bị cắt.
+String _redactIds(String text) => text
+    .replaceAll(RegExp(r'[\w.+-]+@[\w-]+(\.[\w-]+)+'), '…@…')
+    .replaceAllMapped(RegExp(r'(p_)?(?=[A-Za-z_-]*\d)[A-Za-z0-9_-]{20,}'), (m) => '${m[1] ?? ''}…');
+
+/// Dòng nhật ký console cho lỗi đồng bộ; null ở bản release (không in uid hay đường dẫn ra console của thiết bị).
+String? syncErrorLogLine(Object e, {bool release = kReleaseMode}) => release ? null : '[sync] sync error: ${describeSyncError(e, redact: false)}';
 
 class SyncStatus {
   const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt, this.errorCode, this.errorDetail});

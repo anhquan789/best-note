@@ -179,9 +179,10 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     pull: () => _pullAll(ref, db),
     gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
     onFinished: (ok) => ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'}),
-    // Lỗi thật: nhật ký cục bộ (chỉ kiểu lỗi) và console (đầy đủ, để người chạy `flutter run` thấy nguyên nhân).
+    // Lỗi thật: nhật ký cục bộ (chỉ kiểu lỗi) và console (đầy đủ nhưng chỉ ở debug/profile, release không in vì có uid).
     onError: (e, st) {
-      debugPrint('[sync] sync error: ${describeSyncError(e)}');
+      final line = syncErrorLogLine(e);
+      if (line != null) debugPrint(line);
       ref.read(crashReporterProvider).record(ErrorSource.platform, e, st);
     },
   );
