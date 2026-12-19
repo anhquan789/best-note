@@ -39,6 +39,19 @@ void main() {
     expect(coord.status.errorDetail, contains('DocPermissionDenied'));
   });
 
+  test('lỗi quyền nêu thao tác và đường dẫn tài liệu bị Rules từ chối (để biết đúng chỗ)', () async {
+    coord = make(prepare: () async => throw const DocPermissionDenied(op: 'get', path: 'workspaces/p_u1'));
+    await coord.syncNow();
+    expect(coord.status.errorCode, 'permission');
+    expect(coord.status.errorDetail, contains('get'));
+    expect(coord.status.errorDetail, contains('workspaces/p_u1'));
+  });
+
+  test('DocPermissionDenied không kèm thông tin vẫn dùng được như cũ', () {
+    expect(const DocPermissionDenied().toString(), 'DocPermissionDenied');
+    expect(const DocPermissionDenied(op: 'commit', path: 'a/b').toString(), 'DocPermissionDenied(commit a/b)');
+  });
+
   test('đẩy lỗi bất ngờ ở engine cũng được ghi lại', () async {
     final errors = <Object>[];
     db = memoryDb();
