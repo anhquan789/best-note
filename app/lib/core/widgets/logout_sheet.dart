@@ -98,8 +98,8 @@ class _LogoutSheetState extends State<_LogoutSheet> {
       child: Column(
         children: [
           Container(
-            width: 72,
-            height: 72,
+            width: AppTokens.d72,
+            height: AppTokens.d72,
             alignment: Alignment.center,
             decoration: BoxDecoration(color: t.success, shape: BoxShape.circle),
             child: AppIcon('check', size: 32, color: t.onColor),
@@ -129,8 +129,8 @@ class _LogoutSheetState extends State<_LogoutSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 48,
-            height: 48,
+            width: AppTokens.touch,
+            height: AppTokens.touch,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: t.dangerSoft,
@@ -217,8 +217,8 @@ class _LogoutSheetState extends State<_LogoutSheet> {
                   ? Row(
                       children: [
                         Container(
-                          width: 32,
-                          height: 32,
+                          width: AppTokens.s8,
+                          height: AppTokens.s8,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: t.surface2,
@@ -248,8 +248,8 @@ class _LogoutSheetState extends State<_LogoutSheet> {
               child: Row(
                 children: [
                   Container(
-                    width: 24,
-                    height: 24,
+                    width: AppTokens.s6,
+                    height: AppTokens.s6,
                     decoration: BoxDecoration(
                       color: _ack ? t.primary : Colors.transparent,
                       borderRadius: BorderRadius.circular(AppTokens.d7),

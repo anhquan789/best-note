@@ -243,7 +243,7 @@ class _ObjectCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
       child: Row(children: [
-        Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: palette.first, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon('note', color: t.onColor)),
+        Container(width: AppTokens.s10, height: AppTokens.s10, alignment: Alignment.center, decoration: BoxDecoration(color: palette.first, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon('note', color: t.onColor)),
         const SizedBox(width: AppTokens.s3),
         Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
       ]),
@@ -276,7 +276,7 @@ class _Option extends StatelessWidget {
             padding: const EdgeInsets.all(AppTokens.s3),
             decoration: BoxDecoration(color: selected ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: selected ? t.primary : t.line, width: selected ? 2 : 1.5)),
             child: Row(children: [
-              Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: selected ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: selected ? t.primaryInk : t.ink2)),
+              Container(width: AppTokens.s10, height: AppTokens.s10, alignment: Alignment.center, decoration: BoxDecoration(color: selected ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: selected ? t.primaryInk : t.ink2)),
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -385,12 +385,12 @@ class _PublicPerm extends StatelessWidget {
               height: AppTokens.touchMin,
               child: Center(
                 child: Container(
-                  width: 48,
-                  height: 28,
+                  width: AppTokens.touch,
+                  height: AppTokens.d28,
                   alignment: Alignment.centerRight,
                   padding: const EdgeInsets.all(AppTokens.d3),
                   decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                  child: Container(width: 22, height: 22, decoration: BoxDecoration(color: t.primaryInk, shape: BoxShape.circle)),
+                  child: Container(width: AppTokens.d22, height: AppTokens.d22, decoration: BoxDecoration(color: t.primaryInk, shape: BoxShape.circle)),
                 ),
               ),
             ),
@@ -418,7 +418,7 @@ class _LinkBox extends StatelessWidget {
       child: noLink
           ? Text(context.l10n.shareNoLinkYet, style: ts(t.ink3, AppTokens.tSm))
           : link == null
-              ? Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [Text('$host/n/', style: mono), Container(width: 80, height: 18, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d6)))])
+              ? Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [Text('$host/n/', style: mono), Container(width: AppTokens.d80, height: AppTokens.d18, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d6)))])
               : Semantics(
                   label: link!.url(host),
                   child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
