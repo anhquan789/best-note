@@ -181,7 +181,7 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     onFinished: (ok) => ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'}),
     // Lỗi thật: nhật ký cục bộ (chỉ kiểu lỗi) và console (đầy đủ, để người chạy `flutter run` thấy nguyên nhân).
     onError: (e, st) {
-      debugPrint('[sync] lỗi đồng bộ: ${describeSyncError(e)}');
+      debugPrint('[sync] sync error: ${describeSyncError(e)}');
       ref.read(crashReporterProvider).record(ErrorSource.platform, e, st);
     },
   );

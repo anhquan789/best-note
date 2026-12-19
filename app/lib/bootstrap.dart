@@ -44,10 +44,10 @@ Future<void> bootstrap(AppEnv env) async {
       reporter.record(ErrorSource.platform, e, s);
       // Console (đầy đủ) + Trung tâm đồng bộ: nói rõ vì sao chưa có tài khoản thật thay vì thông báo chung.
       firebaseInitError = describeSyncError(e);
-      debugPrint('[initFirebase] ${env.flavor.name}: khởi tạo Firebase lỗi: $firebaseInitError\n$s');
+      debugPrint('[initFirebase] ${env.flavor.name}: Firebase init failed: $firebaseInitError\n$s');
     });
     if (!firebaseReady && firebaseInitError == null && !env.isProd) {
-      debugPrint('[initFirebase] ${env.flavor.name}: không có cấu hình Firebase cho flavor này');
+      debugPrint('[initFirebase] ${env.flavor.name}: no Firebase options for this flavor');
     }
     // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
     final prefs = await SharedPreferences.getInstance();
