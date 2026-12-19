@@ -6020,5 +6020,7 @@
   "authDelRetry": "Thử lại",
   "authDelDoneCloud1": "Dữ liệu của tài khoản đã được xóa khỏi máy chủ",
   "authDelDoneCloud2": "Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được",
-  "authDelDoneCloud3": "Dữ liệu đang có trên máy này được giữ nguyên"
+  "authDelDoneCloud3": "Dữ liệu đang có trên máy này được giữ nguyên",
+  "syncErrorDetailLabel": "Chi tiết kỹ thuật",
+  "syncHeadDisabledFirebaseText": "Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy."
 }

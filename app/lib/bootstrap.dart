@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'data/providers/privacy_center_providers.dart';
 import 'package:flutter/material.dart';
 import 'core/widgets/a11y_scope.dart';
@@ -22,7 +22,9 @@ import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
-import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseReadyProvider;
+import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider;
+import 'data/providers/database_providers.dart' show dataModeOverrides;
+import 'data/sync/sync_coordinator.dart' show describeSyncError;
 import 'data/providers/error_providers.dart';
 import 'data/providers/account_deletion_providers.dart' show accountDeletionResumeProvider;
 import 'data/providers/sync_providers.dart' show syncBootProvider;
@@ -37,7 +39,16 @@ Future<void> bootstrap(AppEnv env) async {
   await runGuarded(reporter, () async {
     WidgetsFlutterBinding.ensureInitialized();
     // Firebase theo flavor; lỗi hoặc thiếu cấu hình (prod) thì app vẫn chạy ngoại tuyến.
-    final firebaseReady = await initFirebase(env, onError: (e, s) => reporter.record(ErrorSource.platform, e, s));
+    String? firebaseInitError;
+    final firebaseReady = await initFirebase(env, onError: (e, s) {
+      reporter.record(ErrorSource.platform, e, s);
+      // Console (đầy đủ) + Trung tâm đồng bộ: nói rõ vì sao chưa có tài khoản thật thay vì thông báo chung.
+      firebaseInitError = describeSyncError(e);
+      debugPrint('[initFirebase] ${env.flavor.name}: khởi tạo Firebase lỗi: $firebaseInitError\n$s');
+    });
+    if (!firebaseReady && firebaseInitError == null && !env.isProd) {
+      debugPrint('[initFirebase] ${env.flavor.name}: không có cấu hình Firebase cho flavor này');
+    }
     // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
     final prefs = await SharedPreferences.getInstance();
     await initFormats();
@@ -54,6 +65,9 @@ Future<void> bootstrap(AppEnv env) async {
       sharedPreferencesProvider.overrideWithValue(prefs),
       appEnvProvider.overrideWithValue(env),
       firebaseReadyProvider.overrideWithValue(firebaseReady), // đăng nhập thật chỉ khi Firebase khởi tạo được (dev/staging)
+      firebaseInitErrorProvider.overrideWithValue(firebaseInitError),
+      // Dev/staging dùng dữ liệu thật (Drift + outbox + đồng bộ) kể cả ở debug; bản giả chỉ khi --dart-define=FAKE_DATA=true.
+      ...dataModeOverrides(env),
       errorLogProvider.overrideWithValue(log),
       crashReporterProvider.overrideWithValue(reporter),
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).

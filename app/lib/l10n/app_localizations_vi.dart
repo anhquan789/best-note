@@ -12111,4 +12111,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authDelDoneCloud3 =>
       'Dữ liệu đang có trên máy này được giữ nguyên';
+
+  @override
+  String get syncErrorDetailLabel => 'Chi tiết kỹ thuật';
+
+  @override
+  String get syncHeadDisabledFirebaseText =>
+      'Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.';
 }

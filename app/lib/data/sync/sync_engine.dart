@@ -16,7 +16,7 @@ Duration backoffDelay(int attempts, {required double jitter}) {
 }
 
 class SyncReport {
-  const SyncReport({this.pushed = 0, this.conflicts = 0, this.rejected = 0, this.failed = 0, this.stoppedOffline = false, this.autoMerged = 0});
+  const SyncReport({this.pushed = 0, this.conflicts = 0, this.rejected = 0, this.failed = 0, this.stoppedOffline = false, this.autoMerged = 0, this.error, this.errorStack});
   final int pushed, conflicts, rejected, failed;
 
   /// Số xung đột đã tự gộp (không còn chỗ trùng) và xếp lại để gửi.
@@ -24,6 +24,10 @@ class SyncReport {
 
   /// Lượt dừng sớm vì lỗi (mất mạng hoặc lỗi bất ngờ); các thao tác chưa thử vẫn nguyên trong hàng đợi.
   final bool stoppedOffline;
+
+  /// Lỗi thật làm dừng lượt (nếu có) cùng ngăn xếp: để Trung tâm đồng bộ nêu nguyên nhân và ghi log.
+  final Object? error;
+  final StackTrace? errorStack;
 }
 
 /// Đẩy hàng đợi gửi (outbox) lên [RemoteGateway]. Thời gian qua [now] và độ nhiễu qua [jitter] (không gọi đồng hồ/ngẫu nhiên trực tiếp).
@@ -45,7 +49,7 @@ class SyncEngine {
 
   Future<SyncReport> _run() async {
     var pushed = 0, conflicts = 0, rejected = 0, autoMerged = 0;
-    SyncReport report({int failed = 0, bool stopped = false}) => SyncReport(pushed: pushed, conflicts: conflicts, rejected: rejected, failed: failed, autoMerged: autoMerged, stoppedOffline: stopped);
+    SyncReport report({int failed = 0, bool stopped = false, Object? error, StackTrace? stack}) => SyncReport(pushed: pushed, conflicts: conflicts, rejected: rejected, failed: failed, autoMerged: autoMerged, stoppedOffline: stopped, error: error, errorStack: stack);
     while (true) {
       final ops = await db.outbox.ready(now());
       if (ops.isEmpty) return report();
@@ -70,10 +74,10 @@ class SyncEngine {
                 await db.outbox.markRejected(op.opId, reason: reason);
                 rejected++;
             }
-          } catch (e) {
+          } catch (e, st) {
             // Lỗi mạng hoặc lỗi bất ngờ đều không được làm sập bộ đồng bộ: ghi lỗi, hẹn thử lại, dừng lượt.
             await db.outbox.markFailed(op.opId, error: e.toString(), retryAt: now().add(backoffDelay(op.attempts + 1, jitter: jitter())));
-            return report(failed: 1, stopped: true);
+            return report(failed: 1, stopped: true, error: e, stack: st);
           }
         }
       } finally {

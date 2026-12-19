@@ -3684,5 +3684,7 @@
   "authDelRetry": "再試行",
   "authDelDoneCloud1": "アカウントのデータをサーバーから削除しました",
   "authDelDoneCloud2": "ログイン用アカウントを削除しました。このアカウントでは再ログインできません",
-  "authDelDoneCloud3": "この端末にあるデータはそのまま残ります"
+  "authDelDoneCloud3": "この端末にあるデータはそのまま残ります",
+  "syncErrorDetailLabel": "技術的な詳細",
+  "syncHeadDisabledFirebaseText": "Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。"
 }

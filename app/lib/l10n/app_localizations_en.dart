@@ -12552,4 +12552,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authDelDoneCloud3 =>
       'The data currently on this device is kept as it is';
+
+  @override
+  String get syncErrorDetailLabel => 'Technical details';
+
+  @override
+  String get syncHeadDisabledFirebaseText =>
+      'Firebase couldn\'t start, so there\'s no real account yet and sync isn\'t available. Your data is still safe on this device.';
 }

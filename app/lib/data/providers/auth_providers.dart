@@ -15,6 +15,9 @@ import '../repositories/auth_repository.dart';
 /// Firebase đã khởi tạo thành công và flavor có project (dev/staging); `bootstrap` ghi đè bằng kết quả `initFirebase`. Prod và khi khởi tạo lỗi: false.
 final firebaseReadyProvider = Provider<bool>((_) => false);
 
+/// Lý do `initFirebase` thất bại (kiểu lỗi + thông điệp, đã cắt ngắn) để Trung tâm đồng bộ nêu đúng nguyên nhân; null khi thành công, chưa thử hoặc flavor không có project.
+final firebaseInitErrorProvider = Provider<String?>((_) => null);
+
 /// Cổng tới Firebase Auth; chỉ được dựng khi [firebaseReadyProvider] true. Test ghi đè bằng cổng giả.
 final firebaseAuthGatewayProvider = Provider<FirebaseAuthGateway>((_) => PluginFirebaseAuthGateway());
 
@@ -22,6 +25,7 @@ final firebaseAuthGatewayProvider = Provider<FirebaseAuthGateway>((_) => PluginF
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   if (ref.watch(firebaseReadyProvider)) return FirebaseAuthRepository(ref.watch(firebaseAuthGatewayProvider));
   // Release chưa nối Firebase Auth: phiên cục bộ một người dùng (R0), không dùng bản giả mạo danh.
+  // Dev/staging chạy dữ liệu thật thì `releaseModeProvider` cũng true (xem `dataModeOverrides`): Firebase lỗi thì dùng phiên cục bộ, không mạo danh bằng bản giả.
   if (ref.watch(releaseModeProvider)) return LocalAuthRepository(prefs: ref.watch(sharedPreferencesProvider));
   return FakeAuthRepository();
 });

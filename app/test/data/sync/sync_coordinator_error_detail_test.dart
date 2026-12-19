@@ -33,10 +33,10 @@ void main() {
   });
 
   test('kéo về lỗi quyền: errorCode=permission VÀ có chi tiết', () async {
-    coord = make(pull: () async => throw const DocPermissionDenied('permission-denied: users/u1'));
+    coord = make(pull: () async => throw const DocPermissionDenied());
     await coord.syncNow();
     expect(coord.status.errorCode, 'permission');
-    expect(coord.status.errorDetail, contains('permission-denied'));
+    expect(coord.status.errorDetail, contains('DocPermissionDenied'));
   });
 
   test('đẩy lỗi bất ngờ ở engine cũng được ghi lại', () async {

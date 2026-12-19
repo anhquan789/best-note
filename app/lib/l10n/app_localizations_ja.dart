@@ -11647,4 +11647,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDelDoneCloud3 => 'この端末にあるデータはそのまま残ります';
+
+  @override
+  String get syncErrorDetailLabel => '技術的な詳細';
+
+  @override
+  String get syncHeadDisabledFirebaseText =>
+      'Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。';
 }
