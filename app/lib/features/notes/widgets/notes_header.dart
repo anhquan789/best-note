@@ -49,8 +49,8 @@ class NotesAppBar extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 32,
-                      height: 32,
+                      width: AppTokens.s8,
+                      height: AppTokens.s8,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(AppTokens.d10)),
                       child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: AppTokens.tSm, fontWeight: FontWeight.w800, height: _lh)),
@@ -166,13 +166,13 @@ class SyncRow extends StatelessWidget {
       child: Row(
         children: [
           Container(
-            height: 32,
+            height: AppTokens.s8,
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
             decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(width: 8, height: 8, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
+                Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s1h),
                 Text(offline ? context.l10n.notesOffline : context.l10n.notesSynced, style: TextStyle(color: offline ? t.warn : t.success, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, height: _lh)),
               ],
@@ -182,7 +182,7 @@ class SyncRow extends StatelessWidget {
           Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
           const Spacer(),
           Container(
-            width: 96,
+            width: AppTokens.d96,
             padding: const EdgeInsets.all(AppTokens.d3),
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(
@@ -215,8 +215,8 @@ class _SegBtn extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Container(
-          width: 44,
-          height: 44,
+          width: AppTokens.touchMin,
+          height: AppTokens.touchMin,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? t.surface : Colors.transparent,
@@ -305,7 +305,7 @@ class _Chip extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 44,
+          height: AppTokens.touchMin,
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
           decoration: BoxDecoration(
             color: sel ? t.primarySoft : t.surface2,
