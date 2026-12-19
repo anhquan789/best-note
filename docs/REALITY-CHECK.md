@@ -23,15 +23,15 @@ Chú thích trạng thái:
 | Ghi chú (danh sách, tạo, sửa, ghim, nhân đôi, xóa) | THẬT-LOCAL | `DriftNotesRepository`, `DriftNoteActionsRepository` | Đồng bộ lên Firestore |
 | Nội dung ghi chú, định dạng B/I/U (schema v12) | THẬT-LOCAL | `DriftNoteDocumentsRepository`, `inline_spans.dart` | Yjs/CRDT cho sửa chung (chưa có, kiến trúc §5) |
 | Thư mục, thẻ, mẫu, thùng rác | THẬT-LOCAL | `DriftFoldersRepository`, `DriftTagsRepository`, `DriftTemplatesRepository`, `DriftTrashRepository` | Job dọn thùng rác 30 ngày phía máy chủ |
-| Lịch: sự kiện, lặp, múi giờ, kéo-thả | THẬT-LOCAL | `DriftCalendarRepository` | Đồng bộ |
-| Việc cần làm, ghi chú gắn sự kiện | THẬT-LOCAL | `DriftTasksRepository`, `DriftEventNotesRepository` | Đồng bộ |
+| Lịch: sự kiện, lặp, múi giờ, kéo-thả | THẬT-LOCAL; đồng bộ hai máy đã kiểm trên Emulator (Q164, Q165) | `DriftCalendarRepository`, `PullEngine` | Kiểm Firestore thật |
+| Việc cần làm, ghi chú gắn sự kiện | THẬT-LOCAL; đồng bộ hai máy đã kiểm trên Emulator (Q164, Q165) | `DriftTasksRepository`, `DriftEventNotesRepository`, `PullEngine` | Kiểm Firestore thật |
 | Tìm kiếm | THẬT-LOCAL | `lib/data/search` (đo 5.000 ghi chú) | Không cần máy chủ |
 | Cài đặt giao diện, ngôn ngữ, cỡ chữ, cử chỉ | THẬT-LOCAL | `SharedPreferences` | Đồng bộ tùy chọn giữa máy (tùy) |
 | i18n vi/en/ja | THẬT-LOCAL (bản dịch nháp) | ARB, 3.488 chuỗi | Người bản ngữ duyệt; luật sư duyệt 53 chuỗi pháp lý |
 | Tệp đính kèm | THẬT-LOCAL một phần | `DriftAttachmentsRepository`; nhưng `filePickerProvider` trả `null` ở release (`attachments_providers.dart:25`) | Gói chọn tệp/ảnh; Cloud Storage |
 | Xuất ghi chú ra tệp | GIẢ | `noteFileSinkProvider` null ở release (`export_providers.dart:16`) | Gói lưu/chia sẻ tệp |
 | Nhật ký lỗi cục bộ | THẬT-LOCAL | `LocalCrashReporter` | Crashlytics khi có Firebase |
-| Hàng đợi đồng bộ (outbox) | THẬT-LOCAL (ghi thật) nhưng không có nơi nhận | `OutboxRecorder`; `remoteGatewayProvider` là `UnconfiguredRemoteGateway` (`sync_providers.dart:48`) ném "Chưa kết nối máy chủ" | `FirestoreRemoteGateway`, xử lý xung đột, xóa outbox sau khi đẩy |
+| Hàng đợi đồng bộ (outbox) và đồng bộ một người, nhiều máy | THẬT-LOGIC, **chưa kiểm Firebase thật** (cập nhật 2026-12-19, Q165) | `OutboxRecorder`, `SyncEngine`, `FirestoreRemoteGateway`, `PullEngine` (7 bộ sưu tập), gộp xung đột, nhật ký đồng bộ; `remoteGatewayProvider` chỉ nối khi đủ ba điều kiện (đăng nhập thật, đã đồng ý, đã bật; mặc định TẮT). Hành trình 10 kiểm bằng hai máy trên Emulator (`emulator_two_device_journey_test.dart`) | Chủ dự án deploy Rules; kiểm trên Firestore thật (`PluginDocStore` mới chỉ kiểm bằng biên dịch); sổ nhật ký đồng bộ chưa có màn hình |
 | Danh tính người dùng | GIẢ | `currentUserIdProvider = 'local'` (`database_providers.dart:17`); `meIdProvider` lấy id từ `FakeMembersRepository` | Firebase Auth `uid` |
 | Đăng nhập Google/Apple/email, đăng xuất, phiên hết hạn | GIẢ | `FakeAuthRepository`; release ném `UnimplementedError` | `firebase_auth`, `google_sign_in`, Apple, deep link; khai báo SHA/Team ID |
 | Hồ sơ | GIẢ | Nút Lưu là `() {}`, email cứng `quan@example.com` (Q138 đã giao, dev chưa làm) | Đọc/ghi `users/{uid}` |
@@ -70,12 +70,12 @@ Cột "Hôm nay" là trạng thái ở bản release trên một máy, không c�
 | 2 | Đăng nhập Google/Apple/email, giữ phiên, đăng xuất | Giả | `firebase_auth`, deep link, `firebase_options` |
 | 3 | Đồng ý quyền riêng tư (lưu thật, ảnh hưởng đo lường) | Thật-local | Ghi đồng ý lên `users/{uid}` |
 | 4 | Tạo không gian, tham gia bằng liên kết mời | Giả | `createWorkspace`, `acceptInvite`, deep link |
-| 5 | Tạo/sửa/xóa ghi chú, thư mục, thẻ, mẫu, thùng rác | Thật-local | Đồng bộ nhiều máy |
+| 5 | Tạo/sửa/xóa ghi chú, thư mục, thẻ, mẫu, thùng rác | Thật-local; đồng bộ hai máy đã kiểm trên Emulator (Q164, Q165; thùng rác và khôi phục sang máy kia) | Kiểm Firestore thật; deploy Rules |
 | 6 | Soạn ghi chú (B/I/U, checklist, đính kèm ảnh/tệp) | Thật-local, đính kèm bị chặn (không có chọn tệp) | Gói chọn tệp, Cloud Storage |
 | 7 | Tìm kiếm ghi chú và sự kiện | Thật-local | — |
-| 8 | Tạo/sửa sự kiện, lặp, múi giờ, việc, ghi chú sự kiện | Thật-local | Đồng bộ |
+| 8 | Tạo/sửa sự kiện, lặp, múi giờ, việc, ghi chú sự kiện | Thật-local; đồng bộ hai máy đã kiểm trên Emulator (Q164, Q165) | Kiểm Firestore thật; deploy Rules |
 | 9 | Nhận nhắc hẹn đúng giờ | Giả (không có lịch nhắc ở release) | `flutter_local_notifications`, quyền OS |
-| 10 | Dùng ngoại tuyến rồi tự đồng bộ khi có mạng | Ghi outbox thật, không đẩy đi đâu | `FirestoreRemoteGateway`, xung đột, trạng thái đồng bộ thật |
+| 10 | Dùng ngoại tuyến rồi tự đồng bộ khi có mạng | **Đạt trên Emulator** (Q165): tạo ghi chú, sự kiện, việc ngoại tuyến ở máy A, chưa có mạng thì máy B không thấy và hàng đợi của A giữ nguyên, bật mạng thì máy B thấy đủ và hàng đợi trống; sửa đồng thời gộp đúng kèm nhật ký; xóa sang thùng rác ở máy kia; tài khoản khác không thấy dữ liệu. **Chưa kiểm Firebase thật** (cần Rules đã deploy) | Kiểm trên Firestore thật sau khi chủ dự án deploy Rules; cần chạy tay trên hai thiết bị |
 | 11 | Mời đồng nghiệp, đặt vai trò, chuyển quyền, rời/xóa không gian | Giả | Nhóm hàm quyền + Rules + test Emulator |
 | 12 | Cùng sửa một ghi chú, thấy ai đang xem | Chưa có | Spike Yjs + IME, presence |
 | 13 | Bình luận, @nhắc, xem/khôi phục phiên bản | Giả | Firestore + Functions |
