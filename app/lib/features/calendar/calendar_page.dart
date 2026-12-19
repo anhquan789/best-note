@@ -263,7 +263,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                 label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: AppTokens.touchLg, height: AppTokens.touchLg, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -402,8 +402,8 @@ class _DayCell extends StatelessWidget {
           child: Stack(children: [
           FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topCenter, child: Column(children: [
             Container(
-              width: 28,
-              height: 28,
+              width: AppTokens.d28,
+              height: AppTokens.d28,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: isToday ? t.primary : Colors.transparent, shape: BoxShape.circle),
               child: Text('${day.day}', style: ts(isToday ? t.primaryInk : (out || far ? t.ink3 : t.ink), AppTokens.tSm, w: isToday ? FontWeight.w800 : FontWeight.w600, h: 1)),
@@ -510,7 +510,7 @@ class _Drawer extends StatelessWidget {
                                 child: Padding(
                                   padding: const EdgeInsets.symmetric(vertical: AppTokens.s1h),
                                   child: Row(children: [
-                                    Container(width: 4, height: 36, decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+                                    Container(width: AppTokens.d4, height: AppTokens.d36, decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
                                     const SizedBox(width: AppTokens.s3),
                                     Expanded(
                                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

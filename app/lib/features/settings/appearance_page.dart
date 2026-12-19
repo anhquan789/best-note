@@ -38,14 +38,14 @@ class AppearancePage extends ConsumerWidget {
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: on ? t.primary : t.line, width: on ? 2 : 1.5)),
             child: Row(children: [
               Container(
-                width: 72,
-                height: 56,
+                width: AppTokens.d72,
+                height: AppTokens.touchLg,
                 padding: const EdgeInsets.all(AppTokens.s2),
                 decoration: BoxDecoration(color: pt.bg, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: pt.line)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Container(height: 6, width: 40, decoration: BoxDecoration(color: pt.ink, borderRadius: BorderRadius.circular(AppTokens.d3))),
+                  Container(height: AppTokens.d6, width: AppTokens.s10, decoration: BoxDecoration(color: pt.ink, borderRadius: BorderRadius.circular(AppTokens.d3))),
                   const SizedBox(height: AppTokens.s1),
-                  Container(height: 6, width: 28, decoration: BoxDecoration(color: pt.primary, borderRadius: BorderRadius.circular(AppTokens.d3))),
+                  Container(height: AppTokens.d6, width: AppTokens.d28, decoration: BoxDecoration(color: pt.primary, borderRadius: BorderRadius.circular(AppTokens.d3))),
                 ]),
               ),
               const SizedBox(width: AppTokens.s3),
