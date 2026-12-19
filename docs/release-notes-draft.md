@@ -179,6 +179,7 @@
 - Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân. _(nguồn: docs/features/sync-gateway-contract)_
 - Đẩy ghi chú lên Firestore (cổng + Rules CAS). _(nguồn: docs/features/sync-notes)_
 - Kéo dữ liệu về theo con trỏ (pull). _(nguồn: docs/features/sync-pull)_
+- Kéo về cho thẻ, mẫu, sự kiện, việc và liên kết sự kiện–ghi chú. _(nguồn: docs/features/sync-pull-all-entities)_
 - Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
 - Lần đầu **nối đồng bộ Firestore vào app**, nhưng an toàn theo quyết định của chủ dự án: **mặc định TẮT**, hỏi **một lần**, chỉ chạy khi đủ **ba điều kiện**, ghi chú khóa **không… _(nguồn: docs/features/sync-status-real)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
