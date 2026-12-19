@@ -40,7 +40,7 @@ class RoleBar extends StatelessWidget {
     final t = context.tokens;
     return ExcludeSemantics(
       child: Container(
-        height: 12,
+        height: AppTokens.s3,
         margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s3),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(AppTokens.d6),
@@ -109,7 +109,7 @@ class MemberAvatar extends StatelessWidget {
           decoration: BoxDecoration(color: palette[member.colorIndex % palette.length], shape: BoxShape.circle),
           child: Text(member.initial, style: ts(t.onColor, size * .42, w: FontWeight.w800, h: 1)),
         ),
-        if (member.online) Positioned(right: -1, bottom: -1, child: Container(width: 12, height: 12, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle, border: Border.all(color: t.surface, width: 2)))),
+        if (member.online) Positioned(right: -1, bottom: -1, child: Container(width: AppTokens.s3, height: AppTokens.s3, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle, border: Border.all(color: t.surface, width: 2)))),
       ]),
     );
   }
@@ -202,7 +202,7 @@ class PendingList extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 64),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               child: Row(children: [
-                Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: AppIcon.sm('mail', color: t.ink2)),
+                Container(width: AppTokens.s10, height: AppTokens.s10, alignment: Alignment.center, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle), child: AppIcon.sm('mail', color: t.ink2)),
                 const SizedBox(width: AppTokens.s3),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -240,7 +240,7 @@ class MembersSkeleton extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(AppTokens.s4),
               child: Row(children: [
-                Container(width: 40, height: 40, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle)),
+                Container(width: AppTokens.s10, height: AppTokens.s10, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s3),
                 Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(140, 16), const SizedBox(height: AppTokens.s2), bar(200, 12)]),
               ]),

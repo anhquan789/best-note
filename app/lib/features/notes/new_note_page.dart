@@ -114,7 +114,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
           const SizedBox(height: AppTokens.s2),
           templates.when(
             skipLoadingOnRefresh: false,
-            loading: () => Semantics(label: context.l10n.newNoteTemplatesLoading, child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: 110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)))])),
+            loading: () => Semantics(label: context.l10n.newNoteTemplatesLoading, child: Wrap(spacing: 8, runSpacing: 8, children: [for (var i = 0; i < 4; i++) Container(width: AppTokens.d110, height: AppTokens.touch, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rPill)))])),
             error: (e, _) => Row(children: [
               Expanded(child: Text(context.l10n.newNoteTemplatesError, style: ts(t.ink3, AppTokens.tSm))),
               PillButton(label: context.l10n.noteViewsRetry, kind: BtnKind.text, expand: false, small: true, height: AppTokens.touch, onTap: () => ref.invalidate(templatesProvider)),
@@ -225,7 +225,7 @@ class _StartCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.primary)),
+            Container(width: AppTokens.s10, height: AppTokens.s10, alignment: Alignment.center, decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.primary)),
             const SizedBox(height: AppTokens.s3),
             Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.sHalf),
@@ -258,7 +258,7 @@ class _WideCard extends StatelessWidget {
           padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
           child: Row(children: [
-            Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.warn)),
+            Container(width: AppTokens.s10, height: AppTokens.s10, alignment: Alignment.center, decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(icon, color: t.warn)),
             const SizedBox(width: AppTokens.s3),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, AppTokens.tXs))])),
             AppIcon('chevron_r', color: t.ink3),
@@ -297,7 +297,7 @@ class _TplChip extends StatelessWidget {
               decoration: BoxDecoration(color: template == null ? t.primarySoft : t.surface, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: template == null ? t.primary : t.line)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 if (template != null)
-                  Container(width: 24, height: 24, alignment: Alignment.center, decoration: BoxDecoration(color: color, shape: BoxShape.circle), child: AppIcon.sm(template!.icon, color: t.onColor))
+                  Container(width: AppTokens.s6, height: AppTokens.s6, alignment: Alignment.center, decoration: BoxDecoration(color: color, shape: BoxShape.circle), child: AppIcon.sm(template!.icon, color: t.onColor))
                 else
                   AppIcon.sm(icon ?? 'template', color: t.primary),
                 const SizedBox(width: AppTokens.s2),
