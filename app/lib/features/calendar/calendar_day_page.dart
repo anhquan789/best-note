@@ -181,7 +181,7 @@ class _DayViewState extends ConsumerState<_DayView> {
                 label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: AppTokens.touchLg, height: AppTokens.touchLg, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -225,7 +225,7 @@ class _Strip extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(labels.dowShort(d.weekday), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
                       const SizedBox(height: AppTokens.sHalf),
-                      Container(width: 32, height: 32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
+                      Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
                     ]),
                   ),
                 ),
@@ -281,7 +281,7 @@ class _Summary extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
             decoration: BoxDecoration(color: t.accentSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Row(children: [
-              Container(width: 10, height: 10, decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle)),
+              Container(width: AppTokens.d10, height: AppTokens.d10, decoration: BoxDecoration(color: t.accent, shape: BoxShape.circle)),
               const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(next.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w600))),
               const SizedBox(width: AppTokens.s2),
