@@ -45,24 +45,6 @@ List<String> magicContainerSizes(String src) {
 /// (phải hạ). Việc dọn dần ở các PR riêng, mỗi PR hạ trần của tệp mình sửa. Lý do chung: vi phạm có sẵn khi thêm bộ dò (Q114).
 const _reason = 'vi phạm có sẵn khi thêm bộ dò Container (Q114); đổi sang AppTokens.* hoặc widget dùng chung ở PR riêng rồi hạ trần';
 const _existing = <String, int>{
-  'core/router/app_shell.dart': 2,
-  'core/widgets/app_lock_gate.dart': 2,
-  'features/attachments/attachments_page.dart': 2,
-  'features/auth/consent_page.dart': 2,
-  'features/auth/delete/delete_info_page.dart': 2,
-  'features/calendar/calendar_event_edit_page.dart': 2,
-  'features/calendar/calendar_week_page.dart': 2,
-  'features/calendar/widgets/calendar_chrome.dart': 2,
-  'features/calendar/widgets/day_tasks.dart': 2,
-  'features/notes/notes_gallery_page.dart': 1,
-  'features/notes/notes_page.dart': 2,
-  'features/notes/pinned_page.dart': 1,
-  'features/notes/quick_note_page.dart': 2,
-  'features/settings/about_page.dart': 2,
-  'features/settings/account_page.dart': 2,
-  'features/settings/settings_page.dart': 2,
-  'features/settings/text_size_page.dart': 2,
-  'features/sync/sync_widgets.dart': 2,
 };
 
 Map<String, int> measure(Directory lib) {
