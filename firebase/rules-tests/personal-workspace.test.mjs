@@ -171,3 +171,33 @@ describe('chỉ một lần, không sửa/xóa lung tung', () => {
     await assertFails(setDoc(doc(dbOf('a'), 'workspaces/w1/members/b'), memberDoc()));
   });
 });
+
+describe('lượt đồng bộ ĐẦU TIÊN của người dùng mới (chưa có không gian)', () => {
+  test('đọc tài liệu không gian cá nhân CỦA MÌNH khi chưa tồn tại: được (trả "không có"), app dùng để biết có cần tạo không', async () => {
+    const db = dbOf('newbie');
+    const snap = await assertSucceeds(getDoc(doc(db, 'workspaces/p_newbie')));
+    assert.equal(snap.exists(), false);
+  });
+
+  test('đọc không gian cá nhân của NGƯỜI KHÁC khi chưa tồn tại vẫn bị từ chối (không lộ ai đã có tài khoản)', async () => {
+    await assertFails(getDoc(doc(dbOf('newbie'), 'workspaces/p_someone')));
+  });
+
+  test('đọc không gian đã tồn tại của người khác vẫn bị từ chối', async () => {
+    await assertSucceeds(createBatch(dbOf('a')));
+    await assertFails(getDoc(doc(dbOf('b'), 'workspaces/p_a')));
+  });
+
+  test('chưa đăng nhập: đọc không gian bất kỳ bị từ chối', async () => {
+    await assertFails(getDoc(doc(dbOf(null), 'workspaces/p_newbie')));
+  });
+
+  test('đúng thứ tự của app: đọc (không có) → tạo → đọc lại → hồ sơ users/{uid} và bộ sưu tập rỗng đọc được', async () => {
+    const db = dbOf('newbie');
+    assert.equal((await assertSucceeds(getDoc(doc(db, 'workspaces/p_newbie')))).exists(), false);
+    assert.equal((await assertSucceeds(getDoc(doc(db, 'users/newbie')))).exists(), false);
+    await assertSucceeds(createBatch(db, { uid: 'newbie' }));
+    assert.equal((await assertSucceeds(getDoc(doc(db, 'workspaces/p_newbie')))).exists(), true);
+    assert.equal((await assertSucceeds(getDoc(doc(db, 'workspaces/p_newbie/members/newbie')))).exists(), true);
+  });
+});
