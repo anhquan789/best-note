@@ -53,6 +53,12 @@ class CalendarPage extends StatelessWidget {
 
 const _basePage = 1200;
 
+/// Từ cỡ chữ này trở lên (hệ số) màn tháng chuyển sang bố cục cuộn một khối.
+const _largeTextScale = 1.3;
+
+/// Chỗ dành cho hàng tên thứ và dòng "tháng chưa tải" trên lưới khi bố cục cuộn một khối.
+const _monthChromeH = AppTokens.touch * 2;
+
 class _CalendarView extends ConsumerStatefulWidget {
   const _CalendarView({this.initialDay, this.openDefaultView = false});
   final DateTime? initialDay;
@@ -182,6 +188,14 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
             );
     }
 
+    final large = MediaQuery.textScalerOf(context).scale(1) > _largeTextScale;
+    final monthPages = PageView.builder(
+      controller: _pages,
+      onPageChanged: _onPage,
+      itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, showWeekNumbers: ref.watch(showWeekNumbersProvider), today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
+    );
+    Widget drawer({required bool inline}) => _Drawer(inline: inline, onOpenEvent: (e) => context.push(eventPathOf(e)), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected));
+
     return ColoredBox(
       color: t.bg,
       child: SafeArea(
@@ -219,17 +233,24 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                   Expanded(child: Text(context.l10n.calMonthHint, style: ts(t.ink3, AppTokens.tXs))),
                 ]),
               ),
-              Expanded(
-                child: PageView.builder(
-                  controller: _pages,
-                  onPageChanged: _onPage,
-                  itemBuilder: (_, page) => _MonthPage(month: _monthOfPage(page), tz: tz, labels: labels, firstDay: firstDay, showWeekNumbers: ref.watch(showWeekNumbersProvider), today: _today, selected: _selected, calendar: calendar!, onSelect: (d) => setState(() => _selected = d)),
-                ),
-              ),
-              _Drawer(onOpenEvent: (e) => context.push(eventPathOf(e)), day: _selected, tz: tz, labels: labels, calendar: calendar!, canEdit: canEdit, onOpenDay: () => context.push('/calendar/date/${dateKey(_selected)}'), onAdd: () => showQuickEvent(context, day: _selected)),
+              if (large)
+                // Chữ lớn: lưới đủ 6 hàng cao ≥ vùng chạm + tờ ngày cùng cuộn một khối, thay vì để tờ ngày ép lưới còn vài dp mỗi hàng.
+                Expanded(
+                  child: SingleChildScrollView(
+                    child: Column(children: [
+                      SizedBox(height: 6 * (AppTokens.touchMin + 2 * _cellGap) + _monthChromeH, child: monthPages),
+                      drawer(inline: true),
+                    ]),
+                  ),
+                )
+              else ...[
+                Expanded(child: monthPages),
+                drawer(inline: false),
+              ],
             ],
           ]),
-          if (state == null && canEdit)
+          // Chữ lớn: nút nổi sẽ đè lên ô ngày cuộn bên dưới; việc thêm sự kiện đã có ở hàng tiêu đề và tờ ngày.
+          if (state == null && canEdit && !large)
             Positioned(
               right: AppTokens.s4,
               bottom: 232,
@@ -404,7 +425,9 @@ class _DayCell extends StatelessWidget {
 }
 
 class _Drawer extends StatelessWidget {
-  const _Drawer({required this.onOpenEvent, required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
+  const _Drawer({required this.inline, required this.onOpenEvent, required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
+  /// Trong khối cuộn chung (chữ lớn): không tự giới hạn chiều cao và không tự cuộn.
+  final bool inline;
   final DateTime day;
   final String tz;
   final CalendarLabels labels;
@@ -421,8 +444,9 @@ class _Drawer extends StatelessWidget {
     final events = loaded ? calendar.on(day, tz: tz) : const <CalendarEvent>[];
     final count = events.isEmpty ? context.l10n.calNoEvents : context.l10n.calEventsCount(events.length);
     final calendarEmpty = calendar.events.isEmpty;
+    Widget wrap(EdgeInsets pad, Widget child) => inline ? Padding(padding: pad, child: child) : Flexible(child: SingleChildScrollView(padding: pad, child: child));
     return Container(
-      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .34),
+      constraints: inline ? null : BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .34),
       decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line)), boxShadow: t.elev2, borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const SheetGrabber(topMargin: AppTokens.s2),
@@ -460,10 +484,9 @@ class _Drawer extends StatelessWidget {
               ),
           ]),
         ),
-        Flexible(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s3),
-            child: !loaded
+        wrap(
+          const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s3),
+          !loaded
                 ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [AppIcon.sm('cloud_off', color: t.ink3), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.calNoDataDay, style: ts(t.ink3, AppTokens.tSm, h: 1.4)))])
                 : events.isEmpty
                     ? Padding(
@@ -497,7 +520,6 @@ class _Drawer extends StatelessWidget {
                             ),
                           ),
                       ]),
-          ),
         ),
       ]),
     );
