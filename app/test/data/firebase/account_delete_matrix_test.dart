@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:best_note/data/sync/account_deletion.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// `firebase/permissions.json` mục `accountDelete` là nguồn chung của Rules (xóa p_<uid> khi có cờ) và app: tên cờ, các bộ sưu tập, cỡ lô.
+/// `firebase/permissions.json` mục `accountDelete` là nguồn chung của Rules (xóa `p_<uid>` khi có cờ) và app: tên cờ, các bộ sưu tập, cỡ lô.
 void main() {
   final a = (jsonDecode(File('../firebase/permissions.json').readAsStringSync()) as Map<String, dynamic>)['accountDelete'] as Map<String, dynamic>;
 

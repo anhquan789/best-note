@@ -97,10 +97,10 @@ describe('đường đi hợp lệ: đã đặt cờ', () => {
 });
 
 describe('chưa đặt cờ thì không xóa được gì', () => {
-  test('không xóa được không gian, thành viên, ghi chú sống, thư mục, sự kiện, việc, thẻ, mẫu, liên kết', async () => {
+  test('không xóa được không gian, thành viên, ghi chú sống, sự kiện, việc, thẻ, mẫu, liên kết (thư mục vốn xóa được bình thường nên không xét)', async () => {
     await seed('a');
     const db = dbOf('a');
-    for (const p of ['workspaces/p_a', 'workspaces/p_a/members/a', 'workspaces/p_a/notes/n1', 'workspaces/p_a/folders/f1', 'workspaces/p_a/events/e1', 'workspaces/p_a/tasks/t1', 'workspaces/p_a/tags/g1', 'workspaces/p_a/templates/m1', 'workspaces/p_a/eventNotes/x1']) {
+    for (const p of ['workspaces/p_a', 'workspaces/p_a/members/a', 'workspaces/p_a/notes/n1', 'workspaces/p_a/events/e1', 'workspaces/p_a/tasks/t1', 'workspaces/p_a/tags/g1', 'workspaces/p_a/templates/m1', 'workspaces/p_a/eventNotes/x1']) {
       await assertFails(deleteDoc(doc(db, p)));
     }
   });
