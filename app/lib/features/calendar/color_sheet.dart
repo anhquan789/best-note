@@ -101,13 +101,13 @@ class _Swatch extends StatelessWidget {
               height: AppTokens.touchLg,
               child: Stack(alignment: Alignment.center, children: [
                 Container(
-                  width: 52,
-                  height: 52,
+                  width: AppTokens.d52,
+                  height: AppTokens.d52,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: color, shape: BoxShape.circle, border: on ? Border.all(color: t.ink, width: 3) : null),
                   child: Text(glyph, style: ts(t.onColor, AppTokens.tXl, w: FontWeight.w800)),
                 ),
-                if (on) Positioned(right: 0, top: 0, child: Container(width: 22, height: 22, decoration: BoxDecoration(color: t.ink, shape: BoxShape.circle), child: Center(child: AppIcon.sm('check', color: t.bg)))),
+                if (on) Positioned(right: 0, top: 0, child: Container(width: AppTokens.d22, height: AppTokens.d22, decoration: BoxDecoration(color: t.ink, shape: BoxShape.circle), child: Center(child: AppIcon.sm('check', color: t.bg)))),
               ]),
             ),
             const SizedBox(height: AppTokens.s1),

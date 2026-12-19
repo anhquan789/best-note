@@ -363,7 +363,7 @@ class _Body extends ConsumerWidget {
         decoration: BoxDecoration(color: soft, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: color.withValues(alpha: .3))),
         child: IntrinsicHeight(
           child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Container(width: 6, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.d3))),
+            Container(width: AppTokens.d6, decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.d3))),
             const SizedBox(width: AppTokens.d14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -430,7 +430,7 @@ class _Badge extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (dot != null) ...[Container(width: 8, height: 8, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: AppTokens.s1h)],
+        if (dot != null) ...[Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)), const SizedBox(width: AppTokens.s1h)],
         Text(text, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700)),
       ]),
     );
@@ -454,7 +454,7 @@ class _DayBar extends StatelessWidget {
       child: LayoutBuilder(builder: (context, c) {
         final w = c.maxWidth;
         return Container(
-          height: 10,
+          height: AppTokens.d10,
           decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.d5)),
           child: Stack(children: [
             for (final e in events)

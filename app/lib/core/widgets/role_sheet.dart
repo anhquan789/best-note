@@ -124,10 +124,10 @@ class _Option extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: AppTokens.sHalf),
                 child: Container(
-                  width: 20,
-                  height: 20,
+                  width: AppTokens.d20,
+                  height: AppTokens.d20,
                   decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: selected ? t.primary : t.ink3, width: 2)),
-                  child: selected ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
+                  child: selected ? Center(child: Container(width: AppTokens.d10, height: AppTokens.d10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
                 ),
               ),
               const SizedBox(width: AppTokens.s3),

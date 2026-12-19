@@ -88,8 +88,8 @@ class _DeleteOwnerPageState extends State<DeleteOwnerPage> {
                   padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Container(
-                      width: 24,
-                      height: 24,
+                      width: AppTokens.s6,
+                      height: AppTokens.s6,
                       margin: const EdgeInsets.only(top: AppTokens.sHalf),
                       decoration: BoxDecoration(
                         color: _soloDone ? t.primary : Colors.transparent,
@@ -154,8 +154,8 @@ class _WsHead extends StatelessWidget {
         );
     return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(
-        width: 40,
-        height: 40,
+        width: AppTokens.s10,
+        height: AppTokens.s10,
         alignment: Alignment.center,
         decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(AppTokens.rMd)),
         child: Text(letter, style: ts(t.onColor, AppTokens.tLead, w: FontWeight.w800)),
