@@ -34,8 +34,8 @@ class DeleteDonePage extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s8, AppTokens.s5, AppTokens.s6),
           child: Column(children: [
             Container(
-              width: 84,
-              height: 84,
+              width: AppTokens.d84,
+              height: AppTokens.d84,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: t.success,
@@ -56,8 +56,8 @@ class DeleteDonePage extends StatelessWidget {
                 decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Container(
-                    width: 28,
-                    height: 28,
+                    width: AppTokens.d28,
+                    height: AppTokens.d28,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(color: t.success, shape: BoxShape.circle),
                     child: AppIcon('check', size: 16, color: t.onColor),

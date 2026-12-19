@@ -32,10 +32,10 @@ class ScopeChooser extends StatelessWidget {
             child: Row(children: [
               Container(
                 key: on ? const Key('scope-radio-on') : null,
-                width: 22,
-                height: 22,
+                width: AppTokens.d22,
+                height: AppTokens.d22,
                 decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: on ? t.primary : t.ink3, width: 2)),
-                child: on ? Center(child: Container(width: 10, height: 10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
+                child: on ? Center(child: Container(width: AppTokens.d10, height: AppTokens.d10, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle))) : null,
               ),
               const SizedBox(width: AppTokens.s3),
               Expanded(child: Text(label, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),

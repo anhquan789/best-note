@@ -93,13 +93,13 @@ class _InviteesSheetState extends State<InviteesSheet> {
               if (on)
                 Container(
                   key: Key('inv-check-${m.id}'),
-                  width: 24,
-                  height: 24,
+                  width: AppTokens.s6,
+                  height: AppTokens.s6,
                   decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
                   child: Center(child: AppIcon.sm('check', color: t.primaryInk)),
                 )
               else
-                Container(width: 24, height: 24, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: t.ink3, width: 2))),
+                Container(width: AppTokens.s6, height: AppTokens.s6, decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: t.ink3, width: 2))),
             ]),
           ),
         ),

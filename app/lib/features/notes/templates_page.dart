@@ -310,7 +310,7 @@ class _Block extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Container(width: AppTokens.s4, height: AppTokens.s4, margin: const EdgeInsets.only(top: AppTokens.sHalf), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: 1.5), borderRadius: BorderRadius.circular(AppTokens.d4))),
+            Container(width: AppTokens.s4, height: AppTokens.s4, margin: const EdgeInsets.only(top: AppTokens.sHalf), decoration: BoxDecoration(border: Border.all(color: t.ink3, width: AppTokens.d1p5), borderRadius: BorderRadius.circular(AppTokens.d4))),
             const SizedBox(width: AppTokens.s2),
             Expanded(child: Text(block.text, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
           ]),
@@ -406,7 +406,7 @@ class _NameSheetState extends State<_NameSheet> {
               constraints: const BoxConstraints(minHeight: AppTokens.touch),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: 1.5)),
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: err == null ? t.line : t.danger, width: AppTokens.d1p5)),
               child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, AppTokens.tBody))),
             ),
             if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
