@@ -37,6 +37,13 @@ void main() {
       await expectLater(FirestoreRemoteGateway(store: _FailingStore(const DocUnavailable()), uid: 'u').ensurePersonalWorkspace('x'), throwsA(isA<RemoteUnavailable>()));
       await expectLater(FirestoreRemoteGateway(store: _FailingStore(const DocPermissionDenied()), uid: 'u').ensurePersonalWorkspace('x'), throwsA(isA<DocPermissionDenied>()));
     });
+    test('DocPermissionDenied mô tả thao tác và đường dẫn bị từ chối (hiện ở Chi tiết kỹ thuật)', () {
+      // Tạo lúc chạy (không const) để hàm khởi tạo được lcov tính là đã chạy.
+      DocPermissionDenied denied([String? op, String? path]) => DocPermissionDenied(op: op, path: path);
+      expect(denied().toString(), 'DocPermissionDenied');
+      expect(denied('get', 'workspaces/p_x').toString(), 'DocPermissionDenied(get workspaces/p_x)');
+      expect(denied('list').toString(), 'DocPermissionDenied(list)');
+    });
     test('lỗi khác không bị nuốt', () async {
       final gw = FirestoreRemoteGateway(store: _FailingStore(StateError('lạ')), uid: 'u');
       await expectLater(gw.push(create), throwsA(isA<StateError>()));
