@@ -38,10 +38,38 @@ void main() {
     expect((await b.db.tasks.byId('k1'))!.title, 'Việc đầu');
   }, skip: skip);
 
-  test('kéo về trước khi có không gian (máy mới đăng nhập, chưa chuẩn bị): không ném lỗi quyền', () async {
+  test('máy mới đăng nhập: chuẩn bị không gian rồi kéo về trên dữ liệu rỗng thật, không ném lỗi quyền', () async {
     final u = uid();
-    final b = Device('B', EmulatorDocStore(asUid: u), uid: u);
-    await b.pull.pull(); // trạng thái rỗng thật: không bộ sưu tập nào tồn tại
+    final store = EmulatorDocStore(asUid: u);
+    await FirestoreRemoteGateway(store: store, uid: u).ensurePersonalWorkspace('Nhà');
+    final b = Device('B', store, uid: u);
+    await b.pull.pull(); // mọi bộ sưu tập đều rỗng
     expect(await b.db.notes.listActive(), isEmpty);
+  }, skip: skip);
+
+  test('thư mục, thùng rác, khôi phục, xóa thư mục kèm ghi chú: máy thứ hai thấy đúng, không thao tác nào bị Rules từ chối', () async {
+    final u = uid();
+    final store = EmulatorDocStore(asUid: u);
+    await FirestoreRemoteGateway(store: store, uid: u).ensurePersonalWorkspace('Nhà');
+    final a = Device('A', store, uid: u), b = Device('B', store, uid: u);
+    final folder = await a.folders.create('Dự án', 1);
+    final n1 = await a.create('Trong thư mục', folderId: folder.id);
+    final n2 = await a.create('Sẽ bỏ');
+    var r = await a.sync();
+    expect((r.rejected, r.stoppedOffline), (0, false));
+    await b.pull.pull();
+    expect((await b.db.notes.byId(n1.id))!.doc.folderId, folder.id);
+    await a.actions.trash(n2.id);
+    await a.sync();
+    await b.pull.pull();
+    expect((await b.db.notes.byId(n2.id))!.isTrashed, true);
+    await a.trash.restore(n2.id);
+    await a.folders.delete(folder.id, notesToTrash: true);
+    r = await a.sync();
+    expect((r.rejected, r.stoppedOffline), (0, false));
+    await b.pull.pull();
+    expect((await b.db.notes.byId(n2.id))!.isTrashed, false);
+    expect((await b.db.notes.byId(n1.id))!.isTrashed, true);
+    expect(await b.db.folders.all(), isEmpty);
   }, skip: skip);
 }

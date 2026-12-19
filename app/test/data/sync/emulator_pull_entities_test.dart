@@ -2,6 +2,7 @@
 library;
 
 import 'package:best_note/data/drift/drift_event_notes_repository.dart';
+import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
 import 'package:best_note/data/drift/drift_templates_repository.dart';
 import 'package:best_note/data/meeting/meeting_notes.dart';
@@ -19,9 +20,12 @@ void main() {
   var n = 0;
   String uid() => 'ent${DateTime.now().microsecondsSinceEpoch}_${n++}';
 
-  test('hai máy: thẻ, mẫu, sự kiện (có giờ + cả ngày), việc, liên kết: tạo, sửa, xóa đều hội tụ', () async {
-    final store = EmulatorDocStore();
+  // Chạy hai lần: bỏ qua Rules (hành vi cổng) và với Rules THẬT (thẻ đăng nhập của người dùng; bắt lỗi quyền ở lượt đầu, thứ mà "Bearer owner" che đi).
+  for (final rules in [false, true]) {
+  test('hai máy: thẻ, mẫu, sự kiện (có giờ + cả ngày), việc, liên kết: tạo, sửa, xóa đều hội tụ${rules ? ' (Rules thật)' : ''}', () async {
     final u = uid();
+    final store = EmulatorDocStore(asUid: rules ? u : null);
+    if (rules) await FirestoreRemoteGateway(store: store, uid: u).ensurePersonalWorkspace('Nhà');
     final a = Device('A', store, uid: u, pageSize: 2), b = Device('B', store, uid: u, pageSize: 2);
     final tags = DriftTagsRepository(a.db, newId: () => 'g1', outbox: a.rec);
     final templates = DriftTemplatesRepository(a.db, newId: () => 'm1', outbox: a.rec, actorName: () => 'Lan');
@@ -68,5 +72,5 @@ void main() {
     expect(await b.db.tags.all(), isEmpty);
     expect(await b.db.templates.all(), isEmpty);
     expect(await b.db.events.byId('e2'), isNotNull);
-  }, skip: skip);
+  }, skip: skip);  }
 }
