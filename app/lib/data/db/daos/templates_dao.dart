@@ -40,6 +40,38 @@ class TemplatesDao {
     ];
   }
 
+  Future<NoteTemplate?> byId(String id) async => (await all()).where((t) => t.id == id).firstOrNull;
+
+  /// Thêm hoặc ghi đè theo id (dùng khi kéo mẫu từ máy chủ về). Mẫu mới vào [position] nếu có, không thì cuối danh sách; mẫu đã có giữ vị trí cũ
+  /// trừ khi [position] được cho.
+  Future<void> upsert(NoteTemplate t, {int? position}) async {
+    final exists = await (_db.select(_db.templateRows)..where((r) => r.id.equals(t.id))).getSingleOrNull() != null;
+    final blocks = jsonEncode([for (final b in t.blocks) {'k': b.kind.index, 't': b.text}]);
+    if (exists) {
+      await (_db.update(_db.templateRows)..where((r) => r.id.equals(t.id))).write(TemplateRowsCompanion(
+        name: Value(t.name),
+        description: Value(t.description),
+        icon: Value(t.icon),
+        colorIndex: Value(t.colorIndex),
+        createdBy: Value(t.createdBy),
+        blocksJson: Value(blocks),
+        position: Value.absentIfNull(position),
+      ));
+      return;
+    }
+    final max = await (_db.selectOnly(_db.templateRows)..addColumns([_db.templateRows.position.max()])).map((r) => r.read(_db.templateRows.position.max())).getSingle();
+    await _db.into(_db.templateRows).insert(TemplateRowsCompanion.insert(
+      id: t.id,
+      name: t.name,
+      description: Value(t.description),
+      icon: Value(t.icon),
+      colorIndex: Value(t.colorIndex),
+      createdBy: Value(t.createdBy),
+      blocksJson: blocks,
+      position: position ?? (max ?? -1) + 1,
+    ));
+  }
+
   Future<void> rename(String id, String name) => (_db.update(_db.templateRows)..where((t) => t.id.equals(id))).write(TemplateRowsCompanion(name: Value(name)));
 
   Future<int> delete(String id) => (_db.delete(_db.templateRows)..where((t) => t.id.equals(id))).go();
