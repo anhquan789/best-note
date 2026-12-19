@@ -42,8 +42,8 @@ class PillButton extends StatelessWidget {
     }
     final child = Container(
       constraints: BoxConstraints(minHeight: height),
-      padding: EdgeInsets.symmetric(horizontal: small ? 12 : 20, vertical: 4),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(999), border: border),
+      padding: EdgeInsets.symmetric(horizontal: small ? AppTokens.s3 : AppTokens.s5, vertical: AppTokens.s1),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill), border: border),
       // Center(widthFactor: 1) để nút `expand: false` ôm nội dung thay vì giãn hết chiều ngang.
       child: Center(
         widthFactor: expand ? null : 1,
@@ -51,17 +51,20 @@ class PillButton extends StatelessWidget {
         mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: 8)],
-          Flexible(child: Text(label, style: ts(fg, small ? 14 : 16, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
-          if (trailing != null) ...[const SizedBox(width: 8), AppIcon(trailing!, size: 20, color: fg)],
+          if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: AppTokens.s2)],
+          Flexible(child: Text(label, style: ts(fg, small ? AppTokens.tSm : AppTokens.tBody, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
+          if (trailing != null) ...[const SizedBox(width: AppTokens.s2), AppIcon(trailing!, size: 20, color: fg)],
         ],
       ),
       ),
     );
+    // Nhãn khai ở đây và Text bên trong cùng chữ: loại cây con khỏi Semantics để trình đọc không đọc hai lần.
     return Semantics(
       button: true,
       enabled: !disabled,
       label: label,
+      onTap: disabled ? null : onTap,
+      excludeSemantics: true,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -91,14 +94,14 @@ class NoteBox extends StatelessWidget {
       NoteTone.ok => (t.successSoft, t.success, t.success),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(padding: const EdgeInsets.only(top: 1), child: AppIcon.sm(icon, color: ic)),
-          const SizedBox(width: 12),
-          Expanded(child: Text(text, style: ts(fg, 14))),
+          Padding(padding: const EdgeInsets.only(top: AppTokens.dPx), child: AppIcon.sm(icon, color: ic)),
+          const SizedBox(width: AppTokens.s3),
+          Expanded(child: Text(text, style: ts(fg, AppTokens.tSm))),
         ],
       ),
     );
@@ -114,7 +117,7 @@ class BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3),
       decoration: BoxDecoration(color: t.bg, border: Border(top: BorderSide(color: t.line))),
       child: child,
     );

@@ -1,3 +1,4 @@
+import '../errors/err_code.dart';
 import '../db/outbox_op.dart';
 
 /// Kết quả một lần đẩy thao tác lên máy chủ.
@@ -26,15 +27,18 @@ class PushRejected extends PushResult {
 
 /// Mất mạng, hết thời gian, hoặc máy chủ chưa sẵn sàng: thử lại sau.
 class RemoteUnavailable implements Exception {
-  const RemoteUnavailable([this.message = 'Không kết nối được máy chủ']);
-  final String message;
+  const RemoteUnavailable([this._message]);
+  final String? _message;
+
+  /// Mặc định là thông báo "không kết nối được máy chủ" (tiếng Việt lấy từ ARB theo mã).
+  String get message => _message ?? ErrCode.serverUnreachable.msg;
   @override
   String toString() => message;
 }
 
 /// Cổng tới máy chủ. Bản thật (Firestore) viết sau khi có cấu hình Firebase và phải chạy cùng bộ test của cổng.
 /// Hợp đồng: `push` IDEMPOTENT theo [OutboxOp.opId] (gửi trùng cho cùng kết quả, chỉ áp dụng một lần).
-/// `baseRevision >= 0`: so sánh-và-đặt theo revision; `baseRevision < 0`: thực thể không có revision (thư mục, thẻ, mẫu), người ghi sau thắng.
+/// `baseRevision >= 0`: so sánh-và-đặt theo revision, rồi đặt revision mới = `baseRevision + op.bumps` (`bumps` > 1 khi nhiều lần sửa liên tiếp chưa gửi đã gộp thành một, để revision máy chủ luôn bằng revision cục bộ); `baseRevision < 0`: thực thể không có revision (thư mục, thẻ, mẫu), người ghi sau thắng.
 abstract class RemoteGateway {
   Future<PushResult> push(OutboxOp op);
 }

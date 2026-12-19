@@ -42,6 +42,8 @@ Future<ProviderContainer> pump(WidgetTester tester, Widget page, {WorkspaceRole 
     ),
   ));
   await tester.pump();
+  // Q123: thẻ hồ sơ đọc danh sách thành viên và gói (bản giả trả sau một khoảng trễ ngắn): cho các bộ hẹn giờ đó chạy xong.
+  await tester.pump(const Duration(seconds: 1));
   return c;
 }
 
@@ -62,6 +64,22 @@ void main() {
     expect(owner, greaterThan(viewer));
     expect(out.every((i) => !i.needsAuth), isTrue);
     expect(out.map((i) => i.id), containsAll(['lang', 'theme']));
+  });
+
+  test('catalog: mục Quyền riêng tư dẫn tới màn trung tâm quyền riêng tư (SCR-SET-PRIVACY)', () {
+    final p = [for (final g in settingsGroups) ...g.items].firstWhere((i) => i.id == 'privacy');
+    expect(p.route, '/settings/privacy');
+  });
+
+  test('catalog: mục Lịch Google dẫn tới màn kết nối (SCR-GCAL-CONNECT)', () {
+    final gcal = [for (final g in settingsGroups) ...g.items].firstWhere((i) => i.id == 'gcal');
+    expect(gcal.route, '/settings/gcal');
+  });
+
+  test('catalog: Rời và Xóa không gian dẫn tới màn tương ứng (SCR-WS-LEAVE, SCR-WS-DELETE)', () {
+    final all = {for (final g in settingsGroups) for (final i in g.items) i.id: i};
+    expect(all['ws-leave']!.route, '/settings/workspace/leave');
+    expect(all['ws-delete']!.route, '/settings/workspace/delete');
   });
 
   testWidgets('chưa đăng nhập: thấy lời mời đăng nhập, không có Đăng xuất', (tester) async {
@@ -162,6 +180,10 @@ void main() {
     await tester.pump();
     await tester.pump();
     expect(current().languageCode, 'ja');
+    // BestNoteApp giờ cũng nghe lịch để lập lịch nhắc: hủy cây và container ngay để không còn hẹn giờ treo.
+    await tester.pumpWidget(const SizedBox.shrink());
+    c.dispose();
+    await tester.pump(const Duration(seconds: 1));
   });
 
   testWidgets('chữ 200% không tràn, mục chạm ≥ 44dp', (tester) async {

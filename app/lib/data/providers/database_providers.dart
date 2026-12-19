@@ -1,30 +1,79 @@
 import 'dart:async' show Zone;
 
+import 'package:drift/drift.dart' show QueryExecutor;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../../core/env/app_env.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/router/guards.dart' show sessionProvider;
 import '../../core/utils/ids.dart';
 import '../db/app_database.dart';
 import '../sync/outbox_recorder.dart';
+import 'auth_providers.dart' show authRepositoryProvider;
+import 'reminder_providers.dart' show releaseModeProvider;
 import 'sync_providers.dart';
 import '../db/open_database.dart';
 
-/// Bật repository thật cục bộ (Drift). Mặc định chỉ bản release; test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
-final useLocalDataProvider = Provider<bool>((_) => kReleaseMode);
+/// Bật repository thật cục bộ (Drift + outbox + đồng bộ). Mặc định TẮT (test dùng bản giả); `bootstrap` bật theo [realDataFor].
+/// Test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
+final useLocalDataProvider = Provider<bool>((_) => false);
 
-/// Người dùng hiện tại (ghi vào `deletedBy`, tác giả). TODO(M1): lấy từ Firebase Auth; tới lúc đó là một người dùng cục bộ duy nhất.
-final currentUserIdProvider = Provider<String>((_) => 'local');
+/// DB cục bộ lưu trên đĩa (true) hay trong bộ nhớ (false). Mặc định false; `bootstrap` đặt cùng giá trị với [useLocalDataProvider].
+final dbOnDiskProvider = Provider<bool>((_) => false);
 
-/// DB cục bộ dùng chung cho mọi repository thật. Release mở file SQLite trong thư mục dữ liệu app; debug/test dùng bộ nhớ. Đóng khi provider bị hủy.
+/// Dùng dữ liệu thật khi: bản release (luôn), hoặc flavor dev/staging ở debug/profile (chủ dự án thử đồng bộ thật trên iOS Simulator, nơi không chạy được release).
+/// Bản giả chỉ khi cờ rõ ràng `--dart-define=FAKE_DATA=true` (dev/staging) hoặc prod ở debug (giữ nguyên hành vi cũ). Release không bao giờ giả.
+bool realDataFor(AppEnv env, {bool release = kReleaseMode, bool fakeData = const bool.fromEnvironment('FAKE_DATA')}) => release || (!fakeData && !env.isProd);
+
+/// Ghi đè của `bootstrap` cho chế độ dữ liệu của [env].
+List<Override> dataModeOverrides(AppEnv env, {bool release = kReleaseMode, bool fakeData = const bool.fromEnvironment('FAKE_DATA')}) {
+  final real = realDataFor(env, release: release, fakeData: fakeData);
+  // `releaseModeProvider` true: các cổng chưa có bản thật (hộp thư, bình luận, phiên bản, chia sẻ...) báo "chưa khả dụng" như bản release, không còn dữ liệu mẫu.
+  return [useLocalDataProvider.overrideWithValue(real), dbOnDiskProvider.overrideWithValue(real), releaseModeProvider.overrideWithValue(real)];
+}
+
+/// Người dùng hiện tại (ghi vào `deletedBy`, tác giả): `uid` của Firebase Auth khi đã đăng nhập, ngược lại 'local' (phiên cục bộ).
+/// Dựng lại mỗi khi trạng thái đăng nhập đổi.  DB cục bộ tách theo giá trị này (`appDatabaseProvider`).
+final currentUserIdProvider = Provider<String>((ref) {
+  ref.watch(sessionProvider.select((s) => s.signedIn));
+  final id = ref.watch(authRepositoryProvider).currentUser?.id;
+  return id == null || id.isEmpty ? 'local' : id;
+});
+
+/// Cách mở DB cho một người dùng (`uid`, hoặc 'local' khi chưa đăng nhập). Release mở tệp SQLite riêng của người đó trong thư mục
+/// dữ liệu app; debug/test dùng bộ nhớ. Tách ra để test kiểm việc mở theo người dùng mà không chạm đĩa.
+final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((ref) {
+  final onDisk = ref.watch(useLocalDataProvider) && ref.watch(dbOnDiskProvider);
+  return (String uid) => onDisk ? openAppDatabase(uid) : NativeDatabase.memory();
+});
+
+/// DB cục bộ dùng chung cho mọi repository thật, **riêng cho từng người dùng** (SYNC-DESIGN lát 0): đổi tài khoản trên cùng máy thì
+/// mở DB khác (mọi repository dựng lại theo) và đóng DB cũ, nên người sau không thấy dữ liệu của người trước. Đóng khi provider bị hủy.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
-  final db = AppDatabase(ref.watch(useLocalDataProvider) && kReleaseMode ? openAppDatabase() : NativeDatabase.memory());
+  final uid = ref.watch(currentUserIdProvider);
+  final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid));
   ref.onDispose(db.close);
   return db;
 });
 
+/// Tăng mỗi lần có ghi vào DB cục bộ (qua outbox). Danh sách ghi chú đọc lại khi số này đổi, nên ghi chú vừa tạo/sửa/xóa ở màn khác
+/// hiện ngay khi quay về danh sách (danh sách nằm sẵn bên dưới màn tạo nên không tự dựng lại).
+class LocalWriteTick extends Notifier<int> {
+  @override
+  int build() => 0;
+  void bump() => state++;
+}
+
+final localWriteTickProvider = NotifierProvider<LocalWriteTick, int>(LocalWriteTick.new);
+
 /// Xếp thao tác ghi vào outbox (cùng giao dịch với bản ghi) cho các repository Drift ở release; mã thao tác là UUID máy khách.
-final outboxRecorderProvider = Provider<OutboxRecorder>(
+final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>(
   (ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid, // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
-      onRecorded: () => Zone.root.run(() => ref.read(syncCoordinatorProvider).onLocalWrite())),
+      onRecorded: () => Zone.root.run(() {
+        ref.read(localWriteTickProvider.notifier).bump();
+        ref.read(syncCoordinatorProvider).onLocalWrite();
+      })),
 );

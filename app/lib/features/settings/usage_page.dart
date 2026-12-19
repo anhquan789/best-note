@@ -1,3 +1,4 @@
+import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,18 +7,18 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/providers/privacy_providers.dart';
-import 'settings_strings.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
+import 'settings_l10n.dart';
 
 /// SCR-PRIV-MANAGE — chia sẻ dữ liệu sử dụng ẩn danh + báo lỗi + lịch sử lựa chọn. Lựa chọn của THIẾT BỊ: không cần đăng nhập, ngoại tuyến vẫn đổi được.
 /// TODO: bộ đếm sự kiện và hoạt cảnh luồng dữ liệu của prototype chưa làm.
 class UsagePage extends ConsumerWidget {
   const UsagePage({super.key});
 
-  static String _when(DateTime at) {
+  static String _when(String lang, DateTime at) {
     final l = at.toLocal();
-    String two(int n) => n.toString().padLeft(2, '0');
-    return '${two(l.day)}/${two(l.month)}/${l.year} ${two(l.hour)}:${two(l.minute)}';
+    return '${formatNumericDate(lang, l)} ${formatClock(lang, l.hour, l.minute)}';
   }
 
   @override
@@ -43,12 +44,12 @@ class UsagePage extends ConsumerWidget {
             opacity: onTap == null ? .5 : 1,
             child: Container(
               constraints: const BoxConstraints(minHeight: 64),
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               child: Row(children: [
                 AppIcon(icon, color: t.ink2),
-                const SizedBox(width: 12),
-                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, 16, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, 14, h: 1.4))])),
-                const SizedBox(width: 12),
+                const SizedBox(width: AppTokens.s3),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)), Text(sub, style: ts(t.ink3, AppTokens.tSm, h: 1.4))])),
+                const SizedBox(width: AppTokens.s3),
                 Switch(
                   key: Key('usage-$id-switch'),
                   value: on,
@@ -73,13 +74,13 @@ class UsagePage extends ConsumerWidget {
     final history = s.history.reversed.toList();
     return Material(
       type: MaterialType.transparency,
-      child: SettingsSubpage(title: SettingsStrings.usageTitle, children: [
+      child: SettingsSubpage(title: context.l10n.settingsUsageTitle, children: [
         card([
           row(
             id: 'share',
             icon: 'shield',
-            title: SettingsStrings.usageShare,
-            sub: s.shareUsage ? SettingsStrings.usageShareOn : SettingsStrings.usageShareOff,
+            title: context.l10n.settingsUsageShare,
+            sub: s.shareUsage ? context.l10n.settingsUsageShareOn : context.l10n.settingsUsageShareOff,
             on: s.shareUsage,
             onTap: () => n.choose(shareUsage: !s.shareUsage, crashReports: s.crashReports),
           ),
@@ -87,17 +88,17 @@ class UsagePage extends ConsumerWidget {
           row(
             id: 'crash',
             icon: 'info',
-            title: SettingsStrings.usageCrash,
-            sub: SettingsStrings.usageCrashSub,
+            title: context.l10n.settingsUsageCrash,
+            sub: context.l10n.settingsUsageCrashSub,
             on: s.crashReports,
             onTap: s.shareUsage ? () => n.choose(shareUsage: true, crashReports: !s.crashReports) : null,
           ),
         ]),
-        const SizedBox(height: 24),
-        Semantics(header: true, child: Text(SettingsStrings.usageHistory, style: ts(t.ink3, 12, w: FontWeight.w800))),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppTokens.s6),
+        Semantics(header: true, child: Text(context.l10n.settingsUsageHistory, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+        const SizedBox(height: AppTokens.s2),
         if (history.isEmpty)
-          Text(SettingsStrings.usageHistoryEmpty, style: ts(t.ink3, 14))
+          Text(context.l10n.settingsUsageHistoryEmpty, style: ts(t.ink3, AppTokens.tSm))
         else
           card([
             for (var i = 0; i < history.length; i++) ...[
@@ -106,37 +107,37 @@ class UsagePage extends ConsumerWidget {
                 key: Key('usage-history-$i'),
                 constraints: const BoxConstraints(minHeight: 48),
                 alignment: Alignment.centerLeft,
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: Text(SettingsStrings.usageHistoryLine(_when(history[i].at), history[i].shareUsage, history[i].crashReports), style: ts(t.ink2, 14, h: 1.4)),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+                child: Text(context.l10n.settingsUsageHistoryText(_when(context.l10n.localeName, history[i].at), history[i].shareUsage, history[i].crashReports), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
               ),
             ],
           ]),
-        const SizedBox(height: 24),
-        Semantics(header: true, child: Text(SettingsStrings.usageMore, style: ts(t.ink3, 12, w: FontWeight.w800))),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppTokens.s6),
+        Semantics(header: true, child: Text(context.l10n.settingsUsageMore, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+        const SizedBox(height: AppTokens.s2),
         card([
           Semantics(
             button: true,
-            label: SettingsStrings.usagePolicy,
+            label: context.l10n.settingsUsagePolicy,
             excludeSemantics: true,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => context.push('/legal?tab=privacy'),
               child: Container(
                 constraints: const BoxConstraints(minHeight: 56),
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                 child: Row(children: [
                   AppIcon('file', color: t.ink2),
-                  const SizedBox(width: 12),
-                  Expanded(child: Text(SettingsStrings.usagePolicy, style: ts(t.ink, 16, w: FontWeight.w700))),
+                  const SizedBox(width: AppTokens.s3),
+                  Expanded(child: Text(context.l10n.settingsUsagePolicy, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
                   AppIcon('chevron_r', color: t.ink3),
                 ]),
               ),
             ),
           ),
         ]),
-        const SizedBox(height: 12),
-        Text(SettingsStrings.usageFoot, style: ts(t.ink3, 12, h: 1.5)),
+        const SizedBox(height: AppTokens.s3),
+        Text(context.l10n.settingsUsageFoot, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
       ]),
     );
   }

@@ -122,3 +122,237 @@ class TextScaleNotifier extends Notifier<int?> {
 }
 
 final textScaleProvider = NotifierProvider<TextScaleNotifier, int?>(TextScaleNotifier.new);
+
+/// Lựa chọn ngày đầu tuần: theo ngôn ngữ (vi → Thứ Hai, còn lại → Chủ Nhật) hoặc chọn rõ.
+enum FirstDayChoice { auto, monday, sunday, saturday }
+
+const _firstDayKey = 'pref.firstDay';
+
+class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
+  @override
+  FirstDayChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_firstDayKey);
+    } catch (_) {}
+    return FirstDayChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? FirstDayChoice.auto;
+  }
+
+  void set(FirstDayChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_firstDayKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);
+
+/// Lựa chọn định dạng giờ: theo ngôn ngữ (English → 12 giờ, còn lại → 24 giờ), 24 giờ, hoặc 12 giờ.
+enum TimeFormatChoice { auto, h24, h12 }
+
+const _timeFormatKey = 'pref.timeFormat';
+
+class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
+  @override
+  TimeFormatChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_timeFormatKey);
+    } catch (_) {}
+    return TimeFormatChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? TimeFormatChoice.auto;
+  }
+
+  void set(TimeFormatChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_timeFormatKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);
+
+/// Thời lượng mặc định của sự kiện tạo nhanh (phút), dùng khi tạo nhanh không chỉ định (SCR-SET-CALENDAR).
+const calendarDurationChoices = [15, 30, 45, 60, 90, 120];
+
+const _calDurationKey = 'pref.cal.duration';
+
+class DefaultEventDurationNotifier extends Notifier<int> {
+  @override
+  int build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calDurationKey);
+    } catch (_) {}
+    return raw is int && calendarDurationChoices.contains(raw) ? raw : 60;
+  }
+
+  /// Giá trị ngoài danh sách bị bỏ qua.
+  void set(int minutes) {
+    if (!calendarDurationChoices.contains(minutes)) return;
+    state = minutes;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setInt(_calDurationKey, minutes);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
+
+const _calViewKey = 'pref.cal.view';
+
+/// Kiểu xem Lịch (SCR-SET-CALENDAR › Khi mở lịch). Tên là giá trị lưu; [route] là đường dẫn của kiểu đó.
+enum CalendarViewKind {
+  month('/calendar'),
+  week('/calendar/week'),
+  day('/calendar/day'),
+  list('/calendar/list');
+
+  const CalendarViewKind(this.route);
+  final String route;
+}
+
+/// Kiểu xem Lịch mở ra lần đầu mỗi lần vào app (mặc định Tháng). Giá trị lưu lạ thì về Tháng.
+class DefaultCalendarViewNotifier extends Notifier<CalendarViewKind> {
+  @override
+  CalendarViewKind build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calViewKey);
+    } catch (_) {}
+    return CalendarViewKind.values.where((k) => k.name == raw).firstOrNull ?? CalendarViewKind.month;
+  }
+
+  void set(CalendarViewKind kind) {
+    state = kind;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_calViewKey, kind.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultCalendarViewProvider = NotifierProvider<DefaultCalendarViewNotifier, CalendarViewKind>(DefaultCalendarViewNotifier.new);
+
+/// Lịch đã được mở trong lần chạy này chưa: kiểu mặc định chỉ áp dụng lần đầu, sau đó chuyển kiểu trong lịch tự do.
+class CalendarOpenedNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  /// true đúng một lần (lần gọi đầu).
+  bool take() {
+    if (state) return false;
+    state = true;
+    return true;
+  }
+}
+
+final calendarOpenedProvider = NotifierProvider<CalendarOpenedNotifier, bool>(CalendarOpenedNotifier.new);
+
+const _weekNumKey = 'pref.cal.weekNum';
+
+/// Hiện cột số tuần ISO ở lịch tháng (SCR-SET-CALENDAR › Hiển thị). Mặc định tắt.
+class ShowWeekNumbersNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_weekNumKey);
+    } catch (_) {}
+    return raw == true;
+  }
+
+  void set(bool v) {
+    state = v;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setBool(_weekNumKey, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);
+
+const _reduceMotionKey = 'pref.reduceMotion';
+const _boldTextKey = 'pref.boldText';
+
+/// Công tắc bool lưu cục bộ cho trợ năng (mặc định tắt). Hỏng/không đọc được thì tắt.
+class _BoolPref extends Notifier<bool> {
+  _BoolPref(this._key);
+  final String _key;
+  @override
+  bool build() {
+    try {
+      return ref.read(sharedPreferencesProvider)?.getBool(_key) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void set(bool v) {
+    state = v;
+    () async {
+      try {
+        await ref.read(sharedPreferencesProvider)?.setBool(_key, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+/// "Giảm chuyển động" trong app (SCR-SET-TEXT): cộng với cài đặt của hệ thống, bật một trong hai là tắt hoạt ảnh.
+class ReduceMotionNotifier extends _BoolPref {
+  ReduceMotionNotifier() : super(_reduceMotionKey);
+}
+
+/// "Chữ đậm" trong app: cộng với cài đặt của hệ thống.
+class BoldTextNotifier extends _BoolPref {
+  BoldTextNotifier() : super(_boldTextKey);
+}
+
+final reduceMotionProvider = NotifierProvider<ReduceMotionNotifier, bool>(ReduceMotionNotifier.new);
+final boldTextProvider = NotifierProvider<BoldTextNotifier, bool>(BoldTextNotifier.new);
+
+/// Múi giờ mặc định của người xem khi chưa chọn trong Hồ sơ.
+const defaultViewerTz = 'Asia/Ho_Chi_Minh';
+
+/// Múi giờ chọn được ở Hồ sơ (SCR-AUTH-PROFILE).
+const profileTimeZones = [defaultViewerTz, 'Asia/Tokyo', 'Asia/Singapore', 'UTC'];
+
+const _viewerTzKey = 'pref.viewerTz';
+
+/// Múi giờ người xem chọn ở Hồ sơ, lưu trên máy; `null` = chưa chọn (dùng [defaultViewerTz]). Giá trị lưu lạ bị bỏ.
+/// `viewerTzProvider` (app_state.dart) đọc từ đây nên đổi ở Hồ sơ đổi giờ hiển thị ở khắp app.
+class ProfileTzNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    final saved = ref.read(sharedPreferencesProvider)?.getString(_viewerTzKey);
+    return profileTimeZones.contains(saved) ? saved : null;
+  }
+
+  void set(String tz) {
+    if (!profileTimeZones.contains(tz)) return;
+    state = tz;
+    _save(ref.read(sharedPreferencesProvider), _viewerTzKey, tz);
+  }
+}
+
+final profileTzProvider = NotifierProvider<ProfileTzNotifier, String?>(ProfileTzNotifier.new);

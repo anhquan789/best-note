@@ -1,4 +1,5 @@
 import '../../core/models/workspace_role.dart';
+import '../errors/err_code.dart';
 import '../models/invite.dart';
 import '../repositories/workspace_repository.dart';
 
@@ -11,7 +12,7 @@ class FakeWorkspaceRepository implements WorkspaceRepository {
     await Future<void>.delayed(const Duration(milliseconds: 600));
     switch (token) {
       case 'error':
-        throw const WorkspaceException('Không tải được lời mời. Kiểm tra mạng rồi thử lại.');
+        throw WorkspaceException(ErrCode.inviteLoadFail.msg);
       case 'invalid':
         return const Invite(status: InviteStatus.notFound);
       case 'expired':
@@ -35,6 +36,6 @@ class FakeWorkspaceRepository implements WorkspaceRepository {
   @override
   Future<void> createWorkspace({required String name, required int colorIndex, required String icon}) async {
     await Future<void>.delayed(const Duration(milliseconds: 950));
-    if (name.trim() == 'lỗi mạng') throw const WorkspaceException('Không tạo được không gian. Kiểm tra mạng rồi thử lại.');
+    if (name.trim() == 'lỗi mạng') throw WorkspaceException(ErrCode.workspaceCreateFail.msg);
   }
 }

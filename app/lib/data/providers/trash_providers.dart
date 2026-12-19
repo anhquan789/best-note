@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
+import '../storage/local_files.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_trash_repository.dart';
 import 'database_providers.dart';
@@ -10,8 +12,8 @@ import '../repositories/trash_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final trashRepositoryProvider = Provider<TrashRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider));
-  return FakeTrashRepository(FakeTrashScenario.normal, ref.watch(clockProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider), removeFiles: deleteLocalFiles);
+  return FakeTrashRepository(FakeTrashScenario.normal, ref.watch(clockProvider), ref.watch(eventNotesRepositoryProvider));
 });
 
 /// Danh sách thùng rác. Khôi phục / xóa vĩnh viễn cập nhật ngay (lạc quan) và HOÀN LẠI khi repository lỗi,
@@ -33,7 +35,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
   TrashRepository get _repo => ref.read(trashRepositoryProvider);
 
   void _requireOnline() {
-    if (ref.read(offlineProvider)) throw const TrashException('Cần có mạng để xóa vĩnh viễn');
+    if (ref.read(offlineProvider)) throw TrashException(ErrCode.deleteForeverNet.msg);
   }
 
   /// Xử lý lần lượt [targets]; mục nào lỗi (và mọi mục sau nó) được trả về danh sách rồi ném lại lỗi.
@@ -48,7 +50,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
         rethrow;
       } catch (_) {
         state = AsyncData(_byNewest([..._items, ...targets.skip(i)]));
-        throw const TrashException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+        throw TrashException(ErrCode.actionFailed.msg);
       }
     }
   }
@@ -59,20 +61,19 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
 
   Future<void> purge(TrashedNote n) async {
     _requireOnline();
-    await _apply([n], _purgeAndUnlink);
+    await _apply([n], _purgeAndRefreshLinks);
   }
 
   Future<void> purgeAll() async {
     _requireOnline();
-    await _apply([..._items], _purgeAndUnlink);
+    await _apply([..._items], _purgeAndRefreshLinks);
   }
 
-  /// Xóa hẳn rồi gỡ liên kết sự kiện ⇄ ghi chú của ghi chú đó. Gỡ liên kết lỗi không làm hỏng việc xóa (liên kết mồ côi vô hại, lần sau gỡ lại).
-  Future<void> _purgeAndUnlink(String id) async {
+  /// Xóa hẳn: repository gỡ luôn liên kết sự kiện ⇄ ghi chú của ghi chú đó trong cùng giao dịch (lỗi thì cả hai cùng không xảy ra).
+  /// Sau đó chỉ nạp lại trạng thái liên kết trong bộ nhớ từ repository.
+  Future<void> _purgeAndRefreshLinks(String id) async {
     await _repo.purge(id);
-    try {
-      await ref.read(eventNotesProvider.notifier).unlinkNote(id);
-    } catch (_) {}
+    ref.invalidate(eventNotesProvider);
   }
 
   /// "Hoàn tác" sau khi khôi phục: đưa các ghi chú trở lại thùng rác, lần lượt từng ghi chú.
@@ -85,7 +86,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
       } on TrashException {
         rethrow;
       } catch (_) {
-        throw const TrashException('Không hoàn tác được. Kiểm tra mạng rồi thử lại.');
+        throw TrashException(ErrCode.undoFailed.msg);
       }
       state = AsyncData(_byNewest([..._items, n]));
     }

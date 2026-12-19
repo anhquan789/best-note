@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../models/tag.dart';
 import '../repositories/tags_repository.dart';
 
@@ -18,7 +19,7 @@ class FakeTagsRepository implements TagsRepository {
   Future<List<Tag>> load() async {
     if (scenario == FakeTagsScenario.loading) return Completer<List<Tag>>().future;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (scenario == FakeTagsScenario.error) throw const TagException('Chưa tải được thẻ. Thử lại khi có mạng.');
+    if (scenario == FakeTagsScenario.error) throw TagException(ErrCode.tagsLoadFail.msg);
     return _items ??= scenario == FakeTagsScenario.empty
         ? <Tag>[]
         : [

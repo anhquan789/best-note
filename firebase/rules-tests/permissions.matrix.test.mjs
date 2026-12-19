@@ -1,7 +1,7 @@
 // Ma trận vai trò × thao tác × bộ sưu tập, sinh từ ../permissions.json (nguồn quyền DUY NHẤT, cùng file test Dart đọc:
 // app/test/core/permissions_matrix_test.dart). Thêm hoặc đổi quyền ở một phía mà không đổi phía kia thì CI đỏ.
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, deleteDoc, doc, getDoc, getDocs, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, describe, test } from 'node:test';
@@ -11,6 +11,11 @@ const matrix = JSON.parse(readFileSync(new URL('../permissions.json', import.met
 const { roles, capabilities, collections } = matrix;
 const MEMBER_ROLES = capabilities.member;
 const OPS = ['get', 'list', 'create', 'update', 'delete'];
+
+/** Ghi chú có Rules CAS nên cần thân hợp lệ (permissions.json → noteSync.matrixBodies); mọi bộ sưu tập khác dùng {x:..}. */
+const bodies = { notes: matrix.noteSync.matrixBodies, ...matrix.docSync.matrixBodies };
+const fill = (b, uid) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v === '$ts' ? serverTimestamp() : v === '$uid' ? uid : v]));
+const bodyOf = (name, kind, uid, fallback) => (bodies[name] ? fill(bodies[name][kind], uid) : fallback);
 
 const uidOf = (role) => (role === 'anonymous' ? null : `${role}1`); // stranger1 không phải thành viên
 
@@ -30,7 +35,7 @@ beforeEach(async () => {
     await setDoc(doc(db, `workspaces/${WID}`), { name: 'Studio' });
     for (const role of MEMBER_ROLES) await setDoc(doc(db, `workspaces/${WID}/members/${role}1`), { role });
     await setDoc(doc(db, `workspaces/${WID}/notes/n1`), { title: 'Gốc' });
-    for (const spec of Object.values(collections)) await setDoc(doc(db, pathOf(spec, 'd1')), { x: 1 });
+    for (const [name, spec] of Object.entries(collections)) await setDoc(doc(db, pathOf(spec, 'd1')), bodyOf(name, 'seed', 'seed', { x: 1 }));
   });
 });
 
@@ -39,8 +44,8 @@ const dbOf = (role) => (role === 'anonymous' ? env.unauthenticatedContext().fire
 const run = {
   get: (db, spec) => getDoc(doc(db, pathOf(spec, 'd1'))),
   list: (db, spec) => getDocs(collection(db, parentOf(spec))),
-  create: (db, spec) => setDoc(doc(db, pathOf(spec, 'moi')), { x: 1 }),
-  update: (db, spec) => updateDoc(doc(db, pathOf(spec, 'd1')), { x: 2 }),
+  create: (db, spec, name, uid) => setDoc(doc(db, pathOf(spec, 'moi')), bodyOf(name, 'create', uid, { x: 1 })),
+  update: (db, spec, name, uid) => updateDoc(doc(db, pathOf(spec, 'd1')), bodyOf(name, 'update', uid, { x: 2 })),
   delete: (db, spec) => deleteDoc(doc(db, pathOf(spec, 'd1'))),
 };
 
@@ -53,7 +58,7 @@ describe('ma trận quyền (sinh từ permissions.json)', () => {
         for (const role of roles) {
           const yes = allowed.has(role);
           test(`${role} ${yes ? 'được phép' : 'bị từ chối'}`, async () => {
-            const p = run[op](dbOf(role), spec);
+            const p = run[op](dbOf(role), spec, name, uidOf(role));
             await (yes ? assertSucceeds(p) : assertFails(p));
           });
         }

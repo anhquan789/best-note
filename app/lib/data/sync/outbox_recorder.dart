@@ -14,8 +14,8 @@ class OutboxRecorder {
   /// Gọi sau mỗi lần xếp hàng (báo bộ điều phối đồng bộ có việc mới). Chạy TRƯỚC khi giao dịch cam kết nên bộ điều phối chỉ hẹn giờ, không gửi ngay.
   final void Function()? onRecorded;
 
-  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) async {
-    await db.outbox.enqueue(OutboxOp(
+  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async {
+    final op = OutboxOp(
       opId: newOpId(),
       entity: entity,
       entityId: entityId,
@@ -23,7 +23,10 @@ class OutboxRecorder {
       payload: jsonEncode(payload),
       baseRevision: baseRevision,
       createdAt: now().toUtc(),
-    ));
+      baseDoc: baseDoc == null ? null : jsonEncode(baseDoc),
+    );
+    // Các `update` liên tiếp chưa gửi gộp thành một (tiết kiệm ghi, SYNC-DESIGN §3.3); còn lại xếp hàng như thường.
+    if (!await db.outbox.coalesceUpdate(op)) await db.outbox.enqueue(op);
     onRecorded?.call();
   }
 }

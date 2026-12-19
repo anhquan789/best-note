@@ -1,5 +1,6 @@
 /// Nhà cung cấp đăng nhập (không dùng mật khẩu của app).
-enum AuthProviderKind { google, apple }
+/// [local]: phiên cục bộ của bản chưa nối đăng nhập đám mây (không phải Google/Apple).
+enum AuthProviderKind { google, apple, local, password }
 
 class AuthUser {
   const AuthUser({required this.id, required this.name, required this.email, required this.provider});
@@ -8,7 +9,7 @@ class AuthUser {
 }
 
 /// [cancelled]: người dùng đóng cửa sổ đăng nhập (không phải lỗi); [sessionExpired]: phải đăng nhập lại; [accountDeleted]: tài khoản đã bị xóa.
-enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown }
+enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled }
 
 class AuthException implements Exception {
   const AuthException(this.code, [this.message = '']);
@@ -31,4 +32,22 @@ abstract class AuthRepository {
   /// Đăng nhập lại bằng nhà cung cấp đã dùng trước đó (màn "phiên hết hạn"). Chưa từng đăng nhập → [AuthErrorCode.sessionExpired].
   Future<AuthUser> reauthenticate();
   Future<void> signOut();
+}
+
+/// Đăng nhập bằng email và mật khẩu (bản Firebase). Mật khẩu chỉ đi qua tham số, không được lưu hay ghi log.
+abstract class EmailPasswordAuth {
+  Future<AuthUser> signUpWithEmail(String email, String password);
+  Future<AuthUser> signInWithEmail(String email, String password);
+
+  /// Gửi thư đặt lại mật khẩu; email chưa đăng ký vẫn trả thành công (không lộ tài khoản).
+  Future<void> sendPasswordReset(String email);
+}
+
+/// Xác minh lại và xóa tài khoản đăng nhập (bản Firebase email/mật khẩu). Mật khẩu chỉ đi qua tham số, không được lưu hay ghi log.
+abstract class AccountAuth {
+  /// Đăng nhập lại bằng mật khẩu để xác minh trước thao tác nhạy cảm. Sai mật khẩu → [AuthErrorCode.wrongCredentials]; chưa đăng nhập → [AuthErrorCode.sessionExpired].
+  Future<void> reauthenticateWithPassword(String password);
+
+  /// Xóa vĩnh viễn tài khoản đăng nhập. Cần đã đăng nhập lại gần đây, nếu không → [AuthErrorCode.sessionExpired] (tài khoản và phiên còn nguyên).
+  Future<void> deleteAccount();
 }

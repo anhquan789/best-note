@@ -1,33 +1,87 @@
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+import 'data/providers/privacy_center_providers.dart';
 import 'package:flutter/material.dart';
+import 'core/widgets/a11y_scope.dart';
+import 'core/widgets/app_shortcuts.dart';
+import 'core/widgets/app_lock_gate.dart';
 import 'core/widgets/text_scale_scope.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/env/app_env.dart';
+import 'core/error/global_errors.dart';
 import 'core/models/workspace_role.dart';
 import 'core/router/app_router.dart';
 import 'core/state/app_state.dart';
 import 'core/state/prefs.dart';
 import 'core/theme/app_theme.dart';
+import 'l10n/app_localizations.dart';
+import 'data/errors/crash_reporter.dart';
+import 'data/errors/error_log.dart';
+import 'data/firebase/firebase_init.dart';
+import 'data/providers/analytics_providers.dart';
+import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider;
+import 'data/providers/database_providers.dart' show dataModeOverrides;
+import 'data/sync/sync_coordinator.dart' show describeSyncError;
+import 'data/providers/error_providers.dart';
+import 'data/providers/account_deletion_providers.dart' show accountDeletionResumeProvider;
+import 'data/providers/sync_providers.dart' show syncBootProvider;
+import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
+import 'data/providers/reminder_tap_providers.dart';
+import 'l10n/formats.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
 Future<void> bootstrap(AppEnv env) async {
-  WidgetsFlutterBinding.ensureInitialized();
-  // TODO(M0): Firebase.initializeApp(options theo env) sau khi chủ dự án gửi firebase_options.
-  // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
-  final prefs = await SharedPreferences.getInstance();
-  runApp(ProviderScope(
-    overrides: [
+  // Mọi thứ chạy trong một vùng bảo vệ: lỗi chưa bắt vào nhật ký cục bộ (không nội dung người dùng) thay vì làm sập app.
+  CrashReporter reporter = LocalCrashReporter(log: ErrorLog(), now: DateTime.now);
+  await runGuarded(reporter, () async {
+    WidgetsFlutterBinding.ensureInitialized();
+    // Firebase theo flavor; lỗi hoặc thiếu cấu hình (prod) thì app vẫn chạy ngoại tuyến.
+    String? firebaseInitError;
+    final firebaseReady = await initFirebase(env, onError: (e, s) {
+      reporter.record(ErrorSource.platform, e, s);
+      // Console (đầy đủ) + Trung tâm đồng bộ: nói rõ vì sao chưa có tài khoản thật thay vì thông báo chung.
+      firebaseInitError = describeSyncError(e);
+      debugPrint('[initFirebase] ${env.flavor.name}: Firebase init failed: $firebaseInitError\n$s');
+    });
+    if (!firebaseReady && firebaseInitError == null && !env.isProd) {
+      debugPrint('[initFirebase] ${env.flavor.name}: no Firebase options for this flavor');
+    }
+    // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
+    final prefs = await SharedPreferences.getInstance();
+    await initFormats();
+    final log = ErrorLog.fromJson(prefs.getString(_errorLogKey));
+    late final ProviderContainer container;
+    reporter = LocalCrashReporter(
+      log: log,
+      now: DateTime.now,
+      currentScreen: () => container.read(routerProvider).routerDelegate.currentConfiguration.uri.toString(),
+      onChanged: (l) => prefs.setString(_errorLogKey, l.toJson()),
+    );
+    installGlobalErrorHandling(reporter);
+    container = ProviderContainer(overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appEnvProvider.overrideWithValue(env),
+      firebaseReadyProvider.overrideWithValue(firebaseReady), // đăng nhập thật chỉ khi Firebase khởi tạo được (dev/staging)
+      firebaseInitErrorProvider.overrideWithValue(firebaseInitError),
+      // Dev/staging dùng dữ liệu thật (Drift + outbox + đồng bộ) kể cả ở debug; bản giả chỉ khi --dart-define=FAKE_DATA=true.
+      ...dataModeOverrides(env),
+      errorLogProvider.overrideWithValue(log),
+      crashReporterProvider.overrideWithValue(reporter),
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
-      if (kDebugMode) currentRoleProvider.overrideWith(_DebugOwner.new),
-    ],
-    child: const BestNoteApp(),
-  ));
+      bootRoleOverride(),
+    ]);
+    runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
+  });
 }
+
+/// Vai trò lúc khởi động: debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng [LocalModeRoleNotifier] (chủ sở hữu khi chạy
+/// cục bộ, ít quyền nhất khi có đăng nhập thật tới khi nối vai trò thành viên). Tách riêng để test smoke dùng đúng cách nối này.
+Override bootRoleOverride({bool debug = kDebugMode}) => debug ? currentRoleProvider.overrideWith(_DebugOwner.new) : currentRoleProvider.overrideWith(LocalModeRoleNotifier.new);
+
+const _errorLogKey = 'pref.errorLog';
 
 class _DebugOwner extends CurrentRoleNotifier {
   @override
@@ -40,17 +94,24 @@ class BestNoteApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final env = ref.watch(appEnvProvider);
+    ref.watch(remoteFlagsBootProvider); // tải cờ tính năng từ xa một lần khi mở app
+    ref.watch(authControllerProvider); // khôi phục phiên có sẵn (cục bộ) khi mở lại app
+    ref.watch(reminderAutoSyncProvider); // lịch/việc đổi → lập lại lịch nhắc của hệ điều hành
+    ref.watch(accountDeletionResumeProvider); // xóa tài khoản dở dang lần trước thì chạy tiếp (chỉ khi máy này có dấu)
+    ref.watch(syncBootProvider); // đồng bộ chỉ chạy khi đủ điều kiện (đăng nhập thật + đã đồng ý + đã bật)
+    ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
+    ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     return MaterialApp.router(
       title: env.appName,
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
       themeMode: ref.watch(themeModeProvider),
-      // Chỉ áp dụng cho widget của Flutter (lịch chọn ngày, tooltip…) và nhãn lịch; chuỗi của app chờ bước i18n (ARB).
+      // Chuỗi của app nằm trong ARB (lib/l10n); các nhóm chưa di chuyển vẫn là tiếng Việt cho tới các lát i18n sau.
       locale: ref.watch(effectiveLocaleProvider),
-      supportedLocales: [for (final c in supportedLanguageCodes) Locale(c)],
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => TextScaleScope(child: child ?? const SizedBox.shrink()),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
+      builder: (context, child) => AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: child ?? const SizedBox.shrink())))),
       routerConfig: ref.watch(routerProvider),
     );
   }

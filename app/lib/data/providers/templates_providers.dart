@@ -1,3 +1,9 @@
+import 'stored_texts_provider.dart';
+import 'dart:ui' show Locale;
+
+import '../../core/state/prefs.dart';
+import '../errors/err_code.dart';
+import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -10,7 +16,7 @@ import '../repositories/templates_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => 'Bạn', outbox: ref.watch(outboxRecorderProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).commentsMe, outbox: ref.watch(outboxRecorderProvider), texts: () => ref.read(storedTextsProvider));
   return FakeTemplatesRepository();
 });
 
@@ -20,10 +26,10 @@ const maxTemplateName = 40;
 String? validateTemplateName(String raw, List<NoteTemplate> existing, {String? exceptId}) {
   final n = raw.trim();
   final len = n.runes.length;
-  if (len == 0) return 'Hãy nhập tên mẫu';
-  if (len > maxTemplateName) return 'Tên tối đa $maxTemplateName ký tự, đang dư ${len - maxTemplateName}';
+  if (len == 0) return ErrCode.templateNameEmpty.msg;
+  if (len > maxTemplateName) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxTemplateName, len - maxTemplateName);
   final lower = n.toLowerCase();
-  if (existing.any((t) => t.id != exceptId && t.name.trim().toLowerCase() == lower)) return 'Đã có mẫu tên này';
+  if (existing.any((t) => t.id != exceptId && t.name.trim().toLowerCase() == lower)) return ErrCode.templateNameTaken.msg;
   return null;
 }
 
@@ -32,21 +38,24 @@ String? validateTemplateName(String raw, List<NoteTemplate> existing, {String? e
 class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
   @override
   Future<List<NoteTemplate>> build() async {
+    // Theo ngôn ngữ đang chọn: đổi ngôn ngữ ở Cài đặt thì tên và nội dung mẫu có sẵn đổi theo. Đọc trước khi chờ để theo dõi đúng.
+    final locale = ref.watch(effectiveLocaleProvider);
     final custom = await ref.watch(templatesRepositoryProvider).load();
     // Mẫu có sẵn là nội dung sản phẩm: luôn ở đầu danh sách, dù repository là thật hay giả.
-    return [...builtInTemplates, ...custom.where((t) => t.custom)];
+    final builtIn = builtInTemplatesFor(lookupAppLocalizations(locale));
+    return [...builtIn, ...custom.where((t) => t.custom)];
   }
 
   List<NoteTemplate> get _items => state.asData?.value ?? const [];
   TemplatesRepository get _repo => ref.read(templatesRepositoryProvider);
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const TemplateException('Bạn không có quyền sửa mẫu');
+    if (!ref.read(currentRoleProvider).canEdit) throw TemplateException(ErrCode.noPermEditTemplate.msg);
   }
 
   NoteTemplate _custom(String id) {
     final t = _items.where((x) => x.id == id).firstOrNull;
-    if (t == null || !t.custom) throw const TemplateException('Chỉ sửa được mẫu của team');
+    if (t == null || !t.custom) throw TemplateException(ErrCode.onlyTeamTemplates.msg);
     return t;
   }
 
@@ -58,7 +67,7 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
       rethrow;
     } catch (_) {
       state = AsyncData(rollback);
-      throw const TemplateException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
+      throw TemplateException(ErrCode.actionFailed.msg);
     }
   }
 

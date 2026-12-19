@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xuất ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-EXPORT">
+<meta name="scr-title" content="Xuất ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-15">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,no-permission">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.ex-wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s4)}
+.ex-page{width:132px;aspect-ratio:210/297;margin:0 auto;background:var(--surface);border-radius:var(--r-sm);box-shadow:var(--shadow-2),inset 0 0 0 1px var(--line);padding:var(--s3);display:flex;flex-direction:column;gap:6px;flex:none}
+.ex-page i{display:block;height:6px;border-radius:var(--r-grab);background:var(--surface-3)}
+.ex-page i.t{height:10px;width:60%;background:var(--ink-3)}
+.ex-sec{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.ex-card{background:var(--surface);border-radius:var(--r-xl);box-shadow:inset 0 0 0 1px var(--line);padding:0 var(--s4)}
+.ex-row{display:flex;align-items:center;gap:var(--s3);min-height:56px}
+.ex-row+.ex-row{border-top:1px solid var(--line)}
+.ex-row .txt{flex:1;min-width:0}
+.ex-prog{height:8px;border-radius:var(--r-sm);background:var(--surface-3);overflow:hidden}
+.ex-prog i{display:block;height:100%;width:0;background:var(--primary);transition:width var(--dur-3) var(--ease)}
+.ex-done{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
+.ex-ok{width:72px;height:72px;border-radius:50%;background:var(--success-soft);color:var(--success);display:flex;align-items:center;justify-content:center}
+.ex-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s2);width:100%}
+.ex-acts .btn{padding:0 var(--s2);white-space:nowrap}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button>
+    <h1 class="title" data-vi="Xuất ghi chú" data-en="Export note" data-ja="ノートを書き出す">Xuất ghi chú</h1>
+  </header>
+  <div class="content pad"><div class="ex-wrap" id="root"></div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var P=TCN.params,fmt='pdf',size='a4',cmt=true,att=true,phase='set';
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+function sw(id,on,lab){return '<span class="switch-hit"><span class="switch'+(on?' on':'')+'" data-sw="'+id+'" role="switch" aria-checked="'+on+'" tabindex="0" aria-label="'+lab+'"></span></span>'}
+function page(){return '<div class="ex-page" aria-hidden="true"><i class="t"></i><i></i><i></i><i style="width:80%"></i><i></i><i style="width:70%"></i></div>'}
+function view(){
+  var h='';
+  if(P.state==='no-permission'){
+    h='<div class="empty"><div class="art" style="background:var(--warn-soft);color:var(--warn)"><i data-icon="lock" data-c="lg"></i></div><h3>'+S('Chủ không cho xuất ghi chú này','The owner turned off export for this note','所有者がこのノートの書き出しを許可していません')+'</h3><p>'+S('Bạn vẫn xem được. Hãy nhờ Chủ sở hữu hoặc Quản trị viên bật xuất.','You can still view it. Ask the Owner or an Admin to enable export.','閲覧は可能です。所有者か管理者に書き出しの許可を依頼してください。')+'</p></div>';
+  }else if(phase==='set'){
+    var seg=function(id,items,cur){return '<div class="segmented" id="'+id+'">'+items.map(function(x){return '<button data-v="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div>'};
+    h=page()+'<div class="t-h bold tc">Họp kế hoạch quý 4</div>'+
+     '<div><div class="ex-sec" style="margin-bottom:var(--s2)">'+S('Định dạng','Format','形式')+'</div>'+seg('fm',[['pdf','PDF'],['md','Markdown'],['txt',S('Văn bản','Text','テキスト')]],fmt)+'</div>'+
+     (fmt==='pdf'?'<div><div class="ex-sec" style="margin-bottom:var(--s2)">'+S('Cỡ giấy','Paper size','用紙サイズ')+'</div>'+seg('sz',[['a4','A4'],['letter','Letter']],size)+'</div>':'')+
+     '<div class="ex-card"><div class="ex-row"><div class="txt"><div class="t1">'+S('Kèm bình luận','Include comments','コメントを含める')+'</div></div>'+sw('swC',cmt,S('Kèm bình luận','Include comments','コメントを含める'))+'</div><div class="ex-row"><div class="txt"><div class="t1">'+S('Kèm ảnh đính kèm','Include image attachments','添付画像を含める')+'</div><div class="t-xs muted">'+S('Tệp khác không được nhúng vào PDF','Other files aren’t embedded in the PDF','その他のファイルはPDFに埋め込まれません')+'</div></div>'+sw('swA',att,S('Kèm ảnh đính kèm','Include image attachments','添付画像を含める'))+'</div></div>'+
+     '<div class="t-xs muted tc">'+S('Tạo ngay trên máy, dùng được khi ngoại tuyến.','Created on your device; works offline.','端末内で作成されるためオフラインでも使えます。')+'</div>'+
+     '<button class="btn primary block" id="go" style="min-height:56px"><i data-icon="download" data-c="sm"></i><span>'+S('Tạo tệp','Create file','ファイルを作成')+'</span></button>';
+  }else if(phase==='run'){
+    h=page()+'<div class="t-h bold tc">'+S('Đang tạo tệp…','Creating file…','ファイルを作成中…')+'</div><div class="ex-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i id="pb"></i></div>';
+  }else{
+    var ext=fmt==='pdf'?'.pdf':fmt==='md'?'.md':'.txt';
+    h='<div class="ex-done"><div class="ex-ok">'+TCN.icon('check')+'</div><h2 class="t-title">'+S('Đã tạo tệp','File created','ファイルを作成しました')+'</h2><p class="soft t-sm">Hop-ke-hoach-quy-4'+ext+' · '+(fmt==='pdf'?'182 KB':'4 KB')+'</p>'+
+     '<div class="ex-acts"><button class="btn tonal" data-toast-vi="Đã lưu vào Tệp (minh họa)" data-toast-en="Saved to Files (demo)" data-toast-ja="ファイルに保存しました（デモ）"><i data-icon="folder" data-c="sm"></i><span>'+S('Tệp','Files','ファイル')+'</span></button><button class="btn tonal" data-toast-vi="Mở bảng chia sẻ của hệ điều hành (minh họa)" data-toast-en="Opened the system share sheet (demo)" data-toast-ja="共有シートを開きました（デモ）" ><i data-icon="share_ios" data-c="sm"></i><span>'+S('Chia sẻ','Share','共有')+'</span></button><button class="btn tonal" data-toast-vi="Mở hộp thoại in (minh họa)" data-toast-en="Opened the print dialog (demo)" data-toast-ja="印刷ダイアログを開きました（デモ）"><i data-icon="receipt" data-c="sm"></i><span>'+S('In','Print','印刷')+'</span></button></div>'+
+     '<button class="btn text block" id="again"><span>'+S('Xuất lại với tùy chọn khác','Export again with other options','別のオプションで再書き出し')+'</span></button></div>';
+  }
+  TCN.render('#root',h);
+}
+function run(){phase='run';view();var p=0,pb=document.getElementById('pb'),sp=P.motion==='1'?100:10;var iv=setInterval(function(){p+=sp;if(pb)pb.style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(iv);phase='done';view();TCN.goal('note-exported')}},120)}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var s=t.closest('#fm button');if(s){fmt=s.getAttribute('data-v');view();return}
+  var z=t.closest('#sz button');if(z){size=z.getAttribute('data-v');view();return}
+  if(t.closest('[data-sw="swC"]')){cmt=!cmt;view();return}
+  if(t.closest('[data-sw="swA"]')){att=!att;view();return}
+  if(t.closest('#go')){run();return}
+  if(t.closest('#again')){phase='set';view()}
+});
+window.addEventListener('tcn:params',function(){P=TCN.params;if(phase!=='run')view()});
+view();
+})();
+</script>
+</body>
+</html>

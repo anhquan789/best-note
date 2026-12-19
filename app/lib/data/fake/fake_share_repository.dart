@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../errors/err_code.dart';
 import 'dart:math';
 
 import '../../core/utils/secure_code.dart';
@@ -34,7 +35,7 @@ class FakeShareRepository implements ShareRepository {
   Future<ShareState> load(String noteId) async {
     if (scenario == FakeShareScenario.loading) return Completer<ShareState>().future;
     await _lag();
-    if (scenario == FakeShareScenario.error) throw const ShareException('Chưa tải được trạng thái chia sẻ. Thử lại khi có mạng.');
+    if (scenario == FakeShareScenario.error) throw ShareException(ErrCode.shareStateLoadFail.msg);
     if (scenario == FakeShareScenario.trash) return const ShareState(blocked: ShareBlock.trash);
     if (scenario == FakeShareScenario.noAccess) return const ShareState(blocked: ShareBlock.noAccess);
     return ShareState(member: _member[noteId], public: _public[noteId]);

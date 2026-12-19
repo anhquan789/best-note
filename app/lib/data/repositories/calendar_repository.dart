@@ -1,4 +1,5 @@
 import '../calendar/recurrence_edit.dart';
+import '../errors/err_code.dart';
 import '../models/calendar_event.dart';
 
 /// Sự kiện của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/events` qua Drift (offline-first), mở rộng RRULE.
@@ -31,7 +32,7 @@ class CalendarException implements Exception {
   const CalendarException(this.message, {this.noAccess = false}) : remote = null;
 
   /// Sự kiện đã được sửa ở nơi khác; [remote] là bản mới nhất.
-  const CalendarException.conflict(CalendarEvent this.remote) : message = 'Sự kiện đã được sửa ở nơi khác', noAccess = false;
+  CalendarException.conflict(CalendarEvent this.remote) : message = ErrCode.eventEditedElsewhere.msg, noAccess = false;
   final String message;
   final bool noAccess;
   final CalendarEvent? remote;

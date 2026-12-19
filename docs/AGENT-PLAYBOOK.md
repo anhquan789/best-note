@@ -13,11 +13,19 @@ Quy tắc git đầy đủ: `docs/GIT-FLOW.md`. Theme: `CLAUDE.md` + skill `them
 Mỗi lượt, theo thứ tự:
 1. **Sửa theo review trước.** `gh pr list --author @me --state open`; với mỗi PR có review `CHANGES_REQUESTED`/comment mới của reviewer: checkout nhánh PR, sửa đúng từng yêu cầu, chạy `flutter analyze`, `flutter test`, hai lệnh grep theme, commit, push cùng nhánh, trả lời từng comment. PR có base `main` do flow cũ → `gh pr edit <số> --base staging`.
 2. **Nếu đang có PR chức năng chờ review mà chưa có phản hồi**: vẫn được làm task mới, nhưng nhánh mới vẫn cắt từ `origin/staging` (không từ nhánh PR chờ). Tối đa 2 PR mở cùng lúc để tránh xung đột.
-3. **Nhận task mới**: ưu tiên task reviewer giao (issue/comment), nếu không có thì task kế tiếp theo lộ trình trong prompt/`docs/BACKLOG.md` (nếu có). Đặt tên nhánh theo chức năng: `git checkout -b feat/<tên-chức-năng> origin/staging`.
+3. **Nhận task mới**: ưu tiên task reviewer giao (issue/comment), nếu không có thì **task đầu tiên chưa làm ở mục 3 của `docs/BACKLOG.md`** (nguồn sự thật; không tự chọn task khác; không sửa file đó, chỉ Tech Lead sửa; ghi `Gói: WP-xx` và mã `SCR-*` trong mô tả PR). Đặt tên nhánh theo chức năng: `git checkout -b feat/<tên-chức-năng> origin/staging`.
 4. **Làm theo test trước, code sau** (GIT-FLOW mục 6), dựng UI đúng prototype `design/prototype/screens`, dùng token, không hardcode.
 5. **Tài liệu + ảnh** (bắt buộc với `feat/*`): copy `docs/features/_TEMPLATE.md` thành `docs/features/<tên>/README.md`, điền đủ; chụp ảnh sáng và tối vào `docs/features/<tên>/screenshots/` (simulator iPhone 17 Pro; nén ≤ 800 KB). Chạy `bash tool/feature_docs_guard.sh origin/staging` và `bash tool/tests/run_all.sh` trước khi push.
 6. Push và mở PR: `gh pr create --base staging --title ... --body-file` theo `.github/PULL_REQUEST_TEMPLATE.md` (tick đủ mục). Không tự merge.
 7. Báo ngắn gọn cuối lượt: đã sửa gì, PR nào, task nào đang làm.
+
+## Tệp sinh ra (dev chạy trước khi mở PR)
+Ba tệp do công cụ sinh, mỗi tệp có test chống lệch trong `tool/tests/run_all.sh`; **không sửa tay**:
+- `docs/features/README.md` (mục lục chức năng): `python3 tool/features_index.py`
+- `docs/release-notes-draft.md` (bản nháp "Có gì mới"): `python3 tool/release_notes_draft.py --head HEAD`
+- `docs/i18n/review-sheet.md` (bảng duyệt bản dịch): `python3 tool/i18n_review_sheet.py`
+
+Chạy cả ba theo đúng thứ tự bằng một lệnh: `bash tool/regen_generated.sh`. **Thứ tự đúng:** viết `docs/features/<tên>/README.md` (và ảnh) → **commit README** → `bash tool/regen_generated.sh` → commit các tệp sinh ra. Bản nháp đọc thư mục từ git nên README chưa commit không được tính; sinh sớm hơn thì CI đỏ trên merge-ref của PR (bài học #355). Sửa `app/lib/l10n/*.arb` cũng phải chạy lại. Trên repo sạch, script không tạo thay đổi nào.
 
 ## Vai REVIEWER (agent cloud)
 Mỗi lượt, theo thứ tự:

@@ -1,3 +1,5 @@
+import '../../l10n/app_localizations.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,12 +11,14 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note.dart';
+import '../../data/notes/note_actions.dart';
 import '../../data/providers/folders_providers.dart';
 import '../../data/repositories/trash_repository.dart';
 import '../../data/providers/trash_providers.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/state/haptics.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-TRASH — thùng rác giữ 30 ngày. Khôi phục: từ Người chỉnh sửa; xóa vĩnh viễn: từ Quản trị viên và cần mạng.
 /// Trạng thái: default, empty, loading, error, ngoại tuyến, chỉ xem.
@@ -34,7 +38,7 @@ class TrashPage extends ConsumerWidget {
       await op();
       return true;
     } on TrashException catch (e) {
-      if (context.mounted) _toast(context, e.message);
+      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
       return false;
     }
   }
@@ -42,12 +46,12 @@ class TrashPage extends ConsumerWidget {
   /// Thư mục gốc đã bị xóa khi [folderId] không rỗng mà không còn trong danh sách thư mục hiện tại.
   static bool folderGone(String folderId, Map<String, String> names) => folderId.isNotEmpty && !names.containsKey(folderId);
 
-  String _restoredText(List<TrashedNote> l, Map<String, String> names) {
-    if (l.length > 1) return 'Đã khôi phục ${l.length} ghi chú';
+  String _restoredText(AppLocalizations l10n, List<TrashedNote> l, Map<String, String> names) {
+    if (l.length > 1) return l10n.trashRestoredMany(l.length);
     final n = l.single;
     final gone = folderGone(n.folderId, names);
-    final where = n.folderId.isNotEmpty && !gone ? '“${names[n.folderId]}”' : 'danh sách chính';
-    return 'Đã khôi phục về $where${gone ? ' (thư mục cũ đã mất)' : ''} cùng lịch sử phiên bản';
+    final where = n.folderId.isNotEmpty && !gone ? '“${names[n.folderId]}”' : l10n.trashRestoredMain;
+    return l10n.trashRestoredOne(where, gone ? l10n.trashRestoredGone : '');
   }
 
   Future<bool> _confirm(BuildContext context, {required String title, required String text}) async {
@@ -58,15 +62,15 @@ class TrashPage extends ConsumerWidget {
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: 8),
-            Text(text, style: ts(t.ink2, 16, h: 1.5)),
-            const SizedBox(height: 20),
-            PillButton(label: 'Xóa vĩnh viễn', kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
-            const SizedBox(height: 8),
-            PillButton(label: 'Hủy', kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
+            Text(title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+            const SizedBox(height: AppTokens.s2),
+            Text(text, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            const SizedBox(height: AppTokens.s5),
+            PillButton(label: context.l10n.trashPurge, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: context.l10n.trashCancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
           ]),
         ),
       ),
@@ -80,6 +84,7 @@ class TrashPage extends ConsumerWidget {
     final trash = ref.watch(trashProvider);
     final offline = ref.watch(offlineProvider);
     final role = ref.watch(currentRoleProvider);
+    final trashActions = availableNoteActions(role, trashed: true);
     final folderNames = {for (final f in ref.watch(foldersProvider).asData?.value ?? const <Folder>[]) f.id: f.name};
     final now = ref.watch(clockProvider)();
     // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
@@ -91,7 +96,7 @@ class TrashPage extends ConsumerWidget {
       if (ok && context.mounted) {
         final haptics = ref.read(hapticsProvider);
         haptics.success();
-        _toast(context, _restoredText(l, folderNames), action: SnackBarAction(label: 'Hoàn tác', onPressed: () {
+        _toast(context, _restoredText(context.l10n, l, folderNames), action: SnackBarAction(label: context.l10n.trashUndo, onPressed: () {
           haptics.tap();
           _run(context, () => notifier.undoRestore(l));
         }));
@@ -104,7 +109,7 @@ class TrashPage extends ConsumerWidget {
         await _run(context, () => notifier.purge(n));
         return;
       }
-      final ok = await _confirm(context, title: 'Xóa vĩnh viễn “${n.title}”?', text: 'Không thể khôi phục sau khi xóa.');
+      final ok = await _confirm(context, title: context.l10n.trashPurgeTitle(n.title), text: context.l10n.trashPurgeText);
       if (ok && context.mounted) await _run(context, () => notifier.purge(n));
     }
 
@@ -113,46 +118,52 @@ class TrashPage extends ConsumerWidget {
         await _run(context, notifier.purgeAll);
         return;
       }
-      final ok = await _confirm(context, title: 'Dọn thùng rác (${items.length})?', text: 'Toàn bộ ghi chú trong thùng rác sẽ bị xóa vĩnh viễn, không thể khôi phục.');
+      final ok = await _confirm(context, title: context.l10n.trashEmptyConfirmTitle(items.length), text: context.l10n.trashEmptyConfirmText);
       if (ok && context.mounted) await _run(context, notifier.purgeAll);
     }
 
-    final Widget body = trash.when(
+    final List<Widget> body = trash.when(
       skipLoadingOnRefresh: false,
-      loading: () => const NotesSkeleton(),
-      error: (e, _) => StateBlock(
+      loading: () => const [SliverToBoxAdapter(child: NotesSkeleton())],
+      error: (e, _) => [SliverToBoxAdapter(child: StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa tải được thùng rác',
-        text: e is TrashException ? e.message : 'Thử lại khi có mạng.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(trashProvider))],
-      ),
+        title: context.l10n.trashErrorTitle,
+        text: e is TrashException ? context.l10n.errMsg(e.message) : context.l10n.trashErrorText,
+        actions: [PillButton(label: context.l10n.trashRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(trashProvider))],
+      ))],
       data: (all) {
         final list = all.where((n) => !n.isExpired(now)).toList();
         if (list.isEmpty) {
-          return StateBlock(
+          return [SliverToBoxAdapter(child: StateBlock(
             art: const ToneArt(icon: 'trash', tone: NoteTone.neutral),
-            title: 'Thùng rác trống',
-            text: 'Ghi chú bạn xóa sẽ nằm ở đây 30 ngày trước khi mất hẳn.',
-            actions: [PillButton(label: 'Về danh sách ghi chú', kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes'))],
-          );
+            title: context.l10n.trashEmptyTitle,
+            text: context.l10n.trashEmptyText,
+            actions: [PillButton(label: context.l10n.trashEmptyAction, kind: BtnKind.tonal, expand: false, onTap: () => context.canPop() ? context.pop() : context.go('/notes'))],
+          ))];
         }
-        return Column(children: [
-          for (final n in list)
-            _TrashCard(
-              note: n,
-              folderName: folderNames[n.folderId] ?? '',
-              folderGone: folderGone(n.folderId, folderNames),
-              now: now,
-              canRestore: role.canEdit,
-              canPurge: role.canAdmin,
-              offline: offline,
-              onRestore: () => restore([n]),
-              onPurge: () => purge(n),
-            ),
+        return [
+          SliverList.builder(
+            itemCount: list.length,
+            itemBuilder: (context, i) {
+              final n = list[i];
+              return _TrashCard(
+                note: n,
+                folderName: folderNames[n.folderId] ?? '',
+                folderGone: folderGone(n.folderId, folderNames),
+                now: now,
+                canRestore: trashActions.contains(NoteAction.restore),
+                canPurge: trashActions.contains(NoteAction.purge),
+                offline: offline,
+                onRestore: () => restore([n]),
+                onPurge: () => purge(n),
+              );
+            },
+          ),
           if (role.canAdmin)
-            Semantics(
+            SliverToBoxAdapter(
+              child: Semantics(
               button: true,
-              label: 'Dọn thùng rác',
+              label: context.l10n.trashEmptyAll,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: purgeAll,
@@ -161,14 +172,14 @@ class TrashPage extends ConsumerWidget {
                   child: Center(
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       AppIcon.sm('trash', color: t.danger),
-                      const SizedBox(width: 8),
-                      Text('Dọn thùng rác (${list.length})', style: ts(offline ? t.ink3 : t.danger, 16, w: FontWeight.w700)),
+                      const SizedBox(width: AppTokens.s2),
+                      Text(context.l10n.trashEmptyAllCount(list.length), style: ts(offline ? t.ink3 : t.danger, AppTokens.tBody, w: FontWeight.w700)),
                     ]),
                   ),
                 ),
               ),
-            ),
-        ]);
+            )),
+        ];
       },
     );
 
@@ -178,44 +189,46 @@ class TrashPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.trashBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Thùng rác', style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.trashTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
               if (items.isNotEmpty && role.canEdit)
                 Semantics(
                   button: true,
-                  label: 'Khôi phục tất cả',
+                  label: context.l10n.trashRestoreAll,
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: () => restore(items),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch),
-                      child: Center(child: Text('Khôi phục tất cả', style: ts(t.primary, 14, w: FontWeight.w700))),
+                      child: Center(child: Text(context.l10n.trashRestoreAll, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))),
                     ),
                   ),
                 ),
             ]),
           ),
-          if (offline) _Banner(icon: 'cloud_off', text: 'Ngoại tuyến — khôi phục được; xóa vĩnh viễn cần mạng', tone: NoteTone.warn),
+          if (offline) _Banner(icon: 'cloud_off', text: context.l10n.trashOffline, tone: NoteTone.warn),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: 32),
-              child: Column(children: [
-                _Banner(icon: 'trash', text: 'Ghi chú ở đây được giữ 30 ngày rồi tự xóa hẳn.', tone: NoteTone.info),
-                if (!role.canEdit) _Banner(icon: 'info', text: 'Bạn chỉ có quyền xem: đọc được nhưng không khôi phục hay xóa.', tone: NoteTone.neutral),
-                const SizedBox(height: 8),
-                body,
-              ]),
-            ),
+            child: CustomScrollView(slivers: [
+              SliverToBoxAdapter(
+                child: Column(children: [
+                  _Banner(icon: 'trash', text: context.l10n.trashRetention, tone: NoteTone.info),
+                  if (!role.canEdit) _Banner(icon: 'info', text: context.l10n.trashViewOnly, tone: NoteTone.neutral),
+                  const SizedBox(height: AppTokens.s2),
+                ]),
+              ),
+              ...body,
+              const SliverToBoxAdapter(child: SizedBox(height: AppTokens.s8)),
+            ]),
           ),
         ]),
       ),
@@ -237,13 +250,13 @@ class _Banner extends StatelessWidget {
       _ => (t.infoSoft, t.info),
     };
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),
+      padding: const EdgeInsets.all(AppTokens.s3),
       decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         AppIcon.sm(icon, color: fg),
-        const SizedBox(width: 8),
-        Expanded(child: Text(text, style: ts(fg, 14, w: FontWeight.w600, h: 1.4))),
+        const SizedBox(width: AppTokens.s2),
+        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -264,42 +277,42 @@ class _TrashCard extends StatelessWidget {
     final l = note.daysLeft(now);
     final urgent = l <= 1, soon = l <= 7;
     final ringColor = urgent ? t.danger : (soon ? t.warn : t.primary);
-    final remain = urgent ? 'Hết hạn ngày mai' : 'Còn $l ngày';
+    final remain = urgent ? context.l10n.trashExpiresTomorrow : context.l10n.trashDaysLeft(l);
     final metaColor = urgent ? t.danger : (soon ? t.warn : t.ink3);
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, 0),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
       child: Column(children: [
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.s4),
           child: Row(children: [
             SizedBox(
-              width: 48,
-              height: 48,
+              width: AppTokens.touch,
+              height: AppTokens.touch,
               child: Stack(alignment: Alignment.center, children: [
                 CircularProgressIndicator(value: (l / TrashedNote.retentionDays).clamp(0, 1), strokeWidth: 4, color: ringColor, backgroundColor: t.surface3),
-                Text('$l', style: ts(t.ink, 14, w: FontWeight.w800, h: 1)),
+                Text('$l', style: ts(t.ink, AppTokens.tSm, w: FontWeight.w800, h: 1)),
               ]),
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, 16, w: FontWeight.w700)),
-                const SizedBox(height: 2),
-                Text('${note.deletedBy} đã xóa · ${note.daysAgo(now) == 0 ? 'hôm nay' : '${note.daysAgo(now)} ngày trước'}', style: ts(t.ink3, 12)),
-                Text('$remain${folderGone ? ' · Thư mục cũ (đã xóa)' : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, 12, w: soon ? FontWeight.w700 : FontWeight.w400)),
+                Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                const SizedBox(height: AppTokens.sHalf),
+                Text(context.l10n.trashDeletedBy(note.deletedBy, note.daysAgo(now) == 0 ? context.l10n.trashToday : context.l10n.trashDaysAgo(note.daysAgo(now))), style: ts(t.ink3, AppTokens.tXs)),
+                Text('$remain${folderGone ? context.l10n.trashFolderGone : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, AppTokens.tXs, w: soon ? FontWeight.w700 : FontWeight.w400)),
               ]),
             ),
           ]),
         ),
         if (canRestore || canPurge)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s4),
             child: SizedBox(
               width: double.infinity,
               child: Wrap(spacing: 8, runSpacing: 8, children: [
-              if (canRestore) PillButton(label: 'Khôi phục', kind: BtnKind.tonal, leading: 'undo', expand: false, small: true, height: AppTokens.touch, onTap: onRestore),
-              if (canPurge) Opacity(opacity: offline ? .55 : 1, child: PillButton(label: 'Xóa vĩnh viễn', kind: BtnKind.dangerSoft, leading: 'trash', expand: false, small: true, height: AppTokens.touch, onTap: onPurge)),
+              if (canRestore) PillButton(label: context.l10n.trashRestore, kind: BtnKind.tonal, leading: 'undo', expand: false, small: true, height: AppTokens.touch, onTap: onRestore),
+              if (canPurge) Opacity(opacity: offline ? .55 : 1, child: PillButton(label: context.l10n.trashPurge, kind: BtnKind.dangerSoft, leading: 'trash', expand: false, small: true, height: AppTokens.touch, onTap: onPurge)),
             ]),
             ),
           ),

@@ -20,7 +20,7 @@ class NoteHit {
 class _Entry {
   _Entry(this.record, this.tagText)
       : title = foldText(record.doc.title),
-        body = record.doc.blocks.map((b) => b.text).join('\n') {
+        body = record.doc.blocks.map((b) => b.plainText).join('\n') {
     foldedBody = foldText(body);
   }
   final NoteRecord record;

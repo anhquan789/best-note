@@ -1,0 +1,90 @@
+import '../firebase/doc_store.dart';
+
+/// Kho tài liệu trong bộ nhớ, cùng hợp đồng với bản Emulator (test chung ở `test/data/firebase/doc_store_contract.dart`).
+class InMemoryDocStore implements DocStore {
+  InMemoryDocStore({DateTime Function()? now}) : _now = now ?? (() => DateTime.now().toUtc());
+  final DateTime Function() _now;
+  final _docs = <String, Map<String, Object?>>{};
+
+  Object? _copy(Object? v) {
+    if (v is List) return [for (final e in v) _copy(e)];
+    if (v is Map) return {for (final e in v.entries) '${e.key}': _copy(e.value)};
+    return v;
+  }
+
+  @override
+  Future<Map<String, Object?>?> get(String path) async {
+    final d = _docs[path];
+    return d == null ? null : _copy(d)! as Map<String, Object?>;
+  }
+
+  @override
+  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async => [
+        for (final e in _docs.entries)
+          if (_parent(e.key) == collectionPath && e.value.containsKey(field) && e.value[field] == isEqualTo) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+      ];
+
+  @override
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    final all = <DocSnap>[
+      for (final e in _docs.entries)
+        if (_parent(e.key) == collectionPath && e.value['updatedAt'] is DateTime) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+    ]..sort((a, b) {
+        final c = (a.data['updatedAt']! as DateTime).compareTo(b.data['updatedAt']! as DateTime);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
+    Iterable<DocSnap> rest = all;
+    if (after != null) {
+      rest = all.where((d) {
+        final c = (d.data['updatedAt']! as DateTime).compareTo(after.updatedAt);
+        return c > 0 || (c == 0 && d.id.compareTo(after.docId) > 0);
+      });
+    }
+    return rest.take(limit).toList();
+  }
+
+  @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async => [
+        for (final e in _docs.entries)
+          if (_parent(e.key) == collectionPath) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+      ].take(limit).toList();
+
+  String _parent(String path) => path.substring(0, path.lastIndexOf('/'));
+
+  @override
+  Future<void> commit(List<DocWrite> writes) async {
+    final stamp = _now();
+    for (final w in writes) {
+      if (w.isDelete) {
+        _docs.remove(w.path);
+        continue;
+      }
+      final data = <String, Object?>{for (final e in w.data.entries) e.key: e.value is ServerTimestamp ? stamp : _copy(e.value)};
+      if (w.merge) {
+        _docs[w.path] = {...?_docs[w.path], ...data};
+      } else {
+        _docs[w.path] = data;
+      }
+    }
+  }
+
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
+    final txn = _MemTxn(this);
+    final out = await body(txn);
+    await commit(txn.writes);
+    return out;
+  }
+}
+
+class _MemTxn implements DocTxn {
+  _MemTxn(this._store);
+  final InMemoryDocStore _store;
+  final writes = <DocWrite>[];
+
+  @override
+  Future<Map<String, Object?>?> get(String path) => _store.get(path);
+
+  @override
+  void set(String path, Map<String, Object?> data, {bool merge = true}) => writes.add(DocWrite.set(path, data, merge: merge));
+}

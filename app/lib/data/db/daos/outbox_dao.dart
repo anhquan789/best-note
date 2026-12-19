@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../app_database.dart';
@@ -10,6 +12,57 @@ class OutboxDao {
 
   $OutboxRowsTable get _t => _db.outboxRows;
 
+  /// Mã các thao tác đang được bộ đồng bộ gửi (hoặc nằm trong lượt đang gửi): KHÔNG được gộp thêm vào, nếu không bản đang bay bị đổi
+  /// giữa chừng rồi bị xóa khi gửi xong và mất lần sửa mới.
+  final _inFlight = <String>{};
+  void beginPush(Iterable<String> opIds) => _inFlight.addAll(opIds);
+  void endPush(Iterable<String> opIds) => _inFlight.removeAll(opIds);
+
+  /// Gộp một thao tác `update` MỚI vào thao tác CUỐI CÙNG của hàng đợi nếu nó cùng thực thể + id, còn chờ (chưa xung đột/bị từ chối),
+  /// chưa gửi, là `update` hoặc `create` (SYNC-DESIGN §3.3). Giữ mã, `baseRevision`, `baseDoc`, `seq` của thao tác cũ; payload gộp theo trường
+  /// (trường mới ghi đè, kể cả null). Không gộp qua thao tác khác xen giữa (đổi thứ tự thao tác), không gộp `delete`, không gộp payload không phải JSON đối tượng.
+  /// Trả true nếu đã gộp (khi đó KHÔNG xếp thao tác mới).
+  Future<bool> coalesceUpdate(OutboxOp op) async {
+    if (op.kind != OutboxKind.update) return false;
+    final last = await (_db.select(_t)
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (last == null || last.entity != op.entity || last.entityId != op.entityId) return false;
+    if (last.status != OutboxStatus.pending.index || _inFlight.contains(last.opId)) return false;
+    if (last.kind != OutboxKind.update.index && last.kind != OutboxKind.create.index) return false;
+    final merged = _mergePayload(last.payload, op.payload);
+    if (merged == null) return false;
+    await (_db.update(_t)..where((r) => r.opId.equals(last.opId))).write(OutboxRowsCompanion(payload: Value(merged)));
+    return true;
+  }
+
+  /// Khóa dành riêng trong payload ĐÃ LƯU để nhớ số lần sửa đã gộp (không cần đổi lược đồ DB). [_toOp] tách nó ra khỏi payload.
+  static const _bumpsKey = '_bumps';
+
+  static String? _mergePayload(String older, String newer) {
+    try {
+      final a = jsonDecode(older), b = jsonDecode(newer);
+      if (a is Map<String, Object?> && b is Map<String, Object?>) {
+        final bumps = ((a[_bumpsKey] as int?) ?? 1) + 1;
+        return jsonEncode({...a, ...b, _bumpsKey: bumps});
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  /// Tách số lần gộp khỏi payload đã lưu: (payload sạch, bumps).
+  static (String, int) _splitBumps(String stored) {
+    try {
+      final m = jsonDecode(stored);
+      if (m is Map<String, Object?> && m[_bumpsKey] is int) {
+        final bumps = m[_bumpsKey]! as int;
+        return (jsonEncode({...m}..remove(_bumpsKey)), bumps);
+      }
+    } catch (_) {}
+    return (stored, 1);
+  }
+
   /// Xếp hàng; cùng [OutboxOp.opId] đã có thì KHÔNG ghi đè và trả về số thứ tự cũ (idempotent). Trả về `seq`.
   Future<int> enqueue(OutboxOp op) async {
     await _db.into(_t).insert(
@@ -21,6 +74,7 @@ class OutboxDao {
             payload: op.payload,
             baseRevision: op.baseRevision,
             createdAt: op.createdAt.toUtc(),
+            baseDoc: Value(op.baseDoc),
           ),
           mode: InsertMode.insertOrIgnore,
         );
@@ -82,6 +136,19 @@ class OutboxDao {
   /// Hủy mọi thao tác chờ (kể cả xung đột/bị từ chối) của một bản ghi, ví dụ khi bản ghi mới tạo bị bỏ trước khi kịp gửi. Trả về số thao tác đã hủy.
   Future<int> removeForEntity(String entity, String entityId) => (_db.delete(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId))).go();
 
+  /// Bản gốc của lần sửa chưa đồng bộ ĐẦU TIÊN của bản ghi (thao tác chờ hoặc xung đột có bản gốc, sớm nhất); null nếu chưa có thao tác nào mang bản gốc.
+  Future<String?> pendingBaseDoc(String entity, String entityId) async {
+    final q = _db.select(_t)
+      ..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.baseDoc.isNotNull() & r.status.isIn([OutboxStatus.pending.index, OutboxStatus.conflict.index]))
+      ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+      ..limit(1);
+    return (await q.getSingleOrNull())?.baseDoc;
+  }
+
+  /// Bản ghi còn BẤT KỲ thao tác nào trong hàng đợi (chờ, xung đột hay bị từ chối): bản cục bộ chưa được máy chủ chấp nhận nên kéo về không được ghi đè.
+  Future<bool> hasOps(String entity, String entityId) async =>
+      (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId))..limit(1)).get()).isNotEmpty;
+
   /// Còn thao tác `create` CHƯA gửi của bản ghi: máy chủ chưa biết bản ghi này nên bỏ nó chỉ cần hủy hàng đợi, không cần gửi xóa.
   Future<bool> hasUnsentCreate(String entity, String entityId) async =>
       (await (_db.select(_t)..where((r) => r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get()).isNotEmpty;
@@ -102,13 +169,19 @@ class OutboxDao {
     return OutboxCounts(pending: of(OutboxStatus.pending), conflict: of(OutboxStatus.conflict), rejected: of(OutboxStatus.rejected));
   }
 
-  OutboxOp _toOp(OutboxRow r) => OutboxOp(
+  OutboxOp _toOp(OutboxRow r) {
+    final (payload, bumps) = _splitBumps(r.payload);
+    return _build(r, payload, bumps);
+  }
+
+  OutboxOp _build(OutboxRow r, String payload, int bumps) => OutboxOp(
+        bumps: bumps,
         seq: r.seq,
         opId: r.opId,
         entity: r.entity,
         entityId: r.entityId,
         kind: OutboxKind.values[r.kind],
-        payload: r.payload,
+        payload: payload,
         baseRevision: r.baseRevision,
         createdAt: r.createdAt.toUtc(),
         status: OutboxStatus.values[r.status],
@@ -116,5 +189,6 @@ class OutboxDao {
         nextAttemptAt: r.nextAttemptAt?.toUtc(),
         lastError: r.lastError,
         remote: r.remote,
+        baseDoc: r.baseDoc,
       );
 }

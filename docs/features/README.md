@@ -1,0 +1,196 @@
+# Mục lục tài liệu chức năng
+
+> Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
+> Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
+
+Tổng: 187 thư mục chức năng.
+
+| Thư mục | Tiêu đề | Gói | Màn |
+|---|---|---|---|
+| [a11y-reading-order](a11y-reading-order/README.md) | Q75: thứ tự đọc của trình đọc màn hình ở 8 màn chính | WP-19 |  |
+| [a11y-reading-order-new-screens](a11y-reading-order-new-screens/README.md) | Q93: thứ tự đọc của trình đọc màn hình cho các màn đổi ở Q76–Q90 | WP-19 |  |
+| [a11y-semantics](a11y-semantics/README.md) | Trợ năng: kiểm toán Semantics, công tắc giảm chuyển động và chữ đậm |  |  |
+| [account-delete-client](account-delete-client/README.md) | Xóa tài khoản ở máy khách (gói Spark, không Functions) |  |  |
+| [account-page](account-page/README.md) | Tài khoản và đăng nhập |  |  |
+| [analytics-allowlist-guard](analytics-allowlist-guard/README.md) | Q98: test quét mã giữ cho đo lường không bị lạm dụng | WP-15 |  |
+| [analytics-events](analytics-events/README.md) | Q95: ghi các sự kiện đo lường ở đúng thao tác | WP-15 |  |
+| [analytics-gate](analytics-gate/README.md) | Q92: cổng đo lường `AnalyticsSink` | WP-15 | `SCR-PRIV-CONSENT` |
+| [app-icon](app-icon/README.md) | Icon ứng dụng BestMemo |  |  |
+| [app-lock](app-lock/README.md) | Khóa ứng dụng |  |  |
+| [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
+| [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
+| [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
+| [calendar-default-view](calendar-default-view/README.md) | Kiểu xem mặc định của Lịch | WP-19 |  |
+| [calendar-editor-shortcuts](calendar-editor-shortcuts/README.md) | Q89: phím tắt màn Lịch (và phần soạn thảo) | WP-15/WP-08/WP-02 | `SCR-SET-SHORTCUTS`, `SCR-CAL-MONTH` |
+| [calendar-meeting-marks](calendar-meeting-marks/README.md) | Họp và ghi chú: dấu ghi chú trên lịch và bộ lọc | WP-10 | `SCR-MEET-MARKS` |
+| [calendar-settings](calendar-settings/README.md) | Cài đặt lịch (thời lượng mặc định) |  |  |
+| [calendar-time-color-delete](calendar-time-color-delete/README.md) | Lịch: chọn giờ 15 phút, chọn màu, xóa theo phạm vi, lịch khi ngoại tuyến | WP-08 | `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE` |
+| [calendar-tz-dst-wiring](calendar-tz-dst-wiring/README.md) | Đổi múi giờ giữ đúng thời điểm và đẩy giờ khỏi khoảng nhảy giờ mùa hè | WP-08 | `SCR-CAL-TZ`, `SCR-CAL-TIME` |
+| [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
+| [comments-filters-counts](comments-filters-counts/README.md) | Danh sách bình luận: số đếm, bộ lọc và thẻ luồng đầy đủ hơn | WP-19 | `SCR-CMT-LIST` |
+| [comments-ui](comments-ui/README.md) | Bình luận neo đoạn (lát 1) | WP-07 | `SCR-CMT-LIST`, `SCR-CMT-NEW`, `SCR-CMT-THREAD`, `SCR-CMT-ORPHAN` |
+| [container-size-burndown-1](container-size-burndown-1/README.md) | Giảm `Container(width/height)` số cứng, đợt 1 | WP-19 |  |
+| [container-size-burndown-2](container-size-burndown-2/README.md) | Giảm `Container(width/height)` số cứng, đợt 2 | WP-19 |  |
+| [container-size-burndown-3](container-size-burndown-3/README.md) | Dọn Container(width/height) cứng: đợt 3 (Q117) |  |  |
+| [core-widgets-spacing-burndown](core-widgets-spacing-burndown/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` (đợt 1) | WP-19 |  |
+| [core-widgets-spacing-burndown-2](core-widgets-spacing-burndown-2/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` (đợt 2) | WP-19 |  |
+| [core-widgets-spacing-burndown-3](core-widgets-spacing-burndown-3/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` và `app_shell` (đợt 3, xong Q110) | WP-19 |  |
+| [day-done-sync](day-done-sync/README.md) | Hoàn thành công việc ở Lịch và Ghi chú |  |  |
+| [db-per-user](db-per-user/README.md) | DB cục bộ tách theo người dùng |  |  |
+| [dead-code-allow-guard](dead-code-allow-guard/README.md) | Q100: bảo vệ danh sách ngoại lệ mã chết | WP-19 |  |
+| [dead-code-sweep](dead-code-sweep/README.md) | Q69: quét mã chết trong app/lib | WP-19 |  |
+| [dead-code-test-only-pair](dead-code-test-only-pair/README.md) | Xử lý hai mục "test_only" của dead_code_scan | WP-19 |  |
+| [edit-ime-offline](edit-ime-offline/README.md) | Gõ tiếng Việt/Nhật (IME) và sửa ngoại tuyến rồi gộp |  |  |
+| [edit-presence](edit-presence/README.md) | Ai đang xem ghi chú (hiện diện) |  |  |
+| [editor-comment-underline](editor-comment-underline/README.md) | Trình soạn thảo: đoạn có bình luận được tô nhạt, nút bình luận ở tiêu đề | WP-19 | `SCR-NOTE-EDIT` |
+| [editor-header-compact](editor-header-compact/README.md) | Đầu màn soạn ghi chú gọn: 3 nút nhanh và menu "Thêm" | WP-19 | `SCR-EDIT-NOTE` |
+| [editor-inline-format](editor-inline-format/README.md) | Định dạng chữ trong dòng: in đậm, nghiêng, gạch chân | WP-19 | `SCR-EDIT-NOTE` |
+| [editor-open-last](editor-open-last/README.md) | Q90: mở lại ghi chú đang sửa dở khi mở app | WP-15/WP-02 | `SCR-SET-NOTES` |
+| [editor-reads-notes-prefs](editor-reads-notes-prefs/README.md) | Q88: trình soạn thảo đọc cài đặt Ghi chú | WP-15/WP-02 | `SCR-SET-NOTES`, `SCR-EDITOR` |
+| [event-meeting-mode](event-meeting-mode/README.md) | Chế độ họp và Chữ thành sự kiện |  |  |
+| [event-note-series](event-note-series/README.md) | Chuỗi họp, so với lần trước, ghi chú của sự kiện đã xóa (lát 2) | WP-09 | `SCR-EVN-SERIES`, `SCR-EVN-PREVIOUS`, `SCR-EVN-DELETED`, `SCR-MEET-SERIES` |
+| [event-note-sheet](event-note-sheet/README.md) | Ghi chú gắn với sự kiện (lát 1) | WP-09 | `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-OFFLINE` |
+| [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
+| [export-file-sink](export-file-sink/README.md) | Xuất ghi chú ra tệp thật ở bản release |  |  |
+| [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
+| [firebase-emulator-rules](firebase-emulator-rules/README.md) | Nền Firebase: .firebaserc đúng project và chạy test Rules bằng Emulator |  |  |
+| [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
+| [font-size-ts-helper](font-size-ts-helper/README.md) | Q59: cỡ chữ cứng trong `ts(màu, cỡ)` thành token (WP-19 lát 7) |  |  |
+| [gcal-readonly](gcal-readonly/README.md) | Lịch Google chỉ đọc (WP-17) |  |  |
+| [global-error-handling](global-error-handling/README.md) | Q72: bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra" | WP-19 |  |
+| [golden-multilang-key-screens](golden-multilang-key-screens/README.md) | Q70: golden 8 màn chính ở vi/en/ja | WP-18/WP-19 |  |
+| [golden-new-screens](golden-new-screens/README.md) | Q91: golden cho các màn đổi giao diện ở Q76–Q89 | WP-19 |  |
+| [help-faq](help-faq/README.md) | Trợ giúp (câu hỏi thường gặp) |  |  |
+| [i18n-calendar](i18n-calendar/README.md) | Đa ngôn ngữ cho nhóm Lịch (Q48, phần 2/2) |  |  |
+| [i18n-data-layer-1](i18n-data-layer-1/README.md) | Q61 lát 1: nhật ký cài đặt theo ngôn ngữ (chữ ở tầng `data/`) |  |  |
+| [i18n-data-layer-2](i18n-data-layer-2/README.md) | Q61 lát 2: mẫu ghi chú có sẵn theo ngôn ngữ |  |  |
+| [i18n-data-layer-3](i18n-data-layer-3/README.md) | Q61 lát 3: mã lỗi có kiểu (`ErrCode`) thay cho tra bảng theo chữ |  |  |
+| [i18n-data-layer-4](i18n-data-layer-4/README.md) | Q61 lát 4: nhãn vai trò, "Khóa lại sau" và xung đột vai trò chuyển sang ARB |  |  |
+| [i18n-data-layer-5](i18n-data-layer-5/README.md) | Q61 lát 5: lời nhắc kiểm tên và quy tắc không gian chuyển sang ErrCode + ARB |  |  |
+| [i18n-data-layer-6](i18n-data-layer-6/README.md) | Q61 lát 6: nhãn thời gian ghi chú là giá trị có kiểu (`NoteTime`) |  |  |
+| [i18n-data-layer-7](i18n-data-layer-7/README.md) | Q61 lát 7: lời nhắc kiểm tên thẻ/thư mục/mẫu và "còn N ngày" theo ngôn ngữ |  |  |
+| [i18n-data-layer-8](i18n-data-layer-8/README.md) | Q61 lát 8: lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền |  |  |
+| [i18n-data-layer-9](i18n-data-layer-9/README.md) | Q61 lát 9 (kết): quét chuỗi cứng `lib/data/**` và `lib/core/**`, sửa các chỗ rò còn lại |  |  |
+| [i18n-foundation](i18n-foundation/README.md) | Nền tảng đa ngôn ngữ (vi/en/ja) |  |  |
+| [i18n-hardcode-pr-gate](i18n-hardcode-pr-gate/README.md) | Rà chỗ hở của bộ quét chuỗi cứng và thêm quét còn thiếu | WP-18 |  |
+| [i18n-ja-all-routes](i18n-ja-all-routes/README.md) | Q57: duyệt mọi route ở ja/en, chữ 200%, sáng/tối |  |  |
+| [i18n-notes-calendar](i18n-notes-calendar/README.md) | Đa ngôn ngữ cho nhóm Ghi chú (Q48, phần 1/2) |  |  |
+| [i18n-rest](i18n-rest/README.md) | Đa ngôn ngữ phần còn lại, đợt 1: quản trị không gian, thành viên, sheet giao việc (Q56) |  |  |
+| [i18n-rest-auth](i18n-rest-auth/README.md) | Đa ngôn ngữ phần còn lại, đợt 6: Xác thực (Q56) |  |  |
+| [i18n-rest-collab](i18n-rest-collab/README.md) | Đa ngôn ngữ phần còn lại, đợt 5: Bình luận, Tệp đính kèm, Ảnh (Q56) |  |  |
+| [i18n-rest-core](i18n-rest-core/README.md) | Đa ngôn ngữ phần còn lại, đợt 11: nhãn vai trò, ma trận quyền, thanh điều hướng dưới (Q56) |  |  |
+| [i18n-rest-data-1](i18n-rest-data-1/README.md) | Đa ngôn ngữ phần còn lại, đợt 12: thông báo lỗi của tầng dữ liệu (Q56) |  |  |
+| [i18n-rest-editor-1](i18n-rest-editor-1/README.md) | Đa ngôn ngữ phần còn lại, đợt 9: Trình soạn thảo, phần 1 (Q56) |  |  |
+| [i18n-rest-editor-2](i18n-rest-editor-2/README.md) | Đa ngôn ngữ phần còn lại, đợt 10: Trình soạn thảo, phần 2 (Q56) |  |  |
+| [i18n-rest-final](i18n-rest-final/README.md) | Đa ngôn ngữ phần còn lại, đợt 13: nghiệm thu quét toàn bộ giao diện (Q56) |  |  |
+| [i18n-rest-flows](i18n-rest-flows/README.md) | Đa ngôn ngữ phần còn lại, đợt 3: hủy diệt không gian, kết nối, luồng thông báo, các lần họp (Q56) |  |  |
+| [i18n-rest-gcal-workspace](i18n-rest-gcal-workspace/README.md) | Đa ngôn ngữ phần còn lại, đợt 8: Lịch Google và Không gian làm việc (Q56) |  |  |
+| [i18n-rest-library](i18n-rest-library/README.md) | Đa ngôn ngữ phần còn lại, đợt 2: Tìm kiếm, Thùng rác, Thẻ, Thư mục (Q56) |  |  |
+| [i18n-rest-privacy](i18n-rest-privacy/README.md) | Đa ngôn ngữ phần còn lại, đợt 4: Quyền riêng tư, khóa ứng dụng, tính năng tạm tắt, đăng xuất (Q56) |  |  |
+| [i18n-rest-sync](i18n-rest-sync/README.md) | Đa ngôn ngữ phần còn lại, đợt 7: Đồng bộ (Q56) |  |  |
+| [i18n-settings](i18n-settings/README.md) | Đa ngôn ngữ cho Cài đặt, đợt 1 (Q49, phần 2a) |  |  |
+| [i18n-settings-final](i18n-settings-final/README.md) | Đa ngôn ngữ cho Cài đặt, đợt cuối (Q49, hoàn tất) |  |  |
+| [i18n-settings-rest](i18n-settings-rest/README.md) | Đa ngôn ngữ cho Cài đặt, đợt 2a: danh mục và ba màn (Q49, phần 2b) |  |  |
+| [i18n-settings-share](i18n-settings-share/README.md) | Đa ngôn ngữ cho Gói, Thông báo và Chia sẻ (Q49, lát 1/2) |  |  |
+| [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
+| [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
+| [local-reminders](local-reminders/README.md) | Nhắc hẹn cục bộ thật (thông báo của hệ điều hành) |  |  |
+| [locale-format-audit](locale-format-audit/README.md) | Q64: định dạng ngày, giờ, số, dung lượng theo intl và ngôn ngữ ứng dụng | WP-18 |  |
+| [login-local-mode-honest](login-local-mode-honest/README.md) | Đăng nhập trung thực khi chưa có đăng nhập đám mây |  |  |
+| [meeting-find-todo](meeting-find-todo/README.md) | Tìm trong ghi chú họp + Việc từ cuộc họp |  |  |
+| [month-cell-more-allday](month-cell-more-allday/README.md) | Ô ngày lịch tháng: nền theo số sự kiện, dấu cả ngày, nhãn đọc được | WP-19 | `SCR-CAL-MONTH` |
+| [month-day-row-spacing](month-day-row-spacing/README.md) | Lịch tháng: dòng ngày ở bảng dưới có khoảng thở giữa "Mở ngày" và "+ Thêm" | WP-19 | `SCR-CAL-MONTH` |
+| [month-grid-200-scale](month-grid-200-scale/README.md) | Lưới tháng ở cỡ chữ 200% |  |  |
+| [month-hint-arrows](month-hint-arrows/README.md) | Lịch tháng: mũi tên đổi tháng nhỏ ở dòng gợi ý | WP-19 | `SCR-CAL-MONTH` |
+| [new-screens-a11y-sweep](new-screens-a11y-sweep/README.md) | Quét a11y các màn đổi trong đợt Q118–Q134 | WP-19 |  |
+| [note-actions](note-actions/README.md) | Thao tác ghi chú: ghim, thư mục, thẻ, nhân đôi, xóa · Ghim và Gần đây · Ghi chú nhanh | WP-01 | `SCR-NOTE-ACTIONS`, `SCR-NOTE-PINNED`, `SCR-NOTE-QUICK` |
+| [note-attach-image](note-attach-image/README.md) | Tệp đính kèm và ảnh trong ghi chú (lát 1: lưu cục bộ) | WP-02 | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` |
+| [note-export-lock](note-export-lock/README.md) | Xuất ghi chú và khóa từng ghi chú |  |  |
+| [note-find-collapse](note-find-collapse/README.md) | Tìm trong ghi chú và gập/mở mục | WP-03 | `SCR-NOTE-FIND`, `SCR-NOTE-COLLAPSE` |
+| [note-long-doc](note-long-doc/README.md) | Ghi chú dài (5000+ khối) |  |  |
+| [note-readonly-outline](note-readonly-outline/README.md) | Ghi chú chỉ đọc theo vai trò và mục lục | WP-03 | `SCR-EDIT-READONLY`, `SCR-NOTE-OUTLINE` |
+| [note-style-checkdue-backlink](note-style-checkdue-backlink/README.md) | Màu/biểu tượng ghi chú, Checklist có hạn và nhắc, Liên kết giữa ghi chú |  |  |
+| [note-textstyle-table](note-textstyle-table/README.md) | Kiểu chữ, tô sáng và bảng trong ghi chú | WP-04 | `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE` |
+| [note-versions-more](note-versions-more/README.md) | Lịch sử phiên bản: so sánh, đặt tên, dòng thời gian (lát 2) | WP-06 | `SCR-VER-COMPARE`, `SCR-VER-NAME`, `SCR-VER-SCRUB` |
+| [note-versions-ui](note-versions-ui/README.md) | Lịch sử, xem và khôi phục phiên bản ghi chú |  |  |
+| [notes-fab-hold-hint](notes-fab-hold-hint/README.md) | Danh sách ghi chú: giữ nút "+" để chọn mẫu, kèm chú thích lần đầu | WP-19 | `SCR-NOTE-LIST` |
+| [notes-views](notes-views/README.md) | Chế độ thư viện và Thư mục thông minh |  |  |
+| [notif-filter-chips](notif-filter-chips/README.md) | Thông báo: chip lọc "Tất cả" và "Chưa đọc · N" | WP-19 | `SCR-NOTIF-LIST` |
+| [notif-more](notif-more/README.md) | Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo |  |  |
+| [notif-permission-flow](notif-permission-flow/README.md) | Luồng xin quyền thông báo (lát 1) | WP-11 | `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS` |
+| [notif-row-style](notif-row-style/README.md) | Thông báo: dạng dòng theo prototype (avatar kèm biểu tượng loại, nhãn "Mới", thẻ theo nhóm) | WP-19 | `SCR-NOTIF-LIST` |
+| [outbox-coalesce](outbox-coalesce/README.md) | Gộp thao tác outbox `update` liên tiếp |  |  |
+| [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
+| [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |
+| [parity-audit-3](parity-audit-3/README.md) | Đối chiếu prototype và app, đợt 3 (soạn thảo cộng tác, lịch gắn ghi chú, Google Calendar, cài đặt mở rộng) | WP-19 |  |
+| [parity-check-3](parity-check-3/README.md) | Kiểm các mục "cần kiểm lại" của parity-audit-2 | WP-19 |  |
+| [perf-cold-start-budget](perf-cold-start-budget/README.md) | Q67: ngân sách khởi động nguội theo pha (dữ liệu thật) | WP-19 |  |
+| [perf-flake-hardening](perf-flake-hardening/README.md) | Test đo thời gian bớt chập chờn (`app/test/perf/`) | WP-15 |  |
+| [perf-lazy-lists-rest](perf-lazy-lists-rest/README.md) | WP-19 lát 6: danh sách dài còn lại dựng lười (Q58, phần 1) |  |  |
+| [perf-lazy-lists-tasks](perf-lazy-lists-tasks/README.md) | WP-19 lát 6 phần 2: danh sách công việc dựng lười (Q58) |  |  |
+| [perf-open-last-startup](perf-open-last-startup/README.md) | Q94: đo khởi động khi bật "Mở lại ghi chú đang sửa dở" | WP-19 |  |
+| [perf-search-5000](perf-search-5000/README.md) | Đo tìm kiếm với 5.000 ghi chú và quyết định về `NoteSearchIndex` | WP-19 | `SCR-SEARCH` |
+| [perf-startup](perf-startup/README.md) | Ngân sách hiệu năng và danh sách ghi chú dựng lười (Q50) |  |  |
+| [plans-limits](plans-limits/README.md) | Gói và giới hạn: gói hiện tại, so sánh/nâng cấp, chạm giới hạn |  |  |
+| [profile-real-save](profile-real-save/README.md) | Hồ sơ: nối dữ liệu thật, Lưu ghi thật, kiểm tên | WP-19 | `SCR-AUTH-PROFILE` |
+| [prototype-token-burndown](prototype-token-burndown/README.md) | Giảm ngoại lệ màu hardcode ở prototype (components.css) | WP-19 |  |
+| [prototype-token-guard](prototype-token-guard/README.md) | Q101: test cấm hardcode màu trong prototype | WP-19 |  |
+| [quick-parse-dates](quick-parse-dates/README.md) | Q66: câu nhập nhanh hiểu ngày cụ thể, "tuần sau" và khoảng giờ | WP-18 |  |
+| [quick-parse-multilang](quick-parse-multilang/README.md) | Q62: câu nhập nhanh hiểu tiếng Việt, tiếng Anh, tiếng Nhật | WP-18 |  |
+| [real-data-in-debug-flavors](real-data-in-debug-flavors/README.md) | Dev/staging dùng dữ liệu thật kể cả ở debug; Trung tâm đồng bộ nêu lý do lỗi thật |  |  |
+| [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |
+| [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
+| [release-app-lock](release-app-lock/README.md) | Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1) |  |  |
+| [release-boot-smoke](release-boot-smoke/README.md) | Smoke test bản release: dùng được từ đầu đến cuối, không cần mạng |  |  |
+| [release-local-mode-polish](release-local-mode-polish/README.md) | Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau |  |  |
+| [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
+| [release-readiness-check](release-readiness-check/README.md) | Q102: `tool/release_readiness.py` liệt kê blocker của PR release | WP-19 |  |
+| [release-safe-providers](release-safe-providers/README.md) | Bản release mở được và dùng được ngoại tuyến: ba provider không còn ném |  |  |
+| [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
+| [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
+| [search-filter-chips](search-filter-chips/README.md) | Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch" | WP-19 | `SCR-SRCH-HOME` |
+| [settings-devices-report](settings-devices-report/README.md) | Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng |  |  |
+| [settings-more-2](settings-more-2/README.md) | Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện |  |  |
+| [settings-offline-layout](settings-offline-layout/README.md) | Cài đặt: tải sẵn ngoại tuyến, bố cục và xoay màn hình, phạm vi cài đặt (WP-15 lát 2) |  |  |
+| [settings-prefs](settings-prefs/README.md) | Cài đặt Ghi chú, Cử chỉ, Phím tắt iPad, Xuất dữ liệu |  |  |
+| [settings-privacy](settings-privacy/README.md) | Quyền riêng tư: trung tâm, báo lỗi không lộ nội dung, tính năng tạm tắt (WP-15 lát 1) |  |  |
+| [settings-profile-card](settings-profile-card/README.md) | Thẻ hồ sơ ở đầu Cài đặt | WP-19 | `SCR-SET-HOME` |
+| [settings-quick-chips](settings-quick-chips/README.md) | Cài đặt: chip nhanh đúng thứ tự prototype và làm đúng việc | WP-19 | `SCR-SET-HOME` |
+| [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
+| [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
+| [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
+| [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
+| [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
+| [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |
+| [sync-gateway-contract](sync-gateway-contract/README.md) | Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân |  |  |
+| [sync-merge-no-loss](sync-merge-no-loss/README.md) | Q60: gộp ba bên không mất chữ (kiểm an toàn cho tự gộp) |  |  |
+| [sync-notes](sync-notes/README.md) | Đẩy ghi chú lên Firestore (cổng + Rules CAS) |  |  |
+| [sync-pull](sync-pull/README.md) | Kéo dữ liệu về theo con trỏ (pull) |  |  |
+| [sync-pull-all-entities](sync-pull-all-entities/README.md) | Kéo về cho thẻ, mẫu, sự kiện, việc và liên kết sự kiện–ghi chú |  |  |
+| [sync-states](sync-states/README.md) | Trạng thái kết nối: ngoại tuyến, cần mạng, khung chờ mở app |  |  |
+| [sync-status](sync-status/README.md) | Trạng thái đồng bộ (lối vào từ Cài đặt) |  |  |
+| [sync-status-real](sync-status-real/README.md) | Đồng bộ lên tài khoản: nối vào app (mặc định tắt) |  |  |
+| [sync-three-way](sync-three-way/README.md) | Gộp ba bên khi đồng bộ (Q55, WP-07 lát 4) |  |  |
+| [test-only-code-triage](test-only-code-triage/README.md) | Q71: rà 44 mục "chỉ test dùng" của dead_code_allow | WP-19 |  |
+| [time-format](time-format/README.md) | Định dạng giờ 12/24 |  |  |
+| [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
+| [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
+| [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
+| [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |
+| [week-drag-hint](week-drag-hint/README.md) | Lịch tuần: gợi ý lần đầu "kéo để tạo, giữ rồi kéo để dời" |  | `SCR-CAL-WEEK` |
+| [whats-new](whats-new/README.md) | Có gì mới (ghi chú phát hành) |  |  |
+| [wire-hold-to-delete](wire-hold-to-delete/README.md) | Q84: nút giữ để xóa không gian | WP-13 | `SCR-WS-DELETE` |
+| [wire-keyboard-shortcuts](wire-keyboard-shortcuts/README.md) | Q87: phím tắt bàn phím ngoài / iPad hoạt động thật | WP-15 | `SCR-SET-SHORTCUTS` |
+| [wire-load-phase](wire-load-phase/README.md) | Q82: màn mở app đọc pha tải thật | WP-12 | `SCR-SYNC-LOADING` |
+| [wire-member-remove-check](wire-member-remove-check/README.md) | Q78: nút "Xóa thành viên" kiểm quyền bằng `checkRemoveMember` | WP-13 | `SCR-WS-MEMBER-DETAIL` |
+| [wire-note-actions-by-role](wire-note-actions-by-role/README.md) | Q86: bảng thao tác ghi chú lọc hành động theo vai trò | WP-01 | `SCR-NOTE-ACTIONS`, `SCR-NOTE-TRASH` |
+| [wire-notes-prefs](wire-notes-prefs/README.md) | Q85: màn tạo ghi chú mới đọc cài đặt Ghi chú | WP-15 | `SCR-SET-NOTES`, `SCR-NOTE-NEW` |
+| [wire-offline-no-data](wire-offline-no-data/README.md) | Q80: trang "chưa có dữ liệu, cần mạng" khi mở app lần đầu ngoại tuyến | WP-12 | `SCR-SYNC-OFFLINE` |
+| [wire-setup-offer](wire-setup-offer/README.md) | Q81: gợi ý thiết lập lần đầu một lần sau đăng nhập | WP-15 | `SCR-SET-SETUP` |
+| [wire-swipe-setting](wire-swipe-setting/README.md) | Q77: vuốt dòng ghi chú theo cài đặt cử chỉ | WP-15 | `SCR-NOTE-LIST`, `SCR-SET-GESTURES` |
+| [wire-tasks-by-assignee](wire-tasks-by-assignee/README.md) | Q79: lọc việc từ cuộc họp theo người được giao | WP-10 | `SCR-MEET-TODO` |
+| [wire-unread-badges](wire-unread-badges/README.md) | Q76: huy hiệu số chưa đọc trên chuông và nút chuyển không gian | WP-11/WP-13 | `SCR-NOTIF-LIST`, `SCR-WS-SWITCHER` |
+| [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
+| [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |
+| [ws-settings-header-card](ws-settings-header-card/README.md) | Cài đặt không gian: thẻ đầu trang gộp avatar, tên, số thành viên, vai trò, ô tên và bảng màu | WP-19 | `SCR-WS-SETTINGS` |
+| [ws-settings-rows-wired](ws-settings-rows-wired/README.md) | Cài đặt không gian: nối hai hàng "Liên kết mời" và "Xuất dữ liệu" | WP-19 | `SCR-WS-SETTINGS` |

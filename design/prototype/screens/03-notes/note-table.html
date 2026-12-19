@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bảng trong ghi chú</title>
+<meta name="scr-id" content="SCR-NOTE-TABLE">
+<meta name="scr-title" content="Bảng trong ghi chú">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-09">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.tb-wrap{max-width:720px;margin:0 auto}
+.tb-h{font-size:var(--t-title);font-weight:800;margin-bottom:var(--s3)}
+.tb-scroll{overflow-x:auto;border-radius:var(--r-md);box-shadow:inset 0 0 0 1px var(--line);background:var(--surface)}
+table.tb{border-collapse:collapse;min-width:100%}
+table.tb td{border:1px solid var(--line);padding:0;vertical-align:top}
+.tb-c{min-width:112px;min-height:48px;padding:var(--s3);outline:0;line-height:1.4;word-break:break-word}
+tr.hd .tb-c{font-weight:800;background:var(--surface-2)}
+td.sel{box-shadow:inset 0 0 0 2px var(--primary)}
+.tb-bar{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s3) 0}
+.tb-bar::-webkit-scrollbar{display:none}
+.tb-bar .chip{flex:none}
+.tb-bar .chip.warn{color:var(--danger)}
+.tb-info{display:flex;gap:var(--s2);align-items:center;font-size:var(--t-xs);color:var(--ink-3)}
+.tb-info .grow{flex:1}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Bảng trong ghi chú" data-en="Table in a note" data-ja="ノート内の表">Bảng trong ghi chú</h1>
+    <button class="icon-btn" data-open="sTbl" aria-label="Tùy chọn bảng" data-al-vi="Tùy chọn bảng" data-al-en="Table options" data-al-ja="表のオプション"><i data-icon="more_v"></i></button>
+  </header>
+  <div class="content pad"><div class="tb-wrap">
+    <div class="tb-h" data-vi="Báo giá tháng 12" data-en="December quote" data-ja="12月の見積">Báo giá tháng 12</div>
+    <div class="tb-scroll" id="scroll"><table class="tb" id="tb"></table></div>
+    <div class="tb-info"><span id="dim"></span><span class="grow"></span><span data-vi="Cuộn ngang nếu bảng rộng" data-en="Scroll sideways if wide" data-ja="幅が広い場合は横スクロール">Cuộn ngang nếu bảng rộng</span></div>
+    <div class="tb-bar" role="toolbar" aria-label="Chỉnh bảng" data-al-vi="Chỉnh bảng" data-al-en="Edit table" data-al-ja="表を編集">
+      <button class="chip tap" data-a="addRow"><i data-icon="plus" data-c="sm"></i><span data-vi="Hàng" data-en="Row" data-ja="行">Hàng</span></button>
+      <button class="chip tap" data-a="addCol"><i data-icon="plus" data-c="sm"></i><span data-vi="Cột" data-en="Column" data-ja="列">Cột</span></button>
+      <button class="chip tap warn" data-a="delRow"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa hàng" data-en="Delete row" data-ja="行を削除">Xóa hàng</span></button>
+      <button class="chip tap warn" data-a="delCol"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa cột" data-en="Delete column" data-ja="列を削除">Xóa cột</span></button>
+    </div>
+    <p class="t-xs muted" data-vi="Chạm một ô để sửa. Hàng và cột mới chèn sau ô đang chọn. Tối đa 6 cột và 20 hàng." data-en="Tap a cell to edit. New rows and columns go after the selected cell. Up to 6 columns and 20 rows." data-ja="セルをタップして編集。新しい行／列は選択セルの後ろに挿入。最大6列・20行。">Chạm một ô để sửa. Hàng và cột mới chèn sau ô đang chọn. Tối đa 6 cột và 20 hàng.</p>
+  </div></div>
+</div></div>
+<div class="sheet" id="sTbl"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Tùy chọn bảng" data-en="Table options" data-ja="表のオプション">Tùy chọn bảng</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body">
+    <div class="row" style="min-height:56px"><div class="txt grow"><div class="t1 bold" data-vi="Hàng đầu là tiêu đề" data-en="First row is a header" data-ja="1行目を見出しにする">Hàng đầu là tiêu đề</div></div><span class="switch-hit"><span class="switch on" id="swHdr" role="switch" aria-checked="true" tabindex="0" aria-label="Hàng đầu là tiêu đề" data-al-vi="Hàng đầu là tiêu đề" data-al-en="First row is a header" data-al-ja="1行目を見出しにする"></span></span></div>
+    <button class="btn outline block mt4" data-close data-toast-vi="Đã chuyển bảng thành văn bản (minh họa)" data-toast-en="Table converted to text (demo)" data-toast-ja="表をテキストに変換しました（デモ）"><i data-icon="list_ul" data-c="sm"></i><span data-vi="Chuyển thành văn bản" data-en="Convert to text" data-ja="テキストに変換">Chuyển thành văn bản</span></button>
+    <button class="btn danger-soft block mt4" id="delTbl"><i data-icon="trash" data-c="sm"></i><span data-vi="Xóa bảng" data-en="Delete table" data-ja="表を削除">Xóa bảng</span></button>
+  </div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var MAXC=6,MAXR=20,hdr=true,r=1,c=0;
+var m=[['Hạng mục','Số lượng','Đơn giá'],['Thiết kế logo','1','8.000.000'],['Bộ nhận diện','1','12.000.000'],['In ấn','200','45.000']];
+function render(){
+  var h='';m.forEach(function(row,i){h+='<tr'+(hdr&&i===0?' class="hd"':'')+'>';row.forEach(function(v,j){h+='<td'+(i===r&&j===c?' class="sel"':'')+'><div class="tb-c" contenteditable="true" role="textbox" aria-label="'+S('Hàng','Row','行')+' '+(i+1)+', '+S('cột','column','列')+' '+(j+1)+'" data-r="'+i+'" data-c="'+j+'">'+v.replace(/</g,'&lt;')+'</div></td>'});h+='</tr>'});
+  document.getElementById('tb').innerHTML=h;
+  document.getElementById('dim').textContent=S(m.length+' hàng × '+m[0].length+' cột',m.length+' rows × '+m[0].length+' columns',m.length+'行 × '+m[0].length+'列');
+}
+function focusCell(){var e=document.querySelector('.tb-c[data-r="'+r+'"][data-c="'+c+'"]');if(e)e.focus()}
+document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('.tb-c');if(!t)return;var nr=+t.getAttribute('data-r'),nc=+t.getAttribute('data-c');if(nr!==r||nc!==c){document.querySelectorAll('td.sel').forEach(function(x){x.classList.remove('sel')});r=nr;c=nc;t.parentNode.classList.add('sel')}});
+document.addEventListener('input',function(e){var t=e.target.closest&&e.target.closest('.tb-c');if(t)m[+t.getAttribute('data-r')][+t.getAttribute('data-c')]=t.textContent});
+document.addEventListener('mousedown',function(e){if(e.target.closest('.tb-bar button'))e.preventDefault()});
+document.addEventListener('click',function(e){
+  var t=e.target,a=t.closest('[data-a]');
+  if(a){var k=a.getAttribute('data-a');
+    if(k==='addRow'){if(m.length>=MAXR){TCN.toast({vi:'Tối đa 20 hàng',en:'Up to 20 rows',ja:'最大20行'});return}m.splice(r+1,0,m[0].map(function(){return ''}));r++}
+    if(k==='addCol'){if(m[0].length>=MAXC){TCN.toast({vi:'Tối đa 6 cột',en:'Up to 6 columns',ja:'最大6列'});return}m.forEach(function(row){row.splice(c+1,0,'')});c++}
+    if(k==='delRow'){if(m.length<=1){TCN.toast({vi:'Bảng cần ít nhất 1 hàng',en:'A table needs at least 1 row',ja:'表には1行以上必要です'});return}var rr=m.splice(r,1);var rp=r;if(r>=m.length)r=m.length-1;TCN.toast({vi:'Đã xóa hàng',en:'Row deleted',ja:'行を削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){m.splice(rp,0,rr[0]);render()}})}
+    if(k==='delCol'){if(m[0].length<=1){TCN.toast({vi:'Bảng cần ít nhất 1 cột',en:'A table needs at least 1 column',ja:'表には1列以上必要です'});return}var cc=c,old=m.map(function(row){return row.splice(cc,1)[0]});if(c>=m[0].length)c=m[0].length-1;TCN.toast({vi:'Đã xóa cột',en:'Column deleted',ja:'列を削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){m.forEach(function(row,i){row.splice(cc,0,old[i])});render()}})}
+    render();focusCell();TCN.goal('table-edited');return}
+  if(t.closest('#swHdr')){hdr=!hdr;render();return}
+  if(t.closest('#delTbl')){TCN.close();TCN.toast({vi:'Đã xóa bảng',en:'Table deleted',ja:'表を削除しました'},{act:{vi:'Hoàn tác',en:'Undo',ja:'元に戻す'},fn:function(){}})}
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

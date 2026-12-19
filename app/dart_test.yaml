@@ -1,0 +1,3 @@
+tags:
+  # Test chạy với Firebase Emulator (Firestore). Tự bỏ qua khi không có FIRESTORE_EMULATOR_HOST; CI job `emulator` chạy chúng.
+  emulator: {}

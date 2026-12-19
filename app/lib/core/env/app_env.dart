@@ -8,7 +8,7 @@ enum Flavor { dev, staging, prod }
 /// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(M0)). Không đặt khóa bí mật ở đây.
 @immutable
 class AppEnv {
-  const AppEnv({required this.flavor, required this.appName, required this.idSuffix, required this.shareHost});
+  const AppEnv({required this.flavor, required this.appName, required this.idSuffix, this.shareHost, this.supportEmail});
 
   /// Tên hiển thị dưới biểu tượng app; trùng `app_name` (Android) và `APP_DISPLAY_NAME` (iOS).
   final Flavor flavor;
@@ -17,12 +17,17 @@ class AppEnv {
   /// Hậu tố mã ứng dụng (`com.bestnote.best_note` + hậu tố); prod không có hậu tố nên cài song song được ba bản.
   final String idSuffix;
 
-  /// Tên miền của liên kết chia sẻ theo flavor. TODO(M0): thay bằng tên miền thật khi chủ dự án cấp (Firebase Hosting/Dynamic Links).
-  final String shareHost;
+  /// Tên miền của liên kết chia sẻ theo flavor. null = chưa có tên miền thật nên ẩn chia sẻ liên kết (prod không dùng địa chỉ `.example`).
+  /// TODO(M0): điền tên miền thật cho prod khi chủ dự án cấp (Firebase Hosting/Dynamic Links).
+  final String? shareHost;
 
-  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev', shareHost: 'dev.teamnotes.example');
-  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging', shareHost: 'staging.teamnotes.example');
-  static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '', shareHost: 'teamnotes.example');
+  static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev', shareHost: 'dev.teamnotes.example', supportEmail: 'support@teamnotes.example');
+  static const staging = AppEnv(flavor: Flavor.staging, appName: 'Best Note Staging', idSuffix: '.staging', shareHost: 'staging.teamnotes.example', supportEmail: 'support@teamnotes.example');
+  static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '');
+
+  /// Email hỗ trợ theo flavor. null = chưa có địa chỉ thật nên màn Về ứng dụng/Trợ giúp ẩn dòng email.
+  /// TODO(M0): điền địa chỉ thật cho prod khi chủ dự án cấp; không dùng địa chỉ `.example` ở prod.
+  final String? supportEmail;
 
   bool get isProd => flavor == Flavor.prod;
 
@@ -48,7 +53,6 @@ class AppEnv {
 final appEnvProvider = Provider<AppEnv>((ref) => AppEnv.fromDefine());
 
 /// Thông tin bản dựng để hiện ở "Về ứng dụng" và kèm khi báo lỗi.
-/// TODO: đọc từ package_info_plus khi thêm phụ thuộc; hiện khớp `pubspec.yaml` (version: 1.0.0+1).
 @immutable
 class AppInfo {
   const AppInfo({required this.version, required this.build, required this.platform});
@@ -58,4 +62,9 @@ class AppInfo {
   String get label => '$version ($build)';
 }
 
-final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: '1.0.0', build: '1', platform: defaultTargetPlatform.name));
+/// Phiên bản và số bản dựng của app. PHẢI khớp `version:` trong pubspec.yaml (test `app_version_test.dart` canh).
+/// TODO: đọc từ package_info_plus khi thêm phụ thuộc, bỏ hằng này.
+const appVersion = '0.1.0';
+const appBuild = '1';
+
+final appInfoProvider = Provider<AppInfo>((ref) => AppInfo(version: appVersion, build: appBuild, platform: defaultTargetPlatform.name));

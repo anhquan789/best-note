@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tìm trong ghi chú họp</title>
+<meta name="scr-id" content="SCR-MEET-FIND">
+<meta name="scr-title" content="Tìm trong ghi chú họp">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="NS-21">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty,offline">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.fd-top{padding:var(--s2) var(--s4) 0}
+.fd-sr{display:flex;align-items:center;gap:var(--s2);min-height:var(--touch);padding:0 var(--s3);border-radius:var(--r-pill);background:var(--surface-2)}
+.fd-sr input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--ink);min-height:var(--touch)}
+.fd-fl{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s3) var(--s4)}
+.fd-fl::-webkit-scrollbar{display:none}.fd-fl .chip{flex:none}
+.fd-fl .chip .x{margin-left:2px}
+.fd-sum{padding:0 var(--s4) var(--s2);font-size:var(--t-sm);color:var(--ink-2);font-weight:650}
+.fd-res{display:flex;gap:var(--s3);width:100%;text-align:left;padding:var(--s3) var(--s4);background:var(--surface);min-height:84px}
+.fd-res+.fd-res{box-shadow:inset 0 1px 0 var(--line)}
+.fd-bar{width:4px;border-radius:var(--r-grab);flex:none;align-self:stretch}
+.fd-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.fd-t{font-weight:700}
+.fd-d{font-size:var(--t-xs);color:var(--ink-3)}
+.fd-sn{font-size:var(--t-sm);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.fd-sn mark,.fd-t mark{background:var(--accent-soft);color:var(--ink);border-radius:var(--r-sm);padding:0 2px}
+.fd-rec{padding:var(--s3) var(--s4)}
+.fd-rec h2{font-size:var(--t-sm);font-weight:700;color:var(--ink-3);margin-bottom:var(--s2)}
+.fd-sec{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin:var(--s4) 0 var(--s2)}
+.fd-ppl{display:flex;gap:var(--s2);flex-wrap:wrap}
+.fd-p{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;padding:0 var(--s3) 0 var(--s2);border-radius:var(--r-pill);background:var(--surface-2);font-size:var(--t-sm);font-weight:600}
+.fd-p.sel{background:var(--primary-soft);color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-MEET-MARKS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Tìm trong ghi chú họp" data-en="Search meeting notes" data-ja="会議ノートを検索">Tìm trong ghi chú họp</h1>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — chỉ tìm trong ghi chú đã tải trên máy" data-en="Offline — searching notes loaded on this device only" data-ja="オフライン — 端末に読み込み済みのノートのみ検索">Ngoại tuyến — chỉ tìm trong ghi chú đã tải trên máy</span></div>
+  <div class="fd-top"><label class="fd-sr"><i data-icon="search" data-c="sm"></i><input id="q" type="search" autocomplete="off" data-ph-vi="Tìm nội dung họp, ví dụ: ngân sách" data-ph-en="Search meeting content, e.g. budget" data-ph-ja="会議の内容を検索（例：予算）" placeholder="Tìm nội dung họp, ví dụ: ngân sách" aria-label="Tìm trong ghi chú họp" data-al-vi="Tìm trong ghi chú họp" data-al-en="Search meeting notes" data-al-ja="会議ノートを検索"></label></div>
+  <div class="fd-fl" id="fl" role="toolbar" aria-label="Bộ lọc" data-al-vi="Bộ lọc" data-al-en="Filters" data-al-ja="フィルター"></div>
+  <div class="content nopad-bottom" id="sc">
+    <div id="rec" class="fd-rec"></div>
+    <div class="fd-sum" id="sum" role="status" aria-live="polite"></div>
+    <div id="res"></div>
+    <div style="height:var(--s8)"></div>
+  </div>
+</div></div>
+<div class="sheet" id="sFilter"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Bộ lọc" data-en="Filters" data-ja="フィルター">Bộ lọc</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body">
+    <div class="fd-sec" data-vi="Thời gian" data-en="Date" data-ja="期間">Thời gian</div><div class="segmented" id="fDate" style="flex-wrap:wrap"></div>
+    <div class="fd-sec" data-vi="Người tham dự" data-en="Attendees" data-ja="参加者">Người tham dự</div><div class="fd-ppl" id="fPpl"></div>
+    <div class="fd-sec" data-vi="Thẻ / dự án" data-en="Tag / project" data-ja="タグ／プロジェクト">Thẻ / dự án</div><div class="fd-ppl" id="fTag"></div>
+    <div class="fd-sec" data-vi="Loại họp" data-en="Meeting type" data-ja="会議の種類">Loại họp</div>
+    <div class="row" style="min-height:56px"><div class="txt grow"><div class="t1 bold" data-vi="Chỉ họp lặp" data-en="Recurring only" data-ja="定例のみ">Chỉ họp lặp</div></div><span class="switch-hit"><span class="switch" id="fSer" role="switch" aria-checked="false" tabindex="0" aria-label="Chỉ họp lặp" data-al-vi="Chỉ họp lặp" data-al-en="Recurring only" data-al-ja="定例のみ"></span></span></div>
+  </div>
+  <div class="sheet-actions"><button class="btn outline" id="fClear" data-vi="Xóa lọc" data-en="Clear" data-ja="クリア">Xóa lọc</button><button class="btn primary" id="fGo"></button></div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mn.js"></script>
+<script>
+(function(){
+var S=MN.S,q='',P=TCN.params;
+var F={date:'all',ppl:[],tag:[],ser:false};
+var recent=['ngân sách','Kuma','review','beta'];
+var dates=[['all',S('Mọi lúc','Any time','いつでも')],['7',S('7 ngày','7 days','7日')],['30',S('30 ngày','30 days','30日')],['week',S('Tuần trước','Last week','先週')]];
+var people=['u1','u2','u3','u4','u6'];
+function inDate(m){if(F.date==='all')return true;var o=m.off;if(F.date==='7')return o<=0&&o>=-7;if(F.date==='30')return o<=0&&o>=-30;if(F.date==='week')return o<=-1&&o>=-7;return true}
+function match(m){
+  if(!m.note)return false;
+  if(!inDate(m))return false;
+  if(F.ser&&!m.series)return false;
+  if(F.ppl.length&&!F.ppl.every(function(p){return m.people.indexOf(p)>=0}))return false;
+  if(F.tag.length&&!F.tag.some(function(t){return m.tags.indexOf(t)>=0}))return false;
+  if(!q)return true;
+  var hay=(m.title+' '+m.text+' '+m.decisions.join(' ')+' '+m.tasks.map(function(t){return t.t}).join(' ')).toLowerCase();
+  return hay.indexOf(q.toLowerCase())>=0;
+}
+function results(){return MN.meetings.filter(match).sort(function(a,b){return b.off-a.off})}
+function nF(){return (F.date!=='all'?1:0)+F.ppl.length+F.tag.length+(F.ser?1:0)}
+function active(){
+  var h='<button class="chip tap'+(nF()?' sel':'')+'" data-open="sFilter">'+TCN.icon('filter','sm')+S('Bộ lọc','Filters','フィルター')+(nF()?' · '+nF():'')+'</button>';
+  if(F.date!=='all')h+='<button class="chip tap sel" data-rm="date">'+dates.filter(function(d){return d[0]===F.date})[0][1]+TCN.icon('x','sm')+'</button>';
+  F.ppl.forEach(function(p){h+='<button class="chip tap sel" data-rm="p:'+p+'">'+TCN.user(p).name.split(' ').pop()+TCN.icon('x','sm')+'</button>'});
+  F.tag.forEach(function(t){h+='<button class="chip tap sel tag" data-rm="t:'+t+'">'+t+TCN.icon('x','sm')+'</button>'});
+  if(F.ser)h+='<button class="chip tap sel" data-rm="ser">'+TCN.icon('repeat','sm')+S('Họp lặp','Recurring','定例')+TCN.icon('x','sm')+'</button>';
+  TCN.render('#fl',h);
+}
+function render(){
+  active();
+  var r=results(),has=q||nF();
+  document.getElementById('rec').innerHTML=(!q&&!nF())?'<h2>'+S('Tìm gần đây','Recent searches','最近の検索')+'</h2><div class="row" style="gap:var(--s2);flex-wrap:wrap">'+recent.map(function(x){return '<button class="chip tap" data-rs="'+x+'">'+TCN.icon('clock','sm')+x+'</button>'}).join('')+'</div>':'';
+  var sum=document.getElementById('sum');
+  sum.textContent=has?(r.length?S(r.length+' cuộc họp có ghi chú khớp',r.length+' meetings with matching notes',r.length+'件の会議ノートが一致'):''):S('Tất cả ghi chú họp, mới nhất trước','All meeting notes, newest first','すべての会議ノート（新しい順）');
+  if(!r.length){TCN.render('#res','<div class="empty"><div class="art" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="search" data-c="lg"></i></div><h3>'+S('Không thấy cuộc họp nào','No meetings found','会議が見つかりません')+'</h3><p>'+S('Thử từ khóa khác hoặc nới bộ lọc. Chỉ tìm trong những cuộc họp đã có ghi chú.','Try another keyword or loosen filters. Only meetings with notes are searched.','別のキーワードを試すか、フィルターを緩めてください。ノートのある会議のみ検索されます。')+'</p>'+(nF()?'<button class="btn tonal" id="clr"><span>'+S('Xóa bộ lọc','Clear filters','フィルターを解除')+'</span></button>':'')+'</div>');return}
+  TCN.render('#res',r.map(function(m){
+    var sn=q?MN.snippet([m.text].concat(m.decisions).join(' · '),q,70):(m.decisions[0]||'');
+    return '<button class="fd-res" data-go="SCR-EVN-NOTE" data-t="push"><span class="fd-bar" style="background:var(--c'+m.color+')"></span><span class="fd-body"><span class="fd-t">'+MN.hl(m.title,q)+'</span><span class="fd-d">'+MN.dow(m.date)+' '+MN.dm(m.date)+' · '+m.start+(m.series?' · '+S('Họp lặp','Recurring','定例'):'')+'</span><span class="fd-sn">'+MN.hl(sn,q)+'</span><span class="row" style="gap:var(--s2)">'+MN.avatars(m.people)+m.tags.map(function(t){return '<span class="badge">#'+t+'</span>'}).join('')+'</span></span></button>'}).join(''));
+}
+function sheet(){
+  TCN.render('#fDate',dates.map(function(d){return '<button data-d="'+d[0]+'" class="'+(F.date===d[0]?'on':'')+'">'+d[1]+'</button>'}).join(''));
+  TCN.render('#fPpl',people.map(function(p){var u=TCN.user(p),on=F.ppl.indexOf(p)>=0;return '<button class="fd-p'+(on?' sel':'')+'" data-p="'+p+'" aria-pressed="'+on+'">'+TCN.avatar(u,'xs')+u.name+'</button>'}).join(''));
+  TCN.render('#fTag',MN.tags.map(function(t){var on=F.tag.indexOf(t)>=0;return '<button class="chip tap tag'+(on?' sel':'')+'" data-tg="'+t+'" aria-pressed="'+on+'">'+t+'</button>'}).join(''));
+  var sw=document.getElementById('fSer');sw.classList.toggle('on',F.ser);sw.setAttribute('aria-checked',F.ser);
+  document.getElementById('fGo').textContent=S('Xem '+results().length+' kết quả','Show '+results().length+' results',results().length+'件を表示');
+}
+function toggle(a,v){var i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v)}
+var qi=document.getElementById('q');qi.addEventListener('input',function(){q=qi.value.trim();render();TCN.goal('meeting-note-search')});
+document.addEventListener('click',function(e){
+  var t=e.target,x;
+  if((x=t.closest('[data-rs]'))){q=x.getAttribute('data-rs');qi.value=q;render();return}
+  if((x=t.closest('[data-rm]'))){var k=x.getAttribute('data-rm');if(k==='date')F.date='all';else if(k==='ser')F.ser=false;else if(k.indexOf('p:')===0)toggle(F.ppl,k.slice(2));else toggle(F.tag,k.slice(2));render();return}
+  if(t.closest('[data-open="sFilter"]')){sheet();return}
+  if((x=t.closest('#fDate button'))){F.date=x.getAttribute('data-d');sheet();render();return}
+  if((x=t.closest('[data-p]'))){toggle(F.ppl,x.getAttribute('data-p'));sheet();render();return}
+  if((x=t.closest('[data-tg]'))){toggle(F.tag,x.getAttribute('data-tg'));sheet();render();return}
+  if(t.closest('#fSer')){F.ser=!F.ser;sheet();render();return}
+  if(t.closest('#fClear')||t.closest('#clr')){F={date:'all',ppl:[],tag:[],ser:false};sheet();render();return}
+  if(t.closest('#fGo')){TCN.close()}
+});
+window.addEventListener('tcn:params',function(){P=TCN.params;render()});
+var qp=new URLSearchParams(location.search).get('q');if(qp){q=qp;qi.value=q}
+render();
+})();
+</script>
+</body>
+</html>

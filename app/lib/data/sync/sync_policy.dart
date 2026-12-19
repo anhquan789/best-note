@@ -1,7 +1,8 @@
 import 'dart:convert';
 
-/// Loại mạng hiện tại của thiết bị.
-enum NetworkKind { wifi, cellular, none }
+import '../../core/services/connectivity_service.dart' show NetworkKind;
+
+export '../../core/services/connectivity_service.dart' show NetworkKind;
 
 /// Loại dữ liệu cần gửi: chữ (nhẹ) hay ảnh/tệp lớn.
 enum PayloadKind { text, attachment }

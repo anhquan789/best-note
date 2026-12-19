@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mục lục và thời gian đọc</title>
+<meta name="scr-id" content="SCR-NOTE-OUTLINE">
+<meta name="scr-title" content="Mục lục và thời gian đọc">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-07">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,short">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.ol-body{flex:1;min-height:0;display:flex;position:relative}
+.ol-doc{flex:1;min-width:0;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.ol-doc .content{flex:1;min-height:0}
+.ol-read{position:absolute;left:0;top:0;height:3px;background:var(--primary);width:0;z-index:5;transition:width var(--dur-1)}
+.ol-meta{display:flex;gap:var(--s2);flex-wrap:wrap;padding:var(--s2) var(--s4)}
+.ol-paper{max-width:680px;margin:0 auto;padding:var(--s2) var(--s4) calc(var(--safe-bottom) + 120px)}
+.ol-paper h2{font-size:var(--t-title);font-weight:800;margin:var(--s5) 0 var(--s2);scroll-margin-top:var(--s4);border-radius:var(--r-sm)}
+.ol-paper h3{font-size:var(--t-h);font-weight:700;margin:var(--s4) 0 var(--s2);scroll-margin-top:var(--s4);border-radius:var(--r-sm)}
+.ol-paper p{line-height:1.7;margin-bottom:var(--s3);color:var(--ink-2)}
+.ol-flash{animation:olFlash 1.2s}
+@keyframes olFlash{0%,60%{background:var(--accent-soft)}100%{background:transparent}}
+.ol-side{display:none;width:280px;flex:none;border-left:1px solid var(--line);background:var(--surface);overflow-y:auto;padding:var(--s4)}
+@media (min-width:840px){.ol-side{display:block}.ol-narrow{display:none!important}}
+.ol-i{display:flex;align-items:center;gap:var(--s2);width:100%;min-height:44px;padding:0 var(--s3);border-radius:var(--r-md);text-align:left;color:var(--ink-2);font-size:var(--t-sm);font-weight:600}
+.ol-i.l3{padding-left:var(--s6);font-weight:500}
+.ol-i.on{background:var(--primary-soft);color:var(--primary);font-weight:700}
+.ol-fab{position:absolute;right:var(--s4);bottom:calc(var(--safe-bottom) + var(--s4))}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Quy trình onboarding nhân sự mới" data-en="New hire onboarding process" data-ja="新入社員オンボーディング手順">Quy trình onboarding nhân sự mới</h1>
+    <button class="icon-btn ol-narrow" data-open="sToc" aria-label="Mục lục" data-al-vi="Mục lục" data-al-en="Outline" data-al-ja="目次"><i data-icon="list_ul"></i></button>
+  </header>
+  <div class="ol-body">
+    <div class="ol-doc"><div class="ol-read" id="prog"></div>
+      <div class="content" id="sc">
+        <div class="ol-meta"><span class="badge" id="wc"></span><span class="badge primary" id="rt"></span></div>
+        <div data-state-show="short"><div class="ol-paper"><p data-vi="Ghi chú ngắn nên không cần mục lục. Mục lục tự hiện khi có từ 3 tiêu đề trở lên." data-en="This note is short, so no outline. It appears automatically with 3 or more headings." data-ja="短いノートのため目次はありません。見出しが3つ以上で自動表示されます。">Ghi chú ngắn nên không cần mục lục. Mục lục tự hiện khi có từ 3 tiêu đề trở lên.</p></div></div>
+        <div class="ol-paper" id="doc" data-state-hide="short"></div>
+      </div>
+      <button class="btn primary ol-fab ol-narrow" data-open="sToc" data-state-hide="short"><i data-icon="list_ul" data-c="sm"></i><span data-vi="Mục lục" data-en="Outline" data-ja="目次">Mục lục</span></button>
+    </div>
+    <aside class="ol-side" id="side" aria-label="Mục lục" data-al-vi="Mục lục" data-al-en="Outline" data-al-ja="目次" data-state-hide="short"><div class="t-h bold" style="margin-bottom:var(--s2)" data-vi="Mục lục" data-en="Outline" data-ja="目次">Mục lục</div><div id="tocSide"></div></aside>
+  </div>
+</div></div>
+<div class="sheet" id="sToc"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Mục lục" data-en="Outline" data-ja="目次">Mục lục</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body" id="tocSheet"></div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var secs=[['h2','Ngày 1: tài khoản và thiết bị','Day 1: accounts and devices','1日目：アカウントと端末','Tạo email công ty, cấp laptop, cài đặt công cụ làm việc và nhóm chat. Người phụ trách IT kiểm tra từng mục cùng nhân sự mới trước 10:00.'],
+['h3','Cấp tài khoản','Create accounts','アカウント作成','Email, chat nhóm, quản lý dự án và công cụ thiết kế. Bắt buộc bật xác thực hai bước ngay trong buổi sáng.'],
+['h3','Nhận thiết bị','Receive devices','端末の受け取り','Laptop, tai nghe, thẻ ra vào. Ký biên bản bàn giao và chụp ảnh số seri để lưu hồ sơ.'],
+['h2','Ngày 2: giới thiệu team','Day 2: meet the team','2日目：チーム紹介','Buổi giới thiệu 30 phút với từng nhóm. Người hướng dẫn chuẩn bị sơ đồ tổ chức và danh sách việc nên đọc trước.'],
+['h3','Gặp người hướng dẫn','Meet your buddy','バディとの面談','Hẹn cà phê 1 đối 1, trao đổi mục tiêu 30 ngày đầu và cách làm việc hằng ngày của team.'],
+['h2','Tuần 1: dự án đầu tiên','Week 1: first project','1週目：最初のプロジェクト','Nhận một việc nhỏ có thể hoàn thành trong tuần, có người review. Mục tiêu là quen quy trình chứ không phải tốc độ.'],
+['h2','Tuần 2: đánh giá và phản hồi','Week 2: review and feedback','2週目：レビューとフィードバック','Họp 30 phút cuối tuần: điều gì ổn, điều gì cần hỗ trợ, và điều chỉnh kế hoạch 30 ngày nếu cần.']];
+var active=0;
+function html(){return secs.map(function(s,i){var h=s[0];return '<'+h+' id="sec'+i+'">'+S(s[1],s[2],s[3])+'</'+h+'><p>'+s[4]+'</p><p>'+s[4]+' '+s[4]+'</p>'}).join('')}
+function toc(){return secs.map(function(s,i){return '<button class="ol-i '+(s[0]==='h3'?'l3 ':'')+(i===active?'on':'')+'" data-j="'+i+'"><i data-icon="'+(s[0]==='h3'?'chevron_r':'heading')+'" data-c="sm"></i><span class="ellipsis">'+S(s[1],s[2],s[3])+'</span></button>'}).join('')}
+function stats(){
+  var txt=document.getElementById('doc').textContent||'',w=Math.round(txt.split(/\s+/).length*1.6);
+  document.getElementById('wc').textContent=S(w+' từ',w+' words',w+'語');
+  document.getElementById('rt').textContent=S('~'+Math.max(1,Math.round(w/200))+' phút đọc','~'+Math.max(1,Math.round(w/200))+' min read','約'+Math.max(1,Math.round(w/200))+'分で読めます');
+}
+function render(){
+  if(TCN.params.state==='short'){document.getElementById('wc').textContent=S('42 từ','42 words','42語');document.getElementById('rt').textContent=S('~1 phút đọc','~1 min read','約1分で読めます');return}
+  TCN.render('#doc',html());TCN.render('#tocSide',toc());TCN.render('#tocSheet',toc());stats();spy();
+}
+function spy(){
+  var sc=document.getElementById('sc'),pr=document.getElementById('prog');
+  var max=sc.scrollHeight-sc.clientHeight;pr.style.width=(max>0?Math.min(100,sc.scrollTop/max*100):0)+'%';
+  var a=0;secs.forEach(function(s,i){var el=document.getElementById('sec'+i);if(el&&el.offsetTop-sc.scrollTop<sc.clientHeight*0.35)a=i});
+  if(a!==active){active=a;TCN.render('#tocSide',toc());TCN.render('#tocSheet',toc())}
+}
+document.getElementById('sc').addEventListener('scroll',spy);
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-j]');if(!b)return;
+  var el=document.getElementById('sec'+b.getAttribute('data-j')),sc=document.getElementById('sc');
+  TCN.close();
+  setTimeout(function(){sc.scrollTo({top:el.offsetTop-8,behavior:TCN.params.motion==='1'?'auto':'smooth'});el.classList.remove('ol-flash');void el.offsetWidth;el.classList.add('ol-flash')},120);
+  TCN.goal('note-outline-jump');
+});
+window.addEventListener('tcn:params',render);
+render();
+})();
+</script>
+</body>
+</html>

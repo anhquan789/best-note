@@ -7,8 +7,9 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/text_scale_scope.dart';
-import 'settings_strings.dart';
+import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/l10n.dart';
 
 const _presets = [85, 100, 115, 130, 150, 175, 200];
 
@@ -25,12 +26,12 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
   int? _drag; // đang kéo: chỉ xem trước
 
   String _tier(int v) => v < 100
-      ? SettingsStrings.textTierSmall
+      ? context.l10n.settingsTextTierSmall
       : v <= 130
-          ? SettingsStrings.textTierNormal
+          ? context.l10n.settingsTextTierNormal
           : v <= 175
-              ? SettingsStrings.textTierLarge
-              : SettingsStrings.textTierHuge;
+              ? context.l10n.settingsTextTierLarge
+              : context.l10n.settingsTextTierHuge;
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +57,9 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
           },
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
             decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Center(widthFactor: 1, child: Text('$p%', style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+            child: Center(widthFactor: 1, child: Text('$p%', style: ts(on ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
           ),
         ),
       );
@@ -69,7 +70,7 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
       return Semantics(
         button: true,
         selected: on,
-        label: SettingsStrings.textUseSystem,
+        label: context.l10n.settingsTextUseSystem,
         excludeSemantics: true,
         child: GestureDetector(
           key: const Key('text-size-system'),
@@ -80,28 +81,28 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
           },
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
             decoration: BoxDecoration(color: on ? t.primary : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Center(widthFactor: 1, child: Text(SettingsStrings.textUseSystem, style: ts(on ? t.primaryInk : t.ink, 14, w: FontWeight.w700))),
+            child: Center(widthFactor: 1, child: Text(context.l10n.settingsTextUseSystem, style: ts(on ? t.primaryInk : t.ink, AppTokens.tSm, w: FontWeight.w700))),
           ),
         ),
       );
     }
 
-    return Material(type: MaterialType.transparency, child: SettingsSubpage(title: SettingsStrings.textTitle, children: [
-      if (offline) const Padding(padding: EdgeInsets.only(bottom: 12), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: SettingsStrings.textOffline)),
-      Text(SettingsStrings.textLead, style: ts(t.ink2, 14, h: 1.45)),
-      const SizedBox(height: 16),
+    return Material(type: MaterialType.transparency, child: SettingsSubpage(title: context.l10n.settingsTextTitle, children: [
+      if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsTextOffline)),
+      Text(context.l10n.settingsTextLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+      const SizedBox(height: AppTokens.s4),
       Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppTokens.s4),
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Expanded(child: Text(SettingsStrings.textLabel, style: ts(t.ink, 16, w: FontWeight.w700))),
-            Text('$shown%', key: const Key('text-size-value'), style: ts(t.primary, 28, w: FontWeight.w800, h: 1)),
+            Expanded(child: Text(context.l10n.settingsTextLabel, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700))),
+            Text('$shown%', key: const Key('text-size-value'), style: ts(t.primary, AppTokens.tDisplay, w: FontWeight.w800, h: 1)),
           ]),
           Semantics(
-            label: SettingsStrings.textSliderLabel,
+            label: context.l10n.settingsTextSliderLabel,
             child: Slider(
               key: const Key('text-size-slider'),
               min: textScaleMin.toDouble(),
@@ -119,56 +120,61 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
             ),
           ),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('85%', style: ts(t.ink3, 12)),
-            Flexible(child: Text(SettingsStrings.textDefault, textAlign: TextAlign.center, style: ts(t.ink3, 12))),
-            Text('150%', style: ts(t.ink3, 12)),
-            Flexible(child: Text(SettingsStrings.textMax, textAlign: TextAlign.end, style: ts(t.ink3, 12))),
+            Text('85%', style: ts(t.ink3, AppTokens.tXs)),
+            Flexible(child: Text(context.l10n.settingsTextDefault, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs))),
+            Text('150%', style: ts(t.ink3, AppTokens.tXs)),
+            Flexible(child: Text(context.l10n.settingsTextMax, textAlign: TextAlign.end, style: ts(t.ink3, AppTokens.tXs))),
           ]),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           Wrap(spacing: 8, runSpacing: 8, children: [systemChip(), for (final p in _presets) chip(p)]),
-          const SizedBox(height: 12),
+          const SizedBox(height: AppTokens.s3),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppTokens.rPill),
             child: LinearProgressIndicator(value: (shown - textScaleMin) / (textScaleMax - textScaleMin), minHeight: 8, color: t.primary, backgroundColor: t.surface3),
           ),
-          const SizedBox(height: 8),
-          Text(applied == null ? SettingsStrings.textSourceSystem(system) : SettingsStrings.textSourceCustom(system), key: const Key('text-size-source'), style: ts(t.ink3, 12, h: 1.4)),
-          const SizedBox(height: 4),
-          Text(_tier(shown), key: const Key('text-size-tier'), style: ts(t.ink2, 14, h: 1.4)),
+          const SizedBox(height: AppTokens.s2),
+          Text(applied == null ? context.l10n.settingsTextSourceSystem(system) : context.l10n.settingsTextSourceCustom(system), key: const Key('text-size-source'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          const SizedBox(height: AppTokens.s1),
+          Text(_tier(shown), key: const Key('text-size-tier'), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
         ]),
       ),
-      const SizedBox(height: 24),
-      Semantics(header: true, child: Text(SettingsStrings.textPreviewTitle, style: ts(t.ink3, 12, w: FontWeight.w800))),
-      const SizedBox(height: 8),
+      const SizedBox(height: AppTokens.s6),
+      Semantics(header: true, child: Text(context.l10n.settingsTextPreviewTitle, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
+      const SizedBox(height: AppTokens.s2),
       MediaQuery(
         data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(shown / 100)),
         child: Container(
           key: const Key('text-size-preview'),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(SettingsStrings.textPreviewNoteTitle, key: const Key('text-size-preview-title'), style: ts(t.ink, 20, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: 8),
-            Text(SettingsStrings.textPreviewBody, style: ts(t.ink2, 16, h: 1.5)),
-            const SizedBox(height: 12),
+            Text(context.l10n.settingsTextPreviewNoteTitle, key: const Key('text-size-preview-title'), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+            const SizedBox(height: AppTokens.s2),
+            Text(context.l10n.settingsTextPreviewBody, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            const SizedBox(height: AppTokens.s3),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Container(width: 24, height: 24, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle), child: AppIcon.sm('check', color: t.primaryInk)),
-              const SizedBox(width: 12),
-              Expanded(child: Text(SettingsStrings.textPreviewTask, style: ts(t.ink, 16))),
+              const SizedBox(width: AppTokens.s3),
+              Expanded(child: Text(context.l10n.settingsTextPreviewTask, style: ts(t.ink, AppTokens.tBody))),
             ]),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              for (final tag in [SettingsStrings.textPreviewTagA, SettingsStrings.textPreviewTagB])
-                Container(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(tag, style: ts(t.ink2, 14, w: FontWeight.w600))),
+              for (final tag in [context.l10n.settingsTextPreviewTagA, context.l10n.settingsTextPreviewTagB])
+                Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1), decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(tag, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600))),
             ]),
-            const SizedBox(height: 12),
+            const SizedBox(height: AppTokens.s3),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              Container(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(SettingsStrings.textPreviewSave, style: ts(t.primary, 14, w: FontWeight.w700))),
-              Container(padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10), decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(SettingsStrings.textPreviewShare, style: ts(t.primaryInk, 14, w: FontWeight.w700))),
+              Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2h), decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(context.l10n.settingsTextPreviewSave, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))),
+              Container(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2h), decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.rPill)), child: Text(context.l10n.settingsTextPreviewShare, style: ts(t.primaryInk, AppTokens.tSm, w: FontWeight.w700))),
             ]),
           ]),
         ),
       ),
+      SmHead(context.l10n.settingsA11yHead),
+      SmCard(children: [
+        SmSwitchRow(id: 'a11y-motion', title: context.l10n.settingsA11yMotion, hint: context.l10n.settingsA11yMotionHint, value: ref.watch(reduceMotionProvider), onChanged: ref.read(reduceMotionProvider.notifier).set),
+        SmSwitchRow(id: 'a11y-bold', title: context.l10n.settingsA11yBold, hint: context.l10n.settingsA11yBoldHint, value: ref.watch(boldTextProvider), onChanged: ref.read(boldTextProvider.notifier).set),
+      ]),
     ]));
   }
 }

@@ -13,7 +13,7 @@ class Member {
 
   Member withoutEmail() => Member(id: id, name: name, initial: initial, colorIndex: colorIndex, role: role, online: online);
 
-  Member copyWith({WorkspaceRole? role}) => Member(id: id, name: name, initial: initial, colorIndex: colorIndex, email: email, role: role ?? this.role, online: online);
+  Member copyWith({WorkspaceRole? role, String? name, String? initial}) => Member(id: id, name: name ?? this.name, initial: initial ?? this.initial, colorIndex: colorIndex, email: email, role: role ?? this.role, online: online);
 }
 
 /// Lời mời đang chờ phản hồi. [sentAt] là UTC; giao diện tự định dạng "Gửi 2 giờ trước".

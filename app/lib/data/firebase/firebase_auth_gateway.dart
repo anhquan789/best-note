@@ -1,0 +1,47 @@
+import '../repositories/auth_repository.dart';
+
+/// Người dùng như cổng Firebase Auth báo về (không lộ kiểu của `firebase_auth` ra ngoài lớp mỏng).
+class AuthGatewayUser {
+  const AuthGatewayUser({required this.id, required this.email, this.displayName});
+  final String id, email;
+  final String? displayName;
+}
+
+/// Lỗi của cổng: [code] là mã của Firebase (`wrong-password`, ...). [message] có thể chứa email, nên KHÔNG được chuyển ra ngoài repository.
+class AuthGatewayException implements Exception {
+  const AuthGatewayException(this.code, [this.message]);
+  final String code;
+  final String? message;
+}
+
+/// Cổng mỏng tới Firebase Auth (bản thật: `PluginFirebaseAuthGateway`), để logic đăng nhập test được không cần mạng.
+abstract class FirebaseAuthGateway {
+  /// Người dùng đang đăng nhập (phiên khôi phục từ lần mở trước có ngay sau khi khởi tạo Firebase).
+  AuthGatewayUser? get currentUser;
+
+  /// Phát khi người dùng đổi (đăng nhập, đăng xuất, phiên bị hủy); có thể phát giá trị hiện tại lúc đầu.
+  Stream<AuthGatewayUser?> get userChanges;
+  Future<AuthGatewayUser> signUp(String email, String password);
+  Future<AuthGatewayUser> signIn(String email, String password);
+  Future<void> signOut();
+  Future<void> sendPasswordReset(String email);
+
+  /// Đăng nhập lại người dùng hiện tại bằng mật khẩu (không đổi phiên). Chưa đăng nhập → mã `no-current-user`.
+  Future<void> reauthenticate(String password);
+
+  /// Xóa vĩnh viễn tài khoản của người dùng hiện tại. Cần đăng nhập lại gần đây (`requires-recent-login`). Chưa đăng nhập → `no-current-user`.
+  Future<void> deleteCurrentUser();
+}
+
+/// Mã lỗi Firebase → mã của app. Sai mật khẩu và không có tài khoản đều thành [AuthErrorCode.wrongCredentials] để không lộ email nào đã đăng ký.
+AuthErrorCode authCodeOfFirebase(String code) => switch (code) {
+      'invalid-email' => AuthErrorCode.invalidEmail,
+      'wrong-password' || 'invalid-credential' || 'invalid-login-credentials' || 'user-not-found' => AuthErrorCode.wrongCredentials,
+      'email-already-in-use' => AuthErrorCode.emailInUse,
+      'weak-password' => AuthErrorCode.weakPassword,
+      'too-many-requests' => AuthErrorCode.tooManyRequests,
+      'user-disabled' => AuthErrorCode.accountDisabled,
+      'network-request-failed' => AuthErrorCode.network,
+      'user-token-expired' || 'requires-recent-login' || 'no-current-user' => AuthErrorCode.sessionExpired,
+      _ => AuthErrorCode.unknown,
+    };

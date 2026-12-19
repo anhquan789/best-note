@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../../core/utils/zoned_time.dart';
 import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
@@ -44,7 +45,7 @@ class FakeTasksRepository implements TasksRepository {
   @override
   Future<DayTask> create(DayTask task) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (failSave) throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+    if (failSave) throw TaskException(ErrCode.taskSaveFailed.msg);
     final cur = _items[task.id];
     if (cur != null) return cur; // idempotent: gửi lại không ghi đè
     final saved = task.copyWith(revision: task.revision + 1);
@@ -55,9 +56,9 @@ class FakeTasksRepository implements TasksRepository {
   @override
   Future<DayTask> update(DayTask task) async {
     await Future<void>.delayed(const Duration(milliseconds: 200));
-    if (failSave) throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+    if (failSave) throw TaskException(ErrCode.taskSaveFailed.msg);
     final cur = _items[task.id];
-    if (cur == null) throw const TaskException('Không tìm thấy việc (có thể đã bị xóa ở nơi khác).');
+    if (cur == null) throw TaskException(ErrCode.taskNotFoundElsewhere.msg);
     if (cur.revision != task.revision) throw TaskException.conflict(cur);
     final saved = task.copyWith(revision: cur.revision + 1);
     _items[task.id] = saved;

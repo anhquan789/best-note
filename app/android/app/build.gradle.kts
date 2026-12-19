@@ -6,12 +6,14 @@ plugins {
 
 android {
     namespace = "com.bestnote.best_note"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 biên dịch với SDK 37; Flutter cảnh báo nếu app thấp hơn plugin (SDK tương thích ngược).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -72,4 +74,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

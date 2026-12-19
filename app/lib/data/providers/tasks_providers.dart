@@ -1,4 +1,8 @@
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
+import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -23,11 +27,21 @@ final taskIdProvider = Provider<String Function()>((ref) => newUuid);
 
 const maxTaskTitle = 200;
 
+/// Các việc đang được lưu (để giao diện hiện trạng thái đang lưu và bỏ qua chạm lặp). Hết khi lưu xong, kể cả khi lỗi và đã hoàn tác.
+class TaskSavingNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+  void begin(String id) => state = {...state, id};
+  void end(String id) => state = {...state}..remove(id);
+}
+
+final taskSavingProvider = NotifierProvider<TaskSavingNotifier, Set<String>>(TaskSavingNotifier.new);
+
 /// Kiểm tên việc đã cắt khoảng trắng: không rỗng, tối đa [maxTaskTitle] ký tự (đếm theo ký tự). null = hợp lệ.
 String? validateTaskTitle(String raw) {
   final t = raw.trim();
-  if (t.isEmpty) return 'Nhập tên việc trước khi thêm.';
-  if (t.runes.length > maxTaskTitle) return 'Tên tối đa $maxTaskTitle ký tự, đang dư ${t.runes.length - maxTaskTitle}';
+  if (t.isEmpty) return ErrCode.taskTitleEmpty.msg;
+  if (t.runes.length > maxTaskTitle) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxTaskTitle, t.runes.length - maxTaskTitle);
   return null;
 }
 
@@ -48,7 +62,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   TasksRepository get _repo => ref.read(tasksRepositoryProvider);
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const TaskException('Bạn không có quyền sửa việc');
+    if (!ref.read(currentRoleProvider).canEdit) throw TaskException(ErrCode.noPermEditTask.msg);
   }
 
   /// Thêm việc hạn vào ngày [due] (có thể kèm giờ). [id] giữ nguyên khi thử lại để việc tạo lặp lại không bị trùng.
@@ -56,7 +70,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     _requireEdit();
     final err = validateTaskTitle(title);
     if (err != null) throw TaskException(err);
-    if (_data == null) throw const TaskException('Danh sách việc chưa tải xong, thử lại sau giây lát.');
+    if (_data == null) throw TaskException(ErrCode.tasksNotLoaded.msg);
     final tz = ref.read(viewerTzProvider);
     final taskId = id ?? newUuid();
     final day = DateTime(due.year, due.month, due.day);
@@ -74,15 +88,15 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
       rethrow;
     } catch (_) {
       _swap(draft, null);
-      throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+      throw TaskException(ErrCode.taskSaveFailed.msg);
     }
   }
 
   /// Giao việc từ khối [blockId] của ghi chú [doc]: tạo việc mới hoặc cập nhật việc đã gắn với khối đó (giữ id, revision và trạng thái xong). Trả về bản đã lưu.
   /// Chỉ chủ sở hữu, quản trị viên, người chỉnh sửa; người nhận phải thuộc [members]. Cùng quy ước lạc quan/hoàn lại như [create].
-  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members}) async {
+  Future<DayTask> assignFromBlock(NoteDocument doc, String blockId, {String assigneeId = '', required DateTime due, int? timeMinutes, required Set<String> members, int? remindMinutes, bool setRemind = false}) async {
     _requireAssign();
-    if (_data == null) throw const TaskException('Danh sách việc chưa tải xong, thử lại sau giây lát.');
+    if (_data == null) throw TaskException(ErrCode.tasksNotLoaded.msg);
     final tz = ref.read(viewerTzProvider);
     final day = DateTime(due.year, due.month, due.day);
     final DayTask built;
@@ -93,22 +107,24 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
           members: members,
           dueDate: timeMinutes == null ? day : null,
           dueUtc: timeMinutes == null ? null : utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz),
-          tz: timeMinutes == null ? null : tz);
+          tz: timeMinutes == null ? null : tz,
+          remindMinutes: remindMinutes);
     } on NoteTaskException catch (e) {
       throw TaskException(e.message);
     }
     final existing = _items.where((t) => t.noteId == doc.id && t.blockId == blockId).firstOrNull;
     if (existing == null) return _createDraft(built);
+    final remind = setRemind ? built.remindMinutes : existing.remindMinutes;
     final next = built.hasTime
-        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId)
-        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId);
+        ? DayTask.timed(id: existing.id, title: built.title, dueUtc: built.dueUtc!, tz: built.tz!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId, remindMinutes: remind)
+        : DayTask.dated(id: existing.id, title: built.title, dueDate: built.dueDate!, done: existing.done, revision: existing.revision, assigneeId: built.assigneeId, noteId: built.noteId, blockId: built.blockId, remindMinutes: remind);
     return _edit(existing.id, (_) => next);
   }
 
   /// Đổi người được giao của việc [id] ('' = bỏ giao); người nhận phải thuộc [members].
   Future<DayTask> setAssignee(String id, String assigneeId, {required Set<String> members}) async {
     _requireAssign();
-    if (assigneeId.isNotEmpty && !members.contains(assigneeId)) throw const TaskException('Người được giao không còn trong không gian làm việc.');
+    if (assigneeId.isNotEmpty && !members.contains(assigneeId)) throw TaskException(ErrCode.assigneeGone.msg);
     return await _edit(id, (t) => t.copyWith(assigneeId: assigneeId));
   }
 
@@ -131,7 +147,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   }
 
   void _requireAssign() {
-    if (!canAssignTasks(ref.read(currentRoleProvider))) throw const TaskException('Bạn không có quyền giao việc');
+    if (!canAssignTasks(ref.read(currentRoleProvider))) throw TaskException(ErrCode.noPermAssignTask.msg);
   }
 
   Future<DayTask> _createDraft(DayTask draft) async {
@@ -145,7 +161,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
       rethrow;
     } catch (_) {
       _swap(draft, null);
-      throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+      throw TaskException(ErrCode.taskSaveFailed.msg);
     }
   }
 
@@ -160,9 +176,10 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   Future<DayTask> _edit(String id, DayTask Function(DayTask) change) async {
     _requireEdit();
     final before = _items.where((t) => t.id == id).firstOrNull;
-    if (before == null) throw const TaskException('Không tìm thấy việc (có thể đã bị xóa).');
+    if (before == null) throw TaskException(ErrCode.taskNotFoundDeleted.msg);
     final next = change(before);
     _set([for (final t in _items) t.id == id ? next : t]);
+    final saving = ref.read(taskSavingProvider.notifier)..begin(id);
     try {
       final saved = await _repo.update(next);
       _swap(next, saved);
@@ -173,7 +190,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
       rethrow;
     } catch (_) {
       _swap(next, before);
-      throw const TaskException('Không lưu được việc. Kiểm tra mạng rồi thử lại.');
+      throw TaskException(ErrCode.taskSaveFailed.msg);
+    } finally {
+      saving.end(id);
     }
   }
 

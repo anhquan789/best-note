@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../l10n/error_l10n.dart';
+import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -12,6 +14,7 @@ import 'scope_chooser.dart';
 /// Sự kiện lặp hỏi phạm vi (EVT-SCOPE) rồi sửa theo phạm vi; sự kiện thường sửa thẳng. Lỗi (kể cả xung đột) hiện thông báo, danh sách đã được hoàn lại.
 Future<void> saveDraggedTimes(BuildContext context, WidgetRef ref, CalendarEvent occurrence, DateTime day, int startMin, int endMin) async {
   final messenger = ScaffoldMessenger.of(context);
+  final l10n = context.l10n;
   final series = ref.read(calendarProvider).asData?.value.eventById(occurrence.id);
   if (series == null || series.allDay) return;
   final viewerTz = ref.read(viewerTzProvider);
@@ -43,6 +46,6 @@ Future<void> saveDraggedTimes(BuildContext context, WidgetRef ref, CalendarEvent
   } on CalendarException catch (e) {
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(e.message)));
+      ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
   }
 }
