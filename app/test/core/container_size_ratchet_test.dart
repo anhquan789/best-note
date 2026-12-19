@@ -47,8 +47,6 @@ const _reason = 'vi phạm có sẵn khi thêm bộ dò Container (Q114); đổi
 const _existing = <String, int>{
   'core/router/app_shell.dart': 2,
   'core/widgets/app_lock_gate.dart': 2,
-  'core/widgets/assign_task_sheet.dart': 6,
-  'core/widgets/member_widgets.dart': 7,
   'core/widgets/role_sheet.dart': 4,
   'features/attachments/attachments_page.dart': 2,
   'features/auth/consent_page.dart': 2,
@@ -71,7 +69,6 @@ const _existing = <String, int>{
   'features/calendar/widgets/day_tasks.dart': 2,
   'features/editor/editor_page.dart': 4,
   'features/folders/folders_page.dart': 4,
-  'features/notes/new_note_page.dart': 7,
   'features/notes/notes_gallery_page.dart': 1,
   'features/notes/notes_page.dart': 2,
   'features/notes/pinned_page.dart': 1,
