@@ -4,7 +4,13 @@
 /// hai uid khác nhau không bao giờ ra cùng một tên, và hệ tệp không phân biệt hoa thường cũng không làm trùng tên.
 String databaseFileNameFor(String uid) {
   if (uid.isEmpty || uid == 'local') return 'best_note.sqlite';
-  final b = StringBuffer('best_note_');
+  return 'best_note_${encodeUidForKey(uid)}.sqlite';
+}
+
+/// Mã tài khoản thành chuỗi an toàn để đặt vào tên tệp hoặc khóa lưu trữ: `a-z0-9` giữ nguyên, ký tự khác mã hóa `_xxxx` (hex 4 chữ số).
+/// Hai mã khác nhau không bao giờ ra cùng chuỗi (kể cả chỉ khác hoa/thường); không chứa `/` hay `.`.
+String encodeUidForKey(String uid) {
+  final b = StringBuffer();
   for (final u in uid.codeUnits) {
     final isLower = u >= 0x61 && u <= 0x7a;
     final isDigit = u >= 0x30 && u <= 0x39;
@@ -14,6 +20,5 @@ String databaseFileNameFor(String uid) {
       b.write('_${u.toRadixString(16).padLeft(4, '0')}');
     }
   }
-  b.write('.sqlite');
   return b.toString();
 }

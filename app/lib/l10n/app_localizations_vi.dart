@@ -12010,4 +12010,73 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAccountViaEmail => 'Đăng nhập bằng email';
+
+  @override
+  String get syncHeadDisabled => 'Chưa bật đồng bộ';
+
+  @override
+  String get syncHeadDisabledText =>
+      'Ghi chú, lịch và việc của bạn đang được lưu an toàn trên máy này. Bật đồng bộ để dùng trên nhiều máy.';
+
+  @override
+  String get syncHeadDisabledAccountText =>
+      'Đồng bộ cần đăng nhập bằng tài khoản. Hiện bạn đang dùng bản lưu trên máy này.';
+
+  @override
+  String get syncHeadDisabledConsentText =>
+      'Cần đồng ý các điều khoản trước khi đồng bộ.';
+
+  @override
+  String get syncHeadDisabledNoServerText =>
+      'Chưa kết nối được máy chủ nên chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.';
+
+  @override
+  String get syncEnableBtn => 'Bật đồng bộ';
+
+  @override
+  String get syncChipDisabled => 'Chưa bật đồng bộ';
+
+  @override
+  String get syncAccountTitle => 'Đồng bộ lên tài khoản';
+
+  @override
+  String get syncAccountSubOn =>
+      'Đang đồng bộ ghi chú, lịch và việc với tài khoản của bạn';
+
+  @override
+  String get syncAccountSubOff => 'Đang tắt: dữ liệu chỉ ở trên máy này';
+
+  @override
+  String get syncAccountNeedAccount =>
+      'Cần đăng nhập bằng tài khoản email để dùng';
+
+  @override
+  String get syncAccountNeedConsent => 'Cần đồng ý các điều khoản trước';
+
+  @override
+  String get syncAccountNoServer => 'Chưa kết nối được máy chủ';
+
+  @override
+  String get syncOptInTitle => 'Đồng bộ lên tài khoản của bạn?';
+
+  @override
+  String get syncOptInText =>
+      'Nếu bật, ghi chú, lịch và việc của bạn được lưu thêm trên máy chủ Google Cloud (Firebase, Đài Loan), gắn với tài khoản của bạn, để dùng trên nhiều máy. Ghi chú đang khóa không bao giờ rời khỏi máy này. Bạn có thể tắt bất cứ lúc nào trong Cài đặt › Đồng bộ.';
+
+  @override
+  String get syncOptInEnable => 'Bật đồng bộ';
+
+  @override
+  String get syncOptInLater => 'Để sau, chỉ lưu trên máy';
+
+  @override
+  String get syncLocalOnly => 'Chỉ ở máy này';
+
+  @override
+  String get syncLocalOnlyHint =>
+      'Ghi chú đang khóa không được đồng bộ lên tài khoản.';
+
+  @override
+  String get syncHeadErrorPermissionText =>
+      'Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng.';
 }

@@ -11553,4 +11553,69 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAccountViaEmail => 'メールでログイン中';
+
+  @override
+  String get syncHeadDisabled => '同期はオフです';
+
+  @override
+  String get syncHeadDisabledText =>
+      'メモ・カレンダー・タスクはこの端末に安全に保存されています。複数の端末で使うには同期をオンにしてください。';
+
+  @override
+  String get syncHeadDisabledAccountText =>
+      '同期にはアカウントでのサインインが必要です。現在はこの端末内のデータを使っています。';
+
+  @override
+  String get syncHeadDisabledConsentText => '同期する前に利用規約への同意が必要です。';
+
+  @override
+  String get syncHeadDisabledNoServerText =>
+      'サーバーに接続できないため同期できません。データはこの端末に安全に保存されています。';
+
+  @override
+  String get syncEnableBtn => '同期をオンにする';
+
+  @override
+  String get syncChipDisabled => '同期オフ';
+
+  @override
+  String get syncAccountTitle => 'アカウントに同期';
+
+  @override
+  String get syncAccountSubOn => 'メモ・カレンダー・タスクをアカウントと同期しています';
+
+  @override
+  String get syncAccountSubOff => 'オフ：データはこの端末のみに保存されます';
+
+  @override
+  String get syncAccountNeedAccount => 'メールアカウントでサインインすると使えます';
+
+  @override
+  String get syncAccountNeedConsent => '先に利用規約への同意が必要です';
+
+  @override
+  String get syncAccountNoServer => 'サーバーに接続できません';
+
+  @override
+  String get syncOptInTitle => 'アカウントに同期しますか？';
+
+  @override
+  String get syncOptInText =>
+      'オンにすると、メモ・カレンダー・タスクがアカウントに紐づけてGoogle Cloudのサーバー（Firebase、台湾）にも保存され、複数の端末で使えます。ロック中のメモはこの端末から出ることはありません。設定 › 同期でいつでもオフにできます。';
+
+  @override
+  String get syncOptInEnable => '同期をオンにする';
+
+  @override
+  String get syncOptInLater => '今はしない（この端末のみ）';
+
+  @override
+  String get syncLocalOnly => 'この端末のみ';
+
+  @override
+  String get syncLocalOnlyHint => 'ロック中のメモはアカウントに同期されません。';
+
+  @override
+  String get syncHeadErrorPermissionText =>
+      'サーバー側の設定がまだ整っておらず、同期が許可されていません。変更はこの端末に安全に保存されており、準備ができ次第送信されます。';
 }

@@ -6,6 +6,7 @@ import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../data/providers/sync_providers.dart';
 import '../../data/providers/sync_settings_providers.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
@@ -65,12 +66,30 @@ class SyncSettingsPage extends ConsumerWidget {
           ]),
         );
 
+    // "Đồng bộ lên tài khoản": MẶC ĐỊNH TẮT; cần tài khoản thật + đã đồng ý. Thiếu điều kiện thì chỉ giải thích, không có công tắc.
+    final block = ref.watch(syncBlockProvider);
+    final optIn = ref.watch(syncOptInProvider);
+    final account = switch (block) {
+      SyncBlock.notRealAccount => ruleRow('cloud_off', context.l10n.syncAccountTitle, 'sync-account-need', context.l10n.syncAccountNeedAccount),
+      SyncBlock.noConsent => ruleRow('cloud_off', context.l10n.syncAccountTitle, 'sync-account-need', context.l10n.syncAccountNeedConsent),
+      _ => toggleRow(
+          'sync-account',
+          'cloud_sync',
+          context.l10n.syncAccountTitle,
+          switch (block) { SyncBlock.none => context.l10n.syncAccountSubOn, SyncBlock.noServer => context.l10n.syncAccountNoServer, _ => context.l10n.syncAccountSubOff },
+          optIn.enabled,
+          () => optIn.enabled ? ref.read(syncOptInProvider.notifier).disable() : ref.read(syncOptInProvider.notifier).enable(),
+        ),
+    };
+
     final cellular = s.wifiOnly ? context.l10n.settingsSyncRuleCellularWifiOnly : (s.lowData ? context.l10n.settingsSyncRuleCellularLow : context.l10n.settingsSyncRuleCellularNormal);
 
     return Material(
       type: MaterialType.transparency,
       child: SettingsSubpage(title: context.l10n.settingsSyncTitle, children: [
         Text(context.l10n.settingsSyncLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+        const SizedBox(height: AppTokens.s4),
+        card([account]),
         if (paused) ...[
           const SizedBox(height: AppTokens.s4),
           Container(
