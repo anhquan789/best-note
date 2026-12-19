@@ -87,7 +87,13 @@ Map<String, Object?> attachmentPayload(NoteAttachment a) => {'id': a.id, 'noteId
 // ---- Ngược lại: dựng mô hình từ JSON của thao tác/bản máy chủ. Dữ liệu sai kiểu không làm sập: dùng giá trị mặc định. ----
 
 String _s(Object? v) => v is String ? v : '';
-DateTime? _dt(Object? v) => v is String ? DateTime.tryParse(v)?.toUtc() : null;
+/// Ngày thuần `yyyy-MM-dd` là ngày UTC (không phải nửa đêm theo giờ máy: sẽ lệch một ngày ở múi giờ dương); còn lại là ISO 8601 có múi giờ.
+DateTime? _dt(Object? v) {
+  if (v is! String) return null;
+  final d = DateTime.tryParse(v);
+  if (d == null) return null;
+  return v.length == 10 ? DateTime.utc(d.year, d.month, d.day) : d.toUtc();
+}
 
 CalendarEvent eventFromPayload(Map<String, Object?> p, {required int revision}) {
   final ex = [for (final e in (p['exdates'] as List? ?? const [])) if (_dt(e) != null) _dt(e)!];

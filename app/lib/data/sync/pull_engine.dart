@@ -4,8 +4,12 @@ import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../firebase/doc_store.dart';
 import '../firebase/firestore_remote_gateway.dart' show personalWorkspaceId;
+import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/folder.dart';
+import '../models/note_template.dart';
+import '../models/tag.dart';
 import 'note_merge.dart' show documentFromPayload;
+import 'payloads.dart' show eventFromPayload, taskFromPayload;
 import 'remote_gateway.dart' show RemoteUnavailable;
 
 /// Kết quả một lượt kéo về.
@@ -27,7 +31,8 @@ class PullReport {
 
 /// Kéo dữ liệu từ không gian cá nhân `workspaces/p_<uid>` về DB cục bộ theo con trỏ (SYNC-DESIGN §3.1).
 ///
-/// Thư mục kéo trước ghi chú. Mỗi bộ sưu tập: phân trang `(updatedAt, mã tài liệu)`, MỖI TRANG MỘT GIAO DỊCH Drift cùng với việc lưu con trỏ,
+/// Thứ tự kéo theo khóa ngoại: thư mục, thẻ và mẫu trước; rồi ghi chú (mang thẻ, nằm trong thư mục); rồi sự kiện và việc; liên kết sự kiện–ghi chú
+/// cuối cùng (cần cả sự kiện lẫn ghi chú; chưa có thì HOÃN và thử lại ở lượt sau, không mất). Mỗi bộ sưu tập: phân trang `(updatedAt, mã tài liệu)`, MỖI TRANG MỘT GIAO DỊCH Drift cùng với việc lưu con trỏ,
 /// nên giao diện không thấy trạng thái nửa trang và mất mạng giữa chừng thì lần sau tiếp tục đúng sau trang cuối đã xong.
 /// Bản ghi cục bộ còn thao tác trong outbox KHÔNG bị ghi đè: để thao tác đó đẩy lên và để so sánh-và-đặt quyết định.
 ///
@@ -44,9 +49,26 @@ class PullEngine {
 
   String get _base => 'workspaces/${personalWorkspaceId(uid)}';
 
+  /// Các bộ sưu tập kéo về, theo thứ tự áp dụng.
+  static const collections = ['folders', 'tags', 'templates', 'notes', 'events', 'tasks', 'eventNotes'];
+
+  /// Tên thực thể trong outbox của từng bộ sưu tập (liên kết sự kiện–ghi chú dùng khóa riêng nên kiểm thao tác chờ ngay trong [_eventNote]).
+  static const _outboxEntity = {'folders': 'folder', 'tags': 'tag', 'templates': 'template', 'notes': 'note', 'events': 'event', 'tasks': 'task'};
+
+  Future<_Outcome> _apply(String entity, DocSnap d, {bool force = false}) => switch (entity) {
+        'folders' => _folder(d, force: force),
+        'tags' => _tag(d, force: force),
+        'templates' => _template(d, force: force),
+        'notes' => _note(d, force: force),
+        'events' => _event(d, force: force),
+        'tasks' => _task(d, force: force),
+        'eventNotes' => _eventNote(d, force: force),
+        _ => throw ArgumentError(entity),
+      };
+
   Future<PullReport> pull() async {
     var pages = 0, applied = 0, removed = 0, skipped = 0;
-    for (final entity in const ['folders', 'notes']) {
+    for (final entity in collections) {
       final retried = await _retryDeferred(entity);
       applied += retried.applied;
       removed += retried.removed;
@@ -64,7 +86,7 @@ class PullEngine {
         await db.transaction(() async {
           for (final d in page) {
             try {
-              final outcome = entity == 'folders' ? await _folder(d) : await _note(d);
+              final outcome = await _apply(entity, d);
               switch (outcome) {
                 case _Outcome.applied:
                   applied++;
@@ -98,7 +120,8 @@ class PullEngine {
   Future<({int applied, int removed})> _retryDeferred(String entity) async {
     var applied = 0, removed = 0;
     for (final id in await db.syncDeferred.all(entity)) {
-      if (await db.outbox.hasOps(entity == 'folders' ? 'folder' : 'note', id)) continue;
+      final owner = _outboxEntity[entity];
+      if (owner != null && await db.outbox.hasOps(owner, id)) continue;
       final path = '$_base/$entity/$id';
       final Map<String, Object?>? data;
       try {
@@ -112,7 +135,7 @@ class PullEngine {
       }
       await db.transaction(() async {
         try {
-          final o = entity == 'folders' ? await _folder(DocSnap(path: path, data: data!), force: true) : await _note(DocSnap(path: path, data: data!), force: true);
+          final o = await _apply(entity, DocSnap(path: path, data: data!), force: true);
           if (o == _Outcome.applied) applied++;
           if (o == _Outcome.removed) removed++;
           if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(entity, id);
@@ -155,6 +178,108 @@ class PullEngine {
       deletedBy: trashed is DateTime && data['deletedBy'] is String ? data['deletedBy']! as String : '',
       tagIds: [for (final t in wantTags) if (haveTags.contains(t)) t],
     ));
+    return _Outcome.applied;
+  }
+
+  Future<_Outcome> _tag(DocSnap d, {bool force = false}) async {
+    final id = d.id, data = d.data;
+    if (await db.outbox.hasOps('tag', id)) return _Outcome.deferred;
+    final existing = await (db.select(db.tagRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    if (data['purged'] == true) {
+      if (existing == null) return _Outcome.unchanged;
+      await db.tags.delete(id); // khóa ngoại gỡ thẻ khỏi mọi ghi chú
+      return _Outcome.removed;
+    }
+    final name = data['name'];
+    if (name is! String || name.isEmpty) throw const FormatException('tag');
+    final color = data['colorIndex'] is int ? data['colorIndex']! as int : 0;
+    if (existing == null) {
+      await db.tags.insert(Tag(id: id, name: name, colorIndex: color, count: 0));
+    } else if (!force && existing.name == name && existing.colorIndex == color) {
+      return _Outcome.unchanged;
+    } else {
+      await db.tags.update(id, name: name, colorIndex: color);
+    }
+    return _Outcome.applied;
+  }
+
+  Future<_Outcome> _template(DocSnap d, {bool force = false}) async {
+    final id = d.id, data = d.data;
+    if (await db.outbox.hasOps('template', id)) return _Outcome.deferred;
+    final existing = await db.templates.byId(id);
+    if (data['purged'] == true) {
+      if (existing == null) return _Outcome.unchanged;
+      await db.templates.delete(id);
+      return _Outcome.removed;
+    }
+    final name = data['name'];
+    if (name is! String || name.isEmpty) throw const FormatException('template');
+    String str(String k) => data[k] is String ? data[k]! as String : '';
+    final blocks = [
+      for (final b in (data['blocks'] as List? ?? const []))
+        if (b is Map) TemplateBlock(TemplateBlockKind.values.byName('${b['kind']}'), b['text'] is String ? b['text'] as String : ''),
+    ];
+    final t = NoteTemplate(id: id, name: name, description: str('description'), icon: str('icon'), colorIndex: data['colorIndex'] is int ? data['colorIndex']! as int : 0, blocks: blocks, custom: true, createdBy: str('createdBy'));
+    final index = data['index'] is int ? data['index']! as int : null;
+    if (!force && existing != null && existing.name == t.name && existing.description == t.description && existing.icon == t.icon && existing.colorIndex == t.colorIndex && existing.createdBy == t.createdBy && _sameBlocks(existing.blocks, blocks)) return _Outcome.unchanged;
+    await db.templates.upsert(t, position: index);
+    return _Outcome.applied;
+  }
+
+  static bool _sameBlocks(List<TemplateBlock> a, List<TemplateBlock> b) => a.length == b.length && [for (var i = 0; i < a.length; i++) a[i].kind == b[i].kind && a[i].text == b[i].text].every((x) => x);
+
+  Future<_Outcome> _event(DocSnap d, {bool force = false}) async {
+    final id = d.id, data = d.data;
+    final rev = data['revision'];
+    if (rev is! int || data['title'] is! String) throw const FormatException('event');
+    if (await db.outbox.hasOps('event', id)) return _Outcome.deferred;
+    final existing = await db.events.byId(id);
+    if (data['purged'] == true) {
+      if (existing == null) return _Outcome.unchanged;
+      await db.events.delete(id);
+      await db.eventNotes.deleteForEvent(id);
+      return _Outcome.removed;
+    }
+    if (!force && existing != null && existing.revision == rev) return _Outcome.unchanged;
+    await db.events.upsert(eventFromPayload({...data, 'id': id}, revision: rev));
+    return _Outcome.applied;
+  }
+
+  Future<_Outcome> _task(DocSnap d, {bool force = false}) async {
+    final id = d.id, data = d.data;
+    final rev = data['revision'];
+    if (rev is! int || data['title'] is! String) throw const FormatException('task');
+    if (await db.outbox.hasOps('task', id)) return _Outcome.deferred;
+    final existing = await db.tasks.byId(id);
+    if (data['purged'] == true) {
+      if (existing == null) return _Outcome.unchanged;
+      await db.tasks.delete(id);
+      return _Outcome.removed;
+    }
+    if (!force && existing != null && existing.revision == rev) return _Outcome.unchanged;
+    await db.tasks.upsert(taskFromPayload({...data, 'id': id}, revision: rev));
+    return _Outcome.applied;
+  }
+
+  /// Liên kết sự kiện–ghi chú: khóa (sự kiện, lần xảy ra) lấy từ nội dung tài liệu (mã tài liệu chỉ là bản mã hóa của khóa). Liên kết còn sống cần cả
+  /// sự kiện lẫn ghi chú đã có ở máy này; chưa có thì HOÃN (lượt sau thử lại), không bỏ.
+  Future<_Outcome> _eventNote(DocSnap d, {bool force = false}) async {
+    final data = d.data;
+    final eventId = data['eventId'], occ = data['occurrenceUtc'], noteId = data['noteId'];
+    if (eventId is! String || eventId.isEmpty || noteId is! String || (occ != null && occ is! String)) throw const FormatException('event_note');
+    final occurrence = occ == null ? null : DateTime.parse(occ as String).toUtc();
+    final key = '$eventId|${occurrence?.millisecondsSinceEpoch ?? 'series'}';
+    if (await db.outbox.hasOps('event_note', key)) return _Outcome.deferred;
+    final existing = await db.eventNotes.find(eventId, occurrence);
+    if (data['purged'] == true) {
+      if (existing == null) return _Outcome.unchanged;
+      await db.eventNotes.deleteLink(eventId, occurrence);
+      return _Outcome.removed;
+    }
+    if (noteId.isEmpty) throw const FormatException('event_note');
+    if (await db.events.byId(eventId) == null || await db.notes.byId(noteId) == null) return _Outcome.deferred;
+    if (!force && existing != null && existing.noteId == noteId) return _Outcome.unchanged;
+    await db.eventNotes.upsert(EventNoteLink(eventId: eventId, occurrenceStartUtc: occurrence, noteId: noteId));
     return _Outcome.applied;
   }
 
