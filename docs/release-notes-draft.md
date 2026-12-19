@@ -199,6 +199,7 @@
 - container-size-burndown-1: nhánh `chore/container-size-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-2: nhánh `chore/container-size-burndown-2` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-3: nhánh `chore/container-size-burndown-3` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- container-size-burndown-4: nhánh `chore/container-size-burndown-4` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - core-widgets-spacing-burndown: nhánh `chore/core-widgets-spacing-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - core-widgets-spacing-burndown-2: nhánh `chore/core-widgets-spacing-burndown-2` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - core-widgets-spacing-burndown-3: nhánh `chore/core-widgets-spacing-burndown-3` là việc nội bộ (test/chore), không đưa vào Có gì mới
