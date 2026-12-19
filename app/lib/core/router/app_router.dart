@@ -177,7 +177,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       appRoute(path: '/delete/info', builder: (_, _) => const DeleteInfoPage()),
       appRoute(path: '/delete/owner', builder: (_, _) => const DeleteOwnerPage()),
       appRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),
-      appRoute(path: '/delete/done', builder: (_, _) => const DeleteDonePage()),
+      appRoute(path: '/delete/done', builder: (_, state) => DeleteDonePage(cloud: state.uri.queryParameters['cloud'] == '1')),
       StatefulShellRoute.indexedStack(
         // Chi tiết/sửa sự kiện là màn toàn trang (prototype `data-shell="none"`): ẩn thanh tab đáy.
         builder: (context, state, shell) => OpenLastHost(child: SetupOfferHost(child: SyncOptInHost(child: AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event'))))),

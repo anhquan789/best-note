@@ -15,7 +15,10 @@ abstract class DocStore {
   /// (null = từ đầu), tối đa [limit]. Tài liệu thiếu `updatedAt` không có mặt. Dùng để kéo về theo con trỏ (SYNC-DESIGN §3.1).
   Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit});
 
-  /// Áp dụng tất cả hoặc không gì cả.
+  /// Tối đa [limit] tài liệu đầu của bộ sưu tập [collectionPath] (không bảo đảm thứ tự; kể cả tombstone). Dùng để dọn dần khi xóa tài khoản.
+  Future<List<DocSnap>> list(String collectionPath, {required int limit});
+
+  /// Áp dụng tất cả hoặc không gì cả (gồm cả lệnh xóa, [DocWrite.delete]).
   Future<void> commit(List<DocWrite> writes);
 
   /// Giao dịch đọc-rồi-ghi: mọi lần đọc qua [DocTxn.get] đi TRƯỚC mọi lần ghi; các lần ghi chỉ có hiệu lực (nguyên tử) khi [body] hoàn tất,
@@ -47,10 +50,17 @@ class DocSnap {
 
 /// Một thao tác ghi. [merge] true: chỉ đặt các trường đã cho (giữ trường khác); false: thay cả tài liệu.
 class DocWrite {
-  const DocWrite.set(this.path, this.data, {this.merge = true});
+  const DocWrite.set(this.path, this.data, {this.merge = true}) : isDelete = false;
+
+  /// Xóa tài liệu; xóa tài liệu chưa có không phải lỗi.
+  const DocWrite.delete(this.path)
+      : data = const {},
+        merge = false,
+        isDelete = true;
   final String path;
   final Map<String, Object?> data;
   final bool merge;
+  final bool isDelete;
 }
 
 /// Dấu "giờ do máy chủ đặt" (đồng hồ máy khách không đáng tin). Kho thay bằng [DateTime] UTC khi ghi.

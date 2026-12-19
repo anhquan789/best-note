@@ -25,6 +25,12 @@ abstract class FirebaseAuthGateway {
   Future<AuthGatewayUser> signIn(String email, String password);
   Future<void> signOut();
   Future<void> sendPasswordReset(String email);
+
+  /// Đăng nhập lại người dùng hiện tại bằng mật khẩu (không đổi phiên). Chưa đăng nhập → mã `no-current-user`.
+  Future<void> reauthenticate(String password);
+
+  /// Xóa vĩnh viễn tài khoản của người dùng hiện tại. Cần đăng nhập lại gần đây (`requires-recent-login`). Chưa đăng nhập → `no-current-user`.
+  Future<void> deleteCurrentUser();
 }
 
 /// Mã lỗi Firebase → mã của app. Sai mật khẩu và không có tài khoản đều thành [AuthErrorCode.wrongCredentials] để không lộ email nào đã đăng ký.
@@ -36,6 +42,6 @@ AuthErrorCode authCodeOfFirebase(String code) => switch (code) {
       'too-many-requests' => AuthErrorCode.tooManyRequests,
       'user-disabled' => AuthErrorCode.accountDisabled,
       'network-request-failed' => AuthErrorCode.network,
-      'user-token-expired' || 'requires-recent-login' => AuthErrorCode.sessionExpired,
+      'user-token-expired' || 'requires-recent-login' || 'no-current-user' => AuthErrorCode.sessionExpired,
       _ => AuthErrorCode.unknown,
     };

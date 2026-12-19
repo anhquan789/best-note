@@ -104,6 +104,23 @@ class EmulatorDocStore implements DocStore {
   }
 
   @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async {
+    final i = collectionPath.lastIndexOf('/');
+    final parent = collectionPath.substring(0, i), coll = collectionPath.substring(i + 1);
+    final r = await _post(Uri.parse('http://$_host/v1/$_docs/${_seg(parent)}:runQuery'), {
+      'structuredQuery': {
+        'from': [{'collectionId': coll}],
+        'limit': limit,
+      },
+    });
+    return [
+      for (final row in r['_'] as List)
+        if ((row as Map)['document'] != null)
+          DocSnap(path: ((row['document'] as Map)['name'] as String).split('/documents/').last, data: _decodeFields((row['document'] as Map)['fields'] as Map?)),
+    ];
+  }
+
+  @override
   Future<void> commit(List<DocWrite> writes) async {
     await _post(_url(':commit'), {'writes': _encodeWrites(writes)});
   }
@@ -111,6 +128,10 @@ class EmulatorDocStore implements DocStore {
   List<Map<String, Object?>> _encodeWrites(List<DocWrite> writes) {
     final out = <Map<String, Object?>>[];
     for (final w in writes) {
+      if (w.isDelete) {
+        out.add({'delete': '$_docs/${w.path}'});
+        continue;
+      }
       final plain = <String, Object?>{}, stamps = <String>[];
       w.data.forEach((k, v) => v is ServerTimestamp ? stamps.add(k) : plain[k] = v);
       out.add({

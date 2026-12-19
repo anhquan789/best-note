@@ -6011,5 +6011,14 @@
   "syncOptInLater": "Để sau, chỉ lưu trên máy",
   "syncLocalOnly": "Chỉ ở máy này",
   "syncLocalOnlyHint": "Ghi chú đang khóa không được đồng bộ lên tài khoản.",
-  "syncHeadErrorPermissionText": "Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng."
+  "syncHeadErrorPermissionText": "Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng.",
+  "authDelConfirmPasswordHint": "Mật khẩu",
+  "authDelConfirmVerifyBtn": "Xác minh mật khẩu",
+  "authDelRunning": "Đang xóa dữ liệu của tài khoản trên máy chủ…",
+  "authDelErrCloudNetwork": "Mất kết nối giữa chừng nên mới xóa được một phần. Nối lại mạng rồi chạm Thử lại để xóa tiếp. Mở app lần sau, việc xóa cũng tự tiếp tục.",
+  "authDelErrCloudPermission": "Máy chủ từ chối thao tác xóa (cấu hình phía máy chủ chưa sẵn sàng). Chưa xóa gì thêm; dữ liệu trên máy vẫn nguyên.",
+  "authDelRetry": "Thử lại",
+  "authDelDoneCloud1": "Dữ liệu của tài khoản đã được xóa khỏi máy chủ",
+  "authDelDoneCloud2": "Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được",
+  "authDelDoneCloud3": "Dữ liệu đang có trên máy này được giữ nguyên"
 }

@@ -12079,4 +12079,36 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get syncHeadErrorPermissionText =>
       'Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng.';
+
+  @override
+  String get authDelConfirmPasswordHint => 'Mật khẩu';
+
+  @override
+  String get authDelConfirmVerifyBtn => 'Xác minh mật khẩu';
+
+  @override
+  String get authDelRunning => 'Đang xóa dữ liệu của tài khoản trên máy chủ…';
+
+  @override
+  String get authDelErrCloudNetwork =>
+      'Mất kết nối giữa chừng nên mới xóa được một phần. Nối lại mạng rồi chạm Thử lại để xóa tiếp. Mở app lần sau, việc xóa cũng tự tiếp tục.';
+
+  @override
+  String get authDelErrCloudPermission =>
+      'Máy chủ từ chối thao tác xóa (cấu hình phía máy chủ chưa sẵn sàng). Chưa xóa gì thêm; dữ liệu trên máy vẫn nguyên.';
+
+  @override
+  String get authDelRetry => 'Thử lại';
+
+  @override
+  String get authDelDoneCloud1 =>
+      'Dữ liệu của tài khoản đã được xóa khỏi máy chủ';
+
+  @override
+  String get authDelDoneCloud2 =>
+      'Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được';
+
+  @override
+  String get authDelDoneCloud3 =>
+      'Dữ liệu đang có trên máy này được giữ nguyên';
 }

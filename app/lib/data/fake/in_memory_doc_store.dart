@@ -43,12 +43,22 @@ class InMemoryDocStore implements DocStore {
     return rest.take(limit).toList();
   }
 
+  @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async => [
+        for (final e in _docs.entries)
+          if (_parent(e.key) == collectionPath) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+      ].take(limit).toList();
+
   String _parent(String path) => path.substring(0, path.lastIndexOf('/'));
 
   @override
   Future<void> commit(List<DocWrite> writes) async {
     final stamp = _now();
     for (final w in writes) {
+      if (w.isDelete) {
+        _docs.remove(w.path);
+        continue;
+      }
       final data = <String, Object?>{for (final e in w.data.entries) e.key: e.value is ServerTimestamp ? stamp : _copy(e.value)};
       if (w.merge) {
         _docs[w.path] = {...?_docs[w.path], ...data};

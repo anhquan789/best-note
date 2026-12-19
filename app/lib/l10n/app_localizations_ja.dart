@@ -11618,4 +11618,33 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get syncHeadErrorPermissionText =>
       'サーバー側の設定がまだ整っておらず、同期が許可されていません。変更はこの端末に安全に保存されており、準備ができ次第送信されます。';
+
+  @override
+  String get authDelConfirmPasswordHint => 'パスワード';
+
+  @override
+  String get authDelConfirmVerifyBtn => 'パスワードを確認';
+
+  @override
+  String get authDelRunning => 'サーバー上のアカウントデータを削除しています…';
+
+  @override
+  String get authDelErrCloudNetwork =>
+      '途中で接続が切れたため、一部しか削除できていません。ネットワークに再接続して「再試行」をタップすると続きを削除します。次にアプリを開いたときも自動で再開します。';
+
+  @override
+  String get authDelErrCloudPermission =>
+      'サーバーが削除を拒否しました（サーバー側の設定が未完了です）。これ以上は削除されておらず、この端末のデータはそのままです。';
+
+  @override
+  String get authDelRetry => '再試行';
+
+  @override
+  String get authDelDoneCloud1 => 'アカウントのデータをサーバーから削除しました';
+
+  @override
+  String get authDelDoneCloud2 => 'ログイン用アカウントを削除しました。このアカウントでは再ログインできません';
+
+  @override
+  String get authDelDoneCloud3 => 'この端末にあるデータはそのまま残ります';
 }

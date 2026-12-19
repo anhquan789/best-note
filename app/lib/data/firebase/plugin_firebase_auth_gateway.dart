@@ -37,4 +37,19 @@ class PluginFirebaseAuthGateway implements FirebaseAuthGateway {
 
   @override
   Future<void> sendPasswordReset(String email) => _guard(() => _auth.sendPasswordResetEmail(email: email));
+
+  @override
+  Future<void> reauthenticate(String password) => _guard(() async {
+        final u = _auth.currentUser;
+        final email = u?.email;
+        if (u == null || email == null) throw const AuthGatewayException('no-current-user');
+        await u.reauthenticateWithCredential(EmailAuthProvider.credential(email: email, password: password));
+      });
+
+  @override
+  Future<void> deleteCurrentUser() => _guard(() async {
+        final u = _auth.currentUser;
+        if (u == null) throw const AuthGatewayException('no-current-user');
+        await u.delete();
+      });
 }

@@ -21691,6 +21691,60 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng.'**
   String get syncHeadErrorPermissionText;
+
+  /// No description provided for @authDelConfirmPasswordHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu'**
+  String get authDelConfirmPasswordHint;
+
+  /// No description provided for @authDelConfirmVerifyBtn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh mật khẩu'**
+  String get authDelConfirmVerifyBtn;
+
+  /// No description provided for @authDelRunning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang xóa dữ liệu của tài khoản trên máy chủ…'**
+  String get authDelRunning;
+
+  /// No description provided for @authDelErrCloudNetwork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mất kết nối giữa chừng nên mới xóa được một phần. Nối lại mạng rồi chạm Thử lại để xóa tiếp. Mở app lần sau, việc xóa cũng tự tiếp tục.'**
+  String get authDelErrCloudNetwork;
+
+  /// No description provided for @authDelErrCloudPermission.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chủ từ chối thao tác xóa (cấu hình phía máy chủ chưa sẵn sàng). Chưa xóa gì thêm; dữ liệu trên máy vẫn nguyên.'**
+  String get authDelErrCloudPermission;
+
+  /// No description provided for @authDelRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get authDelRetry;
+
+  /// No description provided for @authDelDoneCloud1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu của tài khoản đã được xóa khỏi máy chủ'**
+  String get authDelDoneCloud1;
+
+  /// No description provided for @authDelDoneCloud2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được'**
+  String get authDelDoneCloud2;
+
+  /// No description provided for @authDelDoneCloud3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu đang có trên máy này được giữ nguyên'**
+  String get authDelDoneCloud3;
 }
 
 class _AppLocalizationsDelegate
