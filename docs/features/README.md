@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 184 thư mục chức năng.
+Tổng: 185 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -99,6 +99,7 @@ Tổng: 184 thư mục chức năng.
 | [meeting-find-todo](meeting-find-todo/README.md) | Tìm trong ghi chú họp + Việc từ cuộc họp |  |  |
 | [month-cell-more-allday](month-cell-more-allday/README.md) | Ô ngày lịch tháng: nền theo số sự kiện, dấu cả ngày, nhãn đọc được | WP-19 | `SCR-CAL-MONTH` |
 | [month-day-row-spacing](month-day-row-spacing/README.md) | Lịch tháng: dòng ngày ở bảng dưới có khoảng thở giữa "Mở ngày" và "+ Thêm" | WP-19 | `SCR-CAL-MONTH` |
+| [month-grid-200-scale](month-grid-200-scale/README.md) | Lưới tháng ở cỡ chữ 200% |  |  |
 | [month-hint-arrows](month-hint-arrows/README.md) | Lịch tháng: mũi tên đổi tháng nhỏ ở dòng gợi ý | WP-19 | `SCR-CAL-MONTH` |
 | [new-screens-a11y-sweep](new-screens-a11y-sweep/README.md) | Quét a11y các màn đổi trong đợt Q118–Q134 | WP-19 |  |
 | [note-actions](note-actions/README.md) | Thao tác ghi chú: ghim, thư mục, thẻ, nhân đôi, xóa · Ghim và Gần đây · Ghi chú nhanh | WP-01 | `SCR-NOTE-ACTIONS`, `SCR-NOTE-PINNED`, `SCR-NOTE-QUICK` |
