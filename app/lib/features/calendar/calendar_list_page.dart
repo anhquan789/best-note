@@ -336,7 +336,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                 label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: AppTokens.touchLg, height: AppTokens.touchLg, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),
@@ -372,7 +372,7 @@ class _Group extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
               color: isToday ? t.accentSoft : t.surface2,
               child: Row(children: [
-                Container(width: 34, height: 34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1))),
+                Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1))),
                 const SizedBox(width: AppTokens.s3),
                 Expanded(child: Text(labels.agendaDay(day), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(isToday ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
                 if (rel.isNotEmpty)
@@ -428,7 +428,7 @@ class _Row extends StatelessWidget {
                   : Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [Text(start!, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700, h: 1.3)), Text(end!, style: ts(t.ink3, AppTokens.tXs, h: 1.3))]),
             ),
             const SizedBox(width: AppTokens.s3),
-            Container(width: 4, margin: const EdgeInsets.symmetric(vertical: AppTokens.sHalf), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+            Container(width: AppTokens.d4, margin: const EdgeInsets.symmetric(vertical: AppTokens.sHalf), decoration: BoxDecoration(color: palette[e.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
             const SizedBox(width: AppTokens.s3),
             Expanded(child: Align(alignment: Alignment.centerLeft, child: Text(e.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)))),
           ]),

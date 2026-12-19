@@ -83,7 +83,7 @@ class NoteRow extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Container(
-                width: 4,
+                width: AppTokens.d4,
                 constraints: const BoxConstraints(minHeight: 44),
                 decoration: BoxDecoration(color: t.eventColors[note.colorIndex], borderRadius: BorderRadius.circular(AppTokens.rGrab)),
               ),
@@ -157,8 +157,8 @@ class _Meta extends StatelessWidget {
     return Row(
       children: [
         Container(
-          width: 22,
-          height: 22,
+          width: AppTokens.d22,
+          height: AppTokens.d22,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
           child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh)),
@@ -168,7 +168,7 @@ class _Meta extends StatelessWidget {
         if (folderName.isNotEmpty) ...[const SizedBox(width: AppTokens.s1h), Flexible(child: Text('· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
         if (note.collab > 0) ...[
           const SizedBox(width: AppTokens.s1h),
-          Container(width: 8, height: 8, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
+          Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),
           const SizedBox(width: AppTokens.s1h),
           Text('${note.collab}', style: TextStyle(color: t.success, fontSize: AppTokens.tXs, height: _lh)),
         ],

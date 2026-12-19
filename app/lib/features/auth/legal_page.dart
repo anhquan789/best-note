@@ -171,7 +171,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _setTab(k),
                       child: Container(
-                        height: 44,
+                        height: AppTokens.touchMin,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: k == _tab ? t.surface : Colors.transparent,
@@ -188,7 +188,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
           ),
           Container(
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
-            height: 52,
+            height: AppTokens.d52,
             child: ListView(
               controller: _tocScroll,
               scrollDirection: Axis.horizontal,
@@ -204,7 +204,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                         if (c != null) Scrollable.ensureVisible(c, duration: context.motion.slow, curve: AppMotion.standard);
                       },
                       child: Container(
-                        height: 44,
+                        height: AppTokens.touchMin,
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
@@ -259,8 +259,8 @@ class _LegalPageState extends ConsumerState<LegalPage> {
           if (email != null) ...[
           Row(children: [
             Container(
-              width: 40,
-              height: 40,
+              width: AppTokens.s10,
+              height: AppTokens.s10,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
               child: AppIcon('mail', color: t.primary),
