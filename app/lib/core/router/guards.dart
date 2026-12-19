@@ -73,7 +73,8 @@ class SessionNotifier extends Notifier<SessionState> {
 
 final sessionProvider = NotifierProvider<SessionNotifier, SessionState>(SessionNotifier.new);
 
-const _public = {'/welcome', '/login', '/legal', '/session-expired'};
+// '/delete/done': tài khoản vừa bị xóa nên phiên đã mất; màn kết quả tĩnh vẫn phải hiện.
+const _public = {'/welcome', '/login', '/legal', '/session-expired', '/delete/done'};
 const _onboarding = {'/welcome', '/login', '/consent', '/intro', '/choose'};
 
 bool _isJoin(String path) => path.startsWith('/join/');

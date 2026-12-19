@@ -5,7 +5,7 @@ import 'firebase_auth_gateway.dart';
 
 /// Đăng nhập thật bằng Firebase Auth (Email/Password). Phiên do SDK lưu và khôi phục khi mở lại app.
 /// Quyền riêng tư: không lưu mật khẩu, không ghi email vào nhật ký hay đo lường, và mọi lỗi ra ngoài chỉ mang mã ([AuthException.message] luôn rỗng).
-class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth {
+class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, AccountAuth {
   FirebaseAuthRepository(this.gateway) {
     _user = _map(gateway.currentUser);
     _sub = gateway.userChanges.listen((u) {
@@ -81,6 +81,26 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth {
     } catch (_) {
       throw const AuthException(AuthErrorCode.unknown);
     }
+    _user = null;
+  }
+
+  Future<void> _guard(Future<void> Function() op) async {
+    try {
+      await op();
+    } on AuthGatewayException catch (e) {
+      throw AuthException(authCodeOfFirebase(e.code));
+    } catch (_) {
+      throw const AuthException(AuthErrorCode.unknown);
+    }
+  }
+
+  @override
+  Future<void> reauthenticateWithPassword(String password) => _guard(() => gateway.reauthenticate(password));
+
+  /// Sau khi xóa, cổng báo người dùng null nên [authStateChanges] phát null (cùng đường với đăng xuất từ xa).
+  @override
+  Future<void> deleteAccount() async {
+    await _guard(gateway.deleteCurrentUser);
     _user = null;
   }
 }

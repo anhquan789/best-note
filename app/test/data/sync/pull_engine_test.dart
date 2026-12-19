@@ -391,6 +391,8 @@ class _FlakyStore implements DocStore {
   @override
   Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) => _inner.where(collectionPath, field, isEqualTo);
   @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) => _inner.list(collectionPath, limit: limit);
+  @override
   Future<void> commit(List<DocWrite> writes) => _inner.commit(writes);
   @override
   Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => _inner.runTransaction(body);

@@ -3,13 +3,14 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 182 thư mục chức năng.
+Tổng: 183 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
 | [a11y-reading-order](a11y-reading-order/README.md) | Q75: thứ tự đọc của trình đọc màn hình ở 8 màn chính | WP-19 |  |
 | [a11y-reading-order-new-screens](a11y-reading-order-new-screens/README.md) | Q93: thứ tự đọc của trình đọc màn hình cho các màn đổi ở Q76–Q90 | WP-19 |  |
 | [a11y-semantics](a11y-semantics/README.md) | Trợ năng: kiểm toán Semantics, công tắc giảm chuyển động và chữ đậm |  |  |
+| [account-delete-client](account-delete-client/README.md) | Xóa tài khoản ở máy khách (gói Spark, không Functions) |  |  |
 | [account-page](account-page/README.md) | Tài khoản và đăng nhập |  |  |
 | [analytics-allowlist-guard](analytics-allowlist-guard/README.md) | Q98: test quét mã giữ cho đo lường không bị lạm dụng | WP-15 |  |
 | [analytics-events](analytics-events/README.md) | Q95: ghi các sự kiện đo lường ở đúng thao tác | WP-15 |  |

@@ -58,13 +58,20 @@ service cloud.firestore {
       return d.keys().hasOnly(['eventId', 'occurrenceUtc', 'noteId', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('noteId', '') is string;
     }
     function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
+    // Xóa tài khoản ở máy khách (Q163, SYNC-DESIGN §5; Spark không có Functions): chỉ không gian cá nhân CỦA CHÍNH MÌNH và chỉ khi hồ sơ đã đặt cờ xóa.
+    function accountDeleting(wid) {
+      return signedIn() && wid == personalWid(request.auth.uid)
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('deletionRequestedAt', null) != null;
+    }
 
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
     match /workspaces/{wid} {
-      allow read: if isMember(wid);
+      // Đã đặt cờ xóa thì đọc được cả khi không gian chưa từng tạo (trả "không có") để biết không còn gì phải dọn.
+      allow read: if isMember(wid) || accountDeleting(wid);
       // Tạo đúng một lần, chỉ cho chính mình, chỉ gói free/loại personal, giờ tạo do máy chủ, và phải kèm thành viên owner trong cùng batch.
       allow create: if signedIn()
         && wid == personalWid(request.auth.uid)
@@ -81,7 +88,8 @@ service cloud.firestore {
         && wid == personalWid(request.auth.uid)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
         && validName(request.resource.data.name);
-      allow delete: if false; // không xóa để tạo lại; xóa tài khoản làm ở R7
+      // Chỉ khi đang xóa tài khoản (cờ đã đặt, sau khi đã dọn hết dữ liệu): không xóa để tạo lại.
+      allow delete: if accountDeleting(wid);
 
       match /members/{uid} {
         allow read: if isMember(wid);
@@ -95,7 +103,8 @@ service cloud.firestore {
           && request.resource.data.keys().hasAll(['role', 'joinedAt'])
           && request.resource.data.role == 'owner'
           && request.resource.data.joinedAt == request.time;
-        allow update, delete: if false; // đổi vai trò/xóa thành viên: chỉ Functions (R3)
+        allow update: if false; // đổi vai trò: chỉ Functions (R3)
+        allow delete: if accountDeleting(wid) && uid == request.auth.uid; // chỉ thành viên của chính mình, khi đang xóa tài khoản; xóa thành viên khác: Functions (R3)
       }
 
       match /invites/{id} {
@@ -111,7 +120,7 @@ service cloud.firestore {
           && resource.data.get('purged', false) == false
           && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
         // Chỉ dọn tombstone (tài liệu đã purged); ghi chú còn sống không xóa cứng được (xóa hẳn = tombstone, Q159).
-        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /events/{id} {
@@ -120,7 +129,7 @@ service cloud.firestore {
           && request.resource.data.revision == request.resource.data.lastBumps && request.resource.data.get('purged', false) == false;
         allow update: if canWrite(wid) && eventShape(request.resource.data) && resource.data.get('purged', false) == false
           && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
-        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /tasks/{id} {
@@ -129,33 +138,34 @@ service cloud.firestore {
           && request.resource.data.revision == request.resource.data.lastBumps && request.resource.data.get('purged', false) == false;
         allow update: if canWrite(wid) && taskShape(request.resource.data) && resource.data.get('purged', false) == false
           && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
-        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /tags/{id} {
         allow read: if isMember(wid);
         allow create: if canWrite(wid) && tagShape(request.resource.data) && request.resource.data.get('purged', false) == false;
         allow update: if canWrite(wid) && tagShape(request.resource.data);
-        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /templates/{id} {
         allow read: if isMember(wid);
         allow create: if canWrite(wid) && templateShape(request.resource.data) && request.resource.data.get('purged', false) == false;
         allow update: if canWrite(wid) && templateShape(request.resource.data);
-        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /eventNotes/{id} {
         allow read: if isMember(wid);
         allow create: if canWrite(wid) && eventNoteShape(request.resource.data) && request.resource.data.get('purged', false) == false;
         allow update: if canWrite(wid) && eventNoteShape(request.resource.data);
-        allow delete: if canWrite(wid) && resource.data.get('purged', false) == true;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /{coll}/{doc} {
         allow read: if isMember(wid) && coll in ['folders'];
         allow write: if canWrite(wid) && coll in ['folders'];
+        allow delete: if accountDeleting(wid) && coll in ['folders'];
       }
 
       match /notes/{nid}/{sub}/{doc} {

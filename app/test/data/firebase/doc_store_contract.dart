@@ -97,6 +97,24 @@ void docStoreContract(String name, Future<DocStore> Function() fresh, {Object? s
       expect(next.map((e) => e.id), ['b']);
     });
 
+    test('list: trả các tài liệu của đúng bộ sưu tập, tối đa limit; bộ sưu tập trống trả rỗng', () async {
+      await s.commit([for (final id in ['a', 'b', 'c', 'd', 'e']) DocWrite.set('$root/notes/$id', {'k': id}), DocWrite.set('$root/folders/f1', {'k': 'f'})]);
+      expect((await s.list('$root/notes', limit: 100)).map((e) => e.id).toList()..sort(), ['a', 'b', 'c', 'd', 'e']);
+      expect((await s.list('$root/notes', limit: 2)).length, 2);
+      expect((await s.list('$root/notes', limit: 2)).first.path, startsWith('$root/notes/'));
+      expect(await s.list('$root/tags', limit: 10), isEmpty);
+    });
+
+    test('DocWrite.delete: xóa tài liệu; xóa tài liệu chưa có không lỗi; lẫn với ghi trong cùng một commit', () async {
+      await s.commit([DocWrite.set('$root/notes/a', {'k': 1}), DocWrite.set('$root/notes/b', {'k': 2})]);
+      await s.commit([DocWrite.delete('$root/notes/a'), DocWrite.set('$root/notes/c', {'k': 3})]);
+      expect(await s.get('$root/notes/a'), isNull);
+      expect((await s.get('$root/notes/b'))!['k'], 2);
+      expect((await s.get('$root/notes/c'))!['k'], 3);
+      await s.commit([DocWrite.delete('$root/notes/chua-co')]);
+      expect(await s.list('$root/notes', limit: 10), hasLength(2));
+    });
+
     test('transaction: đọc rồi ghi, trả giá trị của thân hàm, ghi chỉ có hiệu lực khi thân hàm xong', () async {
       await s.commit([DocWrite.set('$root/notes/n1', {'revision': 1})]);
       final out = await s.runTransaction((t) async {

@@ -10,9 +10,14 @@ import '../widgets/auth_widgets.dart';
 
 /// SCR-AUTH-DELETE-DONE — đã xóa, về màn hình đăng nhập.
 class DeleteDonePage extends StatelessWidget {
-  const DeleteDonePage({super.key});
+  const DeleteDonePage({super.key, this.cloud = false});
 
-  static List<String> _lines(BuildContext context) => [
+  /// true: vừa xóa thật tài khoản đám mây (Firebase); false: luồng cũ ở phiên cục bộ.
+  final bool cloud;
+
+  static List<String> _lines(BuildContext context, bool cloud) => cloud
+      ? [context.l10n.authDelDoneCloud1, context.l10n.authDelDoneCloud2, context.l10n.authDelDoneCloud3]
+      : [
     context.l10n.authDelDone1,
     context.l10n.authDelDone2,
     context.l10n.authDelDone3,
@@ -44,7 +49,7 @@ class DeleteDonePage extends StatelessWidget {
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.authDelDoneLead, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.d22),
-            for (final s in _lines(context)) ...[
+            for (final s in _lines(context, cloud)) ...[
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.d14, vertical: AppTokens.s3),

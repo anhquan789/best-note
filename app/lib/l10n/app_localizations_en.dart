@@ -12520,4 +12520,36 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get syncHeadErrorPermissionText =>
       'The server isn\'t allowing sync yet (server setup isn\'t ready). Your changes are still safe on this device and will be sent once the server is ready.';
+
+  @override
+  String get authDelConfirmPasswordHint => 'Password';
+
+  @override
+  String get authDelConfirmVerifyBtn => 'Verify password';
+
+  @override
+  String get authDelRunning => 'Deleting this account’s data on the server…';
+
+  @override
+  String get authDelErrCloudNetwork =>
+      'The connection dropped part-way, so only some data was deleted. Reconnect and tap Try again to continue. Next time you open the app, deletion also resumes by itself.';
+
+  @override
+  String get authDelErrCloudPermission =>
+      'The server refused the delete (server-side setup is not ready). Nothing more was deleted; the data on this device is untouched.';
+
+  @override
+  String get authDelRetry => 'Try again';
+
+  @override
+  String get authDelDoneCloud1 =>
+      'The account’s data was deleted from the server';
+
+  @override
+  String get authDelDoneCloud2 =>
+      'The sign-in account was deleted; you cannot sign in with it again';
+
+  @override
+  String get authDelDoneCloud3 =>
+      'The data currently on this device is kept as it is';
 }

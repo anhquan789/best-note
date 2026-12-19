@@ -42,3 +42,12 @@ abstract class EmailPasswordAuth {
   /// Gửi thư đặt lại mật khẩu; email chưa đăng ký vẫn trả thành công (không lộ tài khoản).
   Future<void> sendPasswordReset(String email);
 }
+
+/// Xác minh lại và xóa tài khoản đăng nhập (bản Firebase email/mật khẩu). Mật khẩu chỉ đi qua tham số, không được lưu hay ghi log.
+abstract class AccountAuth {
+  /// Đăng nhập lại bằng mật khẩu để xác minh trước thao tác nhạy cảm. Sai mật khẩu → [AuthErrorCode.wrongCredentials]; chưa đăng nhập → [AuthErrorCode.sessionExpired].
+  Future<void> reauthenticateWithPassword(String password);
+
+  /// Xóa vĩnh viễn tài khoản đăng nhập. Cần đã đăng nhập lại gần đây, nếu không → [AuthErrorCode.sessionExpired] (tài khoản và phiên còn nguyên).
+  Future<void> deleteAccount();
+}

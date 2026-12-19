@@ -92,4 +92,24 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
     _maybeFail();
     resetSent.add(email);
   }
+
+  @override
+  Future<void> reauthenticate(String password) async {
+    calls.add('reauthenticate');
+    _maybeFail();
+    final u = _user;
+    if (u == null) throw const AuthGatewayException('no-current-user');
+    if (_accounts[u.email.toLowerCase()] != password) throw const AuthGatewayException('invalid-credential');
+  }
+
+  @override
+  Future<void> deleteCurrentUser() async {
+    calls.add('deleteCurrentUser');
+    _maybeFail();
+    final u = _user;
+    if (u == null) throw const AuthGatewayException('no-current-user');
+    _accounts.remove(u.email.toLowerCase());
+    _user = null;
+    _changes.add(null);
+  }
 }

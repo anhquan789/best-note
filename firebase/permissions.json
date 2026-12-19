@@ -264,6 +264,13 @@
       }
     }
   },
+  "accountDelete": {
+    "$comment": "Q163 (docs/SYNC-DESIGN.md §5, hàng Xóa tài khoản; Spark nên không có Functions): xóa ở máy khách theo thứ tự cờ → dữ liệu theo lô → đánh dấu đã dọn → thành viên → không gian → hồ sơ → tài khoản đăng nhập. Rules chỉ cho xóa p_<uid> của chính mình khi users/<uid>.flagField đã đặt. Rules (firestore.rules), app (account_deletion.dart) và test Node (account-delete.test.mjs) cùng đọc khối này.",
+    "flagField": "deletionRequestedAt",
+    "dataClearedField": "deletionDataClearedAt",
+    "collections": ["notes", "events", "tasks", "tags", "templates", "eventNotes", "folders"],
+    "batchSize": 500
+  },
   "collections": {
     "workspace": { "path": "workspaces/{w}", "get": "member", "create": "none", "update": "none", "delete": "none" },
     "members": { "path": "workspaces/{w}/members/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },

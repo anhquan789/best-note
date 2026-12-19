@@ -5,21 +5,27 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../data/firebase/doc_store.dart' show DocPermissionDenied;
+import '../../../data/providers/account_deletion_providers.dart';
+import '../../../data/providers/auth_providers.dart' show authRepositoryProvider;
+import '../../../data/repositories/auth_repository.dart';
 import '../widgets/auth_widgets.dart';
+import '../widgets/email_auth_form.dart' show authErrorMessage;
 import 'delete_widgets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/state/haptics.dart';
 
 /// SCR-AUTH-DELETE-CONFIRM — 1) đăng nhập lại để xác minh, 2) giữ nút 2 giây (hoặc gõ "XÓA").
-/// TODO(M1): xác minh bằng Firebase reauthenticate; xóa thật bằng Cloud Function.
-class DeleteConfirmPage extends StatefulWidget {
+/// Tài khoản Firebase thật: xác minh bằng mật khẩu (reauthenticate) rồi xóa dữ liệu đám mây ở máy khách và tài khoản đăng nhập (Q163,
+/// `AccountDeleter`). Phiên cục bộ/bản giả (chưa có đám mây): giữ luồng cũ, không có gì để xóa ở máy chủ.
+class DeleteConfirmPage extends ConsumerStatefulWidget {
   const DeleteConfirmPage({super.key});
 
   @override
-  State<DeleteConfirmPage> createState() => _DeleteConfirmPageState();
+  ConsumerState<DeleteConfirmPage> createState() => _DeleteConfirmPageState();
 }
 
-class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTickerProviderStateMixin {
+class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with SingleTickerProviderStateMixin {
   late final AnimationController _hold = AnimationController(vsync: this, duration: AppMotion.holdToConfirm)
     ..addStatusListener((s) {
       if (s == AnimationStatus.completed) {
@@ -28,8 +34,12 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
       }
     });
   final _typed = TextEditingController();
+  final _password = TextEditingController();
   bool _verified = false;
   bool _typing = false;
+  bool _busy = false;
+  AuthErrorCode? _authError;
+  bool? _cloudNetworkError; // true: mất mạng giữa chừng; false: máy chủ từ chối (Rules)
 
   @override
   void initState() {
@@ -41,11 +51,64 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
   void dispose() {
     _hold.dispose();
     _typed.dispose();
+    _password.dispose();
     super.dispose();
   }
 
-  void _finish() {
-    if (mounted) context.go('/delete/done');
+  bool get _real => ref.read(accountDeleterProvider) != null;
+
+  Future<void> _verify() async {
+    final auth = ref.read(accountAuthProvider);
+    if (auth == null || _busy) return;
+    setState(() {
+      _busy = true;
+      _authError = null;
+    });
+    try {
+      await auth.reauthenticateWithPassword(_password.text);
+      _password.clear();
+      if (mounted) setState(() => _verified = true);
+    } on AuthException catch (e) {
+      if (mounted) setState(() => _authError = e.code);
+    } catch (_) {
+      if (mounted) setState(() => _authError = AuthErrorCode.unknown);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _finish() async {
+    final deleter = ref.read(accountDeleterProvider);
+    if (deleter == null) {
+      if (mounted) context.go('/delete/done');
+      return;
+    }
+    if (_busy) return;
+    final router = GoRouter.of(context); // phiên mất ngay khi tài khoản bị xóa nên trang này có thể đã bị đóng khi xong
+    setState(() {
+      _busy = true;
+      _cloudNetworkError = null;
+      _authError = null;
+    });
+    try {
+      await deleter.run();
+      router.go('/delete/done?cloud=1');
+      return;
+    } on DocPermissionDenied {
+      if (mounted) setState(() => _cloudNetworkError = false);
+    } on AuthException catch (e) {
+      // Cần đăng nhập lại gần đây: đám mây đã xóa xong, chỉ còn tài khoản; xác minh lại rồi thử tiếp.
+      if (mounted) {
+        setState(() {
+          _authError = e.code;
+          if (e.code == AuthErrorCode.sessionExpired) _verified = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _cloudNetworkError = true);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 
   @override
@@ -75,13 +138,37 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_verified ? context.l10n.authDelConfirmVerified : context.l10n.authDelConfirmVerify, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
-                    Text('quan@example.com', style: ts(t.ink3, AppTokens.tSm)),
+                    Text(_real ? (ref.read(authRepositoryProvider).currentUser?.email ?? '') : 'quan@example.com', style: ts(t.ink3, AppTokens.tSm)),
                   ]),
                 ),
               ]),
-              if (!_verified) ...[
+              if (!_verified && !_real) ...[
                 const SizedBox(height: AppTokens.s3),
                 ReauthGoogleButton(onTap: () => setState(() => _verified = true)),
+              ],
+              if (!_verified && _real) ...[
+                const SizedBox(height: AppTokens.s3),
+                Container(
+                  key: const Key('del-password'),
+                  height: AppTokens.touch,
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                  decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d14), border: Border.all(color: t.line, width: 1.5)),
+                  alignment: Alignment.centerLeft,
+                  child: TextField(
+                    controller: _password,
+                    obscureText: true,
+                    enableSuggestions: false,
+                    autocorrect: false,
+                    style: ts(t.ink, AppTokens.tBody),
+                    decoration: InputDecoration.collapsed(hintText: context.l10n.authDelConfirmPasswordHint),
+                  ),
+                ),
+                if (_authError != null) ...[
+                  const SizedBox(height: AppTokens.s2),
+                  Text(authErrorMessage(context, _authError!), key: const Key('del-auth-error'), style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700)),
+                ],
+                const SizedBox(height: AppTokens.s3),
+                PillButton(label: context.l10n.authDelConfirmVerifyBtn, onTap: _busy ? null : _verify),
               ],
             ]),
           ),
@@ -89,7 +176,7 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
           Opacity(
             opacity: _verified ? 1 : .4,
             child: Column(children: [
-              _HoldButton(controller: _hold, enabled: _verified),
+              _HoldButton(controller: _hold, enabled: _verified && !_busy),
               const SizedBox(height: AppTokens.d18),
               Text(context.l10n.authDelConfirmHoldTitle, style: ts(_verified ? t.ink : t.ink2, AppTokens.tH, w: FontWeight.w800)),
               const SizedBox(height: AppTokens.s1),
@@ -117,7 +204,23 @@ class _DeleteConfirmPageState extends State<DeleteConfirmPage> with SingleTicker
               child: TextField(controller: _typed, textCapitalization: TextCapitalization.characters, style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
             const SizedBox(height: AppTokens.s3),
-            PillButton(label: context.l10n.authDelConfirmFinal, kind: BtnKind.danger, onTap: _typed.text.trim().toUpperCase() == context.l10n.authDelConfirmWord ? _finish : null),
+            PillButton(label: context.l10n.authDelConfirmFinal, kind: BtnKind.danger, onTap: !_busy && _typed.text.trim().toUpperCase() == context.l10n.authDelConfirmWord ? _finish : null),
+          ],
+          if (_busy && _verified) ...[
+            const SizedBox(height: AppTokens.s4),
+            Row(key: const Key('del-running'), mainAxisAlignment: MainAxisAlignment.center, children: [
+              SizedBox(width: AppTokens.s5, height: AppTokens.s5, child: CircularProgressIndicator(strokeWidth: 2.5, color: t.danger)),
+              const SizedBox(width: AppTokens.s3),
+              Flexible(child: Text(context.l10n.authDelRunning, style: ts(t.ink2, AppTokens.tSm))),
+            ]),
+          ],
+          if (_cloudNetworkError != null) ...[
+            const SizedBox(height: AppTokens.s4),
+            Text(_cloudNetworkError! ? context.l10n.authDelErrCloudNetwork : context.l10n.authDelErrCloudPermission, key: const Key('del-cloud-error'), style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700)),
+            if (_cloudNetworkError!) ...[
+              const SizedBox(height: AppTokens.s3),
+              PillButton(label: context.l10n.authDelRetry, kind: BtnKind.tonal, onTap: _busy ? null : _finish),
+            ],
           ],
         ],
       ),

@@ -65,10 +65,20 @@ class PluginDocStore implements DocStore {
       });
 
   @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) => _guard(() async {
+        final q = await _db.collection(collectionPath).limit(limit).get();
+        return [for (final d in q.docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
+      });
+
+  @override
   Future<void> commit(List<DocWrite> writes) => _guard(() async {
         final b = _db.batch();
         for (final w in writes) {
-          b.set(_db.doc(w.path), _enc(w.data), fs.SetOptions(merge: w.merge));
+          if (w.isDelete) {
+            b.delete(_db.doc(w.path));
+          } else {
+            b.set(_db.doc(w.path), _enc(w.data), fs.SetOptions(merge: w.merge));
+          }
         }
         await b.commit();
       });
