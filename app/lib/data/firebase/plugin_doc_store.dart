@@ -27,7 +27,7 @@ class PluginDocStore implements DocStore {
   static Map<String, Object?> _map(Map<String, dynamic> m) => {for (final e in m.entries) e.key: _out(e.value)};
   static Map<String, Object?> _enc(Map<String, Object?> m) => {for (final e in m.entries) e.key: _in(e.value)};
 
-  Future<T> _guard<T>(Future<T> Function() body) async {
+  Future<T> _guard<T>(String op, String path, Future<T> Function() body) async {
     try {
       return await body();
     } on fs.FirebaseException catch (e) {
@@ -39,39 +39,39 @@ class PluginDocStore implements DocStore {
           throw const DocUnavailable();
         case 'permission-denied':
         case 'unauthenticated':
-          throw const DocPermissionDenied();
+          throw DocPermissionDenied(op: op, path: path);
       }
       rethrow;
     }
   }
 
   @override
-  Future<Map<String, Object?>?> get(String path) => _guard(() async {
+  Future<Map<String, Object?>?> get(String path) => _guard('get', path, () async {
         final d = await _db.doc(path).get();
         return d.exists ? _map(d.data()!) : null;
       });
 
   @override
-  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) => _guard(() async {
+  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) => _guard('where', collectionPath, () async {
         final q = isEqualTo == null ? _db.collection(collectionPath).where(field, isNull: true) : _db.collection(collectionPath).where(field, isEqualTo: _in(isEqualTo));
         return [for (final d in (await q.get()).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
   @override
-  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) => _guard(() async {
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) => _guard('pageByUpdated', collectionPath, () async {
         var q = _db.collection(collectionPath).orderBy('updatedAt').orderBy(fs.FieldPath.documentId);
         if (after != null) q = q.startAfter([fs.Timestamp.fromDate(after.updatedAt.toUtc()), after.docId]);
         return [for (final d in (await q.limit(limit).get()).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
   @override
-  Future<List<DocSnap>> list(String collectionPath, {required int limit}) => _guard(() async {
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) => _guard('list', collectionPath, () async {
         final q = await _db.collection(collectionPath).limit(limit).get();
         return [for (final d in q.docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
   @override
-  Future<void> commit(List<DocWrite> writes) => _guard(() async {
+  Future<void> commit(List<DocWrite> writes) => _guard('commit', writes.take(3).map((w) => w.path).join(', ') + (writes.length > 3 ? ' (+${writes.length - 3})' : ''), () async {
         final b = _db.batch();
         for (final w in writes) {
           if (w.isDelete) {
@@ -84,7 +84,7 @@ class PluginDocStore implements DocStore {
       });
 
   @override
-  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => _guard(() => _db.runTransaction((tx) async => body(_Txn(_db, tx))));
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => _guard('transaction', '', () => _db.runTransaction((tx) async => body(_Txn(_db, tx))));
 }
 
 class _Txn implements DocTxn {

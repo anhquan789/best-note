@@ -42,7 +42,7 @@ class EmulatorDocStore implements DocStore {
     req.write(jsonEncode(body));
     final res = await req.close();
     final text = await utf8.decodeStream(res);
-    if (res.statusCode == 403) throw const DocPermissionDenied();
+    if (res.statusCode == 403) throw DocPermissionDenied(op: req.method, path: req.uri.path);
     if (res.statusCode >= 500) throw const DocUnavailable();
     if (res.statusCode != 200) throw StateError('Emulator ${res.statusCode}: $text');
     final v = jsonDecode(text);
@@ -56,7 +56,7 @@ class EmulatorDocStore implements DocStore {
     final res = await req.close();
     final text = await utf8.decodeStream(res);
     if (res.statusCode == 404) return null;
-    if (res.statusCode == 403) throw const DocPermissionDenied();
+    if (res.statusCode == 403) throw DocPermissionDenied(op: req.method, path: req.uri.path);
     if (res.statusCode != 200) throw StateError('Emulator ${res.statusCode}: $text');
     return _decodeFields((jsonDecode(text) as Map)['fields'] as Map?);
   }
