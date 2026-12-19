@@ -297,8 +297,8 @@ class _Swatch extends StatelessWidget {
           scale: selected ? 1.06 : 1,
           duration: context.motion.base,
           child: Container(
-            width: 52,
-            height: 52,
+            width: AppTokens.d52,
+            height: AppTokens.d52,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: color,
@@ -334,8 +334,8 @@ class _IconChoice extends StatelessWidget {
           scale: selected ? 1.06 : 1,
           duration: context.motion.base,
           child: Container(
-            width: 52,
-            height: 52,
+            width: AppTokens.d52,
+            height: AppTokens.d52,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: selected ? t.primarySoft : t.surface2,

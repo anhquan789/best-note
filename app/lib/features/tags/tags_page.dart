@@ -330,7 +330,7 @@ class _TagRow extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s2, AppTokens.s2),
                   child: Row(children: [
-                    Container(width: 16, height: 16, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+                    Container(width: AppTokens.s4, height: AppTokens.s4, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
                     const SizedBox(width: AppTokens.s3),
                     Expanded(child: Text('#${tag.name}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
                     Container(
@@ -371,7 +371,7 @@ class _TagRow extends StatelessWidget {
                     ConstrainedBox(
                       constraints: const BoxConstraints(minHeight: AppTokens.touch),
                       child: Row(children: [
-                        Container(width: 4, height: 20, decoration: BoxDecoration(color: palette[n.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
+                        Container(width: AppTokens.d4, height: AppTokens.d20, decoration: BoxDecoration(color: palette[n.colorIndex % palette.length], borderRadius: BorderRadius.circular(AppTokens.rGrab))),
                         const SizedBox(width: AppTokens.s3),
                         Expanded(child: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody))),
                         const SizedBox(width: AppTokens.s2),

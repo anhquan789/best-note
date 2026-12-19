@@ -288,7 +288,7 @@ Widget _panelFrame(AppTokens t, {required String title, required String subtitle
       ]),
     );
 
-Widget _dot(AppTokens t, Color bg, String letter) => Container(width: 28, height: 28, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text(letter, style: ts(t.onColor, AppTokens.tXs, w: FontWeight.w800, h: 1)));
+Widget _dot(AppTokens t, Color bg, String letter) => Container(width: AppTokens.d28, height: AppTokens.d28, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text(letter, style: ts(t.onColor, AppTokens.tXs, w: FontWeight.w800, h: 1)));
 
 class _DocPanel extends StatelessWidget {
   const _DocPanel({required this.title, required this.subtitle, required this.doc, required this.tone});
@@ -373,7 +373,7 @@ class _MergePanel extends StatelessWidget {
       final_: true,
       title: context.l10n.syncMergePanelTitle,
       subtitle: context.l10n.syncMergePanelSub,
-      icon: Container(width: 28, height: 28, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon.sm('repeat', color: t.success))),
+      icon: Container(width: AppTokens.d28, height: AppTokens.d28, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon.sm('repeat', color: t.success))),
       body: [
         if (result.titleConflict)
           conflictBox(key: 'title', lines: titleLines, value: titleChoice, onChange: onTitle)
