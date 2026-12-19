@@ -18,12 +18,21 @@ abstract class SyncTimer {
 /// [disabled]: đồng bộ chưa đủ điều kiện (chưa đăng nhập thật, chưa đồng ý hoặc chưa bật): thao tác vẫn nằm trong hàng đợi, không gọi máy chủ.
 enum SyncMode { pending, syncing, synced, offline, error, disabled }
 
+/// Mô tả lỗi đồng bộ cho người đọc: `Kiểu: thông điệp`, cắt ở [maxLen] ký tự.
+String describeSyncError(Object e, {int maxLen = 280}) {
+  final text = '${e.runtimeType}: $e'.replaceAll(RegExp(r'\s+'), ' ').trim();
+  return text.length <= maxLen ? text : '${text.substring(0, maxLen - 1)}…';
+}
+
 class SyncStatus {
-  const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt, this.errorCode});
+  const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt, this.errorCode, this.errorDetail});
   final SyncMode mode;
 
   /// Chỉ khi [mode] là `error`: `permission` = máy chủ từ chối quyền ghi/đọc (ví dụ Rules chưa được triển khai), null = lỗi mạng chung.
   final String? errorCode;
+
+  /// Chỉ khi [mode] là `error`: kiểu lỗi và thông điệp thật của lần lỗi gần nhất (cắt ngắn) để người dùng/nhà phát triển biết nguyên nhân; null nếu không rõ.
+  final String? errorDetail;
 
   /// Thao tác chờ gửi (kể cả đang chờ thử lại), xung đột cần gộp, và bị từ chối.
   final int pending, conflicts, rejected;
@@ -34,7 +43,7 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1)})
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1)})
       // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
@@ -46,6 +55,9 @@ class SyncCoordinator {
 
   /// Gọi khi một lượt đồng bộ kết thúc (còn trực tuyến): true = xong không lỗi, false = lỗi/mất mạng giữa chừng. Dùng cho đo lường.
   final void Function(bool ok)? onFinished;
+
+  /// Gọi với lỗi thật (và ngăn xếp) mỗi khi một bước đồng bộ ném lỗi, để ghi log.
+  final void Function(Object error, StackTrace stack)? onError;
   final Duration debounce;
   /// Chính sách đồng bộ hiện hành (chỉ Wi-Fi, tiết kiệm dữ liệu, tạm dừng...). Chặn thì thay đổi vẫn nằm trong hàng đợi, chờ tới khi được phép.
   final SyncGate Function() _gate;
@@ -182,14 +194,20 @@ class SyncCoordinator {
     _retry?.cancel();
     SyncReport? report;
     var failed = false;
-    String? errorCode;
+    String? errorCode, errorDetail;
+    void fail(Object e, StackTrace st) {
+      failed = true;
+      errorDetail = describeSyncError(e);
+      if (e is DocPermissionDenied) errorCode = 'permission';
+      onError?.call(e, st);
+    }
+
     if (!_prepared && prepare != null) {
       try {
         await prepare!();
         _prepared = true;
-      } catch (e) {
-        failed = true;
-        if (e is DocPermissionDenied) errorCode = 'permission';
+      } catch (e, st) {
+        fail(e, st);
       }
     }
     do {
@@ -199,18 +217,23 @@ class SyncCoordinator {
       _set(_with(SyncMode.syncing, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
       try {
         report = await engine.syncOnce();
-        if (report.stoppedOffline) failed = true;
-      } catch (_) {
-        failed = true;
+        if (report.stoppedOffline) {
+          if (report.error != null) {
+            fail(report.error!, report.errorStack ?? StackTrace.current);
+          } else {
+            failed = true;
+          }
+        }
+      } catch (e, st) {
+        fail(e, st);
       }
       if (!failed && pull != null && (_forcePull || _lastPull == null || now().difference(_lastPull!) >= pullEvery)) {
         _forcePull = false;
         try {
           await pull!();
           _lastPull = now();
-        } catch (e) {
-          failed = true;
-          if (e is DocPermissionDenied) errorCode = 'permission';
+        } catch (e, st) {
+          fail(e, st);
         }
       }
     } while (_again && _online && !_disposed && !failed);
@@ -224,7 +247,7 @@ class SyncCoordinator {
         : failed
             ? SyncMode.error
             : (c.total == 0 ? SyncMode.synced : SyncMode.pending);
-    _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt, errorCode: mode == SyncMode.error ? errorCode : null));
+    _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt, errorCode: mode == SyncMode.error ? errorCode : null, errorDetail: mode == SyncMode.error ? errorDetail : null));
     final next = await db.outbox.nextRetryAt();
     if (next != null && _online && !_disposed) {
       final wait = next.difference(now());

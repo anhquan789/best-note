@@ -3,6 +3,9 @@ import 'dart:async' show Zone;
 import 'package:drift/drift.dart' show QueryExecutor;
 import 'package:drift/native.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../../core/env/app_env.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/guards.dart' show sessionProvider;
@@ -10,11 +13,27 @@ import '../../core/utils/ids.dart';
 import '../db/app_database.dart';
 import '../sync/outbox_recorder.dart';
 import 'auth_providers.dart' show authRepositoryProvider;
+import 'reminder_providers.dart' show releaseModeProvider;
 import 'sync_providers.dart';
 import '../db/open_database.dart';
 
-/// Bật repository thật cục bộ (Drift). Mặc định chỉ bản release; test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
-final useLocalDataProvider = Provider<bool>((_) => kReleaseMode);
+/// Bật repository thật cục bộ (Drift + outbox + đồng bộ). Mặc định TẮT (test dùng bản giả); `bootstrap` bật theo [realDataFor].
+/// Test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
+final useLocalDataProvider = Provider<bool>((_) => false);
+
+/// DB cục bộ lưu trên đĩa (true) hay trong bộ nhớ (false). Mặc định false; `bootstrap` đặt cùng giá trị với [useLocalDataProvider].
+final dbOnDiskProvider = Provider<bool>((_) => false);
+
+/// Dùng dữ liệu thật khi: bản release (luôn), hoặc flavor dev/staging ở debug/profile (chủ dự án thử đồng bộ thật trên iOS Simulator, nơi không chạy được release).
+/// Bản giả chỉ khi cờ rõ ràng `--dart-define=FAKE_DATA=true` (dev/staging) hoặc prod ở debug (giữ nguyên hành vi cũ). Release không bao giờ giả.
+bool realDataFor(AppEnv env, {bool release = kReleaseMode, bool fakeData = const bool.fromEnvironment('FAKE_DATA')}) => release || (!fakeData && !env.isProd);
+
+/// Ghi đè của `bootstrap` cho chế độ dữ liệu của [env].
+List<Override> dataModeOverrides(AppEnv env, {bool release = kReleaseMode, bool fakeData = const bool.fromEnvironment('FAKE_DATA')}) {
+  final real = realDataFor(env, release: release, fakeData: fakeData);
+  // `releaseModeProvider` true: các cổng chưa có bản thật (hộp thư, bình luận, phiên bản, chia sẻ...) báo "chưa khả dụng" như bản release, không còn dữ liệu mẫu.
+  return [useLocalDataProvider.overrideWithValue(real), dbOnDiskProvider.overrideWithValue(real), releaseModeProvider.overrideWithValue(real)];
+}
 
 /// Người dùng hiện tại (ghi vào `deletedBy`, tác giả): `uid` của Firebase Auth khi đã đăng nhập, ngược lại 'local' (phiên cục bộ).
 /// Dựng lại mỗi khi trạng thái đăng nhập đổi.  DB cục bộ tách theo giá trị này (`appDatabaseProvider`).
@@ -27,7 +46,7 @@ final currentUserIdProvider = Provider<String>((ref) {
 /// Cách mở DB cho một người dùng (`uid`, hoặc 'local' khi chưa đăng nhập). Release mở tệp SQLite riêng của người đó trong thư mục
 /// dữ liệu app; debug/test dùng bộ nhớ. Tách ra để test kiểm việc mở theo người dùng mà không chạm đĩa.
 final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((ref) {
-  final onDisk = ref.watch(useLocalDataProvider) && kReleaseMode;
+  final onDisk = ref.watch(useLocalDataProvider) && ref.watch(dbOnDiskProvider);
   return (String uid) => onDisk ? openAppDatabase(uid) : NativeDatabase.memory();
 });
 

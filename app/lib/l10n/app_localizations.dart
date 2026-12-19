@@ -21745,6 +21745,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Dữ liệu đang có trên máy này được giữ nguyên'**
   String get authDelDoneCloud3;
+
+  /// No description provided for @syncErrorDetailLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tiết kỹ thuật'**
+  String get syncErrorDetailLabel;
+
+  /// No description provided for @syncHeadDisabledFirebaseText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.'**
+  String get syncHeadDisabledFirebaseText;
 }
 
 class _AppLocalizationsDelegate

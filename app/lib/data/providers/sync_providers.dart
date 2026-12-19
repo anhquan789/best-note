@@ -15,7 +15,10 @@ import '../sync/pull_engine.dart';
 import 'auth_providers.dart';
 import 'note_lock_providers.dart';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import '../errors/error_log.dart' show ErrorSource;
+import 'error_providers.dart' show crashReporterProvider;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -176,6 +179,11 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     pull: () => _pullAll(ref, db),
     gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
     onFinished: (ok) => ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'}),
+    // Lỗi thật: nhật ký cục bộ (chỉ kiểu lỗi) và console (đầy đủ, để người chạy `flutter run` thấy nguyên nhân).
+    onError: (e, st) {
+      debugPrint('[sync] sync error: ${describeSyncError(e)}');
+      ref.read(crashReporterProvider).record(ErrorSource.platform, e, st);
+    },
   );
   ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
   // Chính sách hoặc loại mạng đổi: cho bộ điều phối cân lại; tạm dừng thì hẹn giờ chạy lại đúng lúc hết hạn.

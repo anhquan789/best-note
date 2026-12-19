@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3606 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3238; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3608 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3240; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3606 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3238)
+## Còn lại (3240)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3632,3 +3632,5 @@ Tổng: 3606 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `authDelDoneCloud1` | auth | (nhóm: auth) | Dữ liệu của tài khoản đã được xóa khỏi máy chủ | The account’s data was deleted from the server | アカウントのデータをサーバーから削除しました |  |  |
 | `authDelDoneCloud2` | auth | (nhóm: auth) | Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được | The sign-in account was deleted; you cannot sign in with it again | ログイン用アカウントを削除しました。このアカウントでは再ログインできません |  |  |
 | `authDelDoneCloud3` | auth | (nhóm: auth) | Dữ liệu đang có trên máy này được giữ nguyên | The data currently on this device is kept as it is | この端末にあるデータはそのまま残ります |  |  |
+| `syncErrorDetailLabel` | sync | (nhóm: sync) | Chi tiết kỹ thuật | Technical details | 技術的な詳細 |  |  |
+| `syncHeadDisabledFirebaseText` | sync | (nhóm: sync) | Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy. | Firebase couldn't start, so there's no real account yet and sync isn't available. Your data is still safe on this device. | Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。 |  |  |

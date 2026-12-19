@@ -13,6 +13,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/db/outbox_op.dart';
+import '../../data/providers/auth_providers.dart' show firebaseInitErrorProvider, firebaseReadyProvider;
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
 import 'sync_text.dart';
@@ -48,6 +49,8 @@ class SyncStatusPage extends ConsumerWidget {
         tz: tz,
         onSync: ref.read(syncNowActionProvider),
         block: ref.watch(syncBlockProvider),
+        firebaseReady: ref.watch(firebaseReadyProvider),
+        firebaseInitError: ref.watch(firebaseInitErrorProvider),
         onEnable: () => ref.read(syncOptInProvider.notifier).enable(),
         onOpenConflict: () async {
           final ids = await ref.read(conflictOpIdsProvider.future);
@@ -88,11 +91,15 @@ class SyncStatusPage extends ConsumerWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected, required this.block, required this.onEnable});
+  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected, required this.block, required this.onEnable, required this.firebaseReady, required this.firebaseInitError});
 
   /// Vì sao chưa đồng bộ (khi `status.mode == disabled`) và hành động "Bật đồng bộ".
   final SyncBlock block;
   final VoidCallback onEnable;
+
+  /// Firebase đã khởi tạo chưa và lỗi khởi tạo (nếu có): để nói đúng lý do chưa có tài khoản thật.
+  final bool firebaseReady;
+  final String? firebaseInitError;
   final SyncStatus status;
   final List<OutboxOp> queue;
   final DateTime now;
@@ -124,12 +131,14 @@ class _Content extends StatelessWidget {
     };
     final headText = mode == SyncMode.disabled
         ? switch (block) {
-            SyncBlock.notRealAccount => context.l10n.syncHeadDisabledAccountText,
+            SyncBlock.notRealAccount => firebaseReady ? context.l10n.syncHeadDisabledAccountText : context.l10n.syncHeadDisabledFirebaseText,
             SyncBlock.noConsent => context.l10n.syncHeadDisabledConsentText,
             SyncBlock.noServer => context.l10n.syncHeadDisabledNoServerText,
             _ => head.text,
           }
         : head.text;
+    // Lý do kỹ thuật thật: lỗi gần nhất khi đồng bộ lỗi, hoặc lỗi khởi tạo Firebase khi chưa có tài khoản thật vì Firebase.
+    final detail = mode == SyncMode.error ? status.errorDetail : (mode == SyncMode.disabled && block == SyncBlock.notRealAccount && !firebaseReady ? firebaseInitError : null);
     return Column(children: [
       const SizedBox(height: AppTokens.s4),
       Semantics(
@@ -140,6 +149,7 @@ class _Content extends StatelessWidget {
           const SizedBox(height: AppTokens.s4),
           Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(headText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.45))),
+          if (detail != null) _ErrorDetail(detail: detail),
         ]),
       ),
       Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
@@ -163,6 +173,31 @@ class _Content extends StatelessWidget {
       ]),
       Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(context.l10n, status.lastSyncedAt, now, tz), style: ts(t.ink3, AppTokens.tXs)))),
     ]);
+  }
+}
+
+/// Khung chi tiết kỹ thuật (chọn và sao chép được) dưới lời giải thích, để biết nguyên nhân thật chứ không chỉ "Chưa đồng bộ được".
+class _ErrorDetail extends StatelessWidget {
+  const _ErrorDetail({required this.detail});
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
+      child: Container(
+        key: const Key('sync-error-detail'),
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppTokens.s3),
+        decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(context.l10n.syncErrorDetailLabel, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+          const SizedBox(height: AppTokens.s1),
+          SelectableText(detail, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+        ]),
+      ),
+    );
   }
 }
 

@@ -3684,5 +3684,7 @@
   "authDelRetry": "Try again",
   "authDelDoneCloud1": "The account’s data was deleted from the server",
   "authDelDoneCloud2": "The sign-in account was deleted; you cannot sign in with it again",
-  "authDelDoneCloud3": "The data currently on this device is kept as it is"
+  "authDelDoneCloud3": "The data currently on this device is kept as it is",
+  "syncErrorDetailLabel": "Technical details",
+  "syncHeadDisabledFirebaseText": "Firebase couldn't start, so there's no real account yet and sync isn't available. Your data is still safe on this device."
 }
