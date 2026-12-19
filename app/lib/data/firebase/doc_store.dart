@@ -79,7 +79,11 @@ class DocUnavailable implements Exception {
 
 /// Rules từ chối (không đủ quyền): không thử lại.
 class DocPermissionDenied implements Exception {
-  const DocPermissionDenied();
+  const DocPermissionDenied({this.op, this.path});
+
+  /// Thao tác (`get`, `list`, `commit`...) và đường dẫn tài liệu/bộ sưu tập bị từ chối, nếu biết: hiện ở "Chi tiết kỹ thuật" để chỉ đúng chỗ.
+  final String? op, path;
+
   @override
-  String toString() => 'DocPermissionDenied';
+  String toString() => op == null && path == null ? 'DocPermissionDenied' : 'DocPermissionDenied(${[?op, ?path].join(' ')})';
 }

@@ -11,12 +11,21 @@ String? get emulatorHost => Platform.environment['FIRESTORE_EMULATOR_HOST'];
 String? get emulatorSkipReason => emulatorHost == null ? 'cần FIRESTORE_EMULATOR_HOST (chạy bằng firebase emulators:exec)' : null;
 
 class EmulatorDocStore implements DocStore {
-  EmulatorDocStore({String? host, this.project = 'demo-best-note'}) : _host = host ?? emulatorHost! {
+  /// [asUid] null: "Bearer owner" (bỏ qua Rules). Có giá trị: gửi thẻ đăng nhập không ký của người dùng đó nên Emulator ÁP DỤNG Rules như máy thật.
+  EmulatorDocStore({String? host, this.project = 'demo-best-note', this.asUid}) : _host = host ?? emulatorHost! {
     // flutter_test chặn mọi HttpClient (trả 400); Emulator là máy cục bộ nên gỡ chặn cho riêng nhóm test gắn tag `emulator`.
     HttpOverrides.global = null;
     _client = HttpClient();
   }
   final String _host, project;
+  final String? asUid;
+
+  String get _bearer {
+    final uid = asUid;
+    if (uid == null) return 'Bearer owner';
+    String b64(Object o) => base64Url.encode(utf8.encode(jsonEncode(o))).replaceAll('=', '');
+    return 'Bearer ${b64({'alg': 'none', 'typ': 'JWT'})}.${b64({'user_id': uid, 'sub': uid, 'iss': 'https://securetoken.google.com/$project', 'aud': project, 'firebase': {'sign_in_provider': 'password'}})}.';
+  }
   late final HttpClient _client;
 
   String get _docs => 'projects/$project/databases/(default)/documents';
@@ -28,12 +37,12 @@ class EmulatorDocStore implements DocStore {
   Future<Map<String, Object?>> _post(Uri url, Object body) async {
     final req = await _client.postUrl(url);
     req.headers
-      ..set('Authorization', 'Bearer owner')
+      ..set('Authorization', _bearer)
       ..contentType = ContentType.json;
     req.write(jsonEncode(body));
     final res = await req.close();
     final text = await utf8.decodeStream(res);
-    if (res.statusCode == 403) throw const DocPermissionDenied();
+    if (res.statusCode == 403) throw DocPermissionDenied(op: req.method, path: req.uri.path);
     if (res.statusCode >= 500) throw const DocUnavailable();
     if (res.statusCode != 200) throw StateError('Emulator ${res.statusCode}: $text');
     final v = jsonDecode(text);
@@ -43,11 +52,11 @@ class EmulatorDocStore implements DocStore {
   @override
   Future<Map<String, Object?>?> get(String path) async {
     final req = await _client.getUrl(_url('/${_seg(path)}'));
-    req.headers.set('Authorization', 'Bearer owner');
+    req.headers.set('Authorization', _bearer);
     final res = await req.close();
     final text = await utf8.decodeStream(res);
     if (res.statusCode == 404) return null;
-    if (res.statusCode == 403) throw const DocPermissionDenied();
+    if (res.statusCode == 403) throw DocPermissionDenied(op: req.method, path: req.uri.path);
     if (res.statusCode != 200) throw StateError('Emulator ${res.statusCode}: $text');
     return _decodeFields((jsonDecode(text) as Map)['fields'] as Map?);
   }
