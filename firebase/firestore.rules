@@ -72,6 +72,9 @@ service cloud.firestore {
     match /workspaces/{wid} {
       // Đã đặt cờ xóa thì đọc được cả khi không gian chưa từng tạo (trả "không có") để biết không còn gì phải dọn.
       allow read: if isMember(wid) || accountDeleting(wid);
+      // Lượt đồng bộ đầu tiên của người dùng mới: app đọc tài liệu không gian CỦA MÌNH để biết đã có chưa; khi chưa tồn tại isMember là false nên GET bị từ chối
+      // (DocPermissionDenied, hỏng cả lượt đồng bộ). Chỉ `get` và chỉ mã p_<uid> của chính mình: không lộ gì (đó là tài liệu của mình), người khác/không gian khác vẫn bị chặn.
+      allow get: if signedIn() && wid == personalWid(request.auth.uid);
       // Tạo đúng một lần, chỉ cho chính mình, chỉ gói free/loại personal, giờ tạo do máy chủ, và phải kèm thành viên owner trong cùng batch.
       allow create: if signedIn()
         && wid == personalWid(request.auth.uid)
