@@ -270,7 +270,7 @@ class _GroupCard extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 64),
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2h),
                 child: Row(children: [
-                  Container(width: 40, height: 40, alignment: Alignment.center, decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: .18), t.surface), borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(group.icon, color: color)),
+                  Container(width: AppTokens.s10, height: AppTokens.s10, alignment: Alignment.center, decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: .18), t.surface), borderRadius: BorderRadius.circular(AppTokens.rMd)), child: AppIcon(group.icon, color: color)),
                   const SizedBox(width: AppTokens.s3),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

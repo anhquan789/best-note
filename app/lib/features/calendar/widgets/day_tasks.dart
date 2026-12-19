@@ -66,8 +66,8 @@ class TaskLine extends ConsumerWidget {
                 child: saving
                     ? SizedBox(key: Key('task-saving-${task.id}'), width: AppTokens.s6, height: AppTokens.s6, child: Padding(padding: const EdgeInsets.all(AppTokens.s1), child: CircularProgressIndicator(strokeWidth: AppTokens.strokeStrong, color: t.primary)))
                     : Container(
-                        width: 24,
-                        height: 24,
+                        width: AppTokens.s6,
+                        height: AppTokens.s6,
                         decoration: BoxDecoration(color: task.done ? t.primary : null, shape: BoxShape.circle, border: Border.all(color: task.done ? t.primary : t.ink3, width: 2)),
                         child: task.done ? AppIcon('check', size: 16, color: t.primaryInk) : null,
                       ),

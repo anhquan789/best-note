@@ -139,8 +139,8 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                   child: Column(
                     children: [
                       Container(
-                        width: 104,
-                        height: 104,
+                        width: AppTokens.d104,
+                        height: AppTokens.d104,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.d32)),
                         child: AppIcon('shield', size: 40, color: t.info),

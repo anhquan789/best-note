@@ -91,8 +91,8 @@ class SyncRow extends StatelessWidget {
         child: Row(
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: AppTokens.s10,
+              height: AppTokens.s10,
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: bg,

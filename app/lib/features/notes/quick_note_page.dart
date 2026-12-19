@@ -371,7 +371,7 @@ class _Done extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppTokens.s4),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Container(width: 96, height: 96, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: 48, color: t.success))),
+          Container(width: AppTokens.d96, height: AppTokens.d96, decoration: BoxDecoration(color: t.successSoft, shape: BoxShape.circle), child: Center(child: AppIcon('check', size: 48, color: t.success))),
           const SizedBox(height: AppTokens.s3),
           Semantics(header: true, child: Text(context.l10n.quickDoneTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800))),
           const SizedBox(height: AppTokens.s2),

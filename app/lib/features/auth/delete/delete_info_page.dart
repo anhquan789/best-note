@@ -49,8 +49,8 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
         children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
-              width: 54,
-              height: 54,
+              width: AppTokens.d54,
+              height: AppTokens.d54,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: t.dangerSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
               child: AppIcon('alert', size: 26, color: t.danger),

@@ -172,7 +172,7 @@ class _Card extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      width: 176,
+      width: AppTokens.d176,
       constraints: const BoxConstraints(minHeight: 112),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
       child: Stack(children: [
