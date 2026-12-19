@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3597 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3229; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3606 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3238; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -390,7 +390,7 @@ Tổng: 3597 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 
-## Còn lại (3229)
+## Còn lại (3238)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3623,3 +3623,12 @@ Tổng: 3597 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `syncLocalOnly` | sync | (nhóm: sync) | Chỉ ở máy này | This device only | この端末のみ |  |  |
 | `syncLocalOnlyHint` | sync | (nhóm: sync) | Ghi chú đang khóa không được đồng bộ lên tài khoản. | Locked notes are not synced to your account. | ロック中のメモはアカウントに同期されません。 |  |  |
 | `syncHeadErrorPermissionText` | sync | (nhóm: sync) | Máy chủ chưa cho phép đồng bộ (cấu hình phía máy chủ chưa sẵn sàng). Thay đổi của bạn vẫn an toàn trên máy và sẽ được gửi khi máy chủ sẵn sàng. | The server isn't allowing sync yet (server setup isn't ready). Your changes are still safe on this device and will be sent once the server is ready. | サーバー側の設定がまだ整っておらず、同期が許可されていません。変更はこの端末に安全に保存されており、準備ができ次第送信されます。 |  |  |
+| `authDelConfirmPasswordHint` | auth | (nhóm: auth) | Mật khẩu | Password | パスワード |  |  |
+| `authDelConfirmVerifyBtn` | auth | (nhóm: auth) | Xác minh mật khẩu | Verify password | パスワードを確認 |  |  |
+| `authDelRunning` | auth | (nhóm: auth) | Đang xóa dữ liệu của tài khoản trên máy chủ… | Deleting this account’s data on the server… | サーバー上のアカウントデータを削除しています… |  |  |
+| `authDelErrCloudNetwork` | auth | (nhóm: auth) | Mất kết nối giữa chừng nên mới xóa được một phần. Nối lại mạng rồi chạm Thử lại để xóa tiếp. Mở app lần sau, việc xóa cũng tự tiếp tục. | The connection dropped part-way, so only some data was deleted. Reconnect and tap Try again to continue. Next time you open the app, deletion also resumes by itself. | 途中で接続が切れたため、一部しか削除できていません。ネットワークに再接続して「再試行」をタップすると続きを削除します。次にアプリを開いたときも自動で再開します。 |  |  |
+| `authDelErrCloudPermission` | auth | (nhóm: auth) | Máy chủ từ chối thao tác xóa (cấu hình phía máy chủ chưa sẵn sàng). Chưa xóa gì thêm; dữ liệu trên máy vẫn nguyên. | The server refused the delete (server-side setup is not ready). Nothing more was deleted; the data on this device is untouched. | サーバーが削除を拒否しました（サーバー側の設定が未完了です）。これ以上は削除されておらず、この端末のデータはそのままです。 |  |  |
+| `authDelRetry` | auth | (nhóm: auth) | Thử lại | Try again | 再試行 |  |  |
+| `authDelDoneCloud1` | auth | (nhóm: auth) | Dữ liệu của tài khoản đã được xóa khỏi máy chủ | The account’s data was deleted from the server | アカウントのデータをサーバーから削除しました |  |  |
+| `authDelDoneCloud2` | auth | (nhóm: auth) | Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được | The sign-in account was deleted; you cannot sign in with it again | ログイン用アカウントを削除しました。このアカウントでは再ログインできません |  |  |
+| `authDelDoneCloud3` | auth | (nhóm: auth) | Dữ liệu đang có trên máy này được giữ nguyên | The data currently on this device is kept as it is | この端末にあるデータはそのまま残ります |  |  |

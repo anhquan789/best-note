@@ -154,6 +154,7 @@
 
 ## Khác
 
+- Xóa tài khoản ở máy khách (gói Spark, không Functions). _(nguồn: docs/features/account-delete-client)_
 - Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
 - Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
