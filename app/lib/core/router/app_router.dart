@@ -32,6 +32,7 @@ import '../../features/calendar/meeting_marks_page.dart';
 import '../../features/calendar/meeting_series_page.dart';
 import '../../features/calendar/meeting_tasks_page.dart';
 import '../../features/calendar/calendar_week_page.dart';
+import '../../features/calendar/daily_note_page.dart';
 import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
 import '../../data/providers/note_lock_providers.dart';
@@ -180,7 +181,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       appRoute(path: '/delete/done', builder: (_, state) => DeleteDonePage(cloud: state.uri.queryParameters['cloud'] == '1')),
       StatefulShellRoute.indexedStack(
         // Chi tiết/sửa sự kiện là màn toàn trang (prototype `data-shell="none"`): ẩn thanh tab đáy.
-        builder: (context, state, shell) => OpenLastHost(child: SetupOfferHost(child: SyncOptInHost(child: AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event'))))),
+        builder: (context, state, shell) => OpenLastHost(child: SetupOfferHost(child: SyncOptInHost(child: AppShell(shell: shell, hideNav: state.uri.path.startsWith('/calendar/event') || state.uri.path.startsWith('/calendar/daily'))))),
         branches: [
           StatefulShellBranch(routes: [
             appRoute(
@@ -263,6 +264,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               builder: (_, state) => CalendarPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d'])),
               routes: [
                 appRoute(path: 'date/:d', builder: (_, state) => CalendarDatePage(day: parseDateKey(state.pathParameters['d']) ?? DateTime.now(), scenario: state.uri.queryParameters['state'] ?? '')),
+                appRoute(path: 'daily/:d', builder: (_, state) => DailyNotePage(day: parseDateKey(state.pathParameters['d']) ?? DateTime.now())),
                 appRoute(path: 'event/:id', builder: (_, state) => CalendarEventPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri)), routes: [
                   appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri))),
                 ]),

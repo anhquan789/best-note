@@ -14,9 +14,11 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/fake/fake_calendar_repository.dart';
+import '../../data/daily/daily_note.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/models/day_task.dart';
 import '../../data/providers/calendar_providers.dart';
+import '../../data/providers/daily_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../data/repositories/tasks_repository.dart';
@@ -29,7 +31,7 @@ import '../../l10n/l10n.dart';
 /// SCR-DAY-CANVAS — một ngày: dải tuần (chấm sự kiện/việc), tóm tắt, ghi chú hằng ngày, việc đến hạn (quá hạn, đặt giờ, đánh dấu xong)
 /// và sự kiện theo dòng thời gian (việc có giờ xen vào, đường "bây giờ", sự kiện đã qua mờ đi, nhãn "Đang diễn ra").
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem. [scenario] chỉ có tác dụng ở debug.
-/// TODO(M4): ghi chú hằng ngày thật (SCR-DAY-DAILY), kéo thả việc vào dòng thời gian, giao việc (SCR-DAY-ASSIGN), việc có hạn (SCR-DAY-DUE),
+/// TODO(M4): kéo thả việc vào dòng thời gian, giao việc (SCR-DAY-ASSIGN), việc có hạn (SCR-DAY-DUE),
 /// xóa việc, vuốt ngang đổi ngày.
 class CalendarDatePage extends StatelessWidget {
   const CalendarDatePage({super.key, required this.day, this.scenario = ''});
@@ -97,7 +99,7 @@ class _DateViewState extends ConsumerState<_DateView> {
       case 'event':
         await showQuickEvent(context, day: _day);
       case 'daily':
-        _toast(context.l10n.dayDailySoon);
+        context.push('/calendar/daily/${dateKey(_day)}');
       case 'task':
         await showAddTask(context, _day);
     }
@@ -175,7 +177,7 @@ class _DateViewState extends ConsumerState<_DateView> {
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.d96),
-                  child: _Main(day: _day, today: today, nowMinutes: now.hour * 60 + now.minute, labels: labels, events: events, tasks: tasks, dayTasks: dayTasks, overdue: overdue, overdueTotal: overdueTotal, canEdit: canEdit, onDaily: () => _toast(context.l10n.dayDailySoon)),
+                  child: _Main(day: _day, today: today, nowMinutes: now.hour * 60 + now.minute, labels: labels, events: events, tasks: tasks, dayTasks: dayTasks, overdue: overdue, overdueTotal: overdueTotal, canEdit: canEdit, onDaily: () => context.push('/calendar/daily/${dateKey(_day)}')),
                 ),
               ),
             ],
@@ -367,21 +369,30 @@ class _Main extends ConsumerWidget {
           child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('users', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.dayShared, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
         ),
       ),
-      // TODO(M4): ghi chú hằng ngày thật; hiện luôn là trạng thái "chưa có".
-      Semantics(
-        button: true,
-        label: context.l10n.dayDailyNone(labels.dayMonth(day)),
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: canEdit ? onDaily : null,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 64),
-            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: 1.5)),
-            child: Row(children: [AppIcon('plus', color: t.ink3), const SizedBox(width: AppTokens.s3), Expanded(child: Text(context.l10n.dayDailyNone(labels.dayMonth(day)), style: ts(t.ink3, AppTokens.tBody, w: FontWeight.w700)))]),
+      // Ghi chú hằng ngày thật (Q168): có chữ thì hiện dòng đầu, chưa có (hoặc còn trống) thì mời viết; chạm mở màn soạn.
+      Builder(builder: (context) {
+        final daily = ref.watch(dailyNoteProvider(dateKey(day))).value;
+        final preview = daily == null ? '' : dailyPreview(dailyNoteText(daily));
+        final none = context.l10n.dayDailyNone(labels.dayMonth(day));
+        return Semantics(
+          button: true,
+          label: preview.isEmpty ? none : preview,
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: canEdit || daily != null ? onDaily : null,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.d64),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: AppTokens.d1p5)),
+              child: Row(children: [
+                AppIcon(preview.isEmpty ? 'plus' : 'note', color: t.ink3),
+                const SizedBox(width: AppTokens.s3),
+                Expanded(child: Text(preview.isEmpty ? none : preview, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(preview.isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w700))),
+              ]),
+            ),
           ),
-        ),
-      ),
+        );
+      }),
       _SectionHeader(title: context.l10n.dayTasksDue, trailing: Text('$doneCount/${dayTasks.length}', style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700))),
       if (tasks.hasError && !tasks.hasValue)
         StateBlock(

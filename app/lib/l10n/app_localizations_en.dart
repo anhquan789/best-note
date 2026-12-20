@@ -1528,9 +1528,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayShared => 'shared';
 
   @override
-  String get dayDailySoon => 'Daily notes come in a later step';
-
-  @override
   String get dayTasksDue => 'Tasks due';
 
   @override
@@ -12559,4 +12556,69 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get syncHeadDisabledFirebaseText =>
       'Firebase couldn\'t start, so there\'s no real account yet and sync isn\'t available. Your data is still safe on this device.';
+
+  @override
+  String get dailyBannerTitle => 'One shared note for the whole workspace';
+
+  @override
+  String get dailyBannerSub =>
+      'There is one note per day; anyone in the workspace opens the same one.';
+
+  @override
+  String dailyGhostTitle(String dm) {
+    return 'No note for $dm yet';
+  }
+
+  @override
+  String get dailyGhostText =>
+      'Tap below to create it. The whole team sees the same note.';
+
+  @override
+  String get dailyGhostViewOnly =>
+      'You have view-only access, so you can\'t create a new note.';
+
+  @override
+  String get dailyCreate => 'Create note';
+
+  @override
+  String get dailyHint => 'Start typing…';
+
+  @override
+  String get dailyTemplateBtn => 'Insert date template';
+
+  @override
+  String get dailyTplGoals => 'Goals for today';
+
+  @override
+  String get dailyTplDone => 'Done';
+
+  @override
+  String get dailyTplBlockers => 'Blockers';
+
+  @override
+  String get dailyTplTomorrow => 'For tomorrow';
+
+  @override
+  String get dailyTasksTitle => 'Tasks from this note';
+
+  @override
+  String get dailyTasksNone => 'No tasks tied to this day\'s note yet.';
+
+  @override
+  String get dailyToCalendar => 'See the whole day on the calendar';
+
+  @override
+  String get dailySwipeHint => 'Swipe sideways to change day';
+
+  @override
+  String get dailySaved => 'Saved';
+
+  @override
+  String get dailySavedOffline => 'Saved on device · not synced';
+
+  @override
+  String get dailySaveFailed => 'Couldn\'t save, try again later';
+
+  @override
+  String get dailyEditorLabel => 'Daily note text';
 }

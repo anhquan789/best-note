@@ -1525,9 +1525,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dayShared => 'chung';
 
   @override
-  String get dayDailySoon => 'Ghi chú hằng ngày sẽ có ở bước sau';
-
-  @override
   String get dayTasksDue => 'Việc đến hạn';
 
   @override
@@ -12118,4 +12115,70 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get syncHeadDisabledFirebaseText =>
       'Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.';
+
+  @override
+  String get dailyBannerTitle => 'Một ghi chú chung cho cả không gian';
+
+  @override
+  String get dailyBannerSub =>
+      'Mỗi ngày chỉ có một ghi chú; ai trong không gian mở cũng vào cùng bản này.';
+
+  @override
+  String dailyGhostTitle(String dm) {
+    return 'Chưa có ghi chú cho $dm';
+  }
+
+  @override
+  String get dailyGhostText =>
+      'Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú.';
+
+  @override
+  String get dailyGhostViewOnly =>
+      'Bạn chỉ có quyền xem nên không tạo được ghi chú mới.';
+
+  @override
+  String get dailyCreate => 'Tạo ghi chú';
+
+  @override
+  String get dailyHint => 'Bắt đầu gõ…';
+
+  @override
+  String get dailyTemplateBtn => 'Chèn mẫu theo ngày';
+
+  @override
+  String get dailyTplGoals => 'Mục tiêu hôm nay';
+
+  @override
+  String get dailyTplDone => 'Đã làm';
+
+  @override
+  String get dailyTplBlockers => 'Vướng mắc';
+
+  @override
+  String get dailyTplTomorrow => 'Việc ngày mai';
+
+  @override
+  String get dailyTasksTitle => 'Việc từ ghi chú này';
+
+  @override
+  String get dailyTasksNone =>
+      'Ngày này chưa có công việc nào gắn với ghi chú hằng ngày.';
+
+  @override
+  String get dailyToCalendar => 'Xem cả ngày trên lịch';
+
+  @override
+  String get dailySwipeHint => 'Vuốt ngang để đổi ngày';
+
+  @override
+  String get dailySaved => 'Đã lưu';
+
+  @override
+  String get dailySavedOffline => 'Đã lưu trên máy · chưa đồng bộ';
+
+  @override
+  String get dailySaveFailed => 'Chưa lưu được, thử lại sau';
+
+  @override
+  String get dailyEditorLabel => 'Nội dung ghi chú hằng ngày';
 }

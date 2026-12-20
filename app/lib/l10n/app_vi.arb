@@ -775,7 +775,6 @@
   "dayNewTask": "Việc có hạn",
   "dayDailyNote": "Ghi chú hằng ngày",
   "dayShared": "chung",
-  "dayDailySoon": "Ghi chú hằng ngày sẽ có ở bước sau",
   "dayTasksDue": "Việc đến hạn",
   "dayOverdue": "Quá hạn",
   "dayNoTasks": "Không có công việc nào đến hạn ngày này.",
@@ -6022,5 +6021,32 @@
   "authDelDoneCloud2": "Tài khoản đăng nhập đã bị xóa; không đăng nhập lại bằng tài khoản này được",
   "authDelDoneCloud3": "Dữ liệu đang có trên máy này được giữ nguyên",
   "syncErrorDetailLabel": "Chi tiết kỹ thuật",
-  "syncHeadDisabledFirebaseText": "Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy."
+  "syncHeadDisabledFirebaseText": "Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.",
+  "dailyBannerTitle": "Một ghi chú chung cho cả không gian",
+  "dailyBannerSub": "Mỗi ngày chỉ có một ghi chú; ai trong không gian mở cũng vào cùng bản này.",
+  "dailyGhostTitle": "Chưa có ghi chú cho {dm}",
+  "@dailyGhostTitle": {
+    "placeholders": {
+      "dm": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyGhostText": "Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú.",
+  "dailyGhostViewOnly": "Bạn chỉ có quyền xem nên không tạo được ghi chú mới.",
+  "dailyCreate": "Tạo ghi chú",
+  "dailyHint": "Bắt đầu gõ…",
+  "dailyTemplateBtn": "Chèn mẫu theo ngày",
+  "dailyTplGoals": "Mục tiêu hôm nay",
+  "dailyTplDone": "Đã làm",
+  "dailyTplBlockers": "Vướng mắc",
+  "dailyTplTomorrow": "Việc ngày mai",
+  "dailyTasksTitle": "Việc từ ghi chú này",
+  "dailyTasksNone": "Ngày này chưa có công việc nào gắn với ghi chú hằng ngày.",
+  "dailyToCalendar": "Xem cả ngày trên lịch",
+  "dailySwipeHint": "Vuốt ngang để đổi ngày",
+  "dailySaved": "Đã lưu",
+  "dailySavedOffline": "Đã lưu trên máy · chưa đồng bộ",
+  "dailySaveFailed": "Chưa lưu được, thử lại sau",
+  "dailyEditorLabel": "Nội dung ghi chú hằng ngày"
 }
