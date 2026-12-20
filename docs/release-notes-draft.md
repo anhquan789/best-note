@@ -159,6 +159,7 @@
 - Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
 - Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
+- Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
 - Hai người dùng đăng nhập lần lượt trên cùng một máy **không bao giờ thấy dữ liệu của nhau**. _(nguồn: docs/features/db-per-user)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3608 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3240; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3627 chuỗi; pháp lý 53; có tham số/số nhiều 316; còn lại 3258; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3608 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (315)
+## Chuỗi có tham số hoặc số nhiều (316)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -389,8 +389,9 @@ Tổng: 3608 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `presenceLabelMore` | presence | (nhóm: presence) | Đang xem: {names} và {extra} người khác | Viewing: {names} and {extra, plural, one{1 other} other{{extra} others}} | 閲覧中: {names}ほか{extra}人 | {names}, {extra} |  |
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
+| `dailyGhostTitle` | daily | (nhóm: daily) | Chưa có ghi chú cho {dm} | No note for {dm} yet | {dm}のノートはまだありません | {dm} |  |
 
-## Còn lại (3240)
+## Còn lại (3258)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -812,7 +813,6 @@ Tổng: 3608 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `dayNewTask` | day | (nhóm: day) | Việc có hạn | Task with due date | 期限付きタスク |  |  |
 | `dayDailyNote` | day | (nhóm: day) | Ghi chú hằng ngày | Daily note | デイリーノート |  |  |
 | `dayShared` | day | (nhóm: day) | chung | shared | 共有 |  |  |
-| `dayDailySoon` | day | (nhóm: day) | Ghi chú hằng ngày sẽ có ở bước sau | Daily notes come in a later step | デイリーノートは後のステップで追加されます |  |  |
 | `dayTasksDue` | day | (nhóm: day) | Việc đến hạn | Tasks due | 期限のタスク |  |  |
 | `dayOverdue` | day | (nhóm: day) | Quá hạn | Overdue | 期限切れ |  |  |
 | `dayNoTasks` | day | (nhóm: day) | Không có công việc nào đến hạn ngày này. | No tasks due on this day. | この日が期限のタスクはありません。 |  |  |
@@ -3634,3 +3634,22 @@ Tổng: 3608 chuỗi; pháp lý 53; có tham số/số nhiều 315; còn lại 3
 | `authDelDoneCloud3` | auth | (nhóm: auth) | Dữ liệu đang có trên máy này được giữ nguyên | The data currently on this device is kept as it is | この端末にあるデータはそのまま残ります |  |  |
 | `syncErrorDetailLabel` | sync | (nhóm: sync) | Chi tiết kỹ thuật | Technical details | 技術的な詳細 |  |  |
 | `syncHeadDisabledFirebaseText` | sync | (nhóm: sync) | Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy. | Firebase couldn't start, so there's no real account yet and sync isn't available. Your data is still safe on this device. | Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。 |  |  |
+| `dailyBannerTitle` | daily | (nhóm: daily) | Một ghi chú chung cho cả không gian | One shared note for the whole workspace | ワークスペース全体で共有する1つのノート |  |  |
+| `dailyBannerSub` | daily | (nhóm: daily) | Mỗi ngày chỉ có một ghi chú; ai trong không gian mở cũng vào cùng bản này. | There is one note per day; anyone in the workspace opens the same one. | 1日につきノートは1つ。ワークスペースの誰が開いても同じノートです。 |  |  |
+| `dailyGhostText` | daily | (nhóm: daily) | Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú. | Tap below to create it. The whole team sees the same note. | 下をタップして作成します。チーム全員が同じノートを見ます。 |  |  |
+| `dailyGhostViewOnly` | daily | (nhóm: daily) | Bạn chỉ có quyền xem nên không tạo được ghi chú mới. | You have view-only access, so you can't create a new note. | 閲覧のみの権限のため、新しいノートは作成できません。 |  |  |
+| `dailyCreate` | daily | (nhóm: daily) | Tạo ghi chú | Create note | ノートを作成 |  |  |
+| `dailyHint` | daily | (nhóm: daily) | Bắt đầu gõ… | Start typing… | 入力を始める… |  |  |
+| `dailyTemplateBtn` | daily | (nhóm: daily) | Chèn mẫu theo ngày | Insert date template | 日付テンプレートを挿入 |  |  |
+| `dailyTplGoals` | daily | (nhóm: daily) | Mục tiêu hôm nay | Goals for today | 今日の目標 |  |  |
+| `dailyTplDone` | daily | (nhóm: daily) | Đã làm | Done | やったこと |  |  |
+| `dailyTplBlockers` | daily | (nhóm: daily) | Vướng mắc | Blockers | 課題 |  |  |
+| `dailyTplTomorrow` | daily | (nhóm: daily) | Việc ngày mai | For tomorrow | 明日やること |  |  |
+| `dailyTasksTitle` | daily | (nhóm: daily) | Việc từ ghi chú này | Tasks from this note | このノートのタスク |  |  |
+| `dailyTasksNone` | daily | (nhóm: daily) | Ngày này chưa có công việc nào gắn với ghi chú hằng ngày. | No tasks tied to this day's note yet. | この日のデイリーノートに紐づくタスクはまだありません。 |  |  |
+| `dailyToCalendar` | daily | (nhóm: daily) | Xem cả ngày trên lịch | See the whole day on the calendar | カレンダーで1日を見る |  |  |
+| `dailySwipeHint` | daily | (nhóm: daily) | Vuốt ngang để đổi ngày | Swipe sideways to change day | 横にスワイプで日付を変更 |  |  |
+| `dailySaved` | daily | (nhóm: daily) | Đã lưu | Saved | 保存済み |  |  |
+| `dailySavedOffline` | daily | (nhóm: daily) | Đã lưu trên máy · chưa đồng bộ | Saved on device · not synced | 端末に保存済み · 未同期 |  |  |
+| `dailySaveFailed` | daily | (nhóm: daily) | Chưa lưu được, thử lại sau | Couldn't save, try again later | 保存できませんでした。後でもう一度お試しください |  |  |
+| `dailyEditorLabel` | daily | (nhóm: daily) | Nội dung ghi chú hằng ngày | Daily note text | デイリーノートの本文 |  |  |
