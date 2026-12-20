@@ -7,8 +7,17 @@ import 'doc_store.dart';
 /// Mã không gian cá nhân của một người: cố định theo `uid` (SYNC-DESIGN §2.3, phương án B) nên mỗi người chỉ có đúng một.
 String personalWorkspaceId(String uid) => 'p_$uid';
 
-/// Độ dài tên không gian tối đa mà Rules cho phép (khớp `personalWorkspace.nameMaxLength` trong `firebase/permissions.json`).
+/// Độ dài tên không gian tối đa mà Rules cho phép, tính theo đơn vị UTF-16 (khớp `personalWorkspace.nameMaxLength`/`nameLengthUnit` trong `firebase/permissions.json`).
 const personalWorkspaceNameMax = 80;
+
+/// Cắt [s] còn tối đa [max] đơn vị UTF-16 (cùng cách đếm của `size()` trong Rules), không để lại nửa cặp thay thế ở cuối.
+String truncateUtf16(String s, int max) {
+  if (s.length <= max) return s;
+  var end = max;
+  final last = s.codeUnitAt(end - 1);
+  if (last >= 0xD800 && last <= 0xDBFF) end--; // đơn vị cao của cặp thay thế bị cắt đôi
+  return s.substring(0, end);
+}
 
 /// Cổng đẩy thao tác lên Firestore (không gian cá nhân `workspaces/p_<uid>`), nói chuyện qua [DocStore].
 ///
@@ -37,7 +46,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
   Future<bool> ensurePersonalWorkspace(String name) async {
     final clean = name.trim();
     if (clean.isEmpty) throw ArgumentError.value(name, 'name', 'empty workspace name');
-    final shown = String.fromCharCodes(clean.runes.take(personalWorkspaceNameMax)); // theo ký tự Unicode, không chẻ cặp thay thế
+    final shown = truncateUtf16(clean, personalWorkspaceNameMax);
     try {
       if (await store.get(_base) != null) return false;
       await store.commit([

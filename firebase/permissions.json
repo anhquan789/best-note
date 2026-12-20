@@ -18,7 +18,8 @@
     "plan": "free",
     "kind": "personal",
     "memberRole": "owner",
-    "nameMaxLength": 80
+    "nameMaxLength": 80,
+    "nameLengthUnit": "utf16"
   },
   "noteSync": {
     "$comment": "Rules CAS cho ghi chú (SYNC-DESIGN §1.4, Q158): revision mới = revision cũ + lastBumps (1..maxBumps); opIds tối đa maxOpIds; updatedAt do máy chủ; updatedBy là chính người ghi. Bộ test Node (notes-cas.test.mjs) kiểm khớp Rules. Sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú theo docSync; mọi bộ sưu tập đồng bộ chỉ xóa cứng được tombstone nên ô delete của ma trận là none. Xóa cứng ghi chú CHỈ cho tài liệu đã purged (dọn tombstone, canEdit); ô notes.delete của ma trận là none vì ma trận kiểm trên tài liệu còn sống.",

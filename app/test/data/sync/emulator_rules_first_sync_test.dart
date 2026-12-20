@@ -22,6 +22,14 @@ void main() {
     expect(await gw.ensurePersonalWorkspace('Không gian của tôi'), false);
   }, skip: skip);
 
+  test('tên dài toàn emoji/chữ Hán ngoài BMP (Q167): app cắt theo đơn vị UTF-16 nên Rules thật nhận', () async {
+    for (final unit in ['😀', '𠮷', 'あ', 'ệ']) {
+      final u = uid();
+      final gw = FirestoreRemoteGateway(store: EmulatorDocStore(asUid: u), uid: u);
+      expect(await gw.ensurePersonalWorkspace(unit * 120), true, reason: unit);
+    }
+  }, skip: skip);
+
   test('hành trình lần đầu với Rules thật: chuẩn bị không gian, đẩy ghi chú + việc, máy thứ hai kéo về đủ', () async {
     final u = uid();
     final store = EmulatorDocStore(asUid: u);

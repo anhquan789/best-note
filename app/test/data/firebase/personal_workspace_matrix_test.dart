@@ -33,12 +33,19 @@ void main() {
     await expectLater(FirestoreRemoteGateway(store: InMemoryDocStore(), uid: 'u2').ensurePersonalWorkspace('   '), throwsArgumentError);
   });
 
-  test('cắt theo ký tự Unicode, không chẻ đôi cặp thay thế (emoji)', () async {
+  test('cắt theo đơn vị UTF-16 như Rules `size()`, không chẻ đôi cặp thay thế (emoji)', () async {
     final max = p['nameMaxLength'] as int;
     final store = InMemoryDocStore();
     await FirestoreRemoteGateway(store: store, uid: 'u1').ensurePersonalWorkspace('😀' * (max + 5));
     final name = (await store.get('workspaces/p_u1'))!['name'] as String;
-    expect(name.runes.length, max);
+    expect(name.length, max, reason: 'Rules size() đếm đơn vị UTF-16: 40 emoji = 80');
+    expect(name.runes.length, max ~/ 2);
     expect(name.runes.every((r) => r == 0x1F600), true);
+    // Tên lẻ đơn vị: không để lại nửa cặp thay thế ở cuối.
+    final odd = InMemoryDocStore();
+    await FirestoreRemoteGateway(store: odd, uid: 'u2').ensurePersonalWorkspace('a${'😀' * max}');
+    final oddName = (await odd.get('workspaces/p_u2'))!['name'] as String;
+    expect(oddName.length, max - 1);
+    expect(oddName.runes.last, 0x1F600);
   });
 }

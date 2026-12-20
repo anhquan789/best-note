@@ -253,6 +253,7 @@
 - release-notes-draft-refresh: nhánh `chore/release-notes-draft-refresh` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - release-readiness-check: nhánh `chore/release-readiness-check` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - release-safe-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- rules-unicode-size: nhánh `test/rules-unicode-size` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - settings-prefs: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - sheet-grabber-token: nhánh `chore/sheet-grabber-token` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - sync-merge-no-loss: nhánh `test/sync-merge-no-loss` là việc nội bộ (test/chore), không đưa vào Có gì mới
