@@ -9,6 +9,7 @@ import { after, before, beforeEach, describe, test } from 'node:test';
 
 const matrix = JSON.parse(readFileSync(new URL('../permissions.json', import.meta.url), 'utf8'));
 const MAX = matrix.personalWorkspace.nameMaxLength;
+assert.equal(matrix.personalWorkspace.nameLengthUnit, 'utf16', 'permissions.json phải ghi đơn vị đếm của nameMaxLength');
 
 let env;
 before(async () => {
