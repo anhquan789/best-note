@@ -1479,9 +1479,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dayShared => '共有';
 
   @override
-  String get dayDailySoon => 'デイリーノートは後のステップで追加されます';
-
-  @override
   String get dayTasksDue => '期限のタスク';
 
   @override
@@ -11654,4 +11651,66 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get syncHeadDisabledFirebaseText =>
       'Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。';
+
+  @override
+  String get dailyBannerTitle => 'ワークスペース全体で共有する1つのノート';
+
+  @override
+  String get dailyBannerSub => '1日につきノートは1つ。ワークスペースの誰が開いても同じノートです。';
+
+  @override
+  String dailyGhostTitle(String dm) {
+    return '$dmのノートはまだありません';
+  }
+
+  @override
+  String get dailyGhostText => '下をタップして作成します。チーム全員が同じノートを見ます。';
+
+  @override
+  String get dailyGhostViewOnly => '閲覧のみの権限のため、新しいノートは作成できません。';
+
+  @override
+  String get dailyCreate => 'ノートを作成';
+
+  @override
+  String get dailyHint => '入力を始める…';
+
+  @override
+  String get dailyTemplateBtn => '日付テンプレートを挿入';
+
+  @override
+  String get dailyTplGoals => '今日の目標';
+
+  @override
+  String get dailyTplDone => 'やったこと';
+
+  @override
+  String get dailyTplBlockers => '課題';
+
+  @override
+  String get dailyTplTomorrow => '明日やること';
+
+  @override
+  String get dailyTasksTitle => 'このノートのタスク';
+
+  @override
+  String get dailyTasksNone => 'この日のデイリーノートに紐づくタスクはまだありません。';
+
+  @override
+  String get dailyToCalendar => 'カレンダーで1日を見る';
+
+  @override
+  String get dailySwipeHint => '横にスワイプで日付を変更';
+
+  @override
+  String get dailySaved => '保存済み';
+
+  @override
+  String get dailySavedOffline => '端末に保存済み · 未同期';
+
+  @override
+  String get dailySaveFailed => '保存できませんでした。後でもう一度お試しください';
+
+  @override
+  String get dailyEditorLabel => 'デイリーノートの本文';
 }

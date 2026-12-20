@@ -470,7 +470,6 @@
   "dayNewTask": "期限付きタスク",
   "dayDailyNote": "デイリーノート",
   "dayShared": "共有",
-  "dayDailySoon": "デイリーノートは後のステップで追加されます",
   "dayTasksDue": "期限のタスク",
   "dayOverdue": "期限切れ",
   "dayNoTasks": "この日が期限のタスクはありません。",
@@ -3686,5 +3685,32 @@
   "authDelDoneCloud2": "ログイン用アカウントを削除しました。このアカウントでは再ログインできません",
   "authDelDoneCloud3": "この端末にあるデータはそのまま残ります",
   "syncErrorDetailLabel": "技術的な詳細",
-  "syncHeadDisabledFirebaseText": "Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。"
+  "syncHeadDisabledFirebaseText": "Firebase を初期化できなかったため、実アカウントがなく同期できません。データはこの端末に安全に保存されています。",
+  "dailyBannerTitle": "ワークスペース全体で共有する1つのノート",
+  "dailyBannerSub": "1日につきノートは1つ。ワークスペースの誰が開いても同じノートです。",
+  "dailyGhostTitle": "{dm}のノートはまだありません",
+  "@dailyGhostTitle": {
+    "placeholders": {
+      "dm": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyGhostText": "下をタップして作成します。チーム全員が同じノートを見ます。",
+  "dailyGhostViewOnly": "閲覧のみの権限のため、新しいノートは作成できません。",
+  "dailyCreate": "ノートを作成",
+  "dailyHint": "入力を始める…",
+  "dailyTemplateBtn": "日付テンプレートを挿入",
+  "dailyTplGoals": "今日の目標",
+  "dailyTplDone": "やったこと",
+  "dailyTplBlockers": "課題",
+  "dailyTplTomorrow": "明日やること",
+  "dailyTasksTitle": "このノートのタスク",
+  "dailyTasksNone": "この日のデイリーノートに紐づくタスクはまだありません。",
+  "dailyToCalendar": "カレンダーで1日を見る",
+  "dailySwipeHint": "横にスワイプで日付を変更",
+  "dailySaved": "保存済み",
+  "dailySavedOffline": "端末に保存済み · 未同期",
+  "dailySaveFailed": "保存できませんでした。後でもう一度お試しください",
+  "dailyEditorLabel": "デイリーノートの本文"
 }

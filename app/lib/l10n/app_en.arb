@@ -470,7 +470,6 @@
   "dayNewTask": "Task with due date",
   "dayDailyNote": "Daily note",
   "dayShared": "shared",
-  "dayDailySoon": "Daily notes come in a later step",
   "dayTasksDue": "Tasks due",
   "dayOverdue": "Overdue",
   "dayNoTasks": "No tasks due on this day.",
@@ -3686,5 +3685,32 @@
   "authDelDoneCloud2": "The sign-in account was deleted; you cannot sign in with it again",
   "authDelDoneCloud3": "The data currently on this device is kept as it is",
   "syncErrorDetailLabel": "Technical details",
-  "syncHeadDisabledFirebaseText": "Firebase couldn't start, so there's no real account yet and sync isn't available. Your data is still safe on this device."
+  "syncHeadDisabledFirebaseText": "Firebase couldn't start, so there's no real account yet and sync isn't available. Your data is still safe on this device.",
+  "dailyBannerTitle": "One shared note for the whole workspace",
+  "dailyBannerSub": "There is one note per day; anyone in the workspace opens the same one.",
+  "dailyGhostTitle": "No note for {dm} yet",
+  "@dailyGhostTitle": {
+    "placeholders": {
+      "dm": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyGhostText": "Tap below to create it. The whole team sees the same note.",
+  "dailyGhostViewOnly": "You have view-only access, so you can't create a new note.",
+  "dailyCreate": "Create note",
+  "dailyHint": "Start typing…",
+  "dailyTemplateBtn": "Insert date template",
+  "dailyTplGoals": "Goals for today",
+  "dailyTplDone": "Done",
+  "dailyTplBlockers": "Blockers",
+  "dailyTplTomorrow": "For tomorrow",
+  "dailyTasksTitle": "Tasks from this note",
+  "dailyTasksNone": "No tasks tied to this day's note yet.",
+  "dailyToCalendar": "See the whole day on the calendar",
+  "dailySwipeHint": "Swipe sideways to change day",
+  "dailySaved": "Saved",
+  "dailySavedOffline": "Saved on device · not synced",
+  "dailySaveFailed": "Couldn't save, try again later",
+  "dailyEditorLabel": "Daily note text"
 }

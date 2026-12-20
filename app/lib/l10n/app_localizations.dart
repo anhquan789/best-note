@@ -2860,12 +2860,6 @@ abstract class AppLocalizations {
   /// **'chung'**
   String get dayShared;
 
-  /// No description provided for @dayDailySoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Ghi chú hằng ngày sẽ có ở bước sau'**
-  String get dayDailySoon;
-
   /// No description provided for @dayTasksDue.
   ///
   /// In vi, this message translates to:
@@ -21757,6 +21751,126 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Firebase chưa khởi tạo được nên chưa có tài khoản thật và chưa đồng bộ được. Dữ liệu vẫn an toàn trên máy.'**
   String get syncHeadDisabledFirebaseText;
+
+  /// No description provided for @dailyBannerTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một ghi chú chung cho cả không gian'**
+  String get dailyBannerTitle;
+
+  /// No description provided for @dailyBannerSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngày chỉ có một ghi chú; ai trong không gian mở cũng vào cùng bản này.'**
+  String get dailyBannerSub;
+
+  /// No description provided for @dailyGhostTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú cho {dm}'**
+  String dailyGhostTitle(String dm);
+
+  /// No description provided for @dailyGhostText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú.'**
+  String get dailyGhostText;
+
+  /// No description provided for @dailyGhostViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên không tạo được ghi chú mới.'**
+  String get dailyGhostViewOnly;
+
+  /// No description provided for @dailyCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo ghi chú'**
+  String get dailyCreate;
+
+  /// No description provided for @dailyHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu gõ…'**
+  String get dailyHint;
+
+  /// No description provided for @dailyTemplateBtn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chèn mẫu theo ngày'**
+  String get dailyTemplateBtn;
+
+  /// No description provided for @dailyTplGoals.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiêu hôm nay'**
+  String get dailyTplGoals;
+
+  /// No description provided for @dailyTplDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã làm'**
+  String get dailyTplDone;
+
+  /// No description provided for @dailyTplBlockers.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vướng mắc'**
+  String get dailyTplBlockers;
+
+  /// No description provided for @dailyTplTomorrow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc ngày mai'**
+  String get dailyTplTomorrow;
+
+  /// No description provided for @dailyTasksTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Việc từ ghi chú này'**
+  String get dailyTasksTitle;
+
+  /// No description provided for @dailyTasksNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày này chưa có công việc nào gắn với ghi chú hằng ngày.'**
+  String get dailyTasksNone;
+
+  /// No description provided for @dailyToCalendar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem cả ngày trên lịch'**
+  String get dailyToCalendar;
+
+  /// No description provided for @dailySwipeHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vuốt ngang để đổi ngày'**
+  String get dailySwipeHint;
+
+  /// No description provided for @dailySaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu'**
+  String get dailySaved;
+
+  /// No description provided for @dailySavedOffline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu trên máy · chưa đồng bộ'**
+  String get dailySavedOffline;
+
+  /// No description provided for @dailySaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được, thử lại sau'**
+  String get dailySaveFailed;
+
+  /// No description provided for @dailyEditorLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung ghi chú hằng ngày'**
+  String get dailyEditorLabel;
 }
 
 class _AppLocalizationsDelegate
