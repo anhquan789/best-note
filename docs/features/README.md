@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 195 thư mục chức năng.
+Tổng: 196 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -170,6 +170,7 @@ Tổng: 195 thư mục chức năng.
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
 | [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
 | [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |
+| [sync-error-log-release](sync-error-log-release/README.md) | Lỗi đồng bộ ở bản release không lộ uid (Q166) |  |  |
 | [sync-gateway-contract](sync-gateway-contract/README.md) | Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân |  |  |
 | [sync-merge-no-loss](sync-merge-no-loss/README.md) | Q60: gộp ba bên không mất chữ (kiểm an toàn cho tự gộp) |  |  |
 | [sync-notes](sync-notes/README.md) | Đẩy ghi chú lên Firestore (cổng + Rules CAS) |  |  |

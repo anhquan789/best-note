@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, kReleaseMode;
 import 'data/providers/privacy_center_providers.dart';
 import 'package:flutter/material.dart';
 import 'core/widgets/a11y_scope.dart';
@@ -44,9 +44,9 @@ Future<void> bootstrap(AppEnv env) async {
       reporter.record(ErrorSource.platform, e, s);
       // Console (đầy đủ) + Trung tâm đồng bộ: nói rõ vì sao chưa có tài khoản thật thay vì thông báo chung.
       firebaseInitError = describeSyncError(e);
-      debugPrint('[initFirebase] ${env.flavor.name}: Firebase init failed: $firebaseInitError\n$s');
+      if (!kReleaseMode) debugPrint('[initFirebase] ${env.flavor.name}: Firebase init failed: ${describeSyncError(e, redact: false)}\n$s');
     });
-    if (!firebaseReady && firebaseInitError == null && !env.isProd) {
+    if (!firebaseReady && firebaseInitError == null && !env.isProd && !kReleaseMode) {
       debugPrint('[initFirebase] ${env.flavor.name}: no Firebase options for this flavor');
     }
     // Nạp tùy chọn giao diện/ngôn ngữ trước runApp để khung đầu tiên đã đúng.
