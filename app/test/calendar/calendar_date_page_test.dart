@@ -291,11 +291,12 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('chạm ô ghi chú hằng ngày báo chưa có (đợi tới bước sau)', (tester) async {
-    await open(tester);
+  testWidgets('chạm ô ghi chú hằng ngày mở màn soạn của đúng ngày (Q168)', (tester) async {
+    final h = await open(tester);
     await tester.tap(find.text('Chưa có — chạm để viết ghi chú cho 26/10'));
-    await tester.pump();
-    expect(find.text('Ghi chú hằng ngày sẽ có ở bước sau'), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(h.location, '/calendar/daily/2026-10-26');
+    expect(find.text('Ghi chú ngày 2026-10-26'), findsOneWidget);
   });
 
   testWidgets('ô ghi chú hằng ngày hiện dòng đầu của ghi chú thật (Q168)', (tester) async {
