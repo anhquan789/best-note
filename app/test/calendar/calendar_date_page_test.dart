@@ -1,7 +1,10 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/data/daily/daily_note.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/providers/daily_providers.dart';
+import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/fake/fake_tasks_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
@@ -59,6 +62,7 @@ Future<Harness> open(
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('Trang trước'))),
     GoRoute(path: '/calendar/date/:d', builder: (_, s) => Scaffold(body: CalendarDatePage(day: day ?? DateTime(2026, 10, 26)))),
+    GoRoute(path: '/calendar/daily/:d', builder: (_, s) => Scaffold(body: Text('Ghi chú ngày ${s.pathParameters['d']}'))),
     GoRoute(path: '/calendar/event/:id', builder: (_, s) => Scaffold(body: Text('Chi tiết ${s.pathParameters['id']}'))),
     GoRoute(path: '/calendar', builder: (_, _) => const Scaffold(body: Text('Tháng'))),
     GoRoute(path: '/calendar/list', builder: (_, _) => const Scaffold(body: Text('Danh sách'))),
@@ -292,6 +296,35 @@ void main() {
     await tester.tap(find.text('Chưa có — chạm để viết ghi chú cho 26/10'));
     await tester.pump();
     expect(find.text('Ghi chú hằng ngày sẽ có ở bước sau'), findsOneWidget);
+  });
+
+  testWidgets('ô ghi chú hằng ngày hiện dòng đầu của ghi chú thật (Q168)', (tester) async {
+    final h = await open(tester);
+    final repo = h.container.read(noteDocumentsRepositoryProvider);
+    final f = repo.create(dailyDocument(id: 'daily-2026-10-26', title: 'x', text: '\nChốt báo giá cho Kuma\nDòng hai', newBlockId: () => 'b${DateTime.now().microsecondsSinceEpoch}'));
+    await tester.pump(const Duration(milliseconds: 200));
+    await f;
+    h.container.invalidate(dailyNoteProvider('2026-10-26'));
+    await settle(tester);
+    expect(find.text('Chốt báo giá cho Kuma'), findsOneWidget);
+    expect(find.text('Dòng hai'), findsNothing);
+    expect(find.text('Chưa có — chạm để viết ghi chú cho 26/10'), findsNothing);
+  });
+
+  testWidgets('người chỉ xem: ô trống không mở được, ô có ghi chú vẫn mở để đọc (Q168)', (tester) async {
+    final h = await open(tester, role: WorkspaceRole.viewer);
+    await tester.tap(find.text('Chưa có — chạm để viết ghi chú cho 26/10'));
+    await tester.pumpAndSettle();
+    expect(h.location, '/calendar/date/2026-10-26');
+    final repo = h.container.read(noteDocumentsRepositoryProvider);
+    final f = repo.create(dailyDocument(id: 'daily-2026-10-26', title: 'x', text: 'Chỉ đọc', newBlockId: () => 'b1'));
+    await tester.pump(const Duration(milliseconds: 200));
+    await f;
+    h.container.invalidate(dailyNoteProvider('2026-10-26'));
+    await settle(tester);
+    await tester.tap(find.text('Chỉ đọc'));
+    await tester.pumpAndSettle();
+    expect(h.location, '/calendar/daily/2026-10-26');
   });
 
   testWidgets('chạm sự kiện mở chi tiết', (tester) async {
