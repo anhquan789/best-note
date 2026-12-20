@@ -29,7 +29,7 @@ class _Offline extends OfflineNotifier {
 }
 
 /// Kho ghi chú trong bộ nhớ giống bản Drift: `load` ném lỗi khi chưa có, `create` giữ id máy khách và không ghi đè, `save` so revision.
-class _Repo implements NoteDocumentsRepository {
+class MemNotesRepo implements NoteDocumentsRepository {
   final docs = <String, NoteDocument>{};
   var creates = 0, saves = 0;
   @override
@@ -67,7 +67,7 @@ class _Tasks implements TasksRepository {
 
 final _now = DateTime(2026, 10, 26, 10, 40);
 
-late _Repo repo;
+late MemNotesRepo repo;
 late GoRouter router;
 
 Future<void> open(WidgetTester tester, {DateTime? day, WorkspaceRole role = WorkspaceRole.owner, double scale = 1, List<DayTask> tasks = const [], bool dark = false}) async {
@@ -114,7 +114,7 @@ NoteDocument seeded(DateTime day, String text) => dailyDocument(id: dailyNoteId(
 
 void main() {
   setUpAll(loadTestFonts);
-  setUp(() => repo = _Repo());
+  setUp(() => repo = MemNotesRepo());
 
   testWidgets('ngày chưa có ghi chú: hiện trạng thái trống và nút tạo, chưa tạo gì', (tester) async {
     await open(tester);
