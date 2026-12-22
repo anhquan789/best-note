@@ -4,7 +4,7 @@
 
 ```
 app/        Flutter (iOS/Android) — theme từ token prototype, 3 tab đáy
-functions/  Cloud Functions (TypeScript, asia-southeast1)
+functions/  Cloud Functions (TypeScript, asia-east1)
 firebase/   firebase.json, firestore/storage rules, indexes, .firebaserc (dev/staging/prod)
 web/public/ Hosting: trang tải app, liên kết công khai, xóa tài khoản
 docs/       Tài liệu
