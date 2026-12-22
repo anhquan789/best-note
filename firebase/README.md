@@ -38,6 +38,8 @@ firebase emulators:start --only auth,firestore,storage --project demo-best-note
 
 Cổng theo `firebase.json`: Auth 9099, Firestore 8080, Storage 9199, giao diện 4000. App nối Emulator là việc của các lát sau (L2 trở đi).
 
+Test Cloud Functions trên Emulator: `functions/README.md`.
+
 Hướng dẫn từng bước nâng Blaze, đặt cảnh báo ngân sách và deploy Functions cho người không rành kỹ thuật: `firebase/BLAZE-SETUP.md`.
 
 ## Việc chỉ chủ dự án làm (agent chỉ đề xuất lệnh)
