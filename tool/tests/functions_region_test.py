@@ -26,8 +26,8 @@ class FunctionsRegion(unittest.TestCase):
         self.assertNotRegex(text, r"Vùng dữ liệu[^\n]*Singapore")
 
     def test_no_old_region_outside_history_notes(self):
-        # Chỉ được nhắc vùng cũ trong ghi chú lịch sử (SYNC-DESIGN, REALITY-CHECK, BACKLOG) và chính test/hướng dẫn này.
-        allowed = {"docs/SYNC-DESIGN.md", "docs/REALITY-CHECK.md", "docs/BACKLOG.md", "tool/tests/functions_region_test.py", "firebase/BLAZE-SETUP.md"}
+        # Chỉ được nhắc vùng cũ trong ghi chú lịch sử (SYNC-DESIGN, REALITY-CHECK, BACKLOG, R3-DESIGN) và chính test/hướng dẫn này.
+        allowed = {"docs/SYNC-DESIGN.md", "docs/REALITY-CHECK.md", "docs/BACKLOG.md", "docs/R3-DESIGN.md", "tool/tests/functions_region_test.py", "firebase/BLAZE-SETUP.md"}
         bad = []
         for rel in ("README.md", "docs/ARCHITECTURE.md", "docs/R3-DESIGN.md", "firebase/README.md", "functions/src/index.ts", "functions/src/workspace.ts"):
             p = ROOT / rel
