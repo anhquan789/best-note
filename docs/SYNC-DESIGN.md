@@ -232,5 +232,9 @@ Chủ dự án **chốt cả 10 mục trên theo đúng cột "Khuyến nghị"*
 - Tệp đính kèm và project prod hoãn.
 - **Agent không deploy Rules lên `teamnotes-dev`**: chủ dự án tự chạy lệnh trong `firebase/README.md`; agent chỉ kiểm bằng Emulator. App Check do chủ dự án cấu hình khi chuẩn bị phát hành rộng.
 
+### Quyết định Blaze (20/12/2026)
+
+Chủ dự án **nâng Blaze để làm R3 trở đi** (Q171). Đây là thay đổi so với mục 7.1 ("không nâng ngay, nâng khi bắt đầu R3": nay là lúc bắt đầu R3). Giữ nguyên: agent **không** nâng gói, **không** deploy; chủ dự án làm ở Console/CLI. **Đặt cảnh báo ngân sách TRƯỚC khi deploy Functions** (mục 7.2). R2 (không gian cá nhân `p_<uid>`) giữ nguyên, không di cư. Thiết kế R3 và các lát PR: `docs/R3-DESIGN.md`; chuẩn bị hạ tầng: Q172 (vùng Functions `asia-east1`, `firebase/BLAZE-SETUP.md`).
+
 ## 8. Ngoài phạm vi (ghi để khỏi quên)
 R3 (mời, vai trò, chuyển quyền: cần Functions), R4 (Yjs; `format: yjsV1`, `updates/`), R5 (FCM, liên kết công khai), R6 (thanh toán, Lịch Google), R7 (xóa tài khoản đầy đủ, xuất, `emptyTrash`). Hồ sơ `users/{uid}` (tên hiển thị) đọc/ghi ở lát 8 hoặc lát riêng sau L2.
