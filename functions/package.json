@@ -2,11 +2,13 @@
   "name": "best-note-functions",
   "private": true,
   "main": "lib/index.js",
-  "engines": { "node": "20" },
+  "engines": {
+    "node": "20"
+  },
   "scripts": {
     "build": "tsc",
     "lint": "tsc --noEmit",
-    "test": "node --test lib/",
+    "test": "tsc && node --test lib/*.test.js",
     "serve": "npm run build && firebase emulators:start --only functions"
   },
   "dependencies": {
@@ -14,7 +16,9 @@
     "firebase-functions": "^6.1.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^4.0.1",
     "@types/node": "^20.14.0",
+    "firebase": "^11.10.0",
     "typescript": "^5.6.0"
   }
 }
