@@ -160,5 +160,9 @@ Giả định một nhóm 10 người, mỗi người 100 lần ghi/ngày và 1.
 | 9 | **Đổi lược đồ app (cột `workspace_id`)** | Cách (a), một DB mỗi tài khoản | Cách (b): cô lập mạnh hơn nhưng tìm kiếm/lịch gộp khó |
 | 10 | **App Check** cho callable | Bật trước khi phát hành rộng (chủ dự án cấu hình) | Không bật: lạm dụng Functions qua khóa API công khai |
 
+## Quyết định của chủ dự án (24/12/2026)
+
+Chủ dự án chốt **cả 10 câu ở mục 10 theo cột "Khuyến nghị"**: cảnh báo ngân sách thấp (ví dụ 5 USD, chỉ cảnh báo, không chặn); free tối đa 5 thành viên và 3 không gian do mình làm chủ (hằng số một chỗ); mời bằng liên kết `/join/<token>`, không mời qua email; liên kết hạn 7 ngày (tối đa 30), `maxUses` mặc định 1 cho editor; admin được mời nhưng chỉ owner đặt admin; hoàn tác xóa không gian 14 ngày; lưu tên hiển thị/ảnh trong `members`; bật kiểm toán 90 ngày (chỉ owner/admin đọc); lược đồ cách (a), một DB mỗi tài khoản; App Check bật trước khi phát hành rộng (chủ dự án cấu hình). Chủ dự án quyết nâng Blaze và đang tự thực hiện theo `firebase/BLAZE-SETUP.md`; agent không nâng gói, không deploy. Mã R3 (F2 trở đi) được phép làm sau khi chủ dự án xác nhận đã nâng Blaze và đặt cảnh báo ngân sách; F1 (Q173) và A1 không cần Blaze nên làm ngay.
+
 ## 11. Ngoài phạm vi (để khỏi quên)
 Yjs (R4); FCM, liên kết công khai (R5); thanh toán và nâng gói thật (R6); đồng bộ tệp đính kèm; di chuyển dữ liệu từ `p_<uid>` sang không gian chung (người dùng tự sao chép ghi chú, tính năng riêng); mời theo email; SSO/tổ chức.
