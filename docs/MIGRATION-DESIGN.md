@@ -108,5 +108,9 @@ Chi tiết khuyến nghị: giữ mã; ghi chú khóa ở lại máy; đổi tá
 | 7 | Hạn mức khi có người dùng thật | Chuyển theo lô, dừng/tiếp khi chạm hạn mức; đặt giới hạn lượt chuyển/người ở dev | Không giới hạn: một người có dữ liệu lớn có thể làm hết hạn mức ngày của cả project dev |
 | 8 | Tệp đính kèm trong `local` | Sao bản ghi + tệp cục bộ, **không gửi** (chờ Storage/Blaze), báo rõ | Bỏ không sao: mất ảnh/tệp khi đưa vào tài khoản |
 
+## Quyết định của chủ dự án (24/12/2026)
+
+Chủ dự án chốt **cả 8 câu ở mục 7 theo cột "Khuyến nghị"**: phương án A (hỏi một lần rồi đưa vào, "Để sau/Không" không xóa DB `local`); giữ mã cũ; ghi chú khóa sao sang tài khoản dạng "chỉ ở máy này"; chỉ hỏi lại khi `local` có bản ghi mới và không hỏi tài khoản khác sau khi đã xử lý; hoàn tác 7 ngày cho bản ghi chưa sửa; câu 6 (đăng xuất có xóa dữ liệu máy không): chốt hành vi và sửa chuỗi hoặc mã cho khớp trước khi làm M1; chuyển theo lô, dừng/tiếp khi chạm hạn mức, có giới hạn lượt chuyển ở dev; tệp đính kèm sao bản ghi và tệp cục bộ, không gửi, báo rõ. Các lát M1–M4 được phép bắt đầu sau khi xử lý điều kiện câu 6.
+
 ## 8. Ngoài phạm vi
 Xuất tệp và "mở lại chỉ đọc" (C đầy đủ), gộp ghi chú trùng giữa hai máy, chuyển từ tài khoản này sang tài khoản khác, tệp đính kèm lên Storage, nhập dữ liệu từ app khác.
