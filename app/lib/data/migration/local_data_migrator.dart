@@ -54,11 +54,6 @@ class LocalMigrationReport {
   bool get isEmpty => folders + tags + templates + notes + events + tasks + eventNotes + attachments + trashedNotes + lockedNoteIds.length + skippedExisting + broken.length == 0;
 }
 
-/// Đưa dữ liệu của DB `local` (tạo khi chưa đăng nhập) vào DB của tài khoản [uid] (MIGRATION-DESIGN phương án A, lát M1).
-///
-/// Ghi qua DAO + [OutboxRecorder] của DB tài khoản đúng như repository làm, nên bản ghi vào Drift VÀ hàng đợi gửi (đồng bộ tắt thì chờ trong outbox).
-/// Giữ nguyên mã (chạy lại không nhân đôi, liên kết không phải ánh xạ lại); bản đã có ở tài khoản không bị ghi đè; DB `local` KHÔNG bị sửa/xóa.
-/// Ghi chú khóa được sao sang tài khoản nhưng KHÔNG vào outbox (chỉ ở máy này); ghi chú trong thùng rác ở lại `local`.
 /// Ảnh chụp trạng thái cho màn Cài đặt "Dữ liệu trên máy này": [state] null = chưa đưa (hoặc dấu thuộc tài khoản khác); [undoDaysLeft] làm tròn lên.
 class LocalDataStatus {
   const LocalDataStatus({required this.preview, required this.state, required this.canUndo, required this.undoDaysLeft});
@@ -69,7 +64,9 @@ class LocalDataStatus {
 }
 
 /// Hàng đợi gửi đã đầy (từ [limit] thao tác chờ trở lên): dùng làm `pauseWhen` để đưa theo lô nhỏ và không dồn hạn mức ngày của máy chủ (MIGRATION-DESIGN §3.5).
-Future<bool> outboxBacklogFull(AppDatabase db, {int limit = 400}) async => (await db.outbox.counts()).pending >= limit;
+///
+/// Chỉ dừng khi đồng bộ đang chạy ([syncing]): đồng bộ tắt/chưa đủ điều kiện thì hàng đợi không bao giờ vơi, dừng chỉ làm kẹt (MIGRATION-DESIGN 3.6: bản ghi cứ vào outbox và chờ).
+Future<bool> outboxBacklogFull(AppDatabase db, {int limit = 400, bool syncing = true}) async => syncing && (await db.outbox.counts()).pending >= limit;
 
 /// Kết quả hoàn tác: [removed] bản ghi đã gỡ, [keptEdited] bản ghi giữ lại vì người dùng đã sửa sau khi đưa (hoặc còn được dùng).
 class LocalMigrationUndoReport {
@@ -80,6 +77,11 @@ class _Paused implements Exception {
   const _Paused();
 }
 
+/// Đưa dữ liệu của DB `local` (tạo khi chưa đăng nhập) vào DB của tài khoản [uid] (MIGRATION-DESIGN phương án A, lát M1).
+///
+/// Ghi qua DAO + [OutboxRecorder] của DB tài khoản đúng như repository làm, nên bản ghi vào Drift VÀ hàng đợi gửi (đồng bộ tắt thì chờ trong outbox).
+/// Giữ nguyên mã (chạy lại không nhân đôi, liên kết không phải ánh xạ lại); bản đã có ở tài khoản không bị ghi đè; DB `local` KHÔNG bị sửa/xóa.
+/// Ghi chú khóa được sao sang tài khoản nhưng KHÔNG vào outbox (chỉ ở máy này); ghi chú trong thùng rác ở lại `local`.
 class LocalDataMigrator {
   LocalDataMigrator({
     required this.source,
@@ -248,6 +250,11 @@ class LocalDataMigrator {
         if (n == null) continue;
         if (n.doc.revision != 1) {
           r.keptEdited++;
+          continue;
+        }
+        final mine = {for (final e in ids['attachment'] ?? const <String>[]) e};
+        if ((await target.attachments.forNote(id)).any((a) => !mine.contains(a.id))) {
+          r.keptEdited++; // người dùng đã đính kèm tệp sau khi đưa: giữ ghi chú và tệp
           continue;
         }
         await _dropLinks(await target.eventNotes.forNote(id));
@@ -550,6 +557,7 @@ class LocalDataMigrator {
         return;
       }
       await target.attachments.insert(NoteAttachment(id: a.id, noteId: a.noteId, name: a.name, sizeBytes: a.sizeBytes, addedBy: _who(a.addedBy), addedAt: a.addedAt, status: a.status, localPath: a.localPath));
+      _made('attachment', a.id);
       r.attachments++;
     });
   }

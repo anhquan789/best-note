@@ -20,4 +20,6 @@ Tối: ![](screenshots/local-data-dark.png)
 
 ## Chưa làm / hạn chế
 - Chưa kiểm trên Simulator/máy thật với tài khoản thật; hạn mức thật của máy chủ chưa đo (ngưỡng hàng đợi là xấp xỉ, xem trên).
+- Ghi chú có màu hoặc biểu tượng có thể bị tính là "đã sửa" sau khi đồng bộ (lúc đưa có thêm một thao tác cập nhật); đưa lần thứ hai làm mất quyền hoàn tác của lần đầu.
+- Đồng bộ tắt hoặc chưa đủ điều kiện thì không dừng vì hàng đợi (bản ghi cứ vào outbox và chờ). Ghi chú có tệp đính kèm thêm sau khi đưa được giữ khi hoàn tác.
 - Lệnh xóa của hoàn tác đi qua cùng hàng đợi gửi nên cũng tốn lượt ghi.

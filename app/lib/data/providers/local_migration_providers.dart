@@ -11,6 +11,7 @@ import '../migration/local_migration_store.dart';
 import 'auth_providers.dart' show authRepositoryProvider;
 import 'database_providers.dart';
 import 'note_lock_providers.dart';
+import 'sync_providers.dart' show syncEligibleProvider;
 
 /// Cách mở DB `local` để đọc dữ liệu cũ; null khi không có tệp. Test ghi đè bằng DB trong bộ nhớ.
 final localSourceOpenerProvider = Provider<Future<QueryExecutor?> Function()>((ref) => openExistingLocalDatabase);
@@ -35,6 +36,6 @@ final localMigratorProvider = FutureProvider<LocalDataMigrator?>((ref) async {
     outbox: ref.read(outboxRecorderProvider),
     isLocked: (id) => ref.read(noteLockSettingsProvider).containsKey(id),
     store: PrefsLocalMigrationStore(prefs),
-    pauseWhen: () => outboxBacklogFull(ref.read(appDatabaseProvider)),
+    pauseWhen: () => outboxBacklogFull(ref.read(appDatabaseProvider), syncing: ref.read(syncEligibleProvider)),
   );
 });
