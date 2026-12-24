@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3627 chuỗi; pháp lý 53; có tham số/số nhiều 316; còn lại 3258; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3270; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3627 chuỗi; pháp lý 53; có tham số/số nhiều 316; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (316)
+## Chuỗi có tham số hoặc số nhiều (321)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -390,8 +390,13 @@ Tổng: 3627 chuỗi; pháp lý 53; có tham số/số nhiều 316; còn lại 3
 | `unreadBadgeLabel` | unread | (nhóm: unread) | {count} chưa đọc | {count, plural, =1{1 unread} other{{count} unread}} | 未読{count}件 | {count} |  |
 | `unreadElsewhereLabel` | unread | (nhóm: unread) | {count} chưa đọc ở không gian khác | {count} unread in other workspaces | 他のワークスペースに未読{count}件 | {count} |  |
 | `dailyGhostTitle` | daily | (nhóm: daily) | Chưa có ghi chú cho {dm} | No note for {dm} yet | {dm}のノートはまだありません | {dm} |  |
+| `localMigCounts` | local | (nhóm: local) | {notes} ghi chú · {tasks} việc · {events} sự kiện | {notes, plural, =1{1 note} other{{notes} notes}} · {tasks, plural, =1{1 task} other{{tasks} tasks}} · {events, plural, =1{1 event} other{{events} events}} | メモ{notes}件 · タスク{tasks}件 · 予定{events}件 | {notes}, {tasks}, {events} |  |
+| `localMigProgress` | local | (nhóm: local) | {done}/{total} | {done}/{total} | {done}/{total} | {done}, {total} | en giống vi; ja giống vi |
+| `localMigDoneText` | local | (nhóm: local) | Đã đưa {notes} ghi chú, {tasks} việc, {events} sự kiện vào tài khoản. | Moved {notes, plural, =1{1 note} other{{notes} notes}}, {tasks, plural, =1{1 task} other{{tasks} tasks}} and {events, plural, =1{1 event} other{{events} events}} into your account. | メモ{notes}件、タスク{tasks}件、予定{events}件をアカウントに移しました。 | {notes}, {tasks}, {events} |  |
+| `localMigLockedNote` | local | (nhóm: local) | {n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ. | {n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync. | ロックしたメモ{n}件はこの端末にだけ残り、同期されません。 | {n} |  |
+| `localMigBroken` | local | (nhóm: local) | {n} mục không đọc được nên đã bỏ qua. | Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read. | 読み取れない項目が{n}件あり、スキップしました。 | {n} |  |
 
-## Còn lại (3258)
+## Còn lại (3270)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3653,3 +3658,15 @@ Tổng: 3627 chuỗi; pháp lý 53; có tham số/số nhiều 316; còn lại 3
 | `dailySavedOffline` | daily | (nhóm: daily) | Đã lưu trên máy · chưa đồng bộ | Saved on device · not synced | 端末に保存済み · 未同期 |  |  |
 | `dailySaveFailed` | daily | (nhóm: daily) | Chưa lưu được, thử lại sau | Couldn't save, try again later | 保存できませんでした。後でもう一度お試しください |  |  |
 | `dailyEditorLabel` | daily | (nhóm: daily) | Nội dung ghi chú hằng ngày | Daily note text | デイリーノートの本文 |  |  |
+| `localMigTitle` | local | (nhóm: local) | Đưa dữ liệu trên máy này vào tài khoản? | Move this device's data into your account? | この端末のデータをアカウントに移しますか？ |  |  |
+| `localMigText` | local | (nhóm: local) | Đây là dữ liệu bạn tạo khi chưa đăng nhập. Đưa vào tài khoản để dùng ở mọi thiết bị. | This is what you created before signing in. Move it into your account to use it on every device. | ログイン前に作成したデータです。アカウントに移すと、すべての端末で使えます。 |  |  |
+| `localMigKeepNote` | local | (nhóm: local) | Dù chọn gì, dữ liệu trên máy này không bị xóa. Ghi chú đã khóa vẫn chỉ ở máy này, không đồng bộ. | Whatever you choose, nothing on this device is deleted. Locked notes stay on this device only and are never synced. | どちらを選んでも、この端末のデータは削除されません。ロックしたメモはこの端末にだけ残り、同期されません。 |  |  |
+| `localMigDo` | local | (nhóm: local) | Đưa vào tài khoản | Move into account | アカウントに移す |  |  |
+| `localMigLater` | local | (nhóm: local) | Để sau | Later | あとで |  |  |
+| `localMigNever` | local | (nhóm: local) | Không đưa | Don't move | 移さない |  |  |
+| `localMigRunning` | local | (nhóm: local) | Đang đưa dữ liệu vào… | Moving your data… | データを移しています… |  |  |
+| `localMigDoneTitle` | local | (nhóm: local) | Đã đưa xong | All moved | 移行が完了しました |  |  |
+| `localMigFailTitle` | local | (nhóm: local) | Chưa đưa xong | Not finished | 移行が完了していません |  |  |
+| `localMigFailText` | local | (nhóm: local) | Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau. | What was already moved is kept. You can try again now, or the app will ask again next time you open it. | 移せた分はそのまま残ります。今すぐ再試行するか、次回アプリを開いたときにもう一度確認します。 |  |  |
+| `localMigRetry` | local | (nhóm: local) | Thử lại | Try again | 再試行 |  |  |
+| `localMigClose` | local | (nhóm: local) | Đóng | Close | 閉じる |  |  |
