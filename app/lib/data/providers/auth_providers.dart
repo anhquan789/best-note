@@ -11,6 +11,7 @@ import '../firebase/firebase_auth_gateway.dart';
 import '../firebase/firebase_auth_repository.dart';
 import '../firebase/plugin_firebase_auth_gateway.dart';
 import '../repositories/auth_repository.dart';
+import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
 
 /// Firebase đã khởi tạo thành công và flavor có project (dev/staging); `bootstrap` ghi đè bằng kết quả `initFirebase`. Prod và khi khởi tạo lỗi: false.
 final firebaseReadyProvider = Provider<bool>((_) => false);
@@ -37,7 +38,10 @@ final localAuthModeProvider = Provider<bool>((ref) => ref.watch(authRepositoryPr
 /// sau khi tạo không gian vẫn không tạo/sửa được gì). Khi có thành viên thật (R3) vai trò phải đọc từ `members/{uid}`.
 class LocalModeRoleNotifier extends CurrentRoleNotifier {
   @override
-  WorkspaceRole build() => ref.watch(soleUserModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
+  WorkspaceRole build() {
+    ref.watch(cloudAdminUidProvider); // đổi tài khoản/đăng xuất: bỏ vai của không gian chung, cùng lúc mã không gian về mặc định
+    return ref.watch(soleUserModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
+  }
 }
 
 /// Đăng nhập bằng email/mật khẩu, null khi không dùng Firebase.
