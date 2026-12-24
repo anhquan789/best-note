@@ -113,6 +113,7 @@ void main() {
     expect(find.text(vi.authProfileSaved), findsNothing);
     fn.failure = null;
     await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle(); // thông báo trượt ra hẳn, không che nút
     await tester.tap(find.text(vi.authProfileSave));
     await tester.pumpAndSettle();
     expect(fn.calls.length, 2);
