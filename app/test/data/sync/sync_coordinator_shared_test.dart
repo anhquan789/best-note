@@ -14,7 +14,6 @@ void main() {
   late FakeScheduler sched;
   late SyncCoordinator coord;
   var pulls = 0;
-  var otherPending = 0;
   var now = DateTime.utc(2026, 12, 25, 8);
 
   SyncCoordinator make() => SyncCoordinator(
@@ -24,14 +23,20 @@ void main() {
         scheduler: sched,
         online: true,
         pull: () async => pulls++,
-        otherPending: () async => otherPending,
+        includeOtherWorkspaces: true,
       );
+
+  Future<void> seedElsewhere(int n) async {
+    final w1 = AppDatabase.view(db, 'w1');
+    for (var i = 0; i < n; i++) {
+      await w1.outbox.enqueue(OutboxOp(opId: 'x$i', entity: 'note', entityId: 'x$i', kind: OutboxKind.update, payload: '{}', baseRevision: 0, createdAt: now));
+    }
+  }
 
   setUp(() {
     db = memoryDb();
     sched = FakeScheduler();
     pulls = 0;
-    otherPending = 0;
     now = DateTime.utc(2026, 12, 25, 8);
     coord = make();
   });
@@ -60,19 +65,32 @@ void main() {
   });
 
   test('còn thao tác chờ ở không gian khác thì trạng thái là pending (không báo đã đồng bộ) và cộng vào số đếm', () async {
-    otherPending = 3;
+    await seedElsewhere(3);
     await coord.syncNow();
     expect(coord.status.mode, SyncMode.pending);
     expect(coord.status.pending, 3);
-    otherPending = 0;
+    for (var i = 0; i < 3; i++) {
+      await AppDatabase.view(db, 'w1').outbox.removeForEntity('note', 'x$i');
+    }
     await coord.refresh();
     expect(coord.status.mode, SyncMode.synced);
   });
 
   test('refresh cũng tính thao tác chờ của không gian khác cộng với DB gốc', () async {
     await db.outbox.enqueue(OutboxOp(opId: 'o1', entity: 'note', entityId: 'n1', kind: OutboxKind.update, payload: '{}', baseRevision: 0, createdAt: now));
-    otherPending = 2;
+    await seedElsewhere(2);
     await coord.refresh();
     expect(coord.status.pending, 3);
+  });
+
+  test('countsWithElsewhere: một truy vấn trả số đếm của chính không gian và số chờ ở không gian khác', () async {
+    await db.outbox.enqueue(OutboxOp(opId: 'o1', entity: 'note', entityId: 'n1', kind: OutboxKind.update, payload: '{}', baseRevision: 0, createdAt: now));
+    await seedElsewhere(2);
+    final w1 = AppDatabase.view(db, 'w1');
+    await w1.outbox.markRejected('x0', reason: 'r');
+    final c = await db.outbox.countsWithElsewhere();
+    expect((c.own.pending, c.own.rejected, c.pendingElsewhere), (1, 0, 1), reason: 'x0 bị từ chối nên không tính là chờ');
+    final v = await w1.outbox.countsWithElsewhere();
+    expect((v.own.pending, v.own.rejected, v.pendingElsewhere), (1, 1, 1));
   });
 }
