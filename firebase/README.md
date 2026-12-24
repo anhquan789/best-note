@@ -56,3 +56,14 @@ Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ
 cd firebase   # từ thư mục gốc của repo đã clone
 firebase deploy --only firestore:rules --project teamnotes-dev
 ```
+
+## Chặn ghi khi đang chờ xóa (Q182): cần chủ dự án deploy lại Rules và Functions
+
+Không gian chung có `deleteAt` thì mọi vai vẫn đọc được nhưng không ai tạo, sửa, xóa dữ liệu con trong Firestore; hoàn tác thì ghi lại được. `p_<uid>` không đổi. Functions `setMemberRole`, `createInvite` trả `pendingDeletion`; rời, đuổi và thu hồi lời mời vẫn chạy.
+
+Chạy ở cùng thư mục như lệnh của mục Rules R3 ở trên:
+
+```bash
+firebase deploy --only firestore:rules --project teamnotes-dev
+firebase deploy --only functions --project teamnotes-dev   # cần Blaze, xem BLAZE-SETUP.md
+```
