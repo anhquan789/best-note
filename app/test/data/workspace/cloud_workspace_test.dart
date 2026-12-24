@@ -3,6 +3,8 @@ import 'package:best_note/bootstrap.dart' show bootRoleOverride;
 import 'package:best_note/core/router/guards.dart' show sessionProvider;
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
+import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/drift/drift_members_repository.dart';
 import 'package:best_note/data/errors/err_code.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
@@ -25,6 +27,7 @@ import 'package:best_note/data/workspace/functions_gateway.dart';
 import 'package:best_note/l10n/admin_l10n.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/l10n/error_l10n.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -188,12 +191,24 @@ void main() {
       expect(wiped, isEmpty);
     });
 
-    test('đổi tên: không gian cá nhân lưu máy; không gian chung chưa có hàm nên báo chưa khả dụng', () async {
+    test('đổi tên: không gian cá nhân lưu máy; không gian chung qua updateWorkspaceInfo', () async {
       final r = await admin();
       await r.updateInfo('local-ws', name: 'Tổ ấm', colorIndex: 2);
       expect((await r.loadAll()).first.name, 'Tổ ấm');
-      await expectLater(r.updateInfo('a', name: 'x', colorIndex: 0), adminError(WorkspaceAdminError.unavailable));
       expect(fn.calls, isEmpty);
+      await r.updateInfo('a', name: 'Nhóm mới', colorIndex: 5);
+      expect(fn.calls.single.$1, 'updateWorkspaceInfo');
+      expect(fn.calls.single.$2, {'workspaceId': 'a', 'name': 'Nhóm mới', 'colorIndex': 5});
+      fn.failure = const FunctionsFailure('failed-precondition', 'pendingDeletion');
+      await expectLater(r.updateInfo('a', name: 'x', colorIndex: 0), adminError(WorkspaceAdminError.pendingDeletion));
+    });
+
+    test('màu lấy từ tài liệu không gian; chưa có thì theo mã không gian', () async {
+      final before = {for (final w in await (await admin()).loadAll()) w.id: w.colorIndex};
+      await store.commit([DocWrite.set('workspaces/a', {'colorIndex': 6})]);
+      final after = {for (final w in await (await admin()).loadAll()) w.id: w.colorIndex};
+      expect(after['a'], 6);
+      expect(after['b'], before['b']);
     });
   });
 
@@ -220,6 +235,15 @@ void main() {
           throwsA(isA<MemberException>().having((e) => e.remote?.role, 'remote', WorkspaceRole.editor)));
       await expectLater(repo().setRole('ai', expected: WorkspaceRole.viewer, to: WorkspaceRole.editor), throwsA(isA<MemberException>().having((e) => e.message, 'm', ErrCode.memberGone.msg)));
       expect(fn.calls, hasLength(1));
+    });
+
+    test('đổi tên khi đang ở không gian chung, kho trên máy chưa từng tải: vẫn lưu được', () async {
+      final db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_me');
+      addTearDown(db.close);
+      const me = Member(id: 'me', name: '', initial: '?', colorIndex: 0, role: WorkspaceRole.owner);
+      final drift = DriftMembersRepository(db, ensureMe: me);
+      await CloudMembersRepository(store: store, functions: fn, wid: 'a', local: drift).setDisplayName('me', 'Lan Anh');
+      expect((await drift.load()).single.name, 'Lan Anh');
     });
 
     test('remove gọi removeMember; lỗi hàm thành MemberException; đổi tên giữ ở máy', () async {

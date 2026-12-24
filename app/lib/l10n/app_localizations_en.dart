@@ -8647,6 +8647,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authProfileSaved => 'Profile saved';
 
   @override
+  String get authProfileNotShared =>
+      'Saved on this device, but your name in shared workspaces wasn’t updated. Try saving again when online';
+
+  @override
   String get authProfileNameEmpty => 'Please enter a display name';
 
   @override
