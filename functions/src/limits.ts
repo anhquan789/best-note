@@ -20,3 +20,6 @@ export const PROFILE_LIMITS = { displayName: 80, photoUrl: 2000 } as const;
 
 /** Nhật ký kiểm toán giữ 90 ngày (R3-DESIGN mục 10 câu 8); `batch` là số bản ghi xóa mỗi lô. */
 export const AUDIT_RETENTION = { days: 90, batch: 500 } as const;
+
+/** Số màu không gian chọn được (khớp `eventColors` trong `app/lib/core/theme/tokens.dart`); `colorIndex` hợp lệ là 0..(n-1). */
+export const WORKSPACE_COLOR_COUNT = 8;
