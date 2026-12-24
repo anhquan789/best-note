@@ -25,7 +25,7 @@ import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
 import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider;
 import 'data/providers/database_providers.dart' show dataModeOverrides;
-import 'data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider;
+import 'data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider, profileNameRetryProvider;
 import 'data/sync/sync_coordinator.dart' show describeSyncError;
 import 'data/providers/error_providers.dart';
 import 'data/providers/account_deletion_providers.dart' show accountDeletionResumeProvider;
@@ -103,6 +103,7 @@ class BestNoteApp extends ConsumerWidget {
     ref.watch(authControllerProvider); // khôi phục phiên có sẵn (cục bộ) khi mở lại app
     ref.watch(reminderAutoSyncProvider); // lịch/việc đổi → lập lại lịch nhắc của hệ điều hành
     ref.watch(accountDeletionResumeProvider); // xóa tài khoản dở dang lần trước thì chạy tiếp (chỉ khi máy này có dấu)
+    ref.watch(profileNameRetryProvider); // tên hồ sơ đổi lúc ngoại tuyến: đẩy lại khi mở app hoặc có mạng
     ref.watch(syncBootProvider); // đồng bộ chỉ chạy khi đủ điều kiện (đăng nhập thật + đã đồng ý + đã bật)
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
