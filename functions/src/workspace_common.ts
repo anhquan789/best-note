@@ -1,5 +1,6 @@
 import { DocumentReference, DocumentSnapshot, FieldValue, Firestore, Transaction } from 'firebase-admin/firestore';
 import { HttpsError } from 'firebase-functions/v2/https';
+import { RECENT_LOGIN_SECONDS } from './limits';
 import { isRole, type Role } from './roles';
 
 export function wsRef(db: Firestore, wid: string): DocumentReference {
@@ -29,6 +30,11 @@ export async function roleOf(txn: Transaction, db: Firestore, wid: string, uid: 
 /** Không gian đang chờ xóa (`deleteAt`) thì không mở thêm quyền; rời, đuổi và thu hồi lời mời vẫn được. */
 export function assertNotPendingDelete(ws: DocumentSnapshot): void {
   if (ws.data()?.deleteAt) throw new HttpsError('failed-precondition', 'pendingDeletion');
+}
+
+/** Thao tác không đảo ngược được đòi đăng nhập gần đây (`auth_time` của token, giây). */
+export function assertRecentLogin(authTime: unknown): void {
+  if (Date.now() / 1000 - Number(authTime ?? 0) > RECENT_LOGIN_SECONDS) throw new HttpsError('failed-precondition', 'recentLoginRequired');
 }
 
 /** Ghi một dòng nhật ký kiểm toán (chỉ mã người dùng và hành động, không nội dung). */

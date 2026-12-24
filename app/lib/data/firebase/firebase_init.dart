@@ -4,7 +4,7 @@ import '../../core/env/app_env.dart';
 import '../../firebase_options_dev.dart' as dev;
 import '../../firebase_options_staging.dart' as staging;
 
-/// Cấu hình Firebase theo flavor. `dev` và `staging` cùng project `teamnotes-dev` (asia-east1) nhưng khác ứng dụng.
+/// Cấu hình Firebase theo flavor. `dev` và `staging` cùng project `best-note-cfce7` (asia-east1) nhưng khác ứng dụng.
 /// `prod` chưa có project riêng: trả null để app chạy ngoại tuyến, không bao giờ dùng nhầm cấu hình của dev.
 FirebaseOptions? firebaseOptionsFor(Flavor flavor) => switch (flavor) {
       Flavor.dev => dev.DefaultFirebaseOptions.currentPlatform,
