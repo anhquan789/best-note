@@ -6127,5 +6127,47 @@
   "localMigFailTitle": "Chưa đưa xong",
   "localMigFailText": "Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau.",
   "localMigRetry": "Thử lại",
-  "localMigClose": "Đóng"
+  "localMigClose": "Đóng",
+  "localDataTitle": "Dữ liệu trên máy này",
+  "localDataLead": "Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy.",
+  "localDataNone": "Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào.",
+  "localDataStateNever": "Chưa đưa vào tài khoản",
+  "localDataStateDone": "Đã đưa vào tài khoản",
+  "localDataStateInProgress": "Đang đưa dở, chưa xong",
+  "localDataMove": "Đưa vào tài khoản",
+  "localDataResume": "Tiếp tục đưa",
+  "localDataUndoInfo": "Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa.",
+  "@localDataUndoInfo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "localDataUndo": "Hoàn tác lần đưa",
+  "localDataUndoAskTitle": "Gỡ những gì vừa đưa khỏi tài khoản?",
+  "localDataUndoAskText": "Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau.",
+  "localDataUndoConfirm": "Hoàn tác",
+  "localDataUndoCancel": "Giữ lại",
+  "localDataUndoResult": "Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản.",
+  "@localDataUndoResult": {
+    "placeholders": {
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "localDataUndoKept": "Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng.",
+  "@localDataUndoKept": {
+    "placeholders": {
+      "kept": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigPausedTitle": "Tạm dừng",
+  "localMigPausedText": "Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.",
+  "localMigResume": "Tiếp tục",
+  "settingsCatItemLocalDataTitle": "Dữ liệu trên máy này",
+  "settingsCatItemLocalDataDesc": "Đưa vào tài khoản, hoàn tác trong 7 ngày"
 }

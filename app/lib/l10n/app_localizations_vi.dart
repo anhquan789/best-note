@@ -12284,4 +12284,93 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get localMigClose => 'Đóng';
+
+  @override
+  String get localDataTitle => 'Dữ liệu trên máy này';
+
+  @override
+  String get localDataLead =>
+      'Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy.';
+
+  @override
+  String get localDataNone =>
+      'Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào.';
+
+  @override
+  String get localDataStateNever => 'Chưa đưa vào tài khoản';
+
+  @override
+  String get localDataStateDone => 'Đã đưa vào tài khoản';
+
+  @override
+  String get localDataStateInProgress => 'Đang đưa dở, chưa xong';
+
+  @override
+  String get localDataMove => 'Đưa vào tài khoản';
+
+  @override
+  String get localDataResume => 'Tiếp tục đưa';
+
+  @override
+  String localDataUndoInfo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days ngày',
+    );
+    return 'Bạn có thể hoàn tác trong $_temp0 nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa.';
+  }
+
+  @override
+  String get localDataUndo => 'Hoàn tác lần đưa';
+
+  @override
+  String get localDataUndoAskTitle => 'Gỡ những gì vừa đưa khỏi tài khoản?';
+
+  @override
+  String get localDataUndoAskText =>
+      'Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau.';
+
+  @override
+  String get localDataUndoConfirm => 'Hoàn tác';
+
+  @override
+  String get localDataUndoCancel => 'Giữ lại';
+
+  @override
+  String localDataUndoResult(int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      removed,
+      locale: localeName,
+      other: '$removed bản ghi',
+    );
+    return 'Đã gỡ $_temp0 khỏi tài khoản.';
+  }
+
+  @override
+  String localDataUndoKept(int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other: '$kept bản ghi',
+    );
+    return 'Giữ lại $_temp0 bạn đã sửa hoặc còn đang dùng.';
+  }
+
+  @override
+  String get localMigPausedTitle => 'Tạm dừng';
+
+  @override
+  String get localMigPausedText =>
+      'Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.';
+
+  @override
+  String get localMigResume => 'Tiếp tục';
+
+  @override
+  String get settingsCatItemLocalDataTitle => 'Dữ liệu trên máy này';
+
+  @override
+  String get settingsCatItemLocalDataDesc =>
+      'Đưa vào tài khoản, hoàn tác trong 7 ngày';
 }

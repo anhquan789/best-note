@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 205 thư mục chức năng.
+Tổng: 206 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -109,6 +109,7 @@ Tổng: 205 thư mục chức năng.
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |
+| [local-migration-settings](local-migration-settings/README.md) | Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức |  |  |
 | [local-reminders](local-reminders/README.md) | Nhắc hẹn cục bộ thật (thông báo của hệ điều hành) |  |  |
 | [locale-format-audit](locale-format-audit/README.md) | Q64: định dạng ngày, giờ, số, dung lượng theo intl và ngôn ngữ ứng dụng | WP-18 |  |
 | [login-local-mode-honest](login-local-mode-honest/README.md) | Đăng nhập trung thực khi chưa có đăng nhập đám mây |  |  |

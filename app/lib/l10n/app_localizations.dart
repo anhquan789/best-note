@@ -22033,6 +22033,132 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đóng'**
   String get localMigClose;
+
+  /// No description provided for @localDataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy này'**
+  String get localDataTitle;
+
+  /// No description provided for @localDataLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy.'**
+  String get localDataLead;
+
+  /// No description provided for @localDataNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào.'**
+  String get localDataNone;
+
+  /// No description provided for @localDataStateNever.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đưa vào tài khoản'**
+  String get localDataStateNever;
+
+  /// No description provided for @localDataStateDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đưa vào tài khoản'**
+  String get localDataStateDone;
+
+  /// No description provided for @localDataStateInProgress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đưa dở, chưa xong'**
+  String get localDataStateInProgress;
+
+  /// No description provided for @localDataMove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa vào tài khoản'**
+  String get localDataMove;
+
+  /// No description provided for @localDataResume.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục đưa'**
+  String get localDataResume;
+
+  /// No description provided for @localDataUndoInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa.'**
+  String localDataUndoInfo(int days);
+
+  /// No description provided for @localDataUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác lần đưa'**
+  String get localDataUndo;
+
+  /// No description provided for @localDataUndoAskTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gỡ những gì vừa đưa khỏi tài khoản?'**
+  String get localDataUndoAskTitle;
+
+  /// No description provided for @localDataUndoAskText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau.'**
+  String get localDataUndoAskText;
+
+  /// No description provided for @localDataUndoConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get localDataUndoConfirm;
+
+  /// No description provided for @localDataUndoCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại'**
+  String get localDataUndoCancel;
+
+  /// No description provided for @localDataUndoResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản.'**
+  String localDataUndoResult(int removed);
+
+  /// No description provided for @localDataUndoKept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng.'**
+  String localDataUndoKept(int kept);
+
+  /// No description provided for @localMigPausedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạm dừng'**
+  String get localMigPausedTitle;
+
+  /// No description provided for @localMigPausedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.'**
+  String get localMigPausedText;
+
+  /// No description provided for @localMigResume.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get localMigResume;
+
+  /// No description provided for @settingsCatItemLocalDataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy này'**
+  String get settingsCatItemLocalDataTitle;
+
+  /// No description provided for @settingsCatItemLocalDataDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa vào tài khoản, hoàn tác trong 7 ngày'**
+  String get settingsCatItemLocalDataDesc;
 }
 
 class _AppLocalizationsDelegate
