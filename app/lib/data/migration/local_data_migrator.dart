@@ -59,6 +59,18 @@ class LocalMigrationReport {
 /// Ghi qua DAO + [OutboxRecorder] của DB tài khoản đúng như repository làm, nên bản ghi vào Drift VÀ hàng đợi gửi (đồng bộ tắt thì chờ trong outbox).
 /// Giữ nguyên mã (chạy lại không nhân đôi, liên kết không phải ánh xạ lại); bản đã có ở tài khoản không bị ghi đè; DB `local` KHÔNG bị sửa/xóa.
 /// Ghi chú khóa được sao sang tài khoản nhưng KHÔNG vào outbox (chỉ ở máy này); ghi chú trong thùng rác ở lại `local`.
+/// Ảnh chụp trạng thái cho màn Cài đặt "Dữ liệu trên máy này": [state] null = chưa đưa (hoặc dấu thuộc tài khoản khác); [undoDaysLeft] làm tròn lên.
+class LocalDataStatus {
+  const LocalDataStatus({required this.preview, required this.state, required this.canUndo, required this.undoDaysLeft});
+  final LocalMigrationPreview preview;
+  final LocalMigrationState? state;
+  final bool canUndo;
+  final int undoDaysLeft;
+}
+
+/// Hàng đợi gửi đã đầy (từ [limit] thao tác chờ trở lên): dùng làm `pauseWhen` để đưa theo lô nhỏ và không dồn hạn mức ngày của máy chủ (MIGRATION-DESIGN §3.5).
+Future<bool> outboxBacklogFull(AppDatabase db, {int limit = 400}) async => (await db.outbox.counts()).pending >= limit;
+
 /// Kết quả hoàn tác: [removed] bản ghi đã gỡ, [keptEdited] bản ghi giữ lại vì người dùng đã sửa sau khi đưa (hoặc còn được dùng).
 class LocalMigrationUndoReport {
   int removed = 0, keptEdited = 0;
@@ -168,6 +180,18 @@ class LocalDataMigrator {
     r.complete = true;
     await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.done, sourceCount: count, sourceNewestMs: newest, doneAtMs: _now().toUtc().millisecondsSinceEpoch));
     return r;
+  }
+
+  Future<LocalDataStatus> status() async {
+    final mark = await store.read();
+    final mine = mark != null && mark.uidHash == hashUid(uid);
+    final undo = await canUndo();
+    var left = 0;
+    if (undo) {
+      final age = _now().toUtc().millisecondsSinceEpoch - mark!.doneAtMs!;
+      left = ((const Duration(days: undoDays).inMilliseconds - age) / Duration.millisecondsPerDay).ceil();
+    }
+    return LocalDataStatus(preview: await preview(), state: !mine || mark.state == LocalMigrationState.declined ? null : mark.state, canUndo: undo, undoDaysLeft: left);
   }
 
   void _made(String entity, String id) {

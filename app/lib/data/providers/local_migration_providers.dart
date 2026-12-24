@@ -35,5 +35,6 @@ final localMigratorProvider = FutureProvider<LocalDataMigrator?>((ref) async {
     outbox: ref.read(outboxRecorderProvider),
     isLocked: (id) => ref.read(noteLockSettingsProvider).containsKey(id),
     store: PrefsLocalMigrationStore(prefs),
+    pauseWhen: () => outboxBacklogFull(ref.read(appDatabaseProvider)),
   );
 });

@@ -12734,4 +12734,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localMigClose => 'Close';
+
+  @override
+  String get localDataTitle => 'Data on this device';
+
+  @override
+  String get localDataLead =>
+      'What you created before signing in is still on this device. You can move it into your account any time; nothing is removed from the device.';
+
+  @override
+  String get localDataNone =>
+      'There is no signed-out data on this device, or you are not signed in to a real account yet, so nothing can be moved.';
+
+  @override
+  String get localDataStateNever => 'Not moved into your account';
+
+  @override
+  String get localDataStateDone => 'Moved into your account';
+
+  @override
+  String get localDataStateInProgress => 'Move started, not finished';
+
+  @override
+  String get localDataMove => 'Move into account';
+
+  @override
+  String get localDataResume => 'Continue moving';
+
+  @override
+  String localDataUndoInfo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days more days',
+      one: '1 more day',
+    );
+    return 'You can undo for $_temp0. Only records the move created and you haven\'t edited are removed.';
+  }
+
+  @override
+  String get localDataUndo => 'Undo the move';
+
+  @override
+  String get localDataUndoAskTitle =>
+      'Remove what was just moved from your account?';
+
+  @override
+  String get localDataUndoAskText =>
+      'Only records created by the move and not edited by you are removed. The originals on this device are untouched and you can move them again later.';
+
+  @override
+  String get localDataUndoConfirm => 'Undo';
+
+  @override
+  String get localDataUndoCancel => 'Keep';
+
+  @override
+  String localDataUndoResult(int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      removed,
+      locale: localeName,
+      other: '$removed records',
+      one: '1 record',
+    );
+    return 'Removed $_temp0 from your account.';
+  }
+
+  @override
+  String localDataUndoKept(int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other: '$kept records',
+      one: '1 record',
+    );
+    return 'Kept $_temp0 you edited or that are still in use.';
+  }
+
+  @override
+  String get localMigPausedTitle => 'Paused';
+
+  @override
+  String get localMigPausedText =>
+      'The send queue is full or a usage limit was reached. Everything moved so far is kept; tap Continue in a few minutes or tomorrow.';
+
+  @override
+  String get localMigResume => 'Continue';
+
+  @override
+  String get settingsCatItemLocalDataTitle => 'Data on this device';
+
+  @override
+  String get settingsCatItemLocalDataDesc =>
+      'Move into your account, undo within 7 days';
 }

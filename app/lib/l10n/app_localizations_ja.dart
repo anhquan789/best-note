@@ -11777,4 +11777,76 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localMigClose => '閉じる';
+
+  @override
+  String get localDataTitle => 'この端末のデータ';
+
+  @override
+  String get localDataLead =>
+      'ログイン前に作成した内容はこの端末に残っています。いつでもアカウントに移せます。端末からは何も削除されません。';
+
+  @override
+  String get localDataNone => 'この端末にログイン前のデータがないか、実際のアカウントにログインしていないため移せません。';
+
+  @override
+  String get localDataStateNever => 'アカウントに未移行';
+
+  @override
+  String get localDataStateDone => 'アカウントに移行済み';
+
+  @override
+  String get localDataStateInProgress => '移行が途中です';
+
+  @override
+  String get localDataMove => 'アカウントに移す';
+
+  @override
+  String get localDataResume => '移行を続ける';
+
+  @override
+  String localDataUndoInfo(int days) {
+    return 'あと$days日以内なら元に戻せます。移行で作られ、まだ編集していない項目だけが削除されます。';
+  }
+
+  @override
+  String get localDataUndo => '移行を元に戻す';
+
+  @override
+  String get localDataUndoAskTitle => '移したデータをアカウントから削除しますか？';
+
+  @override
+  String get localDataUndoAskText =>
+      '移行で作られ、編集していない項目だけを削除します。この端末の元データには触れず、後で再度移せます。';
+
+  @override
+  String get localDataUndoConfirm => '元に戻す';
+
+  @override
+  String get localDataUndoCancel => '残す';
+
+  @override
+  String localDataUndoResult(int removed) {
+    return 'アカウントから$removed件を削除しました。';
+  }
+
+  @override
+  String localDataUndoKept(int kept) {
+    return '編集済みまたは使用中の$kept件は残しました。';
+  }
+
+  @override
+  String get localMigPausedTitle => '一時停止';
+
+  @override
+  String get localMigPausedText =>
+      '送信キューが満杯か、利用上限に達しました。ここまでに移した分は保持されます。数分後または明日に「続ける」を押してください。';
+
+  @override
+  String get localMigResume => '続ける';
+
+  @override
+  String get settingsCatItemLocalDataTitle => 'この端末のデータ';
+
+  @override
+  String get settingsCatItemLocalDataDesc => 'アカウントへ移行、7日以内なら元に戻せます';
 }

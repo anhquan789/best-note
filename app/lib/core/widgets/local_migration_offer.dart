@@ -41,7 +41,16 @@ class _LocalMigrationHostState extends ConsumerState<LocalMigrationHost> {
     }
     final preview = await m.preview();
     if (!mounted) return;
-    await showModalBottomSheet<void>(
+    await showLocalMigrationSheet(context, migrator: m, preview: preview, onChanged: () => ref.read(localWriteTickProvider.notifier).bump());
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
+}
+
+/// Hộp hỏi/tiến độ đưa dữ liệu `local` vào tài khoản; dùng chung cho lần hỏi sau đăng nhập và nút trong Cài đặt "Dữ liệu trên máy này".
+Future<void> showLocalMigrationSheet(BuildContext context, {required LocalDataMigrator migrator, required LocalMigrationPreview preview, required VoidCallback onChanged}) =>
+    showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       isDismissible: false,
@@ -49,15 +58,10 @@ class _LocalMigrationHostState extends ConsumerState<LocalMigrationHost> {
       useRootNavigator: true,
       backgroundColor: context.tokens.surface,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-      builder: (_) => _MigrationSheet(migrator: m!, preview: preview, onChanged: () => ref.read(localWriteTickProvider.notifier).bump()),
+      builder: (_) => _MigrationSheet(migrator: migrator, preview: preview, onChanged: onChanged),
     );
-  }
 
-  @override
-  Widget build(BuildContext context) => widget.child;
-}
-
-enum _Phase { ask, running, done, failed }
+enum _Phase { ask, running, done, failed, paused }
 
 class _MigrationSheet extends StatefulWidget {
   const _MigrationSheet({required this.migrator, required this.preview, required this.onChanged});
@@ -87,7 +91,7 @@ class _MigrationSheetState extends State<_MigrationSheet> {
       if (mounted) {
         setState(() {
           _report = r;
-          _phase = _Phase.done;
+          _phase = r.paused ? _Phase.paused : _Phase.done;
         });
       }
     } catch (_) {
@@ -145,6 +149,14 @@ class _MigrationSheetState extends State<_MigrationSheet> {
           ],
           const SizedBox(height: AppTokens.s4),
           PillButton(key: const Key('local-mig-close'), label: l.localMigClose, onTap: () => Navigator.of(context).pop()),
+        ]);
+      case _Phase.paused:
+        body = _column(t, key: 'local-mig-paused', title: l.localMigPausedTitle, children: [
+          Text(l.localMigPausedText, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+          const SizedBox(height: AppTokens.s4),
+          PillButton(key: const Key('local-mig-resume'), label: l.localMigResume, onTap: _run),
+          const SizedBox(height: AppTokens.s2),
+          PillButton(key: const Key('local-mig-close'), label: l.localMigClose, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()),
         ]);
       case _Phase.failed:
         body = _column(t, key: 'local-mig-fail', title: l.localMigFailTitle, children: [
