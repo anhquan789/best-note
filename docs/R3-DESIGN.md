@@ -88,7 +88,7 @@ Số lượng ~9 hàm gọi theo yêu cầu + 1–2 hàm lịch. Mỗi hàm mộ
 ### 6.2 Đề xuất đổi (nhỏ, kèm test Node và cập nhật `permissions.json`)
 1. **`invites`: `read` cho `canAdmin`** (admin/owner xem danh sách; tài liệu chỉ có băm, không có token) thay vì chặn hết, để màn "Liên kết đang dùng" đọc trực tiếp (tiết kiệm lần gọi Function); **ghi vẫn `false`**. Cập nhật ô `invites` trong `permissions.json` (`get/list: canAdmin`).
 2. **`users/{uid}/memberships/{wid}`: `read` cho chính chủ, ghi `false`.**
-3. **Chặn ghi khi đang chờ xóa**: thêm `!resource.data...deletionRequestedAt` vào ghi dữ liệu của không gian chung (hoặc Function đặt cờ và Rules đọc qua `get`; cân nhắc chi phí `get` thêm mỗi lần ghi: khuyến nghị **không** làm trong Rules, để Function `purge` xử lý và chấp nhận cửa sổ ghi trong thời gian hoàn tác).
+3. **Chặn ghi khi đang chờ xóa** (Q182, Tech Lead quyết 24/12/2026, thay khuyến nghị cũ là không làm trong Rules): Rules từ chối mọi thao tác ghi dữ liệu con khi không gian chung có `deleteAt`; đọc giữ nguyên. Lý do: dữ liệu ghi trong thời gian chờ sẽ bị `purgeWorkspace` xóa, người dùng mất mà không biết. Chi phí: thêm **một** lượt đọc tài liệu cho mỗi lần ghi vào không gian chung; `p_<uid>` không tốn thêm. Muốn bỏ thì gỡ `notPendingDelete` khỏi `firestore.rules`. Storage làm cùng lát đính kèm.
 4. **`members` `read`**: giữ cho mọi thành viên (cần để hiện tên và vai). Không thêm trường nhạy cảm vào `members` (email, số điện thoại). Hồ sơ hiển thị (`users/{uid}`) chỉ đọc được bởi chính chủ nên **tên hiển thị/ảnh của thành viên** cần đặt vào `members/{uid}` do Functions ghi khi tham gia/đổi tên (`displayName`, `photoUrl`; **không email**). Cần chủ dự án duyệt trường này (mục 10, câu 7).
 5. `p_<uid>` **không đổi**.
 
@@ -130,7 +130,7 @@ Mỗi lát ≤ ~400 dòng đổi chính; có test đi kèm (`test:` trước `fe
 | A2 | `feat/app-multi-workspace-sync` | Cổng và `SyncCoordinator` theo danh sách không gian (từ `memberships`); chuyển không gian đang chọn; xử lý mất quyền (xóa dữ liệu máy) | A1, R1 | — |
 | A3 | `feat/app-workspace-real-admin` | Nối `WorkspaceAdminRepository` thật qua callable (tạo, đổi vai, đuổi, rời, chuyển quyền, xóa/hoàn tác) | F2, F4, A2 | — |
 | A4 | `feat/app-invite-real` | Nối `InviteLinkPage`/`JoinPage`/liên kết sâu `/join/<token>` với `createInvite/previewInvite/acceptInvite` | F3, A2 | cấu hình liên kết sâu (iOS/Android) |
-| T1 | `test/r3-journey` | Hành trình Emulator hai người dùng: tạo → mời → tham gia → sửa chung → đổi vai → đuổi → dữ liệu máy bị xóa; cập nhật `docs/qa/REAL-SYNC-CHECKLIST.md` cho R3 | A4 | thử thật trên `teamnotes-dev` |
+| T1 | `test/r3-journey` | Hành trình Emulator hai người dùng: tạo → mời → tham gia → sửa chung → đổi vai → đuổi → dữ liệu máy bị xóa; cập nhật `docs/qa/REAL-SYNC-CHECKLIST.md` cho R3 | A4 | thử thật trên `best-note-cfce7` |
 
 Thứ tự đề xuất: F0 → F1 → (F2 ‖ A1) → (F3 ‖ F4 ‖ R1) → A2 → (A3 ‖ A4) → T1. Số PR ≈ 11.
 

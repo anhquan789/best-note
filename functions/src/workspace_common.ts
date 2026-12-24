@@ -1,4 +1,4 @@
-import { DocumentReference, FieldValue, Firestore, Transaction } from 'firebase-admin/firestore';
+import { DocumentReference, DocumentSnapshot, FieldValue, Firestore, Transaction } from 'firebase-admin/firestore';
 import { HttpsError } from 'firebase-functions/v2/https';
 import { isRole, type Role } from './roles';
 
@@ -24,6 +24,11 @@ export async function roleOf(txn: Transaction, db: Firestore, wid: string, uid: 
   const snap = await txn.get(wsRef(db, wid).collection('members').doc(uid));
   const r = snap.data()?.role;
   return snap.exists && isRole(r) ? r : undefined;
+}
+
+/** Không gian đang chờ xóa (`deleteAt`) thì không mở thêm quyền; rời, đuổi và thu hồi lời mời vẫn được. */
+export function assertNotPendingDelete(ws: DocumentSnapshot): void {
+  if (ws.data()?.deleteAt) throw new HttpsError('failed-precondition', 'pendingDeletion');
 }
 
 /** Ghi một dòng nhật ký kiểm toán (chỉ mã người dùng và hành động, không nội dung). */

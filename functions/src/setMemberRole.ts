@@ -1,7 +1,7 @@
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { canManage, isAssignableRole, requireString } from './roles';
-import { assertShared, membershipRef, roleOf, wsRef, writeAudit } from './workspace_common';
+import { assertNotPendingDelete, assertShared, membershipRef, roleOf, wsRef, writeAudit } from './workspace_common';
 
 /**
  * Đổi vai trò một thành viên (R3-DESIGN mục 4, 5). Owner đặt được admin/editor/commenter/viewer cho mọi người trừ chính owner;
@@ -18,7 +18,8 @@ export const setMemberRole = onCall(async (request) => {
 
   const db = getFirestore();
   await db.runTransaction(async (txn) => {
-    if (!(await txn.get(wsRef(db, wid))).exists) throw new HttpsError('not-found', 'Không có không gian này');
+    const ws = await txn.get(wsRef(db, wid));
+    if (!ws.exists) throw new HttpsError('not-found', 'Không có không gian này');
     const callerRole = await roleOf(txn, db, wid, caller);
     if (!callerRole) throw new HttpsError('permission-denied', 'Bạn không thuộc không gian này');
     if (caller === target) throw new HttpsError('permission-denied', 'Không tự đổi vai của chính mình');
@@ -27,6 +28,7 @@ export const setMemberRole = onCall(async (request) => {
     if (!canManage(callerRole, targetRole) || (callerRole === 'admin' && role === 'admin')) {
       throw new HttpsError('permission-denied', 'Vai trò của bạn không đủ quyền');
     }
+    assertNotPendingDelete(ws);
     txn.update(wsRef(db, wid).collection('members').doc(target), { role });
     txn.update(membershipRef(db, target, wid), { role, updatedAt: FieldValue.serverTimestamp() });
     writeAudit(txn, db, wid, { action: 'member.setRole', actor: caller, target, detail: { from: targetRole, to: role } });
