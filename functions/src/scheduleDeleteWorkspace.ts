@@ -6,7 +6,7 @@ import { assertShared, roleOf, wsRef, writeAudit } from './workspace_common';
 
 /**
  * Owner hẹn xóa không gian: đặt `deleteAt` = bây giờ + 14 ngày; `purgeWorkspace` xóa thật sau hạn.
- * Gọi lại khi đang chờ xóa trả về hạn cũ (không gia hạn). `confirmName` (nếu gửi) phải đúng tên không gian.
+ * Gọi lại khi đang chờ xóa trả về hạn cũ (không gia hạn). `confirmName` bắt buộc, phải đúng tên không gian.
  */
 export const scheduleDeleteWorkspace = onCall(async (request) => {
   const caller = request.auth?.uid;
@@ -20,7 +20,7 @@ export const scheduleDeleteWorkspace = onCall(async (request) => {
     const ws = await txn.get(wsRef(db, wid));
     if (!ws.exists) throw new HttpsError('not-found', 'Không có không gian này');
     if ((await roleOf(txn, db, wid, caller)) !== 'owner') throw new HttpsError('permission-denied', 'Chỉ chủ sở hữu xóa được không gian');
-    if (confirmName !== undefined && String(confirmName).trim() !== ws.data()?.name) {
+    if (typeof confirmName !== 'string' || confirmName.trim() !== ws.data()?.name) {
       throw new HttpsError('failed-precondition', 'nameMismatch');
     }
     const pending = ws.data()?.deleteAt as Timestamp | undefined;

@@ -29,8 +29,9 @@ async function purgeOne(db: Firestore, wid: string): Promise<void> {
   const ref = wsRef(db, wid);
   const members = await ref.collection('members').listDocuments();
   const writer = db.bulkWriter();
-  for (const m of members) void writer.delete(membershipRef(db, m.id, wid));
-  await writer.close();
+  const deletes = members.map((m) => writer.delete(membershipRef(db, m.id, wid)));
+  // Chờ cả từng lần xóa: lỗi phải ném ra TRƯỚC khi xóa `members`, để lượt sau còn nguồn mà gỡ.
+  await Promise.all([...deletes, writer.close()]);
   for (const sub of await ref.listCollections()) await db.recursiveDelete(sub);
   await ref.delete();
 }
