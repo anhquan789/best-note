@@ -59,7 +59,7 @@ class FirebaseConfig(unittest.TestCase):
 
     def test_blaze_setup_has_deploy_lessons(self):
         t = (ROOT / "firebase/BLAZE-SETUP.md").read_text()
-        for needle in ("roles/cloudbuild.builds.builder", "compute@developer.gserviceaccount.com", "functions:delete", "Failed to set invoker", "iam.allowedPolicyMemberDomains", "thư mục gốc repo", "Node 22", "set_firebase_project.py"):
+        for needle in ("roles/cloudbuild.builds.builder", "compute@developer.gserviceaccount.com", "functions:delete", "Failed to set invoker", "iam.allowedPolicyMemberDomains", "thư mục gốc repo", "Node 22", "set_firebase_project.py", "compute.googleapis.com", "gcloud auth login", "firebase logout"):
             self.assertIn(needle, t, needle)
 
     def test_no_secret_files_tracked(self):
