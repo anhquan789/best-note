@@ -2826,6 +2826,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.';
 
   @override
+  String get linkShareRoleNoAdminCode =>
+      'Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời.';
+
+  @override
+  String get linkShareMessageNoNameCode =>
+      'Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết.';
+
+  @override
   String get linkShareTtlLabel => 'Hạn dùng';
 
   @override
@@ -8388,7 +8396,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authProfileNotShared =>
-      'Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng';
+      'Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng';
 
   @override
   String get authProfileNameEmpty => 'Vui lòng nhập tên hiển thị';

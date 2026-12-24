@@ -2833,6 +2833,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Admin is only granted via an email invite or a role change — not through a link, because links can be forwarded.';
 
   @override
+  String get linkShareRoleNoAdminCode =>
+      'Make someone an admin by changing their role after they join, not with an invite code.';
+
+  @override
+  String get linkShareMessageNoNameCode =>
+      'Keep the workspace name out of the note, so a wrong recipient learns nothing.';
+
+  @override
   String get linkShareTtlLabel => 'Expires after';
 
   @override
@@ -8654,7 +8662,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authProfileNotShared =>
-      'Saved on this device, but your name in shared workspaces wasn’t updated. Try saving again when online';
+      'Saved on this device. Your account name will update when you’re back online';
 
   @override
   String get authProfileNameEmpty => 'Please enter a display name';

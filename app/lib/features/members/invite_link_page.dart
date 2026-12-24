@@ -104,7 +104,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
           for (final r in inviteLinkRoles) KeyedSubtree(key: Key('role-${r.name}'), child: RoleFilterChip(label: context.l10n.roleName(r), selected: _role == r, onTap: () => setState(() => _role = r))),
         ]),
         const SizedBox(height: AppTokens.s2),
-        Text(context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+        Text(code ? context.l10n.linkShareRoleNoAdminCode : context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
         const SizedBox(height: AppTokens.s4),
         Text(context.l10n.linkShareTtlLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
@@ -122,7 +122,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
           child: TextField(key: const Key('invite-message'), controller: _msg, maxLength: 140, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.linkShareMessageHint)),
         ),
         const SizedBox(height: AppTokens.s1),
-        Text(context.l10n.linkShareMessageNoName, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+        Text(code ? context.l10n.linkShareMessageNoNameCode : context.l10n.linkShareMessageNoName, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
         const SizedBox(height: AppTokens.s3),
         if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: NoteBox(key: const Key('invite-error'), tone: NoteTone.warn, icon: 'alert', text: _error!)),
         if (_url == null)

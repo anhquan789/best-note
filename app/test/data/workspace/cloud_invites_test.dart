@@ -5,7 +5,6 @@ import 'package:best_note/data/fake/fake_workspace_repository.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/models/invite.dart';
-import 'package:best_note/data/providers/share_link_providers.dart' show ShareLinkError, ShareLinkException;
 import 'package:best_note/data/share/share_links.dart';
 import 'package:best_note/data/workspace/cloud_invites.dart';
 import 'package:best_note/data/workspace/functions_gateway.dart';
