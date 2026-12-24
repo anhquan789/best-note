@@ -19,7 +19,7 @@ void main() {
 
   test('DB tạo mới có hai bảng với đúng cột', () async {
     final cols = await columnsByTable(memoryDb());
-    expect(cols['sync_deferred'], {'entity', 'doc_id'});
+    expect(cols['sync_deferred'], {'workspace_id', 'entity', 'doc_id'});
     expect(cols['sync_log'], {'id', 'at_us', 'kind', 'entity', 'entity_id', 'detail'});
   });
 

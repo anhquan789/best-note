@@ -20,7 +20,7 @@ void main() {
 
   test('DB tạo mới có bảng sync_cursors với cột entity, updated_at_us, doc_id', () async {
     final db = memoryDb();
-    expect((await columnsByTable(db))['sync_cursors'], {'entity', 'updated_at_us', 'doc_id'});
+    expect((await columnsByTable(db))['sync_cursors'], {'workspace_id', 'entity', 'updated_at_us', 'doc_id'});
   });
 
   test('con trỏ: chưa có thì null; đặt rồi đọc lại đúng (giữ độ chính xác micro giây); đặt lại thì ghi đè; mỗi bộ sưu tập một con trỏ', () async {

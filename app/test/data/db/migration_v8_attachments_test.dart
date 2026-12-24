@@ -29,7 +29,7 @@ void main() {
     await first.notes.insert(note('n2', title: '設計メモ'));
     await first.events.upsert(CalendarEvent.timed(id: 'e1', title: 'Họp tuần', startUtc: nov2, endUtc: nov2.add(const Duration(hours: 1)), tz: 'Asia/Tokyo', revision: 4));
     await first.eventNotes.upsert(const EventNoteLink(eventId: 'e1', occurrenceStartUtc: null, noteId: 'n1'));
-    await first.customStatement("INSERT INTO outbox (op_id, entity, entity_id, kind, payload, base_revision, created_at) VALUES ('op1', 'note', 'n1', 1, '{}', 1, 1)");
+    await first.customStatement("INSERT INTO outbox (workspace_id, op_id, entity, entity_id, kind, payload, base_revision, created_at) VALUES ('p_local', 'op1', 'note', 'n1', 1, '{}', 1, 1)");
     await first.close();
     raw.execute('DROP TABLE note_attachments');
     raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v7 chưa có

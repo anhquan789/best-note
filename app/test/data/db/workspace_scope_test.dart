@@ -17,7 +17,7 @@ void main() {
 
   late sql.Database raw;
   setUp(() => raw = sql.sqlite3.openInMemory());
-  tearDown(() => raw.dispose());
+  tearDown(() => raw.close());
 
   AppDatabase open(String ws) => AppDatabase(NativeDatabase.opened(raw, closeUnderlyingOnClose: false), workspaceId: ws);
 

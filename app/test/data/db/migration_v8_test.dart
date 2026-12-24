@@ -28,7 +28,7 @@ void main() {
     final raw = sql.sqlite3.openInMemory();
     final first = AppDatabase(NativeDatabase.opened(raw, closeUnderlyingOnClose: false));
     await first.raw('select 1');
-    await first.customStatement("INSERT INTO notes (id, title, updated_at) VALUES ('n1', 'Cũ', 1)");
+    await first.customStatement("INSERT INTO notes (workspace_id, id, title, updated_at) VALUES ('p_local', 'n1', 'Cũ', 1)");
     await first.close();
     raw.execute('DROP TABLE note_attachments');
     raw.execute('ALTER TABLE note_blocks DROP COLUMN highlight'); // cột của v9: DB giả lập v7 chưa có
