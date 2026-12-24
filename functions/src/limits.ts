@@ -1,0 +1,7 @@
+/** Giới hạn theo gói: MỘT chỗ duy nhất (R3-DESIGN mục 10 câu 2). Hằng số phía app/ma trận quyền phải khớp khi cần. */
+export const PLAN_LIMITS = {
+  free: { ownedWorkspaces: 3, members: 5 },
+} as const;
+
+/** Số không gian chung tối đa một người được làm chủ (gói free). */
+export const OWNED_WORKSPACE_LIMIT = PLAN_LIMITS.free.ownedWorkspaces;

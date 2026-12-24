@@ -1,6 +1,6 @@
 # Cloud Functions của best-note
 
-TypeScript, Node 20, vùng `asia-east1` (khớp Firestore). Hiện có `createWorkspace`; các hàm R3 xem `docs/R3-DESIGN.md` mục 5. **Chưa deploy**; deploy là việc của chủ dự án (`firebase/BLAZE-SETUP.md`).
+TypeScript, Node 20, vùng `asia-east1` (khớp Firestore). Hiện có `createWorkspace`, `setMemberRole`, `removeMember`, `leaveWorkspace` (lát F2); các hàm R3 còn lại xem `docs/R3-DESIGN.md` mục 5. Giới hạn theo gói nằm ở một chỗ: `src/limits.ts`. **Chưa deploy**; deploy là việc của chủ dự án (`firebase/BLAZE-SETUP.md`).
 
 ## Lệnh
 ```bash
@@ -20,6 +20,8 @@ cd ../firebase/rules-tests
 npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note-functions "cd ../../functions && npm test"
 ```
 
+`npm test` chạy các tệp test **lần lượt** (`--test-concurrency=1`): mọi tệp dùng chung một Emulator và `clearFirestore()` xóa sạch dữ liệu, nên chạy song song sẽ phá lẫn nhau.
+
 Chạy `npm test` mà không có `FIRESTORE_EMULATOR_HOST` thì các test Emulator hiện "skipped" (không phải lỗi). CI: job `functions` (lint, build, test; test Emulator bị bỏ qua) và `functions-emulator` (chạy thật trên Emulator).
 
 ## Viết test cho một hàm mới
@@ -32,6 +34,7 @@ Tệp `src/<tên>.test.ts` (biên dịch thành `lib/<tên>.test.js`, được `
 | `callAs(fn, uid, data)` | gọi callable như người dùng `uid` (`undefined` = chưa đăng nhập), không qua mạng |
 | `rulesEnv()` | môi trường `@firebase/rules-unit-testing` nạp `firebase/firestore.rules` thật, để kiểm máy khách thấy/ghi được gì sau khi Function chạy |
 | `clearFirestore()` | xóa sạch dữ liệu Emulator (gọi trong `beforeEach`) |
+| `seedWorkspace(id, {uid: vai})`, `membersOf`, `membershipsOf`, `auditOf`, `ownedCountOf`, `workspaceDoc` | dựng sẵn không gian chung và đọc lại kết quả bằng Admin SDK |
 | `workspaceOf(id, memberUid?)` | đọc tài liệu bằng Admin SDK (bỏ qua Rules) để kiểm thứ Function đã ghi |
 
-Mẫu: `src/workspace.test.ts` (`createWorkspace`: chưa đăng nhập, tên rỗng/81/emoji UTF-16, tạo owner, Rules chặn máy khách tự đổi quyền).
+Mẫu: `src/workspace_core.test.ts` (ma trận vai × hàm với "nhà tiên tri" độc lập, test đồng thời, nhật ký) và `src/workspace.test.ts` (`createWorkspace`: chưa đăng nhập, tên rỗng/81/emoji UTF-16, tạo owner, Rules chặn máy khách tự đổi quyền).
