@@ -1,4 +1,4 @@
-import 'package:drift/drift.dart' show Value;
+import 'package:drift/drift.dart' show BooleanExpressionOperators, Value;
 
 import '../db/app_database.dart';
 import '../db/note_record.dart';
@@ -162,9 +162,9 @@ class PullEngine {
     }
     if (!force && existing != null && existing.doc.revision == rev) return _Outcome.unchanged; // tiếng vọng của chính mình / đã có bản này
     final folderId = data['folderId'] is String ? data['folderId']! as String : '';
-    final folderOk = folderId.isEmpty || (await (db.select(db.folderRows)..where((t) => t.id.equals(folderId))).getSingleOrNull()) != null;
+    final folderOk = folderId.isEmpty || (await (db.select(db.folderRows)..where((t) => t.id.equals(folderId) & t.workspaceId.equals(db.workspaceId))).getSingleOrNull()) != null;
     final wantTags = [for (final t in (data['tagIds'] as List? ?? const [])) if (t is String) t];
-    final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags))).get()) r.id};
+    final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
     final doc = documentFromPayload({...data, 'id': id, 'folderId': folderOk ? folderId : ''}, revision: rev);
     final trashed = data['trashedAt'];
     await db.notes.upsert(NoteRecord(
@@ -184,7 +184,7 @@ class PullEngine {
   Future<_Outcome> _tag(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;
     if (await db.outbox.hasOps('tag', id)) return _Outcome.deferred;
-    final existing = await (db.select(db.tagRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    final existing = await (db.select(db.tagRows)..where((t) => t.id.equals(id) & t.workspaceId.equals(db.workspaceId))).getSingleOrNull();
     if (data['purged'] == true) {
       if (existing == null) return _Outcome.unchanged;
       await db.tags.delete(id); // khóa ngoại gỡ thẻ khỏi mọi ghi chú
@@ -286,7 +286,7 @@ class PullEngine {
   Future<_Outcome> _folder(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;
     if (await db.outbox.hasOps('folder', id)) return _Outcome.deferred;
-    final existing = (await (db.select(db.folderRows)..where((t) => t.id.equals(id))).getSingleOrNull());
+    final existing = (await (db.select(db.folderRows)..where((t) => t.id.equals(id) & t.workspaceId.equals(db.workspaceId))).getSingleOrNull());
     if (data['purged'] == true) {
       if (existing == null) return _Outcome.unchanged;
       await db.folders.delete(id);
@@ -303,7 +303,7 @@ class PullEngine {
     } else {
       await db.folders.update(id, name: name, colorIndex: color);
     }
-    if (sort is int) await (db.update(db.folderRows)..where((t) => t.id.equals(id))).write(FolderRowsCompanion(position: Value(sort)));
+    if (sort is int) await (db.update(db.folderRows)..where((t) => t.id.equals(id) & t.workspaceId.equals(db.workspaceId))).write(FolderRowsCompanion(position: Value(sort)));
     return _Outcome.applied;
   }
 }

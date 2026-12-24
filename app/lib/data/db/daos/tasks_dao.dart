@@ -8,8 +8,11 @@ class TasksDao {
   TasksDao(this._db);
   final AppDatabase _db;
 
+  Expression<bool> _ws($TaskRowsTable t) => t.workspaceId.equals(_db.workspaceId);
+
   /// Thêm hoặc ghi đè theo id; đặt rõ cột của dạng còn lại là NULL khi đổi giữa "có giờ" và "chỉ có ngày".
   Future<void> upsert(DayTask t) => _db.into(_db.taskRows).insertOnConflictUpdate(TaskRowsCompanion(
+        workspaceId: Value(_db.workspaceId),
         id: Value(t.id),
         title: Value(t.title),
         done: Value(t.done),
@@ -24,18 +27,18 @@ class TasksDao {
       ));
 
   Future<DayTask?> byId(String id) async {
-    final r = await (_db.select(_db.taskRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    final r = await (_db.select(_db.taskRows)..where((t) => t.id.equals(id) & _ws(t))).getSingleOrNull();
     return r == null ? null : _toModel(r);
   }
 
-  Future<int> delete(String id) => (_db.delete(_db.taskRows)..where((t) => t.id.equals(id))).go();
+  Future<int> delete(String id) => (_db.delete(_db.taskRows)..where((t) => t.id.equals(id) & _ws(t))).go();
 
-  Future<List<DayTask>> all() async => [for (final r in await (_db.select(_db.taskRows)..orderBy(_order)).get()) _toModel(r)];
+  Future<List<DayTask>> all() async => [for (final r in await (_db.select(_db.taskRows)..where(_ws)..orderBy(_order)).get()) _toModel(r)];
 
   /// Có giờ: hạn trong [fromUtc, toUtc); chỉ-có-ngày: ngày hạn trong [fromDay, toDay].
   Future<List<DayTask>> inWindow(CalendarWindow w) async {
     final q = _db.select(_db.taskRows)
-      ..where((t) => (t.dueUtc.isBiggerOrEqualValue(w.fromUtc) & t.dueUtc.isSmallerThanValue(w.toUtc)) | (t.dueDate.isBiggerOrEqualValue(w.fromDay) & t.dueDate.isSmallerOrEqualValue(w.toDay)))
+      ..where((t) => _ws(t) & ((t.dueUtc.isBiggerOrEqualValue(w.fromUtc) & t.dueUtc.isSmallerThanValue(w.toUtc)) | (t.dueDate.isBiggerOrEqualValue(w.fromDay) & t.dueDate.isSmallerOrEqualValue(w.toDay))))
       ..orderBy(_order);
     return [for (final r in await q.get()) _toModel(r)];
   }

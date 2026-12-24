@@ -11,6 +11,8 @@ class FolderRows extends Table {
   @override
   String get tableName => 'folders';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get name => text()();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
@@ -26,12 +28,18 @@ class TagRows extends Table {
   @override
   String get tableName => 'tags';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
-  TextColumn get name => text().unique()();
+  TextColumn get name => text()();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
   IntColumn get position => integer()();
   @override
   Set<Column> get primaryKey => {id};
+
+  /// Tên thẻ duy nhất theo từng không gian.
+  @override
+  List<Set<Column>> get uniqueKeys => [{workspaceId, name}];
 }
 
 @TableIndex(name: 'idx_notes_folder', columns: {#folderId})
@@ -41,6 +49,8 @@ class NoteRows extends Table {
   @override
   String get tableName => 'notes';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get title => text()();
   TextColumn get folderId => text().nullable().references(FolderRows, #id, onDelete: KeyAction.setNull)();
@@ -99,6 +109,8 @@ class TemplateRows extends Table {
   @override
   String get tableName => 'templates';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get name => text()();
   TextColumn get description => text().withDefault(const Constant(''))();
@@ -118,6 +130,8 @@ class EventRows extends Table {
   @override
   String get tableName => 'events';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get title => text()();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
@@ -182,6 +196,8 @@ class TaskRows extends Table {
   @override
   String get tableName => 'tasks';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   /// v6: người được giao và liên kết tới khối việc trong ghi chú (rỗng = chưa giao / việc tự do).
   TextColumn get assigneeId => text().withDefault(const Constant(''))();
   TextColumn get noteId => text().withDefault(const Constant(''))();
@@ -224,6 +240,8 @@ class OutboxRows extends Table {
   @override
   String get tableName => 'outbox';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   IntColumn get seq => integer().autoIncrement()();
   TextColumn get opId => text().unique()();
   TextColumn get entity => text()();
@@ -253,11 +271,13 @@ class SyncCursorRows extends Table {
   @override
   String get tableName => 'sync_cursors';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get entity => text()();
   IntColumn get updatedAtUs => integer().named('updated_at_us')();
   TextColumn get docId => text().named('doc_id')();
   @override
-  Set<Column> get primaryKey => {entity};
+  Set<Column> get primaryKey => {workspaceId, entity};
 }
 
 /// Tài liệu từ xa bị BỎ QUA khi kéo vì bản cục bộ còn thao tác chờ (SYNC-DESIGN §3.1, Q161): ghi nhớ để thử lại khi thao tác đó không còn,
@@ -267,10 +287,12 @@ class SyncDeferredRows extends Table {
   @override
   String get tableName => 'sync_deferred';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get entity => text()();
   TextColumn get docId => text().named('doc_id')();
   @override
-  Set<Column> get primaryKey => {entity, docId};
+  Set<Column> get primaryKey => {workspaceId, entity, docId};
 }
 
 /// Nhật ký đồng bộ: mỗi lần tự gộp ghi một dòng chỉ có loại, thực thể và mã (KHÔNG có nội dung người dùng). Giữ 200 dòng gần nhất.

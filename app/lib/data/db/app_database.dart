@@ -40,10 +40,14 @@ part 'app_database.g.dart';
   tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase(super.executor);
+  /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
+  /// (`p_local` khi chưa đăng nhập); khi nâng cấp từ v14, mọi hàng cũ được gán giá trị này.
+  AppDatabase(super.executor, {this.workspaceId = 'p_local'});
+
+  final String workspaceId;
 
   @override
-  int get schemaVersion => 14;
+  int get schemaVersion => 15;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -121,6 +125,20 @@ class AppDatabase extends _$AppDatabase {
             from13To14: (m, schema) async {
               await m.create(schema.syncDeferred);
               await m.create(schema.syncLog);
+            },
+            from14To15: (m, schema) async {
+              // Dựng lại từng bảng (khóa chính/ràng buộc duy nhất đổi theo workspace_id); mọi hàng cũ về không gian của DB này. Bảng con (khối, thẻ, đính kèm, sự kiện–ghi chú)
+              // đi theo cha qua khóa ngoài nên không cần cột riêng.
+              final ws = Constant<String>(workspaceId);
+              await m.alterTable(TableMigration(schema.folders, newColumns: [schema.folders.workspaceId], columnTransformer: {schema.folders.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.tags, newColumns: [schema.tags.workspaceId], columnTransformer: {schema.tags.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.notes, newColumns: [schema.notes.workspaceId], columnTransformer: {schema.notes.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.templates, newColumns: [schema.templates.workspaceId], columnTransformer: {schema.templates.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.events, newColumns: [schema.events.workspaceId], columnTransformer: {schema.events.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.tasks, newColumns: [schema.tasks.workspaceId], columnTransformer: {schema.tasks.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.outbox, newColumns: [schema.outbox.workspaceId], columnTransformer: {schema.outbox.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.syncCursors, newColumns: [schema.syncCursors.workspaceId], columnTransformer: {schema.syncCursors.workspaceId: ws}));
+              await m.alterTable(TableMigration(schema.syncDeferred, newColumns: [schema.syncDeferred.workspaceId], columnTransformer: {schema.syncDeferred.workspaceId: ws}));
             },
           )(m, from, to);
         },
