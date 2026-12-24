@@ -13,6 +13,8 @@ import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
 import 'share_providers.dart';
 
+export '../share/share_links.dart' show ShareLinkError, ShareLinkException;
+
 /// Cổng liên kết: null (ẩn chia sẻ) khi flavor không có tên miền (prod chưa có) hoặc release chưa nối bản thật (TODO M4).
 final shareLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
   if (!ref.watch(shareAvailableProvider) || ref.watch(releaseModeProvider)) return null;
@@ -32,15 +34,6 @@ final inviteUsesCodeProvider = Provider<bool>((ref) => ref.watch(cloudAdminUidPr
 
 /// Cổng gửi ra bảng chia sẻ của hệ điều hành; null thì chỉ có nút Sao chép.
 final sharePortProvider = Provider<SharePort?>((ref) => ref.watch(releaseModeProvider) ? null : FakeSharePort());
-
-enum ShareLinkError { unavailable, forbidden, needsNetwork, messageLeaks, failed, limitReached, pendingDeletion }
-
-class ShareLinkException implements Exception {
-  const ShareLinkException(this.error);
-  final ShareLinkError error;
-  @override
-  String toString() => 'ShareLinkException($error)';
-}
 
 /// Liên kết mời của không gian đang mở: tạo (Chủ sở hữu/Quản trị viên, cần mạng, lời nhắn không nêu tên không gian), thu hồi, liệt kê.
 /// Token gốc chỉ trả về MỘT LẦN lúc tạo; danh sách chỉ có bản ghi (không có token).

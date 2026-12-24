@@ -8,7 +8,7 @@ Chủ sở hữu và quản trị viên đổi được tên, màu không gian c
 ## Cách hoạt động
 - **Cài đặt không gian:** Lưu gọi `updateWorkspaceInfo` (tên 1–80, màu trong 8 màu của token; từ chối khi đang chờ xóa; ghi nhật ký không chứa tên). Lỗi có chữ vi/en/ja.
 - **Hồ sơ:** đổi tên lưu trên máy, ghi lên tài khoản đăng nhập, làm mới token, rồi (nếu có không gian chung) gọi `syncMemberProfile`.
-- Đẩy tên lỗi thì nói rõ "đã lưu trên máy, chưa cập nhật ở không gian chung" và giữ nút Lưu để thử lại.
+- Đẩy tên lỗi (ví dụ ngoại tuyến) thì báo đã lưu trên máy; app nhớ theo tài khoản và tự đẩy lại khi có mạng hoặc mở app (Q192). Đăng xuất thì bỏ.
 - Màu lấy từ `workspaces/{wid}.colorIndex`; không gian chưa đặt màu thì suy từ mã như trước.
 
 ## Ảnh chụp

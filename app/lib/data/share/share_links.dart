@@ -10,6 +10,16 @@ enum LinkKind { invite, event, note }
 
 enum LinkStatus { valid, expired, revoked, exhausted, notFound }
 
+enum ShareLinkError { unavailable, forbidden, needsNetwork, messageLeaks, failed, limitReached, pendingDeletion }
+
+class ShareLinkException implements Exception {
+  const ShareLinkException(this.error);
+  final ShareLinkError error;
+  @override
+  String toString() => 'ShareLinkException($error)';
+}
+
+
 /// Hạn dùng chọn được ở màn mời.
 enum LinkTtl {
   day(Duration(hours: 24)),

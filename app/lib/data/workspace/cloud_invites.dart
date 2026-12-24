@@ -3,7 +3,6 @@ import '../../core/utils/sha256.dart';
 import '../errors/err_code.dart';
 import '../firebase/doc_store.dart';
 import '../models/invite.dart';
-import '../providers/share_link_providers.dart' show ShareLinkError, ShareLinkException;
 import '../repositories/share_link_gateway.dart';
 import '../repositories/workspace_repository.dart';
 import '../share/share_links.dart';
