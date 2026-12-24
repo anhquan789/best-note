@@ -53,6 +53,6 @@ Hướng dẫn từng bước nâng Blaze, đặt cảnh báo ngân sách và de
 Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ đọc, không ai ghi), `users/{uid}/limits` (đóng hoàn toàn), `workspaces/{wid}/invites` và `workspaces/{wid}/audit` (owner/admin đọc, không ai ghi). `p_<uid>` không đổi. Lệnh (chạy từ thư mục `firebase/` của repo, KHÔNG chạy từ thư mục home):
 
 ```bash
-cd "/Users/quanpham/Git resource/best-note/firebase"
+cd firebase   # từ thư mục gốc của repo đã clone
 firebase deploy --only firestore:rules --project teamnotes-dev
 ```
