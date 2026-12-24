@@ -16,6 +16,6 @@ export const previewInvite = onCall(async (request) => {
   const { wid, hash, id } = parseToken(request.data?.token);
   const [inv, ws] = await Promise.all([inviteRef(db, wid, id).get(), wsRef(db, wid).get()]);
   const data = inv.data() as InviteData | undefined;
-  if (!data || data.tokenHash !== hash || !ws.exists || !isActive(data, Date.now())) throw invalidInvite();
+  if (!data || data.tokenHash !== hash || !ws.exists || !isActive(data, Date.now()) || ws.data()?.deleteAt) throw invalidInvite();
   return { workspaceName: String(ws.data()?.name ?? ''), role: data.role };
 });
