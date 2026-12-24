@@ -141,5 +141,7 @@ extension ErrorL10n on AppLocalizations {
         ErrCode.saveFailed => errSaveFailed,
         ErrCode.shareStateLoadFail => errShareStateLoadFail,
         ErrCode.workspacePendingDeletion => errWorkspacePendingDeletion,
+        ErrCode.inviteInvalid => errInviteInvalid,
+        ErrCode.inviteJoinBlocked => errInviteJoinBlocked,
       };
 }
