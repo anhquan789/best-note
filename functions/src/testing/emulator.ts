@@ -34,8 +34,8 @@ export async function clearFirestore(): Promise<void> {
 }
 
 /** Gọi callable như người dùng `uid` (không có `uid` = chưa đăng nhập) mà không qua mạng: dùng `.run` của callable v2. */
-export function callAs<T, R>(fn: CallableFunction<T, R>, uid: string | undefined, data: T): Promise<Awaited<R>> {
-  const request = { data, auth: uid ? { uid, token: { uid } } : undefined, rawRequest: {} } as unknown as CallableRequest<T>;
+export function callAs<T, R>(fn: CallableFunction<T, R>, uid: string | undefined, data: T, claims: Record<string, unknown> = {}): Promise<Awaited<R>> {
+  const request = { data, auth: uid ? { uid, token: { uid, ...claims } } : undefined, rawRequest: {} } as unknown as CallableRequest<T>;
   return Promise.resolve(fn.run(request)) as Promise<Awaited<R>>;
 }
 
