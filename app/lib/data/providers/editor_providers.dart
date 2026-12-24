@@ -77,12 +77,14 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   var _createdHere = false;
   var _seq = 0;
 
-  NoteDocumentsRepository get _repo => ref.read(noteDocumentsRepositoryProvider);
+  /// Chốt repository của không gian lúc MỞ ghi chú: đổi không gian khi đang soạn thì vẫn lưu vào chỗ ghi chú thuộc về (Q189).
+  late final NoteDocumentsRepository _repo = ref.read(noteDocumentsRepositoryProvider);
 
   @override
   Future<EditorState> build() async {
     ref.onDispose(() => _timer?.cancel());
-    if (!args.isNew) return EditorState(doc: await ref.watch(noteDocumentsRepositoryProvider).load(args.noteId));
+    if (!args.isNew) return EditorState(doc: await _repo.load(args.noteId));
+    _repo; // chốt ngay cả khi là ghi chú mới
     return EditorState(doc: await _draft(), persisted: false);
   }
 

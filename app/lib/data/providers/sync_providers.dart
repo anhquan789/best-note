@@ -170,7 +170,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db) async {
 /// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.
 /// Được tạo lười ở lần ghi đầu tiên hoặc khi một màn hình đọc trạng thái.
 final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
-  final db = ref.watch(appDatabaseProvider);
+  final db = ref.watch(baseDatabaseProvider); // luôn DB gốc: đổi không gian đang mở không dựng lại bộ điều phối (hub đồng bộ từng không gian bằng khung nhìn)
   DateTime now() => DateTime.now().toUtc();
   final coordinator = SyncCoordinator(
     engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) async => await ref.read(conflictResolverProvider).tryAutoMerge(opId) || await ref.read(fieldConflictResolverProvider).tryAutoMerge(opId)),

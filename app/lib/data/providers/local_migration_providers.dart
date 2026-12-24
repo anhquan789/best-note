@@ -31,11 +31,11 @@ final localMigratorProvider = FutureProvider<LocalDataMigrator?>((ref) async {
   ref.onDispose(source.close);
   return LocalDataMigrator(
     source: source,
-    target: ref.read(appDatabaseProvider),
+    target: ref.read(baseDatabaseProvider),
     uid: uid,
     outbox: ref.read(outboxRecorderProvider),
     isLocked: (id) => ref.read(noteLockSettingsProvider).containsKey(id),
     store: PrefsLocalMigrationStore(prefs),
-    pauseWhen: () => outboxBacklogFull(ref.read(appDatabaseProvider), syncing: ref.read(syncEligibleProvider)),
+    pauseWhen: () => outboxBacklogFull(ref.read(baseDatabaseProvider), syncing: ref.read(syncEligibleProvider)),
   );
 });
