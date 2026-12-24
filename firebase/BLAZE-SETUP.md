@@ -11,7 +11,7 @@
 
 ## Bước 0. Chuẩn bị máy (một lần)
 ```bash
-node --version        # cần 20 trở lên
+node --version        # cần 22 trở lên
 npm install -g firebase-tools
 firebase login        # đăng nhập bằng tài khoản có quyền Owner trên teamnotes-dev
 cd functions && npm ci && npm run build && npm test && cd ..

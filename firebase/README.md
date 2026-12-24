@@ -6,7 +6,7 @@ Project dùng chung cho flavor dev và staging: **`teamnotes-dev`** (Firestore `
 
 ## Chạy test Security Rules bằng Emulator
 
-Cần Node 20+ và Java 11+ (Emulator Firestore là tệp Java; `firebase-tools` 14 chạy được với Java 18, bản 15 sẽ đòi JDK 21). Lần đầu Emulator tự tải về `~/.cache/firebase/emulators` (CI có cache thư mục này).
+Cần Node 22+ và Java 11+ (Emulator Firestore là tệp Java; `firebase-tools` 14 chạy được với Java 18, bản 15 sẽ đòi JDK 21). Lần đầu Emulator tự tải về `~/.cache/firebase/emulators` (CI có cache thư mục này).
 
 ```bash
 cd firebase/rules-tests
