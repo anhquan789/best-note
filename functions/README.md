@@ -1,6 +1,6 @@
 # Cloud Functions của best-note
 
-TypeScript, Node 20, vùng `asia-east1` (khớp Firestore). Hiện có `createWorkspace`, `setMemberRole`, `removeMember`, `leaveWorkspace` (lát F2); các hàm R3 còn lại xem `docs/R3-DESIGN.md` mục 5. Giới hạn theo gói nằm ở một chỗ: `src/limits.ts`. **Chưa deploy**; deploy là việc của chủ dự án (`firebase/BLAZE-SETUP.md`).
+TypeScript, Node 20, vùng `asia-east1` (khớp Firestore). Hiện có `createWorkspace`, `setMemberRole`, `removeMember`, `leaveWorkspace` (lát F2), `createInvite`, `previewInvite`, `acceptInvite`, `revokeInvite` (lát F3, `src/invites.test.ts`); các hàm R3 còn lại xem `docs/R3-DESIGN.md` mục 5. Giới hạn theo gói và tần suất nằm ở một chỗ: `src/limits.ts`. Token mời = `<mã không gian>.<256 bit ngẫu nhiên>`, chỉ lưu SHA-256 của phần bí mật; mọi lý do hỏng của preview/accept cho cùng một lỗi `not-found`. **Chưa deploy**; deploy là việc của chủ dự án (`firebase/BLAZE-SETUP.md`).
 
 ## Lệnh
 ```bash
