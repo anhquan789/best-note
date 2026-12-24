@@ -6,6 +6,7 @@ import 'package:best_note/data/migration/local_migration_store.dart';
 import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/day_task.dart';
+import 'package:best_note/data/models/note_attachment.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -248,5 +249,34 @@ void main() {
     expect((await migrator(uid: 'u2').status()).state, isNull);
     await m.decline();
     expect((await m.status()).state, isNull, reason: 'declined hiện như chưa đưa');
+  });
+
+  test('review: tệp đính kèm người dùng thêm SAU khi đưa: hoàn tác giữ ghi chú và tệp (tính vào keptEdited); tệp do lượt đưa tạo thì gỡ cùng ghi chú', () async {
+    await seed();
+    await source.attachments.insert(NoteAttachment(id: 'a1', noteId: 'n2', name: 'a.pdf', sizeBytes: 3, addedBy: 'local', addedAt: t0, status: AttachmentStatus.local, localPath: '/x/a.pdf'));
+    final m = migrator();
+    await m.run();
+    await target.attachments.insert(NoteAttachment(id: 'a2', noteId: 'n1', name: 'b.pdf', sizeBytes: 3, addedBy: 'u1', addedAt: t0, status: AttachmentStatus.local, localPath: '/x/b.pdf'));
+    final r = await m.undo();
+    expect(await target.notes.byId('n1'), isNotNull);
+    expect((await target.attachments.forNote('n1')).map((a) => a.id), ['a2']);
+    expect(r.keptEdited, greaterThanOrEqualTo(1));
+    expect(await target.notes.byId('n2'), isNull);
+    expect(await target.attachments.forNote('n2'), isEmpty, reason: 'tệp của lượt đưa đi cùng ghi chú');
+  });
+
+  test('review: đồng bộ không chạy thì không dừng vì hàng đợi đầy (outbox vốn không vơi); hơn 400 bản ghi vẫn xong trong một lượt', () async {
+    await seed();
+    final m = migrator();
+    await m.run();
+    final pending = (await target.outbox.counts()).pending;
+    expect(await outboxBacklogFull(target, limit: pending, syncing: false), isFalse);
+    expect(await outboxBacklogFull(target, limit: pending, syncing: true), isTrue);
+
+    final big = migrator(uid: 'u1', pauseWhen: () => outboxBacklogFull(target, limit: 1, syncing: false));
+    await source.tasks.upsert(DayTask.dated(id: 'k9', title: 'Thêm', dueDate: DateTime.utc(2026, 10, 22)));
+    final r = await big.run();
+    expect(r.paused, isFalse);
+    expect(r.complete, isTrue);
   });
 }
