@@ -11,7 +11,10 @@ class TasksDao {
   Expression<bool> _ws($TaskRowsTable t) => t.workspaceId.equals(_db.workspaceId);
 
   /// Thêm hoặc ghi đè theo id; đặt rõ cột của dạng còn lại là NULL khi đổi giữa "có giờ" và "chỉ có ngày".
-  Future<void> upsert(DayTask t) => _db.into(_db.taskRows).insertOnConflictUpdate(TaskRowsCompanion(
+  Future<void> upsert(DayTask t) async {
+    final foreign = await (_db.select(_db.taskRows)..where((r) => r.id.equals(t.id) & r.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();
+    if (foreign != null) throw WorkspaceIdCollision('task', t.id);
+    await _db.into(_db.taskRows).insertOnConflictUpdate(TaskRowsCompanion(
         workspaceId: Value(_db.workspaceId),
         id: Value(t.id),
         title: Value(t.title),
@@ -25,6 +28,7 @@ class TasksDao {
         blockId: Value(t.blockId),
         remindMinutes: Value(t.remindMinutes),
       ));
+  }
 
   Future<DayTask?> byId(String id) async {
     final r = await (_db.select(_db.taskRows)..where((t) => t.id.equals(id) & _ws(t))).getSingleOrNull();
