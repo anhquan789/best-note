@@ -8,6 +8,9 @@ import { transferOwnership } from './transferOwnership';
 import { scheduleDeleteWorkspace } from './scheduleDeleteWorkspace';
 import { undoDeleteWorkspace } from './undoDeleteWorkspace';
 import { purgeExpiredWorkspaces, purgeWorkspace } from './purgeWorkspace';
+import { createInvite } from './createInvite';
+import { previewInvite } from './previewInvite';
+import { acceptInvite } from './acceptInvite';
 import { OWNED_WORKSPACE_LIMIT } from './limits';
 import {
   ROLES, type TestRole, auditOf, callAs, clearFirestore, membersOf, membershipsOf, ownedCountOf, rulesEnv, seedWorkspace, setupEmulator,
@@ -243,6 +246,22 @@ describe('F4 trên Emulator', { skip }, () => {
     test('hoàn tác khi không chờ xóa → failed-precondition notPendingDelete', async () => {
       await seed(W, TEAM);
       assert.equal(await message(undo('o', { workspaceId: W })), 'notPendingDelete');
+    });
+  });
+
+  describe('không gian đang chờ xóa không nhận thêm người', () => {
+    test('preview/accept cho lỗi đồng nhất, không thêm thành viên; hoàn tác xong thì vào được', async () => {
+      await seed(W, TEAM);
+      await setOwned('o', 1);
+      await getFirestore().collection('workspaces').doc(W).update({ memberCount: 1 });
+      const { token } = (await callAs(createInvite, 'o', { workspaceId: W, role: 'viewer' } as never)) as { token: string };
+      await schedule('o', { workspaceId: W });
+      assert.equal(await code(callAs(previewInvite, 'n', { token } as never)), 'not-found');
+      assert.equal(await code(callAs(acceptInvite, 'n', { token } as never)), 'not-found');
+      assert.deepEqual(await membersOf(W), TEAM);
+      assert.deepEqual(await membershipsOf('n'), {});
+      await undo('o', { workspaceId: W });
+      assert.equal(await code(callAs(acceptInvite, 'n', { token } as never)), 'ok');
     });
   });
 
