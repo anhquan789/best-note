@@ -19,3 +19,4 @@ export { undoDeleteWorkspace } from './undoDeleteWorkspace';
 export { purgeWorkspace } from './purgeWorkspace';
 export { syncMemberProfile } from './syncMemberProfile';
 export { purgeAudit } from './purgeAudit';
+export { leaveAllWorkspaces } from './leaveAllWorkspaces';
