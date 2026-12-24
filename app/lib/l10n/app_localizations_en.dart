@@ -12622,4 +12622,116 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dailyEditorLabel => 'Daily note text';
+
+  @override
+  String get localMigTitle => 'Move this device\'s data into your account?';
+
+  @override
+  String get localMigText =>
+      'This is what you created before signing in. Move it into your account to use it on every device.';
+
+  @override
+  String localMigCounts(int notes, int tasks, int events) {
+    String _temp0 = intl.Intl.pluralLogic(
+      notes,
+      locale: localeName,
+      other: '$notes notes',
+      one: '1 note',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other: '$events events',
+      one: '1 event',
+    );
+    return '$_temp0 · $_temp1 · $_temp2';
+  }
+
+  @override
+  String get localMigKeepNote =>
+      'Whatever you choose, nothing on this device is deleted. Locked notes stay on this device only and are never synced.';
+
+  @override
+  String get localMigDo => 'Move into account';
+
+  @override
+  String get localMigLater => 'Later';
+
+  @override
+  String get localMigNever => 'Don\'t move';
+
+  @override
+  String get localMigRunning => 'Moving your data…';
+
+  @override
+  String localMigProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get localMigDoneTitle => 'All moved';
+
+  @override
+  String localMigDoneText(int notes, int tasks, int events) {
+    String _temp0 = intl.Intl.pluralLogic(
+      notes,
+      locale: localeName,
+      other: '$notes notes',
+      one: '1 note',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      tasks,
+      locale: localeName,
+      other: '$tasks tasks',
+      one: '1 task',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      events,
+      locale: localeName,
+      other: '$events events',
+      one: '1 event',
+    );
+    return 'Moved $_temp0, $_temp1 and $_temp2 into your account.';
+  }
+
+  @override
+  String localMigLockedNote(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n locked notes stay',
+      one: '1 locked note stays',
+    );
+    return '$_temp0 on this device only and won\'t sync.';
+  }
+
+  @override
+  String localMigBroken(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n items',
+      one: '1 item',
+    );
+    return 'Skipped $_temp0 that couldn\'t be read.';
+  }
+
+  @override
+  String get localMigFailTitle => 'Not finished';
+
+  @override
+  String get localMigFailText =>
+      'What was already moved is kept. You can try again now, or the app will ask again next time you open it.';
+
+  @override
+  String get localMigRetry => 'Try again';
+
+  @override
+  String get localMigClose => 'Close';
 }

@@ -3712,5 +3712,22 @@
   "dailySaved": "Saved",
   "dailySavedOffline": "Saved on device · not synced",
   "dailySaveFailed": "Couldn't save, try again later",
-  "dailyEditorLabel": "Daily note text"
+  "dailyEditorLabel": "Daily note text",
+  "localMigTitle": "Move this device's data into your account?",
+  "localMigText": "This is what you created before signing in. Move it into your account to use it on every device.",
+  "localMigCounts": "{notes, plural, =1{1 note} other{{notes} notes}} · {tasks, plural, =1{1 task} other{{tasks} tasks}} · {events, plural, =1{1 event} other{{events} events}}",
+  "localMigKeepNote": "Whatever you choose, nothing on this device is deleted. Locked notes stay on this device only and are never synced.",
+  "localMigDo": "Move into account",
+  "localMigLater": "Later",
+  "localMigNever": "Don't move",
+  "localMigRunning": "Moving your data…",
+  "localMigProgress": "{done}/{total}",
+  "localMigDoneTitle": "All moved",
+  "localMigDoneText": "Moved {notes, plural, =1{1 note} other{{notes} notes}}, {tasks, plural, =1{1 task} other{{tasks} tasks}} and {events, plural, =1{1 event} other{{events} events}} into your account.",
+  "localMigLockedNote": "{n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync.",
+  "localMigBroken": "Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read.",
+  "localMigFailTitle": "Not finished",
+  "localMigFailText": "What was already moved is kept. You can try again now, or the app will ask again next time you open it.",
+  "localMigRetry": "Try again",
+  "localMigClose": "Close"
 }

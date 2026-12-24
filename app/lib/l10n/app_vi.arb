@@ -6048,5 +6048,72 @@
   "dailySaved": "Đã lưu",
   "dailySavedOffline": "Đã lưu trên máy · chưa đồng bộ",
   "dailySaveFailed": "Chưa lưu được, thử lại sau",
-  "dailyEditorLabel": "Nội dung ghi chú hằng ngày"
+  "dailyEditorLabel": "Nội dung ghi chú hằng ngày",
+  "localMigTitle": "Đưa dữ liệu trên máy này vào tài khoản?",
+  "localMigText": "Đây là dữ liệu bạn tạo khi chưa đăng nhập. Đưa vào tài khoản để dùng ở mọi thiết bị.",
+  "localMigCounts": "{notes} ghi chú · {tasks} việc · {events} sự kiện",
+  "@localMigCounts": {
+    "placeholders": {
+      "notes": {
+        "type": "int"
+      },
+      "tasks": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigKeepNote": "Dù chọn gì, dữ liệu trên máy này không bị xóa. Ghi chú đã khóa vẫn chỉ ở máy này, không đồng bộ.",
+  "localMigDo": "Đưa vào tài khoản",
+  "localMigLater": "Để sau",
+  "localMigNever": "Không đưa",
+  "localMigRunning": "Đang đưa dữ liệu vào…",
+  "localMigProgress": "{done}/{total}",
+  "@localMigProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigDoneTitle": "Đã đưa xong",
+  "localMigDoneText": "Đã đưa {notes} ghi chú, {tasks} việc, {events} sự kiện vào tài khoản.",
+  "@localMigDoneText": {
+    "placeholders": {
+      "notes": {
+        "type": "int"
+      },
+      "tasks": {
+        "type": "int"
+      },
+      "events": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigLockedNote": "{n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ.",
+  "@localMigLockedNote": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigBroken": "{n} mục không đọc được nên đã bỏ qua.",
+  "@localMigBroken": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigFailTitle": "Chưa đưa xong",
+  "localMigFailText": "Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau.",
+  "localMigRetry": "Thử lại",
+  "localMigClose": "Đóng"
 }

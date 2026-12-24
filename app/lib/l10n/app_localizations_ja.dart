@@ -11714,4 +11714,67 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dailyEditorLabel => 'デイリーノートの本文';
+
+  @override
+  String get localMigTitle => 'この端末のデータをアカウントに移しますか？';
+
+  @override
+  String get localMigText => 'ログイン前に作成したデータです。アカウントに移すと、すべての端末で使えます。';
+
+  @override
+  String localMigCounts(int notes, int tasks, int events) {
+    return 'メモ$notes件 · タスク$tasks件 · 予定$events件';
+  }
+
+  @override
+  String get localMigKeepNote =>
+      'どちらを選んでも、この端末のデータは削除されません。ロックしたメモはこの端末にだけ残り、同期されません。';
+
+  @override
+  String get localMigDo => 'アカウントに移す';
+
+  @override
+  String get localMigLater => 'あとで';
+
+  @override
+  String get localMigNever => '移さない';
+
+  @override
+  String get localMigRunning => 'データを移しています…';
+
+  @override
+  String localMigProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get localMigDoneTitle => '移行が完了しました';
+
+  @override
+  String localMigDoneText(int notes, int tasks, int events) {
+    return 'メモ$notes件、タスク$tasks件、予定$events件をアカウントに移しました。';
+  }
+
+  @override
+  String localMigLockedNote(int n) {
+    return 'ロックしたメモ$n件はこの端末にだけ残り、同期されません。';
+  }
+
+  @override
+  String localMigBroken(int n) {
+    return '読み取れない項目が$n件あり、スキップしました。';
+  }
+
+  @override
+  String get localMigFailTitle => '移行が完了していません';
+
+  @override
+  String get localMigFailText =>
+      '移せた分はそのまま残ります。今すぐ再試行するか、次回アプリを開いたときにもう一度確認します。';
+
+  @override
+  String get localMigRetry => '再試行';
+
+  @override
+  String get localMigClose => '閉じる';
 }
