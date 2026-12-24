@@ -86,7 +86,9 @@ void main() {
 
   test('không có thành viên nào: không làm gì, không lỗi', () async {
     final r = await hub(a, 'u1').syncAll();
-    expect((r.synced, r.purged, r.failed), (<String>[], <String>[], <String, Object>{}));
+    expect(r.synced, isEmpty);
+    expect(r.purged, isEmpty);
+    expect(r.failed, isEmpty);
   });
 
   test('thành viên kéo dữ liệu của không gian chung về khung nhìn riêng; p_<uid> không lẫn', () async {
@@ -128,6 +130,7 @@ void main() {
     await join('u2', 'w1', role: 'owner');
     await join('u1', 'w1');
     await join('u1', 'w2');
+    await join('u2', 'w2', role: 'owner');
     await addNote(b, 'w1', 'n1', 'N1');
     await hub(b, 'u2').syncAll();
     await addNote(a, 'p_u1', 'n9', 'Riêng');
