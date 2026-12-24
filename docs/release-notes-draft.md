@@ -263,3 +263,4 @@
 - version-consistency-guard: nhánh `test/version-consistency-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - wire-keyboard-shortcuts: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - wire-member-remove-check: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- workspace-id-schema: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
