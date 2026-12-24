@@ -9,3 +9,7 @@ export { createWorkspace } from './workspace';
 export { setMemberRole } from './setMemberRole';
 export { removeMember } from './removeMember';
 export { leaveWorkspace } from './leaveWorkspace';
+export { createInvite } from './createInvite';
+export { previewInvite } from './previewInvite';
+export { acceptInvite } from './acceptInvite';
+export { revokeInvite } from './revokeInvite';

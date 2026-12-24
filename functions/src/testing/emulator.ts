@@ -97,3 +97,34 @@ export async function ownedCountOf(uid: string): Promise<number> {
 export async function workspaceCount(): Promise<number> {
   return (await getFirestore().collection('workspaces').get()).size;
 }
+
+/** Đọc mọi tài liệu (đệ quy) thành một chuỗi JSON, để test khẳng định thứ gì đó KHÔNG xuất hiện ở bất kỳ đâu trong Firestore. */
+export async function dumpAll(): Promise<string> {
+  const out: Record<string, unknown> = {};
+  async function walk(cols: FirebaseFirestore.CollectionReference[]): Promise<void> {
+    for (const c of cols) {
+      for (const d of await c.get().then((s) => s.docs)) {
+        out[d.ref.path] = d.data();
+        await walk(await d.ref.listCollections());
+      }
+    }
+  }
+  await walk(await getFirestore().listCollections());
+  return JSON.stringify(out);
+}
+
+/** Các lời mời của một không gian (id → dữ liệu). */
+export async function invitesOf(wid: string): Promise<Record<string, Record<string, unknown>>> {
+  const snap = await getFirestore().collection('workspaces').doc(wid).collection('invites').get();
+  return Object.fromEntries(snap.docs.map((d) => [d.id, d.data()]));
+}
+
+/** Sửa trực tiếp một lời mời (bỏ qua Rules), ví dụ làm cho nó hết hạn. */
+export async function patchInvite(wid: string, id: string, patch: Record<string, unknown>): Promise<void> {
+  await getFirestore().collection('workspaces').doc(wid).collection('invites').doc(id).update(patch);
+}
+
+/** Đặt số thành viên ghi trong tài liệu không gian (để kiểm giới hạn gói). */
+export async function setMemberCount(wid: string, n: number): Promise<void> {
+  await getFirestore().collection('workspaces').doc(wid).update({ memberCount: n });
+}
