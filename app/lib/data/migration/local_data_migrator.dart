@@ -1,0 +1,316 @@
+import 'package:drift/drift.dart' show Variable;
+
+import '../db/app_database.dart';
+import '../db/note_record.dart';
+import '../db/outbox_op.dart';
+import '../models/calendar_event.dart';
+import '../models/day_task.dart';
+import '../models/folder.dart';
+import '../models/note_attachment.dart';
+import '../models/note_template.dart';
+import '../models/tag.dart';
+import '../sync/outbox_recorder.dart';
+import '../sync/payloads.dart';
+import 'local_migration_store.dart';
+
+/// Tiến độ một lô: [stage] (folders, tags, templates, notes, events, eventNotes, tasks), [done]/[total] bản ghi của chặng đó đã xử lý.
+class LocalMigrationProgress {
+  const LocalMigrationProgress(this.stage, this.done, this.total);
+  final String stage;
+  final int done, total;
+}
+
+/// Gọi sau mỗi lô đã cam kết; ném lỗi ở đây = ngắt lượt (test giả lập tắt app).
+typedef LocalMigrationHook = Future<void> Function(LocalMigrationProgress progress);
+
+class LocalMigrationReport {
+  int folders = 0, tags = 0, templates = 0, notes = 0, events = 0, tasks = 0, eventNotes = 0, attachments = 0;
+
+  /// Ghi chú đang khóa: ở lại DB `local`, không sang tài khoản.
+  final lockedNoteIds = <String>[];
+
+  /// Ghi chú trong thùng rác: không sang (vẫn ở DB `local`).
+  int trashedNotes = 0;
+
+  /// Bản ghi đã có sẵn ở tài khoản (mã trùng) nên bỏ qua, không ghi đè.
+  int skippedExisting = 0;
+
+  /// Bản ghi đọc không được, dạng `entity:id`.
+  final broken = <String>[];
+
+  /// Đã chạy hết mọi chặng (không bị ngắt).
+  bool complete = false;
+
+  bool get isEmpty => folders + tags + templates + notes + events + tasks + eventNotes + attachments + trashedNotes + lockedNoteIds.length + skippedExisting + broken.length == 0;
+}
+
+/// Đưa dữ liệu của DB `local` (tạo khi chưa đăng nhập) vào DB của tài khoản [uid] (MIGRATION-DESIGN phương án A, lát M1).
+///
+/// Ghi qua DAO + [OutboxRecorder] của DB tài khoản đúng như repository làm, nên bản ghi vào Drift VÀ hàng đợi gửi (đồng bộ tắt thì chờ trong outbox).
+/// Giữ nguyên mã (chạy lại không nhân đôi, liên kết không phải ánh xạ lại); bản đã có ở tài khoản không bị ghi đè; DB `local` KHÔNG bị sửa/xóa.
+/// Chưa có giao diện (lát M2). Ghi chú khóa và ghi chú trong thùng rác ở lại `local`.
+class LocalDataMigrator {
+  LocalDataMigrator({
+    required this.source,
+    required this.target,
+    required this.uid,
+    required this.outbox,
+    required this.isLocked,
+    required this.store,
+    this.batchSize = 50,
+    this.onBatch,
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
+
+  final AppDatabase source, target;
+  final String uid;
+  final OutboxRecorder outbox;
+  final bool Function(String noteId) isLocked;
+  final LocalMigrationStore store;
+  final int batchSize;
+  final LocalMigrationHook? onBatch;
+  final DateTime Function() _now;
+
+  static const _localAuthor = 'local';
+  String _who(String s) => s == _localAuthor ? uid : s;
+
+  /// Số bản ghi của `local` và mốc sửa mới nhất của ghi chú: "dáng" dùng để biết sau này có gì mới.
+  Future<(int, int)> _stamp() async {
+    final w = [Variable<String>(source.workspaceId)];
+    var count = 0;
+    for (final t in ['folders', 'tags', 'templates', 'notes', 'events', 'tasks']) {
+      count += (await source.customSelect('SELECT COUNT(*) AS c FROM $t WHERE workspace_id = ?', variables: w).getSingle()).read<int>('c');
+    }
+    final newest = (await source.customSelect('SELECT MAX(updated_at) AS m FROM notes WHERE workspace_id = ?', variables: w).getSingle()).read<int?>('m') ?? 0;
+    return (count, newest);
+  }
+
+  /// Có nên hỏi "Đưa dữ liệu trên máy này vào tài khoản?" không: `local` có dữ liệu và (chưa từng xử lý, hoặc đã xử lý cho CHÍNH tài khoản này
+  /// mà `local` có bản ghi mới). Đã xử lý cho tài khoản khác thì không hỏi (dữ liệu `local` có thể là của người khác dùng chung máy).
+  Future<bool> shouldPrompt() async {
+    final (count, newest) = await _stamp();
+    if (count == 0) return false;
+    final mark = await store.read();
+    if (mark == null) return true;
+    if (mark.uidHash != hashUid(uid)) return false;
+    return count > mark.sourceCount || newest > mark.sourceNewestMs;
+  }
+
+  Future<LocalMigrationReport> run() async {
+    final r = LocalMigrationReport();
+    final (count, newest) = await _stamp();
+    final h = hashUid(uid);
+    await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.inProgress, sourceCount: count, sourceNewestMs: newest, doneAtMs: null));
+
+    await _folders(r);
+    await _tags(r);
+    await _templates(r);
+    final migratedNotes = await _notes(r);
+    await _events(r);
+    await _eventNotes(r, migratedNotes);
+    await _tasks(r);
+    await _attachments(r, migratedNotes);
+
+    r.complete = true;
+    await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.done, sourceCount: count, sourceNewestMs: newest, doneAtMs: _now().toUtc().millisecondsSinceEpoch));
+    return r;
+  }
+
+  /// Chia [items] thành lô; mỗi lô một giao dịch trên DB tài khoản, rồi báo tiến độ.
+  Future<void> _batches<T>(String stage, List<T> items, Future<void> Function(T item) each) async {
+    for (var i = 0; i < items.length; i += batchSize) {
+      final chunk = items.skip(i).take(batchSize).toList();
+      await target.transaction(() async {
+        for (final it in chunk) {
+          await each(it);
+        }
+      });
+      await onBatch?.call(LocalMigrationProgress(stage, i + chunk.length, items.length));
+    }
+  }
+
+  Future<List<String>> _ids(String table, {String where = '', String order = 'rowid'}) async => [
+        for (final row in await source.customSelect('SELECT id FROM $table WHERE workspace_id = ? $where ORDER BY $order', variables: [Variable<String>(source.workspaceId)]).get()) row.read<String>('id'),
+      ];
+
+  Future<void> _folders(LocalMigrationReport r) async {
+    List<Folder> all;
+    try {
+      all = await source.folders.all();
+    } catch (_) {
+      r.broken.add('folder:*');
+      return;
+    }
+    final have = {for (final f in await target.folders.all()) f.id};
+    await _batches('folders', all, (f) async {
+      if (have.contains(f.id)) {
+        r.skippedExisting++;
+        return;
+      }
+      await target.folders.insert(f);
+      await outbox.record(entity: 'folder', entityId: f.id, kind: OutboxKind.create, payload: folderPayload(f), baseRevision: -1);
+      r.folders++;
+    });
+  }
+
+  Future<void> _tags(LocalMigrationReport r) async {
+    List<Tag> all;
+    try {
+      all = await source.tags.all();
+    } catch (_) {
+      r.broken.add('tag:*');
+      return;
+    }
+    final have = {for (final t in await target.tags.all()) t.id};
+    final names = {for (final t in await target.tags.all()) t.name};
+    await _batches('tags', all, (t) async {
+      if (have.contains(t.id) || names.contains(t.name)) {
+        r.skippedExisting++;
+        return;
+      }
+      await target.tags.insert(t);
+      await outbox.record(entity: 'tag', entityId: t.id, kind: OutboxKind.create, payload: tagPayload(t), baseRevision: -1);
+      r.tags++;
+    });
+  }
+
+  Future<void> _templates(LocalMigrationReport r) async {
+    List<NoteTemplate> all;
+    try {
+      all = await source.templates.all();
+    } catch (_) {
+      r.broken.add('template:*');
+      return;
+    }
+    final have = {for (final t in await target.templates.all()) t.id};
+    await _batches('templates', all, (t) async {
+      if (have.contains(t.id)) {
+        r.skippedExisting++;
+        return;
+      }
+      final mine = NoteTemplate(id: t.id, name: t.name, description: t.description, icon: t.icon, colorIndex: t.colorIndex, blocks: t.blocks, custom: t.custom, createdBy: _who(t.createdBy));
+      await target.templates.insert(mine);
+      await outbox.record(entity: 'template', entityId: mine.id, kind: OutboxKind.create, payload: templatePayload(mine), baseRevision: -1);
+      r.templates++;
+    });
+  }
+
+  /// Trả về tập mã ghi chú CÓ ở tài khoản sau lượt này (vừa đưa hoặc đã có), để các liên kết chỉ trỏ vào ghi chú có thật.
+  Future<Set<String>> _notes(LocalMigrationReport r) async {
+    final ids = await _ids('notes', order: 'updated_at, id');
+    final trashed = {
+      for (final row in await source.customSelect('SELECT id FROM notes WHERE workspace_id = ? AND deleted_at IS NOT NULL', variables: [Variable<String>(source.workspaceId)]).get()) row.read<String>('id'),
+    };
+    final work = <String>[];
+    for (final id in ids) {
+      if (trashed.contains(id)) {
+        r.trashedNotes++;
+      } else if (isLocked(id)) {
+        r.lockedNoteIds.add(id);
+      } else {
+        work.add(id);
+      }
+    }
+    final folderIds = {for (final f in await target.folders.all()) f.id};
+    final tagIds = {for (final t in await target.tags.all()) t.id};
+    final present = <String>{};
+    await _batches('notes', work, (id) async {
+      if (await target.notes.byId(id) != null) {
+        present.add(id);
+        r.skippedExisting++;
+        return;
+      }
+      NoteRecord? rec;
+      try {
+        rec = await source.notes.byId(id);
+      } catch (_) {
+        r.broken.add('note:$id');
+        return;
+      }
+      if (rec == null) return;
+      final doc = rec.doc.copyWith(revision: 1, folderId: folderIds.contains(rec.doc.folderId) ? rec.doc.folderId : '');
+      final tags = [for (final t in rec.tagIds) if (tagIds.contains(t)) t];
+      await target.notes.insert(NoteRecord(doc: doc, updatedAt: rec.updatedAt, pinned: rec.pinned, colorIndex: rec.colorIndex, icon: rec.icon, authorId: _who(rec.authorId), tagIds: tags));
+      await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: 0);
+      if (tags.isNotEmpty) await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: 1);
+      if (rec.colorIndex != 0 || rec.icon.isNotEmpty) {
+        await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': rec.colorIndex, 'icon': rec.icon}, baseRevision: 1);
+      }
+      present.add(id);
+      r.notes++;
+    });
+    return present;
+  }
+
+  Future<void> _events(LocalMigrationReport r) async {
+    final ids = await _ids('events');
+    await _batches('events', ids, (id) async {
+      if (await target.events.byId(id) != null) {
+        r.skippedExisting++;
+        return;
+      }
+      CalendarEvent? e;
+      try {
+        e = await source.events.byId(id);
+      } catch (_) {
+        r.broken.add('event:$id');
+        return;
+      }
+      if (e == null) return;
+      final mine = e.copyWith(revision: 1, attendees: [for (final a in e.attendees) _who(a)]);
+      await target.events.upsert(mine);
+      await outbox.record(entity: 'event', entityId: id, kind: OutboxKind.create, payload: eventPayload(mine), baseRevision: 0);
+      r.events++;
+    });
+  }
+
+  Future<void> _eventNotes(LocalMigrationReport r, Set<String> notesHere) async {
+    final links = await source.eventNotes.all();
+    final eventIds = {for (final e in await target.events.all()) e.id};
+    await _batches('eventNotes', links, (l) async {
+      if (!notesHere.contains(l.noteId) || !eventIds.contains(l.eventId)) return;
+      if (await target.eventNotes.find(l.eventId, l.occurrenceStartUtc) != null) {
+        r.skippedExisting++;
+        return;
+      }
+      await target.eventNotes.upsert(l);
+      await outbox.record(entity: 'event_note', entityId: eventNoteKey(l), kind: OutboxKind.create, payload: eventNotePayload(l), baseRevision: 0);
+      r.eventNotes++;
+    });
+  }
+
+  Future<void> _tasks(LocalMigrationReport r) async {
+    final ids = await _ids('tasks');
+    await _batches('tasks', ids, (id) async {
+      if (await target.tasks.byId(id) != null) {
+        r.skippedExisting++;
+        return;
+      }
+      DayTask? t;
+      try {
+        t = await source.tasks.byId(id);
+      } catch (_) {
+        r.broken.add('task:$id');
+        return;
+      }
+      if (t == null) return;
+      final mine = t.copyWith(revision: 1, assigneeId: _who(t.assigneeId));
+      await target.tasks.upsert(mine);
+      await outbox.record(entity: 'task', entityId: id, kind: OutboxKind.create, payload: taskPayload(mine), baseRevision: 0);
+      r.tasks++;
+    });
+  }
+
+  /// Tệp đính kèm chưa đồng bộ được (cần Storage/Blaze): sao bản ghi cùng đường dẫn tệp cục bộ, KHÔNG xếp thao tác gửi.
+  Future<void> _attachments(LocalMigrationReport r, Set<String> notesHere) async {
+    final all = [for (final n in notesHere) ...await source.attachments.forNote(n)];
+    await _batches('attachments', all, (a) async {
+      if (await target.attachments.byId(a.id) != null) {
+        r.skippedExisting++;
+        return;
+      }
+      await target.attachments.insert(NoteAttachment(id: a.id, noteId: a.noteId, name: a.name, sizeBytes: a.sizeBytes, addedBy: _who(a.addedBy), addedAt: a.addedAt, status: a.status, localPath: a.localPath));
+      r.attachments++;
+    });
+  }
+}
