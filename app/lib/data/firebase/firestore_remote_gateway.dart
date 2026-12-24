@@ -30,7 +30,7 @@ String truncateUtf16(String s, int max) {
 /// Chưa có giao dịch/so sánh-và-đặt: xóa thư mục tăng `revision` của ghi chú bằng đọc-rồi-ghi (an toàn cho một người một máy);
 /// lát 3 thay bằng giao dịch cùng CAS của ghi chú.
 class FirestoreRemoteGateway implements RemoteGateway {
-  FirestoreRemoteGateway({required this.store, required this.uid, this.isSyncExcluded});
+  FirestoreRemoteGateway({required this.store, required this.uid, this.isSyncExcluded, this.workspaceIdOverride});
   final DocStore store;
   final String uid;
 
@@ -38,7 +38,9 @@ class FirestoreRemoteGateway implements RemoteGateway {
   /// (để hàng đợi không kẹt) nhưng KHÔNG BAO GIỜ ghi gì lên máy chủ. Cờ cục bộ do lát cài đặt đồng bộ (lát 8) cung cấp.
   final bool Function(String entity, String id)? isSyncExcluded;
 
-  String get workspaceId => personalWorkspaceId(uid);
+  /// Không gian đồng bộ: mặc định không gian cá nhân `p_<uid>`; không gian chung (R3) truyền mã riêng.
+  final String? workspaceIdOverride;
+  String get workspaceId => workspaceIdOverride ?? personalWorkspaceId(uid);
   String get _base => 'workspaces/$workspaceId';
 
   /// Tạo không gian cá nhân + thành viên chủ sở hữu trong một lần ghi; đã có thì không làm gì. Trả true nếu vừa tạo.
