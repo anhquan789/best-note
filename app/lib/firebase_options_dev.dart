@@ -50,21 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyBGulQXmb4lK_WpOw5zErZVRruoAYqo9Sg',
-    appId: '1:115247716196:android:d8fe0af20c69cd7c698c71',
-    messagingSenderId: '115247716196',
-    projectId: 'teamnotes-dev',
-    storageBucket: 'teamnotes-dev.firebasestorage.app',
+    apiKey: 'AIzaSyByFqpDh6QfxXuGMSsbBm0x2tb3ofR1HVA',
+    appId: '1:86276681446:android:5311af1f11a2f9a1a4d527',
+    messagingSenderId: '86276681446',
+    projectId: 'best-note-cfce7',
+    storageBucket: 'best-note-cfce7.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyCP6EWQgxSjOfF7bN149jAbnrMbaDDIcKo',
-    appId: '1:115247716196:ios:35c8d7484e0088b1698c71',
-    messagingSenderId: '115247716196',
-    projectId: 'teamnotes-dev',
-    storageBucket: 'teamnotes-dev.firebasestorage.app',
-    androidClientId: '115247716196-mhoao2vf0bgbevdrl5vrdc5896iusn10.apps.googleusercontent.com',
-    iosClientId: '115247716196-5fhfgrj8f4hmqlac99c2igef0tonq44s.apps.googleusercontent.com',
+    apiKey: 'AIzaSyC2AqHSJU2CS4T952Id7hkCFM-mB6lUVaM',
+    appId: '1:86276681446:ios:fd7b95352843a70ea4d527',
+    messagingSenderId: '86276681446',
+    projectId: 'best-note-cfce7',
+    storageBucket: 'best-note-cfce7.firebasestorage.app',
+    iosClientId: '86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a.apps.googleusercontent.com',
     iosBundleId: 'com.bestnote.bestNote.dev',
   );
 }
