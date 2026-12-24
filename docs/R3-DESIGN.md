@@ -31,7 +31,7 @@ Nguyên tắc (giữ từ R2):
 ```
 workspaces/{wid}                 # wid = id tự sinh; không bắt đầu bằng "p_"
   name, ownerUid, plan:'free'|'pro'.., kind:'shared', createdAt,
-  memberCount (int, Functions cập nhật), deletionRequestedAt?, deleteAfter?
+  memberCount (int, Functions cập nhật), deletionRequestedAt?, deleteAt?
   members/{uid}   role, joinedAt, invitedBy?, joinedVia?:'link'|'owner'
   invites/{inviteId}   tokenHash, role (viewer|commenter|editor), createdBy, createdAt,
                        expiresAt, maxUses?, uses, revokedAt?, lastUsedAt?
@@ -74,8 +74,8 @@ Mọi hàm: bắt buộc `request.auth`; kiểm vai trò **bằng đọc `member
 | `removeMember` | owner, admin (theo thứ bậc) | xóa `members/{target}`, `memberships`, `memberCount-1` | không xóa owner; không tự xóa mình (dùng `leaveWorkspace`) |
 | `leaveWorkspace` | thành viên | như trên cho chính mình | owner phải chuyển quyền trước |
 | `transferOwnership` | owner | giao dịch: owner cũ → admin, người nhận → owner, `ownerUid` đổi | người nhận phải là thành viên; cần **xác nhận lại đăng nhập gần đây** (`auth_time` ≤ 5 phút) |
-| `scheduleDeleteWorkspace` / `undoDeleteWorkspace` | owner | đặt/xóa `deletionRequestedAt`, `deleteAfter` (hạn hoàn tác 14 ngày); chặn ghi khi đang chờ xóa | nhập đúng tên (như màn hiện có, `nameMismatch`) |
-| `purgeWorkspace` (lịch, hằng ngày) | hệ thống | xóa dữ liệu không gian đã quá hạn (phân lô 500, như `accountDelete.batchSize`) | chỉ khi `deleteAfter` đã qua |
+| `scheduleDeleteWorkspace` / `undoDeleteWorkspace` | owner | đặt/xóa `deletionRequestedAt`, `deleteAt` (hạn hoàn tác 14 ngày); chặn ghi khi đang chờ xóa | nhập đúng tên (như màn hiện có, `nameMismatch`) |
+| `purgeWorkspace` (lịch, hằng ngày) | hệ thống | xóa dữ liệu không gian đã quá hạn (phân lô 500, như `accountDelete.batchSize`) | chỉ khi `deleteAt` đã qua |
 | `reconcileMemberships` (lịch, tùy chọn) | hệ thống | đối chiếu `memberships` ↔ `members` | giai đoạn sau |
 
 Số lượng ~9 hàm gọi theo yêu cầu + 1–2 hàm lịch. Mỗi hàm một tệp, có test đơn vị với giả lập Firestore/Emulator.
