@@ -7,10 +7,16 @@ export const PLAN_LIMITS = {
 export const OWNED_WORKSPACE_LIMIT = PLAN_LIMITS.free.ownedWorkspaces;
 
 /** Giới hạn tần suất theo người (bộ đếm trong `users/{uid}/limits/…`). `checkPerMinute` tính cả lần đoán sai của preview/accept (chống dò token). */
-export const RATE_LIMITS = { createPerHour: 30, checkPerMinute: 30 } as const;
+export const RATE_LIMITS = { createPerHour: 30, checkPerMinute: 30, profileSyncPerHour: 30 } as const;
 
 /** Chuyển quyền chủ đòi đăng nhập gần đây (`auth_time` của token, R3-DESIGN mục 5). */
 export const RECENT_LOGIN_SECONDS = 5 * 60;
 
 /** Hạn hoàn tác sau khi hẹn xóa không gian (R3-DESIGN mục 10 câu 6). */
 export const DELETE_UNDO_DAYS = 14;
+
+/** Độ dài tối đa (UTF-16) của tên hiển thị và đường dẫn ảnh lưu trong `members` (R3-DESIGN mục 10 câu 7). */
+export const PROFILE_LIMITS = { displayName: 80, photoUrl: 2000 } as const;
+
+/** Nhật ký kiểm toán giữ 90 ngày (R3-DESIGN mục 10 câu 8); `batch` là số bản ghi xóa mỗi lô. */
+export const AUDIT_RETENTION = { days: 90, batch: 500 } as const;
