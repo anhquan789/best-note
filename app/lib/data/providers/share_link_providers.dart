@@ -4,7 +4,12 @@ import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_share_link_gateway.dart';
 import '../repositories/share_link_gateway.dart';
+import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../share/share_links.dart';
+import '../workspace/cloud_invites.dart';
+import 'cloud_workspace_providers.dart';
+import 'sync_providers.dart' show docStoreProvider;
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
 import 'share_providers.dart';
 
@@ -15,10 +20,15 @@ final shareLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
 });
 
 /// Cổng của LỜI MỜI cho không gian đang mở.
-final inviteLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) => ref.watch(shareLinkGatewayProvider));
+final inviteLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
+  if (ref.watch(cloudAdminUidProvider) == null) return ref.watch(shareLinkGatewayProvider);
+  final wid = ref.watch(currentWorkspaceIdProvider);
+  if (wid == localWorkspaceId) return null; // không gian cá nhân không mời ai
+  return CloudShareLinkGateway(store: ref.watch(docStoreProvider)!, functions: ref.watch(functionsGatewayProvider)!, wid: wid, now: ref.watch(clockProvider));
+});
 
 /// Mời bằng mã để sao chép (chưa có tên miền cho liên kết).
-final inviteUsesCodeProvider = Provider<bool>((ref) => false);
+final inviteUsesCodeProvider = Provider<bool>((ref) => ref.watch(cloudAdminUidProvider) != null);
 
 /// Cổng gửi ra bảng chia sẻ của hệ điều hành; null thì chỉ có nút Sao chép.
 final sharePortProvider = Provider<SharePort?>((ref) => ref.watch(releaseModeProvider) ? null : FakeSharePort());
@@ -39,13 +49,13 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
 
   @override
   Future<List<LinkRecord>> build() async {
-    final g = ref.watch(shareLinkGatewayProvider);
+    final g = ref.watch(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     return g.list(kind: LinkKind.invite, targetId: _ws);
   }
 
   Future<IssuedLink> create({required WorkspaceRole role, required LinkTtl ttl, int? maxUses, String message = ''}) async {
-    final g = ref.read(shareLinkGatewayProvider);
+    final g = ref.read(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     if (!ref.read(currentRoleProvider).canAdmin) throw const ShareLinkException(ShareLinkError.forbidden);
     if (ref.read(offlineProvider)) throw const ShareLinkException(ShareLinkError.needsNetwork);
@@ -54,6 +64,8 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
     final IssuedLink issued;
     try {
       issued = await g.issue(kind: LinkKind.invite, targetId: _ws, role: role, ttl: ttl.duration, maxUses: maxUses);
+    } on ShareLinkException {
+      rethrow;
     } on ArgumentError {
       throw const ShareLinkException(ShareLinkError.forbidden);
     } catch (_) {
@@ -64,12 +76,14 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
   }
 
   Future<void> revoke(String id) async {
-    final g = ref.read(shareLinkGatewayProvider);
+    final g = ref.read(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     if (!ref.read(currentRoleProvider).canAdmin) throw const ShareLinkException(ShareLinkError.forbidden);
     if (ref.read(offlineProvider)) throw const ShareLinkException(ShareLinkError.needsNetwork);
     try {
       await g.revoke(id);
+    } on ShareLinkException {
+      rethrow;
     } catch (_) {
       throw const ShareLinkException(ShareLinkError.failed);
     }

@@ -20,6 +20,7 @@ import 'core/theme/app_theme.dart';
 import 'l10n/app_localizations.dart';
 import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
+import 'data/errors/redact_route.dart';
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
 import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider;
@@ -58,7 +59,7 @@ Future<void> bootstrap(AppEnv env) async {
     reporter = LocalCrashReporter(
       log: log,
       now: DateTime.now,
-      currentScreen: () => container.read(routerProvider).routerDelegate.currentConfiguration.uri.toString(),
+      currentScreen: () => redactRoute(container.read(routerProvider).routerDelegate.currentConfiguration.uri.toString()),
       onChanged: (l) => prefs.setString(_errorLogKey, l.toJson()),
     );
     installGlobalErrorHandling(reporter);
