@@ -5,7 +5,7 @@
 ```
 app/        Flutter (iOS/Android) — theme từ token prototype, 3 tab đáy
 functions/  Cloud Functions (TypeScript, asia-east1)
-firebase/   firebase.json, firestore/storage rules, indexes, .firebaserc (dev/staging/prod)
+firebase/   firestore/storage rules, indexes (firebase.json và .firebaserc nằm ở gốc repo)
 web/public/ Hosting: trang tải app, liên kết công khai, xóa tài khoản
 docs/       Tài liệu
 design/     Prototype HTML
@@ -20,7 +20,7 @@ cd app && flutter pub get && flutter run
 cd functions && npm install && npm run build
 
 # Emulator (cần: firebase login, đã có project thật hoặc dùng --project demo-bestnote)
-cd firebase && firebase emulators:start --project demo-bestnote
+firebase emulators:start --project demo-bestnote
 
 # Xem prototype
 cd design/prototype && python3 -m http.server 8765

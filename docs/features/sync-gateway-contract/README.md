@@ -19,7 +19,7 @@ Dựng nền để đồng bộ nhiều máy mà **chưa bật gì cho người 
 
 ## Kiểm thử
 - `app/test/data/firebase/` : `doc_store_contract.dart` + `in_memory_doc_store_test.dart`, `firestore_remote_gateway_contract.dart` + `firestore_remote_gateway_test.dart` (bộ nhớ, ánh xạ lỗi, so với cổng giả), `emulator_gateway_test.dart` (cùng hợp đồng trên Emulator).
-- Chạy tay: `cd firebase/rules-tests && npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note "cd ../../app && flutter test --tags emulator"` (18 đạt).
+- Chạy tay: `cd firebase/rules-tests && npx firebase emulators:exec --config ../../firebase.json --only firestore --project demo-best-note "cd ../../app && flutter test --tags emulator"` (18 đạt).
 - Ca biên: tạo lại thư mục đã xóa; id lạ trong thứ tự; xóa gửi lại; ghi chú của thư mục khác không bị đụng; null tường minh trong `where`.
 
 ## Ghi chú / việc còn lại
