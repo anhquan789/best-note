@@ -63,15 +63,16 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.otherPending})
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.includeOtherWorkspaces = false})
       // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
         _eligible = eligible ?? (() => true);
   final SyncEngine engine;
 
-  /// Số thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
-  final Future<int> Function()? otherPending;
+  /// Tính cả thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
+  /// Chỉ MỘT truy vấn cho cả hai số (`countsWithElsewhere`).
+  final bool includeOtherWorkspaces;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
@@ -122,9 +123,9 @@ class SyncCoordinator {
       );
 
   Future<OutboxCounts> _counts() async {
-    final c = await db.outbox.counts();
-    final extra = await otherPending?.call() ?? 0;
-    return extra == 0 ? c : OutboxCounts(pending: c.pending + extra, conflict: c.conflict, rejected: c.rejected);
+    if (!includeOtherWorkspaces) return db.outbox.counts();
+    final c = await db.outbox.countsWithElsewhere();
+    return c.pendingElsewhere == 0 ? c.own : OutboxCounts(pending: c.own.pending + c.pendingElsewhere, conflict: c.own.conflict, rejected: c.own.rejected);
   }
 
   /// Đọc lại số đếm từ hàng đợi và đặt trạng thái nghỉ (ngoại tuyến / chờ xử lý / đã đồng bộ).
