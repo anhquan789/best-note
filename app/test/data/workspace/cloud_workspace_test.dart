@@ -121,7 +121,9 @@ void main() {
         for (final e in WorkspaceAdminError.values) {
           final text = l.wsAdminErrorText(e);
           expect(text, isNotEmpty);
-          expect(text, isNot(anyOf(contains('recentLogin'), contains('pendingDeletion'), contains('failed-precondition'), contains(e.name == 'unavailable' ? 'Functions' : e.name))));
+          expect(text, isNot(anyOf(contains('failed-precondition'), contains('permission-denied'), contains('Functions'))));
+          // Tên mã ghép kiểu camelCase (một từ đơn như "removed" là chữ tiếng Anh bình thường).
+          if (e.name.contains(RegExp('[A-Z]'))) expect(text, isNot(contains(e.name)));
         }
         expect(l.errMsg(ErrCode.workspacePendingDeletion.msg), isNotEmpty);
         if (lang != 'vi') expect(l.errMsg(ErrCode.workspacePendingDeletion.msg), isNot(ErrCode.workspacePendingDeletion.msg));
@@ -258,7 +260,7 @@ void main() {
       expect(c.read(membersRepositoryProvider), isA<CloudMembersRepository>());
       await c.read(workspacesProvider.notifier).switchTo('a');
       expect(c.read(currentRoleProvider), WorkspaceRole.owner);
-      expect((await c.read(membersProvider.future)).length, 3);
+      expect((await c.read(membersProvider.future)).length, 4); // me, người đăng nhập, u2, u3
       await c.read(workspacesProvider.notifier).switchTo('local-ws');
       expect(c.read(currentRoleProvider), WorkspaceRole.owner);
       expect(c.read(membersRepositoryProvider), isNot(isA<CloudMembersRepository>()));
