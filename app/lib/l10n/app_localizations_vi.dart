@@ -7324,11 +7324,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get logoutDoneText =>
-      'Dữ liệu trên máy đã được xóa khỏi thiết bị này.';
+      'Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp.';
 
   @override
   String get logoutCleanText =>
-      'Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.';
+      'Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy.';
 
   @override
   String get logoutDirtyText =>
@@ -7346,7 +7346,8 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get logoutAck => 'Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất';
+  String get logoutAck =>
+      'Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại';
 
   @override
   String get logoutSyncing => 'Đang đồng bộ…';

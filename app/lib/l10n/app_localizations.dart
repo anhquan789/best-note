@@ -13218,13 +13218,13 @@ abstract class AppLocalizations {
   /// No description provided for @logoutDoneText.
   ///
   /// In vi, this message translates to:
-  /// **'Dữ liệu trên máy đã được xóa khỏi thiết bị này.'**
+  /// **'Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp.'**
   String get logoutDoneText;
 
   /// No description provided for @logoutCleanText.
   ///
   /// In vi, this message translates to:
-  /// **'Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.'**
+  /// **'Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy.'**
   String get logoutCleanText;
 
   /// No description provided for @logoutDirtyText.
@@ -13254,7 +13254,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoutAck.
   ///
   /// In vi, this message translates to:
-  /// **'Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất'**
+  /// **'Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại'**
   String get logoutAck;
 
   /// No description provided for @logoutSyncing.

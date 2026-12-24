@@ -7542,11 +7542,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutDoneTitle => 'Signed out';
 
   @override
-  String get logoutDoneText => 'The data on this device has been removed.';
+  String get logoutDoneText =>
+      'Your account\'s data stays on this device; sign in again to keep using it.';
 
   @override
   String get logoutCleanText =>
-      'All changes are synced. The data on this device will be removed.';
+      'All changes are synced. Your account\'s data stays on this device; sign in again to see it.';
 
   @override
   String get logoutDirtyText =>
@@ -7571,7 +7572,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutAck =>
-      'I understand unsent changes will be lost when I sign out';
+      'I understand unsent changes stay on this device and will be sent when I sign in again';
 
   @override
   String get logoutSyncing => 'Syncing…';

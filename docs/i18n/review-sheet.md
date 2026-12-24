@@ -2396,12 +2396,12 @@ Tổng: 3627 chuỗi; pháp lý 53; có tham số/số nhiều 316; còn lại 3
 | `logoutSample2` | logout | (nhóm: logout) | Danh sách việc tuần này | This week's to-do list | 今週のタスクリスト |  |  |
 | `logoutSample3` | logout | (nhóm: logout) | 顧客インタビューまとめ | Customer interview summary | 顧客インタビューまとめ |  | ja giống vi |
 | `logoutDoneTitle` | logout | (nhóm: logout) | Đã đăng xuất | Signed out | サインアウトしました |  |  |
-| `logoutDoneText` | logout | (nhóm: logout) | Dữ liệu trên máy đã được xóa khỏi thiết bị này. | The data on this device has been removed. | この端末のデータを削除しました。 |  |  |
-| `logoutCleanText` | logout | (nhóm: logout) | Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này. | All changes are synced. The data on this device will be removed. | すべての変更が同期済みです。この端末のデータは削除されます。 |  |  |
+| `logoutDoneText` | logout | (nhóm: logout) | Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp. | Your account's data stays on this device; sign in again to keep using it. | アカウントのデータはこの端末に残っています。再度サインインすると続けて使えます。 |  |  |
+| `logoutCleanText` | logout | (nhóm: logout) | Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy. | All changes are synced. Your account's data stays on this device; sign in again to see it. | すべての変更が同期済みです。アカウントのデータはこの端末に残り、再度サインインすると表示されます。 |  |  |
 | `logoutDirtyText` | logout | (nhóm: logout) | Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất. | Some changes haven't been sent to the server. Sync first so nothing is lost. | サーバーに送信されていない変更があります。失われないよう、先に同期してください。 |  |  |
 | `logoutTitle` | logout | (nhóm: logout) | Đăng xuất khỏi thiết bị này? | Sign out of this device? | この端末からサインアウトしますか？ |  |  |
 | `logoutAllSynced` | logout | (nhóm: logout) | Đã đồng bộ hết | Everything is synced | すべて同期済み |  |  |
-| `logoutAck` | logout | (nhóm: logout) | Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất | I understand unsent changes will be lost when I sign out | 未送信の変更はサインアウトすると失われることを理解しました |  |  |
+| `logoutAck` | logout | (nhóm: logout) | Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại | I understand unsent changes stay on this device and will be sent when I sign in again | 未送信の変更はこの端末に残り、再度サインインすると送信されることを理解しました |  |  |
 | `logoutSyncing` | logout | (nhóm: logout) | Đang đồng bộ… | Syncing… | 同期中… |  |  |
 | `logoutSyncAndOut` | logout | (nhóm: logout) | Đồng bộ rồi đăng xuất | Sync, then sign out | 同期してからサインアウト |  |  |
 | `logoutSignOut` | logout | (nhóm: logout) | Đăng xuất | Sign out | サインアウト |  |  |
