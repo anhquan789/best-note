@@ -6,8 +6,9 @@ import '../workspace/functions_gateway.dart';
 /// [FunctionsGateway] thật trên plugin `cloud_functions`, vùng `asia-east1` (lớp mỏng: chuyển kiểu và ánh xạ lỗi).
 /// Hợp đồng được kiểm trên Functions Emulator qua HTTP; lớp này CHƯA được kiểm với Functions đã deploy (chủ dự án deploy).
 class PluginFunctionsGateway implements FunctionsGateway {
-  PluginFunctionsGateway([FirebaseFunctions? functions]) : _functions = functions ?? FirebaseFunctions.instanceFor(region: 'asia-east1');
-  final FirebaseFunctions _functions;
+  PluginFunctionsGateway([this._given]);
+  final FirebaseFunctions? _given;
+  late final FirebaseFunctions _functions = _given ?? FirebaseFunctions.instanceFor(region: 'asia-east1');
 
   @override
   Future<Map<String, Object?>> call(String name, Map<String, Object?> data) async {

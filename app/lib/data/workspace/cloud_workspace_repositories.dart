@@ -68,8 +68,8 @@ class CloudWorkspaceAdminRepository implements WorkspaceAdminRepository, SharedW
     final mine = await local.loadAll();
     try {
       return [...mine, ...await _shared()];
-    } on DocUnavailable {
-      // Ngoại tuyến: vẫn mở được không gian trên máy; không có gì để mở thì nói rõ cần mạng.
+    } catch (_) {
+      // Ngoại tuyến hay máy chủ lỗi: vẫn mở được không gian trên máy; không có gì để mở thì nói rõ cần mạng.
       if (mine.isNotEmpty) return mine;
       throw const WorkspaceAdminException(WorkspaceAdminError.needsNetwork);
     }

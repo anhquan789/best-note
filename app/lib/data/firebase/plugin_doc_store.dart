@@ -6,8 +6,11 @@ import 'doc_store.dart';
 /// [DocStore] thật trên plugin `cloud_firestore` (lớp mỏng: chuyển đổi kiểu và ánh xạ lỗi). Hợp đồng được kiểm bằng bản trong bộ nhớ và Emulator
 /// qua REST (`test/data/firebase/*_contract.dart`); lớp này CHƯA được kiểm trên Firestore thật (cần Rules đã deploy bởi chủ dự án).
 class PluginDocStore implements DocStore {
-  PluginDocStore([fs.FirebaseFirestore? db]) : _db = db ?? fs.FirebaseFirestore.instance;
-  final fs.FirebaseFirestore _db;
+  PluginDocStore([this._given]);
+  final fs.FirebaseFirestore? _given;
+
+  /// Lấy instance khi thật sự dùng: dựng kho (chọn cổng nào ở provider) không được đòi Firebase đã có app.
+  late final fs.FirebaseFirestore _db = _given ?? fs.FirebaseFirestore.instance;
 
   /// Luôn đọc từ máy chủ, không bao giờ từ cache của plugin: khi mất mạng cache trả danh sách thiếu mà không báo lỗi, làm con trỏ kéo về vượt qua
   /// thay đổi chưa tải và làm sai quyết định xóa dữ liệu máy khi mất quyền. Mất mạng thì ném [DocUnavailable]; dữ liệu ngoại tuyến là việc của Drift.
