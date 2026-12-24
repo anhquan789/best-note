@@ -41,6 +41,9 @@ ErrCode memberErrorOf(FunctionsFailure f, {required ErrCode denied, required Err
 /// Số trang tối đa đọc một lần (memberships, members).
 const _listLimit = 200;
 
+/// Số màu chọn được (khớp `eventColors` của token và `WORKSPACE_COLOR_COUNT` ở functions).
+const _colorCount = 8;
+
 /// Màu avatar ổn định theo mã (chỉ số vào `eventColors`, nơi dùng lấy phần dư theo bảng màu).
 int _colorOf(String id) => id.codeUnits.fold(0, (a, b) => a + b);
 
@@ -89,7 +92,8 @@ class CloudWorkspaceAdminRepository implements WorkspaceAdminRepository, SharedW
       if (ws == null || role == null) continue;
       final name = '${ws['name'] ?? ''}';
       final deleteAt = ws['deleteAt'];
-      out.add(WorkspaceSummary(id: m.id, name: name, initial: initialOf(name), colorIndex: _colorOf(m.id), role: role, deletionUndoUntilUtc: deleteAt is DateTime ? deleteAt.toUtc() : null));
+      final color = ws['colorIndex'];
+      out.add(WorkspaceSummary(id: m.id, name: name, initial: initialOf(name), colorIndex: color is int ? color : _colorOf(m.id), role: role, deletionUndoUntilUtc: deleteAt is DateTime ? deleteAt.toUtc() : null));
     }
     return out;
   }
@@ -107,9 +111,9 @@ class CloudWorkspaceAdminRepository implements WorkspaceAdminRepository, SharedW
 
   @override
   Future<void> updateInfo(String id, {required String name, required int colorIndex}) async {
-    // Chưa có Function đổi tên/màu không gian chung.
-    if (id != localWorkspaceId) throw const WorkspaceAdminException(WorkspaceAdminError.unavailable);
-    await local.updateInfo(id, name: name, colorIndex: colorIndex);
+    if (id == localWorkspaceId) return local.updateInfo(id, name: name, colorIndex: colorIndex);
+    // Màu của không gian chưa đặt màu là số suy từ mã: đưa về trong bảng màu trước khi gửi.
+    await _call('updateWorkspaceInfo', {'workspaceId': id, 'name': name, 'colorIndex': colorIndex % _colorCount});
   }
 
   @override
@@ -185,7 +189,10 @@ class CloudMembersRepository implements MembersRepository {
   }
 
   @override
-  Future<void> setDisplayName(String id, String name) => local.setDisplayName(id, name);
+  Future<void> setDisplayName(String id, String name) async {
+    await local.load(); // kho trên máy tạo hàng "tôi" lúc tải; đang ở không gian chung thì có thể chưa tải lần nào
+    await local.setDisplayName(id, name);
+  }
 
   @override
   Future<void> remove(String id) => _call('removeMember', {'workspaceId': wid, 'targetUid': id}, denied: ErrCode.noPermRemoveMember, fallback: ErrCode.memberRemoveFailed);

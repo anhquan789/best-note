@@ -7,7 +7,10 @@ import 'firebase_auth_gateway.dart';
 /// Quyền riêng tư: không lưu mật khẩu, không ghi email vào nhật ký hay đo lường, và mọi lỗi ra ngoài chỉ mang mã ([AuthException.message] luôn rỗng).
 class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, AccountAuth, ProfileNamePublisher {
   @override
-  Future<void> publishDisplayName(String name) => throw UnimplementedError();
+  Future<void> publishDisplayName(String name) => _run(() async {
+        await gateway.updateDisplayName(name);
+        return gateway.currentUser!;
+      });
 
   FirebaseAuthRepository(this.gateway) {
     _user = _map(gateway.currentUser);

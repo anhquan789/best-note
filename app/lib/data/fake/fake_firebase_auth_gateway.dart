@@ -114,5 +114,11 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   }
 
   @override
-  Future<void> updateDisplayName(String name) async => throw UnimplementedError();
+  Future<void> updateDisplayName(String name) async {
+    calls.add('updateDisplayName');
+    _maybeFail();
+    final u = _user;
+    if (u == null) throw const AuthGatewayException('no-current-user');
+    _user = AuthGatewayUser(id: u.id, email: u.email, displayName: name);
+  }
 }
