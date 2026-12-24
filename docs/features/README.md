@@ -17,6 +17,7 @@ Tổng: 199 thư mục chức năng.
 | [analytics-gate](analytics-gate/README.md) | Q92: cổng đo lường `AnalyticsSink` | WP-15 | `SCR-PRIV-CONSENT` |
 | [app-icon](app-icon/README.md) | Icon ứng dụng BestMemo |  |  |
 | [app-lock](app-lock/README.md) | Khóa ứng dụng |  |  |
+| [app-workspace-id-schema](app-workspace-id-schema/README.md) | Lược đồ DB: cột `workspace_id` (Drift v15), chỉ nội bộ |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
 | [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
@@ -202,7 +203,6 @@ Tổng: 199 thư mục chức năng.
 | [wire-tasks-by-assignee](wire-tasks-by-assignee/README.md) | Q79: lọc việc từ cuộc họp theo người được giao | WP-10 | `SCR-MEET-TODO` |
 | [wire-unread-badges](wire-unread-badges/README.md) | Q76: huy hiệu số chưa đọc trên chuông và nút chuyển không gian | WP-11/WP-13 | `SCR-NOTIF-LIST`, `SCR-WS-SWITCHER` |
 | [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
-| [workspace-id-schema](workspace-id-schema/README.md) | Lược đồ DB: cột `workspace_id` (Drift v15), chỉ nội bộ |  |  |
 | [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |
 | [ws-settings-header-card](ws-settings-header-card/README.md) | Cài đặt không gian: thẻ đầu trang gộp avatar, tên, số thành viên, vai trò, ô tên và bảng màu | WP-19 | `SCR-WS-SETTINGS` |
 | [ws-settings-rows-wired](ws-settings-rows-wired/README.md) | Cài đặt không gian: nối hai hàng "Liên kết mời" và "Xuất dữ liệu" | WP-19 | `SCR-WS-SETTINGS` |
