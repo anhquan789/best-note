@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3694 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3314; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3316; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -402,7 +402,7 @@ Tổng: 3694 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 
-## Còn lại (3314)
+## Còn lại (3316)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1163,6 +1163,8 @@ Tổng: 3694 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `linkShareInviteHeadline` | link | (nhóm: link) | Mời đồng đội vào bằng một liên kết | Invite teammates with a single link | リンク1つでチームメイトを招待 |  |  |
 | `linkShareRoleLabel` | link | (nhóm: link) | Vai trò khi vào | Role on joining | 参加時のロール |  |  |
 | `linkShareRoleNoAdmin` | link | (nhóm: link) | Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp. | Admin is only granted via an email invite or a role change — not through a link, because links can be forwarded. | 管理者はメール招待またはロール変更でのみ付与されます — リンクは転送される可能性があるため、リンクでは付与されません。 |  |  |
+| `linkShareRoleNoAdminCode` | link | (nhóm: link) | Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời. | Make someone an admin by changing their role after they join, not with an invite code. | 管理者は、参加後にロールを変更して任命します。招待コードでは任命できません。 |  |  |
+| `linkShareMessageNoNameCode` | link | (nhóm: link) | Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết. | Keep the workspace name out of the note, so a wrong recipient learns nothing. | 宛先を間違えても分からないよう、メッセージにワークスペース名を入れないでください。 |  |  |
 | `linkShareTtlLabel` | link | (nhóm: link) | Hạn dùng | Expires after | 有効期限 |  |  |
 | `linkShareTtlDay` | link | (nhóm: link) | 24 giờ | 24 hours | 24時間 |  |  |
 | `linkShareTtlWeek` | link | (nhóm: link) | 7 ngày | 7 days | 7日間 |  |  |
@@ -2658,7 +2660,7 @@ Tổng: 3694 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `authProfileUndo` | auth | (nhóm: auth) | Hoàn tác | Undo | 元に戻す |  |  |
 | `authProfileSave` | auth | (nhóm: auth) | Lưu | Save | 保存 |  |  |
 | `authProfileSaved` | auth | (nhóm: auth) | Đã lưu hồ sơ | Profile saved | プロフィールを保存しました |  |  |
-| `authProfileNotShared` | auth | (nhóm: auth) | Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng | Saved on this device, but your name in shared workspaces wasn’t updated. Try saving again when online | この端末には保存しましたが、共有ワークスペースの名前は更新できませんでした。オンラインのときにもう一度保存してください |  |  |
+| `authProfileNotShared` | auth | (nhóm: auth) | Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng | Saved on this device. Your account name will update when you’re back online | この端末に保存しました。オンラインになるとアカウントの名前が自動で更新されます |  |  |
 | `authProfileNameEmpty` | auth | (nhóm: auth) | Vui lòng nhập tên hiển thị | Please enter a display name | 表示名を入力してください |  |  |
 | `authProfileNameTooLong` | auth | (nhóm: auth) | Tên quá dài (tối đa 40 ký tự) | Name is too long (40 characters max) | 名前が長すぎます（最大40文字） |  |  |
 | `authExpiredDeletedTitle` | auth | (nhóm: auth) | Tài khoản không còn tồn tại | This account no longer exists | アカウントは存在しません |  |  |
