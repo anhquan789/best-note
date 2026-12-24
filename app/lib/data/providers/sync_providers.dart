@@ -275,6 +275,12 @@ final rejectedOpIdsProvider = FutureProvider<List<String>>((ref) async {
   return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.rejected)) o.opId];
 });
 
+/// Số thao tác bị từ chối ở các không gian khác không gian đang mở.
+final sharedRejectedCountProvider = FutureProvider<int>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(appDatabaseProvider).outbox.countRejectedElsewhere();
+});
+
 /// Các hành động của màn "Thay đổi bị từ chối"; thay được trong test. Sau mỗi hành động số đếm đồng bộ được làm mới.
 class RejectedActions {
   const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy});

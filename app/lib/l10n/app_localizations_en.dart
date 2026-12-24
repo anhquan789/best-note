@@ -9007,6 +9007,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncRejectedRowSub => 'Usually because edit access was lost';
 
   @override
+  String authDelSharedBlocked(String names) {
+    return 'You still own: $names. Transfer ownership or delete these workspaces before deleting your account.';
+  }
+
+  @override
+  String authDelSharedPending(String names) {
+    return 'Waiting to be deleted: $names. Once your account is deleted, nobody can undo this.';
+  }
+
+  @override
+  String get syncRejectedSharedSub =>
+      'Includes shared workspace changes, still kept on this device';
+
+  @override
   String get syncOnDeviceSection => 'On this device';
 
   @override

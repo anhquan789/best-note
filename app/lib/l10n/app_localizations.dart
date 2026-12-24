@@ -15765,6 +15765,24 @@ abstract class AppLocalizations {
   /// **'Thường do hết quyền sửa'**
   String get syncRejectedRowSub;
 
+  /// No description provided for @authDelSharedBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản.'**
+  String authDelSharedBlocked(String names);
+
+  /// No description provided for @authDelSharedPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa.'**
+  String authDelSharedPending(String names);
+
+  /// No description provided for @syncRejectedSharedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có thay đổi ở không gian chung, vẫn giữ trên máy này'**
+  String get syncRejectedSharedSub;
+
   /// No description provided for @syncOnDeviceSection.
   ///
   /// In vi, this message translates to:

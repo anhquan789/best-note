@@ -131,6 +131,15 @@ class OutboxDao {
         remote: const Value(null),
       ));
 
+  /// Số thao tác bị từ chối ở các không gian KHÁC không gian của DB này (không gian chung đồng bộ nền, cùng tệp).
+  Future<int> countRejectedElsewhere() async {
+    final n = _t.opId.count();
+    final q = _db.selectOnly(_t)
+      ..addColumns([n])
+      ..where(_t.workspaceId.equals(_db.workspaceId).not() & _t.status.equals(OutboxStatus.rejected.index));
+    return (await q.getSingle()).read(n) ?? 0;
+  }
+
   Future<List<OutboxOp>> byStatus(OutboxStatus status) async => [
         for (final r in await (_db.select(_t)
               ..where((r) => _ws(r) & r.status.equals(status.index))

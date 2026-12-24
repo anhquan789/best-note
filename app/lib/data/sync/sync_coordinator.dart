@@ -49,6 +49,12 @@ class SyncStatus {
 
   /// Thao tác chờ gửi (kể cả đang chờ thử lại), xung đột cần gộp, và bị từ chối.
   final int pending, conflicts, rejected;
+
+  /// Bản sao với số bị từ chối [n] (để hiện gộp cả không gian chung). Còn thay đổi bị từ chối thì không còn là "đã đồng bộ",
+  /// giống cách bộ điều phối xử thay đổi bị từ chối của không gian đang mở.
+  SyncStatus withRejected(int n) => SyncStatus(
+      mode: mode == SyncMode.synced && n > 0 ? SyncMode.pending : mode,
+      pending: pending, conflicts: conflicts, rejected: n, lastSyncedAt: lastSyncedAt, errorCode: errorCode, errorDetail: errorDetail);
   final DateTime? lastSyncedAt;
 }
 

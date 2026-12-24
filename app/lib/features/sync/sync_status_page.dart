@@ -31,6 +31,8 @@ class SyncStatusPage extends ConsumerWidget {
     final status = ref.watch(syncStatusProvider);
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
     final now = ref.watch(clockProvider)();
+    // Chỉ đọc khi đã có trạng thái: chưa đăng nhập/đang tải thì không mở DB vì con số này.
+    final shared = status.hasValue ? ref.watch(sharedRejectedCountProvider).asData?.value ?? 0 : 0;
     final tz = ref.watch(viewerTzProvider);
 
     final Widget body = status.when(
@@ -43,7 +45,8 @@ class SyncStatusPage extends ConsumerWidget {
         actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
       ),
       data: (s) => _Content(
-        status: s,
+        status: s.withRejected(s.rejected + shared),
+        ownRejected: s.rejected,
         queue: queue,
         now: now,
         tz: tz,
@@ -91,7 +94,8 @@ class SyncStatusPage extends ConsumerWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected, required this.block, required this.onEnable, required this.firebaseReady, required this.firebaseInitError});
+  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected, required this.block, required this.onEnable, required this.firebaseReady, required this.firebaseInitError, required this.ownRejected});
+  final int ownRejected;
 
   /// Vì sao chưa đồng bộ (khi `status.mode == disabled`) và hành động "Bật đồng bộ".
   final SyncBlock block;
@@ -164,7 +168,7 @@ class _Content extends StatelessWidget {
       SyncGroup(children: [
         SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: context.l10n.syncUnsyncedQueueRow, subtitle: context.l10n.syncKeptSafeSub, trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
         SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: context.l10n.syncConflictsRow, subtitle: context.l10n.syncConflictsRowSub, trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
-        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: context.l10n.syncRejectedTitle, subtitle: context.l10n.syncRejectedRowSub, trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
+        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: context.l10n.syncRejectedTitle, subtitle: status.rejected > ownRejected ? context.l10n.syncRejectedSharedSub : context.l10n.syncRejectedRowSub, trailing: SyncCount(status.rejected, NoteTone.danger), onTap: ownRejected > 0 ? onOpenRejected : null),
       ]),
       SyncSectionHeader(context.l10n.syncOnDeviceSection),
       SyncGroup(children: [

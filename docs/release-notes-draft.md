@@ -158,6 +158,7 @@
 - Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
 - Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
 - Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện). _(nguồn: docs/features/app-multi-workspace-sync)_
+- Xóa tài khoản không để lại hồ sơ trong không gian chung; thay đổi bị máy chủ từ chối ở không gian chung không bị giấu. _(nguồn: docs/features/app-workspace-account-cleanup)_
 - Người đã đăng nhập thật tạo được không gian chung, thấy các không gian mình thuộc và quản trị thành viên qua Cloud Functions. _(nguồn: docs/features/app-workspace-real-admin)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
 - Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
