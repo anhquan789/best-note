@@ -1,5 +1,7 @@
 # Kiểm đồng bộ trên Firebase thật (`best-note-cfce7`)
 
+> **CHƯA chạy được checklist này.** App (`app/lib/firebase_options_dev.dart`, `firebase_options_staging.dart`) vẫn nối project cũ, còn Rules/Functions deploy lên `best-note-cfce7`. Chạy lúc này là kiểm nhầm project. Chỉ bắt đầu sau khi PR đổi hai tệp đó đã merge; PR đó xóa khung cảnh báo này.
+
 > Dành cho chủ dự án, không cần rành kỹ thuật. Làm lần lượt từ phần 0. Mỗi ca ở phần 2 có ô **Đạt / Không đạt**: điền `[x]` vào một ô. Gặp lỗi thì xem phần 3 rồi dùng mẫu ở phần 4 để báo.
 > Tài liệu này chỉ hướng dẫn kiểm; **không** dán email, mật khẩu, mã tài khoản (uid) hay khóa nào vào đây hay vào báo lỗi (kho công khai).
 
