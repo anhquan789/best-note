@@ -1,6 +1,7 @@
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { OWNED_WORKSPACE_LIMIT } from './limits';
+import { profileFromToken } from './profile';
 import { membershipRef, ownedLimitRef, wsRef, writeAudit } from './workspace_common';
 
 /**
@@ -27,7 +28,7 @@ export const createWorkspace = onCall(async (request) => {
     }
     txn.set(limRef, { owned: owned + 1, updatedAt: FieldValue.serverTimestamp() }, { merge: true });
     txn.set(ref, { name, ownerUid: uid, plan: 'free', kind: 'shared', memberCount: 1, createdAt: FieldValue.serverTimestamp() });
-    txn.set(ref.collection('members').doc(uid), { role: 'owner', joinedAt: FieldValue.serverTimestamp() });
+    txn.set(ref.collection('members').doc(uid), { role: 'owner', joinedAt: FieldValue.serverTimestamp(), ...profileFromToken(request.auth?.token) });
     txn.set(membershipRef(db, uid, ref.id), { wid: ref.id, role: 'owner', joinedAt: FieldValue.serverTimestamp() });
     writeAudit(txn, db, ref.id, { action: 'workspace.create', actor: uid });
   });
