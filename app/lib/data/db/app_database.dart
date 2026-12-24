@@ -31,14 +31,6 @@ export 'daos/templates_dao.dart';
 
 part 'app_database.g.dart';
 
-/// DB cục bộ của app (offline-first): nguồn dữ liệu cho repository thật ở A2 và hàng đợi gửi ở A3.
-/// Phiên bản lược đồ và file schema từng phiên bản nằm ở `drift_schemas/` (xem README ở đó).
-///  - v1: ghi chú (+khối, thẻ), thư mục, thẻ, mẫu, sự kiện, việc, thành viên.
-///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
-///  - v3: bảng `outbox` (hàng đợi gửi, A3).
-@DriftDatabase(
-  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows],
-)
 /// Mã [id] của [entity] đã thuộc về một KHÔNG GIAN KHÁC trong cùng DB (khóa chính là `id` toàn DB, mã từ máy chủ do thành viên khác ghi).
 /// Là `Exception` để lượt kéo bỏ qua đúng tài liệu đó (con trỏ vẫn đi tiếp); không bao giờ chuyển hay ghi đè bản ghi của không gian kia.
 class WorkspaceIdCollision implements Exception {
@@ -48,6 +40,14 @@ class WorkspaceIdCollision implements Exception {
   String toString() => 'WorkspaceIdCollision: $entity $id belongs to another workspace';
 }
 
+/// DB cục bộ của app (offline-first): nguồn dữ liệu cho repository thật ở A2 và hàng đợi gửi ở A3.
+/// Phiên bản lược đồ và file schema từng phiên bản nằm ở `drift_schemas/` (xem README ở đó).
+///  - v1: ghi chú (+khối, thẻ), thư mục, thẻ, mẫu, sự kiện, việc, thành viên.
+///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
+///  - v3: bảng `outbox` (hàng đợi gửi, A3).
+@DriftDatabase(
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows],
+)
 class AppDatabase extends _$AppDatabase {
   /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
   /// (`p_local` khi chưa đăng nhập); khi nâng cấp từ v14, mọi hàng cũ được gán giá trị này.

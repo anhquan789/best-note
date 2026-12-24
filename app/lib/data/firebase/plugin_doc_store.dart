@@ -9,6 +9,10 @@ class PluginDocStore implements DocStore {
   PluginDocStore([fs.FirebaseFirestore? db]) : _db = db ?? fs.FirebaseFirestore.instance;
   final fs.FirebaseFirestore _db;
 
+  /// Luôn đọc từ máy chủ, không bao giờ từ cache của plugin: khi mất mạng cache trả danh sách thiếu mà không báo lỗi, làm con trỏ kéo về vượt qua
+  /// thay đổi chưa tải và làm sai quyết định xóa dữ liệu máy khi mất quyền. Mất mạng thì ném [DocUnavailable]; dữ liệu ngoại tuyến là việc của Drift.
+  static const _server = fs.GetOptions(source: fs.Source.server);
+
   static Object? _out(Object? v) {
     if (v is fs.Timestamp) return v.toDate().toUtc();
     if (v is List) return [for (final e in v) _out(e)];
@@ -47,26 +51,26 @@ class PluginDocStore implements DocStore {
 
   @override
   Future<Map<String, Object?>?> get(String path) => _guard('get', path, () async {
-        final d = await _db.doc(path).get();
+        final d = await _db.doc(path).get(_server);
         return d.exists ? _map(d.data()!) : null;
       });
 
   @override
   Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) => _guard('where', collectionPath, () async {
         final q = isEqualTo == null ? _db.collection(collectionPath).where(field, isNull: true) : _db.collection(collectionPath).where(field, isEqualTo: _in(isEqualTo));
-        return [for (final d in (await q.get()).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
+        return [for (final d in (await q.get(_server)).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
   @override
   Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) => _guard('pageByUpdated', collectionPath, () async {
         var q = _db.collection(collectionPath).orderBy('updatedAt').orderBy(fs.FieldPath.documentId);
         if (after != null) q = q.startAfter([fs.Timestamp.fromDate(after.updatedAt.toUtc()), after.docId]);
-        return [for (final d in (await q.limit(limit).get()).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
+        return [for (final d in (await q.limit(limit).get(_server)).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
   @override
   Future<List<DocSnap>> list(String collectionPath, {required int limit}) => _guard('list', collectionPath, () async {
-        final q = await _db.collection(collectionPath).limit(limit).get();
+        final q = await _db.collection(collectionPath).limit(limit).get(_server);
         return [for (final d in q.docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
