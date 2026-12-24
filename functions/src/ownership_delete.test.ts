@@ -26,7 +26,8 @@ const loggedIn = (secondsAgo: number) => ({ auth_time: Math.floor(Date.now() / 1
 
 const transfer = (uid: string | undefined, data: object, claims: Record<string, unknown> = loggedIn(10)) =>
   callAs(transferOwnership, uid, data as never, claims);
-const schedule = (uid: string | undefined, data: object) => callAs(scheduleDeleteWorkspace, uid, data as never);
+const schedule = (uid: string | undefined, data: object) =>
+  callAs(scheduleDeleteWorkspace, uid, { confirmName: 'Nhóm thử', ...data } as never);
 const undo = (uid: string | undefined, data: object) => callAs(undoDeleteWorkspace, uid, data as never);
 
 async function setOwned(uid: string, owned: number): Promise<void> {
@@ -219,6 +220,13 @@ describe('F4 trên Emulator', { skip }, () => {
       assert.equal((await auditOf(W)).length, 0);
     });
 
+    test('thiếu confirmName → failed-precondition nameMismatch, không hẹn xóa', async () => {
+      await seed(W, TEAM);
+      assert.equal(await message(callAs(scheduleDeleteWorkspace, 'o', { workspaceId: W } as never)), 'nameMismatch');
+      assert.equal((await workspaceDoc(W))?.deleteAt, undefined);
+      assert.equal((await auditOf(W)).length, 0);
+    });
+
     test('confirmName sai → failed-precondition nameMismatch; đúng thì được', async () => {
       await seed(W, TEAM);
       assert.equal(await message(schedule('o', { workspaceId: W, confirmName: 'khác' })), 'nameMismatch');
@@ -318,6 +326,21 @@ describe('F4 trên Emulator', { skip }, () => {
       await getFirestore().collection('workspaces').doc(W).update({ purgeStartedAt: Timestamp.now() });
       assert.equal(await purgeExpiredWorkspaces(getFirestore()), 1);
       assert.deepEqual(await leftovers(W), []);
+      assert.equal(await ownedCountOf('o'), 1);
+    });
+
+    test('xóa memberships thất bại thì giữ nguyên members để lượt sau làm lại', async () => {
+      await seed(W, TEAM, 2);
+      await setDeleteAt(W, Date.now() - 1000);
+      const db = getFirestore();
+      const broken = Object.create(db) as typeof db;
+      broken.bulkWriter = () => ({ delete: () => Promise.reject(new Error('giả lỗi xóa')), close: async () => {} }) as never;
+
+      assert.equal(await purgeExpiredWorkspaces(broken), 0);
+      assert.deepEqual(await membersOf(W), TEAM);
+
+      assert.equal(await purgeExpiredWorkspaces(db), 1);
+      assert.deepEqual(await membershipsOf('v'), {});
       assert.equal(await ownedCountOf('o'), 1);
     });
 
