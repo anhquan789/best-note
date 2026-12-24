@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
 import '../db/app_database.dart';
+import '../db/outbox_op.dart' show OutboxCounts;
 import '../firebase/doc_store.dart' show DocPermissionDenied;
 import 'sync_engine.dart';
 import 'sync_policy.dart';
@@ -62,12 +63,15 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1)})
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.otherPending})
       // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
         _eligible = eligible ?? (() => true);
   final SyncEngine engine;
+
+  /// Số thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
+  final Future<int> Function()? otherPending;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
@@ -117,17 +121,31 @@ class SyncCoordinator {
         lastSyncedAt: lastSyncedAt ?? _status.lastSyncedAt,
       );
 
+  Future<OutboxCounts> _counts() async {
+    final c = await db.outbox.counts();
+    final extra = await otherPending?.call() ?? 0;
+    return extra == 0 ? c : OutboxCounts(pending: c.pending + extra, conflict: c.conflict, rejected: c.rejected);
+  }
+
   /// Đọc lại số đếm từ hàng đợi và đặt trạng thái nghỉ (ngoại tuyến / chờ xử lý / đã đồng bộ).
   Future<void> refresh() async {
-    final c = await db.outbox.counts();
+    final OutboxCounts c;
+    try {
+      c = await _counts();
+    } catch (_) {
+      if (_disposed) return; // DB đã đóng cùng lúc bộ điều phối bị hủy: bỏ qua lượt đọc dở
+      rethrow;
+    }
     if (_disposed) return;
     final mode = !_eligible() ? SyncMode.disabled : (!_online ? SyncMode.offline : (c.total > 0 ? SyncMode.pending : SyncMode.synced));
     _set(_with(mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
   }
 
   /// Gọi sau mỗi lần ghi cục bộ (đã xếp thao tác vào outbox).
-  void onLocalWrite() {
+  /// [shared]: ghi ở không gian chung (không nằm trong hàng đợi của [db]); lượt kế tiếp phải kéo/đẩy qua hub ngay, không chờ `pullEvery`.
+  void onLocalWrite({bool shared = false}) {
     if (_disposed) return;
+    if (shared) _forcePull = true;
     if (!_eligible()) {
       unawaited(refresh()); // chưa đủ điều kiện: thao tác nằm lại hàng đợi, không gọi máy chủ
       return;
@@ -232,7 +250,7 @@ class SyncCoordinator {
     do {
       if (failed) break;
       _again = false;
-      final c = await db.outbox.counts();
+      final c = await _counts();
       _set(_with(SyncMode.syncing, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
       try {
         report = await engine.syncOnce();
@@ -258,7 +276,7 @@ class SyncCoordinator {
     } while (_again && _online && !_disposed && !failed);
     if (_disposed) return report;
     if (_online) onFinished?.call(!failed);
-    final c = await db.outbox.counts();
+    final c = await _counts();
     final mode = !_eligible()
         ? SyncMode.disabled
         : !_online

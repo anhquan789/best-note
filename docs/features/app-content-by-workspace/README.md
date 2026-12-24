@@ -17,5 +17,13 @@ Màn không đổi (ảnh danh sách ghi chú để đối chiếu): ![](screens
 ## Kiểm thử
 `test/data/providers/content_by_workspace_test.dart` (chọn DB theo không gian, ghi chú không lẫn, outbox đúng nơi, trình soạn đổi không gian), `test/reminders/reminders_all_workspaces_test.dart`.
 
+## Những nơi vẫn theo DB gốc (sửa theo review)
+- Chuyển dữ liệu `local` (và hoàn tác) dùng `baseOutboxRecorderProvider`: dù đang mở w1, thao tác nằm ở outbox cá nhân, không lọt sang nhóm.
+- Hồ sơ/tên hiển thị (`ownMembersRepositoryProvider`) ghi vào DB gốc.
+- Bộ máy đồng bộ gốc tự gộp xung đột bằng `baseConflictResolverProvider`/`baseFieldConflictResolverProvider`; các màn vẫn theo không gian đang mở.
+- Ghi ở không gian chung gọi `onLocalWrite(shared: true)`: lượt kế tiếp chạy pull (hub đẩy không gian đó) ngay, không chờ `pullEvery`; trạng thái đồng bộ cộng cả thao tác chờ của không gian khác nên không báo "đã đồng bộ" khi còn chờ.
+- Đếm "bị từ chối ở không gian khác" tính từ DB gốc.
+
 ## Chưa làm (các PR sau của Q189)
+Chạm thông báo nhắc của không gian không đang mở (cần chuyển không gian trước hoặc báo rõ); `_otherWorkspaceItems` đang nuốt lỗi đọc và trả rỗng (nên bỏ qua lượt nhắc đó);
 Bị đuổi khỏi không gian đang mở thì về cá nhân có thông báo; trung tâm đồng bộ mở chi tiết thao tác bị từ chối của không gian chung; Emulator hai người dùng cùng thấy một ghi chú. Chưa kiểm trên Simulator với tài khoản thật.

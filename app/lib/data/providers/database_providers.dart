@@ -85,10 +85,18 @@ class LocalWriteTick extends Notifier<int> {
 final localWriteTickProvider = NotifierProvider<LocalWriteTick, int>(LocalWriteTick.new);
 
 /// Xếp thao tác ghi vào outbox (cùng giao dịch với bản ghi) cho các repository Drift ở release; mã thao tác là UUID máy khách.
-final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>(
-  (ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid, // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
-      onRecorded: () => Zone.root.run(() {
-        ref.read(localWriteTickProvider.notifier).bump();
-        ref.read(syncCoordinatorProvider).onLocalWrite();
-      })),
-);
+/// Ghi vào outbox của KHÔNG GIAN ĐANG MỞ; ghi ở không gian chung thì báo bộ điều phối đẩy ngay qua hub (Q189).
+final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return _recorderFor(ref, db, shared: db.workspaceId != ref.watch(baseDatabaseProvider).workspaceId);
+});
+
+/// Như [outboxRecorderProvider] nhưng LUÔN ghi vào DB gốc (không gian cá nhân): chuyển dữ liệu `local`, hồ sơ tài khoản (Q189).
+final Provider<OutboxRecorder> baseOutboxRecorderProvider = Provider<OutboxRecorder>((ref) => _recorderFor(ref, ref.watch(baseDatabaseProvider), shared: false));
+
+OutboxRecorder _recorderFor(Ref ref, AppDatabase db, {required bool shared}) => OutboxRecorder(db, now: () => DateTime.now().toUtc(), newOpId: newUuid,
+    // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
+    onRecorded: () => Zone.root.run(() {
+      ref.read(localWriteTickProvider.notifier).bump();
+      ref.read(syncCoordinatorProvider).onLocalWrite(shared: shared);
+    }));
