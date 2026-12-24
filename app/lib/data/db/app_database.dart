@@ -39,6 +39,15 @@ part 'app_database.g.dart';
 @DriftDatabase(
   tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows],
 )
+/// Mã [id] của [entity] đã thuộc về một KHÔNG GIAN KHÁC trong cùng DB (khóa chính là `id` toàn DB, mã từ máy chủ do thành viên khác ghi).
+/// Là `Exception` để lượt kéo bỏ qua đúng tài liệu đó (con trỏ vẫn đi tiếp); không bao giờ chuyển hay ghi đè bản ghi của không gian kia.
+class WorkspaceIdCollision implements Exception {
+  const WorkspaceIdCollision(this.entity, this.id);
+  final String entity, id;
+  @override
+  String toString() => 'WorkspaceIdCollision: $entity $id belongs to another workspace';
+}
+
 class AppDatabase extends _$AppDatabase {
   /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
   /// (`p_local` khi chưa đăng nhập); khi nâng cấp từ v14, mọi hàng cũ được gán giá trị này.
