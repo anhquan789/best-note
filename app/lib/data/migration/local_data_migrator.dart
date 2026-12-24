@@ -3,6 +3,7 @@ import 'package:drift/drift.dart' show Variable;
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
+import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
@@ -47,6 +48,9 @@ class LocalMigrationReport {
   /// Đã chạy hết mọi chặng (không bị ngắt).
   bool complete = false;
 
+  /// Dừng giữa chừng vì hạn mức/hàng đợi gửi đầy (xem `pauseWhen`); chạy lại sẽ tiếp, không nhân đôi.
+  bool paused = false;
+
   bool get isEmpty => folders + tags + templates + notes + events + tasks + eventNotes + attachments + trashedNotes + lockedNoteIds.length + skippedExisting + broken.length == 0;
 }
 
@@ -55,6 +59,15 @@ class LocalMigrationReport {
 /// Ghi qua DAO + [OutboxRecorder] của DB tài khoản đúng như repository làm, nên bản ghi vào Drift VÀ hàng đợi gửi (đồng bộ tắt thì chờ trong outbox).
 /// Giữ nguyên mã (chạy lại không nhân đôi, liên kết không phải ánh xạ lại); bản đã có ở tài khoản không bị ghi đè; DB `local` KHÔNG bị sửa/xóa.
 /// Ghi chú khóa được sao sang tài khoản nhưng KHÔNG vào outbox (chỉ ở máy này); ghi chú trong thùng rác ở lại `local`.
+/// Kết quả hoàn tác: [removed] bản ghi đã gỡ, [keptEdited] bản ghi giữ lại vì người dùng đã sửa sau khi đưa (hoặc còn được dùng).
+class LocalMigrationUndoReport {
+  int removed = 0, keptEdited = 0;
+}
+
+class _Paused implements Exception {
+  const _Paused();
+}
+
 class LocalDataMigrator {
   LocalDataMigrator({
     required this.source,
@@ -65,6 +78,7 @@ class LocalDataMigrator {
     required this.store,
     this.batchSize = 50,
     this.onBatch,
+    this.pauseWhen,
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now;
 
@@ -75,8 +89,15 @@ class LocalDataMigrator {
   final LocalMigrationStore store;
   final int batchSize;
   final LocalMigrationHook? onBatch;
+
+  /// Hỏi TRƯỚC mỗi lô: true = dừng (hàng đợi gửi đầy / máy chủ báo hết hạn mức). Lượt đưa ghi `paused` rồi trả về, lần sau tiếp.
+  final Future<bool> Function()? pauseWhen;
   final DateTime Function() _now;
   LocalMigrationHook? _onProgress;
+  var _ledger = <String>[];
+
+  /// Hoàn tác được trong số ngày này kể từ lúc đưa xong (chốt MIGRATION-DESIGN §7.5).
+  static const undoDays = 7;
 
   static const _localAuthor = 'local';
   String _who(String s) => s == _localAuthor ? uid : s;
@@ -100,7 +121,7 @@ class LocalDataMigrator {
     final mark = await store.read();
     if (mark == null) return true;
     if (mark.uidHash != hashUid(uid)) return false;
-    if (mark.state == LocalMigrationState.inProgress) return true; // lượt dở (bị ngắt): hỏi để tiếp tục
+    if (mark.state == LocalMigrationState.inProgress || mark.state == LocalMigrationState.paused) return true; // lượt dở (bị ngắt/dừng vì hạn mức): hỏi để tiếp tục
     return count > mark.sourceCount || newest > mark.sourceNewestMs;
   }
 
@@ -123,31 +144,168 @@ class LocalDataMigrator {
     final r = LocalMigrationReport();
     final (count, newest) = await _stamp();
     final h = hashUid(uid);
+    final before = await store.read();
+    final resuming = before != null && before.uidHash == h && (before.state == LocalMigrationState.inProgress || before.state == LocalMigrationState.paused);
+    _ledger = resuming ? [...await store.readLedger()] : <String>[];
+    await store.writeLedger(_ledger);
     await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.inProgress, sourceCount: count, sourceNewestMs: newest, doneAtMs: null));
 
-    await _folders(r);
-    await _tags(r);
-    await _templates(r);
-    final migratedNotes = await _notes(r);
-    await _events(r);
-    await _eventNotes(r, migratedNotes);
-    await _tasks(r);
-    await _attachments(r, {...migratedNotes, ...r.lockedNoteIds});
+    try {
+      await _folders(r);
+      await _tags(r);
+      await _templates(r);
+      final migratedNotes = await _notes(r);
+      await _events(r);
+      await _eventNotes(r, migratedNotes);
+      await _tasks(r);
+      await _attachments(r, {...migratedNotes, ...r.lockedNoteIds});
+    } on _Paused {
+      r.paused = true;
+      await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.paused, sourceCount: count, sourceNewestMs: newest, doneAtMs: null));
+      return r;
+    }
 
     r.complete = true;
     await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.done, sourceCount: count, sourceNewestMs: newest, doneAtMs: _now().toUtc().millisecondsSinceEpoch));
     return r;
   }
 
+  void _made(String entity, String id) {
+    final k = '$entity:$id';
+    if (!_ledger.contains(k)) _ledger.add(k);
+  }
+
+  /// Còn hoàn tác được không: lượt đưa của CHÍNH tài khoản này đã xong, chưa quá [undoDays] ngày, và sổ còn bản ghi.
+  Future<bool> canUndo() async {
+    final mark = await store.read();
+    if (mark == null || mark.uidHash != hashUid(uid) || mark.state != LocalMigrationState.done || mark.doneAtMs == null) return false;
+    final age = _now().toUtc().millisecondsSinceEpoch - mark.doneAtMs!;
+    if (age >= const Duration(days: undoDays).inMilliseconds) return false;
+    return (await store.readLedger()).isNotEmpty;
+  }
+
+  /// Hoàn tác: gỡ khỏi tài khoản các bản ghi do lượt đưa tạo mà người dùng CHƯA sửa (revision còn 1; thư mục/thẻ/mẫu còn nguyên tên, không còn ghi chú nào ngoài
+  /// lượt này dùng). Bản đã gửi lên máy chủ thì xếp lệnh xóa; chưa gửi thì hủy thao tác tạo. DB `local` không bị đụng. Xong thì ghi dấu "đã xử lý" (không hỏi lại ngay).
+  Future<LocalMigrationUndoReport> undo() async {
+    final r = LocalMigrationUndoReport();
+    if (!await canUndo()) return r;
+    final ids = <String, List<String>>{};
+    for (final e in await store.readLedger()) {
+      final k = e.indexOf(':');
+      if (k > 0) (ids[e.substring(0, k)] ??= []).add(e.substring(k + 1));
+    }
+    final removedNotes = <String>{};
+    await target.transaction(() async {
+      for (final id in ids['task'] ?? const <String>[]) {
+        final t = await target.tasks.byId(id);
+        if (t == null) continue;
+        if (t.revision != 1) {
+          r.keptEdited++;
+          continue;
+        }
+        await target.tasks.delete(id);
+        await _forget('task', id, 1);
+        r.removed++;
+      }
+      for (final id in ids['event'] ?? const <String>[]) {
+        final e = await target.events.byId(id);
+        if (e == null) continue;
+        if (e.revision != 1) {
+          r.keptEdited++;
+          continue;
+        }
+        await _dropLinks(await target.eventNotes.forEvent(id));
+        await target.events.delete(id);
+        await _forget('event', id, 1);
+        r.removed++;
+      }
+      for (final id in ids['note'] ?? const <String>[]) {
+        final n = await target.notes.byId(id);
+        if (n == null) continue;
+        if (n.doc.revision != 1) {
+          r.keptEdited++;
+          continue;
+        }
+        await _dropLinks(await target.eventNotes.forNote(id));
+        await target.attachments.deleteForNote(id);
+        await target.notes.purge(id);
+        await _forget('note', id, 1, send: !isLocked(id));
+        removedNotes.add(id);
+        r.removed++;
+      }
+      final left = await target.notes.listActive();
+      for (final id in ids['folder'] ?? const <String>[]) {
+        final mine = (await target.folders.all()).where((f) => f.id == id).firstOrNull;
+        if (mine == null) continue;
+        final orig = (await source.folders.all()).where((f) => f.id == id).firstOrNull;
+        final unchanged = orig != null && orig.name == mine.name && orig.colorIndex == mine.colorIndex;
+        if (!unchanged || left.any((n) => n.doc.folderId == id)) {
+          r.keptEdited++;
+          continue;
+        }
+        await target.folders.delete(id);
+        await _forget('folder', id, -1);
+        r.removed++;
+      }
+      for (final id in ids['tag'] ?? const <String>[]) {
+        final mine = (await target.tags.all()).where((t) => t.id == id).firstOrNull;
+        if (mine == null) continue;
+        final orig = (await source.tags.all()).where((t) => t.id == id).firstOrNull;
+        final unchanged = orig != null && orig.name == mine.name && orig.colorIndex == mine.colorIndex;
+        if (!unchanged || left.any((n) => n.tagIds.contains(id))) {
+          r.keptEdited++;
+          continue;
+        }
+        await target.tags.delete(id);
+        await _forget('tag', id, -1);
+        r.removed++;
+      }
+      for (final id in ids['template'] ?? const <String>[]) {
+        final mine = await target.templates.byId(id);
+        if (mine == null) continue;
+        final orig = await source.templates.byId(id);
+        if (orig == null || orig.name != mine.name || orig.description != mine.description || orig.blocks.length != mine.blocks.length) {
+          r.keptEdited++;
+          continue;
+        }
+        await target.templates.delete(id);
+        await _forget('template', id, -1);
+        r.removed++;
+      }
+    });
+    final (count, newest) = await _stamp();
+    await store.writeLedger(const []);
+    await store.write(LocalMigrationMark(uidHash: hashUid(uid), state: LocalMigrationState.declined, sourceCount: count, sourceNewestMs: newest, doneAtMs: _now().toUtc().millisecondsSinceEpoch));
+    return r;
+  }
+
+  Future<void> _dropLinks(List<EventNoteLink> links) async {
+    for (final l in links) {
+      await target.eventNotes.deleteLink(l.eventId, l.occurrenceStartUtc);
+      await _forget('event_note', eventNoteKey(l), -1);
+    }
+  }
+
+  /// Bản chưa gửi (còn thao tác tạo chờ) thì hủy thao tác; đã gửi thì xếp lệnh xóa. [send] false: bản chỉ ở máy này (ghi chú khóa), không có gì để xóa ở máy chủ.
+  Future<void> _forget(String entity, String id, int baseRevision, {bool send = true}) async {
+    if (await target.outbox.hasUnsentCreate(entity, id)) {
+      await target.outbox.removeForEntity(entity, id);
+    } else if (send) {
+      await outbox.record(entity: entity, entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: baseRevision);
+    }
+  }
+
   /// Chia [items] thành lô; mỗi lô một giao dịch trên DB tài khoản, rồi báo tiến độ.
   Future<void> _batches<T>(String stage, List<T> items, Future<void> Function(T item) each) async {
     for (var i = 0; i < items.length; i += batchSize) {
+      if (await pauseWhen?.call() ?? false) throw const _Paused();
       final chunk = items.skip(i).take(batchSize).toList();
       await target.transaction(() async {
         for (final it in chunk) {
           await each(it);
         }
       });
+      await store.writeLedger(_ledger);
       final p = LocalMigrationProgress(stage, i + chunk.length, items.length);
       await onBatch?.call(p);
       await _onProgress?.call(p);
@@ -174,6 +332,7 @@ class LocalDataMigrator {
       }
       await target.folders.insert(f);
       await outbox.record(entity: 'folder', entityId: f.id, kind: OutboxKind.create, payload: folderPayload(f), baseRevision: -1);
+      _made('folder', f.id);
       r.folders++;
     });
   }
@@ -195,6 +354,7 @@ class LocalDataMigrator {
       }
       await target.tags.insert(t);
       await outbox.record(entity: 'tag', entityId: t.id, kind: OutboxKind.create, payload: tagPayload(t), baseRevision: -1);
+      _made('tag', t.id);
       r.tags++;
     });
   }
@@ -216,6 +376,7 @@ class LocalDataMigrator {
       final mine = NoteTemplate(id: t.id, name: t.name, description: t.description, icon: t.icon, colorIndex: t.colorIndex, blocks: t.blocks, custom: t.custom, createdBy: _who(t.createdBy));
       await target.templates.insert(mine);
       await outbox.record(entity: 'template', entityId: mine.id, kind: OutboxKind.create, payload: templatePayload(mine), baseRevision: -1);
+      _made('template', mine.id);
       r.templates++;
     });
   }
@@ -262,6 +423,7 @@ class LocalDataMigrator {
         await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': rec.colorIndex, 'icon': rec.icon}, baseRevision: 1);
       }
       present.add(id);
+      _made('note', id);
       r.notes++;
     });
     await _lockedCopies(r, lockedIds, folderIds, tagIds);
@@ -290,6 +452,7 @@ class LocalDataMigrator {
       }
       final doc = rec.doc.copyWith(revision: 1, folderId: folderIds.contains(rec.doc.folderId) ? rec.doc.folderId : '');
       await target.notes.insert(NoteRecord(doc: doc, updatedAt: rec.updatedAt, pinned: rec.pinned, colorIndex: rec.colorIndex, icon: rec.icon, authorId: _who(rec.authorId), tagIds: [for (final t in rec.tagIds) if (tagIds.contains(t)) t]));
+      _made('note', id);
     });
   }
 
@@ -311,6 +474,7 @@ class LocalDataMigrator {
       final mine = e.copyWith(revision: 1, attendees: [for (final a in e.attendees) _who(a)]);
       await target.events.upsert(mine);
       await outbox.record(entity: 'event', entityId: id, kind: OutboxKind.create, payload: eventPayload(mine), baseRevision: 0);
+      _made('event', id);
       r.events++;
     });
   }
@@ -348,6 +512,7 @@ class LocalDataMigrator {
       final mine = t.copyWith(revision: 1, assigneeId: _who(t.assigneeId));
       await target.tasks.upsert(mine);
       await outbox.record(entity: 'task', entityId: id, kind: OutboxKind.create, payload: taskPayload(mine), baseRevision: 0);
+      _made('task', id);
       r.tasks++;
     });
   }
