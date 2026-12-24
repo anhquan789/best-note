@@ -47,3 +47,12 @@ Hướng dẫn từng bước nâng Blaze, đặt cảnh báo ngân sách và de
 - Triển khai rules lên `teamnotes-dev`: `firebase deploy --only firestore:rules --project teamnotes-dev` (chưa chạy; rules, kể cả phần không gian cá nhân `p_<uid>`, hiện **chưa** được triển khai; đồng bộ thật chỉ chạy được sau khi chủ dự án chạy lệnh này).
 - Nâng Blaze (cần cho Cloud Functions), tạo project prod, đổi nhà cung cấp đăng nhập, hạn chế khóa API.
 - Không bao giờ commit `google-services.json`, `GoogleService-Info.plist`, khóa service account hay mật khẩu (kho công khai); `tool/tests/firebase_config_test.py` kiểm điều này.
+
+## Rules R3 (lát R1, Q178): cần chủ dự án deploy lại Rules
+
+Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ đọc, không ai ghi), `users/{uid}/limits` (đóng hoàn toàn), `workspaces/{wid}/invites` và `workspaces/{wid}/audit` (owner/admin đọc, không ai ghi). `p_<uid>` không đổi. Lệnh (chạy từ thư mục `firebase/` của repo, KHÔNG chạy từ thư mục home):
+
+```bash
+cd "/Users/quanpham/Git resource/best-note/firebase"
+firebase deploy --only firestore:rules --project teamnotes-dev
+```
