@@ -60,6 +60,7 @@ void main() {
     await tester.pumpWidget(UncontrolledProviderScope(
       container: c,
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         theme: buildTheme(Brightness.light),
         darkTheme: buildTheme(Brightness.dark),
         themeMode: dark ? ThemeMode.dark : ThemeMode.light,
@@ -93,6 +94,7 @@ void main() {
     await store.commit([DocWrite.set('users/$uid/memberships/n', {'wid': 'n', 'role': 'owner'}), DocWrite.set('workspaces/n', {'name': 'Đội mới'})]);
     await openCreate(tester);
     await tester.enterText(find.byKey(const Key('create-name')), 'Đội mới');
+    await tester.pump();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/cloud_create_light.png'));
     await tester.tap(find.byKey(const Key('create-submit')));
     await tester.pumpAndSettle();
