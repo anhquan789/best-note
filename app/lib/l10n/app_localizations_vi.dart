@@ -12182,4 +12182,68 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dailyEditorLabel => 'Nội dung ghi chú hằng ngày';
+
+  @override
+  String get localMigTitle => 'Đưa dữ liệu trên máy này vào tài khoản?';
+
+  @override
+  String get localMigText =>
+      'Đây là dữ liệu bạn tạo khi chưa đăng nhập. Đưa vào tài khoản để dùng ở mọi thiết bị.';
+
+  @override
+  String localMigCounts(int notes, int tasks, int events) {
+    return '$notes ghi chú · $tasks việc · $events sự kiện';
+  }
+
+  @override
+  String get localMigKeepNote =>
+      'Dù chọn gì, dữ liệu trên máy này không bị xóa. Ghi chú đã khóa vẫn chỉ ở máy này, không đồng bộ.';
+
+  @override
+  String get localMigDo => 'Đưa vào tài khoản';
+
+  @override
+  String get localMigLater => 'Để sau';
+
+  @override
+  String get localMigNever => 'Không đưa';
+
+  @override
+  String get localMigRunning => 'Đang đưa dữ liệu vào…';
+
+  @override
+  String localMigProgress(int done, int total) {
+    return '$done/$total';
+  }
+
+  @override
+  String get localMigDoneTitle => 'Đã đưa xong';
+
+  @override
+  String localMigDoneText(int notes, int tasks, int events) {
+    return 'Đã đưa $notes ghi chú, $tasks việc, $events sự kiện vào tài khoản.';
+  }
+
+  @override
+  String localMigLockedNote(int n) {
+    return '$n ghi chú khóa vẫn chỉ ở máy này, không đồng bộ.';
+  }
+
+  @override
+  String localMigBroken(int n) {
+    return '$n mục không đọc được nên đã bỏ qua.';
+  }
+
+  @override
+  String get localMigFailTitle => 'Chưa đưa xong';
+
+  @override
+  String get localMigFailText =>
+      'Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau.';
+
+  @override
+  String get localMigRetry => 'Thử lại';
+
+  @override
+  String get localMigClose => 'Đóng';
 }

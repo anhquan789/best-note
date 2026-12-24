@@ -50,7 +50,7 @@ Hướng dẫn từng bước nâng Blaze, đặt cảnh báo ngân sách và de
 
 ## Rules R3 (lát R1, Q178): cần chủ dự án deploy lại Rules
 
-Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ đọc, không ai ghi), `users/{uid}/limits` (đóng hoàn toàn), `workspaces/{wid}/invites` và `workspaces/{wid}/audit` (owner/admin đọc, không ai ghi). `p_<uid>` không đổi. Lệnh (chạy từ thư mục `firebase/` của repo, KHÔNG chạy từ thư mục home):
+Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ đọc, không ai ghi), `users/{uid}/limits` (đóng hoàn toàn), `workspaces/{wid}/invites` và `workspaces/{wid}/audit` (owner/admin đọc, không ai ghi). `p_<uid>` không đổi. Lệnh (chạy từ thư mục gốc của repo, nơi có `firebase.json`):
 
 ```bash
 cd "<thư mục gốc repo đã clone>"   # nơi có firebase.json (không phải thư mục firebase/)

@@ -3712,5 +3712,22 @@
   "dailySaved": "保存済み",
   "dailySavedOffline": "端末に保存済み · 未同期",
   "dailySaveFailed": "保存できませんでした。後でもう一度お試しください",
-  "dailyEditorLabel": "デイリーノートの本文"
+  "dailyEditorLabel": "デイリーノートの本文",
+  "localMigTitle": "この端末のデータをアカウントに移しますか？",
+  "localMigText": "ログイン前に作成したデータです。アカウントに移すと、すべての端末で使えます。",
+  "localMigCounts": "メモ{notes}件 · タスク{tasks}件 · 予定{events}件",
+  "localMigKeepNote": "どちらを選んでも、この端末のデータは削除されません。ロックしたメモはこの端末にだけ残り、同期されません。",
+  "localMigDo": "アカウントに移す",
+  "localMigLater": "あとで",
+  "localMigNever": "移さない",
+  "localMigRunning": "データを移しています…",
+  "localMigProgress": "{done}/{total}",
+  "localMigDoneTitle": "移行が完了しました",
+  "localMigDoneText": "メモ{notes}件、タスク{tasks}件、予定{events}件をアカウントに移しました。",
+  "localMigLockedNote": "ロックしたメモ{n}件はこの端末にだけ残り、同期されません。",
+  "localMigBroken": "読み取れない項目が{n}件あり、スキップしました。",
+  "localMigFailTitle": "移行が完了していません",
+  "localMigFailText": "移せた分はそのまま残ります。今すぐ再試行するか、次回アプリを開いたときにもう一度確認します。",
+  "localMigRetry": "再試行",
+  "localMigClose": "閉じる"
 }

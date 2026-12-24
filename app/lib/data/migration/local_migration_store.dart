@@ -6,7 +6,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Băm uid để ghi dấu "đã xử lý cho tài khoản nào" mà không lưu uid thô trong tệp cài đặt (MIGRATION-DESIGN R1).
 String hashUid(String uid) => sha256.convert(utf8.encode('best-note-local-migration|$uid')).toString();
 
-enum LocalMigrationState { inProgress, done }
+/// [declined]: người dùng chọn "Không đưa" (DB `local` vẫn nguyên; chỉ hỏi lại khi có bản ghi mới).
+enum LocalMigrationState { inProgress, done, declined }
 
 /// Dấu xử lý của DB `local` (một dấu duy nhất cho cả máy): đã đưa cho tài khoản nào, đang dở hay xong, và "dáng" của `local` lúc đó
 /// (số bản ghi + mốc sửa mới nhất) để biết sau này có bản ghi MỚI hay không.

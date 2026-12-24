@@ -23,10 +23,16 @@ class LocalMigrationProgress {
 /// Gọi sau mỗi lô đã cam kết; ném lỗi ở đây = ngắt lượt (test giả lập tắt app).
 typedef LocalMigrationHook = Future<void> Function(LocalMigrationProgress progress);
 
+/// Số liệu để hỏi người dùng trước khi đưa: ghi chú (kể cả khóa, không tính thùng rác), việc, sự kiện.
+class LocalMigrationPreview {
+  const LocalMigrationPreview(this.notes, this.tasks, this.events);
+  final int notes, tasks, events;
+}
+
 class LocalMigrationReport {
   int folders = 0, tags = 0, templates = 0, notes = 0, events = 0, tasks = 0, eventNotes = 0, attachments = 0;
 
-  /// Ghi chú đang khóa: ở lại DB `local`, không sang tài khoản.
+  /// Ghi chú đang khóa: được SAO sang DB tài khoản dạng "chỉ ở máy này" (không vào outbox, không đồng bộ; không tính trong [notes]).
   final lockedNoteIds = <String>[];
 
   /// Ghi chú trong thùng rác: không sang (vẫn ở DB `local`).
@@ -48,7 +54,7 @@ class LocalMigrationReport {
 ///
 /// Ghi qua DAO + [OutboxRecorder] của DB tài khoản đúng như repository làm, nên bản ghi vào Drift VÀ hàng đợi gửi (đồng bộ tắt thì chờ trong outbox).
 /// Giữ nguyên mã (chạy lại không nhân đôi, liên kết không phải ánh xạ lại); bản đã có ở tài khoản không bị ghi đè; DB `local` KHÔNG bị sửa/xóa.
-/// Chưa có giao diện (lát M2). Ghi chú khóa và ghi chú trong thùng rác ở lại `local`.
+/// Ghi chú khóa được sao sang tài khoản nhưng KHÔNG vào outbox (chỉ ở máy này); ghi chú trong thùng rác ở lại `local`.
 class LocalDataMigrator {
   LocalDataMigrator({
     required this.source,
@@ -70,6 +76,7 @@ class LocalDataMigrator {
   final int batchSize;
   final LocalMigrationHook? onBatch;
   final DateTime Function() _now;
+  LocalMigrationHook? _onProgress;
 
   static const _localAuthor = 'local';
   String _who(String s) => s == _localAuthor ? uid : s;
@@ -93,10 +100,26 @@ class LocalDataMigrator {
     final mark = await store.read();
     if (mark == null) return true;
     if (mark.uidHash != hashUid(uid)) return false;
+    if (mark.state == LocalMigrationState.inProgress) return true; // lượt dở (bị ngắt): hỏi để tiếp tục
     return count > mark.sourceCount || newest > mark.sourceNewestMs;
   }
 
-  Future<LocalMigrationReport> run() async {
+  /// Số liệu hiện có trong `local` để hiện ở hộp hỏi.
+  Future<LocalMigrationPreview> preview() async {
+    Future<int> n(String table, [String where = '']) async =>
+        (await source.customSelect('SELECT COUNT(*) AS c FROM $table WHERE workspace_id = ? $where', variables: [Variable<String>(source.workspaceId)]).getSingle()).read<int>('c');
+    return LocalMigrationPreview(await n('notes', 'AND deleted_at IS NULL'), await n('tasks'), await n('events'));
+  }
+
+  /// "Không đưa": ghi dấu đã xử lý cho tài khoản này (không hỏi lại tới khi `local` có bản ghi mới). Không đụng DB `local`.
+  Future<void> decline() async {
+    final (count, newest) = await _stamp();
+    await store.write(LocalMigrationMark(uidHash: hashUid(uid), state: LocalMigrationState.declined, sourceCount: count, sourceNewestMs: newest, doneAtMs: _now().toUtc().millisecondsSinceEpoch));
+  }
+
+  /// [onProgress] nhận cùng tiến độ với `onBatch` của hàm dựng (dùng cho giao diện); ném lỗi ở đây cũng ngắt lượt.
+  Future<LocalMigrationReport> run({LocalMigrationHook? onProgress}) async {
+    _onProgress = onProgress;
     final r = LocalMigrationReport();
     final (count, newest) = await _stamp();
     final h = hashUid(uid);
@@ -109,7 +132,7 @@ class LocalDataMigrator {
     await _events(r);
     await _eventNotes(r, migratedNotes);
     await _tasks(r);
-    await _attachments(r, migratedNotes);
+    await _attachments(r, {...migratedNotes, ...r.lockedNoteIds});
 
     r.complete = true;
     await store.write(LocalMigrationMark(uidHash: h, state: LocalMigrationState.done, sourceCount: count, sourceNewestMs: newest, doneAtMs: _now().toUtc().millisecondsSinceEpoch));
@@ -125,7 +148,9 @@ class LocalDataMigrator {
           await each(it);
         }
       });
-      await onBatch?.call(LocalMigrationProgress(stage, i + chunk.length, items.length));
+      final p = LocalMigrationProgress(stage, i + chunk.length, items.length);
+      await onBatch?.call(p);
+      await _onProgress?.call(p);
     }
   }
 
@@ -201,12 +226,12 @@ class LocalDataMigrator {
     final trashed = {
       for (final row in await source.customSelect('SELECT id FROM notes WHERE workspace_id = ? AND deleted_at IS NOT NULL', variables: [Variable<String>(source.workspaceId)]).get()) row.read<String>('id'),
     };
-    final work = <String>[];
+    final work = <String>[], lockedIds = <String>[];
     for (final id in ids) {
       if (trashed.contains(id)) {
         r.trashedNotes++;
       } else if (isLocked(id)) {
-        r.lockedNoteIds.add(id);
+        lockedIds.add(id);
       } else {
         work.add(id);
       }
@@ -239,7 +264,33 @@ class LocalDataMigrator {
       present.add(id);
       r.notes++;
     });
+    await _lockedCopies(r, lockedIds, folderIds, tagIds);
     return present;
+  }
+
+  /// Ghi chú khóa: sao nguyên bản sang DB tài khoản để dùng được ở tài khoản, KHÔNG xếp thao tác outbox (không rời máy; `syncExcludedProvider` cũng chặn theo mã).
+  Future<void> _lockedCopies(LocalMigrationReport r, List<String> ids, Set<String> folderIds, Set<String> tagIds) async {
+    await _batches('notes', ids, (id) async {
+      r.lockedNoteIds.add(id);
+      if (await target.notes.byId(id) != null) {
+        r.skippedExisting++;
+        return;
+      }
+      NoteRecord? rec;
+      try {
+        rec = await source.notes.byId(id);
+      } catch (_) {
+        r.lockedNoteIds.remove(id);
+        r.broken.add('note:$id');
+        return;
+      }
+      if (rec == null) {
+        r.lockedNoteIds.remove(id);
+        return;
+      }
+      final doc = rec.doc.copyWith(revision: 1, folderId: folderIds.contains(rec.doc.folderId) ? rec.doc.folderId : '');
+      await target.notes.insert(NoteRecord(doc: doc, updatedAt: rec.updatedAt, pinned: rec.pinned, colorIndex: rec.colorIndex, icon: rec.icon, authorId: _who(rec.authorId), tagIds: [for (final t in rec.tagIds) if (tagIds.contains(t)) t]));
+    });
   }
 
   Future<void> _events(LocalMigrationReport r) async {

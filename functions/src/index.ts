@@ -13,3 +13,7 @@ export { createInvite } from './createInvite';
 export { previewInvite } from './previewInvite';
 export { acceptInvite } from './acceptInvite';
 export { revokeInvite } from './revokeInvite';
+export { transferOwnership } from './transferOwnership';
+export { scheduleDeleteWorkspace } from './scheduleDeleteWorkspace';
+export { undoDeleteWorkspace } from './undoDeleteWorkspace';
+export { purgeWorkspace } from './purgeWorkspace';

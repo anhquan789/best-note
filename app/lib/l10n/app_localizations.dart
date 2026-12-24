@@ -21871,6 +21871,108 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Nội dung ghi chú hằng ngày'**
   String get dailyEditorLabel;
+
+  /// No description provided for @localMigTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa dữ liệu trên máy này vào tài khoản?'**
+  String get localMigTitle;
+
+  /// No description provided for @localMigText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây là dữ liệu bạn tạo khi chưa đăng nhập. Đưa vào tài khoản để dùng ở mọi thiết bị.'**
+  String get localMigText;
+
+  /// No description provided for @localMigCounts.
+  ///
+  /// In vi, this message translates to:
+  /// **'{notes} ghi chú · {tasks} việc · {events} sự kiện'**
+  String localMigCounts(int notes, int tasks, int events);
+
+  /// No description provided for @localMigKeepNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dù chọn gì, dữ liệu trên máy này không bị xóa. Ghi chú đã khóa vẫn chỉ ở máy này, không đồng bộ.'**
+  String get localMigKeepNote;
+
+  /// No description provided for @localMigDo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa vào tài khoản'**
+  String get localMigDo;
+
+  /// No description provided for @localMigLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get localMigLater;
+
+  /// No description provided for @localMigNever.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đưa'**
+  String get localMigNever;
+
+  /// No description provided for @localMigRunning.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đưa dữ liệu vào…'**
+  String get localMigRunning;
+
+  /// No description provided for @localMigProgress.
+  ///
+  /// In vi, this message translates to:
+  /// **'{done}/{total}'**
+  String localMigProgress(int done, int total);
+
+  /// No description provided for @localMigDoneTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đưa xong'**
+  String get localMigDoneTitle;
+
+  /// No description provided for @localMigDoneText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đưa {notes} ghi chú, {tasks} việc, {events} sự kiện vào tài khoản.'**
+  String localMigDoneText(int notes, int tasks, int events);
+
+  /// No description provided for @localMigLockedNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ.'**
+  String localMigLockedNote(int n);
+
+  /// No description provided for @localMigBroken.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} mục không đọc được nên đã bỏ qua.'**
+  String localMigBroken(int n);
+
+  /// No description provided for @localMigFailTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đưa xong'**
+  String get localMigFailTitle;
+
+  /// No description provided for @localMigFailText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau.'**
+  String get localMigFailText;
+
+  /// No description provided for @localMigRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get localMigRetry;
+
+  /// No description provided for @localMigClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get localMigClose;
 }
 
 class _AppLocalizationsDelegate
