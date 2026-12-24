@@ -88,7 +88,7 @@ Số lượng ~9 hàm gọi theo yêu cầu + 1–2 hàm lịch. Mỗi hàm mộ
 ### 6.2 Đề xuất đổi (nhỏ, kèm test Node và cập nhật `permissions.json`)
 1. **`invites`: `read` cho `canAdmin`** (admin/owner xem danh sách; tài liệu chỉ có băm, không có token) thay vì chặn hết, để màn "Liên kết đang dùng" đọc trực tiếp (tiết kiệm lần gọi Function); **ghi vẫn `false`**. Cập nhật ô `invites` trong `permissions.json` (`get/list: canAdmin`).
 2. **`users/{uid}/memberships/{wid}`: `read` cho chính chủ, ghi `false`.**
-3. **Chặn ghi khi đang chờ xóa**: thêm `!resource.data...deletionRequestedAt` vào ghi dữ liệu của không gian chung (hoặc Function đặt cờ và Rules đọc qua `get`; cân nhắc chi phí `get` thêm mỗi lần ghi: khuyến nghị **không** làm trong Rules, để Function `purge` xử lý và chấp nhận cửa sổ ghi trong thời gian hoàn tác).
+3. **Chặn ghi khi đang chờ xóa** (Q182, Tech Lead quyết 24/12/2026, thay khuyến nghị cũ là không làm trong Rules): Rules từ chối mọi thao tác ghi dữ liệu con khi không gian chung có `deleteAt`; đọc giữ nguyên. Lý do: dữ liệu ghi trong thời gian chờ sẽ bị `purgeWorkspace` xóa, người dùng mất mà không biết. Chi phí: thêm **một** lượt đọc tài liệu cho mỗi lần ghi vào không gian chung; `p_<uid>` không tốn thêm. Muốn bỏ thì gỡ `notPendingDelete` khỏi `firestore.rules`. Storage làm cùng lát đính kèm.
 4. **`members` `read`**: giữ cho mọi thành viên (cần để hiện tên và vai). Không thêm trường nhạy cảm vào `members` (email, số điện thoại). Hồ sơ hiển thị (`users/{uid}`) chỉ đọc được bởi chính chủ nên **tên hiển thị/ảnh của thành viên** cần đặt vào `members/{uid}` do Functions ghi khi tham gia/đổi tên (`displayName`, `photoUrl`; **không email**). Cần chủ dự án duyệt trường này (mục 10, câu 7).
 5. `p_<uid>` **không đổi**.
 
