@@ -57,7 +57,14 @@ service cloud.firestore {
     function eventNoteShape(d) {
       return d.keys().hasOnly(['eventId', 'occurrenceUtc', 'noteId', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('noteId', '') is string;
     }
-    function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
+    // Đang chờ xóa (Q182, R3-DESIGN mục 5): không gian chung có `deleteAt` (Functions đặt) thì chỉ còn đọc. Đường ghi của không gian cá nhân
+    // của chính mình thoát sớm nên không tốn thêm lượt đọc; ghi vào không gian chung tốn thêm MỘT tài liệu (exists + get cùng tài liệu tính một lần).
+    function notPendingDelete(wid) {
+      return wid == personalWid(request.auth.uid)
+        || !(exists(/databases/$(database)/documents/workspaces/$(wid))
+          && 'deleteAt' in get(/databases/$(database)/documents/workspaces/$(wid)).data);
+    }
+    function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor'] && notPendingDelete(wid); }
     function canAdmin(wid) { return isMember(wid) && role(wid) in ['owner', 'admin']; }
     // Xóa tài khoản ở máy khách (Q163, SYNC-DESIGN §5; Spark không có Functions): chỉ không gian cá nhân CỦA CHÍNH MÌNH và chỉ khi hồ sơ đã đặt cờ xóa.
     function accountDeleting(wid) {
@@ -193,7 +200,7 @@ service cloud.firestore {
       match /notes/{nid}/{sub}/{doc} {
         allow read: if isMember(wid) && sub in ['updates', 'snapshots', 'comments'];
         allow create: if canWrite(wid) && sub == 'updates';
-        allow create, update: if isMember(wid) && role(wid) != 'viewer' && sub == 'comments';
+        allow create, update: if isMember(wid) && role(wid) != 'viewer' && sub == 'comments' && notPendingDelete(wid);
         allow write: if false;
       }
     }

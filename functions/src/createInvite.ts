@@ -3,7 +3,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { INVITE_ROLES, inviteRef, isActive, newToken, takeRate, type InviteData } from './invite_common';
 import { PLAN_LIMITS, RATE_LIMITS } from './limits';
 import { requireString } from './roles';
-import { assertShared, roleOf, wsRef, writeAudit } from './workspace_common';
+import { assertNotPendingDelete, assertShared, roleOf, wsRef, writeAudit } from './workspace_common';
 
 const DAY = 86_400_000;
 
@@ -32,10 +32,12 @@ export const createInvite = onCall(async (request) => {
   const { token, hash, id } = newToken(wid);
   const expiresAt = Timestamp.fromMillis(Date.now() + days * DAY);
   await db.runTransaction(async (txn) => {
-    if (!(await txn.get(wsRef(db, wid))).exists) throw new HttpsError('not-found', 'Không có không gian này');
+    const ws = await txn.get(wsRef(db, wid));
+    if (!ws.exists) throw new HttpsError('not-found', 'Không có không gian này');
     const callerRole = await roleOf(txn, db, wid, caller);
     if (callerRole !== 'owner' && callerRole !== 'admin') throw new HttpsError('permission-denied', 'Chỉ chủ sở hữu hoặc quản trị viên được mời');
     if (roleIn === 'admin' && callerRole !== 'owner') throw new HttpsError('permission-denied', 'Chỉ chủ sở hữu được mời quản trị viên');
+    assertNotPendingDelete(ws);
     const all = await txn.get(wsRef(db, wid).collection('invites'));
     const now = Date.now();
     const active = all.docs.filter((d) => isActive(d.data() as InviteData, now)).length;
