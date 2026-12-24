@@ -8,6 +8,8 @@ import '../../../core/widgets/app_icon.dart';
 import '../../../data/firebase/doc_store.dart' show DocPermissionDenied;
 import '../../../data/providers/account_deletion_providers.dart';
 import '../../../data/providers/auth_providers.dart' show authRepositoryProvider;
+import '../../../data/repositories/workspace_admin_repository.dart';
+import '../../../l10n/admin_l10n.dart';
 import '../../../data/repositories/auth_repository.dart';
 import '../widgets/auth_widgets.dart';
 import '../widgets/email_auth_form.dart' show authErrorMessage;
@@ -40,6 +42,7 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
   bool _busy = false;
   AuthErrorCode? _authError;
   bool? _cloudNetworkError; // true: mất mạng giữa chừng; false: máy chủ từ chối (Rules)
+  WorkspaceAdminError? _sharedError; // không rời được không gian chung (chưa xóa gì)
 
   @override
   void initState() {
@@ -89,11 +92,23 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
       _busy = true;
       _cloudNetworkError = null;
       _authError = null;
+      _sharedError = null;
     });
     try {
       await deleter.run();
       router.go('/delete/done?cloud=1');
       return;
+    } on WorkspaceAdminException catch (e) {
+      if (mounted) {
+        setState(() {
+          if (e.error == WorkspaceAdminError.needsNetwork) {
+            _cloudNetworkError = true;
+          } else {
+            _sharedError = e.error;
+            if (e.error == WorkspaceAdminError.recentLoginRequired) _verified = false;
+          }
+        });
+      }
     } on DocPermissionDenied {
       if (mounted) setState(() => _cloudNetworkError = false);
     } on AuthException catch (e) {
@@ -114,6 +129,7 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final impact = ref.watch(accountDeletionImpactProvider).asData?.value;
     return DeleteScaffold(
       title: context.l10n.authDelConfirmTitle,
       bottom: PillButton(label: context.l10n.authDelConfirmCancel, kind: BtnKind.tonal, onTap: () => context.go('/settings/profile')),
@@ -122,6 +138,21 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
         children: [
           _Stepper(verified: _verified),
           const SizedBox(height: AppTokens.d14),
+          if (impact != null && impact.blocking.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppTokens.s3),
+              child: NoteBox(key: const Key('del-shared-blocked'), tone: NoteTone.danger, icon: 'alert', text: context.l10n.authDelSharedBlocked(impact.blocking.join(', '))),
+            ),
+          if (impact != null && impact.pending.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppTokens.s3),
+              child: NoteBox(key: const Key('del-shared-pending'), tone: NoteTone.warn, icon: 'alert', text: context.l10n.authDelSharedPending(impact.pending.join(', '))),
+            ),
+          if (_sharedError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppTokens.s3),
+              child: NoteBox(key: const Key('del-shared-error'), tone: NoteTone.danger, icon: 'alert', text: context.l10n.wsAdminErrorText(_sharedError!)),
+            ),
           Container(
             padding: const EdgeInsets.all(AppTokens.s4),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d20), border: Border.all(color: t.line)),

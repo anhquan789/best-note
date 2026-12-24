@@ -80,6 +80,8 @@ class AccountDeleter {
     required this.stopSync,
     this.leaveShared,
   });
+
+  /// Rời các không gian chung; chạy TRƯỚC mọi việc khác để bị chặn (còn làm chủ) thì chưa xóa gì.
   final Future<void> Function()? leaveShared;
   final AccountDeletionService service;
   final AccountAuth auth;
@@ -91,6 +93,8 @@ class AccountDeleter {
   /// Lỗi đám mây ([DocUnavailable], [DocPermissionDenied]) hoặc đăng nhập ([AuthException], ví dụ cần đăng nhập lại) được ném ra;
   /// dấu còn nguyên để chạy lại là tiếp tục.
   Future<void> run() async {
+    // Đã có dấu nghĩa là bước này xong từ lượt trước (dấu chỉ đặt sau nó): chạy tiếp không gọi lại hàm đòi đăng nhập gần đây.
+    if (!marker.isSet) await leaveShared?.call();
     stopSync();
     await marker.set();
     await service.run();
