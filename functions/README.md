@@ -12,7 +12,7 @@ npm test         # biên dịch rồi chạy test; test cần Emulator sẽ tự
 ```
 
 ## Chạy test trên Emulator (Functions + Firestore + Security Rules)
-Cần Node 22+ và Java 11+ (Emulator là tệp Java; `firebase-tools` 14 chạy được với Java 18, bản 15 sẽ đòi JDK 21). Project `demo-*` nên **không gọi mạng, không cần Blaze, không chạm `teamnotes-dev`**. Dùng chung `firebase-tools` của `firebase/rules-tests`:
+Cần Node 22+ và Java 11+ (Emulator là tệp Java; `firebase-tools` 14 chạy được với Java 18, bản 15 sẽ đòi JDK 21). Project `demo-*` nên **không gọi mạng, không cần Blaze, không chạm `best-note-cfce7`**. Dùng chung `firebase-tools` của `firebase/rules-tests`:
 
 ```bash
 cd firebase/rules-tests && npm ci && cd ../../functions && npm ci

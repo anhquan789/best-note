@@ -1,7 +1,7 @@
 {
   "projects": {
-    "default": "teamnotes-dev",
-    "dev": "teamnotes-dev",
-    "staging": "teamnotes-dev"
+    "default": "best-note-cfce7",
+    "dev": "best-note-cfce7",
+    "staging": "best-note-cfce7"
   }
 }
