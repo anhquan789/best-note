@@ -45,6 +45,17 @@ class FirebaseConfig(unittest.TestCase):
             t = (ROOT / f).read_text()
             self.assertNotIn("cd firebase\nfirebase deploy", t, f)
 
+    def test_functions_runtime_is_node22_everywhere(self):
+        # Cloud Functions ngừng hỗ trợ Node 20 (2026-10-30): deploy báo "Runtime Node.js 20 was decommissioned".
+        pkg = json.loads((ROOT / "functions/package.json").read_text())
+        self.assertEqual(pkg["engines"]["node"], "22")
+        self.assertTrue(pkg["devDependencies"]["@types/node"].lstrip("^").startswith("22."))
+        ci = (ROOT / ".github/workflows/ci.yml").read_text()
+        self.assertNotIn("node-version: 20", ci)
+        for f in ("functions/README.md", "firebase/BLAZE-SETUP.md", "firebase/README.md"):
+            t = (ROOT / f).read_text()
+            self.assertNotRegex(t, r"Node 20|cần 20", f)
+
     def test_no_secret_files_tracked(self):
         files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
         bad = [f for f in files if f.endswith(("google-services.json", "GoogleService-Info.plist")) or "serviceAccount" in f or f.endswith("-adminsdk.json")]
