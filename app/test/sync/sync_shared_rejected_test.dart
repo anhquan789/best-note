@@ -50,6 +50,9 @@ void main() {
     await pump(tester, own: 1, shared: 2);
     expect(countIn('3'), findsOneWidget);
     expect(find.text(vi.syncRejectedSharedSub), findsOneWidget);
+    // Còn thay đổi bị từ chối thì không được nói "mọi thay đổi đã lên máy chủ".
+    expect(find.text(vi.syncHeadSynced), findsNothing);
+    expect(find.text(vi.syncHeadNeedsReview), findsOneWidget);
   });
 
   testWidgets('không có ở không gian chung: như cũ', (tester) async {
