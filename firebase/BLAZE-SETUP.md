@@ -34,7 +34,7 @@ Lệnh deploy ở bước 4 tự hỏi và bật các API: Cloud Functions, Clou
 
 ## Bước 4. Deploy Functions
 ```bash
-cd firebase
+cd "<thư mục gốc repo đã clone>"   # nơi có firebase.json, KHÔNG phải thư mục firebase/
 firebase deploy --only functions --project teamnotes-dev
 ```
 Kết thúc có `Deploy complete!`. Lần đầu có thể mất vài phút. Nếu báo thiếu quyền hoặc thiếu API, đọc thông báo, bật đúng API được nêu rồi chạy lại.

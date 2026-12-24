@@ -20,7 +20,7 @@
 Agent **không** tự deploy; chỉ chủ dự án chạy. Cần đã đăng nhập Firebase CLI (`firebase login`) bằng tài khoản có quyền trên `teamnotes-dev`.
 
 ```bash
-cd firebase
+cd "<thư mục gốc repo đã clone>"   # nơi có firebase.json
 firebase deploy --only firestore:rules --project teamnotes-dev
 ```
 

@@ -17,7 +17,7 @@ Cần Node 20+ và Java 11+ (Emulator là tệp Java; `firebase-tools` 14 chạy
 ```bash
 cd firebase/rules-tests && npm ci && cd ../../functions && npm ci
 cd ../firebase/rules-tests
-npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note-functions "cd ../../functions && npm test"
+npx firebase emulators:exec --config ../../firebase.json --only firestore --project demo-best-note-functions "cd ../../functions && npm test"
 ```
 
 `npm test` chạy các tệp test **lần lượt** (`--test-concurrency=1`): mọi tệp dùng chung một Emulator và `clearFirestore()` xóa sạch dữ liệu, nên chạy song song sẽ phá lẫn nhau.
