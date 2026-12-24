@@ -3,6 +3,7 @@ import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/migration/local_data_migrator.dart';
 import 'package:best_note/data/migration/local_migration_store.dart';
+import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/note_document.dart';
@@ -106,7 +107,7 @@ void main() {
     await target.tasks.upsert(k1.copyWith(revision: 2, done: true));
 
     final r = await m.undo();
-    expect(r.keptEdited, 2);
+    expect(r.keptEdited, 4, reason: 'ghi chú n1, việc k1 đã sửa; thư mục f1 và thẻ t1 còn được n1 dùng');
     expect((await target.notes.byId('n1'))!.doc.title, 'Đã sửa');
     expect(await target.notes.byId('n2'), isNull);
     expect(await target.events.byId('e1'), isNull);
