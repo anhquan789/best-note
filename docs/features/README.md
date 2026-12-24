@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 203 thư mục chức năng.
+Tổng: 204 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -19,6 +19,7 @@ Tổng: 203 thư mục chức năng.
 | [app-lock](app-lock/README.md) | Khóa ứng dụng |  |  |
 | [app-multi-workspace-sync](app-multi-workspace-sync/README.md) | Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện) |  |  |
 | [app-workspace-id-schema](app-workspace-id-schema/README.md) | Lược đồ DB: cột `workspace_id` (Drift v15), chỉ nội bộ |  |  |
+| [app-workspace-real-admin](app-workspace-real-admin/README.md) | Quản trị không gian chung thật (lát A3 của R3-DESIGN, phần 1) |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
 | [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
