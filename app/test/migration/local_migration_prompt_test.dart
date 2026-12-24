@@ -121,8 +121,7 @@ void main() {
       expect(find.text('HOME'), findsOneWidget);
     });
 
-    testWidgets('local trống hoặc đã xử lý: không hỏi', (tester) async {
-      await pump(tester, m: migrator()..decline());
+    testWidgets('đã xử lý (đã chọn "Không đưa" trước đó): không hỏi', (tester) async {
       await migrator().decline();
       await pump(tester);
       expect(find.byKey(const Key('local-mig')), findsNothing);
