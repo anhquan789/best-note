@@ -198,7 +198,7 @@ describe('F3 lời mời trên Emulator', { skip }, () => {
 
     test('chưa đăng nhập, thiếu token: bị từ chối', async () => {
       assert.equal(await code(accept(undefined, 'x.y')), 'unauthenticated');
-      assert.equal(await code(callAs(acceptInvite, 'u1', {} as never)), 'invalid-argument');
+      assert.equal(await code(callAs(acceptInvite, 'u1', {} as never)), 'not-found', 'thiếu token cũng cho lỗi đồng nhất');
     });
 
     test('idempotent: chính người đó nhận lại (kể cả khi lời mời đã hết lượt/hết hạn) thành công, không đổi uses, vai, memberCount', async () => {
