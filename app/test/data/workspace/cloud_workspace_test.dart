@@ -1,4 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/bootstrap.dart' show bootRoleOverride;
+import 'package:best_note/core/router/guards.dart' show sessionProvider;
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/data/errors/err_code.dart';
@@ -233,7 +235,7 @@ void main() {
   });
 
   group('nối provider', () {
-    Future<ProviderContainer> boot({bool signedIn = true, bool real = true}) async {
+    Future<ProviderContainer> boot({bool signedIn = true, bool real = true, bool? debugRole}) async {
       SharedPreferences.setMockInitialValues({'pref.localWs.name': 'Nhà'});
       final sp = await SharedPreferences.getInstance();
       final auth = FirebaseAuthRepository(FakeFirebaseAuthGateway());
@@ -246,6 +248,8 @@ void main() {
         authRepositoryProvider.overrideWithValue(auth),
         docStoreProvider.overrideWithValue(store),
         functionsGatewayProvider.overrideWithValue(fn),
+        // Đúng cách `bootstrap` nối vai trò (debug và release).
+        if (debugRole != null) bootRoleOverride(debug: debugRole),
       ]);
       addTearDown(c.dispose);
       return c;
@@ -265,6 +269,34 @@ void main() {
       expect(c.read(currentRoleProvider), WorkspaceRole.owner);
       expect(c.read(membersRepositoryProvider), isNot(isA<CloudMembersRepository>()));
     });
+
+    for (final debug in [false, true]) {
+      final mode = debug ? 'debug' : 'release';
+      Future<ProviderContainer> viewerInShared() async {
+        final c = await boot(debugRole: debug);
+        await c.read(workspacesProvider.future);
+        await c.read(workspacesProvider.notifier).switchTo('b');
+        expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
+        return c;
+      }
+
+      test('đang là người xem rồi đăng xuất ($mode): về không gian mặc định với vai chủ sở hữu', () async {
+        final c = await viewerInShared();
+        await c.read(authControllerProvider.notifier).signOut();
+        expect(c.read(currentWorkspaceIdProvider), 'local-ws');
+        expect(c.read(currentRoleProvider), WorkspaceRole.owner);
+      });
+
+      test('đang là người xem rồi đổi sang tài khoản khác ($mode): vai không theo sang', () async {
+        final c = await viewerInShared();
+        await c.read(authControllerProvider.notifier).signOut();
+        final auth = c.read(authRepositoryProvider) as FirebaseAuthRepository;
+        await auth.signUpWithEmail('minh@example.com', 'mat-khau-dai');
+        c.read(sessionProvider.notifier).signIn();
+        expect(c.read(currentWorkspaceIdProvider), 'local-ws');
+        expect(c.read(currentRoleProvider), WorkspaceRole.owner);
+      });
+    }
 
     test('tạo không gian chung: gọi hàm, tải lại và mở nơi mới', () async {
       final c = await boot();
