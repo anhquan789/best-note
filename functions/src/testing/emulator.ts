@@ -46,3 +46,54 @@ export async function workspaceOf(workspaceId: string, memberUid?: string): Prom
   if (!snap.exists) throw new Error(`Không có tài liệu (${workspaceId}${memberUid ? '/' + memberUid : ''})`);
   return snap.data() as Record<string, unknown>;
 }
+
+/** Vai trò theo thứ tự quyền giảm dần (khớp firebase/permissions.json). */
+export const ROLES = ['owner', 'admin', 'editor', 'commenter', 'viewer'] as const;
+export type TestRole = (typeof ROLES)[number];
+
+/** Dựng sẵn một không gian chung: tài liệu, thành viên, chỉ mục ngược `users/{uid}/memberships` và bộ đếm không gian của chủ. Bỏ qua Rules (Admin SDK). */
+export async function seedWorkspace(wid: string, members: Record<string, TestRole>, name = 'Nhóm thử'): Promise<void> {
+  const db = getFirestore();
+  const ownerUid = Object.entries(members).find(([, r]) => r === 'owner')?.[0] ?? 'nobody';
+  const batch = db.batch();
+  const ws = db.collection('workspaces').doc(wid);
+  batch.set(ws, { name, ownerUid, plan: 'free', kind: 'shared', memberCount: Object.keys(members).length, createdAt: new Date() });
+  for (const [uid, role] of Object.entries(members)) {
+    batch.set(ws.collection('members').doc(uid), { role, joinedAt: new Date() });
+    batch.set(db.collection('users').doc(uid).collection('memberships').doc(wid), { wid, role, joinedAt: new Date() });
+  }
+  await batch.commit();
+}
+
+/** Bản đồ uid → vai trò của một không gian. */
+export async function membersOf(wid: string): Promise<Record<string, string>> {
+  const snap = await getFirestore().collection('workspaces').doc(wid).collection('members').get();
+  return Object.fromEntries(snap.docs.map((d) => [d.id, String(d.data().role)]));
+}
+
+/** Bản đồ wid → vai trò trong chỉ mục ngược của một người. */
+export async function membershipsOf(uid: string): Promise<Record<string, string>> {
+  const snap = await getFirestore().collection('users').doc(uid).collection('memberships').get();
+  return Object.fromEntries(snap.docs.map((d) => [d.id, String(d.data().role)]));
+}
+
+export async function workspaceDoc(wid: string): Promise<Record<string, unknown> | undefined> {
+  return (await getFirestore().collection('workspaces').doc(wid).get()).data();
+}
+
+/** Nhật ký kiểm toán của một không gian (theo thứ tự thời gian). */
+export async function auditOf(wid: string): Promise<Record<string, unknown>[]> {
+  const snap = await getFirestore().collection('workspaces').doc(wid).collection('audit').get();
+  return snap.docs.map((d) => d.data()).sort((a, b) => String(a.action).localeCompare(String(b.action)));
+}
+
+/** Số không gian đang làm chủ mà bộ đếm giới hạn ghi nhận cho `uid` (0 nếu chưa có). */
+export async function ownedCountOf(uid: string): Promise<number> {
+  const s = await getFirestore().collection('users').doc(uid).collection('limits').doc('workspaces').get();
+  return Number(s.data()?.owned ?? 0);
+}
+
+/** Số tài liệu `workspaces` hiện có. */
+export async function workspaceCount(): Promise<number> {
+  return (await getFirestore().collection('workspaces').get()).size;
+}
