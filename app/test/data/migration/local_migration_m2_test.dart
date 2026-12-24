@@ -58,7 +58,7 @@ void main() {
     await source.notes.insert(rec('n1'));
     await source.notes.insert(rec('n2'));
     await source.notes.insert(rec('n3', deletedAt: t0));
-    await source.tasks.insert(DayTask(id: 'k1', title: 'Việc', done: false, dueDate: DateTime.utc(2026, 5, 2), assigneeId: 'local'));
+    await source.tasks.upsert(DayTask.dated(id: 'k1', title: 'Việc', dueDate: DateTime.utc(2026, 5, 2), assigneeId: 'local', revision: 3));
     await source.attachments.insert(NoteAttachment(id: 'a1', noteId: 'n1', name: 'a.pdf', sizeBytes: 3, addedBy: 'local', addedAt: t0, status: AttachmentStatus.local, localPath: '/x/a.pdf'));
   }
 
@@ -101,7 +101,7 @@ void main() {
     expect(await m.shouldPrompt(), true);
     await m.decline();
     expect(await m.shouldPrompt(), false);
-    expect(await target.notes.all(), isEmpty);
+    expect(await target.notes.listActive(), isEmpty);
     expect(await source.notes.byId('n1'), isNotNull);
     await source.notes.insert(rec('n9'));
     expect(await migrator().shouldPrompt(), true, reason: 'local có bản ghi mới');

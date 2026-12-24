@@ -58,7 +58,7 @@ void main() {
         tagIds: const [],
       ));
     }
-    await source.tasks.insert(DayTask(id: 'k1', title: 'Việc', done: false, dueDate: DateTime.utc(2026, 5, 2), assigneeId: 'local'));
+    await source.tasks.upsert(DayTask.dated(id: 'k1', title: 'Việc', dueDate: DateTime.utc(2026, 5, 2), assigneeId: 'local', revision: 3));
   });
 
   LocalDataMigrator migrator() => LocalDataMigrator(
@@ -142,7 +142,7 @@ void main() {
       await pump(tester);
       await tapKey(tester, 'local-mig-later');
       expect(find.byKey(const Key('local-mig')), findsNothing);
-      expect(await target.notes.all(), isEmpty);
+      expect(await target.notes.listActive(), isEmpty);
       expect(await store.read(), isNull);
       expect(await source.notes.byId('n1'), isNotNull);
       expect(await migrator().shouldPrompt(), true);
@@ -153,7 +153,7 @@ void main() {
       await tapKey(tester, 'local-mig-never');
       expect(find.byKey(const Key('local-mig')), findsNothing);
       expect((await store.read())!.state, LocalMigrationState.declined);
-      expect(await target.notes.all(), isEmpty);
+      expect(await target.notes.listActive(), isEmpty);
       expect(await source.notes.byId('n1'), isNotNull);
       expect(await migrator().shouldPrompt(), false);
     });
@@ -195,7 +195,7 @@ void main() {
       expect((await store.read())!.state, LocalMigrationState.inProgress);
       await tapKey(tester, 'local-mig-retry');
       expect(find.byKey(const Key('local-mig-done')), findsOneWidget);
-      expect((await target.notes.all()).length, 2);
+      expect((await target.notes.listActive()).length, 2);
       expect([for (final o in await pending()) if (o.entity == 'note' && o.kind == OutboxKind.create) o.entityId], ['n1', 'n2']);
     });
 
