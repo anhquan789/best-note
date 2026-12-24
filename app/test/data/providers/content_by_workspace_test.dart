@@ -1,3 +1,5 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/db/outbox_op.dart';
@@ -15,6 +17,11 @@ import 'package:sqlite3/sqlite3.dart' as sql;
 
 /// Q189: chọn không gian chung ở bảng chuyển thì mọi màn nội dung (ghi chú, thư mục, thẻ, mẫu, lịch, việc, tìm kiếm, thùng rác) đọc/ghi đúng không gian đó
 /// (qua `AppDatabase.view`), outbox ghi vào đúng không gian; đồng bộ/chuyển dữ liệu vẫn dùng DB gốc (`baseDatabaseProvider`).
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   late sql.Database raw;
@@ -35,6 +42,7 @@ void main() {
   ProviderContainer make({String? cloudUid = 'u1'}) {
     final c = ProviderContainer(overrides: [
       useLocalDataProvider.overrideWithValue(true),
+      currentRoleProvider.overrideWith(_Owner.new),
       currentUserIdProvider.overrideWithValue('u1'),
       cloudAdminUidProvider.overrideWithValue(cloudUid),
       appDatabaseOpenerProvider.overrideWithValue((_) => NativeDatabase.opened(raw, closeUnderlyingOnClose: false)),
