@@ -66,6 +66,15 @@ void main() {
     await admin(e).undoDelete(wid);
     expect((await admin(o).loadAll()).single.deletionUndoUntilUtc, isNull);
 
+    // Q190: đổi tên/màu; máy khác thấy ngay. Người không đủ quyền bị từ chối.
+    await expectLater(admin(x).updateInfo(wid, name: 'x', colorIndex: 0), adminError(WorkspaceAdminError.forbidden));
+    await admin(e).updateInfo(wid, name: 'Tên mới', colorIndex: 5);
+    final renamed = (await admin(o).loadAll()).single;
+    expect((renamed.name, renamed.colorIndex), ('Tên mới', 5));
+    // Đổi tên hiển thị: token mang tên mới rồi mới đồng bộ vào không gian chung.
+    await EmulatorFunctionsGateway(uid: o, name: 'Lan Mới').call('syncMemberProfile', const {});
+    expect((await members(e, wid).load()).firstWhere((m) => m.id == o).name, 'Lan Mới');
+
     await members(e, wid).remove(x);
     expect(await admin(x).loadAll(), isEmpty);
     await admin(o).leave(wid, wipeLocal: false);

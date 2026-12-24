@@ -13,6 +13,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/logout_sheet.dart';
 import '../../data/profile/profile_name.dart';
 import '../../data/providers/auth_providers.dart';
+import '../../data/providers/cloud_workspace_providers.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/members_repository.dart';
@@ -62,16 +63,27 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     setState(() => _busy = true);
     try {
       final name = _name.text.trim();
-      if (_name.text != _origName) await ref.read(membersProvider.notifier).renameMe(name);
+      final renamed = _name.text != _origName;
+      // Đọc trước khi chờ: đổi tên có thể dựng lại các provider.
+      final publish = ref.read(publishProfileNameProvider);
+      if (renamed) await ref.read(membersProvider.notifier).renameMe(name);
       if (_tz != _origTz) ref.read(profileTzProvider.notifier).set(_tz);
+      var shared = true;
+      if (renamed && publish != null) {
+        try {
+          await publish(name);
+        } catch (_) {
+          shared = false; // tên đã lưu trên máy; giữ nút Lưu để thử đẩy lại
+        }
+      }
       if (!mounted) return;
       setState(() {
         _name.text = name;
-        _origName = name;
+        if (shared) _origName = name;
         _origTz = _tz;
         _origLang = ref.read(languageChoiceProvider);
       });
-      _toast(context.l10n.authProfileSaved);
+      _toast(shared ? context.l10n.authProfileSaved : context.l10n.authProfileNotShared);
     } on MemberException catch (e) {
       if (mounted) _toast(context.l10n.errMsg(e.message));
     } finally {

@@ -2567,6 +2567,7 @@
   "authProfileUndo": "Undo",
   "authProfileSave": "Save",
   "authProfileSaved": "Profile saved",
+  "authProfileNotShared": "Saved on this device, but your name in shared workspaces wasn’t updated. Try saving again when online",
   "authProfileNameEmpty": "Please enter a display name",
   "authProfileNameTooLong": "Name is too long (40 characters max)",
   "authExpiredDeletedTitle": "This account no longer exists",

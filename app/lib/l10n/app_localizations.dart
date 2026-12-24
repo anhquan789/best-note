@@ -15117,6 +15117,12 @@ abstract class AppLocalizations {
   /// **'Đã lưu hồ sơ'**
   String get authProfileSaved;
 
+  /// No description provided for @authProfileNotShared.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng'**
+  String get authProfileNotShared;
+
   /// No description provided for @authProfileNameEmpty.
   ///
   /// In vi, this message translates to:

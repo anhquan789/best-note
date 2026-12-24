@@ -52,4 +52,12 @@ class PluginFirebaseAuthGateway implements FirebaseAuthGateway {
         if (u == null) throw const AuthGatewayException('no-current-user');
         await u.delete();
       });
+
+  @override
+  Future<void> updateDisplayName(String name) => _guard(() async {
+        final u = _auth.currentUser;
+        if (u == null) throw const AuthGatewayException('no-current-user');
+        await u.updateDisplayName(name);
+        await u.getIdToken(true);
+      });
 }
