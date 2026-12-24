@@ -225,4 +225,28 @@ void main() {
     const mark = LocalMigrationMark(uidHash: 'h', state: LocalMigrationState.paused, sourceCount: 3, sourceNewestMs: 5, doneAtMs: null);
     expect(LocalMigrationMark.fromJson(mark.toJson())!.state, LocalMigrationState.paused);
   });
+
+  test('outboxBacklogFull: đủ ngưỡng thao tác chờ thì báo đầy', () async {
+    await seed();
+    await migrator().run();
+    final pending = (await target.outbox.counts()).pending;
+    expect(pending, greaterThan(3));
+    expect(await outboxBacklogFull(target, limit: pending), isTrue);
+    expect(await outboxBacklogFull(target, limit: pending + 1), isFalse);
+    expect(await outboxBacklogFull(target), isFalse, reason: 'ngưỡng mặc định 400');
+  });
+
+  test('status: chưa đưa → state null; xong → done + số ngày còn lại làm tròn lên; tài khoản khác → null', () async {
+    await seed();
+    final m = migrator();
+    var s = await m.status();
+    expect((s.state, s.canUndo, s.undoDaysLeft, s.preview.notes), (null, false, 0, 2));
+    await m.run();
+    clock = t0.add(const Duration(days: 6, hours: 23));
+    s = await m.status();
+    expect((s.state, s.canUndo, s.undoDaysLeft), (LocalMigrationState.done, true, 1));
+    expect((await migrator(uid: 'u2').status()).state, isNull);
+    await m.decline();
+    expect((await m.status()).state, isNull, reason: 'declined hiện như chưa đưa');
+  });
 }
