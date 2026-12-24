@@ -1,8 +1,8 @@
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
-import { OWNED_WORKSPACE_LIMIT, RECENT_LOGIN_SECONDS } from './limits';
+import { OWNED_WORKSPACE_LIMIT } from './limits';
 import { requireString } from './roles';
-import { assertShared, membershipRef, ownedLimitRef, roleOf, wsRef, writeAudit } from './workspace_common';
+import { assertRecentLogin, assertShared, membershipRef, ownedLimitRef, roleOf, wsRef, writeAudit } from './workspace_common';
 
 /**
  * Owner chuyển quyền cho một thành viên khác; owner cũ thành admin (R3-DESIGN mục 4, 5).
@@ -15,14 +15,13 @@ export const transferOwnership = onCall(async (request) => {
   const wid = requireString(request.data, 'workspaceId');
   const target = requireString(request.data, 'targetUid');
   assertShared(wid);
-  const authTime = Number(request.auth?.token.auth_time ?? 0);
 
   const db = getFirestore();
   await db.runTransaction(async (txn) => {
     const ws = await txn.get(wsRef(db, wid));
     if (!ws.exists) throw new HttpsError('not-found', 'Không có không gian này');
     if ((await roleOf(txn, db, wid, caller)) !== 'owner') throw new HttpsError('permission-denied', 'Chỉ chủ sở hữu chuyển được quyền');
-    if (Date.now() / 1000 - authTime > RECENT_LOGIN_SECONDS) throw new HttpsError('failed-precondition', 'recentLoginRequired');
+    assertRecentLogin(request.auth?.token.auth_time);
     if (ws.data()?.deleteAt) throw new HttpsError('failed-precondition', 'pendingDeletion');
     if (target === caller) throw new HttpsError('invalid-argument', 'Bạn đang là chủ sở hữu');
     const targetRole = await roleOf(txn, db, wid, target);
