@@ -13,16 +13,29 @@ import '../profile/profile_name.dart';
 import '../rules/workspace_rules.dart';
 import '../workspace/workspace_policy.dart';
 import '../repositories/members_repository.dart';
+import '../local/local_workspace_store.dart' show localWorkspaceId;
+import '../workspace/cloud_workspace_repositories.dart';
+import 'cloud_workspace_providers.dart';
+import 'sync_providers.dart' show docStoreProvider;
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 
 /// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
 final membersRepositoryProvider = Provider<MembersRepository>((ref) {
+  final own = _ownMembersRepository(ref);
+  if (ref.watch(cloudAdminUidProvider) == null) return own;
+  final wid = ref.watch(currentWorkspaceIdProvider);
+  if (wid == localWorkspaceId) return own;
+  return CloudMembersRepository(store: ref.watch(docStoreProvider)!, functions: ref.watch(functionsGatewayProvider)!, wid: wid, local: own);
+});
+
+MembersRepository _ownMembersRepository(Ref ref) {
   if (ref.watch(useLocalDataProvider)) {
     // Phiên cục bộ: người dùng duy nhất của máy là Chủ sở hữu, chưa có tên (tự đặt ở Hồ sơ).
     final me = ref.watch(soleUserModeProvider) ? Member(id: ref.watch(meIdProvider), name: '', initial: '?', colorIndex: 0, role: WorkspaceRole.owner) : null;
     return DriftMembersRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider), ensureMe: me);
   }
   return FakeMembersRepository();
-});
+}
 
 /// Id của người đang dùng app. Phiên cục bộ dùng id người dùng cục bộ; TODO(M1): lấy từ Firebase Auth uid.
 final meIdProvider = Provider<String>((ref) => ref.watch(soleUserModeProvider) ? ref.watch(currentUserIdProvider) : FakeMembersRepository.meId);

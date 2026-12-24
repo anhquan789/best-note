@@ -5918,6 +5918,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wsAdminErrUndoExpired => 'The undo window has passed';
 
   @override
+  String get wsAdminErrPendingDeletion =>
+      'This workspace is waiting to be deleted. Undo the deletion first';
+
+  @override
+  String get wsAdminErrRecentLogin =>
+      'For your security, sign out, sign in again, then retry';
+
+  @override
+  String get wsAdminErrLimit => 'You have reached the limit of the free plan';
+
+  @override
+  String get errWorkspacePendingDeletion =>
+      'This workspace is waiting to be deleted, so members can’t be changed.';
+
+  @override
+  String get wsAdminCreateTitle => 'Create a shared workspace';
+
+  @override
+  String get wsAdminCreateName => 'Workspace name';
+
+  @override
+  String get membersPageNoName => 'No name yet';
+
+  @override
   String membersPageCount(int n) {
     return 'Members · $n';
   }

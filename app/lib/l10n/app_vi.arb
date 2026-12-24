@@ -2743,6 +2743,13 @@
   "wsAdminErrNameMismatch": "Tên bạn gõ chưa khớp với tên không gian",
   "wsAdminErrInvalidTarget": "Người nhận phải đang là thành viên khác của không gian này",
   "wsAdminErrUndoExpired": "Đã quá hạn hoàn tác",
+  "wsAdminErrPendingDeletion": "Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước",
+  "wsAdminErrRecentLogin": "Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại",
+  "wsAdminErrLimit": "Đã đạt giới hạn của gói miễn phí",
+  "errWorkspacePendingDeletion": "Không gian đang chờ xóa nên chưa đổi thành viên được.",
+  "wsAdminCreateTitle": "Tạo không gian chung",
+  "wsAdminCreateName": "Tên không gian",
+  "membersPageNoName": "Chưa đặt tên",
   "membersPageCount": "Thành viên · {n}",
   "@membersPageCount": {
     "placeholders": {

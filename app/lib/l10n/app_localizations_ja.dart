@@ -5594,6 +5594,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsAdminErrUndoExpired => '元に戻せる期限が過ぎました';
 
   @override
+  String get wsAdminErrPendingDeletion => 'このワークスペースは削除待ちです。先に削除を取り消してください';
+
+  @override
+  String get wsAdminErrRecentLogin => '安全のため、一度ログアウトして再度ログインしてからお試しください';
+
+  @override
+  String get wsAdminErrLimit => '無料プランの上限に達しました';
+
+  @override
+  String get errWorkspacePendingDeletion => '削除待ちのため、メンバーは変更できません。';
+
+  @override
+  String get wsAdminCreateTitle => '共有ワークスペースを作成';
+
+  @override
+  String get wsAdminCreateName => 'ワークスペース名';
+
+  @override
+  String get membersPageNoName => '名前未設定';
+
+  @override
   String membersPageCount(int n) {
     return 'メンバー · $n';
   }

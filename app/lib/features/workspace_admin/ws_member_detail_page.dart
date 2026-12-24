@@ -111,7 +111,7 @@ class WsMemberDetailPage extends ConsumerWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(m.name, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
+                Text(m.name.isEmpty ? context.l10n.membersPageNoName : m.name, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
                 if (m.email != null) Text(m.email!, key: const Key('member-email'), style: ts(t.ink3, AppTokens.tSm, h: 1.3)),
               ]),
             ),

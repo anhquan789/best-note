@@ -24,6 +24,7 @@ import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
 import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider;
 import 'data/providers/database_providers.dart' show dataModeOverrides;
+import 'data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'data/sync/sync_coordinator.dart' show describeSyncError;
 import 'data/providers/error_providers.dart';
 import 'data/providers/account_deletion_providers.dart' show accountDeletionResumeProvider;
@@ -85,7 +86,10 @@ const _errorLogKey = 'pref.errorLog';
 
 class _DebugOwner extends CurrentRoleNotifier {
   @override
-  WorkspaceRole build() => WorkspaceRole.owner;
+  WorkspaceRole build() {
+    ref.watch(cloudAdminUidProvider); // như bản release: đổi tài khoản thì bỏ vai của không gian chung
+    return WorkspaceRole.owner;
+  }
 }
 
 class BestNoteApp extends ConsumerWidget {
