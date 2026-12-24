@@ -894,6 +894,8 @@
   "linkShareWhatNonUsersSee": "アプリを入れていない人には何が見える？",
   "linkShareCreateLink": "リンクを作成",
   "linkShareShownOnce": "リンクが表示されるのは1回だけです。今すぐコピーまたは送信してください。",
+  "inviteCodeTitle": "招待コードを送る",
+  "inviteCodeManage": "コードの管理と取り消し",
   "linkShareForbidden": "この操作を行う権限がありません",
   "linkShareOpenTitle": "リンクを開く",
   "linkShareOpenEvent": "予定を開く",

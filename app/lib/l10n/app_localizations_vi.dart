@@ -2878,6 +2878,12 @@ class AppLocalizationsVi extends AppLocalizations {
       'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.';
 
   @override
+  String get inviteCodeTitle => 'Gửi mã mời';
+
+  @override
+  String get inviteCodeManage => 'Quản lý và thu hồi mã';
+
+  @override
   String get linkShareForbidden => 'Bạn không có quyền thực hiện thao tác này';
 
   @override

@@ -5260,6 +5260,18 @@ abstract class AppLocalizations {
   /// **'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.'**
   String get linkShareShownOnce;
 
+  /// No description provided for @inviteCodeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã mời'**
+  String get inviteCodeTitle;
+
+  /// No description provided for @inviteCodeManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý và thu hồi mã'**
+  String get inviteCodeManage;
+
   /// No description provided for @linkShareForbidden.
   ///
   /// In vi, this message translates to:

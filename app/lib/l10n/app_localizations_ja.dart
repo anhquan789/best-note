@@ -2782,6 +2782,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get linkShareShownOnce => 'リンクが表示されるのは1回だけです。今すぐコピーまたは送信してください。';
 
   @override
+  String get inviteCodeTitle => '招待コードを送る';
+
+  @override
+  String get inviteCodeManage => 'コードの管理と取り消し';
+
+  @override
   String get linkShareForbidden => 'この操作を行う権限がありません';
 
   @override

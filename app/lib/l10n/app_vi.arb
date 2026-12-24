@@ -1553,6 +1553,8 @@
   "linkShareWhatNonUsersSee": "Người chưa cài app sẽ thấy gì?",
   "linkShareCreateLink": "Tạo liên kết",
   "linkShareShownOnce": "Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.",
+  "inviteCodeTitle": "Gửi mã mời",
+  "inviteCodeManage": "Quản lý và thu hồi mã",
   "linkShareForbidden": "Bạn không có quyền thực hiện thao tác này",
   "linkShareOpenTitle": "Mở liên kết",
   "linkShareOpenEvent": "Mở sự kiện",

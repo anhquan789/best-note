@@ -2885,6 +2885,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'The link is shown only once. Copy or send it now.';
 
   @override
+  String get inviteCodeTitle => 'Send an invite code';
+
+  @override
+  String get inviteCodeManage => 'Manage and revoke codes';
+
+  @override
   String get linkShareForbidden => 'You don\'t have permission to do this';
 
   @override

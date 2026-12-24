@@ -103,6 +103,9 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('invite-url'))).data, token);
       expect(find.textContaining('https://'), findsNothing);
       expect(find.text(vi.inviteCodeShownOnce), findsOneWidget);
+      expect(find.text(vi.inviteCodeTitle), findsOneWidget);
+      expect(find.text(vi.inviteCodeManage.toUpperCase()), findsOneWidget);
+      expect(find.text(vi.linkShareInviteTitle), findsNothing);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/invite_code_$mode.png'));
     });
 

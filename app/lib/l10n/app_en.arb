@@ -894,6 +894,8 @@
   "linkShareWhatNonUsersSee": "What do people without the app see?",
   "linkShareCreateLink": "Create link",
   "linkShareShownOnce": "The link is shown only once. Copy or send it now.",
+  "inviteCodeTitle": "Send an invite code",
+  "inviteCodeManage": "Manage and revoke codes",
   "linkShareForbidden": "You don't have permission to do this",
   "linkShareOpenTitle": "Open link",
   "linkShareOpenEvent": "Open event",
