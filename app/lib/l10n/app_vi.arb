@@ -3610,8 +3610,8 @@
   "logoutSample2": "Danh sách việc tuần này",
   "logoutSample3": "顧客インタビューまとめ",
   "logoutDoneTitle": "Đã đăng xuất",
-  "logoutDoneText": "Dữ liệu trên máy đã được xóa khỏi thiết bị này.",
-  "logoutCleanText": "Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.",
+  "logoutDoneText": "Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp.",
+  "logoutCleanText": "Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy.",
   "logoutDirtyText": "Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.",
   "logoutTitle": "Đăng xuất khỏi thiết bị này?",
   "logoutAllSynced": "Đã đồng bộ hết",
@@ -3623,7 +3623,7 @@
       }
     }
   },
-  "logoutAck": "Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất",
+  "logoutAck": "Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại",
   "logoutSyncing": "Đang đồng bộ…",
   "logoutSyncAndOut": "Đồng bộ rồi đăng xuất",
   "logoutSignOut": "Đăng xuất",

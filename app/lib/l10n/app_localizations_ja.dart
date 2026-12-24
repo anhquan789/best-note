@@ -7041,10 +7041,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get logoutDoneTitle => 'サインアウトしました';
 
   @override
-  String get logoutDoneText => 'この端末のデータを削除しました。';
+  String get logoutDoneText => 'アカウントのデータはこの端末に残っています。再度サインインすると続けて使えます。';
 
   @override
-  String get logoutCleanText => 'すべての変更が同期済みです。この端末のデータは削除されます。';
+  String get logoutCleanText =>
+      'すべての変更が同期済みです。アカウントのデータはこの端末に残り、再度サインインすると表示されます。';
 
   @override
   String get logoutDirtyText => 'サーバーに送信されていない変更があります。失われないよう、先に同期してください。';
@@ -7061,7 +7062,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get logoutAck => '未送信の変更はサインアウトすると失われることを理解しました';
+  String get logoutAck => '未送信の変更はこの端末に残り、再度サインインすると送信されることを理解しました';
 
   @override
   String get logoutSyncing => '同期中…';
