@@ -106,6 +106,10 @@ void main() {
       expect(find.text(vi.inviteCodeTitle), findsOneWidget);
       expect(find.text(vi.inviteCodeManage.toUpperCase()), findsOneWidget);
       expect(find.text(vi.linkShareInviteTitle), findsNothing);
+      expect(find.text(vi.linkShareRoleNoAdminCode), findsOneWidget);
+      expect(find.text(vi.linkShareMessageNoNameCode), findsOneWidget);
+      expect(find.text(vi.linkShareRoleNoAdmin), findsNothing);
+      expect(find.text(vi.linkShareMessageNoName), findsNothing);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/invite_code_$mode.png'));
     });
 

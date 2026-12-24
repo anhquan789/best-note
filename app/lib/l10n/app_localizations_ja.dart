@@ -2733,6 +2733,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '管理者はメール招待またはロール変更でのみ付与されます — リンクは転送される可能性があるため、リンクでは付与されません。';
 
   @override
+  String get linkShareRoleNoAdminCode =>
+      '管理者は、参加後にロールを変更して任命します。招待コードでは任命できません。';
+
+  @override
+  String get linkShareMessageNoNameCode =>
+      '宛先を間違えても分からないよう、メッセージにワークスペース名を入れないでください。';
+
+  @override
   String get linkShareTtlLabel => '有効期限';
 
   @override
@@ -8063,8 +8071,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authProfileSaved => 'プロフィールを保存しました';
 
   @override
-  String get authProfileNotShared =>
-      'この端末には保存しましたが、共有ワークスペースの名前は更新できませんでした。オンラインのときにもう一度保存してください';
+  String get authProfileNotShared => 'この端末に保存しました。オンラインになるとアカウントの名前が自動で更新されます';
 
   @override
   String get authProfileNameEmpty => '表示名を入力してください';

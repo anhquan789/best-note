@@ -5164,6 +5164,18 @@ abstract class AppLocalizations {
   /// **'Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.'**
   String get linkShareRoleNoAdmin;
 
+  /// No description provided for @linkShareRoleNoAdminCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời.'**
+  String get linkShareRoleNoAdminCode;
+
+  /// No description provided for @linkShareMessageNoNameCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết.'**
+  String get linkShareMessageNoNameCode;
+
   /// No description provided for @linkShareTtlLabel.
   ///
   /// In vi, this message translates to:
@@ -15132,7 +15144,7 @@ abstract class AppLocalizations {
   /// No description provided for @authProfileNotShared.
   ///
   /// In vi, this message translates to:
-  /// **'Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng'**
+  /// **'Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng'**
   String get authProfileNotShared;
 
   /// No description provided for @authProfileNameEmpty.

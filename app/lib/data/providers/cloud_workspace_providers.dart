@@ -29,3 +29,6 @@ final publishProfileNameProvider = Provider<Future<void> Function(String name)?>
   final store = ref.watch(docStoreProvider)!, functions = ref.watch(functionsGatewayProvider)!;
   return (name) => publishProfileName(auth: auth as ProfileNamePublisher, store: store, functions: functions, uid: uid, name: name);
 });
+
+/// Đẩy lại tên chưa đẩy khi mở app hoặc có mạng lại (khung).
+final profileNameRetryProvider = Provider<void>((ref) {});
