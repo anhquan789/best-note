@@ -5260,6 +5260,18 @@ abstract class AppLocalizations {
   /// **'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.'**
   String get linkShareShownOnce;
 
+  /// No description provided for @inviteCodeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã mời'**
+  String get inviteCodeTitle;
+
+  /// No description provided for @inviteCodeManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý và thu hồi mã'**
+  String get inviteCodeManage;
+
   /// No description provided for @linkShareForbidden.
   ///
   /// In vi, this message translates to:
@@ -17132,6 +17144,102 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.'**
   String get wsfInviteNotFoundText;
+
+  /// No description provided for @errInviteInvalid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.'**
+  String get errInviteInvalid;
+
+  /// No description provided for @errInviteJoinBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau.'**
+  String get errInviteJoinBlocked;
+
+  /// No description provided for @linkShareLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau'**
+  String get linkShareLimit;
+
+  /// No description provided for @inviteCodeHeadline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời đồng đội bằng một mã mời'**
+  String get inviteCodeHeadline;
+
+  /// No description provided for @inviteCodeShownOnce.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay.'**
+  String get inviteCodeShownOnce;
+
+  /// No description provided for @inviteCodeCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mã mời'**
+  String get inviteCodeCreate;
+
+  /// No description provided for @inviteCodeCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép mã'**
+  String get inviteCodeCopy;
+
+  /// No description provided for @inviteCodeCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép mã mời'**
+  String get inviteCodeCopied;
+
+  /// No description provided for @inviteCodeSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã'**
+  String get inviteCodeSend;
+
+  /// No description provided for @wsfPasteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã mời'**
+  String get wsfPasteTitle;
+
+  /// No description provided for @wsfPasteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán mã mời vào đây'**
+  String get wsfPasteHint;
+
+  /// No description provided for @wsfPasteOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lời mời'**
+  String get wsfPasteOpen;
+
+  /// No description provided for @wsfLoginToSee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập để xem lời mời'**
+  String get wsfLoginToSee;
+
+  /// No description provided for @wsfLoginToSeeText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này.'**
+  String get wsfLoginToSeeText;
+
+  /// No description provided for @wsfLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập'**
+  String get wsfLogin;
+
+  /// No description provided for @wsfJoinedPlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn vào với vai trò {role}.'**
+  String wsfJoinedPlain(String role);
 
   /// No description provided for @wsfInviteExpired.
   ///

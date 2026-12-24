@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3297; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3694 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3314; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (326)
+## Chuỗi có tham số hoặc số nhiều (327)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -301,6 +301,7 @@ Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3
 | `gcalDayLabel` | gcal | (nhóm: gcal) | {wd}, {d}/{m} | {wd}, {d}/{m} | {m}/{d}（{wd}） | {wd}, {d}, {m} | en giống vi |
 | `wsfNameTooLong` | wsf | (nhóm: wsf) | Tên tối đa {max} ký tự, đang dư {over} | Name can be at most {max} characters, {over} over | 名前は最大{max}文字です（{over}文字超過） | {max}, {over} |  |
 | `wsfAskedName` | wsf | (nhóm: wsf) | Đã nhắn {name} | Messaged {name} | {name}にメッセージを送りました | {name} |  |
+| `wsfJoinedPlain` | wsf | (nhóm: wsf) | Bạn vào với vai trò {role}. | You joined as {role}. | {role}として参加しました。 | {role} |  |
 | `wsfInviteExpiredText` | wsf | (nhóm: wsf) | Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin {name} một liên kết mới. | This invite link expired 2 days ago. Ask {name} for a new link. | この招待リンクは2日前に期限切れになりました。{name}に新しいリンクを依頼してください。 | {name} |  |
 | `wsfAskNewLink` | wsf | (nhóm: wsf) | Nhắn {name} xin liên kết mới | Message {name} for a new link | {name}に新しいリンクを依頼 | {name} |  |
 | `wsfAskNewInvite` | wsf | (nhóm: wsf) | Nhắn {name} xin lời mời mới | Message {name} for a new invitation | {name}に新しい招待を依頼 | {name} |  |
@@ -401,7 +402,7 @@ Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3
 | `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 
-## Còn lại (3297)
+## Còn lại (3314)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1178,6 +1179,8 @@ Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3
 | `linkShareWhatNonUsersSee` | link | (nhóm: link) | Người chưa cài app sẽ thấy gì? | What do people without the app see? | アプリを入れていない人には何が見える？ |  |  |
 | `linkShareCreateLink` | link | (nhóm: link) | Tạo liên kết | Create link | リンクを作成 |  |  |
 | `linkShareShownOnce` | link | (nhóm: link) | Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay. | The link is shown only once. Copy or send it now. | リンクが表示されるのは1回だけです。今すぐコピーまたは送信してください。 |  |  |
+| `inviteCodeTitle` | invite | (nhóm: invite) | Gửi mã mời | Send an invite code | 招待コードを送る |  |  |
+| `inviteCodeManage` | invite | (nhóm: invite) | Quản lý và thu hồi mã | Manage and revoke codes | コードの管理と取り消し |  |  |
 | `linkShareForbidden` | link | (nhóm: link) | Bạn không có quyền thực hiện thao tác này | You don't have permission to do this | この操作を行う権限がありません |  |  |
 | `linkShareOpenTitle` | link | (nhóm: link) | Mở liên kết | Open link | リンクを開く |  |  |
 | `linkShareOpenEvent` | link | (nhóm: link) | Mở sự kiện | Open event | 予定を開く |  |  |
@@ -2963,6 +2966,21 @@ Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3
 | `wsfInviteLoading` | wsf | (nhóm: wsf) | Đang tải lời mời | Loading the invitation | 招待を読み込み中 |  |  |
 | `wsfInviteNotFound` | wsf | (nhóm: wsf) | Không tìm thấy lời mời | Invitation not found | 招待が見つかりません |  |  |
 | `wsfInviteNotFoundText` | wsf | (nhóm: wsf) | Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn. | This link is wrong or was deleted. Check with the person who sent it to you. | このリンクは正しくないか削除されています。送ってくれた人に確認してください。 |  |  |
+| `errInviteInvalid` | err | (nhóm: err) | Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi. | This invite code is wrong, has expired or was revoked. | 招待コードが正しくないか、期限切れ、または取り消されています。 |  |  |
+| `errInviteJoinBlocked` | err | (nhóm: err) | Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau. | Couldn’t join: the workspace is full or you’ve tried too many times. Try again later. | 参加できません。ワークスペースが満員か、試行回数が多すぎます。しばらくしてからお試しください。 |  |  |
+| `linkShareLimit` | link | (nhóm: link) | Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau | You’ve reached the invite limit. Revoke some or try again later | 招待の上限に達しました。一部を取り消すか、後でお試しください |  |  |
+| `inviteCodeHeadline` | invite | (nhóm: invite) | Mời đồng đội bằng một mã mời | Invite teammates with an invite code | 招待コードでメンバーを招待 |  |  |
+| `inviteCodeShownOnce` | invite | (nhóm: invite) | Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay. | The code is shown once and works for one person. Copy or send it now. | コードは一度だけ表示され、1人が使用できます。今すぐコピーか送信してください。 |  |  |
+| `inviteCodeCreate` | invite | (nhóm: invite) | Tạo mã mời | Create invite code | 招待コードを作成 |  |  |
+| `inviteCodeCopy` | invite | (nhóm: invite) | Sao chép mã | Copy code | コードをコピー |  |  |
+| `inviteCodeCopied` | invite | (nhóm: invite) | Đã sao chép mã mời | Invite code copied | 招待コードをコピーしました |  |  |
+| `inviteCodeSend` | invite | (nhóm: invite) | Gửi mã | Send code | コードを送る |  |  |
+| `wsfPasteTitle` | wsf | (nhóm: wsf) | Nhập mã mời | Enter an invite code | 招待コードを入力 |  |  |
+| `wsfPasteHint` | wsf | (nhóm: wsf) | Dán mã mời vào đây | Paste the invite code here | 招待コードを貼り付けてください |  |  |
+| `wsfPasteOpen` | wsf | (nhóm: wsf) | Xem lời mời | View invite | 招待を確認 |  |  |
+| `wsfLoginToSee` | wsf | (nhóm: wsf) | Đăng nhập để xem lời mời | Sign in to view the invite | 招待を確認するにはログインしてください |  |  |
+| `wsfLoginToSeeText` | wsf | (nhóm: wsf) | Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này. | After signing in you’ll come back to this invite. | ログイン後、この招待に戻ります。 |  |  |
+| `wsfLogin` | wsf | (nhóm: wsf) | Đăng nhập | Sign in | ログイン |  |  |
 | `wsfInviteExpired` | wsf | (nhóm: wsf) | Liên kết đã hết hạn | The link has expired | リンクの有効期限が切れました |  |  |
 | `wsfInviteRevoked` | wsf | (nhóm: wsf) | Liên kết không còn hiệu lực | The link is no longer valid | リンクは無効になりました |  |  |
 | `wsfInviteRevokedText` | wsf | (nhóm: wsf) | Quản trị viên đã thu hồi liên kết này. Bạn chưa thể tham gia bằng nó. | An admin revoked this link. You can't join with it. | 管理者がこのリンクを取り消しました。これでは参加できません。 |  |  |
