@@ -31,10 +31,16 @@ Cách kiểm đã đặt đúng: trang Budgets & alerts liệt kê ngân sách c
 2. Kiểm: trang Usage and billing ghi **Blaze**; ngân sách ở bước 1 xuất hiện cho project.
 
 ## Bước 3. Bật API cần cho Functions
-Lệnh deploy ở bước 4 tự hỏi và bật các API: Cloud Functions, Cloud Build, Artifact Registry, Cloud Run. Trả lời `Y` khi được hỏi. (Nếu muốn bật trước: Console → APIs & Services → Library, tìm đúng bốn tên trên.) Không bật API khác.
+Lệnh deploy ở bước 4 tự hỏi và bật các API: Cloud Functions, Cloud Build, Artifact Registry, Cloud Run. Trả lời `Y` khi được hỏi. (Nếu muốn bật trước: Console → APIs & Services → Library, tìm đúng bốn tên trên.) Không bật API khác (ngoại lệ duy nhất: Compute Engine API ở bước 3b, chỉ để sinh tài khoản dịch vụ mặc định).
 
 ## Bước 3b. Cấp quyền cho Cloud Build (một lần, TRƯỚC khi deploy lần đầu)
-Cloud Build dựng Functions bằng tài khoản dịch vụ mặc định của Compute. Cấp cho nó vai trò dựng:
+Cloud Build dựng Functions bằng tài khoản dịch vụ mặc định của Compute. Trên project MỚI tài khoản này chưa tồn tại (lệnh cấp quyền báo `Service account ... does not exist`) vì nó chỉ được tạo khi bật Compute Engine API. Bật API (chỉ bật API, **không tạo máy ảo, không tốn tiền**; mục đích duy nhất là sinh tài khoản dịch vụ mặc định):
+```bash
+gcloud auth login      # đăng nhập ĐÚNG tài khoản Google chủ project (tài khoản cá nhân đã tạo best-note-cfce7)
+gcloud services enable compute.googleapis.com --project=best-note-cfce7
+firebase logout && firebase login   # cũng đúng tài khoản đó, nếu trước đó đăng nhập tài khoản khác
+```
+Rồi cấp cho nó vai trò dựng:
 ```bash
 gcloud projects add-iam-policy-binding best-note-cfce7 \
   --member="serviceAccount:86276681446-compute@developer.gserviceaccount.com" \
