@@ -82,7 +82,7 @@ Metadata đính kèm nằm trong Drift (`NoteAttachmentRows`, `localPath`), nộ
 `firebase/firestore.rules` đặt `workspaces/{wid}` và `members/{uid}`: `allow write: if false` ("chỉ Functions"). Nhưng `functions/` mới có `createWorkspace` chưa deploy, và deploy Functions cần **Blaze**; dự án ở **Spark** và chủ dự án không muốn nạp trước. Không có không gian thì không có chỗ ghi dữ liệu (`isMember(wid)` thất bại).
 
 ### 2.2 Phương án A: nâng Blaze, dùng `createWorkspace`
-- **Làm gì:** nâng project `teamnotes-dev` lên Blaze; deploy `createWorkspace` (đã có 25 dòng); app gọi callable lúc đăng nhập lần đầu. Rules giữ nguyên.
+- **Làm gì:** nâng project `best-note-cfce7` lên Blaze; deploy `createWorkspace` (đã có 25 dòng); app gọi callable lúc đăng nhập lần đầu. Rules giữ nguyên.
 - **Chi phí:** Blaze vẫn miễn phí trong hạn mức Spark của Firestore/Auth; Functions có hạn mức miễn phí hàng tháng nhưng **bắt buộc gắn thẻ thanh toán**; vượt hạn mức thì trả theo mức dùng. Đặt cảnh báo ngân sách (cảnh báo, **không** tự chặn chi tiêu). Cần bật Artifact Registry/Cloud Build cho deploy.
 - **Rủi ro:** (1) cần thẻ + quyết định tiền; (2) **lệch vùng**: Firestore ở `asia-east1` (Đài Loan) nhưng `functions/src/index.ts` đặt `asia-southeast1` và `ARCHITECTURE.md` ghi Singapore → độ trễ chéo vùng và phải sửa tài liệu/mã; (3) callable thêm một điểm lỗi lúc onboarding (offline lần đầu không tạo được không gian); (4) cold start vài giây.
 - **Lợi:** đúng kiến trúc đích; R3 (mời, vai trò, chuyển quyền) dùng chung hạ tầng.
@@ -184,7 +184,7 @@ Hạn mức Spark (số liệu tại thời điểm viết, **cần chủ dự �
 5. **Ngoại tuyến → trực tuyến:** cổng giả ném `RemoteUnavailable` giữa chừng; hàng đợi giữ nguyên thứ tự, lùi dần, không gửi lặp.
 6. **Riêng tư:** không đồng bộ khi chưa đăng nhập thật / chưa đồng ý / chưa bật; ghi chú khóa không bao giờ xuất hiện trong payload; không có email/nội dung trong thông báo lỗi.
 7. **Hiệu năng:** đo kéo về 5.000 ghi chú (phân trang 200, giao dịch từng trang) không làm giao diện giật (dùng cách đo của `docs/features/perf-search-5000`).
-8. **Không kiểm được ở agent:** chạy thật trên `teamnotes-dev` (cần deploy Rules, ngoài quyền) và hai thiết bị thật; ghi vào mô tả mỗi PR là "chưa kiểm".
+8. **Không kiểm được ở agent:** chạy thật trên `best-note-cfce7` (cần deploy Rules, ngoài quyền) và hai thiết bị thật; ghi vào mô tả mỗi PR là "chưa kiểm".
 
 ## 6. Các lát PR kế tiếp (đề xuất, sau khi chủ dự án trả lời)
 
@@ -219,7 +219,7 @@ Mỗi lát hoàn thành khi: test hợp đồng xanh cho cả bản giả và Em
 | 7 | **Project prod** | Tạo sau khi R2 chạy ổn trên dev; tách project, tách Rules | Chưa có prod thì bản prod vẫn dùng phiên cục bộ |
 | 8 | **Tách DB theo tài khoản** trên cùng máy | Tách theo `uid` (lát 0) trước khi bật đồng bộ | Không tách: người dùng thứ hai trên cùng máy thấy dữ liệu của người trước |
 | 9 | **App Check** (Play Integrity/App Attest) để giảm lạm dụng hạn mức khi dùng B | Bật khi chuẩn bị phát hành rộng (cần cấu hình Console, chủ dự án làm) | Không bật: rủi ro lạm dụng hạn mức Spark (mục 2.3a) |
-| 10 | **Cho phép agent deploy Rules lên `teamnotes-dev`** hay chủ dự án tự chạy | Chủ dự án tự chạy (lệnh trong `firebase/README.md`); agent chỉ kiểm bằng Emulator | Cho phép agent: cần cho phép bằng lời, theo ticket |
+| 10 | **Cho phép agent deploy Rules lên `best-note-cfce7`** hay chủ dự án tự chạy | Chủ dự án tự chạy (lệnh trong `firebase/README.md`); agent chỉ kiểm bằng Emulator | Cho phép agent: cần cho phép bằng lời, theo ticket |
 
 **Điểm dừng:** tôi (agent developer) dừng ở đây, không viết mã L3b. Khi chủ dự án trả lời mục 7, Tech Lead đưa các lát ở mục 6 vào hàng đợi.
 
@@ -230,7 +230,7 @@ Chủ dự án **chốt cả 10 mục trên theo đúng cột "Khuyến nghị"*
 - Phương án B (không Blaze, không Functions) cho R2; nâng Blaze chỉ khi bắt đầu R3. Vùng giữ `asia-east1`.
 - Ghi chú khóa không đồng bộ ("Chỉ ở máy này"); đồng bộ mặc định tắt, hỏi một lần; DB cục bộ tách theo `uid` trước khi bật đồng bộ (lát 0).
 - Tệp đính kèm và project prod hoãn.
-- **Agent không deploy Rules lên `teamnotes-dev`**: chủ dự án tự chạy lệnh trong `firebase/README.md`; agent chỉ kiểm bằng Emulator. App Check do chủ dự án cấu hình khi chuẩn bị phát hành rộng.
+- **Agent không deploy Rules lên `best-note-cfce7`**: chủ dự án tự chạy lệnh trong `firebase/README.md`; agent chỉ kiểm bằng Emulator. App Check do chủ dự án cấu hình khi chuẩn bị phát hành rộng.
 
 ### Quyết định Blaze (20/12/2026)
 

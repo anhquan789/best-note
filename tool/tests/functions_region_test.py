@@ -9,6 +9,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+PROJECT = __import__("json").loads((ROOT / ".firebaserc").read_text())["projects"]["default"]
 OLD = "asia-southeast1"
 
 
@@ -39,7 +40,7 @@ class FunctionsRegion(unittest.TestCase):
         p = ROOT / "firebase/BLAZE-SETUP.md"
         self.assertTrue(p.exists(), "thiếu firebase/BLAZE-SETUP.md")
         t = p.read_text()
-        for needle in ("cảnh báo ngân sách", "firebase deploy --only functions --project teamnotes-dev", "createWorkspace", "nhật ký", "chi phí", "quay về", "KHÔNG làm"):
+        for needle in ("cảnh báo ngân sách", f"firebase deploy --only functions --project {PROJECT}", "createWorkspace", "nhật ký", "chi phí", "quay về", "KHÔNG làm"):
             self.assertRegex(t.lower(), re.escape(needle.lower()), needle)
         self.assertLess(t.lower().index("cảnh báo ngân sách"), t.index("firebase deploy --only functions"), "cảnh báo ngân sách phải đứng trước bước deploy")
         self.assertNotRegex(t, r"AIza|private_key|@[a-z0-9-]+\.(com|net)")
