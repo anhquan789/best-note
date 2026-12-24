@@ -64,6 +64,6 @@ Không gian chung có `deleteAt` thì mọi vai vẫn đọc được nhưng kh�
 Chạy ở cùng thư mục như lệnh của mục Rules R3 ở trên:
 
 ```bash
-firebase deploy --only firestore:rules --project teamnotes-dev
-firebase deploy --only functions --project teamnotes-dev   # cần Blaze, xem BLAZE-SETUP.md
+firebase deploy --only firestore:rules --project best-note-cfce7
+firebase deploy --only functions --project best-note-cfce7   # cần Blaze, xem BLAZE-SETUP.md
 ```
