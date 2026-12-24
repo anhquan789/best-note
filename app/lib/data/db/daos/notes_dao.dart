@@ -22,7 +22,7 @@ class NotesDao {
   /// Ghi đè toàn bộ ghi chú (siêu dữ liệu, khối, thẻ) trong một giao dịch; chưa có thì thêm.
   Future<void> upsert(NoteRecord n) => _db.transaction(() async {
         final foreign = await (_db.select(_db.noteRows)..where((t) => t.id.equals(n.id) & t.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();
-        if (foreign != null) throw StateError('Ghi chú ${n.id} thuộc không gian khác');
+        if (foreign != null) throw StateError('note ${n.id} belongs to another workspace');
         await _db.into(_db.noteRows).insertOnConflictUpdate(_row(n));
         await (_db.delete(_db.noteBlockRows)..where((t) => t.noteId.equals(n.id))).go();
         await (_db.delete(_db.noteTagRows)..where((t) => t.noteId.equals(n.id))).go();
