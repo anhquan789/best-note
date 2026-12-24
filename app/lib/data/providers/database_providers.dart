@@ -54,7 +54,7 @@ final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((
 /// mở DB khác (mọi repository dựng lại theo) và đóng DB cũ, nên người sau không thấy dữ liệu của người trước. Đóng khi provider bị hủy.
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final uid = ref.watch(currentUserIdProvider);
-  final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid));
+  final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid), workspaceId: 'p_$uid');
   ref.onDispose(db.close);
   return db;
 });

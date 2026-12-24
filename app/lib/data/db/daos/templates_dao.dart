@@ -9,9 +9,12 @@ class TemplatesDao {
   TemplatesDao(this._db);
   final AppDatabase _db;
 
+  Expression<bool> _ws($TemplateRowsTable t) => t.workspaceId.equals(_db.workspaceId);
+
   Future<void> insert(NoteTemplate t) async {
-    final max = await (_db.selectOnly(_db.templateRows)..addColumns([_db.templateRows.position.max()])).map((r) => r.read(_db.templateRows.position.max())).getSingle();
+    final max = await (_db.selectOnly(_db.templateRows)..where(_db.templateRows.workspaceId.equals(_db.workspaceId))..addColumns([_db.templateRows.position.max()])).map((r) => r.read(_db.templateRows.position.max())).getSingle();
     await _db.into(_db.templateRows).insert(TemplateRowsCompanion.insert(
+      workspaceId: _db.workspaceId,
       id: t.id,
       name: t.name,
       description: Value(t.description),
@@ -24,7 +27,7 @@ class TemplatesDao {
   }
 
   Future<List<NoteTemplate>> all() async {
-    final rows = await (_db.select(_db.templateRows)..orderBy([(t) => OrderingTerm.asc(t.position)])).get();
+    final rows = await (_db.select(_db.templateRows)..where(_ws)..orderBy([(t) => OrderingTerm.asc(t.position)])).get();
     return [
       for (final r in rows)
         NoteTemplate(
@@ -45,10 +48,10 @@ class TemplatesDao {
   /// Thêm hoặc ghi đè theo id (dùng khi kéo mẫu từ máy chủ về). Mẫu mới vào [position] nếu có, không thì cuối danh sách; mẫu đã có giữ vị trí cũ
   /// trừ khi [position] được cho.
   Future<void> upsert(NoteTemplate t, {int? position}) async {
-    final exists = await (_db.select(_db.templateRows)..where((r) => r.id.equals(t.id))).getSingleOrNull() != null;
+    final exists = await (_db.select(_db.templateRows)..where((r) => r.id.equals(t.id) & _ws(r))).getSingleOrNull() != null;
     final blocks = jsonEncode([for (final b in t.blocks) {'k': b.kind.index, 't': b.text}]);
     if (exists) {
-      await (_db.update(_db.templateRows)..where((r) => r.id.equals(t.id))).write(TemplateRowsCompanion(
+      await (_db.update(_db.templateRows)..where((r) => r.id.equals(t.id) & _ws(r))).write(TemplateRowsCompanion(
         name: Value(t.name),
         description: Value(t.description),
         icon: Value(t.icon),
@@ -59,8 +62,9 @@ class TemplatesDao {
       ));
       return;
     }
-    final max = await (_db.selectOnly(_db.templateRows)..addColumns([_db.templateRows.position.max()])).map((r) => r.read(_db.templateRows.position.max())).getSingle();
+    final max = await (_db.selectOnly(_db.templateRows)..where(_db.templateRows.workspaceId.equals(_db.workspaceId))..addColumns([_db.templateRows.position.max()])).map((r) => r.read(_db.templateRows.position.max())).getSingle();
     await _db.into(_db.templateRows).insert(TemplateRowsCompanion.insert(
+      workspaceId: _db.workspaceId,
       id: t.id,
       name: t.name,
       description: Value(t.description),
@@ -72,7 +76,7 @@ class TemplatesDao {
     ));
   }
 
-  Future<void> rename(String id, String name) => (_db.update(_db.templateRows)..where((t) => t.id.equals(id))).write(TemplateRowsCompanion(name: Value(name)));
+  Future<void> rename(String id, String name) => (_db.update(_db.templateRows)..where((t) => t.id.equals(id) & _ws(t))).write(TemplateRowsCompanion(name: Value(name)));
 
-  Future<int> delete(String id) => (_db.delete(_db.templateRows)..where((t) => t.id.equals(id))).go();
+  Future<int> delete(String id) => (_db.delete(_db.templateRows)..where((t) => t.id.equals(id) & _ws(t))).go();
 }

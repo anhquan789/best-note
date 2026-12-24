@@ -1,3 +1,5 @@
+import 'package:drift/drift.dart';
+
 import '../../firebase/doc_store.dart';
 import '../app_database.dart';
 
@@ -8,14 +10,14 @@ class SyncCursorsDao {
   final AppDatabase _db;
 
   Future<DocCursor?> get(String entity) async {
-    final r = await (_db.select(_db.syncCursorRows)..where((t) => t.entity.equals(entity))).getSingleOrNull();
+    final r = await (_db.select(_db.syncCursorRows)..where((t) => t.entity.equals(entity) & t.workspaceId.equals(_db.workspaceId))).getSingleOrNull();
     return r == null ? null : DocCursor(DateTime.fromMicrosecondsSinceEpoch(r.updatedAtUs, isUtc: true), r.docId);
   }
 
   Future<void> set(String entity, DocCursor c) => _db.into(_db.syncCursorRows).insertOnConflictUpdate(
-        SyncCursorRowsCompanion.insert(entity: entity, updatedAtUs: c.updatedAt.toUtc().microsecondsSinceEpoch, docId: c.docId),
+        SyncCursorRowsCompanion.insert(workspaceId: _db.workspaceId, entity: entity, updatedAtUs: c.updatedAt.toUtc().microsecondsSinceEpoch, docId: c.docId),
       );
 
-  /// Xóa mọi con trỏ: lần kéo sau đọc lại từ đầu (đặt lại đồng bộ, đổi không gian).
-  Future<void> clear() => _db.delete(_db.syncCursorRows).go();
+  /// Xóa mọi con trỏ CỦA KHÔNG GIAN ĐANG CHỌN: lần kéo sau đọc lại từ đầu (đặt lại đồng bộ).
+  Future<void> clear() => (_db.delete(_db.syncCursorRows)..where((t) => t.workspaceId.equals(_db.workspaceId))).go();
 }

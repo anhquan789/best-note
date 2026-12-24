@@ -53,7 +53,7 @@ class DriftTemplatesRepository implements TemplatesRepository {
         final ids = [for (final t in await db.templates.all()) t.id]..remove(template.id);
         ids.insert(index.clamp(0, ids.length), template.id);
         for (var i = 0; i < ids.length; i++) {
-          await (db.update(db.templateRows)..where((r) => r.id.equals(ids[i]))).write(TemplateRowsCompanion(position: Value(i)));
+          await (db.update(db.templateRows)..where((r) => r.id.equals(ids[i]) & r.workspaceId.equals(db.workspaceId))).write(TemplateRowsCompanion(position: Value(i)));
         }
         await outbox?.record(entity: 'template', entityId: template.id, kind: OutboxKind.create, payload: templatePayload(template, index: ids.indexOf(template.id)), baseRevision: -1);
       });

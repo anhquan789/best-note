@@ -7,11 +7,11 @@ class SyncDeferredDao {
   SyncDeferredDao(this._db);
   final AppDatabase _db;
 
-  Future<void> add(String entity, String docId) => _db.into(_db.syncDeferredRows).insertOnConflictUpdate(SyncDeferredRowsCompanion.insert(entity: entity, docId: docId));
+  Future<void> add(String entity, String docId) => _db.into(_db.syncDeferredRows).insertOnConflictUpdate(SyncDeferredRowsCompanion.insert(workspaceId: _db.workspaceId, entity: entity, docId: docId));
 
-  Future<void> remove(String entity, String docId) => (_db.delete(_db.syncDeferredRows)..where((t) => t.entity.equals(entity) & t.docId.equals(docId))).go();
+  Future<void> remove(String entity, String docId) => (_db.delete(_db.syncDeferredRows)..where((t) => t.workspaceId.equals(_db.workspaceId) & t.entity.equals(entity) & t.docId.equals(docId))).go();
 
-  Future<List<String>> all(String entity) async => [for (final r in await (_db.select(_db.syncDeferredRows)..where((t) => t.entity.equals(entity))).get()) r.docId];
+  Future<List<String>> all(String entity) async => [for (final r in await (_db.select(_db.syncDeferredRows)..where((t) => t.workspaceId.equals(_db.workspaceId) & t.entity.equals(entity))).get()) r.docId];
 
-  Future<void> clear() => _db.delete(_db.syncDeferredRows).go();
+  Future<void> clear() => (_db.delete(_db.syncDeferredRows)..where((t) => t.workspaceId.equals(_db.workspaceId))).go();
 }

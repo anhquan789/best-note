@@ -43,7 +43,7 @@ class DriftFoldersRepository implements FoldersRepository {
         final known = idsInOrder.where((id) => all.any((f) => f.id == id)).toSet().toList();
         final order = [...known, for (final f in all) if (!known.contains(f.id)) f.id];
         for (var i = 0; i < order.length; i++) {
-          await (db.update(db.folderRows)..where((t) => t.id.equals(order[i]))).write(FolderRowsCompanion(position: Value(i)));
+          await (db.update(db.folderRows)..where((t) => t.id.equals(order[i]) & t.workspaceId.equals(db.workspaceId))).write(FolderRowsCompanion(position: Value(i)));
         }
         if (order.isNotEmpty) await outbox?.record(entity: 'folders', entityId: 'order', kind: OutboxKind.update, payload: {'ids': order}, baseRevision: -1);
       });
@@ -54,7 +54,7 @@ class DriftFoldersRepository implements FoldersRepository {
         // Mọi ghi chú trong thư mục bị đổi (ra khỏi thư mục / vào thùng rác): revision +1, đúng như máy chủ khi áp dụng thao tác xóa thư mục.
         await db.customUpdate('UPDATE notes SET revision = revision + 1 WHERE folder_id = ?', variables: [Variable<String>(id)], updates: {db.noteRows});
         if (notesToTrash) {
-          await (db.update(db.noteRows)..where((t) => t.folderId.equals(id) & t.deletedAt.isNull())).write(NoteRowsCompanion(deletedAt: Value(now().toUtc()), deletedBy: Value(actorId())));
+          await (db.update(db.noteRows)..where((t) => t.folderId.equals(id) & t.deletedAt.isNull() & t.workspaceId.equals(db.workspaceId))).write(NoteRowsCompanion(deletedAt: Value(now().toUtc()), deletedBy: Value(actorId())));
         }
         await db.folders.delete(id);
         await outbox?.record(entity: 'folder', entityId: id, kind: OutboxKind.delete, payload: {'notesToTrash': notesToTrash}, baseRevision: -1);

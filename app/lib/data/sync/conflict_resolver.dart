@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart' show BooleanExpressionOperators;
+
 import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import '../db/note_record.dart';
@@ -176,9 +178,9 @@ class ConflictResolver {
 
         // Bản cục bộ = đúng thứ máy chủ sẽ có sau khi gửi xong (revision = máy chủ, +1 nếu còn gì để gửi).
         final folderId = fin['folderId']! as String;
-        final folderOk = folderId.isEmpty || await (db.select(db.folderRows)..where((t) => t.id.equals(folderId))).getSingleOrNull() != null;
+        final folderOk = folderId.isEmpty || await (db.select(db.folderRows)..where((t) => t.id.equals(folderId) & t.workspaceId.equals(db.workspaceId))).getSingleOrNull() != null;
         final wantTags = [for (final t in (fin['tagIds'] as List)) if (t is String) t];
-        final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags))).get()) r.id};
+        final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
         final doc = merged.copyWith(folderId: folderOk ? folderId : '', revision: send ? rev + 1 : rev);
         final at = now().toUtc();
         final base = local ?? NoteRecord(doc: doc, updatedAt: at);

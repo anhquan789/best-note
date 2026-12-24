@@ -10,6 +10,9 @@ class NotesDao {
   NotesDao(this._db);
   final AppDatabase _db;
 
+  /// Điều kiện lọc theo không gian đang chọn (mọi truy vấn bảng `notes` đều gắn vào).
+  Expression<bool> _ws($NoteRowsTable t) => t.workspaceId.equals(_db.workspaceId);
+
   /// Thêm ghi chú mới cùng khối và thẻ trong một giao dịch (lỗi bất kỳ → không để lại gì). Id đã có thì ném.
   Future<void> insert(NoteRecord n) => _db.transaction(() async {
         await _db.into(_db.noteRows).insert(_row(n));
@@ -18,6 +21,8 @@ class NotesDao {
 
   /// Ghi đè toàn bộ ghi chú (siêu dữ liệu, khối, thẻ) trong một giao dịch; chưa có thì thêm.
   Future<void> upsert(NoteRecord n) => _db.transaction(() async {
+        final foreign = await (_db.select(_db.noteRows)..where((t) => t.id.equals(n.id) & t.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();
+        if (foreign != null) throw StateError('note ${n.id} belongs to another workspace');
         await _db.into(_db.noteRows).insertOnConflictUpdate(_row(n));
         await (_db.delete(_db.noteBlockRows)..where((t) => t.noteId.equals(n.id))).go();
         await (_db.delete(_db.noteTagRows)..where((t) => t.noteId.equals(n.id))).go();
@@ -25,14 +30,14 @@ class NotesDao {
       });
 
   Future<NoteRecord?> byId(String id) async {
-    final r = await (_db.select(_db.noteRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    final r = await (_db.select(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).getSingleOrNull();
     return r == null ? null : (await _hydrate([r])).single;
   }
 
   /// Còn hoạt động: ghim trước, rồi sửa gần nhất trước, rồi theo id.
   Future<List<NoteRecord>> listActive() async {
     final rows = await (_db.select(_db.noteRows)
-          ..where((t) => t.deletedAt.isNull())
+          ..where((t) => t.deletedAt.isNull() & _ws(t))
           ..orderBy([(t) => OrderingTerm.desc(t.pinned), (t) => OrderingTerm.desc(t.updatedAt), (t) => OrderingTerm.asc(t.id)]))
         .get();
     return _hydrate(rows);
@@ -41,19 +46,19 @@ class NotesDao {
   /// Thùng rác: xóa gần nhất trước.
   Future<List<NoteRecord>> listTrashed() async {
     final rows = await (_db.select(_db.noteRows)
-          ..where((t) => t.deletedAt.isNotNull())
+          ..where((t) => t.deletedAt.isNotNull() & _ws(t))
           ..orderBy([(t) => OrderingTerm.desc(t.deletedAt), (t) => OrderingTerm.asc(t.id)]))
         .get();
     return _hydrate(rows);
   }
 
-  Future<void> setPinned(String id, bool pinned) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(pinned: Value(pinned)));
+  Future<void> setPinned(String id, bool pinned) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(NoteRowsCompanion(pinned: Value(pinned)));
 
   /// [folderId] null hoặc rỗng = bỏ khỏi thư mục. Thư mục không tồn tại → khóa ngoài từ chối.
   Future<void> moveToFolder(String id, String? folderId) =>
-      (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(folderId: Value((folderId == null || folderId.isEmpty) ? null : folderId)));
+      (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(NoteRowsCompanion(folderId: Value((folderId == null || folderId.isEmpty) ? null : folderId)));
 
-  Future<void> setStyle(String id, int colorIndex, String icon) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(colorIndex: Value(colorIndex), icon: Value(icon)));
+  Future<void> setStyle(String id, int colorIndex, String icon) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(NoteRowsCompanion(colorIndex: Value(colorIndex), icon: Value(icon)));
 
   Future<void> setTags(String id, List<String> tagIds) => _db.transaction(() async {
         await (_db.delete(_db.noteTagRows)..where((t) => t.noteId.equals(id))).go();
@@ -63,18 +68,19 @@ class NotesDao {
       });
 
   Future<void> softDelete(String id, {required String by, required DateTime at}) =>
-      (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(NoteRowsCompanion(deletedAt: Value(at.toUtc()), deletedBy: Value(by)));
+      (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(NoteRowsCompanion(deletedAt: Value(at.toUtc()), deletedBy: Value(by)));
 
-  Future<void> restore(String id) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id))).write(const NoteRowsCompanion(deletedAt: Value(null), deletedBy: Value('')));
+  Future<void> restore(String id) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(const NoteRowsCompanion(deletedAt: Value(null), deletedBy: Value('')));
 
   /// Xóa hẳn; khối và liên kết thẻ đi theo nhờ khóa ngoài `ON DELETE CASCADE`. Người gọi phải dọn đính kèm TRƯỚC (`AttachmentCleanup`) để xử lý outbox và tệp cục bộ.
-  Future<int> purge(String id) => (_db.delete(_db.noteRows)..where((t) => t.id.equals(id))).go();
+  Future<int> purge(String id) => (_db.delete(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).go();
 
   /// Xóa hẳn ghi chú trong thùng rác có deletedAt TRƯỚC [cutoff] (nghiêm ngặt: đúng mốc thì còn).
   /// TODO: chưa có nơi gọi; khi nối phải dọn đính kèm từng ghi chú (`AttachmentCleanup`) thay vì xóa hàng loạt thẳng.
-  Future<int> purgeTrashedBefore(DateTime cutoff) => (_db.delete(_db.noteRows)..where((t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(cutoff.toUtc()))).go();
+  Future<int> purgeTrashedBefore(DateTime cutoff) => (_db.delete(_db.noteRows)..where((t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(cutoff.toUtc()) & _ws(t))).go();
 
   NoteRowsCompanion _row(NoteRecord n) => NoteRowsCompanion.insert(
+        workspaceId: _db.workspaceId,
         id: n.id,
         title: n.doc.title,
         folderId: Value(n.doc.folderId.isEmpty ? null : n.doc.folderId),
