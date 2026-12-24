@@ -91,7 +91,7 @@ describe('đồng bộ ma trận ↔ rules', () => {
     const named = new Set();
     for (const m of rules.matchAll(/(?:coll|sub) in \[([^\]]+)\]/g)) for (const s of m[1].matchAll(/'([A-Za-z]+)'/g)) named.add(s[1]);
     for (const m of rules.matchAll(/match \/([A-Za-z]+)\/\{/g)) named.add(m[1]);
-    for (const skip of ['users', 'workspaces', 'databases']) named.delete(skip); // users có test riêng; workspaces = "workspace"
+    for (const skip of ['users', 'workspaces', 'databases', 'memberships', 'limits']) named.delete(skip); // users và hai bộ con của nó (memberships, limits) có test riêng: rules-r3.test.mjs; workspaces = "workspace"
     const inMatrix = new Set(Object.keys(collections));
     const missing = [...named].filter((n) => !inMatrix.has(n));
     assert.deepEqual(missing, [], `bộ sưu tập có trong rules nhưng thiếu trong permissions.json: ${missing.join(', ')}`);

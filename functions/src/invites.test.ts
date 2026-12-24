@@ -325,12 +325,14 @@ describe('F3 lời mời trên Emulator', { skip }, () => {
     });
   });
 
-  test('Rules thật: client không đọc/ghi invites; người lạ không thấy tokenHash', async () => {
-    await seedWorkspace(W, { o: 'owner' });
+  test('Rules thật (R1): owner đọc được lời mời; thành viên thường và người lạ không; không ai ghi', async () => {
+    await seedWorkspace(W, { o: 'owner', e: 'editor' });
     await mk('o');
-    const ctx = env.authenticatedContext('o').firestore();
-    const { getDocs, collection } = await import('firebase/firestore');
-    const { assertFails } = await import('@firebase/rules-unit-testing');
-    await assertFails(getDocs(collection(ctx, 'workspaces', W, 'invites')));
+    const { getDocs, collection, setDoc, doc } = await import('firebase/firestore');
+    const { assertFails, assertSucceeds } = await import('@firebase/rules-unit-testing');
+    await assertSucceeds(getDocs(collection(env.authenticatedContext('o').firestore(), 'workspaces', W, 'invites')));
+    await assertFails(getDocs(collection(env.authenticatedContext('e').firestore(), 'workspaces', W, 'invites')));
+    await assertFails(getDocs(collection(env.authenticatedContext('xa').firestore(), 'workspaces', W, 'invites')));
+    await assertFails(setDoc(doc(env.authenticatedContext('o').firestore(), 'workspaces', W, 'invites', 'x'), { tokenHash: 'x' }));
   });
 });

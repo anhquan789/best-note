@@ -58,6 +58,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['eventId', 'occurrenceUtc', 'noteId', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('noteId', '') is string;
     }
     function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
+    function canAdmin(wid) { return isMember(wid) && role(wid) in ['owner', 'admin']; }
     // Xóa tài khoản ở máy khách (Q163, SYNC-DESIGN §5; Spark không có Functions): chỉ không gian cá nhân CỦA CHÍNH MÌNH và chỉ khi hồ sơ đã đặt cờ xóa.
     function accountDeleting(wid) {
       return signedIn() && wid == personalWid(request.auth.uid)
@@ -67,6 +68,16 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
+
+      // R3 (Q178): chỉ mục ngược "các không gian của tôi" do Functions ghi; chính chủ chỉ ĐỌC, không ai ghi (không tự thêm/nâng vai).
+      match /memberships/{wid} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow write: if false;
+      }
+      // Bộ đếm giới hạn (số không gian làm chủ, tần suất mời): chỉ Functions; client không đọc, không ghi.
+      match /limits/{doc} {
+        allow read, write: if false;
+      }
     }
 
     match /workspaces/{wid} {
@@ -110,8 +121,16 @@ service cloud.firestore {
         allow delete: if accountDeleting(wid) && uid == request.auth.uid; // chỉ thành viên của chính mình, khi đang xóa tài khoản; xóa thành viên khác: Functions (R3)
       }
 
+      // Lời mời chỉ có băm token (không có token thô): owner/admin đọc để hiện "Liên kết đang dùng"; ghi chỉ Functions.
       match /invites/{id} {
-        allow read, write: if false; // chỉ Functions
+        allow read: if canAdmin(wid);
+        allow write: if false;
+      }
+
+      // Nhật ký kiểm toán (không nội dung): owner/admin đọc; ghi chỉ Functions.
+      match /audit/{id} {
+        allow read: if canAdmin(wid);
+        allow write: if false;
       }
 
       match /notes/{nid} {
