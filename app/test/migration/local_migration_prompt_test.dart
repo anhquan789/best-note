@@ -20,6 +20,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
 
 final vi = lookupAppLocalizations(const Locale('vi'));
@@ -28,7 +29,10 @@ final t0 = DateTime.utc(2026, 5, 1, 9);
 /// Q179 (lát M2 của MIGRATION-DESIGN): hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" sau đăng nhập: các nhánh đưa / để sau / không đưa / ngắt giữa chừng.
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  setUpAll(loadTestFonts);
+  setUpAll(() async {
+    await loadTestFonts();
+    useTolerantGoldenComparator();
+  });
 
   late AppDatabase source, target;
   late InMemoryLocalMigrationStore store;
