@@ -14,12 +14,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 class FirebaseConfig(unittest.TestCase):
     def test_firebaserc_points_to_teamnotes_dev(self):
-        p = json.loads((ROOT / "firebase/.firebaserc").read_text())["projects"]
+        p = json.loads((ROOT / ".firebaserc").read_text())["projects"]
         for alias in ("default", "dev", "staging"):
             self.assertEqual(p.get(alias), "teamnotes-dev", alias)
 
     def test_prod_has_no_project_yet(self):
-        p = json.loads((ROOT / "firebase/.firebaserc").read_text())["projects"]
+        p = json.loads((ROOT / ".firebaserc").read_text())["projects"]
         self.assertNotIn("prod", p, "prod chưa có project: không trỏ tới tên cũ bestnote-prod")
         self.assertFalse([v for v in p.values() if v.startswith("bestnote-")])
 
@@ -27,6 +27,23 @@ class FirebaseConfig(unittest.TestCase):
         t = (ROOT / "firebase/README.md").read_text()
         for needle in ("cd firebase/rules-tests", "npm ci", "npm test", "Emulator", "teamnotes-dev", "không deploy"):
             self.assertIn(needle, t, needle)
+
+    def test_firebase_json_at_repo_root_with_no_path_outside_project(self):
+        # firebase-tools 14 từ chối `deploy --only functions` khi nguồn Functions nằm ngoài thư mục chứa firebase.json ("../functions is outside of project directory").
+        self.assertFalse((ROOT / "firebase/firebase.json").exists(), "chỉ một firebase.json, ở gốc repo")
+        cfg = json.loads((ROOT / "firebase.json").read_text())
+        paths = [cfg["firestore"]["rules"], cfg["firestore"]["indexes"], cfg["storage"]["rules"], cfg["hosting"]["public"]] + [f["source"] for f in cfg["functions"]]
+        for path in paths:
+            self.assertNotIn("..", path, path)
+            self.assertTrue((ROOT / path).exists(), f"{path} phải tồn tại")
+        self.assertEqual(cfg["functions"][0]["source"], "functions")
+
+    def test_no_doc_or_ci_still_uses_old_config_location(self):
+        out = subprocess.run(["git", "grep", "-n", "-e", "--config ../firebase.json", "--", ":!tool/tests"], cwd=ROOT, capture_output=True, text=True).stdout
+        self.assertEqual(out, "", "đường dẫn cấu hình cũ còn sót")
+        for f in ("firebase/BLAZE-SETUP.md", "firebase/README.md", "docs/qa/REAL-SYNC-CHECKLIST.md"):
+            t = (ROOT / f).read_text()
+            self.assertNotIn("cd firebase\nfirebase deploy", t, f)
 
     def test_no_secret_files_tracked(self):
         files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
