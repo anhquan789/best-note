@@ -112,6 +112,7 @@ enum ErrCode {
   eventTitleEmpty,
   taskTitleEmpty,
   shareStateLoadFail,
+  workspacePendingDeletion,
 }
 
 extension ErrCodeText on ErrCode {

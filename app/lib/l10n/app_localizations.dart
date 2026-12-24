@@ -10587,6 +10587,48 @@ abstract class AppLocalizations {
   /// **'Đã quá hạn hoàn tác'**
   String get wsAdminErrUndoExpired;
 
+  /// No description provided for @wsAdminErrPendingDeletion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước'**
+  String get wsAdminErrPendingDeletion;
+
+  /// No description provided for @wsAdminErrRecentLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại'**
+  String get wsAdminErrRecentLogin;
+
+  /// No description provided for @wsAdminErrLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn của gói miễn phí'**
+  String get wsAdminErrLimit;
+
+  /// No description provided for @errWorkspacePendingDeletion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian đang chờ xóa nên chưa đổi thành viên được.'**
+  String get errWorkspacePendingDeletion;
+
+  /// No description provided for @wsAdminCreateTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo không gian chung'**
+  String get wsAdminCreateTitle;
+
+  /// No description provided for @wsAdminCreateName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên không gian'**
+  String get wsAdminCreateName;
+
+  /// No description provided for @membersPageNoName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đặt tên'**
+  String get membersPageNoName;
+
   /// No description provided for @membersPageCount.
   ///
   /// In vi, this message translates to:

@@ -150,6 +150,11 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     state = AsyncData([for (final x in state.asData?.value ?? cur) x.id == id ? x.copyWith(clearDeletion: true) : x]);
   }
 
+  /// Tạo được không gian chung (chỉ khi quản trị chạy trên máy chủ).
+  bool get canCreate => false;
+
+  Future<void> createShared(String name) async => throw UnimplementedError();
+
   /// Chuyển sang không gian [id]; không vào được nơi đã bị gỡ hay không tồn tại. Làm được cả khi ngoại tuyến (mở mục đã tải).
   Future<void> switchTo(String id) async {
     final all = await future;
