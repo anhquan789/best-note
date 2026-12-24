@@ -131,6 +131,8 @@ class OutboxDao {
         remote: const Value(null),
       ));
 
+  Future<int> countRejectedElsewhere() => throw UnimplementedError();
+
   Future<List<OutboxOp>> byStatus(OutboxStatus status) async => [
         for (final r in await (_db.select(_t)
               ..where((r) => _ws(r) & r.status.equals(status.index))

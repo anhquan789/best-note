@@ -78,7 +78,9 @@ class AccountDeleter {
     required this.auth,
     required this.marker,
     required this.stopSync,
+    this.leaveShared,
   });
+  final Future<void> Function()? leaveShared;
   final AccountDeletionService service;
   final AccountAuth auth;
   final PendingDeletionMarker marker;
