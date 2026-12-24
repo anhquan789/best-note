@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3654 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3278; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3655 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3279; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -398,7 +398,7 @@ Tổng: 3654 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3
 | `localMigLockedNote` | local | (nhóm: local) | {n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ. | {n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync. | ロックしたメモ{n}件はこの端末にだけ残り、同期されません。 | {n} |  |
 | `localMigBroken` | local | (nhóm: local) | {n} mục không đọc được nên đã bỏ qua. | Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read. | 読み取れない項目が{n}件あり、スキップしました。 | {n} |  |
 
-## Còn lại (3278)
+## Còn lại (3279)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2652,6 +2652,7 @@ Tổng: 3654 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3
 | `authProfileUndo` | auth | (nhóm: auth) | Hoàn tác | Undo | 元に戻す |  |  |
 | `authProfileSave` | auth | (nhóm: auth) | Lưu | Save | 保存 |  |  |
 | `authProfileSaved` | auth | (nhóm: auth) | Đã lưu hồ sơ | Profile saved | プロフィールを保存しました |  |  |
+| `authProfileNotShared` | auth | (nhóm: auth) | Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng | Saved on this device, but your name in shared workspaces wasn’t updated. Try saving again when online | この端末には保存しましたが、共有ワークスペースの名前は更新できませんでした。オンラインのときにもう一度保存してください |  |  |
 | `authProfileNameEmpty` | auth | (nhóm: auth) | Vui lòng nhập tên hiển thị | Please enter a display name | 表示名を入力してください |  |  |
 | `authProfileNameTooLong` | auth | (nhóm: auth) | Tên quá dài (tối đa 40 ký tự) | Name is too long (40 characters max) | 名前が長すぎます（最大40文字） |  |  |
 | `authExpiredDeletedTitle` | auth | (nhóm: auth) | Tài khoản không còn tồn tại | This account no longer exists | アカウントは存在しません |  |  |
