@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart' as sql;
 
-import '../../data/db/db_helper.dart' show t0;
+import '../db/db_helper.dart' show t0;
 
 class _Owner extends CurrentRoleNotifier {
   @override
@@ -97,9 +97,10 @@ void main() {
     final base = c.read(baseDatabaseProvider);
     final w1 = AppDatabase.view(base, 'w1');
     OutboxOp rejected(String id) => OutboxOp(opId: id, entity: 'note', entityId: id, kind: OutboxKind.update, payload: '{}', baseRevision: 1, createdAt: t0, status: OutboxStatus.rejected);
-    await base.outbox.enqueue(rejected('pa'));
-    await base.outbox.enqueue(rejected('pb'));
-    await w1.outbox.enqueue(rejected('wa'));
+    for (final (db, id) in [(base, 'pa'), (base, 'pb'), (w1, 'wa')]) {
+      await db.outbox.enqueue(rejected(id));
+      await db.outbox.markRejected(id, reason: 'x');
+    }
     expect(await c.read(sharedRejectedCountProvider.future), 1, reason: 'chỉ thao tác của w1 là "ở không gian khác" so với DB gốc');
   });
 
