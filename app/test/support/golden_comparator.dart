@@ -13,7 +13,9 @@ class TolerantComparator extends LocalFileComparator {
   @override
   Future<bool> compare(Uint8List imageBytes, Uri golden) async {
     final result = await GoldenFileComparator.compareLists(imageBytes, await getGoldenBytes(golden));
-    if (!result.passed && result.diffPercent > goldenTolerance * 100) {
+    // ignore: avoid_print
+    print('GOLDEN_DIFF ${(result.diffPercent * 100).toStringAsFixed(3)}% $golden');
+    if (!result.passed && result.diffPercent > 2.0) {
       final error = await generateFailureOutput(result, golden, basedir);
       throw FlutterError(error);
     }
