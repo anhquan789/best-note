@@ -9832,6 +9832,61 @@ class AppLocalizationsEn extends AppLocalizations {
       'This link is wrong or was deleted. Check with the person who sent it to you.';
 
   @override
+  String get errInviteInvalid =>
+      'This invite code is wrong, has expired or was revoked.';
+
+  @override
+  String get errInviteJoinBlocked =>
+      'Couldn’t join: the workspace is full or you’ve tried too many times. Try again later.';
+
+  @override
+  String get linkShareLimit =>
+      'You’ve reached the invite limit. Revoke some or try again later';
+
+  @override
+  String get inviteCodeHeadline => 'Invite teammates with an invite code';
+
+  @override
+  String get inviteCodeShownOnce =>
+      'The code is shown once and works for one person. Copy or send it now.';
+
+  @override
+  String get inviteCodeCreate => 'Create invite code';
+
+  @override
+  String get inviteCodeCopy => 'Copy code';
+
+  @override
+  String get inviteCodeCopied => 'Invite code copied';
+
+  @override
+  String get inviteCodeSend => 'Send code';
+
+  @override
+  String get wsfPasteTitle => 'Enter an invite code';
+
+  @override
+  String get wsfPasteHint => 'Paste the invite code here';
+
+  @override
+  String get wsfPasteOpen => 'View invite';
+
+  @override
+  String get wsfLoginToSee => 'Sign in to view the invite';
+
+  @override
+  String get wsfLoginToSeeText =>
+      'After signing in you’ll come back to this invite.';
+
+  @override
+  String get wsfLogin => 'Sign in';
+
+  @override
+  String wsfJoinedPlain(String role) {
+    return 'You joined as $role.';
+  }
+
+  @override
   String get wsfInviteExpired => 'The link has expired';
 
   @override

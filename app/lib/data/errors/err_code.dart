@@ -113,6 +113,8 @@ enum ErrCode {
   taskTitleEmpty,
   shareStateLoadFail,
   workspacePendingDeletion,
+  inviteInvalid,
+  inviteJoinBlocked,
 }
 
 extension ErrCodeText on ErrCode {

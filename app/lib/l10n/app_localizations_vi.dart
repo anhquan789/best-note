@@ -9507,6 +9507,61 @@ class AppLocalizationsVi extends AppLocalizations {
       'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.';
 
   @override
+  String get errInviteInvalid =>
+      'Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.';
+
+  @override
+  String get errInviteJoinBlocked =>
+      'Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau.';
+
+  @override
+  String get linkShareLimit =>
+      'Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau';
+
+  @override
+  String get inviteCodeHeadline => 'Mời đồng đội bằng một mã mời';
+
+  @override
+  String get inviteCodeShownOnce =>
+      'Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay.';
+
+  @override
+  String get inviteCodeCreate => 'Tạo mã mời';
+
+  @override
+  String get inviteCodeCopy => 'Sao chép mã';
+
+  @override
+  String get inviteCodeCopied => 'Đã sao chép mã mời';
+
+  @override
+  String get inviteCodeSend => 'Gửi mã';
+
+  @override
+  String get wsfPasteTitle => 'Nhập mã mời';
+
+  @override
+  String get wsfPasteHint => 'Dán mã mời vào đây';
+
+  @override
+  String get wsfPasteOpen => 'Xem lời mời';
+
+  @override
+  String get wsfLoginToSee => 'Đăng nhập để xem lời mời';
+
+  @override
+  String get wsfLoginToSeeText =>
+      'Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này.';
+
+  @override
+  String get wsfLogin => 'Đăng nhập';
+
+  @override
+  String wsfJoinedPlain(String role) {
+    return 'Bạn vào với vai trò $role.';
+  }
+
+  @override
   String get wsfInviteExpired => 'Liên kết đã hết hạn';
 
   @override

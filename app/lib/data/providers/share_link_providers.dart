@@ -14,10 +14,16 @@ final shareLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
   return FakeShareLinkGateway();
 });
 
+/// Cổng của LỜI MỜI cho không gian đang mở.
+final inviteLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) => ref.watch(shareLinkGatewayProvider));
+
+/// Mời bằng mã để sao chép (chưa có tên miền cho liên kết).
+final inviteUsesCodeProvider = Provider<bool>((ref) => false);
+
 /// Cổng gửi ra bảng chia sẻ của hệ điều hành; null thì chỉ có nút Sao chép.
 final sharePortProvider = Provider<SharePort?>((ref) => ref.watch(releaseModeProvider) ? null : FakeSharePort());
 
-enum ShareLinkError { unavailable, forbidden, needsNetwork, messageLeaks, failed }
+enum ShareLinkError { unavailable, forbidden, needsNetwork, messageLeaks, failed, limitReached, pendingDeletion }
 
 class ShareLinkException implements Exception {
   const ShareLinkException(this.error);

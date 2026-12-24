@@ -9140,6 +9140,57 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsfInviteNotFoundText => 'このリンクは正しくないか削除されています。送ってくれた人に確認してください。';
 
   @override
+  String get errInviteInvalid => '招待コードが正しくないか、期限切れ、または取り消されています。';
+
+  @override
+  String get errInviteJoinBlocked =>
+      '参加できません。ワークスペースが満員か、試行回数が多すぎます。しばらくしてからお試しください。';
+
+  @override
+  String get linkShareLimit => '招待の上限に達しました。一部を取り消すか、後でお試しください';
+
+  @override
+  String get inviteCodeHeadline => '招待コードでメンバーを招待';
+
+  @override
+  String get inviteCodeShownOnce => 'コードは一度だけ表示され、1人が使用できます。今すぐコピーか送信してください。';
+
+  @override
+  String get inviteCodeCreate => '招待コードを作成';
+
+  @override
+  String get inviteCodeCopy => 'コードをコピー';
+
+  @override
+  String get inviteCodeCopied => '招待コードをコピーしました';
+
+  @override
+  String get inviteCodeSend => 'コードを送る';
+
+  @override
+  String get wsfPasteTitle => '招待コードを入力';
+
+  @override
+  String get wsfPasteHint => '招待コードを貼り付けてください';
+
+  @override
+  String get wsfPasteOpen => '招待を確認';
+
+  @override
+  String get wsfLoginToSee => '招待を確認するにはログインしてください';
+
+  @override
+  String get wsfLoginToSeeText => 'ログイン後、この招待に戻ります。';
+
+  @override
+  String get wsfLogin => 'ログイン';
+
+  @override
+  String wsfJoinedPlain(String role) {
+    return '$roleとして参加しました。';
+  }
+
+  @override
   String get wsfInviteExpired => 'リンクの有効期限が切れました';
 
   @override

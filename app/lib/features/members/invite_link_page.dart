@@ -48,6 +48,8 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
         ShareLinkError.needsNetwork => context.l10n.linkShareNeedNet,
         ShareLinkError.messageLeaks => context.l10n.linkShareMessageLeaks,
         ShareLinkError.failed => context.l10n.linkShareFailed,
+        ShareLinkError.limitReached => context.l10n.linkShareLimit,
+        ShareLinkError.pendingDeletion => context.l10n.wsAdminErrPendingDeletion,
       };
 
   Future<void> _create() async {
