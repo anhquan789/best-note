@@ -3,10 +3,14 @@ import 'dart:convert';
 import '../db/app_database.dart';
 import '../db/outbox_op.dart';
 
+/// Loại thực thể chỉ lưu trên máy (khung).
+const localOnlyEntities = <String>{'member', 'attachment'};
+
 /// Xếp thao tác ghi vào outbox. Gọi BÊN TRONG giao dịch ghi bản ghi gốc của repository để cả hai cùng có hoặc cùng không.
 /// Thời gian qua [now], mã thao tác (khóa idempotent gửi lên máy chủ) qua [newOpId].
 class OutboxRecorder {
-  OutboxRecorder(this.db, {required this.now, required this.newOpId, this.onRecorded});
+  OutboxRecorder(this.db, {required this.now, required this.newOpId, this.onRecorded, this.localOnly = localOnlyEntities});
+  final Set<String> localOnly;
   final AppDatabase db;
   final DateTime Function() now;
   final String Function() newOpId;
