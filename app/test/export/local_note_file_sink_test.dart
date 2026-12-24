@@ -82,7 +82,11 @@ void main() {
       final sink = LocalNoteFileSink(gw, tempDir: () async => dir);
       final a = sink.share(note('a.md', body: '1'));
       final b = sink.share(note('a.md', body: '2'));
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      // Chờ theo điều kiện (không đoán thời gian): cả hai lần chia sẻ đã bắt đầu và đang bị giữ; quá 5 s thì để expect bên dưới báo lỗi.
+      final waited = Stopwatch()..start();
+      while (gw.shares.length < 2 && waited.elapsed < const Duration(seconds: 5)) {
+        await Future<void>.delayed(const Duration(milliseconds: 5));
+      }
       expect(gw.shares.map((s) => s.path).toSet(), hasLength(2));
       gw.release();
       await Future.wait([a, b]);
