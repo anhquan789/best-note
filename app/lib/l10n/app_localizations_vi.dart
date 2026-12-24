@@ -8732,6 +8732,20 @@ class AppLocalizationsVi extends AppLocalizations {
   String get syncRejectedRowSub => 'Thường do hết quyền sửa';
 
   @override
+  String authDelSharedBlocked(String names) {
+    return 'Bạn còn làm chủ: $names. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản.';
+  }
+
+  @override
+  String authDelSharedPending(String names) {
+    return 'Đang chờ xóa: $names. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa.';
+  }
+
+  @override
+  String get syncRejectedSharedSub =>
+      'Có thay đổi ở không gian chung, vẫn giữ trên máy này';
+
+  @override
   String get syncOnDeviceSection => 'Dữ liệu trên máy';
 
   @override

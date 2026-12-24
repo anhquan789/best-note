@@ -8393,6 +8393,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get syncRejectedRowSub => '多くは編集権限がなくなったため';
 
   @override
+  String authDelSharedBlocked(String names) {
+    return 'あなたがオーナーのワークスペース：$names。アカウントを削除する前に、オーナー権限を譲渡するか削除してください。';
+  }
+
+  @override
+  String authDelSharedPending(String names) {
+    return '削除待ち：$names。アカウントを削除すると、この削除は誰も取り消せません。';
+  }
+
+  @override
+  String get syncRejectedSharedSub => '共有ワークスペースの変更を含みます。この端末に保存されています';
+
+  @override
   String get syncOnDeviceSection => 'この端末のデータ';
 
   @override
