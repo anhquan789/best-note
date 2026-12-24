@@ -112,4 +112,7 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
     _user = null;
     _changes.add(null);
   }
+
+  @override
+  Future<void> updateDisplayName(String name) async => throw UnimplementedError();
 }

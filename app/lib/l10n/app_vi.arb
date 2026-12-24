@@ -4045,6 +4045,7 @@
   "authProfileUndo": "Hoàn tác",
   "authProfileSave": "Lưu",
   "authProfileSaved": "Đã lưu hồ sơ",
+  "authProfileNotShared": "Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng",
   "authProfileNameEmpty": "Vui lòng nhập tên hiển thị",
   "authProfileNameTooLong": "Tên quá dài (tối đa 40 ký tự)",
   "authExpiredDeletedTitle": "Tài khoản không còn tồn tại",

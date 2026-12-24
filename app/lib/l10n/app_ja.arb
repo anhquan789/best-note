@@ -2567,6 +2567,7 @@
   "authProfileUndo": "元に戻す",
   "authProfileSave": "保存",
   "authProfileSaved": "プロフィールを保存しました",
+  "authProfileNotShared": "この端末には保存しましたが、共有ワークスペースの名前は更新できませんでした。オンラインのときにもう一度保存してください",
   "authProfileNameEmpty": "表示名を入力してください",
   "authProfileNameTooLong": "名前が長すぎます（最大40文字）",
   "authExpiredDeletedTitle": "アカウントは存在しません",

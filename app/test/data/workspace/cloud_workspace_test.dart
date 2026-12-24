@@ -188,12 +188,24 @@ void main() {
       expect(wiped, isEmpty);
     });
 
-    test('đổi tên: không gian cá nhân lưu máy; không gian chung chưa có hàm nên báo chưa khả dụng', () async {
+    test('đổi tên: không gian cá nhân lưu máy; không gian chung qua updateWorkspaceInfo', () async {
       final r = await admin();
       await r.updateInfo('local-ws', name: 'Tổ ấm', colorIndex: 2);
       expect((await r.loadAll()).first.name, 'Tổ ấm');
-      await expectLater(r.updateInfo('a', name: 'x', colorIndex: 0), adminError(WorkspaceAdminError.unavailable));
       expect(fn.calls, isEmpty);
+      await r.updateInfo('a', name: 'Nhóm mới', colorIndex: 5);
+      expect(fn.calls.single.$1, 'updateWorkspaceInfo');
+      expect(fn.calls.single.$2, {'workspaceId': 'a', 'name': 'Nhóm mới', 'colorIndex': 5});
+      fn.failure = const FunctionsFailure('failed-precondition', 'pendingDeletion');
+      await expectLater(r.updateInfo('a', name: 'x', colorIndex: 0), adminError(WorkspaceAdminError.pendingDeletion));
+    });
+
+    test('màu lấy từ tài liệu không gian; chưa có thì theo mã không gian', () async {
+      final before = {for (final w in await (await admin()).loadAll()) w.id: w.colorIndex};
+      await store.commit([DocWrite.set('workspaces/a', {'colorIndex': 6})]);
+      final after = {for (final w in await (await admin()).loadAll()) w.id: w.colorIndex};
+      expect(after['a'], 6);
+      expect(after['b'], before['b']);
     });
   });
 

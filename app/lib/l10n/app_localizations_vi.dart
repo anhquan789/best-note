@@ -8381,6 +8381,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authProfileSaved => 'Đã lưu hồ sơ';
 
   @override
+  String get authProfileNotShared =>
+      'Đã lưu trên máy này nhưng chưa cập nhật được tên ở không gian chung. Hãy thử lưu lại khi có mạng';
+
+  @override
   String get authProfileNameEmpty => 'Vui lòng nhập tên hiển thị';
 
   @override

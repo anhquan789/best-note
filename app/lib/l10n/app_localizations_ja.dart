@@ -8057,6 +8057,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authProfileSaved => 'プロフィールを保存しました';
 
   @override
+  String get authProfileNotShared =>
+      'この端末には保存しましたが、共有ワークスペースの名前は更新できませんでした。オンラインのときにもう一度保存してください';
+
+  @override
   String get authProfileNameEmpty => '表示名を入力してください';
 
   @override
