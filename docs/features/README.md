@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 206 thư mục chức năng.
+Tổng: 207 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -15,6 +15,7 @@ Tổng: 206 thư mục chức năng.
 | [analytics-allowlist-guard](analytics-allowlist-guard/README.md) | Q98: test quét mã giữ cho đo lường không bị lạm dụng | WP-15 |  |
 | [analytics-events](analytics-events/README.md) | Q95: ghi các sự kiện đo lường ở đúng thao tác | WP-15 |  |
 | [analytics-gate](analytics-gate/README.md) | Q92: cổng đo lường `AnalyticsSink` | WP-15 | `SCR-PRIV-CONSENT` |
+| [app-content-by-workspace](app-content-by-workspace/README.md) | Nội dung đọc/ghi đúng không gian đang chọn (Q189, phần 1) |  |  |
 | [app-icon](app-icon/README.md) | Icon ứng dụng BestMemo |  |  |
 | [app-lock](app-lock/README.md) | Khóa ứng dụng |  |  |
 | [app-multi-workspace-sync](app-multi-workspace-sync/README.md) | Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện) |  |  |
