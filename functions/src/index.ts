@@ -6,3 +6,6 @@ initializeApp();
 setGlobalOptions({ region: 'asia-east1', maxInstances: 10 });
 
 export { createWorkspace } from './workspace';
+export { setMemberRole } from './setMemberRole';
+export { removeMember } from './removeMember';
+export { leaveWorkspace } from './leaveWorkspace';
