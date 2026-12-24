@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, debugDefaultTargetPlatformOverride;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:best_note/core/env/app_env.dart';
@@ -24,8 +25,18 @@ void main() {
       expect('$o ${o.asMap}', isNot(contains('teamnotes')));
       expect('$o ${o.asMap}', isNot(contains('115247716196')));
     }
-    expect(firebaseOptionsFor(Flavor.dev)!.iosBundleId, 'com.bestnote.bestNote.dev');
-    expect(firebaseOptionsFor(Flavor.staging)!.iosBundleId, 'com.bestnote.bestNote.staging');
+  });
+
+  test('iOS: bundle id đúng từng flavor và có client ID Google của project mới', () {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    final dev = firebaseOptionsFor(Flavor.dev)!, staging = firebaseOptionsFor(Flavor.staging)!;
+    expect(dev.iosBundleId, 'com.bestnote.bestNote.dev');
+    expect(staging.iosBundleId, 'com.bestnote.bestNote.staging');
+    for (final o in [dev, staging]) {
+      expect(o.iosClientId, startsWith('86276681446-'));
+      expect(o.appId, contains(':ios:'));
+    }
   });
 
   test('prod chưa có cấu hình Firebase nên trả null (không dùng bản của dev)', () {
