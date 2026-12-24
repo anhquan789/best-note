@@ -1,10 +1,61 @@
+import { FieldValue, getFirestore, Timestamp, type DocumentReference, type Firestore } from 'firebase-admin/firestore';
+import { logger } from 'firebase-functions/v2';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
-import type { Firestore } from 'firebase-admin/firestore';
+import { membershipRef, ownedLimitRef, wsRef } from './workspace_common';
 
-export async function purgeExpiredWorkspaces(_db: Firestore, _now: Date = new Date()): Promise<number> {
-  throw new Error('chưa làm');
+/**
+ * Đánh dấu bắt đầu xóa và hạ bộ đếm của chủ, trong MỘT giao dịch: dấu `purgeStartedAt` bảo đảm chỉ hạ một lần
+ * dù chạy lại hay chạy song song. Trả `false` nếu không gian không còn hoặc không (còn) quá hạn.
+ */
+async function claim(db: Firestore, ref: DocumentReference, now: Date): Promise<boolean> {
+  return db.runTransaction(async (txn) => {
+    const data = (await txn.get(ref)).data();
+    const deleteAt = data?.deleteAt as Timestamp | undefined;
+    if (!deleteAt || deleteAt.toMillis() > now.getTime()) return false;
+    if (data?.purgeStartedAt) return true; // lượt trước đứt giữa chừng: làm tiếp
+    const limit = ownedLimitRef(db, String(data?.ownerUid));
+    const owned = Number((await txn.get(limit)).data()?.owned ?? 0);
+    txn.set(limit, { owned: Math.max(0, owned - 1), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    txn.update(ref, { purgeStartedAt: FieldValue.serverTimestamp() });
+    return true;
+  });
 }
 
+/**
+ * Xóa chỉ mục ngược, mọi tập con (members, invites, audit, dữ liệu) rồi mới đến tài liệu không gian.
+ * Tài liệu gốc xóa SAU CÙNG nên đứt giữa chừng thì lượt sau vẫn tìm thấy; `members` xóa sau `memberships` vì là nguồn để gỡ.
+ */
+async function purgeOne(db: Firestore, wid: string): Promise<void> {
+  const ref = wsRef(db, wid);
+  const members = await ref.collection('members').listDocuments();
+  const writer = db.bulkWriter();
+  for (const m of members) void writer.delete(membershipRef(db, m.id, wid));
+  await writer.close();
+  for (const sub of await ref.listCollections()) await db.recursiveDelete(sub);
+  await ref.delete();
+}
+
+/** Xóa thật mọi không gian đã quá hạn hoàn tác; trả số không gian đã xử lý. Idempotent. */
+export async function purgeExpiredWorkspaces(db: Firestore, now: Date = new Date()): Promise<number> {
+  const due = await db.collection('workspaces').where('deleteAt', '<=', Timestamp.fromDate(now)).get();
+  let purged = 0;
+  let failed = 0;
+  for (const doc of due.docs) {
+    try {
+      if (!(await claim(db, doc.ref, now))) continue;
+      await purgeOne(db, doc.id);
+      purged++;
+    } catch (error) {
+      // Một không gian lỗi không chặn các không gian khác; lượt sau làm lại.
+      failed++;
+      logger.error('purgeWorkspace lỗi', { workspaceId: doc.id, error });
+    }
+  }
+  logger.info('purgeWorkspace', { purged, failed });
+  return purged;
+}
+
+/** Chạy hằng ngày. */
 export const purgeWorkspace = onSchedule('every day 03:00', async () => {
-  throw new Error('chưa làm');
+  await purgeExpiredWorkspaces(getFirestore());
 });

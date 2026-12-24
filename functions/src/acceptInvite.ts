@@ -24,7 +24,8 @@ export const acceptInvite = onCall(async (request) => {
     const existing = await roleOf(txn, db, wid, uid);
     if (existing) return { workspaceId: wid, role: existing, alreadyMember: true };
 
-    if (!isActive(inv, Date.now())) throw invalidInvite();
+    // Đang chờ xóa: không nhận người mới (tránh chỉ mục mồ côi khi purge chạy).
+    if (!isActive(inv, Date.now()) || wsSnap.data()?.deleteAt) throw invalidInvite();
     const count = Number(wsSnap.data()?.memberCount ?? 0);
     if (count >= PLAN_LIMITS.free.members) throw new HttpsError('resource-exhausted', `Không gian đã đủ ${PLAN_LIMITS.free.members} thành viên (gói miễn phí)`);
 
