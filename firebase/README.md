@@ -6,7 +6,7 @@ Project dùng chung cho flavor dev và staging: **`teamnotes-dev`** (Firestore `
 
 ## Chạy test Security Rules bằng Emulator
 
-Cần Node 20+ và Java 11+ (Emulator Firestore là tệp Java; `firebase-tools` 14 chạy được với Java 18, bản 15 sẽ đòi JDK 21). Lần đầu Emulator tự tải về `~/.cache/firebase/emulators` (CI có cache thư mục này).
+Cần Node 22+ và Java 11+ (Emulator Firestore là tệp Java; `firebase-tools` 14 chạy được với Java 18, bản 15 sẽ đòi JDK 21). Lần đầu Emulator tự tải về `~/.cache/firebase/emulators` (CI có cache thư mục này).
 
 ```bash
 cd firebase/rules-tests
@@ -24,7 +24,7 @@ Test Dart gắn tag `emulator` (cổng `FirestoreRemoteGateway`, kho `DocStore`)
 
 ```bash
 cd firebase/rules-tests
-npx firebase emulators:exec --config ../firebase.json --only firestore --project demo-best-note "cd ../../app && flutter test --tags emulator"
+npx firebase emulators:exec --config ../../firebase.json --only firestore --project demo-best-note "cd ../../app && flutter test --tags emulator"
 ```
 
 CI: job `emulator` trong `.github/workflows/ci.yml`.
@@ -32,7 +32,7 @@ CI: job `emulator` trong `.github/workflows/ci.yml`.
 ## Chạy Emulator để thử app (Auth, Firestore, Storage)
 
 ```bash
-cd firebase
+# từ thư mục gốc repo (nơi có firebase.json)
 firebase emulators:start --only auth,firestore,storage --project demo-best-note
 ```
 
@@ -50,9 +50,9 @@ Hướng dẫn từng bước nâng Blaze, đặt cảnh báo ngân sách và de
 
 ## Rules R3 (lát R1, Q178): cần chủ dự án deploy lại Rules
 
-Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ đọc, không ai ghi), `users/{uid}/limits` (đóng hoàn toàn), `workspaces/{wid}/invites` và `workspaces/{wid}/audit` (owner/admin đọc, không ai ghi). `p_<uid>` không đổi. Lệnh (chạy từ thư mục `firebase/` của repo, KHÔNG chạy từ thư mục home):
+Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ đọc, không ai ghi), `users/{uid}/limits` (đóng hoàn toàn), `workspaces/{wid}/invites` và `workspaces/{wid}/audit` (owner/admin đọc, không ai ghi). `p_<uid>` không đổi. Lệnh (chạy từ thư mục gốc của repo, nơi có `firebase.json`):
 
 ```bash
-cd firebase   # từ thư mục gốc của repo đã clone
+cd "<thư mục gốc repo đã clone>"   # nơi có firebase.json (không phải thư mục firebase/)
 firebase deploy --only firestore:rules --project teamnotes-dev
 ```
