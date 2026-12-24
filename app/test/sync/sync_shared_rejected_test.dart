@@ -44,7 +44,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
   }
 
-  Finder countIn(String n) => find.descendant(of: find.byKey(const Key('rejected')), matching: find.text(n));
+  Finder countIn(String n) => find.descendant(of: find.byKey(const ValueKey('sync-row-rejected')), matching: find.text(n));
 
   testWidgets('đếm cả không gian chung và nói rõ trong dòng phụ', (tester) async {
     await pump(tester, own: 1, shared: 2);
