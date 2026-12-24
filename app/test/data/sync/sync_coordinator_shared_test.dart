@@ -3,6 +3,8 @@ import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/fake_remote_gateway.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
 import 'package:best_note/data/sync/sync_engine.dart';
+import 'package:drift/drift.dart' show ApplyInterceptor, QueryExecutor, QueryInterceptor;
+import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../db/db_helper.dart';
@@ -93,4 +95,25 @@ void main() {
     final v = await w1.outbox.countsWithElsewhere();
     expect((v.own.pending, v.own.rejected, v.pendingElsewhere), (1, 1, 1));
   });
+
+  test('refresh khi DB lỗi lúc đọc: bộ điều phối còn sống thì báo lỗi thật, đã hủy thì bỏ qua lặng lẽ', () async {
+    final boom = _Boom();
+    final d2 = AppDatabase(NativeDatabase.memory().interceptWith(boom));
+    addTearDown(d2.close);
+    final c2 = SyncCoordinator(engine: SyncEngine(db: d2, gateway: FakeRemoteGateway(), now: () => now, jitter: () => 1), db: d2, now: () => now, scheduler: FakeScheduler(), online: true);
+    await c2.refresh();
+    boom.on = true;
+    await expectLater(c2.refresh(), throwsA(isA<StateError>()));
+    c2.dispose();
+    await c2.refresh();
+  });
+}
+
+class _Boom extends QueryInterceptor {
+  bool on = false;
+  @override
+  Future<List<Map<String, Object?>>> runSelect(QueryExecutor e, String statement, List<Object?> args) {
+    if (on) throw StateError('DB đóng');
+    return e.runSelect(statement, args);
+  }
 }
