@@ -9,6 +9,7 @@ import 'package:best_note/data/providers/cloud_workspace_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/sync_providers.dart' show docStoreProvider;
+import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
 import 'package:best_note/data/workspace/functions_gateway.dart';
 import 'package:best_note/features/auth/profile_page.dart';
@@ -34,6 +35,7 @@ void main() {
   late FakeFunctionsGateway fn;
   late FakeFirebaseAuthGateway gw;
   late ProviderContainer c;
+  var ops = 0;
 
   Future<void> boot(WidgetTester tester, Widget home, {bool dark = false}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
@@ -58,6 +60,8 @@ void main() {
       authRepositoryProvider.overrideWithValue(auth),
       docStoreProvider.overrideWithValue(store),
       functionsGatewayProvider.overrideWithValue(fn),
+      // Ghi outbox mặc định gọi bộ điều phối đồng bộ ở Zone gốc (đồng hồ thật), giữ khóa DB trong đồng hồ giả của widget test.
+      outboxRecorderProvider.overrideWith((ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.utc(2026), newOpId: () => 'op${ops++}')),
     ]);
     addTearDown(c.dispose);
     await c.read(workspacesProvider.future);
