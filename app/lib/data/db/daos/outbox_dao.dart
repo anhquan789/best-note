@@ -131,15 +131,6 @@ class OutboxDao {
         remote: const Value(null),
       ));
 
-  /// Số thao tác ĐANG CHỜ gửi ở các không gian KHÁC không gian của DB này (để trạng thái đồng bộ không báo "đã đồng bộ" khi còn chờ).
-  Future<int> countPendingElsewhere() async {
-    final n = _t.opId.count();
-    final q = _db.selectOnly(_t)
-      ..addColumns([n])
-      ..where(_t.workspaceId.equals(_db.workspaceId).not() & _t.status.equals(OutboxStatus.pending.index));
-    return (await q.map((r) => r.read(n)!).getSingle());
-  }
-
   /// Số thao tác bị từ chối ở các không gian KHÁC không gian của DB này (không gian chung đồng bộ nền, cùng tệp).
   Future<int> countRejectedElsewhere() async {
     final n = _t.opId.count();
