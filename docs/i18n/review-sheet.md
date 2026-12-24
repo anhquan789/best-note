@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3651 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3277; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3654 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3278; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3651 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (321)
+## Chuỗi có tham số hoặc số nhiều (323)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -277,6 +277,8 @@ Tổng: 3651 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
 | `authConsentNotIncluded` | auth | (nhóm: auth) | {label}: không có | {label}: not included | {label}：なし | {label} |  |
 | `syncRejTitle` | sync | (nhóm: sync) | Thay đổi “{title}” không được áp dụng | The change “{title}” wasn't applied | 変更「{title}」は適用されませんでした | {title} |  |
+| `authDelSharedBlocked` | auth | (nhóm: auth) | Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản. | You still own: {names}. Transfer ownership or delete these workspaces before deleting your account. | あなたがオーナーのワークスペース：{names}。アカウントを削除する前に、オーナー権限を譲渡するか削除してください。 | {names} |  |
+| `authDelSharedPending` | auth | (nhóm: auth) | Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa. | Waiting to be deleted: {names}. Once your account is deleted, nobody can undo this. | 削除待ち：{names}。アカウントを削除すると、この削除は誰も取り消せません。 | {names} |  |
 | `syncOpRoleChangeTo` | sync | (nhóm: sync) | Đổi vai trò thành {role} | Change role to {role} | ロールを{role}に変更 | {role} |  |
 | `syncOpCreateNoun` | sync | (nhóm: sync) | Tạo {noun} | Create {noun} | {noun}を作成 | {noun} |  |
 | `syncOpEditNoun` | sync | (nhóm: sync) | Sửa {noun} | Edit {noun} | {noun}を編集 | {noun} |  |
@@ -396,7 +398,7 @@ Tổng: 3651 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `localMigLockedNote` | local | (nhóm: local) | {n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ. | {n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync. | ロックしたメモ{n}件はこの端末にだけ残り、同期されません。 | {n} |  |
 | `localMigBroken` | local | (nhóm: local) | {n} mục không đọc được nên đã bỏ qua. | Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read. | 読み取れない項目が{n}件あり、スキップしました。 | {n} |  |
 
-## Còn lại (3277)
+## Còn lại (3278)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2754,6 +2756,7 @@ Tổng: 3651 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `syncConflictsRow` | sync | (nhóm: sync) | Xung đột cần gộp | Conflicts to merge | マージが必要な競合 |  |  |
 | `syncConflictsRowSub` | sync | (nhóm: sync) | Gộp để không mất chữ nào | Merge so nothing is lost | 何も失わないようマージ |  |  |
 | `syncRejectedRowSub` | sync | (nhóm: sync) | Thường do hết quyền sửa | Usually because edit access was lost | 多くは編集権限がなくなったため |  |  |
+| `syncRejectedSharedSub` | sync | (nhóm: sync) | Có thay đổi ở không gian chung, vẫn giữ trên máy này | Includes shared workspace changes, still kept on this device | 共有ワークスペースの変更を含みます。この端末に保存されています |  |  |
 | `syncOnDeviceSection` | sync | (nhóm: sync) | Dữ liệu trên máy | On this device | この端末のデータ |  |  |
 | `syncViewOfflineRow` | sync | (nhóm: sync) | Xem được khi ngoại tuyến | Viewable offline | オフラインで閲覧可能 |  |  |
 | `syncViewOfflineSub` | sync | (nhóm: sync) | Ghi chú và lịch đã lưu trên máy | Notes and calendar saved on this device | この端末に保存済みのノートとカレンダー |  |  |
