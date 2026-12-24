@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3655 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3279; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3676 chuỗi; pháp lý 53; có tham số/số nhiều 326; còn lại 3297; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3655 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (323)
+## Chuỗi có tham số hoặc số nhiều (326)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -397,8 +397,11 @@ Tổng: 3655 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3
 | `localMigDoneText` | local | (nhóm: local) | Đã đưa {notes} ghi chú, {tasks} việc, {events} sự kiện vào tài khoản. | Moved {notes, plural, =1{1 note} other{{notes} notes}}, {tasks, plural, =1{1 task} other{{tasks} tasks}} and {events, plural, =1{1 event} other{{events} events}} into your account. | メモ{notes}件、タスク{tasks}件、予定{events}件をアカウントに移しました。 | {notes}, {tasks}, {events} |  |
 | `localMigLockedNote` | local | (nhóm: local) | {n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ. | {n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync. | ロックしたメモ{n}件はこの端末にだけ残り、同期されません。 | {n} |  |
 | `localMigBroken` | local | (nhóm: local) | {n} mục không đọc được nên đã bỏ qua. | Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read. | 読み取れない項目が{n}件あり、スキップしました。 | {n} |  |
+| `localDataUndoInfo` | local | (nhóm: local) | Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. | You can undo for {days, plural, =1{1 more day} other{{days} more days}}. Only records the move created and you haven't edited are removed. | あと{days}日以内なら元に戻せます。移行で作られ、まだ編集していない項目だけが削除されます。 | {days} (số nhiều/chọn) |  |
+| `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
+| `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 
-## Còn lại (3279)
+## Còn lại (3297)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3681,3 +3684,21 @@ Tổng: 3655 chuỗi; pháp lý 53; có tham số/số nhiều 323; còn lại 3
 | `localMigFailText` | local | (nhóm: local) | Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau. | What was already moved is kept. You can try again now, or the app will ask again next time you open it. | 移せた分はそのまま残ります。今すぐ再試行するか、次回アプリを開いたときにもう一度確認します。 |  |  |
 | `localMigRetry` | local | (nhóm: local) | Thử lại | Try again | 再試行 |  |  |
 | `localMigClose` | local | (nhóm: local) | Đóng | Close | 閉じる |  |  |
+| `localDataTitle` | local | (nhóm: local) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
+| `localDataLead` | local | (nhóm: local) | Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy. | What you created before signing in is still on this device. You can move it into your account any time; nothing is removed from the device. | ログイン前に作成した内容はこの端末に残っています。いつでもアカウントに移せます。端末からは何も削除されません。 |  |  |
+| `localDataNone` | local | (nhóm: local) | Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào. | There is no signed-out data on this device, or you are not signed in to a real account yet, so nothing can be moved. | この端末にログイン前のデータがないか、実際のアカウントにログインしていないため移せません。 |  |  |
+| `localDataStateNever` | local | (nhóm: local) | Chưa đưa vào tài khoản | Not moved into your account | アカウントに未移行 |  |  |
+| `localDataStateDone` | local | (nhóm: local) | Đã đưa vào tài khoản | Moved into your account | アカウントに移行済み |  |  |
+| `localDataStateInProgress` | local | (nhóm: local) | Đang đưa dở, chưa xong | Move started, not finished | 移行が途中です |  |  |
+| `localDataMove` | local | (nhóm: local) | Đưa vào tài khoản | Move into account | アカウントに移す |  |  |
+| `localDataResume` | local | (nhóm: local) | Tiếp tục đưa | Continue moving | 移行を続ける |  |  |
+| `localDataUndo` | local | (nhóm: local) | Hoàn tác lần đưa | Undo the move | 移行を元に戻す |  |  |
+| `localDataUndoAskTitle` | local | (nhóm: local) | Gỡ những gì vừa đưa khỏi tài khoản? | Remove what was just moved from your account? | 移したデータをアカウントから削除しますか？ |  |  |
+| `localDataUndoAskText` | local | (nhóm: local) | Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau. | Only records created by the move and not edited by you are removed. The originals on this device are untouched and you can move them again later. | 移行で作られ、編集していない項目だけを削除します。この端末の元データには触れず、後で再度移せます。 |  |  |
+| `localDataUndoConfirm` | local | (nhóm: local) | Hoàn tác | Undo | 元に戻す |  |  |
+| `localDataUndoCancel` | local | (nhóm: local) | Giữ lại | Keep | 残す |  |  |
+| `localMigPausedTitle` | local | (nhóm: local) | Tạm dừng | Paused | 一時停止 |  |  |
+| `localMigPausedText` | local | (nhóm: local) | Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai. | The send queue is full or a usage limit was reached. Everything moved so far is kept; tap Continue in a few minutes or tomorrow. | 送信キューが満杯か、利用上限に達しました。ここまでに移した分は保持されます。数分後または明日に「続ける」を押してください。 |  |  |
+| `localMigResume` | local | (nhóm: local) | Tiếp tục | Continue | 続ける |  |  |
+| `settingsCatItemLocalDataTitle` | settings | (nhóm: settings) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
+| `settingsCatItemLocalDataDesc` | settings | (nhóm: settings) | Đưa vào tài khoản, hoàn tác trong 7 ngày | Move into your account, undo within 7 days | アカウントへ移行、7日以内なら元に戻せます |  |  |

@@ -7,7 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 String hashUid(String uid) => sha256.convert(utf8.encode('best-note-local-migration|$uid')).toString();
 
 /// [declined]: người dùng chọn "Không đưa" (DB `local` vẫn nguyên; chỉ hỏi lại khi có bản ghi mới).
-enum LocalMigrationState { inProgress, done, declined }
+/// [paused]: lượt đưa dừng giữa chừng vì hạn mức/hàng đợi gửi đầy; hỏi lại (tiếp tục) lần sau, không nhân đôi.
+enum LocalMigrationState { inProgress, done, declined, paused }
 
 /// Dấu xử lý của DB `local` (một dấu duy nhất cho cả máy): đã đưa cho tài khoản nào, đang dở hay xong, và "dáng" của `local` lúc đó
 /// (số bản ghi + mốc sửa mới nhất) để biết sau này có bản ghi MỚI hay không.
@@ -33,6 +34,10 @@ class LocalMigrationMark {
 abstract interface class LocalMigrationStore {
   Future<LocalMigrationMark?> read();
   Future<void> write(LocalMigrationMark mark);
+
+  /// Sổ các bản ghi do lượt đưa tạo ra, dạng `entity:id` (để hoàn tác 7 ngày chỉ gỡ đúng những bản ghi đó).
+  Future<List<String>> readLedger();
+  Future<void> writeLedger(List<String> entries);
 }
 
 class InMemoryLocalMigrationStore implements LocalMigrationStore {
@@ -41,6 +46,11 @@ class InMemoryLocalMigrationStore implements LocalMigrationStore {
   Future<LocalMigrationMark?> read() async => _mark;
   @override
   Future<void> write(LocalMigrationMark mark) async => _mark = mark;
+  List<String> _ledger = const [];
+  @override
+  Future<List<String>> readLedger() async => _ledger;
+  @override
+  Future<void> writeLedger(List<String> entries) async => _ledger = List.of(entries);
 }
 
 /// Lưu trong SharedPreferences; dữ liệu hỏng coi như chưa có dấu.
@@ -62,4 +72,21 @@ class PrefsLocalMigrationStore implements LocalMigrationStore {
 
   @override
   Future<void> write(LocalMigrationMark mark) => _prefs.setString(_key, jsonEncode(mark.toJson()));
+
+  static const _ledgerKey = 'local_migration_ledger';
+
+  @override
+  Future<List<String>> readLedger() async {
+    final s = _prefs.getString(_ledgerKey);
+    if (s == null) return const [];
+    try {
+      final j = jsonDecode(s);
+      return j is List ? [for (final e in j) if (e is String) e] : const [];
+    } catch (_) {
+      return const [];
+    }
+  }
+
+  @override
+  Future<void> writeLedger(List<String> entries) => _prefs.setString(_ledgerKey, jsonEncode(entries));
 }
