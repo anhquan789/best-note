@@ -134,15 +134,14 @@ void main() {
     expect((await target.events.byId('e1'))!.attendees, ['u1', 'khac']);
   });
 
-  test('ghi chú khóa không sang, được báo trong kết quả; liên kết và tệp đính kèm của nó cũng không sang', () async {
+  test('ghi chú khóa chỉ được SAO sang (dạng chỉ ở máy này, không vào outbox), được báo trong kết quả; liên kết sự kiện của nó không sang', () async {
     await seed();
     locked = {'n1'};
     final r = await migrator().run();
     expect(r.notes, 1);
     expect(r.lockedNoteIds, ['n1']);
-    expect(await target.notes.byId('n1'), isNull);
+    expect(await target.notes.byId('n1'), isNotNull, reason: 'quyết định câu 3 của chủ dự án: sao sang tài khoản dạng chỉ ở máy này');
     expect(await target.eventNotes.all(), isEmpty);
-    expect(await target.attachments.forNote('n1'), isEmpty);
     expect([for (final o in await pending()) if (o.entity == 'note') o.entityId], ['n2']);
     expect(await source.notes.byId('n1'), isNotNull, reason: 'vẫn ở DB local');
   });
