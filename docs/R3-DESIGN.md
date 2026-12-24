@@ -130,7 +130,7 @@ Mỗi lát ≤ ~400 dòng đổi chính; có test đi kèm (`test:` trước `fe
 | A2 | `feat/app-multi-workspace-sync` | Cổng và `SyncCoordinator` theo danh sách không gian (từ `memberships`); chuyển không gian đang chọn; xử lý mất quyền (xóa dữ liệu máy) | A1, R1 | — |
 | A3 | `feat/app-workspace-real-admin` | Nối `WorkspaceAdminRepository` thật qua callable (tạo, đổi vai, đuổi, rời, chuyển quyền, xóa/hoàn tác) | F2, F4, A2 | — |
 | A4 | `feat/app-invite-real` | Nối `InviteLinkPage`/`JoinPage`/liên kết sâu `/join/<token>` với `createInvite/previewInvite/acceptInvite` | F3, A2 | cấu hình liên kết sâu (iOS/Android) |
-| T1 | `test/r3-journey` | Hành trình Emulator hai người dùng: tạo → mời → tham gia → sửa chung → đổi vai → đuổi → dữ liệu máy bị xóa; cập nhật `docs/qa/REAL-SYNC-CHECKLIST.md` cho R3 | A4 | thử thật trên `teamnotes-dev` |
+| T1 | `test/r3-journey` | Hành trình Emulator hai người dùng: tạo → mời → tham gia → sửa chung → đổi vai → đuổi → dữ liệu máy bị xóa; cập nhật `docs/qa/REAL-SYNC-CHECKLIST.md` cho R3 | A4 | thử thật trên `best-note-cfce7` |
 
 Thứ tự đề xuất: F0 → F1 → (F2 ‖ A1) → (F3 ‖ F4 ‖ R1) → A2 → (A3 ‖ A4) → T1. Số PR ≈ 11.
 

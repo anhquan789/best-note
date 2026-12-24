@@ -85,7 +85,7 @@ jobs:
         working-directory: firebase/rules-tests
         run: npx firebase emulators:exec --config ../../firebase.json --only firestore --project demo-best-note-functions "cd ../../functions && npm test"
 
-  # Hợp đồng cổng đồng bộ (DocStore, FirestoreRemoteGateway) chạy trên Firestore Emulator thật; project demo-* nên không gọi mạng, không chạm teamnotes-dev.
+  # Hợp đồng cổng đồng bộ (DocStore, FirestoreRemoteGateway) chạy trên Firestore Emulator thật; project demo-* nên không gọi mạng, không chạm best-note-cfce7.
   emulator:
     runs-on: ubuntu-latest
     steps:

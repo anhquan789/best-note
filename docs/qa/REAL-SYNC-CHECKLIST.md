@@ -1,4 +1,4 @@
-# Kiểm đồng bộ trên Firebase thật (`teamnotes-dev`)
+# Kiểm đồng bộ trên Firebase thật (`best-note-cfce7`)
 
 > Dành cho chủ dự án, không cần rành kỹ thuật. Làm lần lượt từ phần 0. Mỗi ca ở phần 2 có ô **Đạt / Không đạt**: điền `[x]` vào một ô. Gặp lỗi thì xem phần 3 rồi dùng mẫu ở phần 4 để báo.
 > Tài liệu này chỉ hướng dẫn kiểm; **không** dán email, mật khẩu, mã tài khoản (uid) hay khóa nào vào đây hay vào báo lỗi (kho công khai).
@@ -11,22 +11,22 @@
   cd app && flutter run --flavor dev -t lib/main_dev.dart
   ```
   (Bản dev/staging ở chế độ debug mặc định dùng dữ liệu thật, trừ khi thêm `--dart-define=FAKE_DATA=true`: **đừng thêm**.)
-- Project là `teamnotes-dev` (Spark, Firestore asia-east1, dùng chung cho dev và staging).
+- Project là `best-note-cfce7` (Blaze, Firestore asia-east1, dùng chung cho dev và staging; project cũ `teamnotes-dev` đã bỏ vì chính sách tổ chức chặn quyền gọi Functions).
 
 ---
 
 ## 0. Triển khai Rules và cách biết đã đúng
 
-Agent **không** tự deploy; chỉ chủ dự án chạy. Cần đã đăng nhập Firebase CLI (`firebase login`) bằng tài khoản có quyền trên `teamnotes-dev`.
+Agent **không** tự deploy; chỉ chủ dự án chạy. Cần đã đăng nhập Firebase CLI (`firebase login`) bằng tài khoản có quyền trên `best-note-cfce7`.
 
 ```bash
 cd "<thư mục gốc repo đã clone>"   # nơi có firebase.json
-firebase deploy --only firestore:rules --project teamnotes-dev
+firebase deploy --only firestore:rules --project best-note-cfce7
 ```
 
 Cách biết đã deploy đúng:
 1. Lệnh kết thúc bằng dòng `Deploy complete!` (không có chữ `Error`).
-2. Mở Firebase Console → dự án `teamnotes-dev` → **Firestore Database** → thẻ **Rules**: dòng "Published" ghi thời điểm vừa deploy, và nội dung có đoạn `function personalWid(uid) { return 'p_' + uid; }` cùng dòng `allow get: if signedIn() && wid == personalWid(request.auth.uid);` (đọc không gian cá nhân của chính mình).
+2. Mở Firebase Console → dự án `best-note-cfce7` → **Firestore Database** → thẻ **Rules**: dòng "Published" ghi thời điểm vừa deploy, và nội dung có đoạn `function personalWid(uid) { return 'p_' + uid; }` cùng dòng `allow get: if signedIn() && wid == personalWid(request.auth.uid);` (đọc không gian cá nhân của chính mình).
 3. Làm lại bước deploy mỗi khi có PR sửa `firebase/firestore.rules` (PR sẽ ghi rõ). PR #490 (sửa lỗi lần đồng bộ đầu `permission-denied`) **bắt buộc** phải deploy.
 
 | Ca | Kết quả mong đợi | Đạt | Không đạt |
@@ -73,7 +73,7 @@ Ghi chú về dữ liệu tạo **trước khi đăng nhập** ("Dùng trên má
 
 ## 3. Xem dữ liệu trong Firebase Console và dấu hiệu lỗi thường gặp
 
-**Xem tài liệu**: Console → dự án `teamnotes-dev` → **Firestore Database** → **Data**. Đường dẫn: `workspaces` → `p_<mã tài khoản>` → các nhóm `notes`, `events`, `tasks`, `tags`, `templates`, `eventNotes`, `members`. Mỗi ghi chú có `title`, `revision`, `updatedAt`, `blocks`. Chỉ xem, **đừng sửa hay xóa tay** (làm lệch revision).
+**Xem tài liệu**: Console → dự án `best-note-cfce7` → **Firestore Database** → **Data**. Đường dẫn: `workspaces` → `p_<mã tài khoản>` → các nhóm `notes`, `events`, `tasks`, `tags`, `templates`, `eventNotes`, `members`. Mỗi ghi chú có `title`, `revision`, `updatedAt`, `blocks`. Chỉ xem, **đừng sửa hay xóa tay** (làm lệch revision).
 
 **Lỗi thường gặp**
 

@@ -1,6 +1,6 @@
 # Firebase của best-note
 
-Project dùng chung cho flavor dev và staging: **`teamnotes-dev`** (Firestore `(default)` ở asia-east1, gói Spark). Flavor `prod` **chưa có project** nên không có bí danh `prod` trong `.firebaserc`; khi có thì thêm vào đó.
+Project dùng chung cho flavor dev và staging: **`best-note-cfce7`** (Firestore `(default)` ở asia-east1, gói Blaze; project số `86276681446`, tài khoản Google cá nhân, không thuộc tổ chức Workspace). Đổi project: `python3 tool/set_firebase_project.py <project-id>` rồi `flutterfire configure`. Flavor `prod` **chưa có project** nên không có bí danh `prod` trong `.firebaserc`; khi có thì thêm vào đó.
 
 > Quy tắc hiện tại (ticket LOGIC-FIRST): **không deploy** (`firebase deploy` rules/indexes/functions), không nâng Blaze, không đổi cấu hình Console. Mọi thứ kiểm bằng Emulator và bản giả có test; deploy là việc của chủ dự án.
 
@@ -14,7 +14,7 @@ npm ci
 npm test
 ```
 
-`npm test` chạy `firebase emulators:exec --only firestore --project demo-best-note "node --test"`: project `demo-*` nên **không gọi mạng và không chạm `teamnotes-dev`**. Gồm: `firestore.rules.test.mjs` (các kịch bản cụ thể) và `permissions.matrix.test.mjs` (ma trận vai trò × thao tác × bộ sưu tập sinh từ `permissions.json`, cùng file mà test Dart đọc, kèm kiểm đồng bộ ma trận ↔ rules). Gồm cả `personal-workspace.test.mjs` (Rules phương án B: tạo đúng một không gian cá nhân `p_<uid>`, các ca tấn công). `notes-cas.test.mjs` (Rules CAS ghi chú). `docs-rules.test.mjs` (sự kiện, việc, thẻ, mẫu, liên kết). Kết quả hiện tại: 661 test, 0 lỗi.
+`npm test` chạy `firebase emulators:exec --only firestore --project demo-best-note "node --test"`: project `demo-*` nên **không gọi mạng và không chạm `best-note-cfce7`**. Gồm: `firestore.rules.test.mjs` (các kịch bản cụ thể) và `permissions.matrix.test.mjs` (ma trận vai trò × thao tác × bộ sưu tập sinh từ `permissions.json`, cùng file mà test Dart đọc, kèm kiểm đồng bộ ma trận ↔ rules). Gồm cả `personal-workspace.test.mjs` (Rules phương án B: tạo đúng một không gian cá nhân `p_<uid>`, các ca tấn công). `notes-cas.test.mjs` (Rules CAS ghi chú). `docs-rules.test.mjs` (sự kiện, việc, thẻ, mẫu, liên kết). Kết quả hiện tại: 661 test, 0 lỗi.
 
 CI: job `rules` trong `.github/workflows/ci.yml` chạy đúng lệnh trên mỗi PR.
 
@@ -44,7 +44,7 @@ Hướng dẫn từng bước nâng Blaze, đặt cảnh báo ngân sách và de
 
 ## Việc chỉ chủ dự án làm (agent chỉ đề xuất lệnh)
 
-- Triển khai rules lên `teamnotes-dev`: `firebase deploy --only firestore:rules --project teamnotes-dev` (chưa chạy; rules, kể cả phần không gian cá nhân `p_<uid>`, hiện **chưa** được triển khai; đồng bộ thật chỉ chạy được sau khi chủ dự án chạy lệnh này).
+- Triển khai rules lên `best-note-cfce7`: `firebase deploy --only firestore:rules --project best-note-cfce7` (chưa chạy; rules, kể cả phần không gian cá nhân `p_<uid>`, hiện **chưa** được triển khai; đồng bộ thật chỉ chạy được sau khi chủ dự án chạy lệnh này).
 - Nâng Blaze (cần cho Cloud Functions), tạo project prod, đổi nhà cung cấp đăng nhập, hạn chế khóa API.
 - Không bao giờ commit `google-services.json`, `GoogleService-Info.plist`, khóa service account hay mật khẩu (kho công khai); `tool/tests/firebase_config_test.py` kiểm điều này.
 
@@ -54,5 +54,5 @@ Thay đổi so với bản đang chạy: `users/{uid}/memberships` (chính chủ
 
 ```bash
 cd "<thư mục gốc repo đã clone>"   # nơi có firebase.json (không phải thư mục firebase/)
-firebase deploy --only firestore:rules --project teamnotes-dev
+firebase deploy --only firestore:rules --project best-note-cfce7
 ```
