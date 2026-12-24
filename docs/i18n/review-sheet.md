@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3270; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3651 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3277; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -396,7 +396,7 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `localMigLockedNote` | local | (nhóm: local) | {n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ. | {n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync. | ロックしたメモ{n}件はこの端末にだけ残り、同期されません。 | {n} |  |
 | `localMigBroken` | local | (nhóm: local) | {n} mục không đọc được nên đã bỏ qua. | Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read. | 読み取れない項目が{n}件あり、スキップしました。 | {n} |  |
 
-## Còn lại (3270)
+## Còn lại (3277)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2021,6 +2021,13 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `wsAdminErrNameMismatch` | ws | (nhóm: ws) | Tên bạn gõ chưa khớp với tên không gian | The name you typed doesn't match the workspace name | 入力した名前がワークスペース名と一致しません |  |  |
 | `wsAdminErrInvalidTarget` | ws | (nhóm: ws) | Người nhận phải đang là thành viên khác của không gian này | The recipient must be another member of this workspace | 受け取る人は、このワークスペースの別のメンバーである必要があります |  |  |
 | `wsAdminErrUndoExpired` | ws | (nhóm: ws) | Đã quá hạn hoàn tác | The undo window has passed | 元に戻せる期限が過ぎました |  |  |
+| `wsAdminErrPendingDeletion` | ws | (nhóm: ws) | Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước | This workspace is waiting to be deleted. Undo the deletion first | このワークスペースは削除待ちです。先に削除を取り消してください |  |  |
+| `wsAdminErrRecentLogin` | ws | (nhóm: ws) | Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại | For your security, sign out, sign in again, then retry | 安全のため、一度ログアウトして再度ログインしてからお試しください |  |  |
+| `wsAdminErrLimit` | ws | (nhóm: ws) | Đã đạt giới hạn của gói miễn phí | You have reached the limit of the free plan | 無料プランの上限に達しました |  |  |
+| `errWorkspacePendingDeletion` | err | (nhóm: err) | Không gian đang chờ xóa nên chưa đổi thành viên được. | This workspace is waiting to be deleted, so members can’t be changed. | 削除待ちのため、メンバーは変更できません。 |  |  |
+| `wsAdminCreateTitle` | ws | (nhóm: ws) | Tạo không gian chung | Create a shared workspace | 共有ワークスペースを作成 |  |  |
+| `wsAdminCreateName` | ws | (nhóm: ws) | Tên không gian | Workspace name | ワークスペース名 |  |  |
+| `membersPageNoName` | members | (nhóm: members) | Chưa đặt tên | No name yet | 名前未設定 |  |  |
 | `membersPageSentNow` | members | (nhóm: members) | Gửi vừa xong | Sent just now | たった今送信 |  |  |
 | `membersPageSentYesterday` | members | (nhóm: members) | Gửi hôm qua | Sent yesterday | 昨日送信 |  |  |
 | `trashPurge` | trash | (nhóm: trash) | Xóa vĩnh viễn | Delete permanently | 完全に削除 |  |  |

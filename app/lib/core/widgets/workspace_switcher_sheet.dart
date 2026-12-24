@@ -37,6 +37,13 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(context.l10n.wsAdminSoon)));
 
+  /// Đóng bảng chuyển khi đã tạo xong (không gian mới đã được mở).
+  Future<void> _create(BuildContext context) async {
+    final nav = Navigator.of(context);
+    final created = await showEventSheet<bool>(context, (_) => const _CreateSharedSheet());
+    if (created == true && nav.canPop()) nav.pop();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
@@ -65,8 +72,89 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
           Row(children: [
             Expanded(child: PillButton(label: context.l10n.wsAdminHaveInvite, kind: BtnKind.tonal, leading: 'link', onTap: () => _soon(context))),
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: PillButton(label: context.l10n.wsAdminCreate, leading: 'plus', onTap: () => _soon(context))),
+            Expanded(
+              child: PillButton(
+                key: const Key('switcher-create'),
+                label: context.l10n.wsAdminCreate,
+                leading: 'plus',
+                onTap: () => ref.read(workspacesProvider.notifier).canCreate ? _create(context) : _soon(context),
+              ),
+            ),
           ]),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Đặt tên rồi tạo không gian chung. Lỗi (kể cả mất mạng) hiện ngay tại đây, hộp không đóng.
+class _CreateSharedSheet extends ConsumerStatefulWidget {
+  const _CreateSharedSheet();
+
+  @override
+  ConsumerState<_CreateSharedSheet> createState() => _CreateSharedSheetState();
+}
+
+class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
+  final _name = TextEditingController();
+  WorkspaceAdminError? _error;
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(workspacesProvider.notifier).createShared(_name.text);
+      if (mounted) Navigator.of(context).pop(true);
+    } on WorkspaceAdminException catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = e.error;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Semantics(header: true, child: Text(context.l10n.wsAdminCreateTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+          const SizedBox(height: AppTokens.s3),
+          if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.wsAdminErrorText(_error!))),
+          Semantics(
+            label: context.l10n.wsAdminCreateName,
+            textField: true,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.touch),
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
+              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.stroke)),
+              child: TextField(
+                key: const Key('create-name'),
+                controller: _name,
+                autofocus: true,
+                onSubmitted: (_) => _submit(),
+                style: ts(t.ink, AppTokens.tBody),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.wsAdminCreateName, hintStyle: ts(t.ink3, AppTokens.tBody)),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppTokens.s3),
+          PillButton(key: const Key('create-submit'), label: context.l10n.wsAdminCreate, leading: 'plus', onTap: _busy ? null : _submit),
         ]),
       ),
     );

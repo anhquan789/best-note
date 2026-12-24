@@ -5811,6 +5811,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wsAdminErrUndoExpired => 'Đã quá hạn hoàn tác';
 
   @override
+  String get wsAdminErrPendingDeletion =>
+      'Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước';
+
+  @override
+  String get wsAdminErrRecentLogin =>
+      'Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại';
+
+  @override
+  String get wsAdminErrLimit => 'Đã đạt giới hạn của gói miễn phí';
+
+  @override
+  String get errWorkspacePendingDeletion =>
+      'Không gian đang chờ xóa nên chưa đổi thành viên được.';
+
+  @override
+  String get wsAdminCreateTitle => 'Tạo không gian chung';
+
+  @override
+  String get wsAdminCreateName => 'Tên không gian';
+
+  @override
+  String get membersPageNoName => 'Chưa đặt tên';
+
+  @override
   String membersPageCount(int n) {
     return 'Thành viên · $n';
   }

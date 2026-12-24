@@ -6,6 +6,10 @@ import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../fake/fake_workspace_admin_repository.dart';
 import '../local/local_workspace_admin_repository.dart';
 import '../local/local_workspace_store.dart';
+import '../workspace/cloud_workspace_repositories.dart';
+import 'cloud_workspace_providers.dart';
+import 'database_providers.dart';
+import 'sync_providers.dart' show docStoreProvider;
 import '../repositories/workspace_admin_repository.dart';
 import '../workspace/danger_policy.dart';
 import '../workspace/workspace_policy.dart';
@@ -13,13 +17,30 @@ import '../rules/workspace_rules.dart';
 import 'members_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Release chưa có cổng máy chủ (TODO M1): không gian cá nhân lưu cục bộ, các thao tác cần máy chủ báo "chưa khả dụng".
-final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((ref) => ref.watch(releaseModeProvider) ? LocalWorkspaceAdminRepository(LocalWorkspaceStore(ref.watch(sharedPreferencesProvider))) : FakeWorkspaceAdminRepository());
+/// Đăng nhập thật: quản trị trên máy chủ (Functions). Dữ liệu thật mà chưa đăng nhập: không gian cá nhân lưu cục bộ, thao tác cần máy chủ
+/// báo "chưa khả dụng". Còn lại: bản giả.
+final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((ref) {
+  if (!ref.watch(releaseModeProvider)) return FakeWorkspaceAdminRepository();
+  final local = LocalWorkspaceAdminRepository(LocalWorkspaceStore(ref.watch(sharedPreferencesProvider)));
+  final uid = ref.watch(cloudAdminUidProvider);
+  if (uid == null) return local;
+  return CloudWorkspaceAdminRepository(
+    local: local,
+    store: ref.watch(docStoreProvider)!,
+    functions: ref.watch(functionsGatewayProvider)!,
+    uid: uid,
+    wipe: (wid) => ref.read(appDatabaseProvider).purgeWorkspace(wid),
+    now: ref.watch(clockProvider),
+  );
+});
 
 /// Id không gian đang mở. TODO(M1): lưu lựa chọn cuối cùng của người dùng.
 class CurrentWorkspaceIdNotifier extends Notifier<String> {
   @override
-  String build() => ref.watch(releaseModeProvider) ? localWorkspaceId : 'w1';
+  String build() {
+    ref.watch(cloudAdminUidProvider); // đổi tài khoản thì về không gian mặc định
+    return ref.watch(releaseModeProvider) ? localWorkspaceId : 'w1';
+  }
   void set(String id) => state = id;
 }
 
@@ -31,6 +52,14 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     final repo = ref.watch(workspaceAdminRepositoryProvider);
     if (repo == null) throw const WorkspaceAdminException(WorkspaceAdminError.unavailable);
     return repo.loadAll();
+  }
+
+  /// Trên máy chủ, vai của người dùng là vai ở không gian đang mở (bản giả/cục bộ giữ cách cũ).
+  void _followRole(List<WorkspaceSummary> all) {
+    if (ref.read(cloudAdminUidProvider) == null) return;
+    final id = ref.read(currentWorkspaceIdProvider);
+    final role = all.where((w) => w.id == id).firstOrNull?.role;
+    if (role != null) ref.read(currentRoleProvider.notifier).set(role);
   }
 
   /// Đổi tên/màu không gian đang mở. Kiểm quyền, mạng và tên trước; lưu lỗi thì giữ nguyên tên cũ.
@@ -116,6 +145,7 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     state = AsyncData(rest);
     final next = switchable(rest).firstOrNull?.id ?? '';
     ref.read(currentWorkspaceIdProvider.notifier).set(next);
+    _followRole(rest);
     return next;
   }
 
@@ -150,6 +180,24 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     state = AsyncData([for (final x in state.asData?.value ?? cur) x.id == id ? x.copyWith(clearDeletion: true) : x]);
   }
 
+  /// Tạo được không gian chung (chỉ khi quản trị chạy trên máy chủ).
+  bool get canCreate => ref.read(workspaceAdminRepositoryProvider) is SharedWorkspaceCreator;
+
+  /// Tạo không gian chung rồi mở nó. Cần mạng; thất bại thì không đổi gì.
+  Future<void> createShared(String name) async {
+    final trimmed = name.trim();
+    final repo = _repo();
+    if (repo is! SharedWorkspaceCreator) throw const WorkspaceAdminException(WorkspaceAdminError.unavailable);
+    _needOnline();
+    if (trimmed.isEmpty) throw const WorkspaceAdminException(WorkspaceAdminError.emptyName);
+    if (trimmed.runes.length > workspaceNameMax) throw const WorkspaceAdminException(WorkspaceAdminError.nameTooLong);
+    final id = await _call(() => (repo as SharedWorkspaceCreator).create(trimmed));
+    final all = await _call(repo.loadAll);
+    state = AsyncData(all);
+    ref.read(currentWorkspaceIdProvider.notifier).set(id);
+    _followRole(all);
+  }
+
   /// Chuyển sang không gian [id]; không vào được nơi đã bị gỡ hay không tồn tại. Làm được cả khi ngoại tuyến (mở mục đã tải).
   Future<void> switchTo(String id) async {
     final all = await future;
@@ -157,6 +205,7 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     if (target == null) throw const WorkspaceAdminException(WorkspaceAdminError.notFound);
     if (target.removed) throw const WorkspaceAdminException(WorkspaceAdminError.removed);
     ref.read(currentWorkspaceIdProvider.notifier).set(id);
+    _followRole(all);
   }
 }
 
