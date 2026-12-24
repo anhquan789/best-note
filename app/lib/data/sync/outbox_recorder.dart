@@ -3,7 +3,9 @@ import 'dart:convert';
 import '../db/app_database.dart';
 import '../db/outbox_op.dart';
 
-/// Loại thực thể chỉ lưu trên máy (khung).
+/// Loại thực thể CHƯA có đường lên máy chủ (cổng đẩy không hỗ trợ): tên hồ sơ (`member`; tên lên tài khoản đi qua `syncMemberProfile`)
+/// và tệp đính kèm (`attachment`; chưa tải lên Storage). Không xếp hàng, nếu không chúng thành "thay đổi bị từ chối" dù người dùng không làm gì sai.
+/// Khi có đường lên máy chủ thì gỡ khỏi đây.
 const localOnlyEntities = <String>{'member', 'attachment'};
 
 /// Xếp thao tác ghi vào outbox. Gọi BÊN TRONG giao dịch ghi bản ghi gốc của repository để cả hai cùng có hoặc cùng không.
@@ -19,6 +21,10 @@ class OutboxRecorder {
   final void Function()? onRecorded;
 
   Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async {
+    if (localOnly.contains(entity)) {
+      onRecorded?.call(); // vẫn báo có ghi cục bộ để giao diện làm mới
+      return;
+    }
     final op = OutboxOp(
       opId: newOpId(),
       entity: entity,
