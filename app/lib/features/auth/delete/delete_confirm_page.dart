@@ -60,6 +60,9 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
 
   bool get _real => ref.read(accountDeleterProvider) != null;
 
+  /// Cách xác minh theo tài khoản (mật khẩu, Google, hoặc chỉ Apple); mặc định mật khẩu.
+  List<AuthProviderKind> get _methods => ref.read(accountAuthProvider)?.reauthMethods ?? const [AuthProviderKind.password];
+
   Future<void> _verify() async {
     final auth = ref.read(accountAuthProvider);
     if (auth == null || _busy) return;
@@ -73,6 +76,26 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
       if (mounted) setState(() => _verified = true);
     } on AuthException catch (e) {
       if (mounted) setState(() => _authError = e.code);
+    } catch (_) {
+      if (mounted) setState(() => _authError = AuthErrorCode.unknown);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _verifyWith(AuthProviderKind kind) async {
+    final auth = ref.read(accountAuthProvider);
+    if (auth == null || _busy) return;
+    setState(() {
+      _busy = true;
+      _authError = null;
+    });
+    try {
+      await auth.reauthenticateWithProvider(kind);
+      if (mounted) setState(() => _verified = true);
+    } on AuthException catch (e) {
+      // Người dùng tự hủy: im lặng, chưa xóa gì.
+      if (mounted) setState(() => _authError = e.code == AuthErrorCode.cancelled ? null : e.code);
     } catch (_) {
       if (mounted) setState(() => _authError = AuthErrorCode.unknown);
     } finally {
@@ -179,27 +202,45 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
               ],
               if (!_verified && _real) ...[
                 const SizedBox(height: AppTokens.s3),
-                Container(
-                  key: const Key('del-password'),
-                  height: AppTokens.touch,
-                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-                  decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d14), border: Border.all(color: t.line, width: 1.5)),
-                  alignment: Alignment.centerLeft,
-                  child: TextField(
-                    controller: _password,
-                    obscureText: true,
-                    enableSuggestions: false,
-                    autocorrect: false,
-                    style: ts(t.ink, AppTokens.tBody),
-                    decoration: InputDecoration.collapsed(hintText: context.l10n.authDelConfirmPasswordHint),
+                if (_methods.isEmpty)
+                  NoteBox(key: const Key('del-apple-device'), tone: NoteTone.warn, icon: 'info', text: context.l10n.authDelAppleOtherDevice)
+                else if (ref.read(accountAuthProvider)?.appleAccessRemovedByHand ?? false) ...[
+                  NoteBox(key: const Key('del-apple-hand'), tone: NoteTone.info, icon: 'info', text: context.l10n.authDelAppleByHand),
+                  const SizedBox(height: AppTokens.s3),
+                ],
+                if (_methods.contains(AuthProviderKind.password)) ...[
+                  Container(
+                    key: const Key('del-password'),
+                    height: AppTokens.touch,
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                    decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.d14), border: Border.all(color: t.line, width: 1.5)),
+                    alignment: Alignment.centerLeft,
+                    child: TextField(
+                      controller: _password,
+                      obscureText: true,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      style: ts(t.ink, AppTokens.tBody),
+                      decoration: InputDecoration.collapsed(hintText: context.l10n.authDelConfirmPasswordHint),
+                    ),
                   ),
-                ),
+                  const SizedBox(height: AppTokens.s3),
+                  PillButton(label: context.l10n.authDelConfirmVerifyBtn, onTap: _busy ? null : _verify),
+                ],
+                for (final k in _methods.where((k) => k == AuthProviderKind.google || k == AuthProviderKind.apple)) ...[
+                  if (k != _methods.first || _methods.contains(AuthProviderKind.password)) const SizedBox(height: AppTokens.s3),
+                  PillButton(
+                    key: Key('del-reauth-${k.name}'),
+                    label: k == AuthProviderKind.google ? context.l10n.authDelConfirmVerifyGoogle : context.l10n.authDelConfirmVerifyApple,
+                    leading: 'shield',
+                    kind: BtnKind.tonal,
+                    onTap: _busy ? null : () => _verifyWith(k),
+                  ),
+                ],
                 if (_authError != null) ...[
                   const SizedBox(height: AppTokens.s2),
                   Text(authErrorMessage(context, _authError!), key: const Key('del-auth-error'), style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700)),
                 ],
-                const SizedBox(height: AppTokens.s3),
-                PillButton(label: context.l10n.authDelConfirmVerifyBtn, onTap: _busy ? null : _verify),
               ],
             ]),
           ),
@@ -237,6 +278,11 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
             const SizedBox(height: AppTokens.s3),
             PillButton(label: context.l10n.authDelConfirmFinal, kind: BtnKind.danger, onTap: !_busy && _typed.text.trim().toUpperCase() == context.l10n.authDelConfirmWord ? _finish : null),
           ],
+          if (_verified && _authError != null)
+            Padding(
+              padding: const EdgeInsets.only(top: AppTokens.s3),
+              child: Text(authErrorMessage(context, _authError!), key: const Key('del-final-error'), style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700)),
+            ),
           if (_busy && _verified) ...[
             const SizedBox(height: AppTokens.s4),
             Row(key: const Key('del-running'), mainAxisAlignment: MainAxisAlignment.center, children: [

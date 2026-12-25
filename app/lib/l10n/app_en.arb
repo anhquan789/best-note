@@ -2658,6 +2658,14 @@
   "syncRejDoneTitle": "This change has been handled",
   "syncRejDoneBody": "Nothing left to do here.",
   "syncRejTitle": "The change “{title}” wasn't applied",
+  "syncRejReasonPermission": "You no longer have permission to edit in this workspace. Copy the content if you need it, or ask the owner to restore your access.",
+  "syncRejReasonLocked": "The note is locked, so this was not sent from your device. Copy the content if you need it, then discard the change.",
+  "syncRejReasonGone": "This item is no longer on the server; someone else may have deleted it. Keep what you need, then discard the change.",
+  "syncRejReasonPurged": "This item was permanently deleted elsewhere. Keep what you need, then discard the change.",
+  "syncRejReasonTooLarge": "The content is too large to sync (about 900 KB at most). Split it into several shorter notes.",
+  "syncRejReasonApp": "The app could not send this change. Update the app; your content is still on this device.",
+  "syncRejReasonUnknown": "The server did not accept this change. Your content is still on this device; copy it if needed and try editing again.",
+  "syncRejTechDetail": "Technical detail: {code}",
   "syncRejDefaultReason": "The server didn't accept this change.",
   "syncRejOthersOk": "Your other changes are still syncing normally.",
   "syncRejActionFail": "Couldn't do that. Your content is still safe on this device. Please try again.",
@@ -3803,5 +3811,11 @@
       }
     }
   },
-  "wsLostNoticeUnknown": "You are no longer in the workspace you had open, so we switched you to your personal space"
+  "wsLostNoticeUnknown": "You are no longer in the workspace you had open, so we switched you to your personal space",
+  "authLoginErrRevoke": "Couldn’t revoke the Apple sign-in access, so nothing was deleted. Please try again.",
+  "authDelConfirmVerifyGoogle": "Verify with Google",
+  "authDelConfirmVerifyApple": "Verify with Apple",
+  "authDelAppleByHand": "You also sign in with Apple. This device can’t remove that access: after deleting, open Settings on an Apple device, tap your name, choose Sign in with Apple and remove this app.",
+  "authDelAppleOtherDevice": "This account only signs in with Apple, so it has to be verified on an iPhone or iPad. Open the app there to delete your account.",
+  "authErrWrongAccount": "That isn’t the account you’re signed in with. Please choose the right one."
 }

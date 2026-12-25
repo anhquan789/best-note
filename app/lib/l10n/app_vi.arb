@@ -4172,6 +4172,21 @@
       }
     }
   },
+  "syncRejReasonPermission": "Bạn không còn quyền sửa ở không gian này. Chép lại nội dung nếu cần, hoặc nhờ chủ không gian cấp lại quyền.",
+  "syncRejReasonLocked": "Ghi chú đang khóa nên phần này không được gửi ra khỏi máy. Chép lại nội dung nếu cần, rồi bỏ thay đổi.",
+  "syncRejReasonGone": "Mục này không còn trên máy chủ, có thể đã bị người khác xóa. Giữ lại nội dung bạn cần rồi bỏ thay đổi.",
+  "syncRejReasonPurged": "Mục này đã bị xóa vĩnh viễn ở nơi khác. Giữ lại nội dung bạn cần rồi bỏ thay đổi.",
+  "syncRejReasonTooLarge": "Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn.",
+  "syncRejReasonApp": "Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy.",
+  "syncRejReasonUnknown": "Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại.",
+  "syncRejTechDetail": "Chi tiết kỹ thuật: {code}",
+  "@syncRejTechDetail": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "syncRejDefaultReason": "Máy chủ không nhận thay đổi này.",
   "syncRejOthersOk": "Các thay đổi khác của bạn vẫn đồng bộ bình thường.",
   "syncRejActionFail": "Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé.",
@@ -6218,5 +6233,11 @@
       }
     }
   },
-  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân"
+  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân",
+  "authLoginErrRevoke": "Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.",
+  "authDelConfirmVerifyGoogle": "Xác minh bằng Google",
+  "authDelConfirmVerifyApple": "Xác minh bằng Apple",
+  "authDelAppleByHand": "Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.",
+  "authDelAppleOtherDevice": "Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.",
+  "authErrWrongAccount": "Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản."
 }

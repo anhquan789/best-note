@@ -100,6 +100,23 @@ Rút ra cho mọi phương án: **không áp thay đổi từ xa vào ô đang s
 ### Chạy thử phương án 4 (làm trước tiên, ~10 phút mỗi máy)
 Chạy `spikes/r4-editor/tool/size.sh <thư-mục>` rồi `cd <thư-mục>/embed && flutter run` trên máy Android thật; với iOS thêm `flutter create --platforms=ios .` trước. **Đạt:** màn hình hiện `{"canon":[{"id":"x",…"tiếng Việt 漢字 😀"…}]}`. **Hỏng** (sập, màn hình lỗi): gửi lại nhật ký; khi đó chọn phương án 3.
 
+### Kết quả chạy thử phương án 4 trên trình giả lập (2026-12-25, Q200)
+**Đây là trình GIẢ LẬP, không phải máy thật**: chưa thay cho cổng "một máy Android và một máy iOS thật" ở trên. Bàn phím Telex/VNI/tiếng Nhật chưa thử (chỉ kịch bản tay mới thử được).
+
+| | iOS | Android |
+|---|---|---|
+| Máy | iPhone 17 Pro, iOS 26.5 (Simulator) | Pixel 7a AVD (`sdk_gphone64_arm64`, arm64-v8a), Android 13 |
+| Flutter | 3.47.9, bản debug | 3.47.9, bản debug |
+| Bộ máy JS | JavaScriptCore | QuickJS (`flutter_js` 0.8.7) |
+| Build mặc định | Đạt | **Hỏng** đúng như mục 1: `Inconsistent JVM Target Compatibility ... 'compileDebugJavaWithJavac' (11) and 'compileDebugKotlin' (1.8)` |
+| Build với `kotlin.jvm.target.validation.mode=warning` | không cần | Đạt |
+| Màn hình | `{"canon":[{"id":"x","done":false,"runs":[["tiếng Việt 漢字 😀",0]]}]}` | giống hệt (chữ Việt, Nhật, emoji đúng) |
+| Nạp bộ máy JS + `yjs_embed.js` (80.832 B) | 50 ms | 78 ms |
+| Áp một thao tác (`addBlock`) | 2,6 ms | 0,9 ms |
+| Sập / nhật ký lỗi | không | không (`logcat` không có `FATAL`) |
+
+Ghi chú: thời gian đo ở bản **debug** trên giả lập (CPU máy build), lần chạy đầu sau khi mở app, một mẫu mỗi bên; chỉ để so cỡ, không thay cho số trên máy thật. `BigInt` trong QuickJS Android: màn hình đúng nên không thấy thiếu ở ca này (chưa thử ca ngẫu nhiên hội tụ trên Android). Kết luận: cổng chặn chưa thể đóng bằng giả lập, nhưng chưa có dấu hiệu phải quay về phương án 3; vẫn cần một máy Android và một máy iOS thật.
+
 ### Kịch bản tay cho chủ dự án (Android và iOS)
 Mở màn thử (`spikes/r4-editor/README.md`, mục "Chạy tay"), đặt con trỏ cuối dòng.
 1. Tắt "máy kia". Gõ Telex `tieengs Vieetj dduwowngf phoos`; kết quả phải là `tiếng Việt đường phố`.

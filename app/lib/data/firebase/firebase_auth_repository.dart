@@ -39,6 +39,9 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     _pendingAt = null;
   }
   AuthUser? _user;
+  AuthProviderKind? _lastKind; // cách đăng nhập gần nhất trong phiên app này (cho màn hết hạn)
+  String? _revokeCode; // authorizationCode Apple vừa xin; chỉ trong bộ nhớ
+  bool _revoked = false;
   // ignore: unused_field
   late final StreamSubscription<AuthGatewayUser?> _sub;
   final _changes = StreamController<AuthUser?>.broadcast(sync: true);
@@ -81,6 +84,8 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
   @override
   Future<AuthUser> signInWithEmail(String email, String password) async {
     final u = await _run(() => gateway.signIn(_normalize(email), password));
+    _lastKind = AuthProviderKind.password;
+    _resetRevoke();
     await _linkPending(u.email);
     return u;
   }
@@ -164,6 +169,8 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
       }
       final u = _map(g)!;
       _user = u;
+      _lastKind = kind;
+      _resetRevoke();
       return u;
     } on AuthGatewayException catch (e) {
       if (e.code == 'account-exists-with-different-credential') {
@@ -177,9 +184,18 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     }
   }
 
-  /// Đăng nhập lại cần mật khẩu: để màn đăng nhập hỏi lại.
+  /// Đăng nhập lại bằng Google/Apple nếu đó là cách đã dùng trong phiên app này; mật khẩu hoặc chưa biết: để màn đăng nhập hỏi lại.
   @override
-  Future<AuthUser> reauthenticate() => Future.error(const AuthException(AuthErrorCode.sessionExpired));
+  Future<AuthUser> reauthenticate() {
+    final k = _lastKind;
+    if (k == AuthProviderKind.google || k == AuthProviderKind.apple) return signIn(k!);
+    return Future.error(const AuthException(AuthErrorCode.sessionExpired));
+  }
+
+  void _resetRevoke() {
+    _revokeCode = null;
+    _revoked = false;
+  }
 
   @override
   Future<void> signOut() async {
@@ -196,6 +212,8 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
       }
     }
     _user = null;
+    _lastKind = null;
+    _resetRevoke();
     _dropPending();
   }
 
@@ -212,10 +230,55 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
   @override
   Future<void> reauthenticateWithPassword(String password) => _guard(() => gateway.reauthenticate(password));
 
+  bool get _hasApple => gateway.linkedProviderIds.contains('apple.com');
+  bool get _appleHere => providers[AuthProviderKind.apple]?.availability.isAvailable ?? false;
+
+  @override
+  bool get appleAccessRemovedByHand => _hasApple && !_appleHere;
+
+  @override
+  List<AuthProviderKind> get reauthMethods {
+    final ids = gateway.linkedProviderIds;
+    if (_hasApple && _appleHere) return const [AuthProviderKind.apple];
+    final m = <AuthProviderKind>[
+      if (ids.contains('password')) AuthProviderKind.password,
+      if (ids.contains('google.com')) AuthProviderKind.google,
+    ];
+    return m.isEmpty && !_hasApple ? const [AuthProviderKind.password] : m;
+  }
+
+  @override
+  Future<void> reauthenticateWithProvider(AuthProviderKind kind) async {
+    final c = await _obtain(kind);
+    await _guard(() => gateway.reauthenticateWithCredential(c));
+    if (kind == AuthProviderKind.apple) {
+      _revokeCode = c.authorizationCode;
+      _revoked = false;
+    }
+  }
+
   /// Sau khi xóa, cổng báo người dùng null nên [authStateChanges] phát null (cùng đường với đăng xuất từ xa).
+  /// Apple: thu hồi token bằng mã vừa xin TRƯỚC khi xóa (lỗi thì chưa xóa gì, mã còn để thử lại); thu hồi xong thì không thu hồi lần hai.
+  @override
+  Future<void> revokeProviderAccess() async {
+    if (!_hasApple || !_appleHere || _revoked) return;
+    final code = _revokeCode;
+    if (code == null) throw const AuthException(AuthErrorCode.sessionExpired); // phải xác minh lại bằng Apple để có mã
+    try {
+      await gateway.revokeAppleToken(code);
+    } catch (_) {
+      throw const AuthException(AuthErrorCode.revokeFailed);
+    }
+    _revoked = true;
+    _revokeCode = null;
+  }
+
   @override
   Future<void> deleteAccount() async {
+    await revokeProviderAccess();
     await _guard(gateway.deleteCurrentUser);
     _user = null;
+    _lastKind = null;
+    _resetRevoke();
   }
 }
