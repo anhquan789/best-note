@@ -10,7 +10,8 @@ import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'package:best_note/data/reminders/reminder_permission.dart';
-import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/drift.dart' show ApplyInterceptor, QueryExecutor, QueryInterceptor, driftRuntimeOptions;
+import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -60,4 +61,42 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 700));
     expect({for (final r in scheduler.scheduledReminders) r.eventId}, {'ep', 'ew', 'ex'});
   });
+
+  test('đọc lỗi các không gian khác: bỏ qua lượt lập nhắc đó, KHÔNG hủy nhắc đang có', () async {
+    final scheduler = FakeReminderScheduler();
+    final boom = _Boom();
+    final c = ProviderContainer(overrides: [
+      useLocalDataProvider.overrideWithValue(true),
+      currentUserIdProvider.overrideWithValue('u1'),
+      cloudAdminUidProvider.overrideWithValue('u1'),
+      appDatabaseOpenerProvider.overrideWithValue((_) => NativeDatabase.opened(raw, closeUnderlyingOnClose: false).interceptWith(boom)),
+      calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(FakeCalendarScenario.empty)),
+      clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 15)),
+      currentRoleProvider.overrideWith(_Owner.new),
+      reminderSchedulerProvider.overrideWithValue(scheduler),
+      reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(ReminderPermission.granted)),
+    ]);
+    addTearDown(c.dispose);
+    await AppDatabase.view(c.read(baseDatabaseProvider), 'w2').events.upsert(ev('ex'));
+    c.listen(calendarProvider, (_, _) {});
+    c.listen(reminderAutoSyncProvider, (_, _) {});
+    await c.read(calendarProvider.future);
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    expect({for (final r in scheduler.scheduledReminders) r.eventId}, {'ex'});
+
+    boom.on = true;
+    c.invalidate(calendarProvider);
+    await c.read(calendarProvider.future);
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    expect({for (final r in scheduler.scheduledReminders) r.eventId}, {'ex'}, reason: 'lỗi đọc không được làm mất nhắc của không gian khác');
+  });
+}
+
+class _Boom extends QueryInterceptor {
+  bool on = false;
+  @override
+  Future<List<Map<String, Object?>>> runSelect(QueryExecutor e, String statement, List<Object?> args) {
+    if (on && statement.contains('FROM "events"') || on && statement.toLowerCase().contains('from events')) throw StateError('đọc lỗi');
+    return e.runSelect(statement, args);
+  }
 }

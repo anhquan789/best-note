@@ -19,6 +19,9 @@ Mỗi lượt, theo thứ tự:
 6. Push và mở PR: `gh pr create --base staging --title ... --body-file` theo `.github/PULL_REQUEST_TEMPLATE.md` (tick đủ mục). Không tự merge.
 7. Báo ngắn gọn cuối lượt: đã sửa gì, PR nào, task nào đang làm.
 
+## Golden test
+Ảnh golden **sinh trên CI** (workflow `golden-regen`), không sinh trên macOS. Xem từng ảnh thay đổi, không cập nhật hàng loạt; không nới ngưỡng để che test đỏ; không thêm ảnh vào `app/test/support/golden_legacy.json` (chỉ được xóa khi đã sinh lại). Chi tiết: `docs/GOLDEN.md`.
+
 ## Tệp sinh ra (dev chạy trước khi mở PR)
 Ba tệp do công cụ sinh, mỗi tệp có test chống lệch trong `tool/tests/run_all.sh`; **không sửa tay**:
 - `docs/features/README.md` (mục lục chức năng): `python3 tool/features_index.py`

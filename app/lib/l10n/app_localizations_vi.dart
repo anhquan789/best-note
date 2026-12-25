@@ -7431,7 +7431,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get commentsUnavailableText =>
-      'Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.';
+      'Ghi chú vẫn dùng bình thường. Bình luận hiện chỉ có ở không gian chung; không gian cá nhân và ghi chú đang khóa chưa hỗ trợ.';
 
   @override
   String get commentsLoadError => 'Không tải được bình luận';
@@ -8819,6 +8819,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get syncEntTemplate => 'Mẫu';
+
+  @override
+  String get syncEntCommentLower => 'bình luận';
+
+  @override
+  String get syncEntComment => 'Bình luận';
 
   @override
   String get syncEntMemberLower => 'thành viên';
@@ -12467,4 +12473,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authLoginErrAccountExists =>
       'Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động.';
+
+  @override
+  String wsLostNotice(String name) {
+    return 'Bạn không còn ở “$name” nên đã chuyển về không gian cá nhân';
+  }
+
+  @override
+  String get wsLostNoticeUnknown =>
+      'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân';
 }

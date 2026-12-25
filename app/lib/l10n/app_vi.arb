@@ -3655,7 +3655,7 @@
   "commentsRetry": "Thử lại",
   "commentsOffline": "Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng",
   "commentsUnavailableTitle": "Bình luận chưa khả dụng ở bản này",
-  "commentsUnavailableText": "Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.",
+  "commentsUnavailableText": "Ghi chú vẫn dùng bình thường. Bình luận hiện chỉ có ở không gian chung; không gian cá nhân và ghi chú đang khóa chưa hỗ trợ.",
   "commentsLoadError": "Không tải được bình luận",
   "commentsLoadErrorText": "Kiểm tra kết nối rồi thử lại.",
   "commentsNoAccessTitle": "Không có quyền truy cập",
@@ -4210,6 +4210,8 @@
   "syncEntTag": "Thẻ",
   "syncEntTemplateLower": "mẫu",
   "syncEntTemplate": "Mẫu",
+  "syncEntCommentLower": "bình luận",
+  "syncEntComment": "Bình luận",
   "syncEntMemberLower": "thành viên",
   "syncEntMember": "Thành viên",
   "syncOpChange": "Thay đổi",
@@ -6197,5 +6199,14 @@
   "authProviderUnavailableNotConfigured": "Chưa cấu hình cho bản này",
   "authProviderUnavailablePlatform": "Chưa hỗ trợ trên thiết bị này",
   "authLoginErrNotConfigured": "Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau.",
-  "authLoginErrAccountExists": "Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động."
+  "authLoginErrAccountExists": "Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động.",
+  "wsLostNotice": "Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân",
+  "@wsLostNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân"
 }

@@ -71,6 +71,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
           return await _folderOrder(op);
         case ('note', _):
           return await _note(op);
+        case ('comment', _):
+          return await _comment(op);
         case ('event', _):
           return await _event(op);
         case ('task', _):
@@ -177,6 +179,37 @@ class FirestoreRemoteGateway implements RemoteGateway {
           return PushOk(base + bumps);
       }
     });
+  }
+
+  /// Bình luận (Q202): payload `{noteId, set}`; giờ do máy chủ đặt. Rules cấm tạo đè, nên khi bị từ chối phải xem có phải lần gửi
+  /// trước đã tới nơi (mất phản hồi) hay không, để không báo "bị từ chối" oan.
+  Future<PushResult> _comment(OutboxOp op) async {
+    final p = _payload(op);
+    final noteId = p['noteId'], set = p['set'];
+    if (noteId is! String || set is! Map<String, Object?>) throw const _BadPayload('comment');
+    // Ghi chú bị khóa sau khi viết bình luận: trích đoạn không được rời máy; giữ lời ở mục bị từ chối thay vì bỏ lặng lẽ.
+    if (isSyncExcluded?.call('note', noteId) ?? false) return const PushRejected('note_locked');
+    final path = '$_base/notes/$noteId/comments/${op.entityId}';
+    try {
+      if (op.kind == OutboxKind.create) {
+        await store.commit([DocWrite.set(path, {...set, 'at': serverTimestamp}, merge: false)]);
+      } else {
+        await store.commit([
+          DocWrite.set(path, {
+            ...set,
+            if (set.containsKey('body')) 'editedAt': serverTimestamp,
+            if (set.containsKey('resolvedBy')) 'resolvedAt': set['resolvedBy'] == null ? null : serverTimestamp,
+          }),
+        ]);
+      }
+    } on DocPermissionDenied {
+      final cur = await store.get(path);
+      final sent = op.kind == OutboxKind.create
+          ? cur != null && cur['by'] == uid && cur['threadId'] == set['threadId'] && cur['body'] == set['body']
+          : set['deleted'] == true && cur != null && cur['deleted'] == true;
+      if (!sent) rethrow;
+    }
+    return const PushOk(0);
   }
 
   Future<PushResult> _event(OutboxOp op) => _revisioned(op, _Kind.event);

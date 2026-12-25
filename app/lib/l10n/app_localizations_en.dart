@@ -7663,7 +7663,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsUnavailableText =>
-      'Notes work as usual. Comments will arrive once the server is connected.';
+      'Your notes work as usual. Comments are only available in shared workspaces for now; personal workspaces and locked notes are not supported yet.';
 
   @override
   String get commentsLoadError => 'Couldn\'t load comments';
@@ -9094,6 +9094,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncEntTemplate => 'Template';
+
+  @override
+  String get syncEntCommentLower => 'comment';
+
+  @override
+  String get syncEntComment => 'Comment';
 
   @override
   String get syncEntMemberLower => 'member';
@@ -12959,4 +12965,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authLoginErrAccountExists =>
       'This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically.';
+
+  @override
+  String wsLostNotice(String name) {
+    return 'You are no longer in “$name”, so we switched you to your personal space';
+  }
+
+  @override
+  String get wsLostNoticeUnknown =>
+      'You are no longer in the workspace you had open, so we switched you to your personal space';
 }

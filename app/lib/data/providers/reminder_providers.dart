@@ -52,19 +52,17 @@ final remindersAvailableProvider = Provider<bool>((ref) => ref.watch(reminderCoo
 /// Các ghi chú có nội dung phải che khỏi thông báo (khóa + ẩn xem trước).
 Set<String> _hiddenNoteIds(Map<String, NoteLockSettings> locks) => {for (final e in locks.entries) if (e.value.hidesContent) e.key};
 
-/// Sự kiện và việc của các không gian KHÁC không gian đang mở (đọc thẳng DB; chỉ khi dùng dữ liệu thật trong máy). Lỗi đọc thì coi như không có.
+/// Sự kiện và việc của các không gian KHÁC không gian đang mở (đọc thẳng DB; chỉ khi dùng dữ liệu thật trong máy). Lỗi đọc thì ném: lượt lập nhắc đó bị bỏ qua (nhắc đang có được giữ, không bị hủy vì thiếu dữ liệu).
 Future<({List<CalendarEvent> events, List<DayTask> tasks})> _otherWorkspaceItems(Ref ref) async {
   final events = <CalendarEvent>[], tasks = <DayTask>[];
   if (!ref.read(useLocalDataProvider)) return (events: events, tasks: tasks);
-  try {
-    final base = ref.read(baseDatabaseProvider), active = ref.read(appDatabaseProvider).workspaceId;
-    for (final wid in await base.knownWorkspaceIds()) {
-      if (wid == active) continue;
-      final db = wid == base.workspaceId ? base : AppDatabase.view(base, wid);
-      events.addAll(await db.events.all());
-      tasks.addAll(await db.tasks.all());
-    }
-  } catch (_) {}
+  final base = ref.read(baseDatabaseProvider), active = ref.read(appDatabaseProvider).workspaceId;
+  for (final wid in await base.knownWorkspaceIds()) {
+    if (wid == active) continue;
+    final db = wid == base.workspaceId ? base : AppDatabase.view(base, wid);
+    events.addAll(await db.events.all());
+    tasks.addAll(await db.tasks.all());
+  }
   return (events: events, tasks: tasks);
 }
 

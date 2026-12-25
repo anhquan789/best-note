@@ -13404,7 +13404,7 @@ abstract class AppLocalizations {
   /// No description provided for @commentsUnavailableText.
   ///
   /// In vi, this message translates to:
-  /// **'Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.'**
+  /// **'Ghi chú vẫn dùng bình thường. Bình luận hiện chỉ có ở không gian chung; không gian cá nhân và ghi chú đang khóa chưa hỗ trợ.'**
   String get commentsUnavailableText;
 
   /// No description provided for @commentsLoadError.
@@ -15926,6 +15926,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mẫu'**
   String get syncEntTemplate;
+
+  /// No description provided for @syncEntCommentLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'bình luận'**
+  String get syncEntCommentLower;
+
+  /// No description provided for @syncEntComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get syncEntComment;
 
   /// No description provided for @syncEntMemberLower.
   ///
@@ -22321,6 +22333,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động.'**
   String get authLoginErrAccountExists;
+
+  /// No description provided for @wsLostNotice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân'**
+  String wsLostNotice(String name);
+
+  /// No description provided for @wsLostNoticeUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân'**
+  String get wsLostNoticeUnknown;
 }
 
 class _AppLocalizationsDelegate

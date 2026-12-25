@@ -156,6 +156,7 @@
 
 - Xóa tài khoản ở máy khách (gói Spark, không Functions). _(nguồn: docs/features/account-delete-client)_
 - Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
+- Nội dung theo không gian, phần 2. _(nguồn: docs/features/app-content-by-workspace-2)_
 - Chủ sở hữu, quản trị viên tạo mã mời; người nhận dán mã, xem tên không gian và vai, rồi tham gia. _(nguồn: docs/features/app-invite-real)_
 - Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
 - Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện). _(nguồn: docs/features/app-multi-workspace-sync)_
@@ -179,6 +180,7 @@
 - Ở cỡ chữ 200%, tờ ngày bên dưới (cao tối đa 34% màn) ép lưới tháng còn ~17dp mỗi hàng ở hàng cuối, nên ô ngày nhỏ hơn 44dp và bị cắt (ảnh "trước"). _(nguồn: docs/features/month-grid-200-scale)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
+- Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
