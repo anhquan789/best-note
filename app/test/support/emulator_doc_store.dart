@@ -11,7 +11,7 @@ String? get emulatorHost => Platform.environment['FIRESTORE_EMULATOR_HOST'];
 /// Lý do bỏ qua khi chưa có Emulator (để test gắn tag `emulator` tự bỏ qua ở `flutter test` thường).
 String? get emulatorSkipReason => emulatorHost == null ? 'cần FIRESTORE_EMULATOR_HOST (chạy bằng firebase emulators:exec)' : null;
 
-class EmulatorDocStore implements LiveDocStore {
+class EmulatorDocStore implements LiveDocStore, PagedDocStore {
   /// [asUid] null: "Bearer owner" (bỏ qua Rules). Có giá trị: gửi thẻ đăng nhập không ký của người dùng đó nên Emulator ÁP DỤNG Rules như máy thật.
   EmulatorDocStore({String? host, this.project = 'demo-best-note', this.asUid}) : _host = host ?? emulatorHost! {
     // flutter_test chặn mọi HttpClient (trả 400); Emulator là máy cục bộ nên gỡ chặn cho riêng nhóm test gắn tag `emulator`.
@@ -100,6 +100,33 @@ class EmulatorDocStore implements LiveDocStore {
             'values': [
               _encode(after.updatedAt),
               {'referenceValue': '$_docs/$collectionPath/${after.docId}'},
+            ],
+            'before': false,
+          },
+        'limit': limit,
+      },
+    });
+    return [
+      for (final row in r['_'] as List)
+        if ((row as Map)['document'] != null)
+          DocSnap(path: ((row['document'] as Map)['name'] as String).split('/documents/').last, data: _decodeFields((row['document'] as Map)['fields'] as Map?)),
+    ];
+  }
+
+  @override
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
+    final i = collectionPath.lastIndexOf('/');
+    final parent = collectionPath.substring(0, i), coll = collectionPath.substring(i + 1);
+    final r = await _post(Uri.parse('http://$_host/v1/$_docs/${_seg(parent)}:runQuery'), {
+      'structuredQuery': {
+        'from': [{'collectionId': coll}],
+        'orderBy': [
+          {'field': {'fieldPath': '__name__'}, 'direction': 'ASCENDING'},
+        ],
+        if (afterId != null)
+          'startAt': {
+            'values': [
+              {'referenceValue': '$_docs/$collectionPath/$afterId'},
             ],
             'before': false,
           },

@@ -26,6 +26,7 @@ class _Store extends InMemoryDocStore {
   /// Mỗi trang đã đọc: (sau mã nào, số tài liệu trả về).
   final pages = <(String?, int)>[];
   int listens = 0;
+  final watchLimits = <int>[];
 
   @override
   Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
@@ -37,6 +38,7 @@ class _Store extends InMemoryDocStore {
   @override
   Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) {
     listens++;
+    watchLimits.add(limit);
     return super.watch(collectionPath, limit: limit);
   }
   @override
@@ -242,6 +244,7 @@ void main() {
     await put(store, 'z-muon', 'cuối danh sách mã', minute: 9);
     await pumpEvents();
     expect((seen.last, store.listens, store.watchedReads > 0), (9, 1, true));
+    expect(store.watchLimits.single, lessThanOrEqualTo(10000), reason: 'Firestore từ chối truy vấn có limit trên 10.000');
   });
 
   test('bản lưu giữ đúng tiếng Nhật, emoji và giờ UTC', () async {
