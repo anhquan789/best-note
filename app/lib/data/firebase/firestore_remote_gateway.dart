@@ -121,7 +121,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
         final toTrash = p['notesToTrash'] == true;
         final notes = await store.where('$_base/notes', 'folderId', op.entityId);
         await store.commit([
-          for (final n in notes)
+          // Bỏ qua tombstone (ghi chú đã xóa hẳn): Rules cấm sửa tài liệu `purged`, chạm vào sẽ làm cả lệnh xóa thư mục bị từ chối mãi (Q229).
+          for (final n in notes.where((n) => n.data['purged'] != true))
             DocWrite.set(n.path, {
               'folderId': null,
               if (toTrash) 'trashedAt': serverTimestamp,
