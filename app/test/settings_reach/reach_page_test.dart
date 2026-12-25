@@ -32,7 +32,7 @@ void main() {
     expect(find.byKey(const Key('reach-result')), findsNothing);
   });
 
-  testWidgets('chạm đủ 3 điểm: có kết quả và gợi ý; nút lưu bật', (tester) async {
+  testWidgets('chạm đủ 3 điểm: có kết quả; nút lưu bật', (tester) async {
     await openPage(tester, const ReachPage());
     await tapThree(tester);
     expect(find.byKey(const Key('reach-result')), findsOneWidget);
@@ -78,24 +78,16 @@ void main() {
     expect(find.text('0/$maxTaps'), findsOneWidget);
   });
 
-  testWidgets('áp dụng tất cả gợi ý bật chế độ một tay', (tester) async {
-    final c = await openPage(tester, const ReachPage());
-    await tapDp(tester, 200, 700);
-    await tapDp(tester, 220, 690);
-    await tapDp(tester, 180, 720);
-    await tapKey(tester, 'reach-apply-all');
-    expect(readReach(c.read(scopedSettingsProvider)).oneHand, isTrue);
-  });
-
   testWidgets('có đường thoát về mặc định: xóa kết quả và chế độ một tay', (tester) async {
     final c = await openPage(tester, const ReachPage());
     await tapThree(tester);
     await tapKey(tester, 'reach-save');
-    c.read(scopedSettingsProvider.notifier).setOneHand(true);
+    c.read(scopedSettingsProvider.notifier).set(defLookOneHand, true); // lựa chọn cũ còn lưu
     await tester.pump();
     await tapKey(tester, 'reach-reset');
     final r = readReach(c.read(scopedSettingsProvider));
-    expect((r.measured, r.oneHand), (false, false));
+    expect(r.measured, isFalse);
+    expect(c.read(scopedSettingsProvider).raw.keys.where((k) => k.contains('look_onehand')), isEmpty);
   });
 
   testWidgets('dùng được ngoại tuyến (mọi thứ chỉ ở máy này) và không tràn ở 200% tối', (tester) async {

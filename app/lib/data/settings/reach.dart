@@ -65,11 +65,13 @@ class ReachLayout {
   final List<Offset> nav;
 }
 
-ReachLayout reachLayout({required String hand, required int touch, required bool oneHand}) {
-  final y = oneHand ? 722.0 : 75.0;
+/// Thanh công cụ soạn thảo nằm ở đáy màn (Q256).
+ReachLayout reachLayout({required String hand, required int touch}) {
+  const y = 722.0;
   final size = math.max(56, touch).toDouble();
   final cx = hand == 'R' ? refW - 16 - size / 2 : 16 + size / 2;
-  final cy = (oneHand ? 694.0 : 750.0) - 16 - size / 2;
+  const bottom = 694.0;
+  final cy = bottom - 16 - size / 2;
   return ReachLayout(
     toolbar: [Offset(313, y), Offset(361, y)],
     toolbarY: y,
@@ -79,29 +81,17 @@ ReachLayout reachLayout({required String hand, required int touch, required bool
   );
 }
 
-double _avgDist(List<Offset> pts, Offset a) => pts.map((p) => _dist(p, a)).reduce((x, y) => x + y) / pts.length;
-
-enum ReachSuggestion { oneHand }
-
-/// Gợi ý từ kết quả đo: thanh công cụ còn ngoài vùng xanh thì đề nghị đưa xuống dưới (chế độ một tay).
-List<ReachSuggestion> reachSuggestions({required int thumbDp, required String hand, required int touch, required bool oneHand}) {
-  final lo = reachLayout(hand: hand, touch: touch, oneHand: oneHand);
-  final a = reachAnchor(hand);
-  return [if (!oneHand && zoneOf(_avgDist(lo.toolbar, a), thumbDp) != ReachZone.green) ReachSuggestion.oneHand];
-}
-
 class ReachPrefs {
-  const ReachPrefs({this.thumbDp = 0, this.oneHand = false});
+  const ReachPrefs({this.thumbDp = 0});
 
   /// 0 = chưa đo.
   final int thumbDp;
-  final bool oneHand;
   bool get measured => thumbDp > 0;
 }
 
 ReachPrefs readReach(ScopedValues v) {
   final t = v.valueOf(defLookReach);
-  return ReachPrefs(thumbDp: t is int && t > 0 ? clampThumb(t) : 0, oneHand: v.valueOf(defLookOneHand) == true);
+  return ReachPrefs(thumbDp: t is int && t > 0 ? clampThumb(t) : 0);
 }
 
 ScopedValues saveReach(ScopedValues v, {required String hand, required int thumbDp}) => v.set(defLookHand, hand == 'L' ? 'L' : 'R').set(defLookReach, clampThumb(thumbDp));
@@ -113,11 +103,5 @@ ScopedValues changeHand(ScopedValues v, String hand) {
   return cur == h ? v : v.set(defLookHand, h).reset(defLookReach);
 }
 
-ScopedValues applySuggestions(ScopedValues v, List<ReachSuggestion> s, {required String hand}) {
-  var out = v.set(defLookHand, hand == 'L' ? 'L' : 'R');
-  if (s.contains(ReachSuggestion.oneHand)) out = out.set(defLookOneHand, true);
-  return out;
-}
-
-/// Đường thoát về mặc định: xóa kết quả đo, chế độ một tay và tay thuận.
+/// Đường thoát về mặc định: xóa kết quả đo và tay thuận (kèm lựa chọn "một tay" cũ nếu còn).
 ScopedValues resetReach(ScopedValues v) => [...reachDefs, defLookHand].fold(v, (acc, d) => acc.reset(d));

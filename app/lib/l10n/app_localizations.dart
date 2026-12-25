@@ -6661,7 +6661,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReachHintTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Chạm ít nhất 3 điểm để xem gợi ý'**
+  /// **'Chạm ít nhất 3 điểm để xem kết quả'**
   String get settingsReachHintTitle;
 
   /// No description provided for @settingsReachHintText.
@@ -6673,7 +6673,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReachResultHead.
   ///
   /// In vi, this message translates to:
-  /// **'3 · Kết quả và gợi ý'**
+  /// **'3 · Kết quả'**
   String get settingsReachResultHead;
 
   /// No description provided for @settingsReachSavedHint.
@@ -6705,30 +6705,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thanh điều hướng'**
   String get settingsReachNav;
-
-  /// No description provided for @settingsReachSuggestHead.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gợi ý cho bàn tay bạn'**
-  String get settingsReachSuggestHead;
-
-  /// No description provided for @settingsReachSuggestOneHand.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đưa thanh công cụ xuống dưới (chế độ một tay)'**
-  String get settingsReachSuggestOneHand;
-
-  /// No description provided for @settingsReachNoSuggest.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mọi điều khiển chính đã trong tầm với, không cần đổi gì.'**
-  String get settingsReachNoSuggest;
-
-  /// No description provided for @settingsReachApplyAll.
-  ///
-  /// In vi, this message translates to:
-  /// **'Áp dụng tất cả gợi ý'**
-  String get settingsReachApplyAll;
 
   /// No description provided for @settingsReachStudio.
   ///

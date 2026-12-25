@@ -3527,13 +3527,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsReachPrivacy => '結果はこの端末にのみ保存され、送信も他の端末への同期もされません。';
 
   @override
-  String get settingsReachHintTitle => '提案を見るには3か所以上タップしてください';
+  String get settingsReachHintTitle => '結果を見るには3か所以上タップしてください';
 
   @override
   String get settingsReachHintText => '端の近く、中央、上の方など、いろいろな方向をタップしてください。';
 
   @override
-  String get settingsReachResultHead => '3 · 結果と提案';
+  String get settingsReachResultHead => '3 · 結果';
 
   @override
   String get settingsReachSavedHint => '保存した結果を使用中です。もう一度タップすると測り直します。';
@@ -3549,18 +3549,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsReachNav => 'ナビゲーションバー';
-
-  @override
-  String get settingsReachSuggestHead => 'あなたの手への提案';
-
-  @override
-  String get settingsReachSuggestOneHand => 'ツールバーを下に移動（片手モード）';
-
-  @override
-  String get settingsReachNoSuggest => '主な操作部はすべて届く範囲にあり、変更の必要はありません。';
-
-  @override
-  String get settingsReachApplyAll => 'すべての提案を適用';
 
   @override
   String get settingsReachStudio => 'スタジオで微調整';
