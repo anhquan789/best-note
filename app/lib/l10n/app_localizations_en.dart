@@ -702,6 +702,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Capture ideas, meeting minutes and to-do lists — the whole team can view and edit.';
 
   @override
+  String get notesEmptyTextSolo =>
+      'Capture ideas, meeting minutes and to-do lists.';
+
+  @override
   String get notesCreate => 'Create note';
 
   @override
@@ -936,6 +940,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get calEmptyText =>
       'Create the first meeting — the whole team will see it on the calendar.';
+
+  @override
+  String get calEmptyTextSolo =>
+      'Create your first meeting to see it on the calendar.';
 
   @override
   String get calCreateEvent => 'Create event';
@@ -6528,6 +6536,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Group notes by topic or client so the whole team can find them.';
 
   @override
+  String get foldersEmptyTextSolo =>
+      'Group notes by topic or client so they are easy to find.';
+
+  @override
   String get foldersCreateFirst => 'Create your first folder';
 
   @override
@@ -7912,6 +7924,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Attach PDF, Word, Excel, images… so the whole team can see them (up to 25 MB per file).';
 
   @override
+  String get attachmentEmptyTextSolo =>
+      'Attach PDF, Word, Excel, images… (up to 25 MB per file).';
+
+  @override
   String get attachmentEmptyViewOnly => 'This note has no attachments yet.';
 
   @override
@@ -7968,6 +7984,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get imageEmptyText =>
       'Add an image from the library or take a new photo so the whole team can see it (up to 25 MB per image).';
+
+  @override
+  String get imageEmptyTextSolo =>
+      'Add an image from the library or take a new photo (up to 25 MB per image).';
 
   @override
   String get imageEmptyViewOnly => 'This note has no images yet.';
@@ -12736,6 +12756,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dailyGhostText =>
       'Tap below to create it. The whole team sees the same note.';
+
+  @override
+  String get dailyGhostTextSolo => 'Start typing or tap below to create it.';
 
   @override
   String get dailyGhostViewOnly =>

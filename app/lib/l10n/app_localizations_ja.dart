@@ -680,6 +680,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notesEmptyText => 'アイデア、議事録、やることリストを記録 — チーム全員で閲覧・編集できます。';
 
   @override
+  String get notesEmptyTextSolo => 'アイデア、議事録、やることリストを記録できます。';
+
+  @override
   String get notesCreate => 'ノートを作成';
 
   @override
@@ -907,6 +910,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get calEmptyText => '最初の会議を作成 — チーム全員のカレンダーに表示されます。';
+
+  @override
+  String get calEmptyTextSolo => '最初の会議を作成すると、カレンダーに表示されます。';
 
   @override
   String get calCreateEvent => '予定を作成';
@@ -6122,6 +6128,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get foldersEmptyText => 'トピックや顧客ごとにノートをまとめて、チーム全員が見つけやすくしましょう。';
 
   @override
+  String get foldersEmptyTextSolo => 'トピックや顧客ごとにノートをまとめると、見つけやすくなります。';
+
+  @override
   String get foldersCreateFirst => '最初のフォルダを作成';
 
   @override
@@ -7368,6 +7377,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'PDF、Word、Excel、画像などを添付して、チーム全員で共有しましょう（1ファイル最大25 MB）。';
 
   @override
+  String get attachmentEmptyTextSolo =>
+      'PDF、Word、Excel、画像などを添付できます（1ファイル最大25 MB）。';
+
+  @override
   String get attachmentEmptyViewOnly => 'このノートには添付ファイルがまだありません。';
 
   @override
@@ -7420,6 +7433,9 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get imageEmptyText =>
       'ライブラリから画像を追加するか新しく撮影して、チーム全員で共有しましょう（1枚最大25 MB）。';
+
+  @override
+  String get imageEmptyTextSolo => 'ライブラリから画像を追加するか、新しく撮影できます（1枚最大25 MB）。';
 
   @override
   String get imageEmptyViewOnly => 'このノートには画像がまだありません。';
@@ -11812,6 +11828,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dailyGhostText => '下をタップして作成します。チーム全員が同じノートを見ます。';
+
+  @override
+  String get dailyGhostTextSolo => '下をタップして作成します。';
 
   @override
   String get dailyGhostViewOnly => '閲覧のみの権限のため、新しいノートは作成できません。';

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3337; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3343; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3337)
+## Còn lại (3343)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -610,6 +610,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `notesLoadErrorText` | notes | (nhóm: notes) | Dữ liệu đã lưu trên máy vẫn dùng được. Thử lại khi có mạng. | Data saved on this device still works. Try again when you’re online. | 端末に保存されたデータは引き続き使えます。接続後にもう一度お試しください。 |  |  |
 | `notesRetrying` | notes | (nhóm: notes) | Đang thử lại… | Retrying… | 再試行中… |  |  |
 | `notesEmptyText` | notes | (nhóm: notes) | Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa. | Capture ideas, meeting minutes and to-do lists — the whole team can view and edit. | アイデア、議事録、やることリストを記録 — チーム全員で閲覧・編集できます。 |  |  |
+| `notesEmptyTextSolo` | notes | (nhóm: notes) | Ghi lại ý tưởng, biên bản họp, danh sách việc. | Capture ideas, meeting minutes and to-do lists. | アイデア、議事録、やることリストを記録できます。 |  |  |
 | `notesCreate` | notes | (nhóm: notes) | Tạo ghi chú | Create note | ノートを作成 |  |  |
 | `notesFabHint` | notes | (nhóm: notes) | Giữ để chọn mẫu | Hold to pick a template | 長押しでテンプレート |  |  |
 | `notesFabHintClose` | notes | (nhóm: notes) | Đóng gợi ý | Dismiss tip | ヒントを閉じる |  |  |
@@ -676,6 +677,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `calRetry` | cal | (nhóm: cal) | Thử lại | Retry | 再試行 |  |  |
 | `calEmptyTitle` | cal | (nhóm: cal) | Chưa có sự kiện nào | No events yet | 予定はまだありません |  |  |
 | `calEmptyText` | cal | (nhóm: cal) | Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch. | Create the first meeting — the whole team will see it on the calendar. | 最初の会議を作成 — チーム全員のカレンダーに表示されます。 |  |  |
+| `calEmptyTextSolo` | cal | (nhóm: cal) | Tạo cuộc họp đầu tiên để thấy trên lịch. | Create your first meeting to see it on the calendar. | 最初の会議を作成すると、カレンダーに表示されます。 |  |  |
 | `calCreateEvent` | cal | (nhóm: cal) | Tạo sự kiện | Create event | 予定を作成 |  |  |
 | `calLoadEarlier` | cal | (nhóm: cal) | Tải các ngày trước | Load earlier days | 前の日を読み込む |  |  |
 | `calBackToToday` | cal | (nhóm: cal) | Về hôm nay | Back to today | 今日に戻る |  |  |
@@ -2153,6 +2155,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `foldersSectionWorkspace` | folders | (nhóm: folders) | Thư mục của không gian | Workspace folders | ワークスペースのフォルダ |  |  |
 | `foldersEmptyTitle` | folders | (nhóm: folders) | Chưa có thư mục nào | No folders yet | フォルダはまだありません |  |  |
 | `foldersEmptyText` | folders | (nhóm: folders) | Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm. | Group notes by topic or client so the whole team can find them. | トピックや顧客ごとにノートをまとめて、チーム全員が見つけやすくしましょう。 |  |  |
+| `foldersEmptyTextSolo` | folders | (nhóm: folders) | Gom ghi chú theo chủ đề hoặc khách hàng để dễ tìm. | Group notes by topic or client so they are easy to find. | トピックや顧客ごとにノートをまとめると、見つけやすくなります。 |  |  |
 | `foldersCreateFirst` | folders | (nhóm: folders) | Tạo thư mục đầu tiên | Create your first folder | 最初のフォルダを作成 |  |  |
 | `foldersEmptyViewOnly` | folders | (nhóm: folders) | Bạn chỉ có quyền xem nên chưa thể tạo thư mục. | You can only view, so you can't create folders yet. | 閲覧のみの権限のため、まだフォルダを作成できません。 |  |  |
 | `foldersReorderHint` | folders | (nhóm: folders) | Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại. | Open ⋮ and choose “Move up” or “Move down” to reorder. | ⋮を開き、「上へ移動」または「下へ移動」を選んで並べ替えます。 |  |  |
@@ -2507,6 +2510,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `attachmentViewOnly` | attachment | (nhóm: attachment) | Bạn chỉ có quyền xem: xem được tệp, không thêm hay gỡ. | You can only view: you can open files but not add or remove them. | 閲覧のみの権限です。ファイルは開けますが、追加や削除はできません。 |  |  |
 | `attachmentEmptyTitle` | attachment | (nhóm: attachment) | Chưa có tệp đính kèm | No attachments yet | 添付ファイルはまだありません |  |  |
 | `attachmentEmptyText` | attachment | (nhóm: attachment) | Đính kèm PDF, Word, Excel, ảnh… để cả team cùng xem (tối đa 25 MB mỗi tệp). | Attach PDF, Word, Excel, images… so the whole team can see them (up to 25 MB per file). | PDF、Word、Excel、画像などを添付して、チーム全員で共有しましょう（1ファイル最大25 MB）。 |  |  |
+| `attachmentEmptyTextSolo` | attachment | (nhóm: attachment) | Đính kèm PDF, Word, Excel, ảnh… (tối đa 25 MB mỗi tệp). | Attach PDF, Word, Excel, images… (up to 25 MB per file). | PDF、Word、Excel、画像などを添付できます（1ファイル最大25 MB）。 |  |  |
 | `attachmentEmptyViewOnly` | attachment | (nhóm: attachment) | Ghi chú này chưa có tệp đính kèm. | This note has no attachments yet. | このノートには添付ファイルがまだありません。 |  |  |
 | `attachmentErrorTitle` | attachment | (nhóm: attachment) | Chưa tải được tệp đính kèm | Couldn't load attachments | 添付ファイルを読み込めませんでした |  |  |
 | `attachmentRetry` | attachment | (nhóm: attachment) | Thử lại | Try again | 再試行 |  |  |
@@ -2524,6 +2528,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `imageViewOnly` | image | (nhóm: image) | Bạn chỉ có quyền xem: xem được ảnh nhưng không thêm hay xóa. | You can only view: you can see images but not add or delete them. | 閲覧のみの権限です。画像は見られますが、追加や削除はできません。 |  |  |
 | `imageEmptyTitle` | image | (nhóm: image) | Chưa có ảnh nào | No images yet | 画像はまだありません |  |  |
 | `imageEmptyText` | image | (nhóm: image) | Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh). | Add an image from the library or take a new photo so the whole team can see it (up to 25 MB per image). | ライブラリから画像を追加するか新しく撮影して、チーム全員で共有しましょう（1枚最大25 MB）。 |  |  |
+| `imageEmptyTextSolo` | image | (nhóm: image) | Thêm ảnh từ thư viện hoặc chụp mới (tối đa 25 MB mỗi ảnh). | Add an image from the library or take a new photo (up to 25 MB per image). | ライブラリから画像を追加するか、新しく撮影できます（1枚最大25 MB）。 |  |  |
 | `imageEmptyViewOnly` | image | (nhóm: image) | Ghi chú này chưa có ảnh. | This note has no images yet. | このノートには画像がまだありません。 |  |  |
 | `imageErrorTitle` | image | (nhóm: image) | Chưa tải được ảnh | Couldn't load images | 画像を読み込めませんでした |  |  |
 | `imagePermTitle` | image | (nhóm: image) | Cần quyền truy cập máy ảnh và ảnh | Camera and photos access needed | カメラと写真へのアクセスが必要です |  |  |
@@ -3681,6 +3686,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `dailyBannerTitle` | daily | (nhóm: daily) | Một ghi chú chung cho cả không gian | One shared note for the whole workspace | ワークスペース全体で共有する1つのノート |  |  |
 | `dailyBannerSub` | daily | (nhóm: daily) | Mỗi ngày chỉ có một ghi chú; ai trong không gian mở cũng vào cùng bản này. | There is one note per day; anyone in the workspace opens the same one. | 1日につきノートは1つ。ワークスペースの誰が開いても同じノートです。 |  |  |
 | `dailyGhostText` | daily | (nhóm: daily) | Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú. | Tap below to create it. The whole team sees the same note. | 下をタップして作成します。チーム全員が同じノートを見ます。 |  |  |
+| `dailyGhostTextSolo` | daily | (nhóm: daily) | Bắt đầu gõ hoặc chạm bên dưới để tạo. | Start typing or tap below to create it. | 下をタップして作成します。 |  |  |
 | `dailyGhostViewOnly` | daily | (nhóm: daily) | Bạn chỉ có quyền xem nên không tạo được ghi chú mới. | You have view-only access, so you can't create a new note. | 閲覧のみの権限のため、新しいノートは作成できません。 |  |  |
 | `dailyCreate` | daily | (nhóm: daily) | Tạo ghi chú | Create note | ノートを作成 |  |  |
 | `dailyHint` | daily | (nhóm: daily) | Bắt đầu gõ… | Start typing… | 入力を始める… |  |  |

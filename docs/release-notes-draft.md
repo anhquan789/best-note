@@ -217,6 +217,7 @@
 - Lý do từ chối đồng bộ bằng câu dễ hiểu. _(nguồn: docs/features/sync-reject-reasons)_
 - Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
 - Lần đầu **nối đồng bộ Firestore vào app**, nhưng an toàn theo quyết định của chủ dự án: **mặc định TẮT**, hỏi **một lần**, chỉ chạy khi đủ **ba điều kiện**, ghi chú khóa **không… _(nguồn: docs/features/sync-status-real)_
+- **Lỗi:** màn trống hứa "cả team cùng xem" cả khi đang ở không gian cá nhân hoặc đồng bộ chưa chạy. _(nguồn: docs/features/team-copy-personal)_
 - **Lỗi:** app để mở qua nửa đêm (hoặc mở lại từ nền) thì nhãn theo ngày đứng yên: ghi chú vẫn ghi "08:00" thay vì "Hôm qua". _(nguồn: docs/features/time-labels-past-midnight)_
 - Chuyển quyền chủ không tự lấy lại được, nên trước khi giữ nút phải thấy rõ đang giao cho ai, kể cả khi người đó chưa đặt tên. _(nguồn: docs/features/transfer-show-target)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_

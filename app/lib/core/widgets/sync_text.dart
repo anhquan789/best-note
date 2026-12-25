@@ -1,7 +1,11 @@
-import '../../data/providers/sync_providers.dart' show SyncBlock;
-import '../../l10n/note_text_l10n.dart';
 import 'dart:convert';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../l10n/note_text_l10n.dart';
+import '../../data/local/local_workspace_store.dart' show localWorkspaceId;
+import '../../data/providers/sync_providers.dart' show SyncBlock, syncBlockProvider;
+import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../models/workspace_role.dart';
 import '../utils/note_time.dart';
 import 'app_widgets.dart';
@@ -136,6 +140,14 @@ SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
 /// [saved]: câu đứng sau một thao tác vừa lưu (không nhắc mất mạng); [otherwise]: câu thay thế riêng khi hai câu chung không hợp chỗ.
 String offlineCopy(AppLocalizations l, SyncBlock block, String whenSyncing, {bool saved = false, String? otherwise}) =>
     block == SyncBlock.none ? whenSyncing : otherwise ?? (saved ? l.savedLocalOnly : l.offlineLocalOnly);
+
+/// Câu nhắc "cả team" ([team]) chỉ đúng ở không gian chung đang đồng bộ; còn lại dùng [solo].
+String teamCopy(WidgetRef ref, String team, {required String solo}) {
+  final ws = ref.watch(currentWorkspaceIdProvider);
+  final block = ref.watch(syncBlockProvider);
+  final shared = ws != localWorkspaceId && !ws.startsWith('p_');
+  return shared && block == SyncBlock.none ? team : solo;
+}
 
 /// Giọng của viên trạng thái ngắn (màn Ghi chú, Lịch ngoại tuyến).
 enum SyncPillTone { ok, warn, danger, busy }
