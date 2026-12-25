@@ -187,6 +187,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
     final p = _payload(op);
     final noteId = p['noteId'], set = p['set'];
     if (noteId is! String || set is! Map<String, Object?>) throw const _BadPayload('comment');
+    // Ghi chú bị khóa sau khi viết bình luận: trích đoạn không được rời máy; giữ lời ở mục bị từ chối thay vì bỏ lặng lẽ.
+    if (isSyncExcluded?.call('note', noteId) ?? false) return const PushRejected('note_locked');
     final path = '$_base/notes/$noteId/comments/${op.entityId}';
     try {
       if (op.kind == OutboxKind.create) {
