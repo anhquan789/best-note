@@ -91,6 +91,7 @@ void main() {
               currentRoleProvider.overrideWith(() => _Role(s.role)),
               if (s.noData) ...[
                 offlineProvider.overrideWith(_Offline.new),
+                syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
                 notesRepositoryProvider.overrideWithValue(const FakeNotesRepository(FakeNotesScenario.empty)),
                 syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.offline))),
               ],

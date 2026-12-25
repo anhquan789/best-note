@@ -8,6 +8,7 @@ import 'package:best_note/data/models/note_attachment.dart';
 import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/repositories/file_picker_service.dart';
 import 'package:best_note/features/attachments/attachments_page.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -81,6 +82,7 @@ Future<void> pump(
       attachmentsRepositoryProvider.overrideWithValue(repo),
       currentRoleProvider.overrideWith(() => _Role(role)),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       filePickerProvider.overrideWithValue(noPicker ? null : (picker ?? FakeFilePicker())),
     ],
     child: MaterialApp(

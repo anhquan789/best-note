@@ -192,6 +192,7 @@
 - Đang tải lần đầu hoặc tải lỗi thì app chưa biết gì, nên không khẳng định đã đồng bộ và không đếm "0 ghi chú". _(nguồn: docs/features/notes-loading-status)_
 - Không ghi "Đã đồng bộ" khi ghi chú thật ra chỉ nằm trên máy. _(nguồn: docs/features/notes-sync-pill-truth)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
+- Đồng bộ mặc định tắt, nên câu "sẽ đồng bộ khi có mạng" là hứa sai với đa số người dùng mới. _(nguồn: docs/features/offline-copy-truth)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_

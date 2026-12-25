@@ -3836,5 +3836,10 @@
   "memberUnnamed": "this member",
   "wsTransferTargetHead": "New owner",
   "wsTransferAmbiguous": "Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first.",
-  "authDelOwnerLoadFail": "Couldn’t check which workspaces you own. You need a connection to continue."
+  "authDelOwnerLoadFail": "Couldn’t check which workspaces you own. You need a connection to continue.",
+  "offlineLocalOnly": "Offline — changes are saved on this device",
+  "savedLocalOnly": "Saved on this device.",
+  "settingsMoreOfflineLeadLocal": "Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops.",
+  "connectivityResultNowLocal": "Works right away. The change is saved on this device.",
+  "settingsSyncRuleNoneLocal": "Keep on this device."
 }

@@ -5,10 +5,13 @@ import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
 import '../../l10n/l10n.dart';
+import 'sync_text.dart';
+import '../../data/providers/sync_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// SCR-SYNC-OFFLINE — biểu ngữ kết nối dùng chung cho mọi màn: "Ngoại tuyến — …" (cam) hoặc "Đã có mạng — đang cập nhật…" (xanh dương);
 /// không hiện gì khi [kind] là [BannerKind.none]. [onDetails] (nếu có) thêm nút "Chi tiết" cao ≥ 44. [message] thay chữ mặc định của riêng màn đó.
-class ConnectivityBanner extends StatelessWidget {
+class ConnectivityBanner extends ConsumerWidget {
   const ConnectivityBanner({super.key, required this.kind, this.onDetails, this.message, this.margin = const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2)});
   final BannerKind kind;
   final VoidCallback? onDetails;
@@ -16,12 +19,12 @@ class ConnectivityBanner extends StatelessWidget {
   final EdgeInsets margin;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     if (kind == BannerKind.none) return const SizedBox.shrink();
     final t = context.tokens;
     final offline = kind == BannerKind.offline;
     final bg = offline ? t.warnSoft : t.infoSoft, fg = offline ? t.warn : t.info;
-    final text = message ?? (offline ? context.l10n.connectivityOfflineBanner : context.l10n.connectivityUpdatingBanner);
+    final text = message ?? (offline ? offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.connectivityOfflineBanner) : context.l10n.connectivityUpdatingBanner);
     return Semantics(
       container: true,
       liveRegion: true,

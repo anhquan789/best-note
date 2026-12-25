@@ -19,6 +19,8 @@ import '../../data/repositories/calendar_repository.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-CAL-QUICK — sheet tạo sự kiện nhanh: gõ tự nhiên ("Họp 3pm mai"), app hiểu ngày và giờ, chọn thời lượng rồi Lưu.
 /// [day] là ngày đang xem (mặc định khi câu gõ không nói ngày). Người chỉ xem thấy thông báo không có quyền.
@@ -133,7 +135,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       ref.read(hapticsProvider).success();
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? l10n.calQuickSavedOffline : l10n.calQuickCreated(saved.title))));
+        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calQuickCreated(saved.title))));
       if (mounted) Navigator.of(context).pop();
     } on CalendarException catch (e) {
       if (mounted) {
@@ -184,7 +186,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
           const SizedBox(height: AppTokens.s3),
           Text(context.l10n.calQuickTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
           const SizedBox(height: AppTokens.s3),
-          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calQuickOffline), const SizedBox(height: AppTokens.s3)],
+          if (offline) ...[NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.calQuickOffline)), const SizedBox(height: AppTokens.s3)],
           if (!canEdit)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),

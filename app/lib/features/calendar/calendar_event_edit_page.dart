@@ -37,6 +37,8 @@ import 'scope_chooser.dart';
 import 'repeat_text.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
 /// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
@@ -281,7 +283,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       container.read(hapticsProvider).success();
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? l10n.calQuickSavedOffline : l10n.calSavedChanges)));
+        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calSavedChanges)));
       if (mounted) {
         _snapshotSaved = true;
         context.pop();
@@ -429,7 +431,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.calQuickOffline)),
+                  if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.calQuickOffline))),
                   if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: context.l10n.calEditLocked)),
                   if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
                   Container(
