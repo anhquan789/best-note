@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3348; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3731 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3347; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3348)
+## Còn lại (3347)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2645,7 +2645,6 @@ Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authLoginErrUnknown` | auth | (nhóm: auth) | Đăng nhập chưa thành công. Hãy thử lại. | Couldn't sign in. Please try again. | ログインできませんでした。もう一度お試しください。 |  |  |
 | `authLoginTitle` | auth | (nhóm: auth) | Chào mừng bạn | Welcome | ようこそ |  |  |
 | `authLoginLead` | auth | (nhóm: auth) | Đăng nhập để cả team cùng xem lịch và ghi chú. | Sign in so your whole team can see calendars and notes. | ログインして、チーム全員でカレンダーとノートを見られるようにしましょう。 |  |  |
-| `authLoginNoPassword` | auth | (nhóm: auth) | Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép. | No new password needed. We only receive your name and email when you allow it. | 新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。 |  |  |
 | `authLoginLocalButton` | auth | (nhóm: auth) | Dùng trên máy này | Use on this device | この端末で使う |  |  |
 | `authLoginLocalNote` | auth | (nhóm: auth) | Ghi chú và dữ liệu của bạn ở lại trong máy này, chưa đồng bộ lên đám mây. Đăng nhập tài khoản sẽ có khi bản này hỗ trợ đồng bộ. | Your notes and data stay on this device and aren’t synced to the cloud yet. Signing in with an account will come when this version supports sync. | ノートとデータはこの端末にのみ保存され、まだクラウドには同期されません。アカウントでのログインは、同期に対応した時点で利用できます。 |  |  |
 | `authLoginAgreePre` | auth | (nhóm: auth) | Khi tiếp tục, bạn đồng ý với  | By continuing, you agree to the  | 続行すると、 |  |  |
@@ -2671,11 +2670,11 @@ Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authExpiredTitle` | auth | (nhóm: auth) | Phiên đăng nhập đã hết hạn | Your session expired | セッションの有効期限が切れました |  |  |
 | `authExpiredDeletedLead` | auth | (nhóm: auth) | Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác. | This account was deleted so you can't continue. You can sign in with another account. | このアカウントは削除されたため続行できません。別のアカウントでログインできます。 |  |  |
 | `authExpiredLead` | auth | (nhóm: auth) | Hãy đăng nhập lại để tiếp tục. Chỉ mất vài giây. | Sign in again to continue. It only takes a few seconds. | 続けるには再度ログインしてください。数秒で完了します。 |  |  |
-| `authExpiredKept` | auth | (nhóm: auth) | Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại. | Your data on this device is still here. 2 unsynced changes will be sent after you sign in again. | 端末内のデータは残っています。未同期の2件の変更は、再ログイン後に送信されます。 |  |  |
+| `authExpiredKept` | auth | (nhóm: auth) | Dữ liệu trên máy vẫn còn. Thay đổi chưa đồng bộ (nếu có) sẽ được gửi sau khi bạn đăng nhập lại. | Your data on this device is still here. Any unsynced changes will be sent after you sign in again. | 端末内のデータは残っています。未同期の変更がある場合は、再ログイン後に送信されます。 |  |  |
 | `authExpiredSigningIn` | auth | (nhóm: auth) | Đang đăng nhập… | Signing in… | ログイン中… |  |  |
 | `authExpiredContinueWith` | auth | (nhóm: auth) | Tiếp tục với | Continue with | 続ける： |  |  |
 | `authExpiredOther` | auth | (nhóm: auth) | Dùng cách đăng nhập khác | Use another way to sign in | 別の方法でログイン |  |  |
-| `authExpiredFooter` | auth | (nhóm: auth) | Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng. | Session expired at 14:02 · for safety, the app asks again after a long time unused. | 14:02にセッションの有効期限が切れました · 安全のため、長時間使われないと再度確認します。 |  |  |
+| `authExpiredFooter` | auth | (nhóm: auth) | Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng. | For safety, the app asks again after a long time unused. | 安全のため、長時間使われないと再度確認します。 |  |  |
 | `authWelcomeTitle` | auth | (nhóm: auth) | Chào mừng đến Team Calendar Notes | Welcome to Team Calendar Notes | Team Calendar Notes へようこそ |  |  |
 | `authWelcomeLead` | auth | (nhóm: auth) | Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc. | Calendar and notes for the whole team — write together, schedule together, keep working offline. | チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。 |  |  |
 | `authWelcomeDate` | auth | (nhóm: auth) | Thứ Tư, 21/10/2026 · 14:30 | Wednesday, 21/10/2026 · 14:30 | 2026年10月21日 水曜日 · 14:30 |  |  |
