@@ -76,3 +76,36 @@ void main() {
 }
 D
 build webview
+
+# Phương án 4: Yjs trong bộ máy JS nhúng (flutter_js). Cần đã đóng gói ../embed/assets/yjs_embed.js.
+new embed
+(cd embed && flutter pub add flutter_js:0.8.7 >/dev/null)
+mkdir -p embed/assets && cp "$here/embed/assets/yjs_embed.js" embed/assets/
+python3 - <<'P'
+p='embed/pubspec.yaml'
+s=open(p).read().replace('  uses-material-design: true\n','  uses-material-design: true\n  assets:\n    - assets/yjs_embed.js\n')
+open(p,'w').write(s)
+P
+cat > embed/lib/main.dart <<'D'
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_js/flutter_js.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final js = getJavascriptRuntime(xhr: false);
+  js.evaluate(await rootBundle.loadString('assets/yjs_embed.js'));
+  // Chạy thử trên máy thật: phải hiện {"canon":[{"id":"x",...,"runs":[["tiếng Việt 漢字 😀",0]]}]}.
+  String r4(String json) => js.evaluate('r4(${jsonEncode(json)})').stringResult;
+  r4(jsonEncode({'cmd': 'new', 'doc': 0, 'client': 1}));
+  r4(jsonEncode({'cmd': 'op', 'doc': 0, 'op': {'t': 'addBlock', 'at': 0, 'id': 'x', 'text': 'tiếng Việt 漢字 😀'}}));
+  runApp(MaterialApp(home: Scaffold(body: SafeArea(child: Text(r4(jsonEncode({'cmd': 'canon', 'doc': 0})))))));
+}
+D
+# Mặc định KHÔNG build được: flutter_js 0.8.7 đặt Java 11 và Kotlin 1.8 lệch nhau. Đường vòng: hạ kiểm tra này thành cảnh báo.
+build embed || { echo 'embed không build được ở cấu hình mặc định; thử lại với kotlin.jvm.target.validation.mode=warning'
+  cp embed/build.log embed/build-default.log
+  echo 'kotlin.jvm.target.validation.mode=warning' >> embed/android/gradle.properties
+  build embed || echo 'embed KHÔNG BUILD ĐƯỢC (xem embed/build.log)'; }

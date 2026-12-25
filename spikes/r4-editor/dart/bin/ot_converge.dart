@@ -21,48 +21,55 @@ List<Op> toOt(Map<String, Object?> op, Doc doc) {
   };
 }
 
-String? runCase(int seed, {required bool online}) {
+String? runCase(int seed, {required bool online, required int clients}) {
   final rng = Random(seed);
   final server = Server();
-  final c = [Client(0, server), Client(1, server)];
+  final c = [for (var i = 0; i < clients; i++) Client(i, server)];
   var ids = 0;
   for (var i = 0; i < 3; i++) {
     c[0].local([Op(K.ins, blocksKey, pos: i, s: 'base$i'), Op(K.ins, 'base$i', s: 'Đoạn gốc $i 😀')]);
   }
   c[0].push();
-  while (c[1].pullOne()) {}
+  for (final other in c.skip(1)) {
+    while (other.pullOne()) {}
+  }
   for (var round = 0; round < 4; round++) {
     for (var k = 0; k < 25; k++) {
-      final who = rng.nextInt(2);
+      final who = rng.nextInt(clients);
       c[who].local(toOt(randomOp(rng, c[who].doc.canon(), () => 's$seed-$who-${ids++}'), c[who].doc));
       if (!online) continue;
-      final other = rng.nextInt(2);
+      final other = rng.nextInt(clients);
       if (rng.nextInt(3) == 0) {
         c[other].push();
       } else if (rng.nextBool()) {
         c[other].pullOne();
       }
     }
+    // Hai lượt: lượt một đẩy hết (thứ tự ngẫu nhiên), lượt hai để mọi máy kéo cho đủ.
     for (var i = 0; i < 2; i++) {
-      c[0].push();
-      c[1].push();
+      for (final x in [...c]..shuffle(rng)) {
+        x.push();
+        while (x.pullOne()) {}
+      }
     }
-    final a = jsonEncode(c[0].doc.canon()), b = jsonEncode(c[1].doc.canon());
-    if (a != b) return 'vòng $round lệch\n  A=$a\n  B=$b';
+    final states = [for (final x in c) jsonEncode(x.doc.canon())];
+    for (var i = 1; i < states.length; i++) {
+      if (states[i] != states[0]) return 'vòng $round lệch\n  máy 0=${states[0]}\n  máy $i=${states[i]}';
+    }
   }
   return null;
 }
 
 void main(List<String> args) {
   final cases = args.isEmpty ? 200 : int.parse(args.first);
-  for (final online in [true, false]) {
+  for (final (clients, online) in [(2, true), (2, false), (3, true), (3, false), (5, true), (5, false)]) {
     var fails = 0;
     String? first;
     final sw = Stopwatch()..start();
     for (var seed = 1; seed <= cases; seed++) {
       String? err;
       try {
-        err = runCase(seed, online: online);
+        err = runCase(seed, online: online, clients: clients);
       } catch (e, st) {
         err = 'ngoại lệ $e\n${'$st'.split('\n').take(5).join('\n')}';
       }
@@ -71,7 +78,7 @@ void main(List<String> args) {
         first ??= 'seed $seed: $err';
       }
     }
-    print('ot-ot ${online ? 'trực-tuyến' : 'ngoại-tuyến'}: ${cases - fails}/$cases hội tụ (${sw.elapsed.inSeconds}s)');
+    print('ot $clients máy ${online ? 'trực-tuyến' : 'ngoại-tuyến'}: ${cases - fails}/$cases hội tụ (${sw.elapsed.inSeconds}s)');
     if (first != null) print('  lỗi đầu tiên: ${first.length > 900 ? first.substring(0, 900) : first}');
   }
 }
