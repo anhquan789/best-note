@@ -2359,7 +2359,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planG1 =>
-      'Pending G1 — illustrative figures, prices not final · only applies if G1 decides on a 1.0 release with a paid plan';
+      'No plan is on sale. The limits shown are only illustrative.';
 
   @override
   String get planCurrentTitle => 'Plan';
@@ -2458,7 +2458,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planUpgradeUnavailable =>
-      'Billing isn\'t available in this version. Plans and prices will arrive once G1 is decided.';
+      'This version doesn\'t sell any plan and has no billing.';
 
   @override
   String get planUpgradeIntro =>
@@ -3654,10 +3654,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsReachTitle => 'Thumb reach zone';
 
   @override
-  String get settingsReachProposal =>
-      'Proposal CS-04 · CS-03 — awaiting owner approval at G1 (GQ-33)';
-
-  @override
   String get settingsReachHandHead =>
       '1 · Which hand do you hold the phone with?';
 
@@ -4405,7 +4401,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatItemPlanTitle => 'Plan';
 
   @override
-  String get settingsCatItemPlanDesc => 'Free · pending G1';
+  String get settingsCatItemPlanDesc => 'Free';
 
   @override
   String get settingsCatGroupPrivacyTitle => 'Privacy';
@@ -4649,10 +4645,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsM2StudioTitle => 'Appearance studio';
-
-  @override
-  String get settingsM2StudioProposal =>
-      'Proposal CS-02 · CS-03 — awaiting owner approval at G1 (GQ-33)';
 
   @override
   String get settingsM2StudioOffline =>

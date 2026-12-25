@@ -4297,7 +4297,7 @@ abstract class AppLocalizations {
   /// No description provided for @planG1.
   ///
   /// In vi, this message translates to:
-  /// **'Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí'**
+  /// **'Chưa bán gói nào. Giới hạn hiển thị chỉ để minh họa.'**
   String get planG1;
 
   /// No description provided for @planCurrentTitle.
@@ -4477,7 +4477,7 @@ abstract class AppLocalizations {
   /// No description provided for @planUpgradeUnavailable.
   ///
   /// In vi, this message translates to:
-  /// **'Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1.'**
+  /// **'Bản này chưa bán gói nào và chưa có thanh toán.'**
   String get planUpgradeUnavailable;
 
   /// No description provided for @planUpgradeIntro.
@@ -6580,12 +6580,6 @@ abstract class AppLocalizations {
   /// **'Vùng với tới của ngón cái'**
   String get settingsReachTitle;
 
-  /// No description provided for @settingsReachProposal.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)'**
-  String get settingsReachProposal;
-
   /// No description provided for @settingsReachHandHead.
   ///
   /// In vi, this message translates to:
@@ -7866,7 +7860,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatItemPlanDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Miễn phí · chờ G1'**
+  /// **'Miễn phí'**
   String get settingsCatItemPlanDesc;
 
   /// No description provided for @settingsCatGroupPrivacyTitle.
@@ -8318,12 +8312,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Studio giao diện'**
   String get settingsM2StudioTitle;
-
-  /// No description provided for @settingsM2StudioProposal.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đề xuất CS-02 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)'**
-  String get settingsM2StudioProposal;
 
   /// No description provided for @settingsM2StudioOffline.
   ///
