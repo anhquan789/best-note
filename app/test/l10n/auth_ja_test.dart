@@ -54,7 +54,7 @@ void main() {
     ('/legal', _out, '法務とサポート'),
     ('/session-expired', _out, 'セッションの有効期限が切れました'),
     ('/session-expired?state=deleted', _out, 'アカウントは存在しません'),
-    ('/consent', _in, 'Team Notes の改善にご協力いただけますか？'),
+    ('/consent', _in, 'Best Note Dev の改善にご協力いただけますか？'),
     ('/intro', _consented, 'チーム全員で1つのノートを書く'),
     ('/choose', _consented, 'どのように始めますか？'),
     ('/settings/profile', _ready, 'プロフィール'),

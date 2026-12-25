@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/env/app_env.dart';
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../data/providers/privacy_providers.dart';
@@ -146,7 +147,7 @@ class _ConsentPageState extends ConsumerState<ConsentPage> {
                         child: AppIcon('shield', size: 40, color: t.info),
                       ),
                       const SizedBox(height: AppTokens.s3),
-                      Text(context.l10n.authConsentTitle,
+                      Text(context.l10n.authConsentTitle(ref.watch(appEnvProvider).appName),
                           textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25, ls: -0.2)),
                       const SizedBox(height: AppTokens.s2),
                       Padding(

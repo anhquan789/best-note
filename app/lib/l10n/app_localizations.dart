@@ -11952,8 +11952,8 @@ abstract class AppLocalizations {
   /// No description provided for @notifFlowPrimerLead.
   ///
   /// In vi, this message translates to:
-  /// **'Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.'**
-  String get notifFlowPrimerLead;
+  /// **'{app} chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.'**
+  String notifFlowPrimerLead(String app);
 
   /// No description provided for @notifFlowPrimerBadge1.
   ///
@@ -12018,8 +12018,8 @@ abstract class AppLocalizations {
   /// No description provided for @notifFlowDeniedStep2.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn Team Notes › Thông báo'**
-  String get notifFlowDeniedStep2;
+  /// **'Chọn {app} › Thông báo'**
+  String notifFlowDeniedStep2(String app);
 
   /// No description provided for @notifFlowDeniedStep3.
   ///
@@ -12108,14 +12108,14 @@ abstract class AppLocalizations {
   /// No description provided for @notifFlowPreviewApp.
   ///
   /// In vi, this message translates to:
-  /// **'Team Notes · bây giờ'**
-  String get notifFlowPreviewApp;
+  /// **'{app} · bây giờ'**
+  String notifFlowPreviewApp(String app);
 
   /// No description provided for @notifFlowOsTitle.
   ///
   /// In vi, this message translates to:
-  /// **'\"Team Notes\" muốn gửi thông báo cho bạn'**
-  String get notifFlowOsTitle;
+  /// **'\"{app}\" muốn gửi thông báo cho bạn'**
+  String notifFlowOsTitle(String app);
 
   /// No description provided for @notifFlowOsBody.
   ///
@@ -13932,8 +13932,8 @@ abstract class AppLocalizations {
   /// No description provided for @imagePermText.
   ///
   /// In vi, this message translates to:
-  /// **'Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.'**
-  String get imagePermText;
+  /// **'{app} chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.'**
+  String imagePermText(String app);
 
   /// No description provided for @imageLater.
   ///
@@ -14202,8 +14202,8 @@ abstract class AppLocalizations {
   /// No description provided for @authConsentTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn có muốn giúp cải thiện Team Notes?'**
-  String get authConsentTitle;
+  /// **'Bạn có muốn giúp cải thiện {app}?'**
+  String authConsentTitle(String app);
 
   /// No description provided for @authConsentLead.
   ///
@@ -21551,8 +21551,8 @@ abstract class AppLocalizations {
   /// No description provided for @authReasonUnlockApp.
   ///
   /// In vi, this message translates to:
-  /// **'Mở khóa Ghi chú Team'**
-  String get authReasonUnlockApp;
+  /// **'Mở khóa {app}'**
+  String authReasonUnlockApp(String app);
 
   /// No description provided for @authReasonEnableLock.
   ///
@@ -22517,8 +22517,8 @@ abstract class AppLocalizations {
   /// No description provided for @inviteLinkShareText.
   ///
   /// In vi, this message translates to:
-  /// **'Lời mời vào không gian trong Best Note'**
-  String get inviteLinkShareText;
+  /// **'Lời mời vào không gian trong {app}'**
+  String inviteLinkShareText(String app);
 }
 
 class _AppLocalizationsDelegate

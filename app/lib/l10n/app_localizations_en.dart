@@ -6797,8 +6797,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifFlowPrimerTitle => 'So you don\'t miss a meeting';
 
   @override
-  String get notifFlowPrimerLead =>
-      'Team Notes only notifies you when something really needs you: event reminders, tasks assigned to you and comments that mention you. You can turn it off any time.';
+  String notifFlowPrimerLead(String app) {
+    return '$app only notifies you when something really needs you: event reminders, tasks assigned to you and comments that mention you. You can turn it off any time.';
+  }
 
   @override
   String get notifFlowPrimerBadge1 => 'Only 3 kinds';
@@ -6833,7 +6834,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifFlowDeniedStep1 => 'Open the device\'s Settings';
 
   @override
-  String get notifFlowDeniedStep2 => 'Choose Team Notes › Notifications';
+  String notifFlowDeniedStep2(String app) {
+    return 'Choose $app › Notifications';
+  }
 
   @override
   String get notifFlowDeniedStep3 => 'Turn on \"Allow Notifications\"';
@@ -6885,11 +6888,14 @@ class AppLocalizationsEn extends AppLocalizations {
       '\"Could you check the ad spend section?\"';
 
   @override
-  String get notifFlowPreviewApp => 'Team Notes · now';
+  String notifFlowPreviewApp(String app) {
+    return '$app · now';
+  }
 
   @override
-  String get notifFlowOsTitle =>
-      '\"Team Notes\" Would Like to Send You Notifications';
+  String notifFlowOsTitle(String app) {
+    return '\"$app\" Would Like to Send You Notifications';
+  }
 
   @override
   String get notifFlowOsBody =>
@@ -7977,8 +7983,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imagePermTitle => 'Camera and photos access needed';
 
   @override
-  String get imagePermText =>
-      'Team Notes only uses the camera and library when you insert an image into a note. Nothing is uploaded unless you insert it. Turn on access in system Settings, then come back — your note is untouched.';
+  String imagePermText(String app) {
+    return '$app only uses the camera and library when you insert an image into a note. Nothing is uploaded unless you insert it. Turn on access in system Settings, then come back — your note is untouched.';
+  }
 
   @override
   String get imageLater => 'Later';
@@ -8161,7 +8168,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authConsentAnonId => 'Anonymous ID';
 
   @override
-  String get authConsentTitle => 'Would you like to help improve Team Notes?';
+  String authConsentTitle(String app) {
+    return 'Would you like to help improve $app?';
+  }
 
   @override
   String get authConsentLead =>
@@ -12456,7 +12465,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wsUndoLeftSoon => 'expiring soon';
 
   @override
-  String get authReasonUnlockApp => 'Unlock Team Notes';
+  String authReasonUnlockApp(String app) {
+    return 'Unlock $app';
+  }
 
   @override
   String get authReasonEnableLock => 'Turn on app lock';
@@ -13096,5 +13107,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get inviteLinkSend => 'Send link';
 
   @override
-  String get inviteLinkShareText => 'Invitation to a workspace in Best Note';
+  String inviteLinkShareText(String app) {
+    return 'Invitation to a workspace in $app';
+  }
 }

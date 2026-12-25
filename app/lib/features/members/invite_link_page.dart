@@ -75,7 +75,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
   /// Nội dung gửi kèm liên kết: lời nhắn của người mời (không nêu tên không gian) hoặc câu chung.
   String _linkShareText(BuildContext context) {
     final link = inviteLink(ref.read(appEnvProvider), _url!), note = _msg.text.trim();
-    return '${note.isEmpty ? context.l10n.inviteLinkShareText : note}\n$link';
+    return '${note.isEmpty ? context.l10n.inviteLinkShareText(ref.read(appEnvProvider).appName) : note}\n$link';
   }
 
   @override
