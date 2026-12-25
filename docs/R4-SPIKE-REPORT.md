@@ -10,16 +10,19 @@
 | 1a. Yjs trên Dart thuần (`yjs_dart` 1.1.15) | **Loại.** Không hội tụ ngay ở ca nhỏ nhất |
 | 1b. Yjs trên Dart qua `y_crdt` 0.2.0 (lõi Rust, WASM) | Hội tụ đúng khi giao đúng thứ tự, nhưng **không build được APK release arm64**. Chưa dùng được |
 | 2. Yjs trong WebView (Quill + y-quill) | Dựng được, lõi hội tụ tốt. Giá phải trả: viết lại cả trình soạn bằng web |
-| 3. OT tối giản quanh Firestore | Hội tụ trong phạm vi đã thử, không tăng cỡ app, giữ trình soạn Flutter hiện có. Phải tự viết và tự nuôi mã biến đổi |
+| 3. OT tối giản quanh Firestore | Hội tụ trong phạm vi đã thử (2, 3, 5 máy), không tăng cỡ app. Phải tự viết và tự nuôi mã biến đổi |
+| 4. Lõi Yjs JS chạy ẩn (`flutter_js`), giữ `TextField` Flutter | Hội tụ 200/200 ở mọi chế độ; build release được **với một dòng đường vòng**; **chưa chạy trên máy thật** |
 
-**Khuyến nghị: phương án 3 cho R4 đầu tiên**, sau giao diện `CollabDoc` (R4-DESIGN §1) để đổi sang CRDT sau này nếu `y_crdt` sửa được lỗi build. Lý do: app đã có trình soạn riêng (mỗi khối một `TextField`, token theme, trợ năng, cỡ chữ 85–200%) mà phương án 2 buộc làm lại; phương án 1 hiện không dùng được.
+**Khuyến nghị (đã đổi sau khi đo phương án 4): chọn phương án 4, với một cổng chặn ở lát đầu tiên**: app thử ở `spikes/r4-editor` phải chạy được trên một máy Android và một máy iOS thật (mục 5, "Chạy thử phương án 4"). Không chạy được thì quay về phương án 3. Cả hai đặt sau giao diện `CollabDoc` (R4-DESIGN §1).
 
-Đổi lại, chủ dự án cần biết trước khi chọn:
-- Mã biến đổi là **mã của mình**. Spike mới có chèn, xóa, **bật** đậm, thêm/xóa khối, đánh dấu việc; **chưa có** bỏ đậm, nghiêng/gạch chân, di chuyển khối, đổi kiểu khối, bảng. Mỗi loại thêm vào là thêm ca biến đổi phải kiểm.
-- Máy ngoại tuyến phải biến đổi theo **nhật ký** từ bản nó đang giữ. Nhật ký bị nén thì máy đó phải rơi về gộp ba bên hiện có (`mergeThreeWay`), nên cần giữ nhật ký một khoảng (đề xuất 30 ngày).
-- Mỗi lần ghi cần một giao dịch cấp số thứ tự (thêm lượt đọc; một ghi chú nhiều người gõ sẽ có giao dịch phải thử lại). Chi phí và độ trễ thật: **chưa đo**.
+Vì sao hơn phương án 3: lõi `yjs` đã chín thay cho mã biến đổi tự viết (spike OT còn thiếu bỏ đậm, nghiêng, di chuyển khối, bảng); ngoại tuyến gộp được mà không cần giữ nhật ký; `compactUpdates` trên Function dùng đúng thư viện đó; giữ nguyên trình soạn như phương án 3. `R4-DESIGN.md` không phải đổi mô hình dữ liệu.
 
-Nếu chủ dự án ưu tiên độ chín của CRDT hơn giao diện gốc, chọn phương án 2.
+Đổi lại:
+- **Build:** `flutter_js` 0.8.7 không build được ở cấu hình mặc định của Flutter 3.47.9 (Java 11 và Kotlin 1.8 lệch đích). Phải thêm `kotlin.jvm.target.validation.mode=warning` vào `android/gradle.properties`, tức là **nới kiểm tra này cho cả app**.
+- **Chuỗi cung ứng:** trên Android gói kéo thư viện QuickJS dựng sẵn từ JitPack (`fastdev-jsruntimes-quickjs:0.3.6`), không tự build từ mã nguồn.
+- **Hai bộ máy JS:** QuickJS trên Android, JavaScriptCore trên iOS; phải thử cả hai. QuickJS bản Linux của gói thiếu `BigInt` (spike chèn một chỗ giữ tên); bản Android chưa biết.
+- **Mã nối:** phải cấp số ngẫu nhiên an toàn cho `clientID` từ Dart (spike dùng `Math.random`, không được mang sang bản thật), và đổi thay đổi của `TextField` thành thao tác Yjs.
+- Gọi vào JS là đồng bộ trên luồng giao diện: một thao tác vài trăm µs thì ổn, nạp ghi chú rất lớn cần đo trên máy thật.
 
 ## 2. Hội tụ (đo, 200 ca ngẫu nhiên mỗi ô, seed 1–200)
 
@@ -33,10 +36,14 @@ Mỗi ca: 3 khối gốc có emoji, 4 vòng × 25 thao tác chia ngẫu nhiên c
 | `y_crdt` ↔ `y_crdt` (mô hình phẳng) | **0/200** | 200/200 | 200/200 |
 | `y_crdt` ↔ Yjs JS (mô hình phẳng) | **0/200** | 200/200 | 200/200 |
 | Yjs JS ↔ Yjs JS (mô hình phẳng, mốc) | 200/200 | 200/200 | 200/200 |
+| **Phương án 4**: QuickJS ↔ QuickJS | 200/200 | 200/200 | 200/200 |
+| **Phương án 4**: QuickJS ↔ Yjs JS (Node) | 200/200 | 200/200 | 200/200 |
 
 | OT tối giản | Trực tuyến | Ngoại tuyến |
 |---|---|---|
-| OT ↔ OT qua một máy chủ cấp thứ tự | 200/200 | 200/200 |
+| 2 máy qua một máy chủ cấp thứ tự | 200/200 | 200/200 |
+| 3 máy | 200/200 | 200/200 |
+| 5 máy | 200/200 | 200/200 |
 
 OT không có cột "đảo thứ tự": mô hình của nó là máy khách đọc nhật ký **theo đúng số thứ tự**. Hai thư viện CRDT và OT được thử bằng hai bộ chạy khác nhau (cùng bộ sinh thao tác), nên đừng so thời gian chạy giữa hai bảng.
 
@@ -49,16 +56,17 @@ OT không có cột "đảo thứ tự": mô hình của nó là máy khách đ�
 
 Kịch bản: một khối, gõ 2.000 ký tự (mỗi ký tự một thao tác) rồi xóa 200 lần.
 
-| | Yjs JS (Node) | `y_crdt` (Dart JIT + WASM) | OT (Dart JIT, JSON) |
-|---|---:|---:|---:|
-| Cỡ một thao tác (trung bình) | 11,7 B | 11,7 B | 37,5 B |
-| Gói bù "10 thao tác cuối" theo state vector | 522 B | 522 B | 344 B (nhật ký) |
-| Gộp 10 bản cuối (`mergeUpdates`) | 33 B | chưa đo | — |
-| Trạng thái đầy đủ sau 2.200 thao tác | 4,6 KB | 4,6 KB | 2,4 KB (chỉ nội dung; chưa kể nhật ký) |
-| Áp một thao tác cục bộ | ~25 µs | ~390 µs | ~7 µs |
-| Phát lại 2.200 bản | ~14 ms | ~290 ms | ~3 ms |
-| Nạp từ trạng thái đầy đủ | 0,6 ms | 5,5 ms (khởi động WASM thêm ~150 ms) | — |
+| | Yjs JS (Node) | `y_crdt` (Dart JIT + WASM) | OT (Dart JIT, JSON) | Yjs trong QuickJS (phương án 4) |
+|---|---:|---:|---:|---:|
+| Cỡ một thao tác (trung bình) | 11,7 B | 11,7 B | 37,5 B | 11,7 B |
+| Gói bù "10 thao tác cuối" theo state vector | 522 B | 522 B | 344 B (nhật ký) | 522 B |
+| Gộp 10 bản cuối (`mergeUpdates`) | 33 B | chưa đo | — | chưa đo |
+| Trạng thái đầy đủ sau 2.200 thao tác | 4,6 KB | 4,6 KB | 2,4 KB (chỉ nội dung; chưa kể nhật ký) | 4,6 KB |
+| Áp một thao tác cục bộ | ~25 µs | ~390 µs | ~7 µs | ~320 µs |
+| Phát lại 2.200 bản | ~14 ms | ~290 ms | ~3 ms | ~830 ms |
+| Nạp từ trạng thái đầy đủ | 0,6 ms | 5,5 ms (khởi động WASM thêm ~150 ms) | — | 21 ms (khởi động máy JS ~20 ms) |
 
+Phương án 4 đo qua `flutter test` với QuickJS bản Linux của `flutter_js`; mỗi lần gọi gồm đổi JSON và base64 qua ranh giới Dart–JS. Số trên điện thoại (nhất là iOS dùng JavaScriptCore): **chưa đo**.
 OT: biến đổi 100 thao tác chờ qua 100 thao tác của người khác mất ~8 ms.
 WebView: gọi `applyRemote` trong Chromium máy build qua DevTools: trung vị ~1,8 ms, p95 ~2,6 ms. **Độ trễ cầu nối trên WebView điện thoại: chưa đo.**
 **Độ trễ mạng (người này gõ, người kia thấy) qua Firestore: chưa đo** cho cả ba; phần lớn do khoảng gom `T` (R4-DESIGN §3.3) và listener, không do thư viện.
@@ -70,22 +78,27 @@ WebView: gọi `applyRemote` trong Chromium máy build qua DevTools: trung vị 
 | App trống | 15.044.026 B | — |
 | 3. OT (`ot.dart`) | 15.044.022 B | ≈ 0 |
 | 2. `webview_flutter` + trang Quill/Yjs (288 KB, nén 85 KB) | 15.313.620 B | **+270 KB** |
+| 4. `flutter_js` + Yjs (81 KB), cần một dòng đường vòng | 18.317.945 B | **+3,3 MB** ở APK này; phát hành tách theo kiến trúc thì ước **~1,4 MB** cho arm64 (APK thử còn kèm thư viện của hai kiến trúc khác, 1,9 MB) |
 | 1b. `y_crdt` | **không build được** | chưa đo |
 
 Lỗi của 1b: bước build của `wasm_run` 0.2.0 xin `wasm_run_dart-static-aarch64-linux-android`, gói chỉ kèm bản động nên dừng (`Sha256 hash for the asset … was not provided`). Flutter 3.47.9, NDK 28.2. Bản **debug** build được, chưa chạy trên máy. Tham khảo từ APK debug (không phải cỡ release): `libwasm_run_dart.so` arm64 7,4 MB, hai tệp WASM cần thiết mỗi tệp ~0,8 MB (chưa nén). Ngoài ra thư viện gốc được **tải từ GitHub Releases của tác giả lúc build** (rủi ro chuỗi cung ứng và CI mất mạng).
+Phương án 4: thư viện `.so` arm64 xuất đủ các hàm mã Dart gọi ở cấu hình mặc định (chỉ thiếu `jsSetMemoryLimit`, chỉ gọi khi đặt giới hạn bộ nhớ) và đã căn trang 64 KB. Đó mới là kiểm tĩnh, **chưa chạy**.
 iOS: **chưa đo** cho mọi phương án (không có macOS).
 
 ## 5. IME: Telex, VNI, tiếng Nhật
 
 | Ca | Máy thật | Mô phỏng |
 |---|---|---|
-| Ô Flutter (phương án 1, 3), hoãn chữ từ xa khi đang soạn | **chưa đo** | Đúng cả 3 chuỗi (`ime/test`, kênh nhập giả của `flutter_test`): chỉ chứng minh phần ghép vị trí, **không** chứng minh hành vi bàn phím thật |
-| Ô Flutter, áp chữ từ xa ngay giữa lúc soạn | **chưa đo** | chưa mô phỏng được có ý nghĩa |
+| Ô Flutter (phương án 1, 3, 4), hoãn chữ từ xa khi đang soạn | **chưa đo** | Đúng cả 3 chuỗi (`ime/test`, kênh nhập giả của `flutter_test`): chỉ chứng minh phần ghép vị trí, **không** chứng minh hành vi bàn phím thật |
+| Ô Flutter (1, 3, 4), áp chữ từ xa ngay giữa lúc soạn | **chưa đo** | chưa mô phỏng được có ý nghĩa |
 | WebView, không có chữ từ xa (đối chứng) | **chưa đo** | Đúng cả 3 (Chromium, `Input.imeSetComposition`) |
 | WebView, áp chữ từ xa ngay | **chưa đo** | **Lặp chữ cả 3**: ví dụ Telex ra `titietiêtiêntiêngtiếngtiếng` |
 | WebView, hoãn tới `compositionend` | **chưa đo** | Đúng cả 3 |
 
 Rút ra cho mọi phương án: **không áp thay đổi từ xa vào ô đang soạn dở**. Với tiếng Nhật, một lần soạn có thể kéo dài nhiều giây, người dùng sẽ thấy chữ người kia đến trễ.
+
+### Chạy thử phương án 4 (làm trước tiên, ~10 phút mỗi máy)
+Chạy `spikes/r4-editor/tool/size.sh <thư-mục>` rồi `cd <thư-mục>/embed && flutter run` trên máy Android thật; với iOS thêm `flutter create --platforms=ios .` trước. **Đạt:** màn hình hiện `{"canon":[{"id":"x",…"tiếng Việt 漢字 😀"…}]}`. **Hỏng** (sập, màn hình lỗi): gửi lại nhật ký; khi đó chọn phương án 3.
 
 ### Kịch bản tay cho chủ dự án (Android và iOS)
 Mở màn thử (`spikes/r4-editor/README.md`, mục "Chạy tay"), đặt con trỏ cuối dòng.
@@ -107,6 +120,7 @@ Ghi cho mỗi bước: máy, hệ điều hành, bàn phím, đúng/sai, chụp 
 | `webview_flutter` 4.14.1 | BSD-3 | Gói chính thức của Flutter (2026-07) |
 | `y_crdt` 0.2.0 | MIT | 2 bản (2024-03, 2026-07), một tác giả, ~80 lượt tải/30 ngày |
 | `yjs_dart` 1.1.15 | BSD-3 | 12 bản trong 4 ngày (2026-02), một tác giả |
+| `flutter_js` 0.8.7 | MIT | Bản mới 2026-01, 40 bản, ~55.000 lượt tải/30 ngày; thư viện Android lấy từ JitPack của bên thứ ba |
 | `ydart` 0.0.1 | MIT | Một bản từ 2023-12; không thử |
 | OT tự viết | của dự án | Tự bảo trì |
 
@@ -114,7 +128,9 @@ Ghi cho mỗi bước: máy, hệ điều hành, bàn phím, đúng/sai, chụp 
 - Không thử tự viết FFI tới `yrs` (cần dựng và ký thư viện gốc cho Android và iOS): quá khung spike.
 - Không thử `crdt_lf` (CRDT Dart khác): không tương thích Yjs, ngoài ba phương án của Q196.
 - Không nối Firestore thật hay Emulator: độ trễ, chi phí giao dịch của OT, và giới hạn ghi một ghi chú còn **chưa đo**; lát đầu của phương án được chọn phải đo trước.
-- Mô hình OT trong spike chỉ chạy trong bộ nhớ, chưa có lưu trữ, chưa thử ba máy trở lên.
+- Mô hình OT trong spike chỉ chạy trong bộ nhớ, chưa có lưu trữ.
+- Phương án 4: chưa chạy trên thiết bị; chưa nối `TextField`; chưa thử WebView ẩn (đường lùi khác nếu `flutter_js` hỏng trên máy, **chưa đo**).
 
-## 8. Ảnh hưởng lên `R4-DESIGN.md` nếu chọn phương án 3
-`updates/` chứa thao tác có số thứ tự (`format: opsV1`); `state/base` là `blocks[]` kèm số thứ tự đã gộp; `compactUpdates` không cần `yjs`; Rules thêm ràng buộc số thứ tự tăng đúng 1 trong giao dịch; giữ nhật ký đủ lâu cho máy ngoại tuyến. Quyền, hiện diện, bình luận, phiên bản, chuyển dạng và quay lui giữ nguyên.
+## 8. Ảnh hưởng lên `R4-DESIGN.md`
+Phương án 4: giữ nguyên thiết kế (`yjsV1`, `updates/`, `compactUpdates` bằng `yjs`).
+Nếu phải về phương án 3: `updates/` chứa thao tác có số thứ tự (`format: opsV1`); `state/base` là `blocks[]` kèm số thứ tự đã gộp; `compactUpdates` không cần `yjs`; Rules thêm ràng buộc số thứ tự tăng đúng 1 trong giao dịch; giữ nhật ký đủ lâu cho máy ngoại tuyến. Quyền, hiện diện, bình luận, phiên bản, chuyển dạng và quay lui giữ nguyên.
