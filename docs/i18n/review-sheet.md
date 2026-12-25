@@ -2047,7 +2047,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsAdminErrInvalidTarget` | ws | (nhóm: ws) | Người nhận phải đang là thành viên khác của không gian này | The recipient must be another member of this workspace | 受け取る人は、このワークスペースの別のメンバーである必要があります |  |  |
 | `wsAdminErrUndoExpired` | ws | (nhóm: ws) | Đã quá hạn hoàn tác | The undo window has passed | 元に戻せる期限が過ぎました |  |  |
 | `wsAdminErrPendingDeletion` | ws | (nhóm: ws) | Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước | This workspace is waiting to be deleted. Undo the deletion first | このワークスペースは削除待ちです。先に削除を取り消してください |  |  |
-| `wsAdminErrRecentLogin` | ws | (nhóm: ws) | Vì an toàn, cần xác minh lại đăng nhập trước khi làm việc này | For your security, verify your sign-in again before doing this | 安全のため、この操作の前にもう一度ログインの確認が必要です |  |  |
+| `wsAdminErrRecentLogin` | ws | (nhóm: ws) | Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại | For your security, sign out, sign in again, then retry | 安全のため、一度ログアウトして再度ログインしてからお試しください |  |  |
 | `wsAdminErrLimit` | ws | (nhóm: ws) | Đã đạt giới hạn của gói miễn phí | You have reached the limit of the free plan | 無料プランの上限に達しました |  |  |
 | `errWorkspacePendingDeletion` | err | (nhóm: err) | Không gian đang chờ xóa nên chưa đổi thành viên được. | This workspace is waiting to be deleted, so members can’t be changed. | 削除待ちのため、メンバーは変更できません。 |  |  |
 | `wsAdminCreateTitle` | ws | (nhóm: ws) | Tạo không gian chung | Create a shared workspace | 共有ワークスペースを作成 |  |  |
@@ -2621,16 +2621,17 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authDelOwnerHandled` | auth | (nhóm: auth) | Đã xử lý | Handled | 対応済み |  |  |
 | `authDelOwnerPending` | auth | (nhóm: auth) | Chưa xử lý | Not handled | 未対応 |  |  |
 | `authAuthBack` | auth | (nhóm: auth) | Quay lại | Back | 戻る |  |  |
-| `authIntroTitle1` | auth | (nhóm: auth) | Cả team dùng chung ghi chú | The whole team shares notes | チームでノートを共有 |  |  |
+| `authIntroTitle1` | auth | (nhóm: auth) | Cả team cùng viết một ghi chú | The whole team writes one note | チーム全員で1つのノートを書く |  |  |
 | `authIntroTitle2` | auth | (nhóm: auth) | Lịch và ghi chú đi liền nhau | Calendar and notes go together | カレンダーとノートが一体に |  |  |
 | `authIntroTitle3` | auth | (nhóm: auth) | Mất mạng vẫn làm việc | Keep working offline | オフラインでも作業できる |  |  |
-| `authIntroText1` | auth | (nhóm: auth) | Bật đồng bộ là mọi người trong không gian thấy cùng một bản. | Turn on sync and everyone in the workspace sees the same copy. | 同期をオンにすると、ワークスペースの全員が同じ内容を見られます。 |  |  |
+| `authIntroText1` | auth | (nhóm: auth) | Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại. | See cursors and names of people editing with you — no more sending files back and forth. | 一緒に編集している人のカーソルと名前が見え、ファイルのやり取りは不要です。 |  |  |
 | `authIntroText2` | auth | (nhóm: auth) | Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc. | Every event comes with a note page: agenda, decisions, tasks. | すべてのイベントにノートページが付属：議題、決定事項、タスク。 |  |  |
-| `authIntroText3` | auth | (nhóm: auth) | Cứ viết và sửa trên máy; khi đã bật đồng bộ, thay đổi tự gửi đi lúc có mạng. | Just write and edit on your device; with sync on, changes are sent when you're online. | そのまま書いて編集するだけ。同期がオンなら、オンライン時に変更が自動で送信されます。 |  |  |
+| `authIntroText3` | auth | (nhóm: auth) | Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại. | Just write and edit; every change syncs automatically when you're back online. | そのまま書いて編集するだけ。オンラインに戻ると変更は自動で同期されます。 |  |  |
 | `authIntroSkip` | auth | (nhóm: auth) | Bỏ qua | Skip | スキップ |  |  |
 | `authIntroStart` | auth | (nhóm: auth) | Bắt đầu | Get started | はじめる |  |  |
 | `authIntroNext` | auth | (nhóm: auth) | Tiếp | Next | 次へ |  |  |
 | `authDemoAvatarJa` | auth | (nhóm: auth) | 田 | 田 | 田 |  | en giống vi; ja giống vi |
+| `authIntroViewing` | auth | (nhóm: auth) | 2 người đang xem | 2 people viewing | 2人が閲覧中 |  |  |
 | `authDemoMeetingTitle` | auth | (nhóm: auth) | Họp kế hoạch quý 4 | Q4 planning meeting | Q4計画会議 |  |  |
 | `authDemoMeetingGoal` | auth | (nhóm: auth) | Mục tiêu: ra bản beta trước 15/12 | Goal: ship the beta before 15/12 | 目標：12月15日までにベータ版をリリース |  |  |
 | `authDemoJaComment` | auth | (nhóm: auth) | 日本語UIの確認お願い | 日本語UIの確認お願い | 日本語UIの確認お願い |  | en giống vi; ja giống vi |
@@ -2679,7 +2680,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authExpiredContinueWith` | auth | (nhóm: auth) | Tiếp tục với | Continue with | 続ける： |  |  |
 | `authExpiredOther` | auth | (nhóm: auth) | Dùng cách đăng nhập khác | Use another way to sign in | 別の方法でログイン |  |  |
 | `authExpiredFooter` | auth | (nhóm: auth) | Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng. | For safety, the app asks again after a long time unused. | 安全のため、長時間使われないと再度確認します。 |  |  |
-| `authWelcomeLead` | auth | (nhóm: auth) | Lịch và ghi chú cho cả team — dùng chung ghi chú, cùng lên lịch, mất mạng vẫn làm việc. | Calendar and notes for the whole team — share notes, schedule together, keep working offline. | チーム全員のためのカレンダーとノート — ノートを共有し、一緒に予定を立て、オフラインでも作業できます。 |  |  |
+| `authWelcomeLead` | auth | (nhóm: auth) | Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc. | Calendar and notes for the whole team — write together, schedule together, keep working offline. | チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。 |  |  |
 | `authWelcomeDate` | auth | (nhóm: auth) | Thứ Tư, 21/10/2026 · 14:30 | Wednesday, 21/10/2026 · 14:30 | 2026年10月21日 水曜日 · 14:30 |  |  |
 | `authWelcomeLangLabel` | auth | (nhóm: auth) | Ngôn ngữ:  | Language:  | 言語： |  |  |
 | `authWelcomeChangeLang` | auth | (nhóm: auth) | Đổi ngôn ngữ | Change language | 言語を変更 |  |  |
@@ -3358,7 +3359,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `edPresBarHint` | ed | (nhóm: ed) | Chạm để xem đủ tên | Tap to see all names | タップして全員の名前を表示 |  |  |
 | `edEdChipViewer` | ed | (nhóm: ed) | Chỉ xem | View only | 閲覧のみ |  |  |
 | `edEdChipCommenter` | ed | (nhóm: ed) | Chỉ bình luận | Comment only | コメントのみ |  |  |
-| `edEdBannerViewer` | ed | (nhóm: ed) | Chỉ xem: bạn đọc được nhưng không sửa được ghi chú này. | View only: you can read this note but can't edit it. | 閲覧のみ：このノートは読めますが、編集はできません。 |  |  |
+| `edEdBannerViewer` | ed | (nhóm: ed) | Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được. | View only: content updates in real time but you can't type. | 閲覧のみ：内容はリアルタイムで更新されますが、入力はできません。 |  |  |
 | `edEdBannerCommenter` | ed | (nhóm: ed) | Bạn đọc và bình luận được, chưa sửa được nội dung. | You can read and comment, but can't edit the content yet. | 閲覧とコメントはできますが、内容の編集はまだできません。 |  |  |
 | `edEdCheckBlocked` | ed | (nhóm: ed) | Bạn chỉ có quyền xem nên không đổi được ô này | You only have view access, so you can't change this box | 閲覧権限のみのため、このチェックは変更できません |  |  |
 | `edEdRejectedTitle` | ed | (nhóm: ed) | Thay đổi của bạn bị từ chối | Your changes were rejected | 変更が拒否されました |  |  |
@@ -3758,6 +3759,5 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `inviteLinkCopy` | invite | (nhóm: invite) | Sao chép liên kết | Copy link | リンクをコピー |  |  |
 | `inviteLinkCopied` | invite | (nhóm: invite) | Đã sao chép liên kết | Link copied | リンクをコピーしました |  |  |
 | `inviteLinkSend` | invite | (nhóm: invite) | Gửi liên kết | Send link | リンクを送る |  |  |
-| `reauthTitle` | reauth | (nhóm: reauth) | Xác minh lại để tiếp tục | Verify it’s you to continue | 続けるには本人確認が必要です |  |  |
-| `reauthText` | reauth | (nhóm: reauth) | Thao tác này cần bạn vừa đăng nhập. Xác minh xong, app làm tiếp ngay; bạn không bị đăng xuất. | This action needs a recent sign-in. Once verified, the app carries on; you stay signed in. | この操作には直近のログインが必要です。確認後すぐに操作を続けます。ログアウトはされません。 |  |  |
-| `reauthAppleOtherDevice` | reauth | (nhóm: reauth) | Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó. | This account signs in with Apple only, so it has to be verified on an iPhone or iPad. Do this on that device. | このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。 |  |  |
+| `authProfileEmailApple` | auth | (nhóm: auth) | Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây. | Taken from your Apple account (may be a private relay address); not editable here. | Apple アカウントから取得（Apple の非公開リレーアドレスの場合があります）。ここでは編集できません。 |  |  |
+| `authProfileEmailPassword` | auth | (nhóm: auth) | Email bạn dùng để đăng nhập, không sửa ở đây. | The email you sign in with; not editable here. | ログインに使うメールアドレスです。ここでは編集できません。 |  |  |
