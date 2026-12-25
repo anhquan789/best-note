@@ -1,0 +1,30 @@
+# Sinh lại golden trên môi trường CI (ubuntu, cùng bản Flutter với job app). Không commit gì:
+# tải artifact, XEM TỪNG ẢNH, rồi tự chép vào repo trong PR (docs/GOLDEN.md).
+name: golden-regen
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'Tệp/thư mục test cần sinh lại, cách nhau bằng dấu cách (ví dụ test/workspace/cloud_workspace_ui_test.dart). Bắt buộc, không cho sinh toàn bộ.'
+        required: true
+        type: string
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.47.9, channel: stable, cache: true }
+      - run: flutter pub get
+      - name: Sinh lại golden
+        env: { TEST_PATHS: '${{ inputs.paths }}' }
+        run: flutter test --update-goldens $TEST_PATHS
+      - name: Gom ảnh đã đổi
+        run: |
+          mkdir -p ../golden-out
+          git status --porcelain -- test | awk '{print $2}' | grep '\.png$' | sed 's#^app/##' | while read -r f; do
+            mkdir -p "../golden-out/$(dirname "$f")"; cp "$f" "../golden-out/$f"; done
+          find ../golden-out -type f | sort
+      - uses: actions/upload-artifact@v4
+        with: { name: golden-regen, path: golden-out, if-no-files-found: warn }
