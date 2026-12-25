@@ -52,12 +52,15 @@ class _Owner extends CurrentRoleNotifier {
 
 final vi = lookupAppLocalizations(const Locale('vi'));
 
+/// Bình luận mẫu viết lúc 08:00 giờ Việt Nam cùng ngày: ghim đồng hồ để ảnh không đổi khi qua ngày ("08:00" thành "Hôm qua").
+final _now = DateTime.utc(2026, 12, 25, 2);
+
 Future<void> pump(WidgetTester tester, {required CloudCommentsRepository? repo, bool dark = false, Widget? page}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [commentsRepositoryProvider.overrideWithValue(repo), noteDocumentsRepositoryProvider.overrideWithValue(_Docs()), currentRoleProvider.overrideWith(_Owner.new)],
+    overrides: [commentsRepositoryProvider.overrideWithValue(repo), noteDocumentsRepositoryProvider.overrideWithValue(_Docs()), currentRoleProvider.overrideWith(_Owner.new), clockProvider.overrideWithValue(() => _now)],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(dark ? Brightness.dark : Brightness.light),
