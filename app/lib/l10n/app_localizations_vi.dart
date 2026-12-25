@@ -3077,7 +3077,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSyncTitle => 'Đồng bộ';
 
   @override
-  String get settingsSyncOffline => 'Ngoại tuyến · 3 chờ';
+  String get settingsSyncOffline => 'Ngoại tuyến';
+
+  @override
+  String settingsSyncOfflinePending(int n) {
+    return 'Ngoại tuyến · $n chờ';
+  }
 
   @override
   String get settingsProfileWorkspace => 'Không gian làm việc';

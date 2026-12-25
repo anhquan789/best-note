@@ -5605,8 +5605,14 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSyncOffline.
   ///
   /// In vi, this message translates to:
-  /// **'Ngoại tuyến · 3 chờ'**
+  /// **'Ngoại tuyến'**
   String get settingsSyncOffline;
+
+  /// No description provided for @settingsSyncOfflinePending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến · {n} chờ'**
+  String settingsSyncOfflinePending(int n);
 
   /// No description provided for @settingsProfileWorkspace.
   ///

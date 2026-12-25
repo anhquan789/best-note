@@ -78,10 +78,10 @@ class _LogoutSheetState extends ConsumerState<_LogoutSheet> {
   void _finish() {
     ref.read(hapticsProvider).success();
     setState(() => _done = true);
+    final onDone = widget.onDone;
     Timer(const Duration(milliseconds: 1300), () {
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      unawaited(widget.onDone());
+      if (mounted) Navigator.of(context).pop();
+      unawaited(onDone()); // kể cả khi người dùng đã tự đóng hộp thoại: đã báo "Đã đăng xuất" thì phải đăng xuất
     });
   }
 

@@ -2978,7 +2978,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSyncTitle => '同期';
 
   @override
-  String get settingsSyncOffline => 'オフライン · 3件保留';
+  String get settingsSyncOffline => 'オフライン';
+
+  @override
+  String settingsSyncOfflinePending(int n) {
+    return 'オフライン · $n件保留';
+  }
 
   @override
   String get settingsProfileWorkspace => 'ワークスペース';

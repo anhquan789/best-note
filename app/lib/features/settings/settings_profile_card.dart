@@ -51,7 +51,8 @@ class SettingsProfileCard extends ConsumerWidget {
     } else if (block != SyncBlock.none) {
       sync = l.settingsSyncDisabled;
     } else if (offline) {
-      sync = l.settingsSyncOffline;
+      final waiting = ref.watch(syncStatusProvider).asData?.value.pending ?? 0;
+      sync = waiting == 0 ? l.settingsSyncOffline : l.settingsSyncOfflinePending(waiting);
     } else {
       final status = ref.watch(syncStatusProvider).asData?.value;
       sync = formatLastSynced(l, status?.lastSyncedAt, ref.watch(clockProvider)(), ref.watch(viewerTzProvider));

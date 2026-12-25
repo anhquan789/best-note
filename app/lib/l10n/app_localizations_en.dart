@@ -3120,7 +3120,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSyncTitle => 'Sync';
 
   @override
-  String get settingsSyncOffline => 'Offline · 3 pending';
+  String get settingsSyncOffline => 'Offline';
+
+  @override
+  String settingsSyncOfflinePending(int n) {
+    return 'Offline · $n pending';
+  }
 
   @override
   String get settingsProfileWorkspace => 'Workspace';
