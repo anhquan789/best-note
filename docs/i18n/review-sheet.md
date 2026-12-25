@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3350; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 339; còn lại 3342; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (331)
+## Chuỗi có tham số hoặc số nhiều (339)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -242,6 +242,10 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `foldersColorN` | folders | (nhóm: folders) | Màu {n} | Color {n} | 色{n} | {n} |  |
 | `foldersDeleteTitle` | folders | (nhóm: folders) | Xóa thư mục “{name}”? | Delete folder “{name}”? | フォルダ「{name}」を削除しますか？ | {name} |  |
 | `foldersDeleteText` | folders | (nhóm: folders) | Thư mục có {count} ghi chú. Bạn muốn xử lý ghi chú bên trong thế nào? | The folder has {count, plural, =1{1 note} other{{count} notes}}. What do you want to do with the notes inside? | このフォルダには{count}件のノートがあります。中のノートをどうしますか？ | {count} |  |
+| `notifFlowPrimerLead` | notif | (nhóm: notif) | {app} chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào. | {app} only notifies you when something really needs you: event reminders, tasks assigned to you and comments that mention you. You can turn it off any time. | {app}は、本当に必要なときだけ通知します: 予定のリマインダー、割り当てられたタスク、あなたへのメンションです。いつでもオフにできます。 | {app} |  |
+| `notifFlowDeniedStep2` | notif | (nhóm: notif) | Chọn {app} › Thông báo | Choose {app} › Notifications | {app} › 通知 を選ぶ | {app} |  |
+| `notifFlowPreviewApp` | notif | (nhóm: notif) | {app} · bây giờ | {app} · now | {app} · 今 | {app} |  |
+| `notifFlowOsTitle` | notif | (nhóm: notif) | "{app}" muốn gửi thông báo cho bạn | "{app}" Would Like to Send You Notifications | 「{app}」は通知を送信します。よろしいですか？ | {app} |  |
 | `wsDangerConfirmDeleteTitle` | ws | (nhóm: ws) | Xóa “{name}”? | Delete “{name}”? | 「{name}」を削除しますか？ | {name} |  |
 | `seriesSummary` | series | (nhóm: series) | {held} lần đã họp · {upcoming} lần sắp tới | {held} held · {upcoming} upcoming | 開催済み{held}回 · 今後{upcoming}回 | {held}, {upcoming} |  |
 | `seriesOrdinal` | series | (nhóm: series) | Lần {n} | Meeting {n} | 第{n}回 | {n} |  |
@@ -264,6 +268,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `commentsCountOpen` | comments | (nhóm: comments) | Đang mở · {n} | Open · {n} | 未解決 · {n} | {n} |  |
 | `commentsCountResolved` | comments | (nhóm: comments) | Đã xử lý · {n} | Resolved · {n} | 解決済み · {n} | {n} |  |
 | `commentsMeta` | comments | (nhóm: comments) | {n} bình luận · {when} | {n, plural, =1{1 comment} other{{n} comments}} · {when} | コメント{n}件 · {when} | {n}, {when} |  |
+| `imagePermText` | image | (nhóm: image) | {app} chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên. | {app} only uses the camera and library when you insert an image into a note. Nothing is uploaded unless you insert it. Turn on access in system Settings, then come back — your note is untouched. | {app}は、ノートに画像を挿入するときだけカメラとライブラリを使います。挿入しない限りアップロードされません。システム設定でアクセスをオンにしてから戻ってください — ノートはそのままです。 | {app} |  |
 | `commentsReplies` | comments | (nhóm: comments) | {n} trả lời | {n, plural, =1{1 reply} other{{n} replies}} | 返信{n}件 | {n} |  |
 | `commentsResolvedBy` | comments | (nhóm: comments) | Đã xử lý bởi {name} | Resolved by {name} | {name}が解決しました | {name} |  |
 | `attachmentCount` | attachment | (nhóm: attachment) | {n} tệp · {size} | {n, plural, =1{1 file} other{{n} files}} · {size} | {n}件のファイル · {size} | {n}, {size} |  |
@@ -275,6 +280,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `imageCount` | image | (nhóm: image) | {n} ảnh | {n, plural, =1{1 image} other{{n} images}} | 画像{n}枚 | {n} |  |
 | `imageOpen` | image | (nhóm: image) | Xem ảnh {name} | View image {name} | 画像{name}を表示 | {name} |  |
 | `imageNotImage` | image | (nhóm: image) | Chỉ thêm được ảnh ở đây: “{name}” không phải ảnh. | Only images can be added here: “{name}” isn't an image. | ここには画像のみ追加できます。「{name}」は画像ではありません。 | {name} |  |
+| `authConsentTitle` | auth | (nhóm: auth) | Bạn có muốn giúp cải thiện {app}? | Would you like to help improve {app}? | {app} の改善にご協力いただけますか？ | {app} |  |
 | `authDelOwnerRemain` | auth | (nhóm: auth) | Còn {n} việc cần xử lý | {n, plural, =1{1 task left to handle} other{{n} tasks left to handle}} | 対応が必要なもの：{n}件 | {n} |  |
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
 | `authConsentNotIncluded` | auth | (nhóm: auth) | {label}: không có | {label}: not included | {label}：なし | {label} |  |
@@ -389,6 +395,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `wsUndoLeftDays` | ws | (nhóm: ws) | còn {n} ngày | {n, plural, one{{n} day left} other{{n} days left}} | 残り{n}日 | {n} |  |
 | `wsUndoLeftHours` | ws | (nhóm: ws) | còn {n} giờ | {n, plural, one{{n} hour left} other{{n} hours left}} | 残り{n}時間 | {n} |  |
 | `wsUndoLeftMinutes` | ws | (nhóm: ws) | còn {n} phút | {n, plural, one{{n} minute left} other{{n} minutes left}} | 残り{n}分 | {n} |  |
+| `authReasonUnlockApp` | auth | (nhóm: auth) | Mở khóa {app} | Unlock {app} | {app}のロックを解除 | {app} |  |
 | `errEventLocationTooLong` | err | (nhóm: err) | Địa điểm tối đa {max} ký tự. | Location can be at most {max} characters. | 場所は最大{max}文字です。 | {max} |  |
 | `routeNotFound` | route | (nhóm: route) | Không tìm thấy: {uri} | Not found: {uri} | 見つかりません: {uri} | {uri} |  |
 | `presenceLabelOne` | presence | (nhóm: presence) | Đang xem: {names} | Viewing: {names} | 閲覧中: {names} | {names} |  |
@@ -405,8 +412,9 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
+| `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3350)
+## Còn lại (3342)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2215,7 +2223,6 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `seriesActionFailed` | series | (nhóm: series) | Chưa thực hiện được. Thử lại sau. | Couldn't do that. Try again later. | 実行できませんでした。後でもう一度お試しください。 |  |  |
 | `notifFlowClose` | notif | (nhóm: notif) | Đóng | Close | 閉じる |  |  |
 | `notifFlowPrimerTitle` | notif | (nhóm: notif) | Để bạn không lỡ cuộc họp | So you don't miss a meeting | 会議を見逃さないために |  |  |
-| `notifFlowPrimerLead` | notif | (nhóm: notif) | Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào. | Team Notes only notifies you when something really needs you: event reminders, tasks assigned to you and comments that mention you. You can turn it off any time. | Team Notesは、本当に必要なときだけ通知します: 予定のリマインダー、割り当てられたタスク、あなたへのメンションです。いつでもオフにできます。 |  |  |
 | `notifFlowPrimerBadge1` | notif | (nhóm: notif) | Chỉ 3 loại | Only 3 kinds | 3種類だけ |  |  |
 | `notifFlowPrimerBadge2` | notif | (nhóm: notif) | Không quảng cáo | No ads | 広告なし |  |  |
 | `notifFlowPrimerBadge3` | notif | (nhóm: notif) | Tắt từng loại | Turn off each kind | 種類ごとにオフ |  |  |
@@ -2226,7 +2233,6 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `notifFlowDeniedSub` | notif | (nhóm: notif) | Bật lại trong 3 bước | Turn back on in 3 steps | 3ステップでオンに戻す |  |  |
 | `notifFlowDeniedLead` | notif | (nhóm: notif) | Bạn vẫn dùng đủ mọi tính năng. Lời nhắc vẫn được ghi trong app, chỉ là máy sẽ không đẩy lên màn hình. | You can still use every feature. Reminders are still recorded in the app; the device just won't push them to the screen. | すべての機能は引き続き使えます。リマインダーはアプリ内に記録されますが、端末が画面に通知を表示しません。 |  |  |
 | `notifFlowDeniedStep1` | notif | (nhóm: notif) | Mở Cài đặt của máy | Open the device's Settings | 端末の設定を開く |  |  |
-| `notifFlowDeniedStep2` | notif | (nhóm: notif) | Chọn Team Notes › Thông báo | Choose Team Notes › Notifications | Team Notes › 通知 を選ぶ |  |  |
 | `notifFlowDeniedStep3` | notif | (nhóm: notif) | Bật "Cho phép thông báo" | Turn on "Allow Notifications" | 「通知を許可」をオンにする |  |  |
 | `notifFlowDeniedNote` | notif | (nhóm: notif) | Tên các mục có thể khác chút tùy phiên bản hệ điều hành. | Item names may differ slightly depending on the OS version. | 項目名はOSのバージョンによって少し異なる場合があります。 |  |  |
 | `notifFlowDeniedOpen` | notif | (nhóm: notif) | Mở Cài đặt | Open Settings | 設定を開く |  |  |
@@ -2241,8 +2247,6 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `notifFlowPreviewTaskBody` | notif | (nhóm: notif) | Hạn thứ Sáu | Due Friday | 期限は金曜日 |  |  |
 | `notifFlowPreviewCommentTitle` | notif | (nhóm: notif) | Minh nhắc đến bạn trong "Họp ngân sách" | Minh mentioned you in "Budget meeting" | Minhが「予算会議」であなたをメンションしました |  |  |
 | `notifFlowPreviewCommentBody` | notif | (nhóm: notif) | "Bạn xem giúp mục chi phí quảng cáo nhé" | "Could you check the ad spend section?" | 「広告費の項目を確認してもらえますか？」 |  |  |
-| `notifFlowPreviewApp` | notif | (nhóm: notif) | Team Notes · bây giờ | Team Notes · now | Team Notes · 今 |  |  |
-| `notifFlowOsTitle` | notif | (nhóm: notif) | "Team Notes" muốn gửi thông báo cho bạn | "Team Notes" Would Like to Send You Notifications | 「Team Notes」は通知を送信します。よろしいですか？ |  |  |
 | `notifFlowOsBody` | notif | (nhóm: notif) | Thông báo có thể gồm cảnh báo, âm thanh và nhãn biểu tượng. Bạn chỉnh được trong Cài đặt. | Notifications may include alerts, sounds and icon badges. You can adjust these in Settings. | 通知にはアラート、サウンド、アイコンバッジが含まれる場合があります。設定で変更できます。 |  |  |
 | `notifFlowOsAllow` | notif | (nhóm: notif) | Cho phép | Allow | 許可 |  |  |
 | `notifFlowOsDeny` | notif | (nhóm: notif) | Không cho phép | Don't Allow | 許可しない |  |  |
@@ -2522,7 +2526,6 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `imageEmptyViewOnly` | image | (nhóm: image) | Ghi chú này chưa có ảnh. | This note has no images yet. | このノートには画像がまだありません。 |  |  |
 | `imageErrorTitle` | image | (nhóm: image) | Chưa tải được ảnh | Couldn't load images | 画像を読み込めませんでした |  |  |
 | `imagePermTitle` | image | (nhóm: image) | Cần quyền truy cập máy ảnh và ảnh | Camera and photos access needed | カメラと写真へのアクセスが必要です |  |  |
-| `imagePermText` | image | (nhóm: image) | Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên. | Team Notes only uses the camera and library when you insert an image into a note. Nothing is uploaded unless you insert it. Turn on access in system Settings, then come back — your note is untouched. | Team Notesは、ノートに画像を挿入するときだけカメラとライブラリを使います。挿入しない限りアップロードされません。システム設定でアクセスをオンにしてから戻ってください — ノートはそのままです。 |  |  |
 | `imageLater` | image | (nhóm: image) | Để sau | Later | あとで |  |  |
 | `imageOpenSettings` | image | (nhóm: image) | Mở Cài đặt | Open Settings | 設定を開く |  |  |
 | `imageSettingsHint` | image | (nhóm: image) | Hãy bật quyền máy ảnh và ảnh trong Cài đặt hệ thống. | Please turn on camera and photos access in system Settings. | システム設定でカメラと写真へのアクセスをオンにしてください。 |  |  |
@@ -2556,7 +2559,6 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authConsentComments` | auth | (nhóm: auth) | Bình luận | Comments | コメント |  |  |
 | `authConsentEmailName` | auth | (nhóm: auth) | Email, tên | Email, name | メール、名前 |  |  |
 | `authConsentAnonId` | auth | (nhóm: auth) | Mã ẩn danh | Anonymous ID | 匿名ID |  |  |
-| `authConsentTitle` | auth | (nhóm: auth) | Bạn có muốn giúp cải thiện Team Notes? | Would you like to help improve Team Notes? | Team Notes の改善にご協力いただけますか？ |  |  |
 | `authConsentLead` | auth | (nhóm: auth) | Chọn nào cũng được và mọi tính năng vẫn dùng đầy đủ. Chưa chọn thì app chưa gửi gì cả. | Either choice is fine and every feature keeps working. Until you choose, the app sends nothing. | どちらを選んでもすべての機能を使えます。選ぶまでは何も送信されません。 |  |  |
 | `authConsentOnlyMeasure` | auth | (nhóm: auth) | Chúng tôi chỉ đo | We only measure | 計測するのは次のものだけです |  |  |
 | `authConsentMeasure1` | auth | (nhóm: auth) | Màn hình bạn mở, nút bạn chạm (ví dụ “tạo ghi chú”) | Screens you open and buttons you tap (for example “create note”) | 開いた画面とタップしたボタン（例：「ノート作成」） |  |  |
@@ -3614,7 +3616,6 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `errFolderNameTaken` | err | (nhóm: err) | Đã có thư mục tên này | A folder with this name already exists | 同じ名前のフォルダがすでにあります |  |  |
 | `errTemplateNameTaken` | err | (nhóm: err) | Đã có mẫu tên này | A template with this name already exists | 同じ名前のテンプレートがすでにあります |  |  |
 | `wsUndoLeftSoon` | ws | (nhóm: ws) | sắp hết hạn | expiring soon | まもなく期限切れ |  |  |
-| `authReasonUnlockApp` | auth | (nhóm: auth) | Mở khóa Ghi chú Team | Unlock Team Notes | チームノートのロックを解除 |  |  |
 | `authReasonEnableLock` | auth | (nhóm: auth) | Bật khóa ứng dụng | Turn on app lock | アプリのロックをオンにする |  |  |
 | `authReasonDisableLock` | auth | (nhóm: auth) | Tắt khóa ứng dụng | Turn off app lock | アプリのロックをオフにする |  |  |
 | `authReasonOpenNote` | auth | (nhóm: auth) | Mở ghi chú đã khóa | Open the locked note | ロックされたノートを開く |  |  |
@@ -3759,4 +3760,3 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `inviteLinkCopy` | invite | (nhóm: invite) | Sao chép liên kết | Copy link | リンクをコピー |  |  |
 | `inviteLinkCopied` | invite | (nhóm: invite) | Đã sao chép liên kết | Link copied | リンクをコピーしました |  |  |
 | `inviteLinkSend` | invite | (nhóm: invite) | Gửi liên kết | Send link | リンクを送る |  |  |
-| `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong Best Note | Invitation to a workspace in Best Note | Best Note のスペースへの招待 |  |  |
