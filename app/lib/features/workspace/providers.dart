@@ -18,6 +18,19 @@ export '../../core/state/app_state.dart';
 export '../../data/models/invite.dart';
 export '../../data/repositories/workspace_repository.dart';
 
+/// Không gian vừa tham gia, chờ người dùng bấm "Mở ghi chú". Đổi tài khoản thì bỏ.
+class JoinedWorkspaceNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    ref.watch(cloudAdminUidProvider);
+    return null;
+  }
+
+  void set(String? id) => state = id;
+}
+
+final joinedWorkspaceProvider = NotifierProvider<JoinedWorkspaceNotifier, String?>(JoinedWorkspaceNotifier.new);
+
 /// Bản release phải được nối repository thật (M1); chỉ debug/test mới dùng bản giả để khỏi chấp nhận mọi token.
 final workspaceRepositoryProvider = Provider<WorkspaceRepository>((ref) {
   // Release chưa nối máy chủ: không gian cá nhân cục bộ, lời mời báo chưa khả dụng (R0).
@@ -29,6 +42,7 @@ final workspaceRepositoryProvider = Provider<WorkspaceRepository>((ref) {
   return CloudInviteRepository(
     local: local,
     functions: functions,
+    onAccepted: (wid) => ref.read(joinedWorkspaceProvider.notifier).set(wid),
     onJoined: () async {
       ref.invalidate(workspacesProvider);
       await ref.read(syncNowActionProvider)();
