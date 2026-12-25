@@ -6565,7 +6565,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsStatusNote.
   ///
   /// In vi, this message translates to:
-  /// **'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).'**
+  /// **'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1; trạng thái luôn có biểu tượng và chữ đi kèm.'**
   String get settingsStatusNote;
 
   /// No description provided for @settingsSystemLanguage.

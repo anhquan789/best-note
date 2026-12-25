@@ -1837,7 +1837,7 @@
   "settingsStatusOffline": "Ngoại tuyến",
   "settingsStatusError": "Lỗi đồng bộ",
   "settingsStatusSyncing": "Đang đồng bộ",
-  "settingsStatusNote": "Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).",
+  "settingsStatusNote": "Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1; trạng thái luôn có biểu tượng và chữ đi kèm.",
   "settingsSystemLanguage": "Theo ngôn ngữ của máy",
   "settingsReachTitle": "Vùng với tới của ngón cái",
   "settingsReachHandHead": "1 · Bạn cầm máy bằng tay nào?",

@@ -3478,7 +3478,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsStatusNote =>
-      'ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします（NFR-020）。状態には常にアイコンと文字が付きます（NFR-022）。';
+      'ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします。状態には常にアイコンと文字が付きます。';
 
   @override
   String get settingsSystemLanguage => '端末の言語に合わせる';

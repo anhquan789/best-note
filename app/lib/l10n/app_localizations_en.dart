@@ -3649,7 +3649,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsStatusNote =>
-      'Both light and dark appearances meet a text contrast of ≥ 4.5:1 (NFR-020); statuses always come with an icon and text (NFR-022).';
+      'Both light and dark appearances meet a text contrast of ≥ 4.5:1; statuses always come with an icon and text.';
 
   @override
   String get settingsSystemLanguage => 'Match device language';

@@ -1113,7 +1113,7 @@
   "settingsStatusOffline": "オフライン",
   "settingsStatusError": "同期エラー",
   "settingsStatusSyncing": "同期中",
-  "settingsStatusNote": "ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします（NFR-020）。状態には常にアイコンと文字が付きます（NFR-022）。",
+  "settingsStatusNote": "ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします。状態には常にアイコンと文字が付きます。",
   "settingsSystemLanguage": "端末の言語に合わせる",
   "settingsReachTitle": "親指の届く範囲",
   "settingsReachHandHead": "1 · どちらの手で持ちますか？",

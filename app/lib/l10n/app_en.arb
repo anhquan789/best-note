@@ -1113,7 +1113,7 @@
   "settingsStatusOffline": "Offline",
   "settingsStatusError": "Sync error",
   "settingsStatusSyncing": "Syncing",
-  "settingsStatusNote": "Both light and dark appearances meet a text contrast of ≥ 4.5:1 (NFR-020); statuses always come with an icon and text (NFR-022).",
+  "settingsStatusNote": "Both light and dark appearances meet a text contrast of ≥ 4.5:1; statuses always come with an icon and text.",
   "settingsSystemLanguage": "Match device language",
   "settingsReachTitle": "Thumb reach zone",
   "settingsReachHandHead": "1 · Which hand do you hold the phone with?",
