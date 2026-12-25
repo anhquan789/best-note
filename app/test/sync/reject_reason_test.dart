@@ -32,11 +32,13 @@ List<String> gatewayCodes() {
   ];
 }
 
-Future<void> pump(WidgetTester tester, String reason, {bool dark = false}) async {
+Future<void> pump(WidgetTester tester, String reason, {bool dark = false, bool comment = false}) async {
   tester.view.physicalSize = const Size(402, 874);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final change = RejectedChange(opId: 'op1', title: 'Kế hoạch quý', reason: reason, lines: const ['Chốt ngân sách trước thứ Sáu.'], canKeepAsNote: true);
+  final change = comment
+      ? RejectedChange(opId: 'op1', title: '', reason: reason, lines: const ['Mình nghĩ nên chốt trước thứ Sáu.'], canKeepAsNote: false)
+      : RejectedChange(opId: 'op1', title: 'Kế hoạch quý', reason: reason, lines: const ['Chốt ngân sách trước thứ Sáu.'], canKeepAsNote: true);
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
     overrides: [rejectedChangeProvider('op1').overrideWith((ref) async => change)],
@@ -86,6 +88,13 @@ void main() {
     expect(find.text(vi.syncRejTechDetail('permission_denied')), findsOneWidget);
   });
 
+  testWidgets('mất quyền sửa: không khuyên bấm nút đang khóa', (tester) async {
+    for (final l in locales) {
+      expect(l.syncRejReasonPermission, isNot(contains(l.syncKeepMine)));
+    }
+    expect(vi.syncRejReasonPermission, isNot(contains('ghi chú riêng')));
+  });
+
   testWidgets('câu chữ hoặc rỗng thì không có dòng chi tiết', (tester) async {
     for (final reason in ['', 'Một câu.']) {
       await pump(tester, reason);
@@ -94,8 +103,8 @@ void main() {
   });
 
   for (final dark in [false, true]) {
-    testWidgets('ảnh: ghi chú khóa (${dark ? 'tối' : 'sáng'})', (tester) async {
-      await pump(tester, 'note_locked', dark: dark);
+    testWidgets('ảnh: bình luận ở ghi chú khóa (${dark ? 'tối' : 'sáng'})', (tester) async {
+      await pump(tester, 'note_locked', dark: dark, comment: true);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/sync_rejected_locked_${dark ? 'dark' : 'light'}.png'));
     });
   }
