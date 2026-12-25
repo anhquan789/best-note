@@ -12,6 +12,7 @@ import 'daos/sync_log_dao.dart';
 import 'daos/notes_dao.dart';
 import 'daos/tags_dao.dart';
 import 'daos/tasks_dao.dart';
+import 'daos/comment_cache_dao.dart';
 import 'daos/templates_dao.dart';
 import 'app_database.steps.dart';
 import 'tables.dart';
@@ -28,6 +29,7 @@ export 'daos/notes_dao.dart';
 export 'daos/tags_dao.dart';
 export 'daos/tasks_dao.dart';
 export 'daos/templates_dao.dart';
+export 'daos/comment_cache_dao.dart';
 
 part 'app_database.g.dart';
 
@@ -46,7 +48,7 @@ class WorkspaceIdCollision implements Exception {
 ///  - v2: sự kiện có `rrule`, `exdates` (nền cho B1/B2).
 ///  - v3: bảng `outbox` (hàng đợi gửi, A3).
 @DriftDatabase(
-  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows],
+  tables: [FolderRows, TagRows, NoteRows, NoteBlockRows, NoteTagRows, TemplateRows, EventRows, TaskRows, MemberRows, OutboxRows, EventNoteRows, NoteAttachmentRows, SyncCursorRows, SyncDeferredRows, SyncLogRows, CommentCacheRows],
 )
 class AppDatabase extends _$AppDatabase {
   /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
@@ -63,7 +65,7 @@ class AppDatabase extends _$AppDatabase {
   @override
   Future<void> close() => _isView ? Future<void>.value() : super.close();
 
-  static const _scopedTables = ['notes', 'folders', 'tags', 'templates', 'events', 'tasks', 'outbox', 'sync_cursors', 'sync_deferred'];
+  static const _scopedTables = ['notes', 'folders', 'tags', 'templates', 'events', 'tasks', 'outbox', 'sync_cursors', 'sync_deferred', 'comment_cache'];
 
   /// Mọi không gian có dữ liệu trong DB này (để biết không gian nào đã mất quyền).
   Future<List<String>> knownWorkspaceIds() async {
@@ -82,7 +84,7 @@ class AppDatabase extends _$AppDatabase {
       });
 
   @override
-  int get schemaVersion => 15;
+  int get schemaVersion => 16;
 
   // DAO là lớp thường (không phải DatabaseAccessor) vì tên `delete`/`update` của DAO trùng với phương thức của Drift.
   late final NotesDao notes = NotesDao(this);
@@ -98,6 +100,7 @@ class AppDatabase extends _$AppDatabase {
   late final SyncCursorsDao syncCursors = SyncCursorsDao(this);
   late final SyncDeferredDao syncDeferred = SyncDeferredDao(this);
   late final SyncLogDao syncLog = SyncLogDao(this);
+  late final CommentCacheDao comments = CommentCacheDao(this);
 
   /// Truy vấn thô, chủ yếu cho test (kiểm chỉ mục, bảng, ràng buộc).
   Future<List<Map<String, Object?>>> raw(String sql, [List<Object?> args = const []]) async {
@@ -174,6 +177,9 @@ class AppDatabase extends _$AppDatabase {
               await m.alterTable(TableMigration(schema.outbox, newColumns: [schema.outbox.workspaceId], columnTransformer: {schema.outbox.workspaceId: ws}));
               await m.alterTable(TableMigration(schema.syncCursors, newColumns: [schema.syncCursors.workspaceId], columnTransformer: {schema.syncCursors.workspaceId: ws}));
               await m.alterTable(TableMigration(schema.syncDeferred, newColumns: [schema.syncDeferred.workspaceId], columnTransformer: {schema.syncDeferred.workspaceId: ws}));
+            },
+            from15To16: (m, schema) async {
+              await m.create(schema.commentCache);
             },
           )(m, from, to);
         },

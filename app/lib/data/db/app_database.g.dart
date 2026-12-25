@@ -7399,6 +7399,324 @@ class SyncLogRowsCompanion extends UpdateCompanion<SyncLogRow> {
   }
 }
 
+class $CommentCacheRowsTable extends CommentCacheRows
+    with TableInfo<$CommentCacheRowsTable, CommentCacheRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CommentCacheRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commentIdMeta = const VerificationMeta(
+    'commentId',
+  );
+  @override
+  late final GeneratedColumn<String> commentId = GeneratedColumn<String>(
+    'comment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [workspaceId, noteId, commentId, data];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'comment_cache';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CommentCacheRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    if (data.containsKey('comment_id')) {
+      context.handle(
+        _commentIdMeta,
+        commentId.isAcceptableOrUnknown(data['comment_id']!, _commentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commentIdMeta);
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {workspaceId, noteId, commentId};
+  @override
+  CommentCacheRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CommentCacheRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      commentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_id'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data'],
+      )!,
+    );
+  }
+
+  @override
+  $CommentCacheRowsTable createAlias(String alias) {
+    return $CommentCacheRowsTable(attachedDatabase, alias);
+  }
+}
+
+class CommentCacheRow extends DataClass implements Insertable<CommentCacheRow> {
+  final String workspaceId;
+  final String noteId;
+  final String commentId;
+
+  /// Tài liệu dạng JSON; giờ lưu chuỗi ISO 8601 UTC.
+  final String data;
+  const CommentCacheRow({
+    required this.workspaceId,
+    required this.noteId,
+    required this.commentId,
+    required this.data,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['note_id'] = Variable<String>(noteId);
+    map['comment_id'] = Variable<String>(commentId);
+    map['data'] = Variable<String>(data);
+    return map;
+  }
+
+  CommentCacheRowsCompanion toCompanion(bool nullToAbsent) {
+    return CommentCacheRowsCompanion(
+      workspaceId: Value(workspaceId),
+      noteId: Value(noteId),
+      commentId: Value(commentId),
+      data: Value(data),
+    );
+  }
+
+  factory CommentCacheRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CommentCacheRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      noteId: serializer.fromJson<String>(json['noteId']),
+      commentId: serializer.fromJson<String>(json['commentId']),
+      data: serializer.fromJson<String>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'noteId': serializer.toJson<String>(noteId),
+      'commentId': serializer.toJson<String>(commentId),
+      'data': serializer.toJson<String>(data),
+    };
+  }
+
+  CommentCacheRow copyWith({
+    String? workspaceId,
+    String? noteId,
+    String? commentId,
+    String? data,
+  }) => CommentCacheRow(
+    workspaceId: workspaceId ?? this.workspaceId,
+    noteId: noteId ?? this.noteId,
+    commentId: commentId ?? this.commentId,
+    data: data ?? this.data,
+  );
+  CommentCacheRow copyWithCompanion(CommentCacheRowsCompanion data) {
+    return CommentCacheRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      commentId: data.commentId.present ? data.commentId.value : this.commentId,
+      data: data.data.present ? data.data.value : this.data,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CommentCacheRow(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('noteId: $noteId, ')
+          ..write('commentId: $commentId, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(workspaceId, noteId, commentId, data);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CommentCacheRow &&
+          other.workspaceId == this.workspaceId &&
+          other.noteId == this.noteId &&
+          other.commentId == this.commentId &&
+          other.data == this.data);
+}
+
+class CommentCacheRowsCompanion extends UpdateCompanion<CommentCacheRow> {
+  final Value<String> workspaceId;
+  final Value<String> noteId;
+  final Value<String> commentId;
+  final Value<String> data;
+  final Value<int> rowid;
+  const CommentCacheRowsCompanion({
+    this.workspaceId = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.commentId = const Value.absent(),
+    this.data = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CommentCacheRowsCompanion.insert({
+    required String workspaceId,
+    required String noteId,
+    required String commentId,
+    required String data,
+    this.rowid = const Value.absent(),
+  }) : workspaceId = Value(workspaceId),
+       noteId = Value(noteId),
+       commentId = Value(commentId),
+       data = Value(data);
+  static Insertable<CommentCacheRow> custom({
+    Expression<String>? workspaceId,
+    Expression<String>? noteId,
+    Expression<String>? commentId,
+    Expression<String>? data,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (noteId != null) 'note_id': noteId,
+      if (commentId != null) 'comment_id': commentId,
+      if (data != null) 'data': data,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CommentCacheRowsCompanion copyWith({
+    Value<String>? workspaceId,
+    Value<String>? noteId,
+    Value<String>? commentId,
+    Value<String>? data,
+    Value<int>? rowid,
+  }) {
+    return CommentCacheRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
+      noteId: noteId ?? this.noteId,
+      commentId: commentId ?? this.commentId,
+      data: data ?? this.data,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (commentId.present) {
+      map['comment_id'] = Variable<String>(commentId.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CommentCacheRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('noteId: $noteId, ')
+          ..write('commentId: $commentId, ')
+          ..write('data: $data, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -7420,6 +7738,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     this,
   );
   late final $SyncLogRowsTable syncLogRows = $SyncLogRowsTable(this);
+  late final $CommentCacheRowsTable commentCacheRows = $CommentCacheRowsTable(
+    this,
+  );
   late final Index idxNotesFolder = Index(
     'idx_notes_folder',
     'CREATE INDEX idx_notes_folder ON notes (folder_id)',
@@ -7476,6 +7797,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncCursorRows,
     syncDeferredRows,
     syncLogRows,
+    commentCacheRows,
     idxNotesFolder,
     idxNotesDeletedAt,
     idxNoteTagsTag,
@@ -12434,6 +12756,204 @@ typedef $$SyncLogRowsTableProcessedTableManager =
       SyncLogRow,
       PrefetchHooks Function()
     >;
+typedef $$CommentCacheRowsTableCreateCompanionBuilder =
+    CommentCacheRowsCompanion Function({
+      required String workspaceId,
+      required String noteId,
+      required String commentId,
+      required String data,
+      Value<int> rowid,
+    });
+typedef $$CommentCacheRowsTableUpdateCompanionBuilder =
+    CommentCacheRowsCompanion Function({
+      Value<String> workspaceId,
+      Value<String> noteId,
+      Value<String> commentId,
+      Value<String> data,
+      Value<int> rowid,
+    });
+
+class $$CommentCacheRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $CommentCacheRowsTable> {
+  $$CommentCacheRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentId => $composableBuilder(
+    column: $table.commentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CommentCacheRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CommentCacheRowsTable> {
+  $$CommentCacheRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentId => $composableBuilder(
+    column: $table.commentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CommentCacheRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CommentCacheRowsTable> {
+  $$CommentCacheRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get noteId =>
+      $composableBuilder(column: $table.noteId, builder: (column) => column);
+
+  GeneratedColumn<String> get commentId =>
+      $composableBuilder(column: $table.commentId, builder: (column) => column);
+
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+}
+
+class $$CommentCacheRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CommentCacheRowsTable,
+          CommentCacheRow,
+          $$CommentCacheRowsTableFilterComposer,
+          $$CommentCacheRowsTableOrderingComposer,
+          $$CommentCacheRowsTableAnnotationComposer,
+          $$CommentCacheRowsTableCreateCompanionBuilder,
+          $$CommentCacheRowsTableUpdateCompanionBuilder,
+          (
+            CommentCacheRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CommentCacheRowsTable,
+              CommentCacheRow
+            >,
+          ),
+          CommentCacheRow,
+          PrefetchHooks Function()
+        > {
+  $$CommentCacheRowsTableTableManager(
+    _$AppDatabase db,
+    $CommentCacheRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CommentCacheRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CommentCacheRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CommentCacheRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> workspaceId = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<String> commentId = const Value.absent(),
+                Value<String> data = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CommentCacheRowsCompanion(
+                workspaceId: workspaceId,
+                noteId: noteId,
+                commentId: commentId,
+                data: data,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String workspaceId,
+                required String noteId,
+                required String commentId,
+                required String data,
+                Value<int> rowid = const Value.absent(),
+              }) => CommentCacheRowsCompanion.insert(
+                workspaceId: workspaceId,
+                noteId: noteId,
+                commentId: commentId,
+                data: data,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CommentCacheRowsTable, CommentCacheRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CommentCacheRowsTable,
+                    CommentCacheRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CommentCacheRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CommentCacheRowsTable,
+      CommentCacheRow,
+      $$CommentCacheRowsTableFilterComposer,
+      $$CommentCacheRowsTableOrderingComposer,
+      $$CommentCacheRowsTableAnnotationComposer,
+      $$CommentCacheRowsTableCreateCompanionBuilder,
+      $$CommentCacheRowsTableUpdateCompanionBuilder,
+      (
+        CommentCacheRow,
+        BaseReferences<_$AppDatabase, $CommentCacheRowsTable, CommentCacheRow>,
+      ),
+      CommentCacheRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12468,4 +12988,6 @@ class $AppDatabaseManager {
       $$SyncDeferredRowsTableTableManager(_db, _db.syncDeferredRows);
   $$SyncLogRowsTableTableManager get syncLogRows =>
       $$SyncLogRowsTableTableManager(_db, _db.syncLogRows);
+  $$CommentCacheRowsTableTableManager get commentCacheRows =>
+      $$CommentCacheRowsTableTableManager(_db, _db.commentCacheRows);
 }
