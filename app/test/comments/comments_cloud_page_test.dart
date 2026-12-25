@@ -36,6 +36,14 @@ class _Docs implements NoteDocumentsRepository {
   Future<void> discard(String id) async {}
 }
 
+class _Down extends InMemoryDocStore {
+  @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) => Future.error(const DocUnavailable());
+
+  @override
+  Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) => const Stream.empty();
+}
+
 class _Owner extends CurrentRoleNotifier {
   @override
   WorkspaceRole build() => WorkspaceRole.owner;
@@ -105,6 +113,19 @@ void main() {
     expect(find.text(vi.commentsUnavailableText), findsOneWidget);
     expect(vi.commentsUnavailableText, contains('không gian chung'));
   });
+
+  for (final dark in [false, true]) {
+    testWidgets('ảnh: mở lại lúc mất mạng vẫn đọc được bản đã lưu (${dark ? 'tối' : 'sáng'})', (tester) async {
+      final store = _Down();
+      final db = AppDatabase(NativeDatabase.memory(), workspaceId: 'w1');
+      addTearDown(db.close);
+      await db.comments.put('n1', 't1', {'threadId': 't1', 'blockId': 'b', 'quote': 'Chốt ngân sách marketing 120 triệu', 'by': 'u2', 'body': 'Đã lưu từ lần mở trước', 'at': DateTime.utc(2026, 12, 25, 1)});
+      final repo = CloudCommentsRepository(store: store, wid: 'w1', uid: 'u1', db: db, outbox: OutboxRecorder(db, now: () => DateTime.utc(2026, 12, 25), newOpId: () => 'op'));
+      await pump(tester, repo: repo, dark: dark);
+      expect(find.text('Đã lưu từ lần mở trước'), findsOneWidget);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/cmt_offline_${dark ? 'dark' : 'light'}.png'));
+    });
+  }
 
   for (final dark in [false, true]) {
     testWidgets('ảnh: bình luận ở không gian chung (${dark ? 'tối' : 'sáng'})', (tester) async {
