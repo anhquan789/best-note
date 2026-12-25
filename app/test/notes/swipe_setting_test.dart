@@ -79,6 +79,7 @@ void main() {
     final trash = _Trash();
     await _pump(tester, left: SwipeAction.trash, right: SwipeAction.pin, trash: trash);
     await _swipe(tester, toLeft: true);
+    await _settle(tester); // danh sách giữ nguyên trong lúc đọc lại (kho giả trễ 300 ms)
     expect(find.text(_title), findsNothing);
     expect(find.text('Đã chuyển vào thùng rác'), findsOneWidget);
     expect(trash.restored, isEmpty);
@@ -108,6 +109,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('Menu tiệc cuối năm'), 200, scrollable: find.byType(Scrollable).first);
     await tester.drag(find.text('Menu tiệc cuối năm'), const Offset(300, 0));
     await _settle(tester);
+    await _settle(tester); // danh sách giữ nguyên trong lúc đọc lại (kho giả trễ 300 ms)
     expect(find.text('Đã chuyển vào thùng rác'), findsOneWidget);
     expect(find.text('Menu tiệc cuối năm'), findsNothing);
     await _unmount(tester);

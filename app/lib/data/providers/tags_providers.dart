@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show Locale;
 
 import '../../l10n/app_localizations.dart';
@@ -37,8 +38,29 @@ String? validateTagName(String raw, List<Tag> existing, {String? exceptId}) {
 /// Danh sách thẻ, NGUỒN DUY NHẤT cho màn Thẻ, bộ lọc ở Ghi chú/Tìm kiếm. Cùng quy ước với FoldersNotifier:
 /// cập nhật lạc quan, hoàn lại khi repository lỗi, kiểm tên và quyền (editor+) ngay trong notifier.
 class TagsNotifier extends AsyncNotifier<List<Tag>> {
+  /// Số lần tải lại đã bắt đầu: chỉ kết quả của lần mới nhất được dùng.
+  int _reloads = 0;
+
   @override
-  Future<List<Tag>> build() => ref.watch(tagsRepositoryProvider).load();
+  Future<List<Tag>> build() {
+    // Ghi cục bộ hay kéo từ máy chủ: đọc lại NGẦM (không dựng lại provider nên không quay về trạng thái đang tải).
+    // Số ghi được tăng từ zone gốc (ngoài giao dịch Drift); đọc lại phải chạy ở zone của provider, như `notesProvider` dựng lại.
+    final zone = Zone.current;
+    ref.listen(localWriteTickProvider, (_, _) => zone.scheduleMicrotask(() => unawaited(_reload())));
+    return ref.watch(tagsRepositoryProvider).load();
+  }
+
+  Future<void> _reload() async {
+    final mine = ++_reloads;
+    try {
+      // Lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè.
+      await future;
+      final list = await _repo.load();
+      if (ref.mounted && mine == _reloads) state = AsyncData(list);
+    } catch (_) {
+      // Đọc lại hỏng thì giữ danh sách đang có.
+    }
+  }
 
   List<Tag> get _items => state.asData?.value ?? const [];
   TagsRepository get _repo => ref.read(tagsRepositoryProvider);
@@ -48,13 +70,19 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
   }
 
   Future<T> _guard<T>(List<Tag> rollback, Future<T> Function() op) async {
+    final before = _reloads;
+    void restore() {
+      state = AsyncData(rollback);
+      if (_reloads != before) unawaited(_reload()); // đã đọc lại giữa chừng: bản chụp cũ có thể thiếu dữ liệu mới
+    }
+
     try {
       return await op();
     } on TagException {
-      state = AsyncData(rollback);
+      restore();
       rethrow;
     } catch (_) {
-      state = AsyncData(rollback);
+      restore();
       throw TagException(ErrCode.actionFailed.msg);
     }
   }
@@ -66,7 +94,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
     if (err != null) throw TagException(err);
     final color = colorIndex ?? _items.length % 8;
     final created = await _guard(_items, () => _repo.create(normalizeTagName(rawName), color));
-    state = AsyncData([..._items, created]);
+    state = AsyncData([..._items.where((x) => x.id != created.id), created]); // có thể đã được đọc lại trong lúc chờ
     return created;
   }
 
