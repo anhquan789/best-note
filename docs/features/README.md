@@ -224,6 +224,7 @@ Tổng: 240 thư mục chức năng.
 | [team-copy-personal](team-copy-personal/README.md) | Câu "cả team" chỉ ở không gian chung đang đồng bộ (Q249) |  |  |
 | [test-only-code-triage](test-only-code-triage/README.md) | Q71: rà 44 mục "chỉ test dùng" của dead_code_allow | WP-19 |  |
 | [time-format](time-format/README.md) | Định dạng giờ 12/24 |  |  |
+| [time-labels-past-midnight](time-labels-past-midnight/README.md) | Nhãn giờ tự đổi khi qua nửa đêm (Q248) |  |  |
 | [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
 | [transfer-show-target](transfer-show-target/README.md) | Màn xác nhận chuyển quyền cho thấy người nhận |  |  |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |

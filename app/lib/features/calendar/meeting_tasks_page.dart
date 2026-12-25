@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -71,7 +72,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
     final async = ref.watch(meetingTasksProvider);
     final me = ref.watch(meIdProvider);
     final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
     final today = DateTime(now.year, now.month, now.day);
     final all = async.asData?.value;
     final who = _who;

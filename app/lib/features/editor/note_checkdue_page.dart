@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import '../../l10n/l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -137,7 +138,7 @@ class _List extends ConsumerWidget {
     final t = context.tokens;
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
     final today = DateTime(now.year, now.month, now.day);
     final available = ref.watch(remindersAvailableProvider);
     final gate = ref.watch(reminderGateProvider).asData?.value;

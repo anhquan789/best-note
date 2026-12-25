@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/today.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -67,7 +68,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
     final recent = ref.watch(meetingRecentSearchesProvider);
     final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
     final tags = {for (final g in ref.watch(tagsProvider).asData?.value ?? const <Tag>[]) g.id: g};
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
     final today = DateTime(now.year, now.month, now.day);
     final notes = async.asData?.value;
     final q = _query.text;

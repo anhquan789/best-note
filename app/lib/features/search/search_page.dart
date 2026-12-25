@@ -1,4 +1,4 @@
-import '../../l10n/note_text_l10n.dart';
+import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -626,7 +626,7 @@ class _HitRow extends StatelessWidget {
             const SizedBox(height: AppTokens.s1),
             Text.rich(markedSpan(snip.text, snip.ranges, ts(t.ink2, AppTokens.tSm, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppTokens.s1),
-            Text([if (folderName.isNotEmpty) folderName, context.l10n.noteTimeText(n.time)].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, AppTokens.tXs)),
+            NoteTimeLabel(note: n, builder: (context, label) => Text([if (folderName.isNotEmpty) folderName, label].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, AppTokens.tXs))),
           ]),
         ),
       ),

@@ -131,9 +131,11 @@ void main() {
 
   testWidgets('danh sách ghi chú hiện ô biểu tượng khi ghi chú đã chọn biểu tượng, không hiện khi chưa', (tester) async {
     final n = FakeNotesStore().items;
-    await tester.pumpWidget(MaterialApp(
-      theme: buildTheme(Brightness.light),
-      home: Scaffold(body: Column(children: [NoteRow(note: n[0].copyWith(icon: 'star', colorIndex: 4)), NoteRow(note: n[1])])),
+    await tester.pumpWidget(ProviderScope(
+      child: MaterialApp(
+        theme: buildTheme(Brightness.light),
+        home: Scaffold(body: Column(children: [NoteRow(note: n[0].copyWith(icon: 'star', colorIndex: 4)), NoteRow(note: n[1])])),
+      ),
     ));
     expect(find.byKey(Key('note-icon-${n[0].id}')), findsOneWidget);
     expect(find.byKey(Key('note-icon-${n[1].id}')), findsNothing);

@@ -1,4 +1,5 @@
 import 'note_lock_providers.dart';
+import '../../core/state/today.dart';
 import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -31,7 +32,8 @@ final meetingEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingEntry
     final data = cal.asData?.value;
     if (data == null) return cal.hasError ? AsyncError(cal.error!, cal.stackTrace ?? StackTrace.empty) : const AsyncLoading();
     final tz = ref.watch(viewerTzProvider);
-    final now = ref.watch(clockProvider)();
+    ref.watch(dayProvider); // sang ngày mới thì tính lại
+    final now = ref.read(clockProvider)();
     final today = DateTime(now.year, now.month, now.day);
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final open = <String, int>{};
@@ -104,7 +106,8 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
     final data = cal.asData?.value;
     if (data == null) return cal.hasError ? AsyncError(cal.error!, cal.stackTrace ?? StackTrace.empty) : const AsyncLoading();
     final tz = ref.watch(viewerTzProvider);
-    final now = ref.watch(clockProvider)();
+    ref.watch(dayProvider); // sang ngày mới thì tính lại
+    final now = ref.read(clockProvider)();
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final all = meetingEntries(
       data: data,
@@ -176,7 +179,8 @@ final meetingTasksProvider = Provider.autoDispose<AsyncValue<List<MeetingTask>>>
     if (tasks.hasError && !tasks.hasValue) return AsyncError(tasks.error!, tasks.stackTrace ?? StackTrace.empty);
     final s = sources.asData?.value, t = tasks.asData?.value;
     if (s == null || t == null) return const AsyncLoading();
-    final now = ref.watch(clockProvider)();
+    ref.watch(dayProvider); // sang ngày mới thì tính lại
+    final now = ref.read(clockProvider)();
     return AsyncData(meetingTasks(tasks: t.tasks, sourceByNote: s, tz: ref.watch(viewerTzProvider), today: DateTime(now.year, now.month, now.day)));
   },
   dependencies: [meetingTaskSourcesProvider, tasksProvider, viewerTzProvider],
