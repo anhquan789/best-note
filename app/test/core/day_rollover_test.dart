@@ -1,5 +1,7 @@
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/core/widgets/day_watcher.dart';
+import 'package:best_note/bootstrap.dart';
 import 'package:best_note/data/comments/comments.dart';
 import 'package:best_note/data/drift/drift_notes_repository.dart';
 import 'package:best_note/data/fake/fake_comments_repository.dart';
@@ -41,7 +43,7 @@ Future<void> _screen(WidgetTester tester, Widget page, List<Object> overrides) a
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     overrides: [...overrides.cast()],
-    child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: page)),
+    child: MaterialApp(theme: buildTheme(Brightness.light), home: DayWatcher(child: Scaffold(body: page))),
   ));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 500));
@@ -86,7 +88,7 @@ void main() {
 
     testWidgets('việc từ họp nhóm theo hạn tự đổi: việc hôm nay thành quá hạn (${trigger.name})', (tester) async {
       var clock = DateTime(2026, 12, 4, 23, 59, 30);
-      await pumpMeetingPage(tester, path: '/calendar/meetings/tasks', page: const MeetingTasksPage(), clock: () => clock);
+      await pumpMeetingPage(tester, path: '/calendar/meetings/tasks', page: const DayWatcher(child: MeetingTasksPage()), clock: () => clock);
       await tapMeetingKey(tester, 'mt-by-due');
       expect(find.byKey(const ValueKey('mt-g-week')), findsOneWidget);
       clock = DateTime(2026, 12, 5, 0, 0, 30);
@@ -96,6 +98,12 @@ void main() {
       await unmountMeeting(tester);
     });
   }
+
+  testWidgets('app thật gắn DayWatcher ở gốc', (tester) async {
+    await tester.pumpWidget(const ProviderScope(child: BestNoteApp()));
+    expect(find.byType(DayWatcher), findsOneWidget);
+    await unmountMeeting(tester);
+  });
 
   testWidgets('cùng ngày thì không dựng lại mỗi phút', (tester) async {
     var clock = _sameDay;
