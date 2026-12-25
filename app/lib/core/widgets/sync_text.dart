@@ -1,3 +1,4 @@
+import '../../data/providers/sync_providers.dart' show SyncBlock;
 import '../../l10n/note_text_l10n.dart';
 import 'dart:convert';
 
@@ -116,6 +117,7 @@ String formatLastSynced(AppLocalizations l, DateTime? at, DateTime now, String t
 
 /// Tiêu đề và lời giải thích của màn "Thay đổi chưa đồng bộ" (chi tiết hàng đợi).
 SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
+  if (s.mode == SyncMode.disabled && s.pending == 0) return SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText);
   if (s.pending == 0) {
     return s.conflicts + s.rejected > 0
         ? SyncHeadline(l.syncPHeadNone, l.syncPHeadNoneReview)
@@ -128,6 +130,27 @@ SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
     SyncMode.disabled => SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText),
     _ => SyncHeadline(l.syncHeadPending(s.pending), l.syncPHeadPendingText),
   };
+}
+
+/// Giọng của viên trạng thái ngắn (màn Ghi chú, Lịch ngoại tuyến).
+enum SyncPillTone { ok, warn, danger, busy }
+
+typedef SyncPill = ({String text, SyncPillTone tone});
+
+/// Chỉ ghi "Đã đồng bộ" khi đồng bộ chạy được, không còn thao tác chờ, xung đột, bị từ chối và lần gần nhất thành công (#626).
+/// null khi chưa biết trạng thái: không khẳng định gì.
+SyncPill? syncPill(AppLocalizations l, {required SyncBlock block, required SyncStatus? status, required bool offline}) {
+  if (block != SyncBlock.none) return (text: l.settingsSyncLocalOnly, tone: SyncPillTone.warn);
+  final s = status;
+  if (s == null) return null;
+  if (s.conflicts + s.rejected > 0) return (text: l.syncHeadNeedsReview, tone: SyncPillTone.warn);
+  if (offline || s.mode == SyncMode.offline) return (text: s.pending > 0 ? l.settingsSyncOfflinePending(s.pending) : l.notesOffline, tone: SyncPillTone.warn);
+  if (s.mode == SyncMode.syncing) return (text: l.settingsStatusSyncing, tone: SyncPillTone.busy);
+  if (s.mode == SyncMode.error) return (text: l.settingsStatusError, tone: SyncPillTone.danger);
+  if (s.pending > 0) return (text: l.syncHeadPending(s.pending), tone: SyncPillTone.warn);
+  if (s.mode == SyncMode.disabled) return (text: l.settingsSyncLocalOnly, tone: SyncPillTone.warn);
+  if (s.lastSyncedAt == null) return (text: l.syncLastNever, tone: SyncPillTone.warn);
+  return (text: l.notesSynced, tone: SyncPillTone.ok);
 }
 
 /// Mô tả thao tác kèm số lần đã thử gửi (nếu có).
