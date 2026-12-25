@@ -5504,18 +5504,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get releaseNote010Item1 =>
-      'Month, week, day and list calendars; choose the first day of the week, 12/24-hour time and show week numbers.';
+      'Day, week, month and list calendars; repeating events, and drag on the grid to create or move.';
 
   @override
   String get releaseNote010Item2 =>
-      'Quickly create events with an optional default duration.';
+      'Notes with text styles, tables and checklists with due dates.';
 
   @override
-  String get releaseNote010Item3 => 'Notes, folders, tags, trash and search.';
+  String get releaseNote010Item3 =>
+      'Organise with folders, tags and pins; search matches even without accents; there is a trash.';
 
   @override
   String get releaseNote010Item4 =>
-      'Larger text sizes and light/dark appearance.';
+      'Get event and task reminders as notifications on your device.';
+
+  @override
+  String get releaseNote010Item5 =>
+      'Lock the app or single notes, and export a note to a file.';
+
+  @override
+  String get releaseNote010Item6 =>
+      'Works offline: your data is stored on your device.';
+
+  @override
+  String get releaseNote010Item7 =>
+      'Vietnamese, English and Japanese; light and dark themes and larger text.';
 
   @override
   String get settingsLockTimeoutImmediately => 'Immediately';

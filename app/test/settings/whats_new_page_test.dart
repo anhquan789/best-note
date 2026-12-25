@@ -1,4 +1,5 @@
 import 'package:best_note/l10n/l10n.dart' show viLocalizations;
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/settings/release_notes.dart';
@@ -42,6 +43,26 @@ void main() {
     }
     for (final r in releaseNotes) {
       expect(r.items(viLocalizations()), isNotEmpty);
+    }
+  });
+
+  test('bản 0.1.0 có 5 đến 8 câu ngắn ở cả vi/en/ja, không hứa chức năng chưa có (Q220)', () {
+    final r = releaseNotes.singleWhere((r) => r.version == '0.1.0');
+    final banned = {
+      'vi': ['đính kèm', 'thời gian thực', 'cùng sửa', 'lịch sử phiên bản'],
+      'en': ['attachment', 'real time', 'real-time', 'version history'],
+      'ja': ['添付', 'リアルタイム', '共同編集', 'バージョン履歴'],
+    };
+    for (final lang in banned.keys) {
+      final items = r.items(lookupAppLocalizations(Locale(lang)));
+      expect(items.length, inInclusiveRange(5, 8), reason: lang);
+      expect(items.toSet().length, items.length, reason: lang);
+      for (final i in items) {
+        expect(i.length, lessThanOrEqualTo(120), reason: '$lang: $i');
+        for (final word in banned[lang]!) {
+          expect(i.toLowerCase(), isNot(contains(word)), reason: lang);
+        }
+      }
     }
   });
 
