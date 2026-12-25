@@ -240,13 +240,6 @@ void main() {
     expect(find.text('11:00 – 12:00'), findsOneWidget);
   });
 
-  testWidgets('chạm giờ, múi giờ, Thêm chi tiết: hiện ghi chú "sẽ có ở bước sau" ngay trong sheet', (tester) async {
-    await open(tester);
-    await tester.tap(find.text('Thêm chi tiết'));
-    await tester.pump();
-    expect(find.textContaining('sẽ có ở bước sau'), findsOneWidget);
-  });
-
   testWidgets('lưu lỗi rồi bấm Lưu lại thành công: chỉ có MỘT sự kiện (cùng mã, không trùng)', (tester) async {
     final repo = FakeCalendarRepository(FakeCalendarScenario.normal, true);
     final c = await open(tester, repo: repo);

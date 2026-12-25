@@ -989,14 +989,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calQuickSave => 'Save';
 
   @override
-  String get calQuickDetailSoon =>
-      'Event details (repeat, invitees, location…) come in a later step';
-
-  @override
-  String get calQuickTimeSoon =>
-      'Detailed time and time zone picking comes in a later step';
-
-  @override
   String get calEventTitle => 'Event';
 
   @override
@@ -1022,7 +1014,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calMore => 'More';
 
   @override
-  String get calDuplicateSoon => 'Duplicating events comes in a later step';
+  String get calDuplicated => 'Event duplicated';
 
   @override
   String get calDeleteEvent => 'Delete event';

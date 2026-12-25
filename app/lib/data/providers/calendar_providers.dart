@@ -62,13 +62,22 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
   /// không truyền thì sinh mới.
   Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const [], String? rrule}) async {
-    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermCreateEvent.msg);
-    final err = validateEventTitle(title);
+    if (!endUtc.isAfter(startUtc)) {
+      _requireEdit(ErrCode.noPermCreateEvent);
+      throw CalendarException(ErrCode.endAfterStart.msg);
+    }
+    return create(CalendarEvent.timed(id: id ?? newUuid(), title: title, startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: reminders, rrule: rrule));
+  }
+
+  /// Tạo sự kiện từ bản nháp đầy đủ [event] (giữ mã của nó nên thử lại không tạo trùng). Kiểm quyền, tên và giờ; cập nhật lạc quan.
+  Future<CalendarEvent> create(CalendarEvent event) async {
+    _requireEdit(ErrCode.noPermCreateEvent);
+    final err = validateEventTitle(event.title);
     if (err != null) throw CalendarException(err);
-    if (!endUtc.isAfter(startUtc)) throw CalendarException(ErrCode.endAfterStart.msg);
+    if (!event.allDay && !event.endUtc!.isAfter(event.startUtc!)) throw CalendarException(ErrCode.endAfterStart.msg);
     final data = state.asData?.value;
     if (data == null) throw CalendarException(ErrCode.calendarNotLoaded.msg);
-    final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders), rrule: rrule);
+    final draft = event.copyWith(title: event.title.trim(), reminders: normalizeReminders(event.reminders));
     state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
     _reload.begin();
     try {

@@ -954,12 +954,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calQuickSave => '保存';
 
   @override
-  String get calQuickDetailSoon => '予定の詳細（繰り返し、招待、場所など）は後のステップで追加されます';
-
-  @override
-  String get calQuickTimeSoon => '時刻とタイムゾーンの詳細選択は後のステップで追加されます';
-
-  @override
   String get calEventTitle => '予定';
 
   @override
@@ -984,7 +978,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calMore => 'その他';
 
   @override
-  String get calDuplicateSoon => '予定の複製は後のステップで追加されます';
+  String get calDuplicated => '予定を複製しました';
 
   @override
   String get calDeleteEvent => '予定を削除';

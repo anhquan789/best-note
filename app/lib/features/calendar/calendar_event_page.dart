@@ -43,6 +43,25 @@ class CalendarEventPage extends ConsumerWidget {
   /// Lần xảy ra đang xem/sửa (UTC) khi mở từ sự kiện lặp; null = chính sự kiện.
   final DateTime? occurrenceStart;
 
+  /// Bản mới cùng nội dung với [source] (một lần xảy ra nếu là sự kiện lặp): không lặp, không kéo theo ghi chú liên kết.
+  Future<void> _duplicate(BuildContext context, WidgetRef ref, CalendarEvent source) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    final id = newUuid();
+    final copy = source.allDay
+        ? CalendarEvent.allDay(id: id, title: source.title, startDate: source.startDate!, endDate: source.endDate, colorIndex: source.colorIndex, location: source.location, attendees: source.attendees, reminders: source.reminders)
+        : CalendarEvent.timed(id: id, title: source.title, startUtc: source.startUtc!, endUtc: source.endUtc!, tz: source.tz!, colorIndex: source.colorIndex, location: source.location, attendees: source.attendees, reminders: source.reminders);
+    try {
+      await ref.read(calendarProvider.notifier).create(copy);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.calDuplicated)));
+      if (context.mounted) context.pushReplacement(eventPath(id));
+    } on CalendarException catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
@@ -56,8 +75,6 @@ class CalendarEventPage extends ConsumerWidget {
     // Sự kiện lặp mở từ một lần xảy ra thì hiển thị lần đó (giờ, ngày, đếm ngược), không phải ngày đầu của chuỗi.
     final view = (event != null && event.isRecurring && at != null) ? event.asOccurrence(at) : event;
 
-    void toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
-
     Widget header() => Container(
           constraints: const BoxConstraints(minHeight: 56),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
@@ -67,7 +84,7 @@ class CalendarEventPage extends ConsumerWidget {
             if (event != null) ...[
               if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: context.l10n.calShare, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
               if (canEdit) _IconBtn(icon: 'edit', label: context.l10n.calEditTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
-              _MoreMenu(canEdit: canEdit, onDuplicate: () => toast(context.l10n.calDuplicateSoon), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
+              _MoreMenu(canEdit: canEdit, onDuplicate: () => _duplicate(context, ref, view!), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
             ],
           ]),
         );
