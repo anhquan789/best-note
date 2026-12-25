@@ -37,7 +37,7 @@ void main() {
   late String uid;
   late FakeProviderSignIn google, apple;
 
-  Future<void> boot(WidgetTester tester, AuthProviderKind kind, {String lang = 'vi', bool dark = false, double scale = 1}) async {
+  Future<void> boot(WidgetTester tester, AuthProviderKind kind, {String lang = 'vi', bool dark = false, double scale = 1, bool android = false, bool alsoGoogle = false}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     SharedPreferences.setMockInitialValues({});
@@ -47,6 +47,13 @@ void main() {
     apple = FakeProviderSignIn.apple(email: 'x1@privaterelay.appleid.example', authorizationCode: 'code-apple-1');
     auth = FirebaseAuthRepository(gw, providers: {AuthProviderKind.google: google, AuthProviderKind.apple: apple});
     await auth.signIn(kind);
+    if (alsoGoogle) await auth.linkProvider(AuthProviderKind.google);
+    if (android) {
+      auth = FirebaseAuthRepository(gw, providers: {
+        AuthProviderKind.google: google,
+        AuthProviderKind.apple: const UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.platformUnsupported),
+      });
+    }
     uid = auth.currentUser!.id;
     store = InMemoryDocStore();
     await store.commit([
@@ -149,6 +156,35 @@ void main() {
     await shot(tester, 'delete-apple-revoke-error-${shotsMode(tester)}');
   });
 
+  testWidgets('Android, tài khoản Apple + Google: xóa được bằng Google, báo trước phần quyền Apple', (tester) async {
+    final vi = l('vi');
+    await boot(tester, AuthProviderKind.apple, alsoGoogle: true, android: true);
+    expect(find.byKey(const Key('del-reauth-apple')), findsNothing);
+    expect(find.text(vi.authDelAppleByHand), findsOneWidget);
+    await shot(tester, 'delete-android-apple-google-${shotsMode(tester)}');
+    await tapText(tester, vi.authDelConfirmVerifyGoogle);
+    await typeAndConfirm(tester);
+    expect(auth.currentUser, isNull);
+    expect(find.text(vi.authDelDoneTitle), findsOneWidget);
+  });
+
+  testWidgets('Android, chỉ Apple: nói rõ phải xóa trên iPhone hoặc iPad, không có nút hỏng', (tester) async {
+    final vi = l('vi');
+    await boot(tester, AuthProviderKind.apple, android: true);
+    expect(find.text(vi.authDelAppleOtherDevice), findsOneWidget);
+    expect(find.byKey(const Key('del-password')), findsNothing);
+    expect(find.byKey(const Key('del-reauth-apple')), findsNothing);
+    expect(find.text(vi.authDelAppleByHand), findsNothing);
+  });
+
+  testWidgets('chọn nhầm tài khoản Google: câu riêng, không nói về mật khẩu', (tester) async {
+    final vi = l('vi');
+    await boot(tester, AuthProviderKind.google);
+    gw.failNext('user-mismatch');
+    await tapText(tester, vi.authDelConfirmVerifyGoogle);
+    expect(find.text(vi.authErrWrongAccount), findsOneWidget);
+  });
+
   testWidgets('hủy cửa sổ xác minh: im lặng, ở lại bước xác minh', (tester) async {
     final vi = l('vi');
     await boot(tester, AuthProviderKind.google);
@@ -170,6 +206,11 @@ void main() {
   testWidgets('ảnh tối: xác minh Google (chỉ khi có SHOTS_DIR)', (tester) async {
     await boot(tester, AuthProviderKind.google, dark: true);
     await shot(tester, 'delete-google-verify-dark');
+  }, skip: shots == null);
+
+  testWidgets('ảnh tối: Android Apple + Google (chỉ khi có SHOTS_DIR)', (tester) async {
+    await boot(tester, AuthProviderKind.apple, dark: true, alsoGoogle: true, android: true);
+    await shot(tester, 'delete-android-apple-google-dark');
   }, skip: shots == null);
 
   testWidgets('ảnh tối: Apple thu hồi lỗi (chỉ khi có SHOTS_DIR)', (tester) async {
