@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../state/app_state.dart';
+import '../state/prefs.dart';
 import '../state/today.dart';
 
 /// Đặt một lần ở gốc app: mỗi đầu phút và khi mở lại từ nền thì kiểm xem đã sang ngày mới chưa.
@@ -47,6 +48,7 @@ class _DayWatcherState extends ConsumerState<DayWatcher> with WidgetsBindingObse
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
+      ref.read(deviceTzProvider.notifier).refresh(); // máy có thể vừa đổi múi giờ
       ref.read(dayProvider.notifier).refresh();
       _schedule();
     } else if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
