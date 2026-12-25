@@ -139,6 +139,7 @@ Future<void> pumpMeetingPage(
   bool dark = false,
   double scale = 1,
   List<GoRoute> extraRoutes = const [],
+  DateTime Function()? clock,
 }) async {
   final links = FakeEventNotesRepository();
   await links.link(EventNoteLink(eventId: 'budget', occurrenceStartUtc: DateTime.utc(2026, 12, 2, 2), noteId: 'n1'));
@@ -159,7 +160,7 @@ Future<void> pumpMeetingPage(
       tasksRepositoryProvider.overrideWithValue(_Tasks(tasks ?? sampleTasks(), broken: brokenTasks)),
       notesRepositoryProvider.overrideWithValue(_Notes()),
       noteDocumentsRepositoryProvider.overrideWithValue(_Docs()),
-      clockProvider.overrideWithValue(() => meetingNow),
+      clockProvider.overrideWithValue(clock ?? () => meetingNow),
       currentRoleProvider.overrideWith(() => _Role(role)),
       offlineProvider.overrideWith(() => _Offline(offline)),
     ],
