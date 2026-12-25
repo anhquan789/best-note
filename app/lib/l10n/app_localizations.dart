@@ -9828,26 +9828,44 @@ abstract class AppLocalizations {
   /// No description provided for @releaseNote010Item1.
   ///
   /// In vi, this message translates to:
-  /// **'Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.'**
+  /// **'Lịch ngày, tuần, tháng và danh sách; sự kiện lặp lại, kéo trên lưới để tạo hoặc dời giờ.'**
   String get releaseNote010Item1;
 
   /// No description provided for @releaseNote010Item2.
   ///
   /// In vi, this message translates to:
-  /// **'Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.'**
+  /// **'Ghi chú có định dạng chữ, bảng và danh sách việc có hạn.'**
   String get releaseNote010Item2;
 
   /// No description provided for @releaseNote010Item3.
   ///
   /// In vi, this message translates to:
-  /// **'Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm.'**
+  /// **'Sắp xếp bằng thư mục, thẻ và ghim; tìm được cả khi gõ không dấu; có thùng rác.'**
   String get releaseNote010Item3;
 
   /// No description provided for @releaseNote010Item4.
   ///
   /// In vi, this message translates to:
-  /// **'Cỡ chữ lớn hơn và giao diện sáng/tối.'**
+  /// **'Nhận thông báo nhắc sự kiện và việc ngay trên máy.'**
   String get releaseNote010Item4;
+
+  /// No description provided for @releaseNote010Item5.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khóa ứng dụng hoặc từng ghi chú, và xuất ghi chú ra tệp.'**
+  String get releaseNote010Item5;
+
+  /// No description provided for @releaseNote010Item6.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng được khi không có mạng: dữ liệu lưu ngay trên máy.'**
+  String get releaseNote010Item6;
+
+  /// No description provided for @releaseNote010Item7.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có tiếng Việt, tiếng Anh, tiếng Nhật; giao diện sáng, tối và chữ lớn.'**
+  String get releaseNote010Item7;
 
   /// No description provided for @settingsLockTimeoutImmediately.
   ///

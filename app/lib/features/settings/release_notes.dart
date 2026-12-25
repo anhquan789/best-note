@@ -11,5 +11,5 @@ class ReleaseNote {
 /// Mới nhất đứng đầu. Chỉ ghi chức năng chạy được ở bản phát hành (không bịa lịch sử, không khoe tính năng chưa nối).
 /// Ngày 0.1.0 là ngày mở PR release v0.1.0. Thêm bản mới khi Tech Lead phát hành.
 final List<ReleaseNote> releaseNotes = [
-  ReleaseNote(version: '0.1.0', date: DateTime(2026, 12, 3), items: (l) => [l.releaseNote010Item1, l.releaseNote010Item2, l.releaseNote010Item3, l.releaseNote010Item4]),
+  ReleaseNote(version: '0.1.0', date: DateTime(2026, 12, 3), items: (l) => [l.releaseNote010Item1, l.releaseNote010Item2, l.releaseNote010Item3, l.releaseNote010Item4, l.releaseNote010Item5, l.releaseNote010Item6, l.releaseNote010Item7]),
 ];
