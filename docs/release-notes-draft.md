@@ -164,6 +164,7 @@
 - Xóa tài khoản không để lại hồ sơ trong không gian chung; thay đổi bị máy chủ từ chối ở không gian chung không bị giấu. _(nguồn: docs/features/app-workspace-account-cleanup)_
 - Người đã đăng nhập thật tạo được không gian chung, thấy các không gian mình thuộc và quản trị thành viên qua Cloud Functions. _(nguồn: docs/features/app-workspace-real-admin)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
+- **Lỗi:** nút Tìm, "⋯" và "Chi tiết" (băng ngoại tuyến) ở nhiều màn Lịch chỉ báo "sẽ có ở bước sau" dù màn đích đã có. _(nguồn: docs/features/calendar-soon-buttons)_
 - Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
 - Ghi chú nhiều bình luận tốn ít lượt đọc hơn; người bị gỡ quyền thấy đúng lý do thay vì "Thử lại". _(nguồn: docs/features/comments-paging)_
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_

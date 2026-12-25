@@ -278,6 +278,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (_, state) => CalendarEventEditPage.create(draft: state.extra! as CalendarEvent),
                 ),
                 appRoute(path: 'offline', builder: (_, _) => const CalendarOfflinePage()),
+                appRoute(path: 'search', builder: (_, _) => const SearchPage(initialEvents: true)),
                 appRoute(path: 'google', builder: (_, _) => const GcalOverlayPage()),
                 appRoute(path: 'meetings', builder: (_, _) => const MeetingMarksPage(), routes: [
                   appRoute(path: 'find', builder: (_, _) => const MeetingFindPage()),

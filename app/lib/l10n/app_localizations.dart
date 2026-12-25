@@ -1726,24 +1726,6 @@ abstract class AppLocalizations {
   /// **'Bỏ lọc #{label}'**
   String notesClearFilter(String label);
 
-  /// No description provided for @calSearchSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tìm sự kiện sẽ có ở bước sau'**
-  String get calSearchSoon;
-
-  /// No description provided for @calMoreSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn này sẽ có ở bước sau'**
-  String get calMoreSoon;
-
-  /// No description provided for @calOfflineDetailsSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn xem khi ngoại tuyến sẽ có ở bước sau'**
-  String get calOfflineDetailsSoon;
-
   /// No description provided for @calNoAccessTitle.
   ///
   /// In vi, this message translates to:
@@ -4239,12 +4221,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Danh sách'**
   String get calViewList;
-
-  /// No description provided for @calWidget.
-  ///
-  /// In vi, this message translates to:
-  /// **'Widget lịch'**
-  String get calWidget;
 
   /// No description provided for @calGoogle.
   ///

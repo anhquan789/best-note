@@ -910,16 +910,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get calSearchSoon => 'Tìm sự kiện sẽ có ở bước sau';
-
-  @override
-  String get calMoreSoon => 'Màn này sẽ có ở bước sau';
-
-  @override
-  String get calOfflineDetailsSoon =>
-      'Màn xem khi ngoại tuyến sẽ có ở bước sau';
-
-  @override
   String get calNoAccessTitle => 'Bạn chưa có quyền xem lịch';
 
   @override
@@ -2324,9 +2314,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get calViewList => 'Danh sách';
-
-  @override
-  String get calWidget => 'Widget lịch';
 
   @override
   String get calGoogle => 'Lịch Google';
