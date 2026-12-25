@@ -31,7 +31,13 @@ final providerSignInsProvider = Provider<Map<AuthProviderKind, ProviderSignIn>>(
 
 /// Đăng nhập: Firebase Auth khi Firebase đã khởi tạo (dev/staging), ngược lại release dùng phiên cục bộ và debug/test dùng bản giả.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  if (ref.watch(firebaseReadyProvider)) return FirebaseAuthRepository(ref.watch(firebaseAuthGatewayProvider), providers: ref.watch(providerSignInsProvider));
+  if (ref.watch(firebaseReadyProvider)) {
+    return FirebaseAuthRepository(
+      ref.watch(firebaseAuthGatewayProvider),
+      providers: ref.watch(providerSignInsProvider),
+      rememberProfileName: (uid, name) => ref.read(pendingProfileNamesProvider).write(uid, name), // tên chưa ghi được: tự đẩy lại khi mở app/có mạng
+    );
+  }
   // Release chưa nối Firebase Auth: phiên cục bộ một người dùng (R0), không dùng bản giả mạo danh.
   // Dev/staging chạy dữ liệu thật thì `releaseModeProvider` cũng true (xem `dataModeOverrides`): Firebase lỗi thì dùng phiên cục bộ, không mạo danh bằng bản giả.
   if (ref.watch(releaseModeProvider)) return LocalAuthRepository(prefs: ref.watch(sharedPreferencesProvider));
