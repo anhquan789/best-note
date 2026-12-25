@@ -25,7 +25,7 @@ class SessionNotifier extends Notifier<SessionState> {
   /// Đã đăng nhập trong lần chạy này (khác với phiên được khôi phục): chỉ khi đó mới gợi ý thiết lập lần đầu.
   bool signedInThisRun = false;
 
-  static const _consentKey = 'pref.session.consented', _workspaceKey = 'pref.session.workspaceChosen';
+  static const _consentKey = 'pref.session.consented', _workspaceKey = 'pref.session.workspaceChosen', _ownerKey = 'pref.session.ownerUid';
 
   /// Đã đồng ý và đã chọn không gian được khôi phục khi mở lại app (không đòi onboarding lần nữa). `signedIn` thì do repository đăng nhập
   /// xác nhận (xem `AuthController`), nên không lưu ở đây.
@@ -41,14 +41,23 @@ class SessionNotifier extends Notifier<SessionState> {
     p?.setBool(_workspaceKey, s.workspaceChosen);
   }
 
-  /// Id tài khoản vừa hết phiên (để biết đăng nhập lại có đúng tài khoản đó không).
-  String? _expiredUid;
+  /// Tài khoản sở hữu cờ đồng ý/không gian đang lưu. Lưu trên máy: app có thể bị tắt lúc phiên đã mất rồi người khác đăng nhập.
+  String? _memOwner;
+  String? get _owner => _memOwner ?? ref.read(sharedPreferencesProvider)?.getString(_ownerKey);
+  void _setOwner(String? uid) {
+    _memOwner = uid;
+    final p = ref.read(sharedPreferencesProvider);
+    uid == null ? p?.remove(_ownerKey) : p?.setString(_ownerKey, uid);
+  }
+
   bool _expectLoss = false;
 
-  /// Đăng nhập thành công của [uid]. Vừa hết phiên mà vào tài khoản KHÁC thì bỏ mọi thứ của tài khoản cũ (đích, đồng ý, không gian).
+  /// Đăng nhập thành công của [uid]. Cờ đang lưu là của tài khoản KHÁC thì bỏ hết (đồng ý, không gian). Đích chỉ bỏ khi vừa hết phiên trong
+  /// lần chạy này (là màn của tài khoản cũ); sau khi mở lại app thì đích là liên kết người dùng vừa mở nên giữ.
   void signIn({String? uid}) {
-    if (state.expired && _expiredUid != null && uid != _expiredUid) signOut();
-    _expiredUid = null;
+    final owner = _owner;
+    if (owner != null && uid != owner && (uid != null || state.expired)) signOut(keepPending: !state.expired);
+    if (uid != null) _setOwner(uid);
     _expectLoss = false;
     signedInThisRun = true;
     state = state.copyWith(signedIn: true, expired: false);
@@ -66,7 +75,7 @@ class SessionNotifier extends Notifier<SessionState> {
       signOut();
       return;
     }
-    _expiredUid = uid;
+    if (uid != null) _setOwner(uid);
     signedInThisRun = false;
     state = state.copyWith(signedIn: false, expired: true);
   }
@@ -87,7 +96,7 @@ class SessionNotifier extends Notifier<SessionState> {
   void signOut({bool keepPending = false}) {
     if (!keepPending) pendingLocation = null;
     signedInThisRun = false;
-    _expiredUid = null;
+    _setOwner(null);
     _expectLoss = false;
     state = const SessionState();
     _persist(state);
