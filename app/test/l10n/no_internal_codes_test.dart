@@ -3,8 +3,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// Q227 (#606): chữ người dùng thấy không chứa mã nội bộ (G1, GQ-, CS-, SCR-, số việc Q).
-final internalCode = RegExp(r'(?<![A-Za-z])(G[1-9]\b|GQ-\d|CS-\d|SCR-|Q\d{2,3}\b)');
+/// Q227 (#606): chữ người dùng thấy không chứa mã nội bộ (G1, GQ-, CS-, SCR-, FR-/NFR-, số việc Q).
+final internalCode = RegExp(r'(?<![A-Za-z])(G[1-9]\b|GQ-\d|CS-\d|SCR-|N?FR-\d|Q\d{2,3}\b)');
 
 /// Hai dòng "Đề xuất …" chỉ dựng ở bản debug (`!releaseModeProvider`); release không hiện được kiểm ở
 /// `test/release/internal_codes_release_test.dart`.
