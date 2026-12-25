@@ -3836,5 +3836,8 @@
   "memberUnnamed": "このメンバー",
   "wsTransferTargetHead": "新しいオーナー",
   "wsTransferAmbiguous": "名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。",
-  "authDelOwnerLoadFail": "オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。"
+  "authDelOwnerLoadFail": "オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。",
+  "offlineLocalOnly": "オフライン — 変更はこの端末に保存されます",
+  "savedLocalOnly": "この端末に保存しました。",
+  "settingsMoreOfflineLeadLocal": "電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。"
 }

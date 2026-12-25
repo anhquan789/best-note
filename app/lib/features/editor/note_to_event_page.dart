@@ -17,6 +17,8 @@ import '../../data/providers/meeting_mode_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import 'meeting_mode_strings.dart';
 import 'note_to_event_sheet.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-TOEVENT (Gói WP-05) — gạch chấm các cụm ngày giờ tiếng Việt/Nhật trong ghi chú; chạm một cụm để tạo sự kiện.
 /// Phân tích chỉ chạy trên máy; ngày giờ mơ hồ ("5h") thì hỏi lại sáng hay chiều.
@@ -62,7 +64,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
       final e = await ref.read(eventFromHitProvider)(title: input.title, hit: hit, minute: input.minute, length: input.length, colorIndex: input.colorIndex);
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? strings.savedOffline : strings.createdEvent(e.title)), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id)))));
+        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), strings.savedOffline, saved: true) : strings.createdEvent(e.title)), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id)))));
     } on CalendarException catch (e) {
       messenger
         ..hideCurrentSnackBar()
@@ -134,7 +136,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     return ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
       Semantics(header: true, child: Text(doc.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
       const SizedBox(height: AppTokens.s3),
-      if (offline) ...[NoteBox(key: Key('toevent-offline'), icon: 'cloud_off', tone: NoteTone.warn, text: context.edMeet.toEventOffline), const SizedBox(height: AppTokens.s3)],
+      if (offline) ...[NoteBox(key: Key('toevent-offline'), icon: 'cloud_off', tone: NoteTone.warn, text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.edMeet.toEventOffline)), const SizedBox(height: AppTokens.s3)],
       if (!canEdit) ...[NoteBox(key: Key('toevent-viewer'), icon: 'lock', text: context.edMeet.toEventViewer), const SizedBox(height: AppTokens.s3)],
       if (n == 0)
         NoteBox(key: Key('toevent-empty'), icon: 'calendar', text: context.edMeet.noMatch)

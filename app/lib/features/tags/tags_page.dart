@@ -18,6 +18,8 @@ import '../../data/repositories/tags_repository.dart';
 import '../../core/theme/app_motion.dart';
 import '../../l10n/l10n.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-TAGS — tìm hoặc tạo thẻ, danh sách (mở rộng xem ghi chú) hoặc đám mây, sửa màu/tên, xóa.
 /// Trạng thái: default, empty, không khớp, loading, error, ngoại tuyến (vẫn sửa được), chỉ xem.
@@ -160,7 +162,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
               Expanded(child: Text(context.l10n.tagsTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
-          if (offline) _Banner(icon: 'cloud_off', text: context.l10n.tagsOffline, warn: true),
+          if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.tagsOffline), warn: true),
           if (tags.hasValue)
             Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s2),

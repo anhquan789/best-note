@@ -12,6 +12,8 @@ import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-SET-PERSONALIZE (Gói WP-15, lát 5): studio giao diện. Chỉ chọn trong những gì token có sẵn (8 màu của app, các mức cố định) — không nhận màu tùy ý.
 /// Lát này lưu và xem trước sống; áp dụng cho cả app ở bước sau.
@@ -55,7 +57,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
       body: SettingsSubpage(
         title: context.l10n.settingsM2StudioTitle,
         children: [
-          if (offline) Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('studio-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsM2StudioOffline)),
+          if (offline) Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('studio-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsM2StudioOffline))),
           SmHead(context.l10n.settingsM2StudioPreview),
           Container(
             key: const Key('studio-preview'),

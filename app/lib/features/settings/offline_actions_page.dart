@@ -13,6 +13,8 @@ import '../../data/sync/connectivity_states.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/flows_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-SYNC-NEEDNET (Gói WP-12) — "Cần mạng hay không?": danh sách thao tác chia hai nhóm (cần mạng / làm được ngay, đồng bộ sau). Chạm một dòng để xem app báo gì
 /// với quyền và trạng thái mạng HIỆN TẠI: thiếu quyền thì báo về quyền trước (không báo về mạng); cần mạng mà đang ngoại tuyến thì mở bảng "Cần mạng để …".
@@ -73,7 +75,7 @@ class _OfflineActionsPageState extends ConsumerState<OfflineActionsPage> {
                     switch (res) {
                       GateReason.noPermission => context.l10n.connectivityNeedRole(context.l10n.roleName(a.minRole)),
                       GateReason.needsNetwork => context.l10n.connectivityNeedTitle(context.l10n.offlineActionVerb(a)),
-                      GateReason.allowed => need ? context.l10n.connectivityResultOnline : context.l10n.connectivityResultNow,
+                      GateReason.allowed => need ? context.l10n.connectivityResultOnline : offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.connectivityResultNow, saved: true),
                     },
                     key: Key('result-${a.id}'),
                     style: ts(res == GateReason.allowed ? t.success : t.warn, AppTokens.tSm, w: FontWeight.w700, h: 1.35),
