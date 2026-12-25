@@ -22357,6 +22357,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân'**
   String get wsLostNoticeUnknown;
+
+  /// No description provided for @authLoginErrRevoke.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.'**
+  String get authLoginErrRevoke;
+
+  /// No description provided for @authDelConfirmVerifyGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh bằng Google'**
+  String get authDelConfirmVerifyGoogle;
+
+  /// No description provided for @authDelConfirmVerifyApple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh bằng Apple'**
+  String get authDelConfirmVerifyApple;
 }
 
 class _AppLocalizationsDelegate

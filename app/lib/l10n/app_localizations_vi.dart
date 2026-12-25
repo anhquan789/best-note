@@ -12495,4 +12495,14 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsLostNoticeUnknown =>
       'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Xác minh bằng Google';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Xác minh bằng Apple';
 }

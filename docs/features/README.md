@@ -57,6 +57,7 @@ Tổng: 215 thư mục chức năng.
 | [dead-code-allow-guard](dead-code-allow-guard/README.md) | Q100: bảo vệ danh sách ngoại lệ mã chết | WP-19 |  |
 | [dead-code-sweep](dead-code-sweep/README.md) | Q69: quét mã chết trong app/lib | WP-19 |  |
 | [dead-code-test-only-pair](dead-code-test-only-pair/README.md) | Xử lý hai mục "test_only" của dead_code_scan | WP-19 |  |
+| [delete-account-providers](delete-account-providers/README.md) | Xóa tài khoản cho người chỉ dùng Google/Apple (Q199) |  | `SCR-AUTH-DELETE-CONFIRM` |
 | [edit-ime-offline](edit-ime-offline/README.md) | Gõ tiếng Việt/Nhật (IME) và sửa ngoại tuyến rồi gộp |  |  |
 | [edit-presence](edit-presence/README.md) | Ai đang xem ghi chú (hiện diện) |  |  |
 | [editor-comment-underline](editor-comment-underline/README.md) | Trình soạn thảo: đoạn có bình luận được tô nhạt, nút bình luận ở tiêu đề | WP-19 | `SCR-NOTE-EDIT` |

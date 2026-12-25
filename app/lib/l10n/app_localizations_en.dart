@@ -12994,4 +12994,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsLostNoticeUnknown =>
       'You are no longer in the workspace you had open, so we switched you to your personal space';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Couldn’t revoke the Apple sign-in access, so nothing was deleted. Please try again.';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Verify with Google';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Verify with Apple';
 }

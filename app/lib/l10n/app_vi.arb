@@ -6218,5 +6218,8 @@
       }
     }
   },
-  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân"
+  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân",
+  "authLoginErrRevoke": "Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.",
+  "authDelConfirmVerifyGoogle": "Xác minh bằng Google",
+  "authDelConfirmVerifyApple": "Xác minh bằng Apple"
 }
