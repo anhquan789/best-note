@@ -27,14 +27,16 @@ class SyncPendingPage extends ConsumerWidget {
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
 
     Widget content(SyncStatus s) {
-      final h = pendingHeadline(context.l10n, s);
+      // Đồng bộ chưa chạy được thì không khẳng định gì về việc đã gửi (#626).
+      final blocked = ref.watch(syncBlockProvider) != SyncBlock.none;
+      final h = blocked && s.pending == 0 ? SyncHeadline(context.l10n.syncHeadDisabled, context.l10n.syncHeadDisabledText) : pendingHeadline(context.l10n, s);
       final off = s.mode == SyncMode.offline;
       final empty = s.pending == 0 && queue.isEmpty;
       if (empty) {
         return Column(children: [
           StateBlock(
-            art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-            title: context.l10n.syncPendingAllSentTitle,
+            art: blocked ? const ToneArt(icon: 'cloud_off', tone: NoteTone.warn) : const ToneArt(icon: 'check', tone: NoteTone.ok),
+            title: blocked ? h.title : context.l10n.syncPendingAllSentTitle,
             text: h.text,
             actions: [PillButton(label: context.l10n.syncBackToCenter, kind: BtnKind.tonal, expand: false, onTap: () => _back(context))],
           ),

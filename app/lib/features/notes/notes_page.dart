@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/widgets/sync_text.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_open_skeleton.dart';
 import '../../core/widgets/connectivity_banner.dart';
@@ -91,6 +92,16 @@ class _NotesPageState extends ConsumerState<_NotesView> {
   }
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+  SyncPill? _syncPill(bool offline) {
+    final block = ref.watch(syncBlockProvider);
+    var status = ref.watch(syncStatusProvider).asData?.value;
+    // Số của không gian chung chỉ đọc khi đồng bộ chạy được và đã có trạng thái (không mở DB vô ích).
+    if (block == SyncBlock.none && status != null) {
+      status = status.withShared(rejected: ref.watch(sharedRejectedCountProvider).asData?.value ?? 0, conflicts: ref.watch(sharedConflictCountProvider).asData?.value ?? 0);
+    }
+    return syncPill(context.l10n, block: block, status: status, offline: offline);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -211,7 +222,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                         delegate: SliverChildListDelegate([
                           LargeTitle(context.l10n.notesTitle),
                           // Chỉ khi đã có ghi chú: đang tải hoặc tải lỗi thì chưa biết gì để khẳng định đã đồng bộ hay đếm số (#621).
-                          if (hasData) SyncRow(noteCount: loaded.length, offline: offline),
+                          if (hasData) SyncRow(noteCount: loaded.length, pill: _syncPill(offline), onPillTap: () => context.push('/notes/sync')),
                           if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
                           if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                         ]),

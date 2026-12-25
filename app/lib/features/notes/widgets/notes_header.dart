@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/sync_text.dart' show SyncPill, SyncPillTone;
 import '../../../core/widgets/unread_badge.dart';
 import '../../../data/models/folder.dart';
 import '../../../data/models/tag.dart';
@@ -158,9 +159,12 @@ class LargeTitle extends StatelessWidget {
 
 /// `.sync-row`: viên "Đã đồng bộ" + số ghi chú + nút chuyển danh sách/lưới (96dp, đẩy sang phải).
 class SyncRow extends StatelessWidget {
-  const SyncRow({super.key, required this.noteCount, this.offline = false});
+  const SyncRow({super.key, required this.noteCount, this.pill, this.onPillTap});
   final int noteCount;
-  final bool offline;
+
+  /// Trạng thái đồng bộ; null = chưa biết, không hiện viên.
+  final SyncPill? pill;
+  final VoidCallback? onPillTap;
 
   @override
   Widget build(BuildContext context) {
@@ -171,19 +175,7 @@ class SyncRow extends StatelessWidget {
         children: [
           Expanded(
             child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
-          Container(
-            height: AppTokens.s8,
-            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
-            decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
-                const SizedBox(width: AppTokens.s1h),
-                Text(offline ? context.l10n.notesOffline : context.l10n.notesSynced, style: TextStyle(color: offline ? t.warn : t.success, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, height: _lh)),
-              ],
-            ),
-          ),
+          if (pill != null) _SyncPill(pill!, onTap: onPillTap),
           Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
             ]),
           ),
@@ -201,6 +193,47 @@ class SyncRow extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Viên trạng thái, chạm để mở trung tâm đồng bộ (vùng chạm 44, hình viên giữ cao 32).
+class _SyncPill extends StatelessWidget {
+  const _SyncPill(this.pill, {this.onTap});
+  final SyncPill pill;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final (fg, bg) = switch (pill.tone) {
+      SyncPillTone.ok => (t.success, t.successSoft),
+      SyncPillTone.warn => (t.warn, t.warnSoft),
+      SyncPillTone.danger => (t.danger, t.dangerSoft),
+      SyncPillTone.busy => (t.info, t.infoSoft),
+    };
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const Key('notes-sync-pill'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+          child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+            Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.s8),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
+              decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: fg, shape: BoxShape.circle)),
+                const SizedBox(width: AppTokens.s1h),
+                Flexible(child: Text(pill.text, style: TextStyle(color: fg, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, height: _lh))),
+              ]),
+            ),
+          ]),
+        ),
       ),
     );
   }

@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/providers/folders_providers.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
 import 'package:flutter/material.dart';
@@ -36,6 +37,7 @@ Future<void> pump(
   WorkspaceRole role = WorkspaceRole.owner,
   bool dark = false,
   double scale = 1,
+  SyncBlock? block,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -44,6 +46,7 @@ Future<void> pump(
     overrides: [
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
+      if (block != null) syncBlockProvider.overrideWithValue(block),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -144,7 +147,7 @@ void main() {
   });
 
   testWidgets('ngoại tuyến: banner, nút Chi tiết và nhãn trên dòng đồng bộ', (tester) async {
-    await pump(tester, offline: true);
+    await pump(tester, offline: true, block: SyncBlock.none);
     expect(find.text('Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng'), findsOneWidget);
     expect(find.text('Ngoại tuyến'), findsOneWidget);
     expect(find.text('Đã đồng bộ'), findsNothing);
