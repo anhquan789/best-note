@@ -21,6 +21,7 @@ import 'l10n/app_localizations.dart';
 import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/errors/redact_route.dart';
+import 'data/auth/google_config.dart';
 import 'data/auth/google_provider_sign_in.dart';
 import 'data/auth/plugin_google_sign_in_client.dart';
 import 'data/auth/provider_sign_in.dart' show ProviderSignIn, ProviderUnavailableReason, UnavailableProviderSignIn;
@@ -129,8 +130,8 @@ class BestNoteApp extends ConsumerWidget {
 }
 
 
-/// Client OAuth loại Web (Android dùng để lấy idToken). Giá trị công khai, truyền lúc build: `--dart-define=GOOGLE_SERVER_CLIENT_ID=...`.
-const _googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+/// Ghi đè Web client ID lúc build (tùy chọn): `--dart-define=GOOGLE_SERVER_CLIENT_ID=...`. Mặc định theo flavor ở `google_config.dart`.
+const _googleServerClientIdOverride = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 
 /// Cổng nhà cung cấp thật. Google: cấu hình theo flavor (iosClientId từ firebase_options); Apple: chưa có (lát 3), nút nêu lý do.
 Map<AuthProviderKind, ProviderSignIn> _providerSignIns(AppEnv env) {
@@ -146,7 +147,7 @@ Map<AuthProviderKind, ProviderSignIn> _providerSignIns(AppEnv env) {
       client: PluginGoogleSignInClient(),
       target: target,
       iosClientId: firebaseOptionsFor(env.flavor)?.iosClientId,
-      serverClientId: _googleServerClientId,
+      serverClientId: googleServerClientIdFor(env.flavor, override: _googleServerClientIdOverride),
     ),
     AuthProviderKind.apple: const UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.notBuilt),
   };
