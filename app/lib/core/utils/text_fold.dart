@@ -1,6 +1,8 @@
 // Chuẩn hóa văn bản để so khớp: bỏ dấu tiếng Việt (kể cả dấu rời dạng NFD), đ→d, hạ chữ, toàn chiều → bán chiều.
 // Dùng chung cho tìm kiếm ghi chú, Cài đặt, Thành viên (giống `fold` của prototype).
 
+import 'dart:typed_data';
+
 /// Văn bản đã chuẩn hóa kèm ánh xạ về ranh giới ký tự trong văn bản gốc (đơn vị UTF-16 của String)
 /// để tô sáng đúng chỗ và không bao giờ cắt giữa cặp thay thế (emoji, chữ Hán hiếm như 𠮷).
 class Folded {
@@ -63,11 +65,30 @@ Folded foldText(String s) {
   return Folded(out.toString(), starts, ends);
 }
 
+/// Đơn vị UTF-16 → đơn vị đã chuẩn hóa; 0 = chưa tính, hoặc kết quả không phải đúng một đơn vị (đi đường chậm).
+final _unitCache = Uint16List(0x10000);
+
 /// Như [foldText] nhưng chỉ lấy chữ (không bảng vị trí): dùng để lọc nhanh trên văn bản dài, cần tô sáng mới gọi [foldText].
 String foldPlain(String s) {
-  final out = StringBuffer();
-  for (final rune in s.runes) {
-    out.write(_foldRune(rune));
+  var out = Uint16List(s.length);
+  var n = 0;
+  for (var i = 0; i < s.length; i++) {
+    final u = s.codeUnitAt(i);
+    final hit = _unitCache[u];
+    if (hit != 0 && n < out.length) {
+      out[n++] = hit;
+      continue;
+    }
+    var rune = u;
+    if (u & 0xFC00 == 0xD800 && i + 1 < s.length && s.codeUnitAt(i + 1) & 0xFC00 == 0xDC00) {
+      rune = 0x10000 + ((u & 0x3FF) << 10) + (s.codeUnitAt(++i) & 0x3FF);
+    }
+    final c = _foldRune(rune);
+    if (rune <= 0xFFFF && c.length == 1) _unitCache[u] = c.codeUnitAt(0);
+    if (n + c.length > out.length) out = Uint16List(out.length * 2 + c.length)..setRange(0, n, out);
+    for (var j = 0; j < c.length; j++) {
+      out[n++] = c.codeUnitAt(j);
+    }
   }
-  return out.toString();
+  return String.fromCharCodes(out, 0, n);
 }
