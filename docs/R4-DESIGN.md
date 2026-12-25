@@ -36,7 +36,7 @@ workspaces/{wid}/notes/{nid}
     format: 'blocksV1' | 'yjsV1'
     blocks[]                          với yjsV1 là BẢN CHIẾU để liệt kê, tìm, xuất, app cũ đọc
   state/base                          {data: bytes, v: int, updatedAt}       chỉ Functions ghi
-  updates/{clientId_seq}              {u: bytes, by: uid, at: serverTimestamp}  chỉ tạo, không sửa
+  updates/{uid_clientId_seq}              {u: bytes, by: uid, at: serverTimestamp}  chỉ tạo, không sửa
   presence/{uid_clientId}             {s: 'viewing'|'typing', blockId?, at}
   comments/{commentId}                {threadId, blockId, quote, by, body, at, editedAt?, deleted?, resolvedBy?, resolvedAt?}
   snapshots/{sid}                     {blocks[], title, by, at, name?, kind: 'auto'|'named'|'preUpgrade'}
@@ -47,7 +47,7 @@ Một mảng khối; mỗi khối là map `{id, kind, done, highlight, headerRow
 
 ### 3.3 Ghi và đọc
 - **Ghi:** thay đổi cục bộ được gom rồi gộp thành **một** bản cập nhật: khi ngừng gõ ngắn hoặc tối đa `T` giây khi gõ liên tục (mặc định đề xuất `T = 2`; mục 12 cho thấy `T` quyết định phần lớn chi phí). Không ghi từng phím.
-- **Id `clientId_seq`:** gửi lại cùng bản không tạo bản thứ hai. Vì Rules cấm sửa, lần gửi lại sẽ bị từ chối; client đọc lại tài liệu đó, thấy đã có thì coi là thành công.
+- **Id `uid_clientId_seq`:** gửi lại cùng bản không tạo bản thứ hai. Vì Rules cấm sửa, lần gửi lại sẽ bị từ chối; client đọc lại tài liệu đó và chỉ coi là thành công khi `u` **trùng từng byte** với bản mình gửi. Khác nội dung (trùng `clientId`, ví dụ khôi phục máy từ bản sao lưu) thì gửi lại với `clientId` mới, không bỏ bản chờ. Id gắn `uid` để người khác không chiếm trước id làm mất chữ của mình.
 - **Đọc khi mở ghi chú:** nghe `updates/` và `state/base`. Áp một bản hai lần là vô hại (CRDT). Nghe cả hai để không hụt chữ khi đang tải mà Function vừa nén.
 - **Đóng ghi chú:** gỡ listener. Danh sách ghi chú vẫn dùng đường kéo theo phút như hiện nay.
 - **Giới hạn:** một bản cập nhật ≤ 200 KB (Rules kiểm; lớn hơn thì tách); `state/base` phải dưới 1 MiB (giới hạn tài liệu Firestore), app chặn ở ~700 KB và báo người dùng. Cỡ thực của trạng thái sau nhiều lần sửa: **chờ Q196**.
@@ -63,13 +63,13 @@ Người đang sửa ghi lại `blocks[]` giãn cách (đề xuất 30 giây và
 | Lịch quét định kỳ | Đơn giản | Đọc cả khi không cần; trễ |
 | **Callable do client gọi khi thấy ≥ 100 bản hoặc ≥ 256 KB, cộng một lịch hằng ngày dọn sót** (đề xuất) | Chỉ chạy khi cần | Client độc hại gọi dồn: Function kiểm vai, kiểm ngưỡng thật, từ chối sớm |
 
-Trong **một giao dịch**: đọc `state/base` và tối đa 400 bản cập nhật, gộp bằng thư viện Node (`yjs`), ghi `state/base` (`v+1`), xóa **đúng những bản đã gộp**. Còn thừa thì lượt sau làm tiếp. Bản không giải mã được: chuyển sang `quarantine/` (chỉ Functions), ghi cảnh báo, không làm hỏng trạng thái. Đúng đắn không phụ thuộc thứ tự vì CRDT giao hoán và lũy đẳng; test phải chạy hai lượt nén đồng thời và client ghi xen giữa. Tương thích giữa thư viện ở app và `yjs` ở Function: **chờ Q196** (phương án 3 thì không cần thư viện này).
+Trong **một giao dịch**: đọc `state/base` và tối đa 400 bản cập nhật **hoặc 4 MB, tùy cái nào tới trước** (giữ giao dịch và bộ nhớ Function trong giới hạn), gộp bằng thư viện Node (`yjs`), ghi `state/base` (`v+1`), xóa **đúng những bản đã gộp**. Còn thừa thì lượt sau làm tiếp. Bản không giải mã được: chuyển sang `quarantine/` (chỉ Functions), ghi cảnh báo, không làm hỏng trạng thái. Đúng đắn không phụ thuộc thứ tự vì CRDT giao hoán và lũy đẳng; test phải chạy hai lượt nén đồng thời và client ghi xen giữa. Tương thích giữa thư viện ở app và `yjs` ở Function: **chờ Q196** (phương án 3 thì không cần thư viện này).
 
 ## 5. Quyền theo vai trong Rules
 
 | Dữ liệu | Đọc | Ghi |
 |---|---|---|
-| `updates/{id}` | thành viên | tạo: owner/admin/editor (`canWrite`), đúng khóa `{u, by, at}`, `by == uid`, `at == request.time`, `u` là bytes ≤ 200 KB, id bắt đầu bằng `clientId` hợp lệ; sửa: không; xóa: Functions |
+| `updates/{id}` | thành viên | tạo: owner/admin/editor (`canWrite`), đúng khóa `{u, by, at}`, `by == uid`, `at == request.time`, `u` là bytes ≤ 200 KB, id bắt đầu bằng `uid_` của chính người gửi; sửa: không; xóa: Functions |
 | `state/base`, `quarantine` | `state`: thành viên; `quarantine`: không | chỉ Functions |
 | `presence/{id}` | thành viên | tạo/sửa/xóa **của mình** (id bắt đầu bằng `uid_`), kể cả viewer (hiện "đang xem") |
 | `comments/{id}` | thành viên | tạo: `canComment` và `by == uid`; sửa `body/deleted`: chỉ tác giả; sửa `resolvedBy/At`: mọi `canComment`; xóa cứng: không |
