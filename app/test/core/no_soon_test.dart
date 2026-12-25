@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/share_note_sheet.dart';
 import 'package:best_note/core/widgets/workspace_switcher_sheet.dart';
@@ -31,7 +32,12 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => r;
 }
 
-const _phrases = {'vi': ['bước sau', 'các bước sau'], 'en': ['later step', 'next step', 'step by step'], 'ja': ['後のステップ', '次のステップ', '順次']};
+class _SignedIn extends SessionNotifier {
+  @override
+  SessionState build() => const SessionState(signedIn: true, consented: true, workspaceChosen: true);
+}
+
+const _phrases = {'vi': ['bước sau', 'các bước sau'], 'en': ['later step', 'step by step'], 'ja': ['ステップで追加', 'ステップで行', '順次']};
 
 /// Khóa được phép giữ cụm trên, kèm lý do.
 const _allowed = {
@@ -108,7 +114,7 @@ void main() {
     await _settle(tester);
     expect(find.text('MÀN /settings/help'), findsOneWidget);
     await _close(tester);
-    await _open(tester, const SettingsPage(), role: WorkspaceRole.admin);
+    await _open(tester, const SettingsPage(), role: WorkspaceRole.admin, overrides: [sessionProvider.overrideWith(_SignedIn.new)]);
     await tester.enterText(find.byType(TextField), 'quan tri khong gian');
     await _settle(tester);
     await tester.tap(find.text(vi.settingsItemTitle(settingsGroups.expand((g) => g.items).firstWhere((i) => i.id == 'ws-admin'))).last);
