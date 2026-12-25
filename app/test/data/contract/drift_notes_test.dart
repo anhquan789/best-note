@@ -13,7 +13,7 @@ void main() {
   late DriftNotesRepository repo;
   setUp(() async {
     db = memoryDb();
-    repo = DriftNotesRepository(db, now: () => now, timeZone: () => 'Asia/Ho_Chi_Minh');
+    repo = DriftNotesRepository(db);
     await db.members.upsert(const Member(id: 'u1', name: 'Quân Phạm', initial: 'Q', colorIndex: 2, role: WorkspaceRole.owner));
   });
 

@@ -50,7 +50,7 @@ void main() {
   test('xem trước ở danh sách ghi chú gồm cả chữ trong bảng', () async {
     final db = memoryDb();
     await db.notes.insert(note('n1', blocks: const [DocBlock(id: 'c', kind: DocBlockKind.table, cells: [['Giá'], ['45.000']])]));
-    final repo = DriftNotesRepository(db, now: () => DateTime.utc(2026, 12, 4), timeZone: () => 'Asia/Ho_Chi_Minh');
+    final repo = DriftNotesRepository(db);
     final snap = await repo.loadNotes();
     expect(snap.notes.single.preview, contains('45.000'));
   });

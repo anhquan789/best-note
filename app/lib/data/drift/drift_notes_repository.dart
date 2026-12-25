@@ -4,12 +4,10 @@ import '../models/member.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
 
-/// Danh sách ghi chú đọc từ Drift. Giờ qua [now], múi giờ người xem qua [timeZone].
+/// Danh sách ghi chú đọc từ Drift. Nhãn giờ tính lúc vẽ (`NoteItem.timeAt`).
 class DriftNotesRepository implements NotesRepository {
-  DriftNotesRepository(this.db, {required this.now, required this.timeZone});
+  DriftNotesRepository(this.db);
   final AppDatabase db;
-  final DateTime Function() now;
-  final String Function() timeZone;
 
   static const _previewMax = 140;
 

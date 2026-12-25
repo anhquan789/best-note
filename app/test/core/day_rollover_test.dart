@@ -1,4 +1,5 @@
 import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/state/today.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/day_watcher.dart';
 import 'package:best_note/bootstrap.dart';
@@ -6,6 +7,7 @@ import 'package:best_note/data/comments/comments.dart';
 import 'package:best_note/data/drift/drift_notes_repository.dart';
 import 'package:best_note/data/fake/fake_comments_repository.dart';
 import 'package:best_note/data/providers/comments_providers.dart';
+import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/features/calendar/meeting_tasks_page.dart';
 import 'package:best_note/features/comments/comments_list_page.dart';
@@ -60,7 +62,7 @@ void main() {
       await db.notes.insert(note('n1', updatedAt: DateTime.utc(2026, 12, 5, 1)));
       await _screen(tester, const NotesPage(), [
         clockProvider.overrideWithValue(() => clock),
-        notesRepositoryProvider.overrideWithValue(DriftNotesRepository(db, now: () => clock, timeZone: () => 'Asia/Ho_Chi_Minh')),
+        notesRepositoryProvider.overrideWithValue(DriftNotesRepository(db)),
       ]);
       expect(find.text('08:00'), findsOneWidget);
       clock = _after;
@@ -109,19 +111,32 @@ void main() {
     var clock = _sameDay;
     final db = memoryDb();
     await db.notes.insert(note('n1', updatedAt: DateTime.utc(2026, 12, 5, 1)));
-    var loads = 0;
-    await _screen(tester, const NotesPage(), [
-      clockProvider.overrideWithValue(() => clock),
-      notesRepositoryProvider.overrideWithValue(DriftNotesRepository(db, now: () {
-        loads++;
-        return clock;
-      }, timeZone: () => 'Asia/Ho_Chi_Minh')),
-    ]);
-    final first = loads;
+    final repo = _CountingNotes(db);
+    await _screen(tester, const NotesPage(), [clockProvider.overrideWithValue(() => clock), notesRepositoryProvider.overrideWithValue(repo)]);
+    final container = ProviderScope.containerOf(tester.element(find.byType(NotesPage)));
+    var changes = 0;
+    container.listen(dayProvider, (_, _) => changes++);
+    final first = repo.loads;
+    expect(first, greaterThan(0));
     clock = _sameDay.add(const Duration(minutes: 1));
     await _fire(tester, _Trigger.tick);
-    expect(loads, first, reason: 'đổi nhãn không được tải lại danh sách');
+    expect(changes, 0, reason: 'cùng ngày thì không báo đổi');
     expect(find.text('08:00'), findsOneWidget);
+    clock = _after;
+    await _fire(tester, _Trigger.tick);
+    expect(changes, 1);
+    expect(find.text('Hôm qua'), findsOneWidget);
+    expect(repo.loads, first, reason: 'đổi nhãn không được tải lại danh sách');
     await unmountMeeting(tester);
   });
+}
+
+class _CountingNotes extends DriftNotesRepository {
+  _CountingNotes(super.db);
+  var loads = 0;
+  @override
+  Future<NotesSnapshot> loadNotes() {
+    loads++;
+    return super.loadNotes();
+  }
 }

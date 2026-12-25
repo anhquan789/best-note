@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -111,7 +112,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
         ),
         if (pending.isNotEmpty && !alone) ...[
           SectionHeader(context.l10n.membersPagePending),
-          PendingList(items: pending, now: ref.watch(clockProvider)().toUtc()),
+          PendingList(items: pending, now: watchToday(ref).toUtc()),
         ],
         SectionHeader(context.l10n.membersPageCount(shown.length)),
         if (shown.isNotEmpty)
