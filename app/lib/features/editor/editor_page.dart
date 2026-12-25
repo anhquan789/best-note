@@ -67,6 +67,7 @@ import '../../core/widgets/assign_task_sheet.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../core/state/haptics.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sync_text.dart';
 
 /// Điểm vào từ router: làm sạch tham số URL (không đáng tin) rồi mở [EditorPage].
 /// `start` ngoài {blank, checklist, template} thành `blank`; `folder` không tồn tại thì bỏ qua.
@@ -585,7 +586,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           bottom: false,
           child: Column(children: [
             _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
-            if (offline) _Banner(icon: 'cloud_off', text: context.l10n.edPageOfflineBanner, warn: true),
+            if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.edPageOfflineBanner), warn: true),
             if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
               child: CallbackShortcuts(

@@ -7,6 +7,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_note_documents_repository.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/features/editor/editor_page.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -46,6 +47,7 @@ Future<(ProviderContainer, FakeNoteDocumentsRepository)> pump(
     eventNoteLinkStateProvider.overrideWith((ref, id) => EventNoteLinkState.none),
     noteDocumentsRepositoryProvider.overrideWithValue(repo),
     offlineProvider.overrideWith(() => _Offline(offline)),
+    syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
     currentRoleProvider.overrideWith(() => _Role(role)),
   ]);
   addTearDown(c.dispose);

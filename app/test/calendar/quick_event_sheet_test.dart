@@ -4,6 +4,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/features/calendar/quick_event_sheet.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,6 +38,7 @@ Future<ProviderContainer> open(WidgetTester tester, {WorkspaceRole role = Worksp
       calendarRepositoryProvider.overrideWithValue(repo ?? FakeCalendarRepository()),
       clockProvider.overrideWithValue(() => _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       currentRoleProvider.overrideWith(() => _Role(role)),
     ],
     child: MaterialApp(

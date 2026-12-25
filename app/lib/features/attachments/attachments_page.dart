@@ -18,6 +18,8 @@ import '../../data/repositories/attachments_repository.dart';
 import '../../data/repositories/file_picker_service.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/collab_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-ATTACH (Gói WP-02, lát 1) — Tệp đính kèm của một ghi chú: lưu cục bộ, chờ tải lên khi có mạng (chưa nối Storage).
 /// Kiểm cỡ/loại/tên khi thêm; tệp thất bại giữ lại để thử lại. Thêm/gỡ/thử lại từ editor; mọi vai trò xem được danh sách.
@@ -137,7 +139,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.attachmentOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.attachmentOffline), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [

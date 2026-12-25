@@ -43,7 +43,7 @@ class CalendarOfflinePage extends ConsumerWidget {
     if (syncing) {
       (pill, hint, icon, fg, bg) = (context.l10n.calOfflineSyncing, context.l10n.calOfflineSyncingHint, 'refresh', t.info, t.infoSoft);
     } else if (offline) {
-      (pill, hint, icon, fg, bg) = (context.l10n.calOfflineOfflinePill(waiting), context.l10n.calOfflineOfflineHint, 'cloud_off', t.warn, t.warnSoft);
+      (pill, hint, icon, fg, bg) = (context.l10n.calOfflineOfflinePill(waiting), offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.calOfflineOfflineHint), 'cloud_off', t.warn, t.warnSoft);
     } else if (waiting > 0) {
       (pill, hint, icon, fg, bg) = (context.l10n.calOfflinePendingPill(waiting), context.l10n.calOfflineSyncingHint, 'cloud_sync', t.warn, t.warnSoft);
     } else if (truth != null && truth.tone != SyncPillTone.ok) {

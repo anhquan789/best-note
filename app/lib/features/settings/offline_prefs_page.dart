@@ -14,6 +14,8 @@ import '../../data/settings/setting_scopes.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-SET-OFFLINE (Gói WP-15) — "Dùng khi không có mạng": chọn không gian giữ sẵn trên máy và số tháng lịch. Cài đặt của MÁY này.
 /// Ngoại tuyến vẫn chọn được; việc tải xuống chờ có mạng. TODO(M1): tải thật theo lựa chọn này.
@@ -36,7 +38,7 @@ class OfflinePrefsPage extends ConsumerWidget {
         title: context.l10n.settingsMoreOfflineTitle,
         children: [
           Text(
-            context.l10n.settingsMoreOfflineLead,
+            offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsMoreOfflineLead, otherwise: context.l10n.settingsMoreOfflineLeadLocal),
             style: ts(t.ink2, AppTokens.tBody, h: 1.5),
           ),
           if (offline)

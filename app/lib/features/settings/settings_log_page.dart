@@ -15,6 +15,8 @@ import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 String _fmtTime(String lang, DateTime t) {
   final l = t.toLocal();
@@ -82,7 +84,7 @@ class _SettingsLogPageState extends ConsumerState<SettingsLogPage> {
       body: SettingsSubpage(
         title: context.l10n.settingsM2LogTitle,
         children: [
-          if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('log-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsM2LogOffline)),
+          if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('log-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsM2LogOffline))),
           if (_undo != null)
             Padding(
               padding: const EdgeInsets.only(bottom: AppTokens.s3),

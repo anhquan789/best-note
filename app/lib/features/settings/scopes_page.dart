@@ -13,6 +13,8 @@ import 'subpage_scaffold.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-SET-SCOPES (Gói WP-15) — mỗi cài đặt chỉ có hiệu lực ở một phạm vi: Tài khoản, Máy này, Không gian đang mở.
 /// Cho thấy giá trị hiện tại, cái gì đã khác mặc định và đặt lại phạm vi Máy này. Cài đặt không gian không rò sang không gian khác.
@@ -141,7 +143,7 @@ class ScopesPage extends ConsumerWidget {
                 child: NoteBox(
                   tone: NoteTone.warn,
                   icon: 'cloud_off',
-                  text: context.l10n.settingsMoreScopesOffline,
+                  text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsMoreScopesOffline),
                 ),
               ),
             ),

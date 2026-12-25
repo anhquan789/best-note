@@ -3,6 +3,7 @@ import 'dart:ui' show Locale;
 
 import '../../l10n/app_localizations.dart';
 import '../errors/err_code.dart';
+import 'silent_reload.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -48,12 +49,31 @@ String? validateTaskTitle(String raw) {
 /// Việc có hạn, NGUỒN DUY NHẤT cho lịch ngày. Cùng quy ước CalendarNotifier: cập nhật lạc quan, hoàn lại khi lỗi nhưng CHỈ khi bản hiện tại
 /// vẫn là bản lạc quan mình đặt, kiểm quyền (editor+) và tên trong notifier, id UUID máy khách, revision để phát hiện xung đột.
 class TasksNotifier extends AsyncNotifier<TasksData> {
-  @override
-  Future<TasksData> build() {
-    final n = ref.watch(clockProvider)();
+  late SilentReload<TasksData> _reload;
+
+  Future<TasksData> _load({required bool watch}) {
+    final n = (watch ? ref.watch(clockProvider) : ref.read(clockProvider))();
     final today = DateTime(n.year, n.month, n.day);
     // Cùng khoảng với lịch: 2 tháng trước tới hết tháng thứ 2 sau.
-    return ref.watch(tasksRepositoryProvider).load(today: today, from: DateTime(today.year, today.month - 2, 1), to: DateTime(today.year, today.month + 3, 0));
+    final repo = watch ? ref.watch(tasksRepositoryProvider) : ref.read(tasksRepositoryProvider);
+    return repo.load(today: today, from: DateTime(today.year, today.month - 2, 1), to: DateTime(today.year, today.month + 3, 0));
+  }
+
+  @override
+  Future<TasksData> build() {
+    // Việc kéo về từ máy khác (hoặc ghi từ màn khác) tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
+    _reload = SilentReload(
+      load: () async {
+        await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
+        return _load(watch: false);
+      },
+      apply: (d) {
+        if (state.hasValue) state = AsyncData(d);
+      },
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    return _load(watch: true);
   }
 
   TasksData? get _data => state.asData?.value;
@@ -79,6 +99,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
         ? DayTask.dated(id: taskId, title: title.trim(), dueDate: day)
         : DayTask.timed(id: taskId, title: title.trim(), dueUtc: utcFromWall(DateTime(day.year, day.month, day.day, timeMinutes ~/ 60, timeMinutes % 60), tz), tz: tz);
     _set([for (final t in _items) if (t.id != draft.id) t, draft]);
+    _reload.begin();
     try {
       final saved = await _repo.create(draft);
       _swap(draft, saved);
@@ -89,6 +110,8 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     } catch (_) {
       _swap(draft, null);
       throw TaskException(ErrCode.taskSaveFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
@@ -152,6 +175,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
 
   Future<DayTask> _createDraft(DayTask draft) async {
     _set([for (final t in _items) if (t.id != draft.id) t, draft]);
+    _reload.begin();
     try {
       final saved = await _repo.create(draft);
       _swap(draft, saved);
@@ -162,6 +186,8 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     } catch (_) {
       _swap(draft, null);
       throw TaskException(ErrCode.taskSaveFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
@@ -180,6 +206,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     final next = change(before);
     _set([for (final t in _items) t.id == id ? next : t]);
     final saving = ref.read(taskSavingProvider.notifier)..begin(id);
+    _reload.begin();
     try {
       final saved = await _repo.update(next);
       _swap(next, saved);
@@ -193,6 +220,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
       throw TaskException(ErrCode.taskSaveFailed.msg);
     } finally {
       saving.end(id);
+      _reload.end();
     }
   }
 

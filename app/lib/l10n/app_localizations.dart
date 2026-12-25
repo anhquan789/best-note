@@ -22483,6 +22483,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục.'**
   String get authDelOwnerLoadFail;
+
+  /// No description provided for @offlineLocalOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến — thay đổi lưu trên máy này'**
+  String get offlineLocalOnly;
+
+  /// No description provided for @savedLocalOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu trên máy này.'**
+  String get savedLocalOnly;
+
+  /// No description provided for @settingsMoreOfflineLeadLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.'**
+  String get settingsMoreOfflineLeadLocal;
+
+  /// No description provided for @connectivityResultNowLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm được ngay. Thay đổi lưu trên máy này.'**
+  String get connectivityResultNowLocal;
+
+  /// No description provided for @settingsSyncRuleNoneLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại trên máy này.'**
+  String get settingsSyncRuleNoneLocal;
 }
 
 class _AppLocalizationsDelegate
