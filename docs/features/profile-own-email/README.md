@@ -16,6 +16,4 @@ Người có vai Người xem, Người bình luận hoặc Người chỉnh s�
 
 ## Kiểm thử
 - `app/test/profile/profile_own_email_test.dart`: cả năm vai thấy email của mình và không thấy email năm thành viên khác; dòng nguồn Google/Apple/mật khẩu.
-
-## Ghi chú / việc còn lại
-- 4 ảnh golden `app/test/golden/profile_*` **chưa sinh lại, vẫn trong `golden_legacy.json`**: workflow `golden-regen` chưa có trên nhánh mặc định (`main`) nên `gh workflow run` trả 404; cần chạy khi workflow có trên nhánh mặc định hoặc do chủ dự án chạy từ giao diện GitHub, rồi chép ảnh và xóa 4 khóa `golden/profile_*` khỏi `golden_legacy.json`.
+- Golden `app/test/golden/profile_*`: sinh lại với tài khoản đang đăng nhập, đã ra khỏi `golden_legacy.json`.
