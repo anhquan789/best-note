@@ -296,7 +296,7 @@ void main() {
       await source.notes.insert(rec('s2'));
     }
 
-    final store = InMemoryDocStore();
+    late InMemoryDocStore store; // mỗi ca một máy chủ riêng
     late AppDatabase other; // máy thứ hai cùng tài khoản
     Future<void> sync() async {
       final gw = FirestoreRemoteGateway(store: store, uid: 'u1');
@@ -308,6 +308,7 @@ void main() {
     }
 
     setUp(() {
+      store = InMemoryDocStore();
       other = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
       addTearDown(other.close);
     });
@@ -330,7 +331,8 @@ void main() {
       await sync();
       for (final db in [target, other]) {
         final n = (await db.notes.byId('s1'))!;
-        expect((n.doc.revision, n.tagIds, n.colorIndex, n.icon), (1, ['t1'], 3, 'star'));
+        expect((n.doc.revision, n.colorIndex, n.icon), (1, 3, 'star'));
+        expect(n.tagIds, ['t1']);
       }
       final r = await m.undo();
       expect(r.keptEdited, 0);
