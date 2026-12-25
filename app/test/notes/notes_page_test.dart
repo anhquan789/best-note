@@ -87,6 +87,17 @@ void main() {
     });
   }
 
+  for (final scenario in ['loading', 'error']) {
+    for (final offline in [false, true]) {
+      testWidgets('$scenario ${offline ? 'ngoại tuyến' : 'có mạng'}: không khẳng định đã đồng bộ, không đếm 0 ghi chú (#621)', (tester) async {
+        await pump(tester, scenario: scenario, offline: offline);
+        expect(find.byType(SyncRow), findsNothing);
+        expect(find.text(vi.notesSynced), findsNothing);
+        expect(find.text(vi.notesCount(0)), findsNothing);
+      });
+    }
+  }
+
   testWidgets('tải xong: hiện ghi chú đã ghim và nút tạo cho người chỉnh sửa', (tester) async {
     await pump(tester);
     expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
