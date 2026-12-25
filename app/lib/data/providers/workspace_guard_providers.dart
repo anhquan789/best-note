@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../local/local_workspace_store.dart';
 import '../workspace/workspace_policy.dart';
+import 'sync_providers.dart' show syncCoordinatorProvider;
 import 'workspace_admin_providers.dart';
 
 /// Thông báo "bạn không còn ở không gian vừa mở" chờ hiện một lần: null = không có; rỗng = không rõ tên; còn lại = tên không gian.
@@ -16,29 +19,50 @@ class WorkspaceNoticeNotifier extends Notifier<String?> {
 
 final workspaceNoticeProvider = NotifierProvider<WorkspaceNoticeNotifier, String?>(WorkspaceNoticeNotifier.new);
 
-bool _isPersonalId(String id) => id == localWorkspaceId || id.startsWith('p_');
+/// Các không gian đã MẤT quyền (máy chủ xác nhận, hoặc đã bị gỡ rõ ràng): trình soạn đang mở ở đó không được ghi nữa (chữ vẫn còn trên màn hình).
+class LostWorkspaceIdsNotifier extends Notifier<Set<String>> {
+  @override
+  Set<String> build() => const {};
+  void add(String id) => state = {...state, id};
+}
+
+final lostWorkspaceIdsProvider = NotifierProvider<LostWorkspaceIdsNotifier, Set<String>>(LostWorkspaceIdsNotifier.new);
+
+/// Không gian đang mở vắng khỏi danh sách: danh sách có thể thiếu vì mạng chập chờn, nên KHÔNG kết luận bị đuổi; chỉ xin một lượt đồng bộ,
+/// hub (đã được máy chủ xác nhận `members/{uid}`) mới xóa dữ liệu và báo qua [workspaceLostHandlerProvider]. Thay được trong test.
+final workspaceAbsentCheckProvider = Provider<Future<void> Function()>((ref) => () => ref.read(syncCoordinatorProvider).syncNow());
+
+bool _isPersonalId(String id) => id.isEmpty || id == localWorkspaceId || id.startsWith('p_');
 
 /// Về không gian cá nhân (vai chủ sở hữu: dữ liệu cá nhân không bị khóa theo vai ở nơi vừa mất) và báo người dùng một lần.
-void _fallBackToPersonal(Ref ref, String name) {
+void _fallBackToPersonal(Ref ref, String lostId, String name) {
+  ref.read(lostWorkspaceIdsProvider.notifier).add(lostId);
   ref.read(currentWorkspaceIdProvider.notifier).set(localWorkspaceId);
   ref.read(currentRoleProvider.notifier).set(WorkspaceRole.owner);
   ref.read(workspaceNoticeProvider.notifier).set(name);
 }
 
-/// Hub đã xóa dữ liệu máy của các không gian [lost] (bị đuổi/không gian bị xóa, đã được máy chủ xác nhận): đang mở một trong số đó thì về cá nhân có thông báo.
+/// Hub đã xóa dữ liệu máy của các không gian [lost] (bị đuổi/không gian bị xóa, đã được máy chủ xác nhận): đang mở một trong số đó thì về cá nhân có thông báo;
+/// luôn làm mới danh sách để bảng chuyển không còn nơi vừa mất.
 final workspaceLostHandlerProvider = Provider<Future<void> Function(Set<String>)>((ref) {
   return (lost) async {
+    for (final id in lost) {
+      ref.read(lostWorkspaceIdsProvider.notifier).add(id);
+    }
     final id = ref.read(currentWorkspaceIdProvider);
-    if (_isPersonalId(id) || !lost.contains(id)) return;
-    List<WorkspaceSummary> all = const [];
-    try {
-      all = await ref.read(workspacesProvider.future);
-    } catch (_) {}
-    _fallBackToPersonal(ref, all.where((w) => w.id == id).firstOrNull?.name ?? '');
+    if (!_isPersonalId(id) && lost.contains(id)) {
+      List<WorkspaceSummary> all = const [];
+      try {
+        all = await ref.read(workspacesProvider.future);
+      } catch (_) {}
+      // Trong lúc chờ, người dùng có thể đã chuyển nơi khác hoặc guard đã xử lý: chỉ báo khi vẫn đang ở nơi đã mất.
+      if (ref.mounted && ref.read(currentWorkspaceIdProvider) == id) _fallBackToPersonal(ref, id, all.where((w) => w.id == id).firstOrNull?.name ?? '');
+    }
+    if (ref.mounted) ref.invalidate(workspacesProvider);
   };
 });
 
-/// Danh sách không gian đổi: đang mở nơi đã bị gỡ hoặc không còn trong danh sách thì về cá nhân có thông báo. Chỉ xét khi danh sách đã tải xong.
+/// Danh sách không gian đổi: đang mở nơi đã bị gỡ rõ ràng thì về cá nhân có thông báo; vắng khỏi danh sách thì chỉ xin đồng bộ (xem [workspaceAbsentCheckProvider]).
 final workspaceGuardProvider = Provider<void>((ref) {
   ref.listen(workspacesProvider, (prev, next) {
     final all = next.asData?.value;
@@ -46,8 +70,11 @@ final workspaceGuardProvider = Provider<void>((ref) {
     final id = ref.read(currentWorkspaceIdProvider);
     if (_isPersonalId(id)) return;
     final cur = all.where((w) => w.id == id).firstOrNull;
-    if (cur != null && !cur.removed) return;
-    final known = prev?.asData?.value.where((w) => w.id == id).firstOrNull;
-    _fallBackToPersonal(ref, cur?.name ?? known?.name ?? '');
+    if (cur == null) {
+      unawaited(ref.read(workspaceAbsentCheckProvider)().catchError((Object _) {}));
+      return;
+    }
+    if (!cur.removed) return;
+    _fallBackToPersonal(ref, id, cur.name);
   });
 });
