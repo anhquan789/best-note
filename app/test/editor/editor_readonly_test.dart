@@ -88,7 +88,7 @@ void main() {
   testWidgets('người xem: chip "Chỉ xem" và biểu ngữ nói rõ không gõ được', (tester) async {
     await pump(tester);
     expect(find.text('Chỉ xem'), findsOneWidget);
-    expect(find.text('Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.'), findsOneWidget);
+    expect(find.text('Chỉ xem: bạn đọc được nhưng không sửa được ghi chú này.'), findsOneWidget);
     expect(find.text('Chỉ bình luận'), findsNothing);
     await unmount(tester);
   });

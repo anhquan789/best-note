@@ -9,9 +9,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// Q228 (#605): trang giới thiệu đầu chỉ nói điều app làm được hôm nay, chưa có đồng sửa thời gian thực hay hiện diện.
 void main() {
   const want = {
-    'vi': ('Cả team dùng chung ghi chú', 'Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ.'),
-    'en': ('The whole team shares notes', 'Everyone in the workspace sees the same copy, synced after each edit.'),
-    'ja': ('チームでノートを共有', 'ワークスペースの全員が同じノートを見られ、編集後に同期されます。'),
+    'vi': ('Cả team dùng chung ghi chú', 'Bật đồng bộ là mọi người trong không gian thấy cùng một bản.'),
+    'en': ('The whole team shares notes', 'Turn on sync and everyone in the workspace sees the same copy.'),
+    'ja': ('チームでノートを共有', '同期をオンにすると、ワークスペースの全員が同じ内容を見られます。'),
   };
   const banned = ['người đang xem', 'con trỏ', 'cùng viết', 'viewing', 'cursor', 'writes one note', '閲覧中', 'カーソル', '1つのノートを書く'];
 
@@ -30,6 +30,17 @@ void main() {
       }
     });
   }
+
+  test('không nơi nào hứa tự đồng bộ mà không nói cần bật, hay cập nhật thời gian thực', () {
+    const on = {'vi': 'bật đồng bộ', 'en': 'sync', 'ja': '同期'}, live = {'vi': 'thời gian thực', 'en': 'real time', 'ja': 'リアルタイム'};
+    for (final lang in on.keys) {
+      final arb = jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
+      for (final k in ['authIntroText1', 'authIntroText3']) {
+        expect((arb[k] as String).toLowerCase(), contains(on[lang]), reason: '$lang $k');
+      }
+      expect(arb['edEdBannerViewer'] as String, isNot(contains(live[lang]!)), reason: lang);
+    }
+  });
 
   test('màn chào cũng không hứa "cùng viết"', () {
     const lead = {'vi': 'cùng viết', 'en': 'write together', 'ja': '一緒に書き'};
