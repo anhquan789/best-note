@@ -55,7 +55,6 @@ class _StudioPageState extends ConsumerState<StudioPage> {
       body: SettingsSubpage(
         title: context.l10n.settingsM2StudioTitle,
         children: [
-          Text(context.l10n.settingsM2StudioProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           if (offline) Padding(padding: EdgeInsets.only(top: AppTokens.s3), child: NoteBox(key: Key('studio-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.settingsM2StudioOffline)),
           SmHead(context.l10n.settingsM2StudioPreview),
           Container(
