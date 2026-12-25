@@ -365,6 +365,9 @@ class ProfileTzNotifier extends Notifier<String?> {
   }
 }
 
+/// Mã cũ mà máy còn trả về → mã trong danh sách của app, để Hồ sơ và sự kiện hiện đúng tên.
+const _zoneAliases = {'Asia/Saigon': defaultViewerTz, 'Japan': 'Asia/Tokyo', 'ROK': 'Asia/Seoul', 'Singapore': 'Asia/Singapore', 'Etc/UTC': 'UTC', 'GMT': 'UTC', 'Etc/GMT': 'UTC'};
+
 /// Múi giờ của máy (mã IANA đã kiểm); null = chưa đọc được hoặc mã lạ. Đọc lại khi app quay lại từ nền (`DayWatcher`).
 class DeviceTzNotifier extends Notifier<String?> {
   @override
@@ -381,10 +384,13 @@ class DeviceTzNotifier extends Notifier<String?> {
       zone = null;
     }
     if (!ref.mounted) return;
-    state = zone != null && isKnownZone(zone) ? zone : null;
+    if (zone == null) return; // không đọc được: giữ múi giờ đang dùng (lần đầu là null → mặc định)
+    zone = _zoneAliases[zone] ?? zone;
+    state = isKnownZone(zone) ? zone : null;
   }
 
-  Future<void> refreshForBoot() => refresh();
+  /// Như [refresh] nhưng chờ nhiều nhất 500 ms để plugin treo không giữ app ở màn mở; đọc xong muộn thì vẫn cập nhật.
+  Future<void> refreshForBoot() => refresh().timeout(const Duration(milliseconds: 500), onTimeout: () {});
 }
 
 final deviceTzProvider = NotifierProvider<DeviceTzNotifier, String?>(DeviceTzNotifier.new);

@@ -89,7 +89,7 @@ Future<void> bootstrap(AppEnv env) async {
       bootRoleOverride(),
     ]);
     // Đọc múi giờ máy trước khung đầu tiên để giờ không nhảy sau khi mở.
-    await container.read(deviceTzProvider.notifier).refresh();
+    await container.read(deviceTzProvider.notifier).refreshForBoot();
     runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
   });
 }
