@@ -114,4 +114,17 @@ class AuthGatewayExceptionStub implements Exception {
   const AuthGatewayExceptionStub();
   @override
   String toString() => 'an@gmail.example';
+
+  test('đăng xuất gọi signOut của từng nhà cung cấp; lỗi ở đó không chặn đăng xuất', () async {
+    final gw = FakeFirebaseAuthGateway();
+    final g = FakeProviderSignIn.google(email: 'an@gmail.example');
+    final a = FakeProviderSignIn.apple(email: 'x@privaterelay.appleid.example');
+    final r = repo(gw, google: g, apple: a);
+    await r.signIn(AuthProviderKind.google);
+    g.signOutError = StateError('sdk');
+    await r.signOut();
+    expect(g.signOuts, 1);
+    expect(a.signOuts, 1);
+    expect(r.currentUser, isNull);
+  });
 }
