@@ -12109,4 +12109,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsMoreOfflineLeadLocal =>
       '電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。';
+
+  @override
+  String get connectivityResultNowLocal => 'すぐにできます。変更はこの端末に保存されます。';
+
+  @override
+  String get settingsSyncRuleNoneLocal => 'この端末に保持します。';
 }

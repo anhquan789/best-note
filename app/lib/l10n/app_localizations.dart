@@ -22501,6 +22501,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.'**
   String get settingsMoreOfflineLeadLocal;
+
+  /// No description provided for @connectivityResultNowLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm được ngay. Thay đổi lưu trên máy này.'**
+  String get connectivityResultNowLocal;
+
+  /// No description provided for @settingsSyncRuleNoneLocal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại trên máy này.'**
+  String get settingsSyncRuleNoneLocal;
 }
 
 class _AppLocalizationsDelegate

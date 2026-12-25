@@ -13111,4 +13111,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsMoreOfflineLeadLocal =>
       'Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops.';
+
+  @override
+  String get connectivityResultNowLocal =>
+      'Works right away. The change is saved on this device.';
+
+  @override
+  String get settingsSyncRuleNoneLocal => 'Keep on this device.';
 }

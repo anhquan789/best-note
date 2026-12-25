@@ -6263,5 +6263,7 @@
   "@authDelInfoAccount": {"placeholders": {"email": {"type": "String"}}},
   "offlineLocalOnly": "Ngoại tuyến — thay đổi lưu trên máy này",
   "savedLocalOnly": "Đã lưu trên máy này.",
-  "settingsMoreOfflineLeadLocal": "Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng."
+  "settingsMoreOfflineLeadLocal": "Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.",
+  "connectivityResultNowLocal": "Làm được ngay. Thay đổi lưu trên máy này.",
+  "settingsSyncRuleNoneLocal": "Giữ lại trên máy này."
 }

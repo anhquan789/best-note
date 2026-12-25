@@ -6,6 +6,8 @@ import 'package:best_note/core/widgets/connectivity_banner.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/sync/connectivity_states.dart';
 import 'package:best_note/features/folders/folders_page.dart';
+import 'package:best_note/features/settings/offline_actions_page.dart';
+import 'package:best_note/features/settings/sync_settings_page.dart';
 import 'package:best_note/features/tags/tags_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -91,5 +93,21 @@ void main() {
         expect(find.text(promise(l)), findsOneWidget);
       });
     }
+  }
+
+  // Hai chỗ này nói về việc SẼ làm, không phải việc vừa lưu xong: không được ghi "Đã lưu".
+  for (final lang in local.keys) {
+    final l = lookupAppLocalizations(Locale(lang));
+    testWidgets('màn "làm được gì khi mất mạng", đồng bộ chưa chạy được ($lang): nói làm được ngay, không ghi "đã lưu"', (tester) async {
+      await _pump(tester, const OfflineActionsPage(), block: SyncBlock.disabled, lang: lang);
+      expect(find.textContaining(l.connectivityResultNowLocal), findsWidgets);
+      expect(find.textContaining(l.savedLocalOnly), findsNothing);
+      expect(find.textContaining(l.connectivityResultNow), findsNothing);
+    });
+    testWidgets('quy tắc đồng bộ khi không có mạng, đồng bộ chưa chạy được ($lang): giữ lại trên máy', (tester) async {
+      await _pump(tester, const SyncSettingsPage(), block: SyncBlock.disabled, lang: lang);
+      await tester.scrollUntilVisible(find.textContaining(l.settingsSyncRuleNoneLocal), 200, scrollable: find.byType(Scrollable).first);
+      expect(find.textContaining(l.savedLocalOnly), findsNothing);
+    });
   }
 }

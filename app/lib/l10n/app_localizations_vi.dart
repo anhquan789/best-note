@@ -12612,4 +12612,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsMoreOfflineLeadLocal =>
       'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.';
+
+  @override
+  String get connectivityResultNowLocal =>
+      'Làm được ngay. Thay đổi lưu trên máy này.';
+
+  @override
+  String get settingsSyncRuleNoneLocal => 'Giữ lại trên máy này.';
 }
