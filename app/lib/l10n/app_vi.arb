@@ -6204,6 +6204,12 @@
   "localMigResume": "Tiếp tục",
   "settingsCatItemLocalDataTitle": "Dữ liệu trên máy này",
   "settingsCatItemLocalDataDesc": "Đưa vào tài khoản, hoàn tác trong 7 ngày",
+  "authLoginOr": "hoặc",
+  "authProviderUnavailableNotBuilt": "Chưa khả dụng trong bản này",
+  "authProviderUnavailableNotConfigured": "Chưa cấu hình cho bản này",
+  "authProviderUnavailablePlatform": "Chưa hỗ trợ trên thiết bị này",
+  "authLoginErrNotConfigured": "Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau.",
+  "authLoginErrAccountExists": "Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động.",
   "wsLostNotice": "Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân",
   "@wsLostNotice": {
     "placeholders": {

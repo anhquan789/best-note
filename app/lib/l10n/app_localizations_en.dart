@@ -12966,6 +12966,27 @@ class AppLocalizationsEn extends AppLocalizations {
       'Move into your account, undo within 7 days';
 
   @override
+  String get authLoginOr => 'or';
+
+  @override
+  String get authProviderUnavailableNotBuilt => 'Not available in this version';
+
+  @override
+  String get authProviderUnavailableNotConfigured =>
+      'Not set up for this version';
+
+  @override
+  String get authProviderUnavailablePlatform => 'Not supported on this device';
+
+  @override
+  String get authLoginErrNotConfigured =>
+      'This sign-in method isn’t set up yet. Use email or try again later.';
+
+  @override
+  String get authLoginErrAccountExists =>
+      'This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically.';
+
+  @override
   String wsLostNotice(String name) {
     return 'You are no longer in “$name”, so we switched you to your personal space';
   }

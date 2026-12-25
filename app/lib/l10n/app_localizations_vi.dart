@@ -12467,6 +12467,27 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đưa vào tài khoản, hoàn tác trong 7 ngày';
 
   @override
+  String get authLoginOr => 'hoặc';
+
+  @override
+  String get authProviderUnavailableNotBuilt => 'Chưa khả dụng trong bản này';
+
+  @override
+  String get authProviderUnavailableNotConfigured =>
+      'Chưa cấu hình cho bản này';
+
+  @override
+  String get authProviderUnavailablePlatform => 'Chưa hỗ trợ trên thiết bị này';
+
+  @override
+  String get authLoginErrNotConfigured =>
+      'Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau.';
+
+  @override
+  String get authLoginErrAccountExists =>
+      'Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động.';
+
+  @override
   String wsLostNotice(String name) {
     return 'Bạn không còn ở “$name” nên đã chuyển về không gian cá nhân';
   }

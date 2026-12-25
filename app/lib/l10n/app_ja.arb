@@ -3789,6 +3789,12 @@
   "localMigResume": "続ける",
   "settingsCatItemLocalDataTitle": "この端末のデータ",
   "settingsCatItemLocalDataDesc": "アカウントへ移行、7日以内なら元に戻せます",
+  "authLoginOr": "または",
+  "authProviderUnavailableNotBuilt": "このバージョンでは利用できません",
+  "authProviderUnavailableNotConfigured": "このバージョンでは未設定です",
+  "authProviderUnavailablePlatform": "この端末では対応していません",
+  "authLoginErrNotConfigured": "このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。",
+  "authLoginErrAccountExists": "このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。",
   "wsLostNotice": "「{name}」から外れたため、個人用スペースに切り替えました",
   "@wsLostNotice": {
     "placeholders": {
