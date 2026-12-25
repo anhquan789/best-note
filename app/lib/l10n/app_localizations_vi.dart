@@ -12626,4 +12626,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authProfileEmailPassword =>
       'Email bạn dùng để đăng nhập, không sửa ở đây.';
+
+  @override
+  String get memberUnnamed => 'thành viên này';
 }

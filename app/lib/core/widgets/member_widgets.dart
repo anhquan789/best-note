@@ -7,6 +7,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/models/member.dart';
 import '../../l10n/l10n.dart';
+import '../../l10n/member_name_l10n.dart';
 import '../../l10n/admin_l10n.dart';
 
 /// Màu nền/chữ/nền thanh của từng vai trò (ws-rchip, mb-bar).
@@ -176,7 +177,7 @@ class MemberRow extends StatelessWidget {
           ]),
         ),
         const SizedBox(width: AppTokens.s2),
-        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.membersPageChangeRoleOf(member.name.isEmpty ? context.l10n.membersPageNoName : member.name)),
+        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.withMember(member.name, context.l10n.membersPageChangeRoleOf)),
       ]),),
     );
   }

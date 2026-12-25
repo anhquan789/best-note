@@ -22531,6 +22531,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Email bạn dùng để đăng nhập, không sửa ở đây.'**
   String get authProfileEmailPassword;
+
+  /// No description provided for @memberUnnamed.
+  ///
+  /// In vi, this message translates to:
+  /// **'thành viên này'**
+  String get memberUnnamed;
 }
 
 class _AppLocalizationsDelegate

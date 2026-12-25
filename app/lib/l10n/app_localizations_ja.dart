@@ -12120,4 +12120,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authProfileEmailPassword => 'ログインに使うメールアドレスです。ここでは編集できません。';
+
+  @override
+  String get memberUnnamed => 'このメンバー';
 }

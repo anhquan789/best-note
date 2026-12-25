@@ -17,6 +17,7 @@ import '../../data/repositories/members_repository.dart';
 import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/role_sheet.dart';
 import '../../l10n/l10n.dart';
+import '../../l10n/member_name_l10n.dart';
 
 /// SCR-WS-MEMBERS — thanh tỉ lệ vai trò, lọc theo vai trò, tìm tên/email, lời mời đang chờ (admin+), đổi vai trò (có hoàn tác).
 /// TODO(M5): màn chi tiết thành viên, Vai trò và quyền, Mời (nút hiện báo "sẽ có ở bước sau"); bố cục hai cột trên máy tính bảng.
@@ -55,7 +56,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!mounted) return;
-      _toast(context.l10n.membersPageRoleChanged(m.name, context.l10n.roleName(picked)), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(m.id, old, picked)));
+      _toast(context.l10n.withMember(m.name, (n) => context.l10n.membersPageRoleChanged(n, context.l10n.roleName(picked))), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(m.id, old, picked)));
     } on MemberException catch (e) {
       if (mounted) _toast(context.l10n.errMsg(e.message));
     }

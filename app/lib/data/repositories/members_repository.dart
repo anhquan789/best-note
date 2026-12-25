@@ -32,7 +32,7 @@ class MemberException implements Exception {
   /// Thông báo tiếng Việt từ ARB; `errMsg` nhận ra mẫu câu này và dịch cả tên vai trò sang ngôn ngữ đang chọn.
   static String _conflictMessage(Member m) {
     final vi = lookupAppLocalizations(const Locale('vi'));
-    return vi.errRoleChangedElsewhere(m.name, vi.roleName(m.role));
+    return vi.errRoleChangedElsewhere(m.name.isEmpty ? vi.memberUnnamed : m.name, vi.roleName(m.role));
   }
   final String message;
   final Member? remote;
