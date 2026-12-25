@@ -3847,5 +3847,5 @@
   "authProfileEmailPassword": "ログインに使うメールアドレスです。ここでは編集できません。",
   "memberUnnamed": "このメンバー",
   "wsTransferTargetHead": "新しいオーナー",
-  "wsTransferNoEmail": "照合できるメールアドレスがありません。相手に間違いがないか確認してください。"
+  "wsTransferAmbiguous": "名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。"
 }

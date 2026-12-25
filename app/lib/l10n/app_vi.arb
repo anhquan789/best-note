@@ -6270,5 +6270,5 @@
   "authProfileEmailPassword": "Email bạn dùng để đăng nhập, không sửa ở đây.",
   "memberUnnamed": "thành viên này",
   "wsTransferTargetHead": "Người nhận quyền chủ",
-  "wsTransferNoEmail": "Chưa có email để đối chiếu. Hãy chắc đây đúng là người bạn muốn giao."
+  "wsTransferAmbiguous": "Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước."
 }

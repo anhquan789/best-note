@@ -3847,5 +3847,5 @@
   "authProfileEmailPassword": "The email you sign in with; not editable here.",
   "memberUnnamed": "this member",
   "wsTransferTargetHead": "New owner",
-  "wsTransferNoEmail": "No email to check against. Make sure this is the person you mean."
+  "wsTransferAmbiguous": "Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first."
 }

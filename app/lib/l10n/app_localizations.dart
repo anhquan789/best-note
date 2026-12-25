@@ -22544,11 +22544,11 @@ abstract class AppLocalizations {
   /// **'Người nhận quyền chủ'**
   String get wsTransferTargetHead;
 
-  /// No description provided for @wsTransferNoEmail.
+  /// No description provided for @wsTransferAmbiguous.
   ///
   /// In vi, this message translates to:
-  /// **'Chưa có email để đối chiếu. Hãy chắc đây đúng là người bạn muốn giao.'**
-  String get wsTransferNoEmail;
+  /// **'Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước.'**
+  String get wsTransferAmbiguous;
 }
 
 class _AppLocalizationsDelegate

@@ -12128,5 +12128,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsTransferTargetHead => '新しいオーナー';
 
   @override
-  String get wsTransferNoEmail => '照合できるメールアドレスがありません。相手に間違いがないか確認してください。';
+  String get wsTransferAmbiguous =>
+      '名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。';
 }
