@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3338; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3337; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3338)
+## Còn lại (3337)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2623,17 +2623,16 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authDelOwnerHandled` | auth | (nhóm: auth) | Đã xử lý | Handled | 対応済み |  |  |
 | `authDelOwnerPending` | auth | (nhóm: auth) | Chưa xử lý | Not handled | 未対応 |  |  |
 | `authAuthBack` | auth | (nhóm: auth) | Quay lại | Back | 戻る |  |  |
-| `authIntroTitle1` | auth | (nhóm: auth) | Cả team cùng viết một ghi chú | The whole team writes one note | チーム全員で1つのノートを書く |  |  |
+| `authIntroTitle1` | auth | (nhóm: auth) | Cả team dùng chung ghi chú | The whole team shares notes | チームでノートを共有 |  |  |
 | `authIntroTitle2` | auth | (nhóm: auth) | Lịch và ghi chú đi liền nhau | Calendar and notes go together | カレンダーとノートが一体に |  |  |
 | `authIntroTitle3` | auth | (nhóm: auth) | Mất mạng vẫn làm việc | Keep working offline | オフラインでも作業できる |  |  |
-| `authIntroText1` | auth | (nhóm: auth) | Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại. | See cursors and names of people editing with you — no more sending files back and forth. | 一緒に編集している人のカーソルと名前が見え、ファイルのやり取りは不要です。 |  |  |
+| `authIntroText1` | auth | (nhóm: auth) | Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ. | Everyone in the workspace sees the same copy, synced after each edit. | ワークスペースの全員が同じノートを見られ、編集後に同期されます。 |  |  |
 | `authIntroText2` | auth | (nhóm: auth) | Mỗi sự kiện có sẵn một trang ghi chú: chương trình, quyết định, công việc. | Every event comes with a note page: agenda, decisions, tasks. | すべてのイベントにノートページが付属：議題、決定事項、タスク。 |  |  |
 | `authIntroText3` | auth | (nhóm: auth) | Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại. | Just write and edit; every change syncs automatically when you're back online. | そのまま書いて編集するだけ。オンラインに戻ると変更は自動で同期されます。 |  |  |
 | `authIntroSkip` | auth | (nhóm: auth) | Bỏ qua | Skip | スキップ |  |  |
 | `authIntroStart` | auth | (nhóm: auth) | Bắt đầu | Get started | はじめる |  |  |
 | `authIntroNext` | auth | (nhóm: auth) | Tiếp | Next | 次へ |  |  |
 | `authDemoAvatarJa` | auth | (nhóm: auth) | 田 | 田 | 田 |  | en giống vi; ja giống vi |
-| `authIntroViewing` | auth | (nhóm: auth) | 2 người đang xem | 2 people viewing | 2人が閲覧中 |  |  |
 | `authDemoMeetingTitle` | auth | (nhóm: auth) | Họp kế hoạch quý 4 | Q4 planning meeting | Q4計画会議 |  |  |
 | `authDemoMeetingGoal` | auth | (nhóm: auth) | Mục tiêu: ra bản beta trước 15/12 | Goal: ship the beta before 15/12 | 目標：12月15日までにベータ版をリリース |  |  |
 | `authDemoJaComment` | auth | (nhóm: auth) | 日本語UIの確認お願い | 日本語UIの確認お願い | 日本語UIの確認お願い |  | en giống vi; ja giống vi |
@@ -2682,7 +2681,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authExpiredContinueWith` | auth | (nhóm: auth) | Tiếp tục với | Continue with | 続ける： |  |  |
 | `authExpiredOther` | auth | (nhóm: auth) | Dùng cách đăng nhập khác | Use another way to sign in | 別の方法でログイン |  |  |
 | `authExpiredFooter` | auth | (nhóm: auth) | Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng. | For safety, the app asks again after a long time unused. | 安全のため、長時間使われないと再度確認します。 |  |  |
-| `authWelcomeLead` | auth | (nhóm: auth) | Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc. | Calendar and notes for the whole team — write together, schedule together, keep working offline. | チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。 |  |  |
+| `authWelcomeLead` | auth | (nhóm: auth) | Lịch và ghi chú cho cả team — dùng chung ghi chú, cùng lên lịch, mất mạng vẫn làm việc. | Calendar and notes for the whole team — share notes, schedule together, keep working offline. | チーム全員のためのカレンダーとノート — ノートを共有し、一緒に予定を立て、オフラインでも作業できます。 |  |  |
 | `authWelcomeDate` | auth | (nhóm: auth) | Thứ Tư, 21/10/2026 · 14:30 | Wednesday, 21/10/2026 · 14:30 | 2026年10月21日 水曜日 · 14:30 |  |  |
 | `authWelcomeLangLabel` | auth | (nhóm: auth) | Ngôn ngữ:  | Language:  | 言語： |  |  |
 | `authWelcomeChangeLang` | auth | (nhóm: auth) | Đổi ngôn ngữ | Change language | 言語を変更 |  |  |
