@@ -45,7 +45,9 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   @override
   Future<List<Folder>> build() {
     // Ghi cục bộ hay kéo từ máy chủ: đọc lại NGẦM (không dựng lại provider nên không quay về trạng thái đang tải).
-    ref.listen(localWriteTickProvider, (_, _) => unawaited(_reload()));
+    // Số ghi được tăng từ zone gốc (ngoài giao dịch Drift); đọc lại phải chạy ở zone của provider, như `notesProvider` dựng lại.
+    final zone = Zone.current;
+    ref.listen(localWriteTickProvider, (_, _) => zone.scheduleMicrotask(() => unawaited(_reload())));
     return ref.watch(foldersRepositoryProvider).load();
   }
 
