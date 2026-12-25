@@ -43,7 +43,8 @@ class _SessionExpiredPageState extends ConsumerState<SessionExpiredPage>
     final router = GoRouter.of(context);
     final ok = await ref.read(authControllerProvider.notifier).reauthenticate();
     if (!mounted) return;
-    if (ok) return router.go('/notes');
+    // Đúng tài khoản: về màn đang mở lúc mất phiên (đích đã lưu); tài khoản khác: đích đã bị xóa nên về /notes rồi cổng tự dẫn tiếp.
+    if (ok) return router.go(ref.read(sessionProvider.notifier).takePending('/notes'));
     setState(() {
       _busy = false;
       _error = ref.read(authControllerProvider).error;

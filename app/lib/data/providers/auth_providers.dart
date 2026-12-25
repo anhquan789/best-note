@@ -91,14 +91,16 @@ class AuthController extends Notifier<AuthUiState> {
   AuthUiState build() {
     final repo = ref.watch(authRepositoryProvider);
     // Phiên bị mất ở nơi khác (hết hạn, đăng xuất từ xa) thì app cũng đăng xuất.
+    var uid = _currentUid();
     final sub = repo.authStateChanges.listen((u) {
-      if (u == null && ref.read(sessionProvider).signedIn) ref.read(sessionProvider.notifier).signOut();
+      if (u != null) uid = u.id;
+      if (u == null && ref.read(sessionProvider).signedIn) ref.read(sessionProvider.notifier).loseSession(uid: uid);
     });
     ref.onDispose(sub.cancel);
     // Có phiên sẵn (khởi động lại app): vào thẳng trạng thái đã đăng nhập. Không sửa provider khác ngay trong build.
     if (repo.currentUser != null) {
       Future.microtask(() {
-        if (ref.mounted) ref.read(sessionProvider.notifier).signIn();
+        if (ref.mounted) ref.read(sessionProvider.notifier).signIn(uid: _currentUid());
       });
     }
     return const AuthUiState();
@@ -137,9 +139,9 @@ class AuthController extends Notifier<AuthUiState> {
   Future<bool> _attempt(Future<AuthUser> Function() op) async {
     state = const AuthUiState(busy: true);
     try {
-      await op();
+      final user = await op();
       if (!ref.mounted) return true;
-      ref.read(sessionProvider.notifier).signIn();
+      ref.read(sessionProvider.notifier).signIn(uid: user.id);
       state = const AuthUiState();
       return true;
     } on AuthException catch (e) {
@@ -166,6 +168,8 @@ class AuthController extends Notifier<AuthUiState> {
     final uid = _currentUid();
     if (uid != null) await ref.read(pendingProfileNamesProvider).clear(uid);
     if (!ref.mounted) return;
+    // Tự đăng xuất: mất phiên do chính mình, không phải hết phiên.
+    ref.read(sessionProvider.notifier).expectSessionLoss();
     try {
       await ref.read(authRepositoryProvider).signOut();
     } catch (_) {

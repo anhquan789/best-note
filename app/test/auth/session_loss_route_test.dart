@@ -12,7 +12,7 @@ import 'package:best_note/core/state/prefs.dart';
 void main() {
   const ready = SessionState(signedIn: true, consented: true, workspaceChosen: true);
 
-  Future<(ProviderContainer, FakeAuthRepository)> boot({String uid = 'u1'}) async {
+  Future<(ProviderContainer, FakeAuthRepository)> boot({String uid = 'fake-u1'}) async {
     SharedPreferences.setMockInitialValues({'pref.session.consented': true, 'pref.session.workspaceChosen': true});
     final sp = await SharedPreferences.getInstance();
     final repo = FakeAuthRepository(initial: AuthUser(id: uid, name: 'An', email: 'an@gmail.example', provider: AuthProviderKind.google));

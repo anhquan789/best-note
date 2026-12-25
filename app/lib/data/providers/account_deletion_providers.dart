@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/models/workspace_role.dart';
-import '../../core/router/guards.dart' show sessionProvider;
+import '../../core/router/guards.dart' show SessionNotifier, sessionProvider;
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../workspace/leave_shared.dart';
 import 'cloud_workspace_providers.dart';
@@ -57,7 +57,7 @@ final accountDeleterProvider = Provider<AccountDeleter?>((ref) {
   return AccountDeleter(
     leaveShared: functions == null ? null : () => leaveSharedWorkspaces(store: store, functions: functions, uid: user.id),
     service: AccountDeletionService(store: store, uid: user.id),
-    auth: auth,
+    auth: _ExpectedExitAuth(auth, ref.read(sessionProvider.notifier)),
     marker: PrefsPendingDeletionMarker(
       ref.read(sharedPreferencesProvider),
       user.id,
@@ -65,6 +65,34 @@ final accountDeleterProvider = Provider<AccountDeleter?>((ref) {
     stopSync: () => ref.read(syncOptInProvider.notifier).disable(),
   );
 });
+
+/// Bọc [AccountAuth]: xóa tài khoản làm mất phiên do chính người dùng, nên báo trước để không bị coi là hết phiên (Q217).
+class _ExpectedExitAuth implements AccountAuth {
+  _ExpectedExitAuth(this._inner, this._session);
+  final AccountAuth _inner;
+  final SessionNotifier _session;
+
+  @override
+  List<AuthProviderKind> get reauthMethods => _inner.reauthMethods;
+  @override
+  bool get appleAccessRemovedByHand => _inner.appleAccessRemovedByHand;
+  @override
+  Future<void> reauthenticateWithPassword(String password) => _inner.reauthenticateWithPassword(password);
+  @override
+  Future<void> reauthenticateWithProvider(AuthProviderKind kind) => _inner.reauthenticateWithProvider(kind);
+  @override
+  Future<void> revokeProviderAccess() => _inner.revokeProviderAccess();
+  @override
+  Future<void> deleteAccount() async {
+    _session.expectSessionLoss();
+    try {
+      await _inner.deleteAccount();
+    } catch (_) {
+      _session.cancelExpectedLoss();
+      rethrow;
+    }
+  }
+}
 
 /// Điều cần báo trước khi xóa tài khoản: không gian chung còn làm chủ (chặn việc xóa) và đang chờ xóa (sau đó không ai hoàn tác được).
 class AccountDeletionImpact {
