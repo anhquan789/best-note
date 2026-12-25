@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3316; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3702 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3322; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -402,7 +402,7 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 
-## Còn lại (3316)
+## Còn lại (3322)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3722,3 +3722,9 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `localMigResume` | local | (nhóm: local) | Tiếp tục | Continue | 続ける |  |  |
 | `settingsCatItemLocalDataTitle` | settings | (nhóm: settings) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
 | `settingsCatItemLocalDataDesc` | settings | (nhóm: settings) | Đưa vào tài khoản, hoàn tác trong 7 ngày | Move into your account, undo within 7 days | アカウントへ移行、7日以内なら元に戻せます |  |  |
+| `authLoginOr` | auth | (nhóm: auth) | hoặc | or | または |  |  |
+| `authProviderUnavailableNotBuilt` | auth | (nhóm: auth) | Chưa khả dụng trong bản này | Not available in this version | このバージョンでは利用できません |  |  |
+| `authProviderUnavailableNotConfigured` | auth | (nhóm: auth) | Chưa cấu hình cho bản này | Not set up for this version | このバージョンでは未設定です |  |  |
+| `authProviderUnavailablePlatform` | auth | (nhóm: auth) | Chưa hỗ trợ trên thiết bị này | Not supported on this device | この端末では対応していません |  |  |
+| `authLoginErrNotConfigured` | auth | (nhóm: auth) | Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau. | This sign-in method isn’t set up yet. Use email or try again later. | このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。 |  |  |
+| `authLoginErrAccountExists` | auth | (nhóm: auth) | Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động. | This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically. | このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。 |  |  |
