@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3332; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3717 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3333; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3332)
+## Còn lại (3333)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3742,3 +3742,4 @@ Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authLoginErrNotConfigured` | auth | (nhóm: auth) | Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau. | This sign-in method isn’t set up yet. Use email or try again later. | このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。 |  |  |
 | `authLoginErrAccountExists` | auth | (nhóm: auth) | Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động. | This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically. | このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。 |  |  |
 | `wsLostNoticeUnknown` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân | You are no longer in the workspace you had open, so we switched you to your personal space | 開いていたスペースから外れたため、個人用スペースに切り替えました |  |  |
+| `reminderWorkspaceGone` | reminder | (nhóm: reminder) | Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được | This reminder belongs to a workspace you are no longer in, so it can’t be opened | このリマインダーは参加していないスペースのため開けません |  |  |
