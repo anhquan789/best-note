@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 242 thư mục chức năng.
+Tổng: 243 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -62,6 +62,7 @@ Tổng: 242 thư mục chức năng.
 | [dead-code-test-only-pair](dead-code-test-only-pair/README.md) | Xử lý hai mục "test_only" của dead_code_scan | WP-19 |  |
 | [delete-account-providers](delete-account-providers/README.md) | Xóa tài khoản cho người chỉ dùng Google/Apple (Q199) |  | `SCR-AUTH-DELETE-CONFIRM` |
 | [delete-account-real-steps](delete-account-real-steps/README.md) | Xóa tài khoản: xử lý không gian bằng dữ liệu thật |  |  |
+| [device-time-zone](device-time-zone/README.md) | Múi giờ theo máy khi chưa chọn ở Hồ sơ (Q254) |  |  |
 | [edit-ime-offline](edit-ime-offline/README.md) | Gõ tiếng Việt/Nhật (IME) và sửa ngoại tuyến rồi gộp |  |  |
 | [edit-presence](edit-presence/README.md) | Ai đang xem ghi chú (hiện diện) |  |  |
 | [editor-comment-underline](editor-comment-underline/README.md) | Trình soạn thảo: đoạn có bình luận được tô nhạt, nút bình luận ở tiêu đề | WP-19 | `SCR-NOTE-EDIT` |
