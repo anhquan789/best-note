@@ -22285,6 +22285,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đưa vào tài khoản, hoàn tác trong 7 ngày'**
   String get settingsCatItemLocalDataDesc;
+
+  /// No description provided for @authLoginOr.
+  ///
+  /// In vi, this message translates to:
+  /// **'hoặc'**
+  String get authLoginOr;
+
+  /// No description provided for @authProviderUnavailableNotBuilt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa khả dụng trong bản này'**
+  String get authProviderUnavailableNotBuilt;
+
+  /// No description provided for @authProviderUnavailableNotConfigured.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa cấu hình cho bản này'**
+  String get authProviderUnavailableNotConfigured;
+
+  /// No description provided for @authProviderUnavailablePlatform.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa hỗ trợ trên thiết bị này'**
+  String get authProviderUnavailablePlatform;
+
+  /// No description provided for @authLoginErrNotConfigured.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau.'**
+  String get authLoginErrNotConfigured;
+
+  /// No description provided for @authLoginErrAccountExists.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động.'**
+  String get authLoginErrAccountExists;
 }
 
 class _AppLocalizationsDelegate

@@ -3784,5 +3784,11 @@
   "localMigPausedText": "The send queue is full or a usage limit was reached. Everything moved so far is kept; tap Continue in a few minutes or tomorrow.",
   "localMigResume": "Continue",
   "settingsCatItemLocalDataTitle": "Data on this device",
-  "settingsCatItemLocalDataDesc": "Move into your account, undo within 7 days"
+  "settingsCatItemLocalDataDesc": "Move into your account, undo within 7 days",
+  "authLoginOr": "or",
+  "authProviderUnavailableNotBuilt": "Not available in this version",
+  "authProviderUnavailableNotConfigured": "Not set up for this version",
+  "authProviderUnavailablePlatform": "Not supported on this device",
+  "authLoginErrNotConfigured": "This sign-in method isn’t set up yet. Use email or try again later.",
+  "authLoginErrAccountExists": "This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically."
 }

@@ -3784,5 +3784,11 @@
   "localMigPausedText": "送信キューが満杯か、利用上限に達しました。ここまでに移した分は保持されます。数分後または明日に「続ける」を押してください。",
   "localMigResume": "続ける",
   "settingsCatItemLocalDataTitle": "この端末のデータ",
-  "settingsCatItemLocalDataDesc": "アカウントへ移行、7日以内なら元に戻せます"
+  "settingsCatItemLocalDataDesc": "アカウントへ移行、7日以内なら元に戻せます",
+  "authLoginOr": "または",
+  "authProviderUnavailableNotBuilt": "このバージョンでは利用できません",
+  "authProviderUnavailableNotConfigured": "このバージョンでは未設定です",
+  "authProviderUnavailablePlatform": "この端末では対応していません",
+  "authLoginErrNotConfigured": "このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。",
+  "authLoginErrAccountExists": "このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。"
 }

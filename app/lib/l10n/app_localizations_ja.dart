@@ -11951,4 +11951,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCatItemLocalDataDesc => 'アカウントへ移行、7日以内なら元に戻せます';
+
+  @override
+  String get authLoginOr => 'または';
+
+  @override
+  String get authProviderUnavailableNotBuilt => 'このバージョンでは利用できません';
+
+  @override
+  String get authProviderUnavailableNotConfigured => 'このバージョンでは未設定です';
+
+  @override
+  String get authProviderUnavailablePlatform => 'この端末では対応していません';
+
+  @override
+  String get authLoginErrNotConfigured =>
+      'このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。';
+
+  @override
+  String get authLoginErrAccountExists =>
+      'このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。';
 }

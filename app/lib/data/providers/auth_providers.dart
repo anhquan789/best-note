@@ -4,6 +4,7 @@ import '../../core/models/workspace_role.dart';
 import '../../core/router/guards.dart';
 import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../../core/state/app_state.dart' show CurrentRoleNotifier;
+import '../auth/provider_sign_in.dart';
 import '../fake/fake_auth_repository.dart';
 import '../local/local_auth_repository.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
@@ -22,9 +23,15 @@ final firebaseInitErrorProvider = Provider<String?>((_) => null);
 /// Cổng tới Firebase Auth; chỉ được dựng khi [firebaseReadyProvider] true. Test ghi đè bằng cổng giả.
 final firebaseAuthGatewayProvider = Provider<FirebaseAuthGateway>((_) => PluginFirebaseAuthGateway());
 
+/// Cổng Google/Apple theo loại. Mặc định "chưa có trong bản này": nút hiện lý do, KHÔNG dùng bản giả âm thầm. Bản thật (google_sign_in, sign_in_with_apple) ghi đè ở bootstrap; test ghi đè bằng bản giả.
+final providerSignInsProvider = Provider<Map<AuthProviderKind, ProviderSignIn>>((_) => const {
+      AuthProviderKind.google: UnavailableProviderSignIn(AuthProviderKind.google, ProviderUnavailableReason.notBuilt),
+      AuthProviderKind.apple: UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.notBuilt),
+    });
+
 /// Đăng nhập: Firebase Auth khi Firebase đã khởi tạo (dev/staging), ngược lại release dùng phiên cục bộ và debug/test dùng bản giả.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  if (ref.watch(firebaseReadyProvider)) return FirebaseAuthRepository(ref.watch(firebaseAuthGatewayProvider));
+  if (ref.watch(firebaseReadyProvider)) return FirebaseAuthRepository(ref.watch(firebaseAuthGatewayProvider), providers: ref.watch(providerSignInsProvider));
   // Release chưa nối Firebase Auth: phiên cục bộ một người dùng (R0), không dùng bản giả mạo danh.
   // Dev/staging chạy dữ liệu thật thì `releaseModeProvider` cũng true (xem `dataModeOverrides`): Firebase lỗi thì dùng phiên cục bộ, không mạo danh bằng bản giả.
   if (ref.watch(releaseModeProvider)) return LocalAuthRepository(prefs: ref.watch(sharedPreferencesProvider));
