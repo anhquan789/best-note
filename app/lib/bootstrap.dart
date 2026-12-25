@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show debugPrint, kDebugMode, kReleaseMode;
+import 'package:flutter/foundation.dart' show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb, kReleaseMode;
 import 'data/providers/privacy_center_providers.dart';
 import 'package:flutter/material.dart';
 import 'core/widgets/a11y_scope.dart';
@@ -21,9 +21,13 @@ import 'l10n/app_localizations.dart';
 import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/errors/redact_route.dart';
+import 'data/auth/google_provider_sign_in.dart';
+import 'data/auth/plugin_google_sign_in_client.dart';
+import 'data/auth/provider_sign_in.dart' show ProviderSignIn, ProviderUnavailableReason, UnavailableProviderSignIn;
+import 'data/repositories/auth_repository.dart' show AuthProviderKind;
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
-import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider;
+import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider, providerSignInsProvider;
 import 'data/providers/database_providers.dart' show dataModeOverrides;
 import 'data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider, profileNameRetryProvider;
 import 'data/sync/sync_coordinator.dart' show describeSyncError;
@@ -68,6 +72,7 @@ Future<void> bootstrap(AppEnv env) async {
       appEnvProvider.overrideWithValue(env),
       firebaseReadyProvider.overrideWithValue(firebaseReady), // đăng nhập thật chỉ khi Firebase khởi tạo được (dev/staging)
       firebaseInitErrorProvider.overrideWithValue(firebaseInitError),
+      if (firebaseReady) providerSignInsProvider.overrideWithValue(_providerSignIns(env)),
       // Dev/staging dùng dữ liệu thật (Drift + outbox + đồng bộ) kể cả ở debug; bản giả chỉ khi --dart-define=FAKE_DATA=true.
       ...dataModeOverrides(env),
       errorLogProvider.overrideWithValue(log),
@@ -121,4 +126,28 @@ class BestNoteApp extends ConsumerWidget {
       routerConfig: ref.watch(routerProvider),
     );
   }
+}
+
+
+/// Client OAuth loại Web (Android dùng để lấy idToken). Giá trị công khai, truyền lúc build: `--dart-define=GOOGLE_SERVER_CLIENT_ID=...`.
+const _googleServerClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
+
+/// Cổng nhà cung cấp thật. Google: cấu hình theo flavor (iosClientId từ firebase_options); Apple: chưa có (lát 3), nút nêu lý do.
+Map<AuthProviderKind, ProviderSignIn> _providerSignIns(AppEnv env) {
+  final target = kIsWeb
+      ? GoogleTarget.other
+      : switch (defaultTargetPlatform) {
+          TargetPlatform.iOS => GoogleTarget.ios,
+          TargetPlatform.android => GoogleTarget.android,
+          _ => GoogleTarget.other,
+        };
+  return {
+    AuthProviderKind.google: GoogleProviderSignIn(
+      client: PluginGoogleSignInClient(),
+      target: target,
+      iosClientId: firebaseOptionsFor(env.flavor)?.iosClientId,
+      serverClientId: _googleServerClientId,
+    ),
+    AuthProviderKind.apple: const UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.notBuilt),
+  };
 }
