@@ -3803,5 +3803,8 @@
       }
     }
   },
-  "wsLostNoticeUnknown": "開いていたスペースから外れたため、個人用スペースに切り替えました"
+  "wsLostNoticeUnknown": "開いていたスペースから外れたため、個人用スペースに切り替えました",
+  "authLoginErrRevoke": "Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。",
+  "authDelConfirmVerifyGoogle": "Googleで確認",
+  "authDelConfirmVerifyApple": "Appleで確認"
 }

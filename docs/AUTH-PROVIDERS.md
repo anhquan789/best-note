@@ -69,3 +69,6 @@ Nút Google/Apple **luôn hiện** ở màn đăng nhập Firebase (dev/staging)
 - Bật capability **Sign in with Apple** cho App ID của từng flavor; entitlements theo flavor (`com.apple.developer.applesignin`).
 - Trong Firebase Console → Apple: cần **Services ID**, **Team ID**, **Key ID** và **khóa riêng `.p8`** (chỉ cần cho web/Android hoặc khi Firebase đổi mã; iOS gốc dùng được chỉ với bundle ID). **Không đưa `.p8` vào repo.**
 - Android và web: để sau.
+
+## 8. Xóa tài khoản và thu hồi token (Q199)
+Người chỉ dùng Google/Apple xác minh lại bằng chính nhà cung cấp (`reauthenticateWithCredential`) rồi xóa. Tài khoản có Apple: bắt buộc xác minh bằng Apple để lấy `authorizationCode` mới và thu hồi token (`revokeTokenWithAuthorizationCode`) **trước** khi xóa dữ liệu; mã chỉ trong bộ nhớ, không lưu, không log. Chi tiết: `docs/features/delete-account-providers/README.md`.

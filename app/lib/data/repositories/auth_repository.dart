@@ -10,7 +10,7 @@ class AuthUser {
 
 /// [cancelled]: người dùng đóng cửa sổ đăng nhập (không phải lỗi); [sessionExpired]: phải đăng nhập lại; [accountDeleted]: tài khoản đã bị xóa;
 /// [notConfigured]: nhà cung cấp chưa được cấu hình ở bản này; [accountExistsWithDifferentCredential]: email đã có tài khoản bằng phương thức khác (cần đăng nhập bằng cách cũ để liên kết).
-enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled, notConfigured, accountExistsWithDifferentCredential }
+enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled, notConfigured, accountExistsWithDifferentCredential, revokeFailed }
 
 class AuthException implements Exception {
   const AuthException(this.code, [this.message = '']);
@@ -54,6 +54,18 @@ abstract class AccountAuth {
   /// Đăng nhập lại bằng mật khẩu để xác minh trước thao tác nhạy cảm. Sai mật khẩu → [AuthErrorCode.wrongCredentials]; chưa đăng nhập → [AuthErrorCode.sessionExpired].
   Future<void> reauthenticateWithPassword(String password);
 
+  /// Cách xác minh lại dùng được cho tài khoản hiện tại. Có Apple thì CHỈ Apple (cần mã mới để thu hồi token); còn lại: mật khẩu và/hoặc Google.
+  List<AuthProviderKind> get reauthMethods;
+
+  /// Xác minh lại bằng [kind] (Google/Apple). Hủy → [AuthErrorCode.cancelled]; sai tài khoản → [AuthErrorCode.wrongCredentials].
+  /// Apple: giữ authorizationCode trong bộ nhớ cho [deleteAccount].
+  Future<void> reauthenticateWithProvider(AuthProviderKind kind);
+
+  /// Thu hồi quyền của nhà cung cấp (Apple) nếu cần; không có gì để thu hồi thì không làm gì. Gọi TRƯỚC khi xóa dữ liệu đám mây để lỗi thì chưa xóa gì.
+  /// Cần đã xác minh lại bằng Apple, nếu không → [AuthErrorCode.sessionExpired]; thu hồi lỗi → [AuthErrorCode.revokeFailed].
+  Future<void> revokeProviderAccess();
+
   /// Xóa vĩnh viễn tài khoản đăng nhập. Cần đã đăng nhập lại gần đây, nếu không → [AuthErrorCode.sessionExpired] (tài khoản và phiên còn nguyên).
+  /// Tài khoản có Apple: thu hồi token trước; lỗi → [AuthErrorCode.revokeFailed], chưa xóa gì.
   Future<void> deleteAccount();
 }

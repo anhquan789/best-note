@@ -11998,4 +11998,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsLostNoticeUnknown => '開いていたスペースから外れたため、個人用スペースに切り替えました';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Googleで確認';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Appleで確認';
 }

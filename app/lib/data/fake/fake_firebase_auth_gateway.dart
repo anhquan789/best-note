@@ -38,6 +38,15 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   }
 
   void failNext(String code) => _next = AuthGatewayException(code);
+
+  /// Lần thu hồi Apple kế tiếp lỗi.
+  bool failNextRevoke = false;
+
+  /// Lần xóa tài khoản kế tiếp lỗi với mã này.
+  String? failNextDelete;
+
+  /// Các authorizationCode đã được dùng để thu hồi (kiểm mã được dùng đúng và chỉ khi cần).
+  final revokedCodes = <String>[];
   void failNextWith(Object error) => _next = error;
 
   /// Lần `updateDisplayName` kế tiếp lỗi mạng (các lệnh khác không bị ảnh hưởng).
@@ -160,8 +169,36 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   }
 
   @override
+  List<String> get linkedProviderIds => _user == null ? const [] : (_providers[_user!.id] ?? {'password'}).toList();
+
+  @override
+  Future<void> reauthenticateWithCredential(ProviderCredential credential) async {
+    calls.add('reauthenticateWithCredential');
+    _maybeFail();
+    final u = _user;
+    if (u == null) throw const AuthGatewayException('no-current-user');
+    final owner = _idp['${_providerId(credential.kind)}|${_claims(credential)['sub']}'];
+    if (owner != u.id) throw const AuthGatewayException('user-mismatch');
+  }
+
+  @override
+  Future<void> revokeAppleToken(String authorizationCode) async {
+    calls.add('revokeAppleToken');
+    if (failNextRevoke) {
+      failNextRevoke = false;
+      throw const AuthGatewayException('revoke-failed');
+    }
+    revokedCodes.add(authorizationCode);
+  }
+
+  @override
   Future<void> deleteCurrentUser() async {
     calls.add('deleteCurrentUser');
+    final f = failNextDelete;
+    if (f != null) {
+      failNextDelete = null;
+      throw AuthGatewayException(f);
+    }
     _maybeFail();
     final u = _user;
     if (u == null) throw const AuthGatewayException('no-current-user');

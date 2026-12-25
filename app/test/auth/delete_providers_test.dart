@@ -85,7 +85,7 @@ void main() {
       expect(r.currentUser, isNotNull);
       await r.deleteAccount(); // mã vẫn còn trong bộ nhớ để thử lại
       expect(gw.calls, contains('deleteCurrentUser'));
-      expect(gw.revokedCodes.length, 2);
+      expect(gw.revokedCodes, ['auth-code-1']); // chỉ lần thành công được ghi nhận
     });
 
     test('Apple: xóa tài khoản lỗi SAU khi đã thu hồi → thử lại chỉ xóa, không thu hồi lần hai', () async {
