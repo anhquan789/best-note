@@ -2,4 +2,4 @@ node_modules/
 .dart_tool/
 build/
 *.exe
-webview/editor.bundle.js
+js/webview/editor.bundle.js
