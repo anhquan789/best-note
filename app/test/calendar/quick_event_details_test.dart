@@ -77,6 +77,8 @@ void main() {
     Navigator.of(tester.element(find.byType(TimeSheet))).pop(const DayRange(14 * 60, 15 * 60 + 30));
     await tester.pumpAndSettle();
     expect(find.text('14:00 – 15:30'), findsOneWidget);
+    final chosen = tester.widgetList<Semantics>(find.byType(Semantics)).where((w) => w.properties.selected == true && w.properties.button == true).map((w) => w.properties.label);
+    expect(chosen, isNot(contains('1 giờ')), reason: 'đang là 1 giờ 30 phút nên chip "1 giờ" không còn được chọn');
     await tester.tap(find.text('Lưu'));
     await tester.pumpAndSettle();
     final e = _events(c).singleWhere((e) => e.title == 'Họp');
