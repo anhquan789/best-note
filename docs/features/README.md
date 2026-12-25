@@ -87,6 +87,7 @@ Tổng: 248 thư mục chức năng.
 | [global-error-handling](global-error-handling/README.md) | Q72: bắt lỗi toàn cục, nhật ký lỗi cục bộ và khối "Có lỗi xảy ra" | WP-19 |  |
 | [golden-multilang-key-screens](golden-multilang-key-screens/README.md) | Q70: golden 8 màn chính ở vi/en/ja | WP-18/WP-19 |  |
 | [golden-new-screens](golden-new-screens/README.md) | Q91: golden cho các màn đổi giao diện ở Q76–Q89 | WP-19 |  |
+| [haptics-setting-effect](haptics-setting-effect/README.md) | Rung và âm thanh thao tác theo đúng cài đặt (Q257) |  |  |
 | [help-faq](help-faq/README.md) | Trợ giúp (câu hỏi thường gặp) |  |  |
 | [i18n-calendar](i18n-calendar/README.md) | Đa ngôn ngữ cho nhóm Lịch (Q48, phần 2/2) |  |  |
 | [i18n-data-layer-1](i18n-data-layer-1/README.md) | Q61 lát 1: nhật ký cài đặt theo ngôn ngữ (chữ ở tầng `data/`) |  |  |
