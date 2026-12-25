@@ -28,8 +28,10 @@ class NoteLockSettingsNotifier extends Notifier<Map<String, NoteLockSettings>> {
     }
     state = next;
     // Khóa ghi chú thì bỏ bản lưu bình luận (trích đoạn) trên máy (Q206).
-    // Xóa ngầm: DB chưa mở được thì thôi, lần tải bình luận kế tiếp của ghi chú khóa cũng xóa (CloudCommentsRepository).
-    if (s.enabled && ref.read(useLocalDataProvider)) unawaited(ref.read(baseDatabaseProvider).comments.deleteNoteEverywhere(noteId).catchError((Object _) {}));
+    // Chỉ khi DB đã được dùng (trong app luôn vậy): không mở DB chỉ để xóa. Lần tải bình luận kế tiếp của ghi chú khóa cũng xóa.
+    if (s.enabled && ref.read(baseDatabaseProvider.exist)) {
+      unawaited(ref.read(baseDatabaseProvider).comments.deleteNoteEverywhere(noteId));
+    }
     final p = ref.read(sharedPreferencesProvider);
     if (p != null) {
       try {

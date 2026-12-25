@@ -146,10 +146,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final c = ProviderContainer(overrides: [
       sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
-      useLocalDataProvider.overrideWithValue(true),
       baseDatabaseProvider.overrideWithValue(db),
     ]);
     addTearDown(c.dispose);
+    c.read(baseDatabaseProvider); // trong app, DB đã mở trước khi người dùng khóa được ghi chú
     c.read(noteLockSettingsProvider.notifier).set('n1', const NoteLockSettings(enabled: true));
     await pumpEvents();
     expect(await db.comments.load('n1'), isEmpty);
