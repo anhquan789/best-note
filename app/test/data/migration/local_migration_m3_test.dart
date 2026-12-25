@@ -1,4 +1,11 @@
+import 'dart:convert';
+
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/drift/drift_note_actions_repository.dart';
+import 'package:best_note/data/fake/in_memory_doc_store.dart';
+import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
+import 'package:best_note/data/sync/pull_engine.dart';
+import 'package:best_note/data/sync/sync_engine.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/migration/local_data_migrator.dart';
@@ -278,5 +285,73 @@ void main() {
     final r = await big.run();
     expect(r.paused, isFalse);
     expect(r.complete, isTrue);
+  });
+
+  // Q229: thẻ/màu/biểu tượng đi cùng thao tác TẠO (một thao tác), không xếp thành cập nhật riêng làm máy chủ tính thêm một lần sửa.
+  group('ghi chú có thẻ, màu, biểu tượng (Q229)', () {
+    Future<void> seedStyled() async {
+      await source.tags.insert(tag('t1', 'gấp'));
+      await source.tags.insert(tag('t2', 'khác'));
+      await source.notes.insert(NoteRecord(doc: NoteDocument(id: 's1', title: 'Có thẻ', folderId: '', revision: 1, blocks: const []), updatedAt: t0, pinned: false, colorIndex: 3, icon: 'star', authorId: 'local', tagIds: const ['t1'], deletedAt: null, deletedBy: ''));
+      await source.notes.insert(rec('s2'));
+    }
+
+    final store = InMemoryDocStore();
+    late AppDatabase other; // máy thứ hai cùng tài khoản
+    Future<void> sync() async {
+      final gw = FirestoreRemoteGateway(store: store, uid: 'u1');
+      await gw.ensurePersonalWorkspace('Nhà');
+      final push = await SyncEngine(db: target, gateway: gw, now: () => t0, jitter: () => 0.5).syncOnce();
+      expect((push.failed, push.rejected, push.conflicts), (0, 0, 0));
+      await PullEngine(db: target, store: store, uid: 'u1').pull();
+      await PullEngine(db: other, store: store, uid: 'u1').pull();
+    }
+
+    setUp(() {
+      other = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
+      addTearDown(other.close);
+    });
+
+    test('mỗi ghi chú chỉ một thao tác tạo, mang đủ thẻ, màu, biểu tượng; không có thao tác cập nhật', () async {
+      await seedStyled();
+      await migrator().run();
+      final ops = (await target.outbox.byStatus(OutboxStatus.pending)).where((o) => o.entity == 'note' && o.entityId == 's1').toList();
+      expect(ops.map((o) => o.kind), [OutboxKind.create]);
+      expect(ops.single.bumps, 1);
+      expect(jsonDecode(ops.single.payload), containsPair('tagIds', ['t1']));
+      expect(jsonDecode(ops.single.payload), containsPair('colorIndex', 3));
+      expect(jsonDecode(ops.single.payload), containsPair('icon', 'star'));
+    });
+
+    test('sau khi đồng bộ: revision vẫn 1 ở cả hai máy, thẻ/màu/biểu tượng đúng; hoàn tác gỡ được trên máy chủ và máy thứ hai', () async {
+      await seedStyled();
+      final m = migrator();
+      await m.run();
+      await sync();
+      for (final db in [target, other]) {
+        final n = (await db.notes.byId('s1'))!;
+        expect((n.doc.revision, n.tagIds, n.colorIndex, n.icon), (1, ['t1'], 3, 'star'));
+      }
+      final r = await m.undo();
+      expect(r.keptEdited, 0);
+      expect(r.removed, greaterThanOrEqualTo(3));
+      await sync();
+      expect(await target.notes.byId('s1'), isNull);
+      expect(await other.notes.byId('s1'), isNull, reason: 'máy thứ hai cũng thấy đã gỡ');
+      expect((await store.get('workspaces/p_u1/notes/s1'))?['purged'], true);
+    });
+
+    test('đổi thẻ hay sửa chữ sau khi đưa thì được giữ (revision tăng); số keptEdited khớp', () async {
+      await seedStyled();
+      final m = migrator();
+      await m.run();
+      await sync();
+      final actions = DriftNoteActionsRepository(target, now: () => t0, actorId: () => 'u1', newId: () => 'x', outbox: OutboxRecorder(target, now: () => t0, newOpId: () => 'e${++opSeq}'));
+      await actions.setTags('s1', ['t1', 't2']);
+      final r = await m.undo();
+      expect((await target.notes.byId('s1'))!.tagIds, ['t1', 't2']);
+      expect(await target.notes.byId('s2'), isNull, reason: 'bản chưa đụng bị gỡ');
+      expect(r.keptEdited, greaterThanOrEqualTo(1));
+    });
   });
 }
