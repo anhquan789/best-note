@@ -15246,7 +15246,7 @@ abstract class AppLocalizations {
   /// No description provided for @authWelcomeLead.
   ///
   /// In vi, this message translates to:
-  /// **'Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.'**
+  /// **'Lịch và ghi chú cho cả team — dùng chung ghi chú, cùng lên lịch, mất mạng vẫn làm việc.'**
   String get authWelcomeLead;
 
   /// No description provided for @authWelcomeDate.

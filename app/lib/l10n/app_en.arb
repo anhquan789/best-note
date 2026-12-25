@@ -2598,7 +2598,7 @@
   "authExpiredFooter": "For safety, the app asks again after a long time unused.",
   "authWelcomeTitle": "Welcome to {app}",
   "@authWelcomeTitle": {"placeholders": {"app": {"type": "String"}}},
-  "authWelcomeLead": "Calendar and notes for the whole team — write together, schedule together, keep working offline.",
+  "authWelcomeLead": "Calendar and notes for the whole team — share notes, schedule together, keep working offline.",
   "authWelcomeDate": "Wednesday, 21/10/2026 · 14:30",
   "authWelcomeLangLabel": "Language: ",
   "authWelcomeChangeLang": "Change language",

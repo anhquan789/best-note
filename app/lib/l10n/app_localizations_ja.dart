@@ -8150,7 +8150,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authWelcomeLead =>
-      'チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。';
+      'チーム全員のためのカレンダーとノート — ノートを共有し、一緒に予定を立て、オフラインでも作業できます。';
 
   @override
   String get authWelcomeDate => '2026年10月21日 水曜日 · 14:30';

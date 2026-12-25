@@ -8481,7 +8481,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authWelcomeLead =>
-      'Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.';
+      'Lịch và ghi chú cho cả team — dùng chung ghi chú, cùng lên lịch, mất mạng vẫn làm việc.';
 
   @override
   String get authWelcomeDate => 'Thứ Tư, 21/10/2026 · 14:30';

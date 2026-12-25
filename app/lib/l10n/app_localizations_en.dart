@@ -8753,7 +8753,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authWelcomeLead =>
-      'Calendar and notes for the whole team — write together, schedule together, keep working offline.';
+      'Calendar and notes for the whole team — share notes, schedule together, keep working offline.';
 
   @override
   String get authWelcomeDate => 'Wednesday, 21/10/2026 · 14:30';

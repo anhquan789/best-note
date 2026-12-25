@@ -2598,7 +2598,7 @@
   "authExpiredFooter": "安全のため、長時間使われないと再度確認します。",
   "authWelcomeTitle": "{app} へようこそ",
   "@authWelcomeTitle": {"placeholders": {"app": {"type": "String"}}},
-  "authWelcomeLead": "チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。",
+  "authWelcomeLead": "チーム全員のためのカレンダーとノート — ノートを共有し、一緒に予定を立て、オフラインでも作業できます。",
   "authWelcomeDate": "2026年10月21日 水曜日 · 14:30",
   "authWelcomeLangLabel": "言語：",
   "authWelcomeChangeLang": "言語を変更",

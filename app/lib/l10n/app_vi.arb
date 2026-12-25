@@ -4085,7 +4085,7 @@
   "authExpiredFooter": "Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.",
   "authWelcomeTitle": "Chào mừng đến {app}",
   "@authWelcomeTitle": {"placeholders": {"app": {"type": "String"}}},
-  "authWelcomeLead": "Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.",
+  "authWelcomeLead": "Lịch và ghi chú cho cả team — dùng chung ghi chú, cùng lên lịch, mất mạng vẫn làm việc.",
   "authWelcomeDate": "Thứ Tư, 21/10/2026 · 14:30",
   "authWelcomeLangLabel": "Ngôn ngữ: ",
   "authWelcomeChangeLang": "Đổi ngôn ngữ",
