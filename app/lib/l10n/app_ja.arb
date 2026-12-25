@@ -3842,5 +3842,7 @@
   "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}},
   "reauthTitle": "続けるには本人確認が必要です",
   "reauthText": "この操作には直近のログインが必要です。確認後すぐに操作を続けます。ログアウトはされません。",
-  "reauthAppleOtherDevice": "このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。"
+  "reauthAppleOtherDevice": "このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。",
+  "authProfileEmailApple": "Apple アカウントから取得（Apple の非公開リレーアドレスの場合があります）。ここでは編集できません。",
+  "authProfileEmailPassword": "ログインに使うメールアドレスです。ここでは編集できません。"
 }
