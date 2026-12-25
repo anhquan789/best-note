@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 330; còn lại 3325; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3332; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 330; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (330)
+## Chuỗi có tham số hoặc số nhiều (331)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -279,6 +279,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 330; còn lại 3
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
 | `authConsentNotIncluded` | auth | (nhóm: auth) | {label}: không có | {label}: not included | {label}：なし | {label} |  |
 | `syncRejTitle` | sync | (nhóm: sync) | Thay đổi “{title}” không được áp dụng | The change “{title}” wasn't applied | 変更「{title}」は適用されませんでした | {title} |  |
+| `syncRejTechDetail` | sync | (nhóm: sync) | Chi tiết kỹ thuật: {code} | Technical detail: {code} | 技術情報：{code} | {code} |  |
 | `authDelSharedBlocked` | auth | (nhóm: auth) | Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản. | You still own: {names}. Transfer ownership or delete these workspaces before deleting your account. | あなたがオーナーのワークスペース：{names}。アカウントを削除する前に、オーナー権限を譲渡するか削除してください。 | {names} |  |
 | `authDelSharedPending` | auth | (nhóm: auth) | Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa. | Waiting to be deleted: {names}. Once your account is deleted, nobody can undo this. | 削除待ち：{names}。アカウントを削除すると、この削除は誰も取り消せません。 | {names} |  |
 | `syncOpRoleChangeTo` | sync | (nhóm: sync) | Đổi vai trò thành {role} | Change role to {role} | ロールを{role}に変更 | {role} |  |
@@ -405,7 +406,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 330; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3325)
+## Còn lại (3332)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2744,6 +2745,13 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 330; còn lại 3
 | `syncOpenNewNote` | sync | (nhóm: sync) | Mở ghi chú mới | Open new note | 新しいノートを開く |  |  |
 | `syncRejDoneTitle` | sync | (nhóm: sync) | Thay đổi này đã được xử lý | This change has been handled | この変更は処理済みです |  |  |
 | `syncRejDoneBody` | sync | (nhóm: sync) | Không còn gì cần làm ở đây. | Nothing left to do here. | ここで必要な操作はありません。 |  |  |
+| `syncRejReasonPermission` | sync | (nhóm: sync) | Bạn không còn quyền sửa ở không gian này. Chép lại hoặc giữ nội dung thành ghi chú riêng, hoặc nhờ chủ không gian cấp lại quyền. | You no longer have permission to edit in this workspace. Copy the content or keep it as your own note, or ask the owner to restore your access. | このワークスペースを編集する権限がなくなりました。内容をコピーするか自分のノートとして保存するか、オーナーに権限の復元を依頼してください。 |  |  |
+| `syncRejReasonLocked` | sync | (nhóm: sync) | Ghi chú đang khóa nên phần này không được gửi ra khỏi máy. Chép lại nội dung nếu cần, rồi bỏ thay đổi. | The note is locked, so this was not sent from your device. Copy the content if you need it, then discard the change. | ノートがロックされているため、端末の外には送信されませんでした。必要なら内容をコピーしてから、変更を破棄してください。 |  |  |
+| `syncRejReasonGone` | sync | (nhóm: sync) | Mục này không còn trên máy chủ, có thể đã bị người khác xóa. Giữ lại nội dung bạn cần rồi bỏ thay đổi. | This item is no longer on the server; someone else may have deleted it. Keep what you need, then discard the change. | この項目はサーバーにありません。ほかの人が削除した可能性があります。必要な内容を残してから破棄してください。 |  |  |
+| `syncRejReasonPurged` | sync | (nhóm: sync) | Mục này đã bị xóa vĩnh viễn ở nơi khác. Giữ lại nội dung bạn cần rồi bỏ thay đổi. | This item was permanently deleted elsewhere. Keep what you need, then discard the change. | この項目は別の場所で完全に削除されました。必要な内容を残してから破棄してください。 |  |  |
+| `syncRejReasonTooLarge` | sync | (nhóm: sync) | Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn. | The content is too large to sync (about 900 KB at most). Split it into several shorter notes. | 内容が大きすぎて同期できません（上限は約900KB）。短いノートに分けてください。 |  |  |
+| `syncRejReasonApp` | sync | (nhóm: sync) | Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy. | The app could not send this change. Update the app; your content is still on this device. | アプリがこの変更を送信できませんでした。アプリを更新してください。内容は端末に残っています。 |  |  |
+| `syncRejReasonUnknown` | sync | (nhóm: sync) | Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại. | The server did not accept this change. Your content is still on this device; copy it if needed and try editing again. | サーバーがこの変更を受け付けませんでした。内容は端末に残っています。必要ならコピーして、もう一度編集してください。 |  |  |
 | `syncRejDefaultReason` | sync | (nhóm: sync) | Máy chủ không nhận thay đổi này. | The server didn't accept this change. | サーバーがこの変更を受け付けませんでした。 |  |  |
 | `syncRejOthersOk` | sync | (nhóm: sync) | Các thay đổi khác của bạn vẫn đồng bộ bình thường. | Your other changes are still syncing normally. | ほかの変更は通常どおり同期されます。 |  |  |
 | `syncRejActionFail` | sync | (nhóm: sync) | Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé. | Couldn't do that. Your content is still safe on this device. Please try again. | 実行できませんでした。内容はこの端末に安全に保存されています。もう一度お試しください。 |  |  |
