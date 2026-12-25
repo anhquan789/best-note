@@ -13128,4 +13128,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberUnnamed => 'this member';
+
+  @override
+  String get wsTransferTargetHead => 'New owner';
+
+  @override
+  String get wsTransferAmbiguous =>
+      'Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first.';
 }

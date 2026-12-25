@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3738 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3341; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3343; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3738 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3341)
+## Còn lại (3343)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3764,3 +3764,5 @@ Tổng: 3738 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authProfileEmailApple` | auth | (nhóm: auth) | Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây. | Taken from your Apple account (may be a private relay address); not editable here. | Apple アカウントから取得（Apple の非公開リレーアドレスの場合があります）。ここでは編集できません。 |  |  |
 | `authProfileEmailPassword` | auth | (nhóm: auth) | Email bạn dùng để đăng nhập, không sửa ở đây. | The email you sign in with; not editable here. | ログインに使うメールアドレスです。ここでは編集できません。 |  |  |
 | `memberUnnamed` | member | (nhóm: member) | thành viên này | this member | このメンバー |  |  |
+| `wsTransferTargetHead` | ws | (nhóm: ws) | Người nhận quyền chủ | New owner | 新しいオーナー |  |  |
+| `wsTransferAmbiguous` | ws | (nhóm: ws) | Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước. | Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first. | 名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。 |  |  |

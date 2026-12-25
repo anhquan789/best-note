@@ -22537,6 +22537,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'thành viên này'**
   String get memberUnnamed;
+
+  /// No description provided for @wsTransferTargetHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người nhận quyền chủ'**
+  String get wsTransferTargetHead;
+
+  /// No description provided for @wsTransferAmbiguous.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước.'**
+  String get wsTransferAmbiguous;
 }
 
 class _AppLocalizationsDelegate
