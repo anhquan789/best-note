@@ -96,6 +96,33 @@ void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? sk
           DocWrite.set('$base/notes/n3', {'folderId': 'other', 'revision': 5, 'trashedAt': null}),
         ]);
 
+    test('xóa thư mục: mỗi ghi chú được sửa theo đúng quy tắc của Rules (revision mới = cũ + lastBumps), kể cả ghi chú từng gộp nhiều lần sửa (Q234)', () async {
+      await store.commit([
+        DocWrite.set('$base/notes/g1', {'folderId': 'f1', 'revision': 3, 'lastBumps': 2, 'opIds': ['a'], 'trashedAt': null}),
+        DocWrite.set('$base/notes/g2', {'folderId': 'f1', 'revision': 1, 'lastBumps': 1, 'opIds': ['b'], 'trashedAt': null}),
+      ]);
+      await gw.push(op('folder', 'f1', OutboxKind.create, {'id': 'f1', 'name': 'A', 'colorIndex': 0}));
+      expect(await gw.push(op('folder', 'f1', OutboxKind.delete, {'notesToTrash': false})), isA<PushOk>());
+      for (final (id, before) in [('g1', 3), ('g2', 1)]) {
+        final d = (await doc('notes/$id'))!;
+        expect(d['revision'], before + (d['lastBumps'] as int), reason: 'Rules: revision == revision cũ + lastBumps ($id)');
+        expect(d['folderId'], isNull);
+      }
+    });
+
+    test('giữ (Q234): xóa/gộp thẻ và sắp xếp thư mục chỉ ghi chính bản ghi của chúng, không sửa tài liệu ghi chú nào (kể cả tombstone)', () async {
+      await seedNotes();
+      await store.commit([DocWrite.set('$base/notes/gone', {'folderId': 'f1', 'tagIds': ['t1'], 'revision': 2, 'purged': true})]);
+      Future<Map<String, Map<String, Object?>?>> notes() async => {for (final id in ['n1', 'n2', 'n3', 'gone']) id: await doc('notes/$id')};
+      final before = await notes();
+      await gw.push(op('tag', 't1', OutboxKind.create, {'id': 't1', 'name': 'a', 'colorIndex': 0}));
+      await gw.push(op('tag', 't2', OutboxKind.create, {'id': 't2', 'name': 'b', 'colorIndex': 0}));
+      await gw.push(op('tag', 't1', OutboxKind.delete, {'mergeInto': 't2'}));
+      await gw.push(op('folder', 'f1', OutboxKind.create, {'id': 'f1', 'name': 'A', 'colorIndex': 0}));
+      await gw.push(op('folders', 'order', OutboxKind.update, {'ids': ['f1']}));
+      expect(await notes(), before);
+    });
+
     test('xóa thư mục không đụng tới ghi chú đã xóa hẳn (tombstone): Rules cấm sửa tài liệu purged nên chạm vào sẽ bị từ chối mãi (Q229)', () async {
       await seedNotes();
       await store.commit([DocWrite.set('$base/notes/gone', {'folderId': 'f1', 'revision': 2, 'purged': true, 'trashedAt': null})]);
