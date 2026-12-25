@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import '../db/app_database.dart';
@@ -7,7 +8,7 @@ import '../repositories/comments_repository.dart';
 import '../sync/outbox_recorder.dart';
 import 'comments.dart';
 
-/// Số bình luận tối đa tải cho một ghi chú.
+/// Cỡ một trang bình luận; nhiều hơn thì tải tiếp trang lớn hơn.
 const commentLoadLimit = 500;
 
 typedef _Docs = Map<String, Map<String, Object?>>;
@@ -16,9 +17,10 @@ typedef _Docs = Map<String, Map<String, Object?>>;
 /// bằng mã luồng. Đọc = bản trên máy chủ (mất mạng thì bản đã tải gần nhất) phủ thêm thao tác còn chờ gửi. Ghi = xếp outbox
 /// (cổng đẩy gửi khi có mạng), nên ngoại tuyến vẫn bình luận được. Quyền do Security Rules thực thi (Q201).
 ///
-/// Giới hạn: bản đã tải chỉ giữ trong bộ nhớ, nên mở app lúc mất mạng chỉ thấy lời của mình còn chờ gửi.
+/// Bản đã tải lưu trong DB máy (Q206) nên mở app lúc mất mạng vẫn đọc được; khóa ghi chú hoặc mất quyền thì xóa bản lưu.
 class CloudCommentsRepository implements CommentsRepository {
-  CloudCommentsRepository({required this.store, required this.wid, required this.uid, required this.db, required this.outbox, this.isNoteExcluded});
+  CloudCommentsRepository({required this.store, required this.wid, required this.uid, required this.db, required this.outbox, this.isNoteExcluded, this.pageSize = commentLoadLimit});
+  final int pageSize;
   final DocStore store;
   final String wid, uid;
   final AppDatabase db;
@@ -27,30 +29,91 @@ class CloudCommentsRepository implements CommentsRepository {
   /// Ghi chú đang khóa không đồng bộ nên không có bình luận chung (trích đoạn không được rời máy).
   final bool Function(String noteId)? isNoteExcluded;
 
-  final _cache = <String, _Docs>{};
+  Future<void> _need(String noteId) async {
+    if (!(isNoteExcluded?.call(noteId) ?? false)) return;
+    await db.comments.deleteNote(noteId);
+    throw const CommentException(CommentError.unavailable);
+  }
 
-  void _need(String noteId) {
-    if (isNoteExcluded?.call(noteId) ?? false) throw const CommentException(CommentError.unavailable);
+  String _path(String noteId) => 'workspaces/$wid/notes/$noteId/comments';
+
+  Future<Never> _lost(String noteId) async {
+    await db.comments.deleteNote(noteId);
+    throw const CommentException(CommentError.forbidden);
   }
 
   @override
   Future<List<CommentThread>> load(String noteId) async {
-    _need(noteId);
+    await _need(noteId);
     try {
-      final snaps = await store.list('workspaces/$wid/notes/$noteId/comments', limit: commentLoadLimit);
-      _cache[noteId] = {for (final d in snaps) d.id: d.data};
+      var limit = pageSize;
+      var snaps = await store.list(_path(noteId), limit: limit);
+      while (snaps.length >= limit) {
+        limit += pageSize;
+        snaps = await store.list(_path(noteId), limit: limit);
+      }
+      await db.comments.replace(noteId, {for (final d in snaps) d.id: d.data});
     } on DocUnavailable {
-      // Giữ bản đã tải; chưa từng tải thì chỉ còn lời đang chờ gửi.
+      // Giữ bản đã lưu; chưa từng tải thì chỉ còn lời đang chờ gửi.
     } on DocPermissionDenied {
-      throw const CommentException(CommentError.forbidden);
+      await _lost(noteId);
     }
     return _threads(noteId, await _view(noteId));
+  }
+
+  /// Nghe thay đổi của người khác khi màn bình luận đang mở. Kho không nghe được thì luồng rỗng. Mất mạng thì giữ bản đang có;
+  /// mất quyền thì xóa bản lưu, báo lỗi và ngừng.
+  Stream<List<CommentThread>> watch(String noteId) {
+    final live = store;
+    if (live is! LiveDocStore) return const Stream.empty();
+    StreamSubscription<List<DocSnap>>? sub;
+    late final StreamController<List<CommentThread>> out;
+    var limit = pageSize;
+    Future<void> serial = Future<void>.value();
+
+    Future<void> stop() async {
+      final s = sub;
+      sub = null;
+      await s?.cancel();
+    }
+
+    void listen() {
+      sub = live.watch(_path(noteId), limit: limit).listen((snaps) {
+        serial = serial.then((_) async {
+          if (out.isClosed || isNoteExcluded?.call(noteId) == true) return;
+          if (snaps.length >= limit) {
+            limit += pageSize;
+            await stop();
+            if (!out.isClosed) listen();
+            return;
+          }
+          await db.comments.replace(noteId, {for (final d in snaps) d.id: d.data});
+          if (isNoteExcluded?.call(noteId) == true) return await db.comments.deleteNote(noteId); // khóa đúng lúc đang lưu
+          final threads = _threads(noteId, await _view(noteId));
+          if (!out.isClosed) out.add(threads);
+        }).catchError((Object _) {}); // một bản hỏng (hoặc DB vừa đóng) không được chặn các bản sau
+      }, onError: (Object e) async {
+        if (e is! DocPermissionDenied) return;
+        await stop();
+        await db.comments.deleteNote(noteId);
+        if (!out.isClosed) out.addError(const CommentException(CommentError.forbidden));
+      });
+    }
+
+    out = StreamController<List<CommentThread>>(
+      onListen: listen,
+      onCancel: () async {
+        await stop();
+        unawaited(out.close());
+      },
+    );
+    return out.stream;
   }
 
   @override
   Future<void> save(CommentThread thread) async {
     final noteId = thread.noteId;
-    _need(noteId);
+    await _need(noteId);
     final view = await _view(noteId);
     final writes = <(String id, OutboxKind kind, Map<String, Object?> set)>[];
     for (var i = 0; i < thread.comments.length; i++) {
@@ -76,15 +139,17 @@ class CloudCommentsRepository implements CommentsRepository {
         await outbox.record(entity: 'comment', entityId: id, kind: kind, payload: {'noteId': noteId, 'set': set}, baseRevision: -1);
       }
     });
-    // Nhớ ngay: sau khi gửi xong (thao tác rời hàng đợi) mà mất mạng thì vẫn còn thấy.
-    final cache = _cache[noteId] ??= {};
+    // Lưu ngay: sau khi gửi xong (thao tác rời hàng đợi) mà mất mạng thì vẫn còn thấy.
+    final after = await db.comments.load(noteId);
     for (final (id, kind, set) in writes) {
-      _apply(cache, id, kind, set, DateTime.now().toUtc());
+      _apply(after, id, kind, set, DateTime.now().toUtc());
+      final doc = after[id];
+      if (doc != null) await db.comments.put(noteId, id, doc);
     }
   }
 
   Future<_Docs> _view(String noteId) async {
-    final docs = <String, Map<String, Object?>>{for (final e in (_cache[noteId] ?? const {}).entries) e.key: {...e.value}};
+    final docs = await db.comments.load(noteId);
     for (final op in await db.outbox.byStatus(OutboxStatus.pending)) {
       if (op.entity != 'comment') continue;
       final p = jsonDecode(op.payload) as Map<String, Object?>;
