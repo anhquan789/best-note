@@ -21,18 +21,21 @@ import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 
 /// Bản release phải nối repository thật (M1); chỉ debug/test dùng bản giả.
 final membersRepositoryProvider = Provider<MembersRepository>((ref) {
-  final own = _ownMembersRepository(ref);
+  final own = ref.watch(ownMembersRepositoryProvider);
   if (ref.watch(cloudAdminUidProvider) == null) return own;
   final wid = ref.watch(currentWorkspaceIdProvider);
   if (wid == localWorkspaceId) return own;
   return CloudMembersRepository(store: ref.watch(docStoreProvider)!, functions: ref.watch(functionsGatewayProvider)!, wid: wid, local: own);
 });
 
+/// Kho hồ sơ/thành viên của TÀI KHOẢN: luôn dùng DB gốc và outbox gốc, không theo không gian đang mở (đổi tên hồ sơ ở w1 không ghi vào outbox của w1).
+final ownMembersRepositoryProvider = Provider<MembersRepository>((ref) => _ownMembersRepository(ref));
+
 MembersRepository _ownMembersRepository(Ref ref) {
   if (ref.watch(useLocalDataProvider)) {
     // Phiên cục bộ: người dùng duy nhất của máy là Chủ sở hữu, chưa có tên (tự đặt ở Hồ sơ).
     final me = ref.watch(soleUserModeProvider) ? Member(id: ref.watch(meIdProvider), name: '', initial: '?', colorIndex: 0, role: WorkspaceRole.owner) : null;
-    return DriftMembersRepository(ref.watch(appDatabaseProvider), outbox: ref.watch(outboxRecorderProvider), ensureMe: me);
+    return DriftMembersRepository(ref.watch(baseDatabaseProvider), outbox: ref.watch(baseOutboxRecorderProvider), ensureMe: me);
   }
   return FakeMembersRepository();
 }

@@ -14,7 +14,10 @@ import '../db/app_database.dart';
 import '../sync/outbox_recorder.dart';
 import 'auth_providers.dart' show authRepositoryProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
+import '../local/local_workspace_store.dart' show localWorkspaceId;
+import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'sync_providers.dart';
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../db/open_database.dart';
 
 /// Bật repository thật cục bộ (Drift + outbox + đồng bộ). Mặc định TẮT (test dùng bản giả); `bootstrap` bật theo [realDataFor].
@@ -52,11 +55,23 @@ final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((
 
 /// DB cục bộ dùng chung cho mọi repository thật, **riêng cho từng người dùng** (SYNC-DESIGN lát 0): đổi tài khoản trên cùng máy thì
 /// mở DB khác (mọi repository dựng lại theo) và đóng DB cũ, nên người sau không thấy dữ liệu của người trước. Đóng khi provider bị hủy.
-final appDatabaseProvider = Provider<AppDatabase>((ref) {
+///
+/// Đây là DB GỐC (không gian cá nhân `p_<uid>`): đồng bộ, chuyển dữ liệu `local`, xóa không gian dùng nó. Màn nội dung dùng [appDatabaseProvider].
+final baseDatabaseProvider = Provider<AppDatabase>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid), workspaceId: 'p_$uid');
   ref.onDispose(db.close);
   return db;
+});
+
+/// DB của KHÔNG GIAN ĐANG MỞ cho mọi màn nội dung (ghi chú, thư mục, thẻ, mẫu, lịch, việc, tìm kiếm, thùng rác) và outbox (Q189).
+/// Không gian cá nhân (`p_<uid>`, `local-ws`) hoặc chưa chạy quản trị trên máy chủ thì là chính DB gốc; không gian chung `w…` là
+/// khung nhìn trên cùng kết nối ([AppDatabase.view]), nên đổi không gian dựng lại repository nhưng không mở thêm tệp.
+final appDatabaseProvider = Provider<AppDatabase>((ref) {
+  final base = ref.watch(baseDatabaseProvider);
+  final wid = ref.watch(currentWorkspaceIdProvider);
+  final personal = ref.watch(cloudAdminUidProvider) == null || wid == localWorkspaceId || wid == base.workspaceId || wid.startsWith('p_');
+  return personal ? base : AppDatabase.view(base, wid);
 });
 
 /// Tăng mỗi lần có ghi vào DB cục bộ (qua outbox). Danh sách ghi chú đọc lại khi số này đổi, nên ghi chú vừa tạo/sửa/xóa ở màn khác
@@ -70,10 +85,18 @@ class LocalWriteTick extends Notifier<int> {
 final localWriteTickProvider = NotifierProvider<LocalWriteTick, int>(LocalWriteTick.new);
 
 /// Xếp thao tác ghi vào outbox (cùng giao dịch với bản ghi) cho các repository Drift ở release; mã thao tác là UUID máy khách.
-final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>(
-  (ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), newOpId: newUuid, // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
-      onRecorded: () => Zone.root.run(() {
-        ref.read(localWriteTickProvider.notifier).bump();
-        ref.read(syncCoordinatorProvider).onLocalWrite();
-      })),
-);
+/// Ghi vào outbox của KHÔNG GIAN ĐANG MỞ; ghi ở không gian chung thì báo bộ điều phối đẩy ngay qua hub (Q189).
+final Provider<OutboxRecorder> outboxRecorderProvider = Provider<OutboxRecorder>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return _recorderFor(ref, db, shared: db.workspaceId != ref.watch(baseDatabaseProvider).workspaceId);
+});
+
+/// Như [outboxRecorderProvider] nhưng LUÔN ghi vào DB gốc (không gian cá nhân): chuyển dữ liệu `local`, hồ sơ tài khoản (Q189).
+final Provider<OutboxRecorder> baseOutboxRecorderProvider = Provider<OutboxRecorder>((ref) => _recorderFor(ref, ref.watch(baseDatabaseProvider), shared: false));
+
+OutboxRecorder _recorderFor(Ref ref, AppDatabase db, {required bool shared}) => OutboxRecorder(db, now: () => DateTime.now().toUtc(), newOpId: newUuid,
+    // Chạy ở zone gốc: `onRecorded` được gọi BÊN TRONG giao dịch của Drift; việc của bộ điều phối (truy vấn, hẹn giờ) phải ở ngoài zone giao dịch.
+    onRecorded: () => Zone.root.run(() {
+      ref.read(localWriteTickProvider.notifier).bump();
+      ref.read(syncCoordinatorProvider).onLocalWrite(shared: shared);
+    }));

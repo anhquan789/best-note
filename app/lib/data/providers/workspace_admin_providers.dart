@@ -29,7 +29,7 @@ final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((re
     store: ref.watch(docStoreProvider)!,
     functions: ref.watch(functionsGatewayProvider)!,
     uid: uid,
-    wipe: (wid) => ref.read(appDatabaseProvider).purgeWorkspace(wid),
+    wipe: (wid) => ref.read(baseDatabaseProvider).purgeWorkspace(wid),
     now: ref.watch(clockProvider),
   );
 });

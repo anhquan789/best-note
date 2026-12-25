@@ -62,6 +62,8 @@ void main() {
       functionsGatewayProvider.overrideWithValue(fn),
       // Ghi outbox mặc định gọi bộ điều phối đồng bộ ở Zone gốc (đồng hồ thật), giữ khóa DB trong đồng hồ giả của widget test.
       outboxRecorderProvider.overrideWith((ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.utc(2026), newOpId: () => 'op${ops++}')),
+      // Hồ sơ nay ghi vào DB gốc qua recorder gốc (review Q189): cũng không được kích bộ điều phối ở Zone gốc.
+      baseOutboxRecorderProvider.overrideWith((ref) => OutboxRecorder(ref.watch(baseDatabaseProvider), now: () => DateTime.utc(2026), newOpId: () => 'op${ops++}')),
     ]);
     addTearDown(c.dispose);
     await c.read(workspacesProvider.future);

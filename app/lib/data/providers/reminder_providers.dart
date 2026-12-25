@@ -19,7 +19,9 @@ import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../reminders/reminder_permission.dart';
 import '../reminders/reminder_scheduler.dart';
 import '../models/day_task.dart';
+import '../db/app_database.dart';
 import 'calendar_providers.dart';
+import 'database_providers.dart' show appDatabaseProvider, baseDatabaseProvider, useLocalDataProvider;
 import 'tasks_providers.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
@@ -50,13 +52,30 @@ final remindersAvailableProvider = Provider<bool>((ref) => ref.watch(reminderCoo
 /// Các ghi chú có nội dung phải che khỏi thông báo (khóa + ẩn xem trước).
 Set<String> _hiddenNoteIds(Map<String, NoteLockSettings> locks) => {for (final e in locks.entries) if (e.value.hidesContent) e.key};
 
+/// Sự kiện và việc của các không gian KHÁC không gian đang mở (đọc thẳng DB; chỉ khi dùng dữ liệu thật trong máy). Lỗi đọc thì coi như không có.
+Future<({List<CalendarEvent> events, List<DayTask> tasks})> _otherWorkspaceItems(Ref ref) async {
+  final events = <CalendarEvent>[], tasks = <DayTask>[];
+  if (!ref.read(useLocalDataProvider)) return (events: events, tasks: tasks);
+  try {
+    final base = ref.read(baseDatabaseProvider), active = ref.read(appDatabaseProvider).workspaceId;
+    for (final wid in await base.knownWorkspaceIds()) {
+      if (wid == active) continue;
+      final db = wid == base.workspaceId ? base : AppDatabase.view(base, wid);
+      events.addAll(await db.events.all());
+      tasks.addAll(await db.tasks.all());
+    }
+  } catch (_) {}
+  return (events: events, tasks: tasks);
+}
+
 /// Nghe lịch và đồng bộ lịch nhắc mỗi khi sự kiện đổi (không làm gì khi lời nhắc chưa khả dụng).
 final reminderAutoSyncProvider = Provider<void>((ref) {
   void run(AsyncValue<CalendarData> v, List<DayTask> tasks) {
     final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
     if (data == null || coordinator == null) return;
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
-    unawaited(coordinator.sync(data.events, tasks: tasks, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider)), l10n: lookupAppLocalizations(ref.read(localeProvider))).then<void>((_) {}, onError: (Object _) {}));
+    // Nhắc phủ MỌI không gian trên máy (Q189): nhắc của không gian không đang mở vẫn giữ, đổi không gian không làm mất.
+    unawaited(_otherWorkspaceItems(ref).then((other) => coordinator.sync([...data.events, ...other.events], tasks: [...tasks, ...other.tasks], now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider)), l10n: lookupAppLocalizations(ref.read(localeProvider))).then<void>((_) {}, onError: (Object _) {})).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
