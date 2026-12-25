@@ -15,6 +15,7 @@ import '../../data/local/local_workspace_store.dart' show localWorkspaceId;
 import '../../data/providers/sync_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../../data/sync/rejected_resolver.dart';
+import '../../data/firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 
 enum _Done { none, kept, discarded }
 
@@ -94,7 +95,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
     final change = ref.watch(rejectedChangeProvider(widget.opId));
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final wid = ref.watch(currentWorkspaceIdProvider);
-    final toPersonal = !canEdit && wid != localWorkspaceId && !wid.startsWith('p_'); // không sửa được ở không gian chung
+    final toPersonal = !canEdit && !isPersonalWorkspaceId(wid); // không sửa được ở không gian chung
     final actions = ref.watch(rejectedActionsProvider);
     final loaded = change.asData?.value;
     final showBar = _done == _Done.none && loaded != null;

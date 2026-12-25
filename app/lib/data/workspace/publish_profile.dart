@@ -1,5 +1,6 @@
 import '../firebase/doc_store.dart';
 import '../repositories/auth_repository.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalCloudId;
 import 'functions_gateway.dart';
 
 /// Đưa tên hiển thị mới lên tài khoản đăng nhập (kèm làm mới token) rồi vào các không gian chung bằng `syncMemberProfile` (Q190).
@@ -13,6 +14,6 @@ Future<void> publishProfileName({required ProfileNamePublisher auth, required Do
   } on DocPermissionDenied {
     return; // Rules R3 chưa deploy: chưa thể có không gian chung.
   }
-  if (memberships.every((m) => m.id.startsWith('p_'))) return;
+  if (memberships.every((m) => isPersonalCloudId(m.id))) return;
   await functions.call('syncMemberProfile', const {});
 }

@@ -5,6 +5,7 @@ import '../firebase/doc_store.dart';
 import '../models/member.dart';
 import '../repositories/members_repository.dart';
 import '../repositories/workspace_admin_repository.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalCloudId;
 import 'danger_policy.dart';
 import 'functions_gateway.dart';
 import 'workspace_policy.dart';
@@ -81,7 +82,7 @@ class CloudWorkspaceAdminRepository implements WorkspaceAdminRepository, SharedW
   Future<List<WorkspaceSummary>> _shared() async {
     final out = <WorkspaceSummary>[];
     for (final m in await store.list('users/$uid/memberships', limit: _listLimit)) {
-      if (m.id.startsWith('p_')) continue;
+      if (isPersonalCloudId(m.id)) continue;
       final role = WorkspaceRole.values.asNameMap()[m.data['role']];
       final Map<String, Object?>? ws;
       try {
