@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -5,6 +7,7 @@ import '../../core/state/prefs.dart';
 import '../security/app_lock.dart';
 import '../security/note_lock.dart';
 import 'app_lock_providers.dart';
+import 'database_providers.dart';
 
 const _key = 'pref.noteLocks';
 
@@ -24,6 +27,8 @@ class NoteLockSettingsNotifier extends Notifier<Map<String, NoteLockSettings>> {
       next.remove(noteId);
     }
     state = next;
+    // Khóa ghi chú thì bỏ bản lưu bình luận (trích đoạn) trên máy (Q206).
+    if (s.enabled && ref.read(useLocalDataProvider)) unawaited(ref.read(baseDatabaseProvider).comments.deleteNoteEverywhere(noteId));
     final p = ref.read(sharedPreferencesProvider);
     if (p != null) {
       try {

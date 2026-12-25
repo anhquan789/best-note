@@ -41,9 +41,20 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
   @override
   Future<List<CommentThread>> build() async {
     final repo = ref.watch(commentsRepositoryProvider);
+    ref.watch(noteLockSettingsProvider.select((m) => m.containsKey(noteId))); // khóa/mở khóa thì tải lại
     if (repo == null) throw const CommentException(CommentError.unavailable);
     return repo.load(noteId);
   }
+
+  /// Bản mới do người khác viết ([commentsLiveProvider]); đợi lần tải đầu để không bị nó ghi đè.
+  Future<void> replace(List<CommentThread> threads) async {
+    try {
+      await future;
+    } catch (_) {}
+    if (ref.mounted) state = AsyncData(threads);
+  }
+
+  void fail(Object error, StackTrace stack) => state = AsyncError(error, stack);
 
   String get _me => ref.read(meIdProvider);
   DateTime get _now => ref.read(clockProvider)();
@@ -114,6 +125,16 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
 }
 
 final commentThreadsProvider = AsyncNotifierProvider.autoDispose.family<CommentThreadsNotifier, List<CommentThread>, String>(CommentThreadsNotifier.new, retry: (_, _) => null);
+
+/// Nghe lời của người khác CHỈ khi màn bình luận đang mở (màn đó theo dõi provider này); đóng màn hoặc khóa ghi chú thì ngừng.
+final commentsLiveProvider = Provider.autoDispose.family<void, String>((ref, noteId) {
+  final repo = ref.watch(commentsRepositoryProvider);
+  final locked = ref.watch(noteLockSettingsProvider.select((m) => m.containsKey(noteId)));
+  if (repo is! CloudCommentsRepository || locked) return;
+  final threads = ref.watch(commentThreadsProvider(noteId).notifier);
+  final sub = repo.watch(noteId).listen(threads.replace, onError: threads.fail);
+  ref.onDispose(sub.cancel);
+});
 
 /// Số luồng ĐANG MỞ của ghi chú (cho chip ở trình soạn thảo); 0 khi chưa tải/không khả dụng.
 final openCommentCountProvider = Provider.autoDispose.family<int, String>((ref, noteId) => [for (final t in ref.watch(commentThreadsProvider(noteId)).asData?.value ?? const <CommentThread>[]) if (!t.resolved && !t.isEmpty) t].length);
