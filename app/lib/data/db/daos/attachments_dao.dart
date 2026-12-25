@@ -32,6 +32,9 @@ class AttachmentsDao {
         addedAt: a.addedAt.toUtc(),
       ));
 
+  /// Chuyển mọi đính kèm sang ghi chú [to] (đã có trong DB); tệp trên máy giữ nguyên.
+  Future<int> moveToNote(String from, String to) => (_db.update(_db.noteAttachmentRows)..where((t) => t.noteId.equals(from))).write(NoteAttachmentRowsCompanion(noteId: Value(to)));
+
   Future<int> delete(String id) => (_db.delete(_db.noteAttachmentRows)..where((t) => t.id.equals(id))).go();
 
   /// Xóa mọi đính kèm của ghi chú; trả số hàng đã xóa.

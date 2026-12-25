@@ -9033,6 +9033,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your content is still safe on this device.';
 
   @override
+  String get syncKeepPersonal => 'Save to my personal space';
+
+  @override
+  String get syncRejKeptPersonalTitle => 'Saved to your personal space';
+
+  @override
+  String get syncRejKeptPersonalBody =>
+      'Your content is now a new note in your personal space, with its attachments, and will be sent to your account when online. The team note is unchanged.';
+
+  @override
   String get syncKeepMine => 'Keep my version';
 
   @override

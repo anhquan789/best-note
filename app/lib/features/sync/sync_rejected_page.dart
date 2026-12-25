@@ -4,13 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../l10n/l10n.dart';
 import 'reject_reason.dart';
+import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/local/local_workspace_store.dart' show localWorkspaceId;
 import '../../data/providers/sync_providers.dart';
+import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../../data/sync/rejected_resolver.dart';
 
 enum _Done { none, kept, discarded }
@@ -29,6 +32,9 @@ class SyncRejectedPage extends ConsumerStatefulWidget {
 class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
   _Done _done = _Done.none;
   String? _newId;
+
+  /// Bản vừa giữ nằm ở không gian cá nhân (Q207): câu báo và nút mở khác đi.
+  bool _personal = false;
   bool _busy = false, _failed = false;
 
   void _back() {
@@ -87,6 +93,8 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
     final t = context.tokens;
     final change = ref.watch(rejectedChangeProvider(widget.opId));
     final canEdit = ref.watch(currentRoleProvider).canEdit;
+    final wid = ref.watch(currentWorkspaceIdProvider);
+    final toPersonal = !canEdit && wid != localWorkspaceId && !wid.startsWith('p_'); // không sửa được ở không gian chung
     final actions = ref.watch(rejectedActionsProvider);
     final loaded = change.asData?.value;
     final showBar = _done == _Done.none && loaded != null;
@@ -95,10 +103,17 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
       if (_done != _Done.none) {
         return StateBlock(
           art: const ToneArt(icon: 'check', tone: NoteTone.ok),
-          title: _done == _Done.kept ? context.l10n.syncRejKeptTitle : context.l10n.syncRejDiscardedTitle,
-          text: _done == _Done.kept ? context.l10n.syncRejKeptBody : context.l10n.syncRejDiscardedBody,
+          title: _done == _Done.kept ? (_personal ? context.l10n.syncRejKeptPersonalTitle : context.l10n.syncRejKeptTitle) : context.l10n.syncRejDiscardedTitle,
+          text: _done == _Done.kept ? (_personal ? context.l10n.syncRejKeptPersonalBody : context.l10n.syncRejKeptBody) : context.l10n.syncRejDiscardedBody,
           actions: [
-            if (_done == _Done.kept && _newId != null) PillButton(label: context.l10n.syncOpenNewNote, expand: false, onTap: () => context.push('/notes/edit/$_newId')),
+            if (_done == _Done.kept && _newId != null) PillButton(label: context.l10n.syncOpenNewNote, expand: false, onTap: () {
+              // Ghi chú ở cá nhân: chuyển sang đó trước, không thì trình soạn tìm ở không gian đang mở và không thấy.
+              if (_personal) {
+                ref.read(currentWorkspaceIdProvider.notifier).set(localWorkspaceId);
+                ref.read(currentRoleProvider.notifier).set(WorkspaceRole.owner);
+              }
+              context.push('/notes/edit/$_newId');
+            }),
             PillButton(label: context.l10n.syncBackToCenter, kind: BtnKind.tonal, expand: false, onTap: _back),
           ],
         );
@@ -192,14 +207,15 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 if (loaded.canKeepAsNote)
                   PillButton(
-                    label: context.l10n.syncKeepMine,
+                    label: toPersonal ? context.l10n.syncKeepPersonal : context.l10n.syncKeepMine,
                     leading: 'note',
-                    onTap: canEdit && !_busy
+                    onTap: (canEdit || toPersonal) && !_busy
                         ? () => _run(() async {
-                              final id = await actions.keepAsNewNote(widget.opId);
+                              final id = toPersonal ? await actions.keepAsPersonalNote(widget.opId) : await actions.keepAsNewNote(widget.opId);
                               if (mounted) {
                                 setState(() {
                                   _newId = id;
+                                  _personal = toPersonal;
                                   _done = _Done.kept;
                                 });
                               }

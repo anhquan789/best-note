@@ -8751,6 +8751,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get syncRejLoadFailBody => 'Nội dung của bạn vẫn an toàn trên máy.';
 
   @override
+  String get syncKeepPersonal => 'Lưu vào không gian cá nhân';
+
+  @override
+  String get syncRejKeptPersonalTitle => 'Đã lưu vào không gian cá nhân';
+
+  @override
+  String get syncRejKeptPersonalBody =>
+      'Nội dung của bạn thành ghi chú mới trong không gian cá nhân, kèm tệp đính kèm, và sẽ được gửi lên tài khoản khi có mạng. Ghi chú của nhóm giữ nguyên.';
+
+  @override
   String get syncKeepMine => 'Giữ bản của tôi';
 
   @override

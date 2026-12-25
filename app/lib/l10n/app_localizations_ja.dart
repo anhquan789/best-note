@@ -8410,6 +8410,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get syncRejLoadFailBody => '内容はこの端末に安全に保存されています。';
 
   @override
+  String get syncKeepPersonal => '個人スペースに保存';
+
+  @override
+  String get syncRejKeptPersonalTitle => '個人スペースに保存しました';
+
+  @override
+  String get syncRejKeptPersonalBody =>
+      '内容は添付ファイルとともに個人スペースの新しいノートになり、オンラインになるとアカウントに送信されます。チームのノートはそのままです。';
+
+  @override
   String get syncKeepMine => '自分の版を残す';
 
   @override
