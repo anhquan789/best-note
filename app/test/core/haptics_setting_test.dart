@@ -1,8 +1,11 @@
 import 'package:best_note/core/state/haptics.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/core/utils/note_time.dart';
+import 'package:best_note/data/models/note.dart';
 import 'package:best_note/data/providers/scoped_settings_providers.dart';
 import 'package:best_note/data/settings/gesture_prefs.dart';
+import 'package:best_note/features/notes/widgets/note_row.dart';
 import 'package:best_note/features/settings/gestures_page.dart';
 import 'package:best_note/features/settings/quick_settings_page.dart';
 import 'package:flutter/material.dart';
@@ -117,5 +120,27 @@ void main() {
     expect(_take(), ['SystemSound.play', 'SystemSound.play']);
     await h.tap();
     expect(_take(), isEmpty, reason: 'chạm thường không phát tiếng');
+  });
+
+  testWidgets('vuốt một dòng ghi chú: rung đúng một lần khi chạm ngưỡng; tắt rung thì không', (tester) async {
+    final c = await _app();
+    const note = NoteItem(id: 'n1', title: 'Biên bản', preview: 'x', time: NoteTime(NoteTimeKind.clock, text: '09:00'), pinned: false, folderId: '', tagIds: [], by: NoteUser('A', 'A', 0), collab: 0, colorIndex: 0);
+    await _open(tester, c, Scaffold(body: CustomScrollView(slivers: [NoteListSliver(notes: const [note], swipeRight: SwipeAction.pin, onSwipe: (_, _) async {})])));
+    Future<int> swipe() async {
+      _calls.clear();
+      final g = await tester.startGesture(tester.getCenter(find.text('Biên bản')));
+      for (var i = 0; i < 12; i++) {
+        await g.moveBy(const Offset(25, 0));
+        await tester.pump();
+      }
+      final n = _vibrations;
+      await g.up();
+      await tester.pumpAndSettle();
+      return n;
+    }
+
+    expect(await swipe(), 1);
+    c.read(hapticsEnabledProvider.notifier).set(false);
+    expect(await swipe(), 0);
   });
 }
