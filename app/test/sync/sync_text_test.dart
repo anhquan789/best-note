@@ -2,7 +2,7 @@ import 'package:best_note/core/widgets/app_icon.dart';
 import 'package:best_note/core/widgets/app_widgets.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
-import 'package:best_note/features/sync/sync_text.dart';
+import 'package:best_note/core/widgets/sync_text.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';

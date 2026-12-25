@@ -10,7 +10,7 @@ import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/sync_providers.dart' show docStoreProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
-import 'package:best_note/features/sync/sync_text.dart';
+import 'package:best_note/core/widgets/sync_text.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
