@@ -12,6 +12,7 @@ import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/local/local_workspace_admin_repository.dart';
+import 'package:best_note/data/local/local_workspace_store.dart' show LocalWorkspaceStore;
 import 'package:best_note/data/workspace/cloud_workspace_repositories.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';

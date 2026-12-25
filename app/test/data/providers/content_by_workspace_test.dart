@@ -150,7 +150,7 @@ void main() {
       ed.setTitle('Ghi chú mới');
       await ed.flush();
       final w1 = AppDatabase.view(c.read(baseDatabaseProvider), 'w1');
-      expect(await w1.notes.all(), isEmpty);
+      expect(await w1.notes.listActive(), isEmpty);
       expect(await w1.outbox.byStatus(OutboxStatus.pending), isEmpty);
       expect(c.read(editorProvider(args)).requireValue.save, SaveStatus.failed);
       expect(c.read(editorProvider(args)).requireValue.doc.title, 'Ghi chú mới');
