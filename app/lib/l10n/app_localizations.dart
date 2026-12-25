@@ -1348,6 +1348,12 @@ abstract class AppLocalizations {
   /// **'Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.'**
   String get notesEmptyText;
 
+  /// No description provided for @notesEmptyTextSolo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi lại ý tưởng, biên bản họp, danh sách việc.'**
+  String get notesEmptyTextSolo;
+
   /// No description provided for @notesCreate.
   ///
   /// In vi, this message translates to:
@@ -1779,6 +1785,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch.'**
   String get calEmptyText;
+
+  /// No description provided for @calEmptyTextSolo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo cuộc họp đầu tiên để thấy trên lịch.'**
+  String get calEmptyTextSolo;
 
   /// No description provided for @calCreateEvent.
   ///
@@ -11481,6 +11493,12 @@ abstract class AppLocalizations {
   /// **'Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.'**
   String get foldersEmptyText;
 
+  /// No description provided for @foldersEmptyTextSolo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gom ghi chú theo chủ đề hoặc khách hàng để dễ tìm.'**
+  String get foldersEmptyTextSolo;
+
   /// No description provided for @foldersCreateFirst.
   ///
   /// In vi, this message translates to:
@@ -13797,6 +13815,12 @@ abstract class AppLocalizations {
   /// **'Đính kèm PDF, Word, Excel, ảnh… để cả team cùng xem (tối đa 25 MB mỗi tệp).'**
   String get attachmentEmptyText;
 
+  /// No description provided for @attachmentEmptyTextSolo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đính kèm PDF, Word, Excel, ảnh… (tối đa 25 MB mỗi tệp).'**
+  String get attachmentEmptyTextSolo;
+
   /// No description provided for @attachmentEmptyViewOnly.
   ///
   /// In vi, this message translates to:
@@ -13898,6 +13922,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh).'**
   String get imageEmptyText;
+
+  /// No description provided for @imageEmptyTextSolo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm ảnh từ thư viện hoặc chụp mới (tối đa 25 MB mỗi ảnh).'**
+  String get imageEmptyTextSolo;
 
   /// No description provided for @imageEmptyViewOnly.
   ///
@@ -21979,6 +22009,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú.'**
   String get dailyGhostText;
+
+  /// No description provided for @dailyGhostTextSolo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu gõ hoặc chạm bên dưới để tạo.'**
+  String get dailyGhostTextSolo;
 
   /// No description provided for @dailyGhostViewOnly.
   ///

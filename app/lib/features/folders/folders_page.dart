@@ -127,7 +127,7 @@ class FoldersPage extends ConsumerWidget {
           StateBlock(
             art: const ToneArt(icon: 'folder', tone: NoteTone.neutral),
             title: context.l10n.foldersEmptyTitle,
-            text: context.l10n.foldersEmptyText,
+            text: teamCopy(ref, context.l10n.foldersEmptyText, solo: context.l10n.foldersEmptyTextSolo),
             actions: [
               if (canEdit)
                 PillButton(label: context.l10n.foldersCreateFirst, leading: 'plus', expand: false, onTap: () => openForm())

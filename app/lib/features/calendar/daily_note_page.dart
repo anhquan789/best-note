@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/sync_text.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
@@ -312,7 +313,7 @@ class _Ghost extends StatelessWidget {
         const SizedBox(height: AppTokens.s2),
         Text(l.dailyGhostTitle(labels.dayMonth(day)), textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800)),
         const SizedBox(height: AppTokens.s2),
-        Text(canEdit ? l.dailyGhostText : l.dailyGhostViewOnly, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+        Consumer(builder: (context, ref, _) => Text(canEdit ? teamCopy(ref, l.dailyGhostText, solo: l.dailyGhostTextSolo) : l.dailyGhostViewOnly, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
         if (canEdit) ...[
           const SizedBox(height: AppTokens.s3),
           PillButton(label: l.dailyCreate, kind: BtnKind.primary, leading: 'plus', expand: false, onTap: onCreate),

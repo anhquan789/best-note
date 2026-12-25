@@ -97,7 +97,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
           return StateBlock(
             art: const ToneArt(icon: 'file', tone: NoteTone.neutral),
             title: context.l10n.attachmentEmptyTitle,
-            text: canEdit ? context.l10n.attachmentEmptyText : context.l10n.attachmentEmptyViewOnly,
+            text: canEdit ? teamCopy(ref, context.l10n.attachmentEmptyText, solo: context.l10n.attachmentEmptyTextSolo) : context.l10n.attachmentEmptyViewOnly,
             actions: [if (canEdit) KeyedSubtree(key: const Key('att-empty-add'), child: PillButton(label: context.l10n.attachmentAdd, leading: 'plus', expand: false, onTap: _add))],
           );
         }

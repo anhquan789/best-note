@@ -702,6 +702,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ghi lại ý tưởng, biên bản họp, danh sách việc — cả team cùng xem và sửa.';
 
   @override
+  String get notesEmptyTextSolo =>
+      'Ghi lại ý tưởng, biên bản họp, danh sách việc.';
+
+  @override
   String get notesCreate => 'Tạo ghi chú';
 
   @override
@@ -937,6 +941,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get calEmptyText =>
       'Tạo cuộc họp đầu tiên — cả team sẽ thấy trên lịch.';
+
+  @override
+  String get calEmptyTextSolo => 'Tạo cuộc họp đầu tiên để thấy trên lịch.';
 
   @override
   String get calCreateEvent => 'Tạo sự kiện';
@@ -6358,6 +6365,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Gom ghi chú theo chủ đề hoặc khách hàng để cả team dễ tìm.';
 
   @override
+  String get foldersEmptyTextSolo =>
+      'Gom ghi chú theo chủ đề hoặc khách hàng để dễ tìm.';
+
+  @override
   String get foldersCreateFirst => 'Tạo thư mục đầu tiên';
 
   @override
@@ -7665,6 +7676,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đính kèm PDF, Word, Excel, ảnh… để cả team cùng xem (tối đa 25 MB mỗi tệp).';
 
   @override
+  String get attachmentEmptyTextSolo =>
+      'Đính kèm PDF, Word, Excel, ảnh… (tối đa 25 MB mỗi tệp).';
+
+  @override
   String get attachmentEmptyViewOnly => 'Ghi chú này chưa có tệp đính kèm.';
 
   @override
@@ -7722,6 +7737,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get imageEmptyText =>
       'Thêm ảnh từ thư viện hoặc chụp mới để cả team cùng xem (tối đa 25 MB mỗi ảnh).';
+
+  @override
+  String get imageEmptyTextSolo =>
+      'Thêm ảnh từ thư viện hoặc chụp mới (tối đa 25 MB mỗi ảnh).';
 
   @override
   String get imageEmptyViewOnly => 'Ghi chú này chưa có ảnh.';
@@ -12288,6 +12307,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get dailyGhostText =>
       'Bắt đầu gõ hoặc chạm bên dưới để tạo. Cả team sẽ thấy cùng một ghi chú.';
+
+  @override
+  String get dailyGhostTextSolo => 'Bắt đầu gõ hoặc chạm bên dưới để tạo.';
 
   @override
   String get dailyGhostViewOnly =>

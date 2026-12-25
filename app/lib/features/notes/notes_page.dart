@@ -178,7 +178,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
           return StateBlock(
             art: const ToneArt(icon: 'notes', tone: NoteTone.neutral),
             title: context.l10n.noteViewsEmptyTitle,
-            text: context.l10n.notesEmptyText,
+            text: teamCopy(ref, context.l10n.notesEmptyText, solo: context.l10n.notesEmptyTextSolo),
             actions: [
               if (canEdit)
                 PillButton(label: context.l10n.notesCreate, leading: 'plus', expand: false, onTap: () => context.push('/notes/new'))
