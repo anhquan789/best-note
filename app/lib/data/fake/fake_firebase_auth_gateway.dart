@@ -1,11 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 
+import '../auth/provider_sign_in.dart';
 import '../firebase/firebase_auth_gateway.dart';
+import '../repositories/auth_repository.dart';
 
 /// Cổng Firebase Auth giả (test): tài khoản trong bộ nhớ, ghi lại lệnh đã gọi, giả lập lỗi và phiên bị hủy từ xa.
 class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   final _accounts = <String, String>{}; // email → mật khẩu
   final _ids = <String, String>{};
+  final _providers = <String, Set<String>>{}; // uid → nhà cung cấp đã liên kết
+  final _idp = <String, String>{}; // 'google.com|sub' → uid
+  final _names = <String, String>{};
   final calls = <String>[];
   final resetSent = <String>[];
   String? lastEmail;
@@ -19,7 +25,11 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   void addAccount(String email, String password) {
     _accounts[email.toLowerCase()] = password;
     _ids.putIfAbsent(email.toLowerCase(), () => 'uid-${_ids.length + 1}');
+    _providers.putIfAbsent(_ids[email.toLowerCase()]!, () => {}).add('password');
   }
+
+  /// Các nhà cung cấp đã liên kết với [uid] (kiểm một uid nhiều phương thức).
+  Set<String> linkedProviders(String uid) => _providers[uid] ?? {};
 
   /// Có sẵn một phiên (mô phỏng khôi phục phiên khi mở lại app).
   void restore({required String email, String? displayName}) {
@@ -45,7 +55,7 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   }
 
   AuthGatewayUser _login(String email) {
-    final u = AuthGatewayUser(id: _ids[email]!, email: email);
+    final u = AuthGatewayUser(id: _ids[email]!, email: email, displayName: _names[_ids[email]]);
     _user = u;
     _changes.add(u);
     return u;
@@ -76,6 +86,49 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
     _maybeFail();
     if (_accounts[email] != password) throw const AuthGatewayException('invalid-credential');
     return _login(email);
+  }
+
+  static String _providerId(AuthProviderKind k) => k == AuthProviderKind.apple ? 'apple.com' : 'google.com';
+
+  Map<String, Object?> _claims(ProviderCredential c) => (jsonDecode(c.idToken ?? '{}') as Map).cast<String, Object?>();
+
+  @override
+  Future<AuthGatewayUser> signInWithCredential(ProviderCredential credential) async {
+    calls.add('signInWithCredential');
+    await gate?.future;
+    _maybeFail();
+    final pid = _providerId(credential.kind);
+    final claims = _claims(credential);
+    final email = (claims['email'] as String).toLowerCase();
+    final key = '$pid|${claims['sub']}';
+    var uid = _idp[key];
+    if (uid == null) {
+      final owner = _ids[email];
+      if (owner != null) throw const AuthGatewayException('account-exists-with-different-credential');
+      uid = 'uid-${_ids.length + 1}';
+      _ids[email] = uid;
+      _idp[key] = uid;
+      _providers[uid] = {pid};
+      if (claims['display_name'] != null) _names[uid] = claims['display_name'] as String;
+    }
+    final u = AuthGatewayUser(id: uid, email: email, displayName: _names[uid], providerId: pid);
+    _user = u;
+    _changes.add(u);
+    return u;
+  }
+
+  @override
+  Future<void> linkCredential(ProviderCredential credential) async {
+    calls.add('linkCredential');
+    _maybeFail();
+    final u = _user;
+    if (u == null) throw const AuthGatewayException('no-current-user');
+    final pid = _providerId(credential.kind);
+    final key = '$pid|${_claims(credential)['sub']}';
+    final owner = _idp[key];
+    if (owner != null && owner != u.id) throw const AuthGatewayException('credential-already-in-use');
+    _idp[key] = u.id;
+    _providers.putIfAbsent(u.id, () => {}).add(pid);
   }
 
   @override
@@ -119,6 +172,7 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
     _maybeFail();
     final u = _user;
     if (u == null) throw const AuthGatewayException('no-current-user');
-    _user = AuthGatewayUser(id: u.id, email: u.email, displayName: name);
+    _names[u.id] = name;
+    _user = AuthGatewayUser(id: u.id, email: u.email, displayName: name, providerId: u.providerId);
   }
 }

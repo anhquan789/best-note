@@ -8,8 +8,9 @@ class AuthUser {
   final AuthProviderKind provider;
 }
 
-/// [cancelled]: người dùng đóng cửa sổ đăng nhập (không phải lỗi); [sessionExpired]: phải đăng nhập lại; [accountDeleted]: tài khoản đã bị xóa.
-enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled }
+/// [cancelled]: người dùng đóng cửa sổ đăng nhập (không phải lỗi); [sessionExpired]: phải đăng nhập lại; [accountDeleted]: tài khoản đã bị xóa;
+/// [notConfigured]: nhà cung cấp chưa được cấu hình ở bản này; [accountExistsWithDifferentCredential]: email đã có tài khoản bằng phương thức khác (cần đăng nhập bằng cách cũ để liên kết).
+enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled, notConfigured, accountExistsWithDifferentCredential }
 
 class AuthException implements Exception {
   const AuthException(this.code, [this.message = '']);
