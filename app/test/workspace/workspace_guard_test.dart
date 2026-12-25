@@ -141,6 +141,24 @@ void main() {
     expect(c.read(lostWorkspaceIdsProvider), {'w1'});
   });
 
+  test('bị đuổi rồi được mời lại: nơi đó không còn bị coi là đã mất (trình soạn lưu lại được)', () async {
+    final c = make();
+    c.listen(workspaceGuardProvider, (_, _) {});
+    await c.read(workspacesProvider.future);
+    await c.read(workspacesProvider.notifier).switchTo('w1');
+    final w1 = repo.items.last;
+    repo.items = [repo.items.first];
+    await c.read(workspaceLostHandlerProvider)({'w1'});
+    await c.read(workspacesProvider.future);
+    await settle();
+    expect(c.read(lostWorkspaceIdsProvider), {'w1'});
+    repo.items = [repo.items.first, w1];
+    c.invalidate(workspacesProvider);
+    await c.read(workspacesProvider.future);
+    await settle();
+    expect(c.read(lostWorkspaceIdsProvider), isEmpty);
+  });
+
   test('đang ở cá nhân, hoặc w1 còn nguyên: không đổi gì, không thông báo', () async {
     final c = make();
     c.listen(workspaceGuardProvider, (_, _) {});
