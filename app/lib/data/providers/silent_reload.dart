@@ -9,6 +9,7 @@ class SilentReload<T> {
   final void Function(T fresh) apply;
 
   var _busy = 0;
+  var _gen = 0; // tăng mỗi lần có thao tác ghi bắt đầu: kết quả đọc xuyên qua một thao tác ghi là cũ
   var _again = false;
   var _running = false;
   var _disposed = false;
@@ -26,7 +27,10 @@ class SilentReload<T> {
   }
 
   /// Dạng cặp cho thân hàm dài: `begin()` TRƯỚC khi đặt bản lạc quan, `end()` trong `finally`.
-  void begin() => _busy++;
+  void begin() {
+    _busy++;
+    _gen++;
+  }
 
   void end() {
     _busy--;
@@ -43,6 +47,7 @@ class SilentReload<T> {
     try {
       do {
         _again = false;
+        final gen = _gen;
         final T fresh;
         try {
           fresh = await load();
@@ -50,9 +55,10 @@ class SilentReload<T> {
           return; // giữ dữ liệu đang hiện
         }
         if (_disposed) return;
-        if (_busy > 0) {
-          _again = true; // có thao tác chen vào lúc đang đọc: bỏ kết quả cũ, đọc lại sau khi xong
-          return;
+        if (_busy > 0 || gen != _gen) {
+          _again = true; // có thao tác ghi chen vào lúc đang đọc: bỏ kết quả cũ, đọc lại khi xong
+          if (_busy > 0) return;
+          continue;
         }
         apply(fresh);
       } while (_again && _busy == 0);

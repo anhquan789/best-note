@@ -149,10 +149,81 @@ void main() {
     await settle();
     expect(c.read(tasksProvider).value!.tasks.where((t) => t.id == 'k-bad'), isEmpty);
   });
+  test('lịch: sửa rồi xóa rồi hoàn tác khi danh sách tải lại giữa chừng vẫn đúng một bản', () async {
+    c = make();
+    track(calendarProvider);
+    await c.read(calendarProvider.future);
+    final n = c.read(calendarProvider.notifier);
+    final e = await n.createTimed(id: 'e2', title: 'Họp', startUtc: DateTime.utc(2026, 12, 21, 3), endUtc: DateTime.utc(2026, 12, 21, 4), tz: 'UTC');
+    final f = n.edit(e.copyWith(title: 'Họp đổi'));
+    pulled();
+    final saved = await f;
+    final d = n.delete('e2', revision: saved.revision);
+    pulled();
+    final removed = await d;
+    await settle();
+    expect(c.read(calendarProvider).value!.events, isEmpty);
+    final r = n.restore(removed);
+    pulled();
+    await r;
+    await settle();
+    final list = c.read(calendarProvider).value!.events.where((x) => x.id == 'e2').toList();
+    expect(list, hasLength(1));
+    expect(list.single.title, 'Họp đổi');
+  });
+
+  test('việc: đánh dấu xong khi tải lại giữa chừng; thùng rác: khôi phục/xóa hẳn; mẫu: tạo/đổi tên/xóa/hoàn tác', () async {
+    c = make();
+    track(tasksProvider);
+    await c.read(tasksProvider.future);
+    final tn = c.read(tasksProvider.notifier);
+    await tn.create('A', DateTime(2026, 12, 22), id: 'k2');
+    final t = tn.toggleDone('k2');
+    pulled();
+    expect((await t).done, isTrue);
+    await settle();
+    expect(c.read(tasksProvider).value!.byId('k2')!.done, isTrue);
+
+    track(trashProvider);
+    for (final id in ['t1', 't2']) {
+      await db.notes.insert(NoteRecord(doc: NoteDocument(id: id, title: id, folderId: '', revision: 2, blocks: const []), updatedAt: now, pinned: false, colorIndex: 0, icon: '', authorId: 'u1', tagIds: const [], deletedAt: now, deletedBy: 'u1'));
+    }
+    pulled();
+    await settle();
+    final trn = c.read(trashProvider.notifier);
+    final one = c.read(trashProvider).value!.firstWhere((x) => x.id == 't1');
+    final rs = trn.restore(one);
+    pulled();
+    await rs;
+    await settle();
+    expect(c.read(trashProvider).value!.map((x) => x.id), ['t2']);
+    final ps = trn.purge(c.read(trashProvider).value!.single);
+    pulled();
+    await ps;
+    await settle();
+    expect(c.read(trashProvider).value, isEmpty);
+
+    track(templatesProvider);
+    await c.read(templatesProvider.future);
+    final mn = c.read(templatesProvider.notifier);
+    final created = await mn.create('Mẫu mới', const [TemplateBlock(TemplateBlockKind.paragraph, 'x')]);
+    final rn = mn.rename(created.id, 'Mẫu đổi tên');
+    pulled();
+    await rn;
+    final del = mn.delete(created.id);
+    pulled();
+    final gone = await del;
+    final undo = mn.undoDelete(gone.template, gone.index);
+    pulled();
+    await undo;
+    await settle();
+    final names = c.read(templatesProvider).value!.where((x) => x.custom).map((x) => x.name);
+    expect(names, ['Mẫu đổi tên']);
+  });
 }
 
 class _FailingTasks extends DriftTasksRepository {
-  _FailingTasks(AppDatabase db) : super(db, timeZone: () => 'UTC');
+  _FailingTasks(super.db) : super(timeZone: () => 'UTC');
   @override
   Future<DayTask> create(DayTask t) async => throw StateError('hỏng');
 }
