@@ -32,11 +32,11 @@ void main() {
 
   tearDown(() => dir.deleteSync(recursive: true));
 
-  TolerantComparator comparator() => TolerantComparator(Uri.parse('${dir.uri}placeholder_test.dart'));
+  TolerantComparator comparator([Map<String, double> legacy = const {}]) =>
+      TolerantComparator(Uri.parse('${dir.uri}placeholder_test.dart'), legacy: legacy);
 
-  test('ngưỡng là 0,5–2% (không phải 50%)', () {
-    expect(goldenTolerance, lessThanOrEqualTo(0.02));
-    expect(goldenTolerance, greaterThan(0));
+  test('ngưỡng chặt là 0,5% (tỉ lệ 0,005, không phải 50%)', () {
+    expect(goldenTolerance, 0.005);
   });
 
   test('ảnh giống hệt thì đạt', () async {
@@ -49,5 +49,33 @@ void main() {
       () => comparator().compare(changed, Uri.parse('base.png')),
       throwsA(isA<FlutterError>()),
     );
+  });
+
+  group('golden cũ (danh sách ngoại lệ)', () {
+    test('ảnh cũ lệch 5% nhưng ngưỡng riêng 8% thì đạt', () async {
+      final changed = await _image(5);
+      expect(await comparator({'base.png': 8}).compare(changed, Uri.parse('base.png')), isTrue);
+    });
+
+    test('ảnh cũ lệch quá ngưỡng riêng thì đỏ', () async {
+      final changed = await _image(5);
+      expect(() => comparator({'base.png': 3}).compare(changed, Uri.parse('base.png')), throwsA(isA<FlutterError>()));
+    });
+
+    test('ảnh cũ đã khớp ngặt mà còn trong danh sách thì báo phải xóa (bánh cóc)', () async {
+      expect(
+        () => comparator({'base.png': 3}).compare(baseline, Uri.parse('base.png')),
+        throwsA(isA<FlutterError>().having((e) => e.message, 'message', contains('golden_legacy.json'))),
+      );
+    });
+
+    test('ảnh không có trong danh sách luôn dùng ngưỡng chặt', () async {
+      final changed = await _image(5);
+      expect(() => comparator({'khac.png': 50}).compare(changed, Uri.parse('base.png')), throwsA(isA<FlutterError>()));
+    });
+  });
+
+  test('goldenKey lấy đường dẫn từ thư mục test/', () {
+    expect(goldenKey(Uri.parse('file:///x/app/test/calendar/'), Uri.parse('goldens/a.png')), 'calendar/goldens/a.png');
   });
 }
