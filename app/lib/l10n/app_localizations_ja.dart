@@ -8351,6 +8351,38 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get syncRejReasonPermission =>
+      'このワークスペースを編集する権限がなくなりました。必要なら内容をコピーするか、オーナーに権限の復元を依頼してください。';
+
+  @override
+  String get syncRejReasonLocked =>
+      'ノートがロックされているため、端末の外には送信されませんでした。必要なら内容をコピーしてから、変更を破棄してください。';
+
+  @override
+  String get syncRejReasonGone =>
+      'この項目はサーバーにありません。ほかの人が削除した可能性があります。必要な内容を残してから破棄してください。';
+
+  @override
+  String get syncRejReasonPurged => 'この項目は別の場所で完全に削除されました。必要な内容を残してから破棄してください。';
+
+  @override
+  String get syncRejReasonTooLarge =>
+      '内容が大きすぎて同期できません（上限は約900KB）。短いノートに分けてください。';
+
+  @override
+  String get syncRejReasonApp =>
+      'アプリがこの変更を送信できませんでした。アプリを更新してください。内容は端末に残っています。';
+
+  @override
+  String get syncRejReasonUnknown =>
+      'サーバーがこの変更を受け付けませんでした。内容は端末に残っています。必要ならコピーして、もう一度編集してください。';
+
+  @override
+  String syncRejTechDetail(String code) {
+    return '技術情報：$code';
+  }
+
+  @override
   String get syncRejDefaultReason => 'サーバーがこの変更を受け付けませんでした。';
 
   @override

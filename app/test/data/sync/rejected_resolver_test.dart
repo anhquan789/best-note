@@ -70,6 +70,15 @@ void main() {
     expect(r.title, 'Menu tiệc (sửa lần 2)');
   });
 
+  test('bình luận bị từ chối: đọc và chép lại được đúng lời đã viết', () async {
+    await db.outbox.enqueue(OutboxOp(opId: 'bl', entity: 'comment', entityId: 'c1', kind: OutboxKind.create, payload: '{"noteId":"n1","set":{"body":"Dòng một\\nDòng hai","by":"u1"}}', baseRevision: -1, createdAt: t0));
+    await db.outbox.markRejected('bl', reason: 'note_locked');
+    final r = (await resolver.load('bl'))!;
+    expect(r.lines, ['Dòng một', 'Dòng hai']);
+    expect(r.canKeepAsNote, isFalse);
+    expect(await resolver.copyText('bl'), 'Dòng một\nDòng hai');
+  });
+
   test('load trả null khi không tồn tại hoặc không phải bị từ chối', () async {
     expect(await resolver.load('khong-co'), isNull);
     await db.outbox.enqueue(OutboxOp(opId: 'p', entity: 'note', entityId: 'n9', kind: OutboxKind.update, payload: '{}', baseRevision: 1, createdAt: t0));

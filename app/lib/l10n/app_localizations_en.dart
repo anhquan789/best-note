@@ -8969,6 +8969,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get syncRejReasonPermission =>
+      'You no longer have permission to edit in this workspace. Copy the content if you need it, or ask the owner to restore your access.';
+
+  @override
+  String get syncRejReasonLocked =>
+      'The note is locked, so this was not sent from your device. Copy the content if you need it, then discard the change.';
+
+  @override
+  String get syncRejReasonGone =>
+      'This item is no longer on the server; someone else may have deleted it. Keep what you need, then discard the change.';
+
+  @override
+  String get syncRejReasonPurged =>
+      'This item was permanently deleted elsewhere. Keep what you need, then discard the change.';
+
+  @override
+  String get syncRejReasonTooLarge =>
+      'The content is too large to sync (about 900 KB at most). Split it into several shorter notes.';
+
+  @override
+  String get syncRejReasonApp =>
+      'The app could not send this change. Update the app; your content is still on this device.';
+
+  @override
+  String get syncRejReasonUnknown =>
+      'The server did not accept this change. Your content is still on this device; copy it if needed and try editing again.';
+
+  @override
+  String syncRejTechDetail(String code) {
+    return 'Technical detail: $code';
+  }
+
+  @override
   String get syncRejDefaultReason => 'The server didn\'t accept this change.';
 
   @override

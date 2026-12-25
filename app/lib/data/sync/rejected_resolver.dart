@@ -15,14 +15,17 @@ import 'payloads.dart';
 
 /// Một thay đổi bị máy chủ từ chối (mất quyền, ghi chú đã bị xóa...), dựng sẵn để hiển thị.
 class RejectedChange {
-  const RejectedChange({required this.opId, required this.title, required this.reason, required this.lines, required this.canKeepAsNote});
+  const RejectedChange({required this.opId, required this.title, required this.reason, required this.lines, required this.canKeepAsNote, this.isComment = false});
   final String opId, title, reason;
 
-  /// Nội dung người dùng đã nhập (mỗi khối một dòng; việc có "☐/☑" đầu dòng). Rỗng với loại không phải ghi chú.
+  /// Nội dung người dùng đã nhập (mỗi khối một dòng; việc có "☐/☑" đầu dòng; bình luận là chính lời đã viết). Rỗng với loại khác.
   final List<String> lines;
 
   /// Chỉ ghi chú mới có thể "giữ bản của tôi" thành ghi chú mới.
   final bool canKeepAsNote;
+
+  /// Bình luận không có tiêu đề: màn gọi nó là "Bình luận".
+  final bool isComment;
 }
 
 /// Xử lý thay đổi bị từ chối: không bao giờ tự xóa chữ người dùng đã gõ; người dùng chọn giữ thành ghi chú mới, sao chép hoặc bỏ.
@@ -60,26 +63,32 @@ class RejectedResolver {
     if (op == null) return null;
     final doc = await _noteDoc(op);
     var title = doc?.title ?? '';
+    var lines = [for (final b in doc?.blocks ?? const <DocBlock>[]) lineOf(b)];
     if (doc == null) {
       try {
         final v = jsonDecode(op.payload);
         final raw = v is Map ? (v['title'] ?? v['name']) : null;
         if (raw is String) title = raw;
+        // Bình luận: lời nằm ở `set.body`; không hiện ra thì người dùng mất chữ khi bấm Bỏ.
+        final set = v is Map ? v['set'] : null;
+        final body = op.entity == 'comment' && set is Map ? set['body'] : null;
+        if (body is String && body.trim().isNotEmpty) lines = body.split('\n');
       } catch (_) {}
     }
     return RejectedChange(
       opId: opId,
       title: title.trim(),
       reason: op.lastError ?? '',
-      lines: [for (final b in doc?.blocks ?? const <DocBlock>[]) lineOf(b)],
+      lines: lines,
       canKeepAsNote: doc != null,
+      isComment: op.entity == 'comment',
     );
   }
 
   /// Văn bản thuần để dán đi nơi khác: tiêu đề rồi từng dòng. null khi thao tác không còn bị từ chối.
   Future<String?> copyText(String opId) async {
     final r = await load(opId);
-    return r == null ? null : [r.title, ...r.lines].join('\n');
+    return r == null ? null : [if (r.title.isNotEmpty || r.lines.isEmpty) r.title, ...r.lines].join('\n');
   }
 
   /// Tạo ghi chú MỚI (id mới, revision 1, ngoài mọi thư mục) từ nội dung hiện tại, bỏ ghi chú cũ và hàng đợi của nó khỏi máy.
