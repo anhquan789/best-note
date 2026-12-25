@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../data/db/daos/outbox_dao.dart';
 import '../../data/db/outbox_op.dart';
 import '../../data/providers/auth_providers.dart';
 import '../../data/providers/database_providers.dart';
@@ -62,9 +63,19 @@ class _LogoutSheetState extends ConsumerState<_LogoutSheet> {
     unawaited(_load());
   }
 
+  /// Cùng nguồn đếm với Trung tâm đồng bộ: cá nhân và chờ gửi nơi khác, cộng bị từ chối và xung đột ở không gian chung.
+  Future<OutboxCounts> _allCounts(OutboxDao outbox) async {
+    final c = await outbox.countsWithElsewhere();
+    return OutboxCounts(
+      pending: c.own.pending + c.pendingElsewhere,
+      conflict: c.own.conflict + await outbox.countElsewhere(OutboxStatus.conflict),
+      rejected: c.own.rejected + await outbox.countRejectedElsewhere(),
+    );
+  }
+
   Future<OutboxCounts> _load() async {
     final outbox = ref.read(baseDatabaseProvider).outbox;
-    final c = _localOnly ? const OutboxCounts(pending: 0, conflict: 0, rejected: 0) : await outbox.countsAll();
+    final c = _localOnly ? const OutboxCounts(pending: 0, conflict: 0, rejected: 0) : await _allCounts(outbox);
     final items = c.total == 0 ? const <OutboxOp>[] : await outbox.unsentAll(limit: _shownItems);
     if (mounted) {
       setState(() {

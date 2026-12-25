@@ -206,13 +206,6 @@ class OutboxDao {
     );
   }
 
-  /// Số thao tác chưa lên máy chủ của MỌI không gian trong DB (đăng xuất phải nói đúng tổng).
-  Future<OutboxCounts> countsAll() async {
-    final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox GROUP BY status', readsFrom: {_t}).get();
-    int of(OutboxStatus s) => rows.where((r) => r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;
-    return OutboxCounts(pending: of(OutboxStatus.pending), conflict: of(OutboxStatus.conflict), rejected: of(OutboxStatus.rejected));
-  }
-
   /// Tối đa [limit] thao tác chưa lên máy chủ của mọi không gian, cũ trước.
   Future<List<OutboxOp>> unsentAll({required int limit}) async => [
         for (final r in await (_db.select(_t)
