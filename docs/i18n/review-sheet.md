@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3338; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3336; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3338)
+## Còn lại (3336)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1034,7 +1034,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `planSoon` | plan | (nhóm: plan) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `planFree` | plan | (nhóm: plan) | Miễn phí | Free | 無料 |  |  |
 | `planTeam` | plan | (nhóm: plan) | Team | Team | Team |  | en giống vi; ja giống vi |
-| `planG1` | plan | (nhóm: plan) | Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí | Pending G1 — illustrative figures, prices not final · only applies if G1 decides on a 1.0 release with a paid plan | G1待ち — 数値は仮のもので価格は未確定 · G1が有料プラン付きの1.0リリースを選んだ場合のみ有効 |  |  |
+| `planG1` | plan | (nhóm: plan) | Chưa bán gói nào. Giới hạn hiển thị chỉ để minh họa. | No plan is on sale. The limits shown are only illustrative. | 販売中のプランはありません。表示している上限は説明用の例です。 |  |  |
 | `planCurrentTitle` | plan | (nhóm: plan) | Gói | Plan | プラン |  |  |
 | `planCurrentPlan` | plan | (nhóm: plan) | Gói hiện tại | Current plan | 現在のプラン |  |  |
 | `planPlanLimits` | plan | (nhóm: plan) | Giới hạn gói | Plan limits | プランの上限 |  |  |
@@ -1064,7 +1064,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `planUpgradeOffline` | plan | (nhóm: plan) | Ngoại tuyến — cần có mạng để nâng cấp | Offline — you need a connection to upgrade | オフライン — アップグレードにはネットワーク接続が必要です |  |  |
 | `planUpgradeOwnerOnly` | plan | (nhóm: plan) | Chỉ Chủ sở hữu mới nâng cấp được. Hãy nhờ Chủ sở hữu nâng cấp gói giúp team. | Only the Owner can upgrade. Ask the Owner to upgrade the plan for the team. | アップグレードできるのはオーナーだけです。オーナーにチームのプランのアップグレードを依頼してください。 |  |  |
 | `planBackToSettings` | plan | (nhóm: plan) | Quay lại Cài đặt | Back to Settings | 設定に戻る |  |  |
-| `planUpgradeUnavailable` | plan | (nhóm: plan) | Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1. | Billing isn't available in this version. Plans and prices will arrive once G1 is decided. | このバージョンでは課金は利用できません。プランと価格はG1の決定後に提供されます。 |  |  |
+| `planUpgradeUnavailable` | plan | (nhóm: plan) | Bản này chưa bán gói nào và chưa có thanh toán. | This version doesn't sell any plan and has no billing. | このバージョンではプランを販売しておらず、支払い機能もありません。 |  |  |
 | `planUpgradeIntro` | plan | (nhóm: plan) | Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa. | One paid plan for the whole team. Higher limits; existing data is never locked. | チーム全体で1つの有料プラン。上限が上がり、既存のデータがロックされることはありません。 |  |  |
 | `planCompare` | plan | (nhóm: plan) | Bảng so sánh | Comparison | 比較表 |  |  |
 | `planAlwaysFree` | plan | (nhóm: plan) | Đọc, xuất và khôi phục luôn miễn phí | Reading, exporting and restoring are always free | 閲覧・エクスポート・復元は常に無料 |  |  |
@@ -1400,10 +1400,9 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `settingsStatusOffline` | settings | (nhóm: settings) | Ngoại tuyến | Offline | オフライン |  |  |
 | `settingsStatusError` | settings | (nhóm: settings) | Lỗi đồng bộ | Sync error | 同期エラー |  |  |
 | `settingsStatusSyncing` | settings | (nhóm: settings) | Đang đồng bộ | Syncing | 同期中 |  |  |
-| `settingsStatusNote` | settings | (nhóm: settings) | Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022). | Both light and dark appearances meet a text contrast of ≥ 4.5:1 (NFR-020); statuses always come with an icon and text (NFR-022). | ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします（NFR-020）。状態には常にアイコンと文字が付きます（NFR-022）。 |  |  |
+| `settingsStatusNote` | settings | (nhóm: settings) | Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1; trạng thái luôn có biểu tượng và chữ đi kèm. | Both light and dark appearances meet a text contrast of ≥ 4.5:1; statuses always come with an icon and text. | ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします。状態には常にアイコンと文字が付きます。 |  |  |
 | `settingsSystemLanguage` | settings | (nhóm: settings) | Theo ngôn ngữ của máy | Match device language | 端末の言語に合わせる |  |  |
 | `settingsReachTitle` | settings | (nhóm: settings) | Vùng với tới của ngón cái | Thumb reach zone | 親指の届く範囲 |  |  |
-| `settingsReachProposal` | settings | (nhóm: settings) | Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33) | Proposal CS-04 · CS-03 — awaiting owner approval at G1 (GQ-33) | 提案 CS-04 · CS-03 — G1（GQ-33）でオーナーの承認待ち |  |  |
 | `settingsReachHandHead` | settings | (nhóm: settings) | 1 · Bạn cầm máy bằng tay nào? | 1 · Which hand do you hold the phone with? | 1 · どちらの手で持ちますか？ |  |  |
 | `settingsReachHandLead` | settings | (nhóm: settings) | Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu. | Hold the phone as you normally do, using only your thumb. Switching hands measures again from the start. | いつもどおりに持ち、親指だけを使ってください。手を変えると最初から測り直します。 |  |  |
 | `settingsReachRight` | settings | (nhóm: settings) | Tay phải | Right hand | 右手 |  |  |
@@ -1602,7 +1601,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `settingsCatGroupPlanTitle` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
 | `settingsCatGroupPlanDesc` | settings | (nhóm: settings) | Gói hiện tại, giới hạn, nâng cấp, khôi phục | Current plan, limits, upgrade, restore | 現在のプラン、上限、アップグレード、復元 |  |  |
 | `settingsCatItemPlanTitle` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
-| `settingsCatItemPlanDesc` | settings | (nhóm: settings) | Miễn phí · chờ G1 | Free · pending G1 | 無料 · G1待ち |  |  |
+| `settingsCatItemPlanDesc` | settings | (nhóm: settings) | Miễn phí | Free | 無料 |  |  |
 | `settingsCatGroupPrivacyTitle` | settings | (nhóm: settings) | Quyền riêng tư | Privacy | プライバシー |  |  |
 | `settingsCatGroupPrivacyDesc` | settings | (nhóm: settings) | Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi | Analytics consent, policy, review the intro, my data | 分析への同意、ポリシー、紹介の再表示、自分のデータ |  |  |
 | `settingsCatItemPrivacyTitle` | settings | (nhóm: settings) | Quyền riêng tư và dữ liệu của tôi | Privacy and my data | プライバシーと自分のデータ |  |  |
@@ -1678,7 +1677,6 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `settingsM2ThemeDark` | settings | (nhóm: settings) | Tối | Dark | ダーク |  |  |
 | `settingsM2TextSystem` | settings | (nhóm: settings) | Theo hệ thống | Match system | システムに合わせる |  |  |
 | `settingsM2StudioTitle` | settings | (nhóm: settings) | Studio giao diện | Appearance studio | 外観スタジオ |  |  |
-| `settingsM2StudioProposal` | settings | (nhóm: settings) | Đề xuất CS-02 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33) | Proposal CS-02 · CS-03 — awaiting owner approval at G1 (GQ-33) | 提案 CS-02 · CS-03 — G1（GQ-33）でオーナーの承認待ち |  |  |
 | `settingsM2StudioOffline` | settings | (nhóm: settings) | Ngoại tuyến — màu nhấn sẽ đồng bộ sang máy khác khi có mạng; phần còn lại chỉ ở máy này nên vẫn đổi được | Offline — the accent color will sync to other devices when you're online; the rest is only on this device so it can still be changed | オフライン — アクセントカラーはオンラインになると他の端末に同期されます。それ以外はこの端末のみなので変更できます |  |  |
 | `settingsM2StudioPreview` | settings | (nhóm: settings) | Xem trước sống | Live preview | ライブプレビュー |  |  |
 | `settingsM2StudioPreviewTitle` | settings | (nhóm: settings) | Họp kế hoạch quý 4 | Q4 planning meeting | 第4四半期の計画会議 |  |  |

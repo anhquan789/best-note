@@ -2291,7 +2291,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planTeam => 'Team';
 
   @override
-  String get planG1 => 'G1待ち — 数値は仮のもので価格は未確定 · G1が有料プラン付きの1.0リリースを選んだ場合のみ有効';
+  String get planG1 => '販売中のプランはありません。表示している上限は説明用の例です。';
 
   @override
   String get planCurrentTitle => 'プラン';
@@ -2384,8 +2384,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planBackToSettings => '設定に戻る';
 
   @override
-  String get planUpgradeUnavailable =>
-      'このバージョンでは課金は利用できません。プランと価格はG1の決定後に提供されます。';
+  String get planUpgradeUnavailable => 'このバージョンではプランを販売しておらず、支払い機能もありません。';
 
   @override
   String get planUpgradeIntro => 'チーム全体で1つの有料プラン。上限が上がり、既存のデータがロックされることはありません。';
@@ -3479,16 +3478,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsStatusNote =>
-      'ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします（NFR-020）。状態には常にアイコンと文字が付きます（NFR-022）。';
+      'ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします。状態には常にアイコンと文字が付きます。';
 
   @override
   String get settingsSystemLanguage => '端末の言語に合わせる';
 
   @override
   String get settingsReachTitle => '親指の届く範囲';
-
-  @override
-  String get settingsReachProposal => '提案 CS-04 · CS-03 — G1（GQ-33）でオーナーの承認待ち';
 
   @override
   String get settingsReachHandHead => '1 · どちらの手で持ちますか？';
@@ -4173,7 +4169,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatItemPlanTitle => 'プラン';
 
   @override
-  String get settingsCatItemPlanDesc => '無料 · G1待ち';
+  String get settingsCatItemPlanDesc => '無料';
 
   @override
   String get settingsCatGroupPrivacyTitle => 'プライバシー';
@@ -4404,10 +4400,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsM2StudioTitle => '外観スタジオ';
-
-  @override
-  String get settingsM2StudioProposal =>
-      '提案 CS-02 · CS-03 — G1（GQ-33）でオーナーの承認待ち';
 
   @override
   String get settingsM2StudioOffline =>
