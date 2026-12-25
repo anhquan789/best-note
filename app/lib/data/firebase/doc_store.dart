@@ -26,6 +26,13 @@ abstract class DocStore {
   Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body);
 }
 
+/// Kho nghe được thay đổi (Q206). Tách riêng để kho không nghe được (và bản giả trong test) không phải cài.
+abstract class LiveDocStore implements DocStore {
+  /// Tối đa [limit] tài liệu của bộ sưu tập (theo mã tài liệu), phát lại mỗi khi đổi. Chỉ phát bản từ MÁY CHỦ, không phát bản nhớ tạm.
+  /// Lỗi: [DocPermissionDenied] hoặc [DocUnavailable]. Hủy đăng ký thì ngừng đọc.
+  Stream<List<DocSnap>> watch(String collectionPath, {required int limit});
+}
+
 /// Một giao dịch đang chạy (xem [DocStore.runTransaction]).
 abstract class DocTxn {
   Future<Map<String, Object?>?> get(String path);

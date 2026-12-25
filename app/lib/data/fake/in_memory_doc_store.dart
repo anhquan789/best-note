@@ -1,10 +1,47 @@
+import 'dart:async';
+
 import '../firebase/doc_store.dart';
 
 /// Kho tài liệu trong bộ nhớ, cùng hợp đồng với bản Emulator (test chung ở `test/data/firebase/doc_store_contract.dart`).
-class InMemoryDocStore implements DocStore {
+class InMemoryDocStore implements LiveDocStore {
   InMemoryDocStore({DateTime Function()? now}) : _now = now ?? (() => DateTime.now().toUtc());
   final DateTime Function() _now;
   final _docs = <String, Map<String, Object?>>{};
+
+  final _watches = <({String path, int limit, StreamController<List<DocSnap>> out})>[];
+
+  /// Số người đang nghe và tổng số tài liệu đã phát cho họ (để test đo lượt đọc).
+  int get watchers => _watches.length;
+  int watchedReads = 0;
+
+  @override
+  Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) {
+    late final ({String path, int limit, StreamController<List<DocSnap>> out}) entry;
+    final out = StreamController<List<DocSnap>>(onCancel: () => _watches.remove(entry));
+    entry = (path: collectionPath, limit: limit, out: out);
+    out.onListen = () {
+      _watches.add(entry);
+      _emit(entry);
+    };
+    return out.stream;
+  }
+
+  void _emit(({String path, int limit, StreamController<List<DocSnap>> out}) w) {
+    final docs = [
+      for (final e in _docs.entries)
+        if (_parent(e.key) == w.path) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
+    ]..sort((a, b) => a.id.compareTo(b.id));
+    final page = docs.take(w.limit).toList();
+    watchedReads += page.length;
+    w.out.add(page);
+  }
+
+  /// Giả lập mất quyền: mọi người đang nghe nhận lỗi.
+  void revoke() {
+    for (final w in [..._watches]) {
+      w.out.addError(const DocPermissionDenied());
+    }
+  }
 
   Object? _copy(Object? v) {
     if (v is List) return [for (final e in v) _copy(e)];
@@ -65,6 +102,10 @@ class InMemoryDocStore implements DocStore {
       } else {
         _docs[w.path] = data;
       }
+    }
+    final touched = {for (final w in writes) _parent(w.path)};
+    for (final w in [..._watches]) {
+      if (touched.contains(w.path)) _emit(w);
     }
   }
 

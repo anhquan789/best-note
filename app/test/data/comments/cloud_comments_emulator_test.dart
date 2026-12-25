@@ -103,4 +103,40 @@ void main() {
     expect((again.pushed, again.rejected), (1, 0));
     expect((await admin.get('workspaces/$ws/notes/n1/comments/big1'))!['at'], sent['at'], reason: 'bản đã lên giữ nguyên');
   }, skip: emulatorSkipReason);
+
+  test('Q206: hai người, người đang mở màn thấy lời mới mà không tải lại; bị đuổi thì ngừng và xóa bản lưu', () async {
+    const ws = 'wq206';
+    final admin = EmulatorDocStore();
+    await admin.commit([
+      DocWrite.set('workspaces/$ws', {'name': 'Nhóm', 'ownerUid': 'q206o', 'plan': 'free', 'kind': 'shared', 'memberCount': 2, 'createdAt': t0}, merge: false),
+      DocWrite.set('workspaces/$ws/members/q206o', {'role': 'owner', 'joinedAt': t0}, merge: false),
+      DocWrite.set('workspaces/$ws/members/q206c', {'role': 'commenter', 'joinedAt': t0}, merge: false),
+    ]);
+    var seq = 0;
+    CloudCommentsRepository repo(String uid) {
+      final db = AppDatabase(NativeDatabase.memory(), workspaceId: ws);
+      addTearDown(db.close);
+      return CloudCommentsRepository(store: EmulatorDocStore(asUid: uid), wid: ws, uid: uid, db: db, outbox: OutboxRecorder(db, now: () => t0, newOpId: () => 'q206-${++seq}'));
+    }
+
+    final owner = repo('q206o'), other = repo('q206c');
+    final seen = <List<String>>[];
+    final errors = <Object>[];
+    final sub = owner.watch('n1').listen((t) => seen.add([for (final x in t) ...x.comments.map((c) => c.body)]), onError: errors.add);
+    addTearDown(sub.cancel);
+    Future<void> until(bool Function() ok) async {
+      for (var i = 0; i < 100 && !ok(); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+      }
+      expect(ok(), isTrue);
+    }
+
+    await other.load('n1');
+    await other.save(newThread(noteId: 'n1', block: block, threadId: 'q206-a', commentId: 'q206-a', authorId: 'q206c', body: 'Mình vừa viết', now: t0)!);
+    await SyncEngine(db: other.db, gateway: FirestoreRemoteGateway(store: EmulatorDocStore(asUid: 'q206c'), uid: 'q206c', workspaceIdOverride: ws), now: () => t0, jitter: () => 0.5).syncOnce();
+    await until(() => seen.isNotEmpty && seen.last.contains('Mình vừa viết'));
+    await admin.commit([const DocWrite.delete('workspaces/$ws/members/q206o')]);
+    await until(() => errors.isNotEmpty);
+    expect(await owner.db.comments.load('n1'), isEmpty);
+  }, skip: emulatorSkipReason);
 }
