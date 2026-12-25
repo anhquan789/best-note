@@ -109,7 +109,7 @@ jobs:
         working-directory: functions
       - name: Test gắn tag emulator
         working-directory: firebase/rules-tests
-        run: npx firebase emulators:exec --config ../../firebase.json --only firestore,functions --project demo-best-note "cd ../../app && FUNCTIONS_EMULATOR_HOST=127.0.0.1:5001 flutter test --tags emulator"
+        run: npx firebase emulators:exec --config ../../firebase.json --only auth,firestore,functions --project demo-best-note "cd ../../app && FUNCTIONS_EMULATOR_HOST=127.0.0.1:5001 flutter test --tags emulator"
 
   # Security Rules chạy trên Firebase Emulator: ma trận vai trò × thao tác × bộ sưu tập sinh từ firebase/permissions.json (cùng file test Dart đọc). TODO: Storage rules.
   rules:
