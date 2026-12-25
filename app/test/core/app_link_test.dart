@@ -86,6 +86,17 @@ void main() {
       expect(gradle, contains('manifestPlaceholders["appLinkScheme"] = "${appLinkScheme(e)}"'), reason: e.flavor.name);
     }
     expect(File('ios/Runner/Info.plist').readAsStringSync(), contains(r'$(APP_LINK_SCHEME)'));
-    expect(File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync(), contains('APP_LINK_SCHEME = "$appLinkIdentifier";'));
+    // iOS có mã gói riêng cho từng flavor: MỌI cấu hình build phải mang scheme của đúng flavor đó, không thì liên kết của bản dev/staging mở nhầm hoặc không mở.
+    final pbx = File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync();
+    for (final e in [AppEnv.prod, AppEnv.dev, AppEnv.staging]) {
+      final blocks = RegExp('APP_LINK_SCHEME = "([^"]+)";[^}]*?PRODUCT_BUNDLE_IDENTIFIER = com\\.bestnote\\.bestNote${RegExp.escape(e.idSuffix)};').allMatches(pbx).toList();
+      expect(blocks.length, greaterThanOrEqualTo(3), reason: '${e.flavor.name}: Debug/Release/Profile');
+      expect(blocks.map((m) => m.group(1)).toSet(), {appLinkScheme(e)}, reason: e.flavor.name);
+    }
+  });
+
+  test('tắt bộ xử lý deep link mặc định của Flutter: chỉ app_links nhận liên kết (không mở trang lạ, không bỏ qua bước kiểm liên kết)', () {
+    expect(File('android/app/src/main/AndroidManifest.xml').readAsStringSync(), matches(RegExp(r'flutter_deeplinking_enabled"\s+android:value="false"')));
+    expect(File('ios/Runner/Info.plist').readAsStringSync(), matches(RegExp(r'<key>FlutterDeepLinkingEnabled</key>\s*<false/>')));
   });
 }
