@@ -75,7 +75,6 @@ class _DayViewState extends ConsumerState<_DayView> {
     super.dispose();
   }
 
-
   void _shift(int n) => setState(() => _selected = addDays(_selected, n));
 
   /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).

@@ -64,7 +64,6 @@ class _DateView extends ConsumerStatefulWidget {
 class _DateViewState extends ConsumerState<_DateView> {
   late DateTime _day = dayOf(widget.day);
 
-
   void _shift(int n) => setState(() => _day = addDays(_day, n));
 
   Future<void> _more() async {

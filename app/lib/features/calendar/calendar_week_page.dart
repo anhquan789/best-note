@@ -77,7 +77,6 @@ class _WeekViewState extends ConsumerState<_WeekView> {
     super.dispose();
   }
 
-
   /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
   DateTime get _today => dayOf(ref.read(nowProvider));
 

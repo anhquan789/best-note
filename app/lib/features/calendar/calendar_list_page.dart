@@ -89,7 +89,6 @@ class _ListViewState extends ConsumerState<_ListView> {
 
   DateTime get _today => dayOf(ref.read(nowProvider));
 
-
   GlobalKey _keyOf(DateTime d) => _groupKeys.putIfAbsent(dateKey(d), GlobalKey.new);
 
   /// Khoảng cách từ đỉnh vùng cuộn tới nhóm [d]; null nếu nhóm chưa được dựng (danh sách dựng lười).

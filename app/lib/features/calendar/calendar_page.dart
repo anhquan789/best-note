@@ -105,7 +105,6 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
 
   DateTime _monthOfPage(int page) => addMonths(firstOfMonth(_today), page - _basePage);
 
-
   void _onPage(int page) {
     final m = _monthOfPage(page);
     setState(() {
