@@ -3765,4 +3765,4 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authProfileEmailPassword` | auth | (nhóm: auth) | Email bạn dùng để đăng nhập, không sửa ở đây. | The email you sign in with; not editable here. | ログインに使うメールアドレスです。ここでは編集できません。 |  |  |
 | `memberUnnamed` | member | (nhóm: member) | thành viên này | this member | このメンバー |  |  |
 | `wsTransferTargetHead` | ws | (nhóm: ws) | Người nhận quyền chủ | New owner | 新しいオーナー |  |  |
-| `wsTransferNoEmail` | ws | (nhóm: ws) | Chưa có email để đối chiếu. Hãy chắc đây đúng là người bạn muốn giao. | No email to check against. Make sure this is the person you mean. | 照合できるメールアドレスがありません。相手に間違いがないか確認してください。 |  |  |
+| `wsTransferAmbiguous` | ws | (nhóm: ws) | Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước. | Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first. | 名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。 |  |  |
