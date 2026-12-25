@@ -1,7 +1,9 @@
 import 'package:flutter/semantics.dart';
 import '../../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/state/haptics.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_widgets.dart' show ts;
 import '../../../core/widgets/card_segment.dart';
@@ -211,7 +213,7 @@ String _swipeName(AppLocalizations l, SwipeAction a) => switch (a) {
 
 /// Vuốt một dòng theo cài đặt cử chỉ: phải = [right], trái = [left]. Dòng không bị gỡ khỏi cây khi vuốt:
 /// hành động tự cập nhật danh sách (xóa có Hoàn tác, ghim đổi vị trí, chuyển thư mục hỏi thư mục trước).
-class SwipeActionRow extends StatelessWidget {
+class SwipeActionRow extends ConsumerWidget {
   const SwipeActionRow({super.key, required this.note, required this.left, required this.right, required this.onSwipe, required this.child});
   final NoteItem note;
   final SwipeAction left, right;
@@ -219,7 +221,7 @@ class SwipeActionRow extends StatelessWidget {
   final Widget Function(Map<CustomSemanticsAction, VoidCallback>? actions) child;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = left != SwipeAction.none, r = right != SwipeAction.none;
     if (onSwipe == null || (!l && !r)) return child(null);
     final l10n = context.l10n;
@@ -232,6 +234,9 @@ class SwipeActionRow extends StatelessWidget {
       direction: l && r ? DismissDirection.horizontal : (l ? DismissDirection.endToStart : DismissDirection.startToEnd),
       background: _SwipeBackground(action: right, alignStart: true),
       secondaryBackground: _SwipeBackground(action: left, alignStart: false),
+      onUpdate: (d) {
+        if (d.reached && !d.previousReached) ref.read(hapticsProvider).select(); // vừa chạm ngưỡng
+      },
       confirmDismiss: (d) async {
         await onSwipe!(note, d == DismissDirection.endToStart ? left : right);
         return false;
