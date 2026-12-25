@@ -167,6 +167,7 @@
 - Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
 - Ghi chú nhiều bình luận tốn ít lượt đọc hơn; người bị gỡ quyền thấy đúng lý do thay vì "Thử lại". _(nguồn: docs/features/comments-paging)_
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
+- Người xem và người bình luận không còn thấy lệnh bấm không được. _(nguồn: docs/features/date-page-viewer-commands)_
 - Hai người dùng đăng nhập lần lượt trên cùng một máy **không bao giờ thấy dữ liệu của nhau**. _(nguồn: docs/features/db-per-user)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_

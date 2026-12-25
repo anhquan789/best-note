@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 224 thư mục chức năng.
+Tổng: 225 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Tổng: 224 thư mục chức năng.
 | [core-widgets-spacing-burndown-2](core-widgets-spacing-burndown-2/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` (đợt 2) | WP-19 |  |
 | [core-widgets-spacing-burndown-3](core-widgets-spacing-burndown-3/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` và `app_shell` (đợt 3, xong Q110) | WP-19 |  |
 | [daily-note](daily-note/README.md) | Ghi chú hằng ngày (SCR-DAY-DAILY) |  |  |
+| [date-page-viewer-commands](date-page-viewer-commands/README.md) | Trang ngày cho người chỉ đọc |  |  |
 | [day-done-sync](day-done-sync/README.md) | Hoàn thành công việc ở Lịch và Ghi chú |  |  |
 | [db-per-user](db-per-user/README.md) | DB cục bộ tách theo người dùng |  |  |
 | [dead-code-allow-guard](dead-code-allow-guard/README.md) | Q100: bảo vệ danh sách ngoại lệ mã chết | WP-19 |  |

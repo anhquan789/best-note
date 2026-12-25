@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3350; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 332; còn lại 3350; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (331)
+## Chuỗi có tham số hoặc số nhiều (332)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -116,6 +116,7 @@ Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `calInviteeRemove` | cal | (nhóm: cal) | Bỏ {name} | Remove {name} | {name}を外す | {name} |  |
 | `calPeopleCount` | cal | (nhóm: cal) | {n} người | {n} people | {n}人 | {n} |  |
 | `colorSheetPreview` | color | (nhóm: color) | {range} · {name} | {range} · {name} | {range} · {name} | {range}, {name} | en giống vi; ja giống vi |
+| `dayDailyNoneReadOnly` | day | (nhóm: day) | Chưa có ghi chú cho {dm} | No note yet for {dm} | {dm}のノートはまだありません | {dm} |  |
 | `dayDailyNone` | day | (nhóm: day) | Chưa có — chạm để viết ghi chú cho {dm} | None yet — tap to write a note for {dm} | まだありません — タップして{dm}のノートを書く | {dm} |  |
 | `dayOverdueMore` | day | (nhóm: day) | và {n} việc quá hạn khác | and {n} more overdue tasks | ほか{n}件の期限切れタスク | {n} |  |
 | `daySummary` | day | (nhóm: day) | {events} sự kiện · {open}/{total} việc còn lại | {events} events · {open}/{total} tasks left | 予定{events}件 · タスク残り{open}/{total} | {events}, {open}, {total} |  |
