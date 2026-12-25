@@ -51,7 +51,7 @@ void main() {
     await c.read(workspacesProvider.future);
     await c.read(workspacesProvider.notifier).switchTo('w1');
     expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
-    repo.items = [repo.items.first, repo.items.last.copyWith(removed: true)];
+    repo.items = [repo.items.first, const WorkspaceSummary(id: 'w1', name: 'Studio Hoa Mai', initial: 'S', colorIndex: 1, role: WorkspaceRole.viewer, removed: true)];
     c.invalidate(workspacesProvider);
     await c.read(workspacesProvider.future);
     await settle();
@@ -60,7 +60,7 @@ void main() {
     expect(c.read(workspaceNoticeProvider), 'Studio Hoa Mai');
   });
 
-  test('không gian biến mất khỏi danh sách (bị xóa): cũng về cá nhân, thông báo không tên', () async {
+  test('không gian biến mất khỏi danh sách (bị xóa): cũng về cá nhân, thông báo dùng tên đã biết trước đó', () async {
     final c = make();
     c.listen(workspaceGuardProvider, (_, _) {});
     await c.read(workspacesProvider.future);
@@ -70,7 +70,7 @@ void main() {
     await c.read(workspacesProvider.future);
     await settle();
     expect(c.read(currentWorkspaceIdProvider), localWorkspaceId);
-    expect(c.read(workspaceNoticeProvider), '');
+    expect(c.read(workspaceNoticeProvider), 'Studio Hoa Mai');
   });
 
   test('đang ở cá nhân, hoặc w1 còn nguyên: không đổi gì, không thông báo', () async {
@@ -117,6 +117,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text(vi.wsLostNotice('Studio Hoa Mai')), findsOneWidget);
     expect(c.read(workspaceNoticeProvider), isNull);
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pump(const Duration(seconds: 1));
     c.read(workspaceNoticeProvider.notifier).set('');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
