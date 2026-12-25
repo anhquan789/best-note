@@ -77,7 +77,7 @@ Làm **sau** khi chủ dự án đã deploy Rules R3 và đủ Functions (xem 2R
 ```bash
 firebase functions:list --project best-note-cfce7
 ```
-Phải thấy đủ **17** hàm, vùng `asia-east1`, trạng thái `v2` `callable`: `createWorkspace`, `setMemberRole`, `removeMember`, `leaveWorkspace`, `createInvite`, `previewInvite`, `acceptInvite`, `revokeInvite`, `transferOwnership`, `scheduleDeleteWorkspace`, `undoDeleteWorkspace`, `purgeWorkspace`, `syncMemberProfile`, `purgeAudit`, `leaveAllWorkspaces`, `updateWorkspaceInfo`, `purgeNoteChildren`. Thiếu hàm nào thì ca liên quan báo lỗi "Chưa dùng được, thử lại sau"; ghi tên hàm thiếu vào báo lỗi. (Danh sách khớp `functions/src/index.ts`.)
+Phải thấy đủ **17** hàm, vùng `asia-east1`, thế hệ `v2`. 14 hàm kiểu `callable`: `createWorkspace`, `setMemberRole`, `removeMember`, `leaveWorkspace`, `createInvite`, `previewInvite`, `acceptInvite`, `revokeInvite`, `transferOwnership`, `scheduleDeleteWorkspace`, `undoDeleteWorkspace`, `syncMemberProfile`, `leaveAllWorkspaces`, `updateWorkspaceInfo`. 2 hàm chạy theo lịch (`scheduled`): `purgeWorkspace`, `purgeAudit`. 1 hàm chạy khi ghi chú đổi (Firestore `document.written`): `purgeNoteChildren`. Thiếu hàm `callable` nào thì ca liên quan báo lỗi "Chưa dùng được, thử lại sau"; thiếu ba hàm còn lại thì app không báo gì nhưng dữ liệu đã xóa không được dọn; ghi tên hàm thiếu vào báo lỗi. (Danh sách khớp `functions/src/index.ts`.)
 
 | # | Việc làm | Kết quả mong đợi | Đạt | Không đạt |
 |---|---|---|:-:|:-:|
