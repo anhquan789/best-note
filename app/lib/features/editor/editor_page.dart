@@ -18,6 +18,7 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_document.dart';
+import '../../data/providers/recent_notes_providers.dart';
 import '../../data/providers/editor_providers.dart';
 import '../../data/providers/last_note_providers.dart';
 import '../../data/providers/scoped_settings_providers.dart';
@@ -128,6 +129,13 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
+    // Ghi nhớ "đã mở" khi nội dung tải được (ghi chú mới chưa có mã thì chờ tới lần mở sau).
+    ref.listenManual(editorProvider(widget.args).select((v) => v.asData?.value.doc.id ?? ''), (_, id) {
+      if (id.isEmpty || widget.args.noteId.isEmpty) return;
+      Future.microtask(() {
+        if (mounted) ref.read(recentNotesProvider.notifier).opened(id);
+      });
+    }, fireImmediately: true);
   }
 
   @override
