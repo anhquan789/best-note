@@ -14,6 +14,8 @@ import '../../data/providers/note_lock_providers.dart';
 import '../../data/providers/presence_providers.dart';
 import '../../l10n/l10n.dart';
 import 'presence_strings.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-EDIT-PRESENCE (Gói WP-07, lát 3): ai đang xem ghi chú. Mặc định và nhiều người (thanh tóm tắt tối đa 3 hình + "+N", danh sách đủ tên).
 /// Ngoại tuyến: không hiện ai và không báo lỗi. Release chưa có cổng thật: báo chưa khả dụng (không giả). Ghi chú đang khóa: không lộ tên.
@@ -37,7 +39,7 @@ class PresencePage extends ConsumerWidget {
       if (locked) return StateBlock(key: const Key('presence-locked'), art: AppIcon('lock', size: AppTokens.s8, color: t.ink3), title: context.edPres.lockedTitle, text: context.edPres.lockedText);
       if (offline) {
         return Column(children: [
-          NoteBox(key: Key('presence-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: context.edPres.offline),
+          NoteBox(key: Key('presence-offline'), tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.edPres.offline)),
           Padding(padding: const EdgeInsets.all(AppTokens.s8), child: AppIcon('cloud_off', size: AppTokens.s8, color: t.ink3)),
         ]);
       }

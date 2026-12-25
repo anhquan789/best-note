@@ -143,7 +143,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
 
     // Trạng thái không phải danh sách (đang tải, lỗi, trống, không có kết quả) là một khối; còn lại là danh sách dựng lười.
     final Widget? stateBody = notes.when(
-      skipLoadingOnRefresh: false,
+      skipLoadingOnRefresh: notes.hasValue && !notes.hasError, // đã có danh sách thì giữ nguyên khi đọc lại; thử lại sau lỗi vẫn hiện đang tải
       loading: () => AppOpenSkeleton(phase: phase), // lần đầu (chưa có dữ liệu trên máy): khung xương, chờ lâu thì giải thích; tải lại khi đã có dữ liệu: "đang cập nhật"
       error: (e, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),

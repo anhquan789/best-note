@@ -9,13 +9,19 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
 import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final vi = lookupAppLocalizations(const Locale('vi'));
 
 Future<void> host(WidgetTester tester, Widget child) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  await tester.pumpWidget(MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: SingleChildScrollView(child: child))));
+  // Biểu ngữ đọc trạng thái đồng bộ: ở đây là đang chạy (giữ câu hứa đồng bộ).
+  await tester.pumpWidget(ProviderScope(
+    overrides: [syncBlockProvider.overrideWithValue(SyncBlock.none)],
+    child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: SingleChildScrollView(child: child))),
+  ));
 }
 
 /// SCR-SYNC-OFFLINE / SCR-SYNC-NEEDNET / SCR-SYNC-LOADING: các thành phần dùng chung.

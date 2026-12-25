@@ -21,6 +21,8 @@ import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart' show TaskException;
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-MEET-TODO (Gói WP-10, lát 2) — Việc từ cuộc họp: gom theo cuộc họp hoặc theo hạn (quá hạn, hôm nay, trong tuần, sau đó, đã xong),
 /// lọc Tất cả / Của tôi, hiện/ẩn việc đã xong, tiến độ, đánh dấu xong ngay trong danh sách (editor+, có Hoàn tác).
@@ -192,7 +194,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.meetTasksOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.meetTasksOffline), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: CustomScrollView(slivers: [

@@ -173,6 +173,7 @@
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
 - "Không thư mục" và "Tất cả ghi chú" là số thật, không phải số mẫu 4 của prototype. _(nguồn: docs/features/folders-real-count)_
+- Số ghi chú của từng thư mục đổi theo khi ghi chú được thêm, chuyển, xóa; thư mục và thẻ kéo từ máy chủ về tự hiện. _(nguồn: docs/features/folders-tags-refresh)_
 - Người dùng tự tìm câu trả lời cho các thắc mắc phổ biến và lấy được địa chỉ email hỗ trợ khi cần liên hệ. _(nguồn: docs/features/help-faq)_
 - Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
 - Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
@@ -191,6 +192,7 @@
 - Đang tải lần đầu hoặc tải lỗi thì app chưa biết gì, nên không khẳng định đã đồng bộ và không đếm "0 ghi chú". _(nguồn: docs/features/notes-loading-status)_
 - Không ghi "Đã đồng bộ" khi ghi chú thật ra chỉ nằm trên máy. _(nguồn: docs/features/notes-sync-pill-truth)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
+- Đồng bộ mặc định tắt, nên câu "sẽ đồng bộ khi có mạng" là hứa sai với đa số người dùng mới. _(nguồn: docs/features/offline-copy-truth)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_

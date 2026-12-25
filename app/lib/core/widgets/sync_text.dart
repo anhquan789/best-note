@@ -132,6 +132,11 @@ SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
   };
 }
 
+/// Câu hứa "sẽ đồng bộ / gửi / gộp khi có mạng" ([whenSyncing]) chỉ đúng khi đồng bộ chạy được; chưa chạy được thì chỉ nói đã lưu trên máy này.
+/// [saved]: câu đứng sau một thao tác vừa lưu (không nhắc mất mạng); [otherwise]: câu thay thế riêng khi hai câu chung không hợp chỗ.
+String offlineCopy(AppLocalizations l, SyncBlock block, String whenSyncing, {bool saved = false, String? otherwise}) =>
+    block == SyncBlock.none ? whenSyncing : otherwise ?? (saved ? l.savedLocalOnly : l.offlineLocalOnly);
+
 /// Giọng của viên trạng thái ngắn (màn Ghi chú, Lịch ngoại tuyến).
 enum SyncPillTone { ok, warn, danger, busy }
 

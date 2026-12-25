@@ -15,6 +15,8 @@ import '../../data/sync/connectivity_states.dart';
 import 'plan_widgets.dart';
 import '../../l10n/l10n.dart';
 import 'plans_l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-PLAN-LIMIT — chạm giới hạn gói: nói rõ dữ liệu không mất (vẫn đọc, sửa, bình luận, xuất), chọn nâng cấp (Chủ sở hữu), dọn bớt, hoặc nhờ Chủ sở hữu.
 /// [overflow] là số mục tạo khi ngoại tuyến vượt giới hạn lúc đồng bộ: được giữ lại, không mất.
@@ -37,7 +39,7 @@ class PlanLimitPage extends ConsumerWidget {
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(title: context.l10n.planLimitPageTitle, backLabel: context.l10n.planBack, fallbackRoute: '/settings/plan', children: [
-        if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(key: Key('limit-offline'), kind: BannerKind.offline, message: context.l10n.planLimitOffline, margin: EdgeInsets.zero)),
+        if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(key: Key('limit-offline'), kind: BannerKind.offline, message: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.planLimitOffline), margin: EdgeInsets.zero)),
         NoteBox(key: Key('plan-banner-g1'), tone: NoteTone.info, icon: 'info', text: context.l10n.planG1),
         const SizedBox(height: AppTokens.s3),
         Semantics(header: true, child: Text(context.l10n.planLimitTitle(kind), key: const Key('limit-title'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),

@@ -6260,5 +6260,10 @@
   "wsTransferTargetHead": "Người nhận quyền chủ",
   "wsTransferAmbiguous": "Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước.",
   "authDelOwnerLoadFail": "Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục.",
-  "@authDelInfoAccount": {"placeholders": {"email": {"type": "String"}}}
+  "@authDelInfoAccount": {"placeholders": {"email": {"type": "String"}}},
+  "offlineLocalOnly": "Ngoại tuyến — thay đổi lưu trên máy này",
+  "savedLocalOnly": "Đã lưu trên máy này.",
+  "settingsMoreOfflineLeadLocal": "Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.",
+  "connectivityResultNowLocal": "Làm được ngay. Thay đổi lưu trên máy này.",
+  "settingsSyncRuleNoneLocal": "Giữ lại trên máy này."
 }
