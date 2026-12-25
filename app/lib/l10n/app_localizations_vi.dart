@@ -8347,10 +8347,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authLoginLead => 'Đăng nhập để cả team cùng xem lịch và ghi chú.';
 
   @override
-  String get authLoginNoPassword =>
-      'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.';
-
-  @override
   String get authLoginLocalButton => 'Dùng trên máy này';
 
   @override

@@ -8026,9 +8026,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authLoginLead => 'ログインして、チーム全員でカレンダーとノートを見られるようにしましょう。';
 
   @override
-  String get authLoginNoPassword => '新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。';
-
-  @override
   String get authLoginLocalButton => 'この端末で使う';
 
   @override

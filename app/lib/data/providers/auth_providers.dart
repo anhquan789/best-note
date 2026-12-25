@@ -29,6 +29,12 @@ final providerSignInsProvider = Provider<Map<AuthProviderKind, ProviderSignIn>>(
       AuthProviderKind.apple: UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.notBuilt),
     });
 
+/// Nút Google/Apple dùng được không. Có Firebase: theo cổng nhà cung cấp thật (nêu lý do nếu chưa). Không có Firebase (debug/test, bản giả): luôn dùng được.
+final providerAvailabilityProvider = Provider.family<ProviderAvailability, AuthProviderKind>((ref, kind) {
+  if (!ref.watch(firebaseReadyProvider)) return const ProviderAvailability.available();
+  return ref.watch(providerSignInsProvider)[kind]?.availability ?? const ProviderAvailability.unavailable(ProviderUnavailableReason.notBuilt);
+});
+
 /// Đăng nhập: Firebase Auth khi Firebase đã khởi tạo (dev/staging), ngược lại release dùng phiên cục bộ và debug/test dùng bản giả.
 final authRepositoryProvider = Provider<AuthRepository>((ref) {
   if (ref.watch(firebaseReadyProvider)) {
@@ -177,6 +183,16 @@ final authControllerProvider = NotifierProvider<AuthController, AuthUiState>(Aut
 final currentAccountProvider = Provider<AuthUser?>((ref) {
   try {
     return ref.watch(authRepositoryProvider).currentUser;
+  } catch (_) {
+    return null;
+  }
+});
+
+/// Tài khoản vừa hết phiên (hoặc đang đăng nhập) để màn "phiên hết hạn" nêu đúng email và nhà cung cấp; null nếu chưa biết.
+final expiredAccountProvider = Provider<AuthUser?>((ref) {
+  try {
+    final r = ref.watch(authRepositoryProvider);
+    return r is LastUserAware ? (r as LastUserAware).lastUser : r.currentUser;
   } catch (_) {
     return null;
   }

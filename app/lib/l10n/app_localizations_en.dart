@@ -8621,10 +8621,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in so your whole team can see calendars and notes.';
 
   @override
-  String get authLoginNoPassword =>
-      'No new password needed. We only receive your name and email when you allow it.';
-
-  @override
   String get authLoginLocalButton => 'Use on this device';
 
   @override

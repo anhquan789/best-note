@@ -15039,12 +15039,6 @@ abstract class AppLocalizations {
   /// **'Đăng nhập để cả team cùng xem lịch và ghi chú.'**
   String get authLoginLead;
 
-  /// No description provided for @authLoginNoPassword.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.'**
-  String get authLoginNoPassword;
-
   /// No description provided for @authLoginLocalButton.
   ///
   /// In vi, this message translates to:

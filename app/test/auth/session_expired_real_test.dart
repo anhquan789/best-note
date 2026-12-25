@@ -1,4 +1,6 @@
-import 'package:best_note/core/router/guards.dart';
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/auth/provider_sign_in.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
@@ -9,6 +11,7 @@ import 'package:best_note/data/repositories/auth_repository.dart';
 import 'package:best_note/features/auth/session_expired_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -128,5 +131,22 @@ void main() {
       expect(find.byKey(const Key('expired-continue-google')), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+  }
+
+  // Ảnh cho docs/features/login-cleanup/screenshots (chỉ khi có SHOTS_DIR).
+  final dir = Platform.environment['SHOTS_DIR'];
+  for (final kind in [AuthProviderKind.google, AuthProviderKind.apple]) {
+    for (final dark in [false, true]) {
+      testWidgets('ảnh ${kind.name} ${dark ? 'tối' : 'sáng'}', (tester) async {
+        await boot(tester, signedWith: kind, dark: dark);
+        final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+        await tester.runAsync(() async {
+          final bytes = (await (await boundary.toImage(pixelRatio: 2)).toByteData(format: ui.ImageByteFormat.png))!;
+          File('$dir/session-expired-${kind.name}-${dark ? 'dark' : 'light'}.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(bytes.buffer.asUint8List());
+        });
+      }, skip: dir == null);
+    }
   }
 }
