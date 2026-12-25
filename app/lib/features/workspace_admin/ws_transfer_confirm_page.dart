@@ -61,8 +61,8 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
     final target = list.where((m) => m.id == widget.toId).firstOrNull;
     final valid = members.hasValue && isValidTransferTarget(list, meId, widget.toId);
     final allowed = canUseDanger(role);
-    // Từ hai người chưa đặt tên thì không biết chắc đang giao cho ai (thành viên trên máy chủ không có email): khóa nút.
-    final ambiguous = target != null && target.name.isEmpty && list.where((m) => m.name.isEmpty).length > 1;
+    // Từ hai người chưa đặt tên (không tính mình) thì không biết chắc đang giao cho ai (thành viên trên máy chủ không có email): khóa nút.
+    final ambiguous = target != null && target.name.isEmpty && list.where((m) => m.id != meId && m.name.isEmpty).length > 1;
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
@@ -125,7 +125,7 @@ class _Target extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(member.name.isEmpty ? context.l10n.membersPageNoName : member.name, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.25)),
-                if (member.email != null) Text(member.email!, style: ts(t.ink2, AppTokens.tSm, h: 1.35)),
+                if (member.email?.isNotEmpty ?? false) Text(member.email!, style: ts(t.ink2, AppTokens.tSm, h: 1.35)),
                 const SizedBox(height: AppTokens.s1),
                 RoleChip(role: member.role),
               ]),

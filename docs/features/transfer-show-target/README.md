@@ -7,7 +7,7 @@ Chuyển quyền chủ không tự lấy lại được, nên trước khi giữ
 
 ## Cách hoạt động
 - Đầu màn có thẻ "Người nhận quyền chủ": ảnh đại diện, tên (hoặc "Chưa đặt tên"), vai hiện tại, và email nếu có (không có thì ẩn dòng).
-- Từ hai thành viên chưa đặt tên trở lên mà người nhận là một trong số đó: khóa nút giữ, nêu lý do và nhờ người đó đặt tên trong Hồ sơ.
+- Từ hai thành viên chưa đặt tên trở lên (không tính chủ sở hữu) mà người nhận là một trong số đó: khóa nút giữ, nêu lý do và nhờ người đó đặt tên trong Hồ sơ.
 - Trình đọc màn hình đọc cả thẻ thành một mục, trước nút giữ.
 
 ## Ảnh chụp
