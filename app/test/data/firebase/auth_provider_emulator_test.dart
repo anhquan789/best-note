@@ -13,7 +13,7 @@ void main() {
   setUp(() => rest = EmulatorAuthRest());
   tearDown(() => rest.close());
 
-  Map<String, Object?> claims(String sub, String email, {String? name}) => {'sub': sub, 'email': email, 'email_verified': true, if (name != null) 'display_name': name};
+  Map<String, Object?> claims(String sub, String email, {String? name}) => {'sub': sub, 'email': email, 'email_verified': true, 'display_name': ?name};
 
   test('Google giả: đăng nhập lần đầu tạo uid, lần sau cùng uid', () async {
     final a = await rest.signInWithIdp(providerId: 'google.com', claims: claims('g-1', 'an@gmail.example', name: 'An'));

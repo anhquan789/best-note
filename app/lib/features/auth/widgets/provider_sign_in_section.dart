@@ -57,9 +57,9 @@ class _ProviderSignInSectionState extends ConsumerState<ProviderSignInSection> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       const SizedBox(height: AppTokens.s4),
       Row(children: [
-        Expanded(child: Container(height: 1, color: t.line)),
+        Expanded(child: Divider(height: 1, thickness: 1, color: t.line)),
         Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Text(context.l10n.authLoginOr, style: ts(t.ink3, AppTokens.tSm))),
-        Expanded(child: Container(height: 1, color: t.line)),
+        Expanded(child: Divider(height: 1, thickness: 1, color: t.line)),
       ]),
       const SizedBox(height: AppTokens.s4),
       button(AuthProviderKind.google),
