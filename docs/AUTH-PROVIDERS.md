@@ -1,6 +1,6 @@
 # Đăng nhập Google và Apple (mốc R1)
 
-Thiết kế ngắn + việc chủ dự án cần làm. Trạng thái: **lát 1 xong** (cổng, lỗi có kiểu, liên kết, màn đăng nhập, Emulator); **lát 2** (adapter thật Google, cấu hình iOS/Android) và **lát 3** (adapter thật Apple, capability) còn chờ.
+Thiết kế ngắn + việc chủ dự án cần làm. Trạng thái: **lát 1 xong** (cổng, lỗi có kiểu, liên kết, màn đăng nhập, Emulator); **lát 2 xong phần mã** (adapter Google thật, URL scheme iOS theo flavor, Android; chờ thử tay trên máy thật); **lát 3** (adapter thật Apple, capability) còn chờ.
 
 ## 1. Luồng và ranh giới
 
@@ -54,6 +54,8 @@ Nút Google/Apple **luôn hiện** ở màn đăng nhập Firebase (dev/staging)
 ## 7. Việc của CHỦ DỰ ÁN
 
 ### Google (lát 2)
+**Đã có trong mã:** `GoogleProviderSignIn` (`google_sign_in` 7.x) nối ở `bootstrap.dart` khi Firebase sẵn sàng. iOS: `iosClientId` của `firebase_options_<flavor>.dart`; URL scheme đảo ngược nằm ở biến build `GOOGLE_REVERSED_CLIENT_ID` theo từng cấu hình trong pbxproj, Info.plist đọc biến đó (test `google_ios_config_test.dart` canh lệch). Android: dùng Credential Manager nên **không cần** `androidClientId` (còn null cũng được) nhưng cần **client OAuth loại Web** làm `serverClientId`: truyền lúc build `--dart-define=GOOGLE_SERVER_CLIENT_ID=<web client id>` (Console → Authentication → Google → Web SDK configuration → Web client ID; giá trị công khai). Thiếu giá trị này thì nút Google trên Android ghi "Chưa cấu hình cho bản này". Dự án chưa áp plugin `google-services` nên không đọc `default_web_client_id` từ resource.
+
 1. Firebase Console → Authentication → Google đã bật (có). Tải lại cấu hình **không cần**; `firebase_options_*.dart` giữ nguyên.
 2. **Android:** đăng ký SHA-1 (và SHA-256) của khóa ký vào Project settings → Your apps → Android, rồi tải lại `google-services.json` (không commit). Lấy SHA-1:
    ```bash

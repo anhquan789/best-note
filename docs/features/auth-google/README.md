@@ -1,0 +1,27 @@
+# Đăng nhập Google thật — lát 2: adapter google_sign_in, URL scheme iOS theo flavor, Android
+
+> Nhánh: `feat/auth-google` (xếp chồng trên `feat/auth-providers`, PR #561) · Ngày: 2026-12-25 · PR: (xem PR) · Mốc R1
+
+## Mục tiêu
+Nút "Đăng nhập bằng Google" ở dev/staging dùng SDK thật rồi đổi sang credential Firebase (cổng và lỗi đã có từ lát 1). Apple vẫn "Chưa khả dụng" (lát 3).
+
+## Cách hoạt động
+- `GoogleProviderSignIn` + `GoogleSignInClient` (lớp mỏng `PluginGoogleSignInClient`): khởi tạo SDK một lần, lấy idToken, ánh xạ lỗi (hủy/ngắt → hủy im lặng; cấu hình sai → `notConfigured`; mạng; còn lại → lỗi chung).
+- Khả dụng: iOS cần `iosClientId`; Android cần `serverClientId` (`--dart-define=GOOGLE_SERVER_CLIENT_ID`, client Web của project); nền tảng khác → "Chưa hỗ trợ trên thiết bị này"; thiếu → "Chưa cấu hình cho bản này". `androidClientId` còn null không ảnh hưởng.
+- iOS: `Info.plist` có `CFBundleURLTypes` với `$(GOOGLE_REVERSED_CLIENT_ID)`; pbxproj gán giá trị riêng cho dev, staging (đảo ngược của iosClientId), prod là giá trị giữ chỗ (chưa có project).
+- Android: không cần sửa manifest (Credential Manager). Cần SHA-1 đã đăng ký (chủ dự án đã làm cho debug dev/staging; bản release/Play cần thêm SHA-1 tương ứng).
+- Dữ liệu/đồng bộ: không đụng.
+
+## Ảnh chụp (widget test 402×874)
+| | Sáng | Tối |
+|---|---|---|
+| Google chưa cấu hình (thiếu serverClientId) | ![](screenshots/login-google-notconfigured-light.png) | ![](screenshots/login-google-notconfigured-dark.png) |
+
+## Kiểm thử
+- `app/test/auth/google_provider_sign_in_test.dart` (khả dụng theo nền tảng/cấu hình, khởi tạo một lần, ánh xạ lỗi), `google_ios_config_test.dart` (scheme từng flavor khớp iosClientId), cùng bộ test lát 1.
+- Đã build: `flutter build ios --flavor dev --simulator` (Info.plist thành phẩm có đúng scheme dev) và `flutter build apk --flavor dev --debug`.
+
+## Ghi chú / việc còn lại — CHỜ CHỦ DỰ ÁN thử tay
+- **Chưa đăng nhập thử thật** (cần tài khoản Google thật, agent không nhập). Thử iOS: `flutter run --flavor dev -t lib/main_dev.dart` → "Đăng nhập bằng Google". Android: thêm `--dart-define=GOOGLE_SERVER_CLIENT_ID=<web client id>`.
+- Khi chạy `flutterfire configure` lại sẽ có `androidClientId`; không cần đổi mã.
+- `Package.resolved` (SwiftPM) tự cập nhật theo plugin mới.
