@@ -173,6 +173,7 @@
 - Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
 - Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
+- Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
 - Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức. _(nguồn: docs/features/local-migration-settings)_

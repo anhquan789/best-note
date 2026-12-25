@@ -31,7 +31,11 @@ class RejectedChange {
 /// Xử lý thay đổi bị từ chối: không bao giờ tự xóa chữ người dùng đã gõ; người dùng chọn giữ thành ghi chú mới, sao chép hoặc bỏ.
 /// "Bản của tôi" luôn là ghi chú cục bộ HIỆN TẠI (đã chứa mọi lần sửa, kể cả các thao tác bị chặn phía sau).
 class RejectedResolver {
-  RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId, this.removeFiles});
+  RejectedResolver(this.db, {required this.recorder, required this.now, required this.newId, this.removeFiles, this.personal, this.personalRecorder});
+
+  /// DB và hàng đợi của không gian CÁ NHÂN (Q207); [db] là không gian đang mở.
+  final AppDatabase? personal;
+  final OutboxRecorder? personalRecorder;
   final AppDatabase db;
   final OutboxRecorder recorder;
   final DateTime Function() now;
@@ -111,6 +115,30 @@ class RejectedResolver {
     });
     await AttachmentCleanup.removeAfterCommit(removeFiles, files);
     return id;
+  }
+
+  /// Không còn quyền sửa ở không gian đang mở: tạo ghi chú MỚI ở không gian cá nhân (tệp đính kèm đi theo), rồi mới gỡ bản ở đây.
+  /// Hai giao dịch riêng, ghi trước gỡ sau: đứt giữa chừng thì cùng lắm thành hai bản, không mất chữ. Ghi chú đã có trên máy chủ được
+  /// xếp kéo lại để vẫn đọc được bản của nhóm.
+  Future<String?> keepAsPersonalNote(String opId) async {
+    final home = personal, homeRecorder = personalRecorder;
+    final op = await _op(opId);
+    if (home == null || homeRecorder == null || op == null) return null;
+    final doc = await _noteDoc(op);
+    if (doc == null) return null;
+    final old = await db.notes.byId(op.entityId);
+    final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
+    await home.transaction(() async {
+      await home.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
+      await home.attachments.moveToNote(op.entityId, fresh.id);
+      await homeRecorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
+    });
+    await db.transaction(() async {
+      await db.outbox.removeForEntity('note', op.entityId);
+      await db.notes.purge(op.entityId);
+      if (op.kind != OutboxKind.create) await db.syncDeferred.add('notes', op.entityId);
+    });
+    return fresh.id;
   }
 
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.

@@ -15765,6 +15765,24 @@ abstract class AppLocalizations {
   /// **'Nội dung của bạn vẫn an toàn trên máy.'**
   String get syncRejLoadFailBody;
 
+  /// No description provided for @syncKeepPersonal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu vào không gian cá nhân'**
+  String get syncKeepPersonal;
+
+  /// No description provided for @syncRejKeptPersonalTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu vào không gian cá nhân'**
+  String get syncRejKeptPersonalTitle;
+
+  /// No description provided for @syncRejKeptPersonalBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung của bạn thành ghi chú mới trong không gian cá nhân, kèm tệp đính kèm, và sẽ được gửi lên tài khoản khi có mạng. Ghi chú của nhóm giữ nguyên.'**
+  String get syncRejKeptPersonalBody;
+
   /// No description provided for @syncKeepMine.
   ///
   /// In vi, this message translates to:

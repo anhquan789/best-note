@@ -305,7 +305,7 @@ final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
 });
 
 final rejectedResolverProvider = Provider<RejectedResolver>(
-  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid, removeFiles: deleteLocalFiles),
+  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid, removeFiles: deleteLocalFiles, personal: ref.watch(baseDatabaseProvider), personalRecorder: ref.watch(baseOutboxRecorderProvider)),
 );
 
 /// Thay đổi bị từ chối đã dựng sẵn để hiển thị; null khi không còn bị từ chối (đã xử lý).
@@ -331,8 +331,9 @@ final sharedConflictCountProvider = FutureProvider<int>((ref) async {
 
 /// Các hành động của màn "Thay đổi bị từ chối"; thay được trong test. Sau mỗi hành động số đếm đồng bộ được làm mới.
 class RejectedActions {
-  const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy});
-  final Future<String?> Function(String opId) keepAsNewNote;
+  const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy, this.keepAsPersonalNote = _none});
+  final Future<String?> Function(String opId) keepAsNewNote, keepAsPersonalNote;
+  static Future<String?> _none(String _) async => null;
   final Future<void> Function(String opId) discard;
   final Future<void> Function(String opId) copy;
 }
@@ -343,6 +344,11 @@ final rejectedActionsProvider = Provider<RejectedActions>((ref) {
   return RejectedActions(
     keepAsNewNote: (id) async {
       final newId = await resolver.keepAsNewNote(id);
+      await refresh();
+      return newId;
+    },
+    keepAsPersonalNote: (id) async {
+      final newId = await resolver.keepAsPersonalNote(id);
       await refresh();
       return newId;
     },

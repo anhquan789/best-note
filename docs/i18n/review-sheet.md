@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3724 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3340; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3343; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3724 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3340)
+## Còn lại (3343)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2761,6 +2761,9 @@ Tổng: 3724 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `syncRejectedTitle` | sync | (nhóm: sync) | Thay đổi bị từ chối | Rejected changes | 拒否された変更 |  |  |
 | `syncRejLoadFail` | sync | (nhóm: sync) | Chưa mở được thay đổi này | Couldn't open this change | この変更を開けませんでした |  |  |
 | `syncRejLoadFailBody` | sync | (nhóm: sync) | Nội dung của bạn vẫn an toàn trên máy. | Your content is still safe on this device. | 内容はこの端末に安全に保存されています。 |  |  |
+| `syncKeepPersonal` | sync | (nhóm: sync) | Lưu vào không gian cá nhân | Save to my personal space | 個人スペースに保存 |  |  |
+| `syncRejKeptPersonalTitle` | sync | (nhóm: sync) | Đã lưu vào không gian cá nhân | Saved to your personal space | 個人スペースに保存しました |  |  |
+| `syncRejKeptPersonalBody` | sync | (nhóm: sync) | Nội dung của bạn thành ghi chú mới trong không gian cá nhân, kèm tệp đính kèm, và sẽ được gửi lên tài khoản khi có mạng. Ghi chú của nhóm giữ nguyên. | Your content is now a new note in your personal space, with its attachments, and will be sent to your account when online. The team note is unchanged. | 内容は添付ファイルとともに個人スペースの新しいノートになり、オンラインになるとアカウントに送信されます。チームのノートはそのままです。 |  |  |
 | `syncKeepMine` | sync | (nhóm: sync) | Giữ bản của tôi | Keep my version | 自分の版を残す |  |  |
 | `syncCopy` | sync | (nhóm: sync) | Sao chép | Copy | コピー |  |  |
 | `syncCopied` | sync | (nhóm: sync) | Đã sao chép nội dung | Content copied | 内容をコピーしました |  |  |
