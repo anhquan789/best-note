@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 246 thư mục chức năng.
+Tổng: 247 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -35,6 +35,7 @@ Tổng: 246 thư mục chức năng.
 | [calendar-editor-shortcuts](calendar-editor-shortcuts/README.md) | Q89: phím tắt màn Lịch (và phần soạn thảo) | WP-15/WP-08/WP-02 | `SCR-SET-SHORTCUTS`, `SCR-CAL-MONTH` |
 | [calendar-meeting-marks](calendar-meeting-marks/README.md) | Họp và ghi chú: dấu ghi chú trên lịch và bộ lọc | WP-10 | `SCR-MEET-MARKS` |
 | [calendar-settings](calendar-settings/README.md) | Cài đặt lịch (thời lượng mặc định) |  |  |
+| [calendar-soon-buttons](calendar-soon-buttons/README.md) | Nút ở các màn Lịch mở màn thật (Q258) |  |  |
 | [calendar-time-color-delete](calendar-time-color-delete/README.md) | Lịch: chọn giờ 15 phút, chọn màu, xóa theo phạm vi, lịch khi ngoại tuyến | WP-08 | `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE` |
 | [calendar-tz-dst-wiring](calendar-tz-dst-wiring/README.md) | Đổi múi giờ giữ đúng thời điểm và đẩy giờ khỏi khoảng nhảy giờ mùa hè | WP-08 | `SCR-CAL-TZ`, `SCR-CAL-TIME` |
 | [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
