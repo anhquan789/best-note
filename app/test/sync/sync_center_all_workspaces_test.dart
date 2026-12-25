@@ -26,7 +26,7 @@ class _Repo extends FakeWorkspaceAdminRepository {
   Future<List<WorkspaceSummary>> loadAll() async => const [
         WorkspaceSummary(id: 'local-ws', name: 'Cá nhân', initial: 'C', colorIndex: 0, role: WorkspaceRole.owner),
         WorkspaceSummary(id: 'w1', name: 'Một', initial: 'M', colorIndex: 1, role: WorkspaceRole.editor),
-        WorkspaceSummary(id: 'w2', name: 'Hai', initial: 'H', colorIndex: 2, role: WorkspaceRole.editor),
+        WorkspaceSummary(id: 'w2', name: 'Hai', initial: 'H', colorIndex: 2, role: WorkspaceRole.viewer),
       ];
 }
 
@@ -97,5 +97,14 @@ void main() {
     expect(c.read(currentWorkspaceIdProvider), 'local-ws', reason: 'đã ở đúng nơi thì không đổi');
     await open('khong-co');
     expect(c.read(currentWorkspaceIdProvider), 'local-ws');
+  });
+
+  test('đang là người xem ở w2, mở thao tác của không gian cá nhân: vai về chủ sở hữu, không khóa ghi chú cá nhân', () async {
+    final c = await make();
+    await c.read(workspacesProvider.notifier).switchTo('w2');
+    expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
+    await c.read(syncOpOpenerProvider)('p1');
+    expect(c.read(currentWorkspaceIdProvider), 'local-ws');
+    expect(c.read(currentRoleProvider), WorkspaceRole.owner);
   });
 }
