@@ -69,6 +69,27 @@ Sau mỗi ca, vào **Trung tâm đồng bộ → Đồng bộ ngay** nếu chưa
 
 Ghi chú về dữ liệu tạo **trước khi đăng nhập** ("Dùng trên máy này"): hiện **không** chuyển sang tài khoản khi đăng nhập lần đầu (tài khoản mới thấy trống). Đây là hành vi đã biết và đang chờ quyết định, không phải lỗi cần báo ở đợt này.
 
+## 2R. R3 — không gian chung với hai tài khoản thật
+
+Làm **sau** khi chủ dự án đã deploy Rules R3 và đủ Functions (xem 2R.0). Cần hai tài khoản thử (gọi là **A** và **B**) trên hai máy hoặc đăng xuất/đăng nhập đổi qua lại. Test tự động tương ứng (Emulator, Functions và Rules thật) là `app/test/data/firebase/r3_journey_emulator_test.dart`; phần dưới là bản chạy tay trên `best-note-cfce7`.
+
+**2R.0 Biết Functions đã deploy đủ 17 hàm.** Agent không deploy; chủ dự án chạy:
+```bash
+firebase functions:list --project best-note-cfce7
+```
+Phải thấy đủ **17** hàm, vùng `asia-east1`, trạng thái `v2` `callable`: `createWorkspace`, `setMemberRole`, `removeMember`, `leaveWorkspace`, `createInvite`, `previewInvite`, `acceptInvite`, `revokeInvite`, `transferOwnership`, `scheduleDeleteWorkspace`, `undoDeleteWorkspace`, `purgeWorkspace`, `syncMemberProfile`, `purgeAudit`, `leaveAllWorkspaces`, `updateWorkspaceInfo`, `purgeNoteChildren`. Thiếu hàm nào thì ca liên quan báo lỗi "Chưa dùng được, thử lại sau"; ghi tên hàm thiếu vào báo lỗi. (Danh sách khớp `functions/src/index.ts`.)
+
+| # | Việc làm | Kết quả mong đợi | Đạt | Không đạt |
+|---|---|---|:-:|:-:|
+| 2R.1 | **A tạo không gian chung** "Nhóm thử", viết ghi chú "Chung 1"; đồng bộ | Console có `workspaces/<mã>` với `memberCount` 1 và `members/<uid A>` vai chủ; ghi chú nằm dưới `notes` | [ ] | [ ] |
+| 2R.2 | **A mời B**: Thành viên → Mời, vai Biên tập, tạo mã (hoặc liên kết `<scheme>://join/<mã>` nếu mở được); B vào Tham gia, nhập mã, xem trước rồi kéo để tham gia | B thấy tên không gian và vai đúng **trước** khi tham gia; sau khi tham gia, B có không gian "Nhóm thử" và ghi chú "Chung 1"; `memberCount` là 2 | [ ] | [ ] |
+| 2R.3 | **Cùng sửa**: B sửa tiêu đề "Chung 1"; A tạo thêm "Chung 2"; đồng bộ cả hai | Mỗi bên thấy thay đổi của bên kia sau khi đồng bộ | [ ] | [ ] |
+| 2R.4 | **Đổi vai thành Người xem**: A đổi vai B; B tạo ghi chú "Thử ghi" trong không gian chung rồi đồng bộ | Ghi của B bị từ chối (Trung tâm đồng bộ báo bị từ chối), ghi chú vẫn còn trên máy B để B quyết định; Console không có "Thử ghi" | [ ] | [ ] |
+| 2R.5 | **Đuổi**: A đuổi B | Đồng bộ trên máy B: dữ liệu của "Nhóm thử" biến mất khỏi máy B, kèm thông báo; dữ liệu **cá nhân** của B còn nguyên; máy A không đổi | [ ] | [ ] |
+| 2R.6 | **Chuyển quyền**: A mời lại B (vai Quản trị); A chuyển quyền chủ cho B | B là chủ, A là quản trị; A không còn nút xóa không gian | [ ] | [ ] |
+| 2R.7 | **Hẹn xóa rồi hoàn tác**: B (chủ) hẹn xóa, gõ **sai** tên thì bị từ chối, gõ đúng thì được; A thấy "đang chờ xóa"; B hoàn tác trong hạn | Sau khi hoàn tác cả hai thấy không gian bình thường, `deleteAt` trong Console đã gỡ | [ ] | [ ] |
+| 2R.8 | **Xóa tài khoản**: A xóa tài khoản (A chỉ còn là quản trị); thử cùng việc với B khi B còn làm chủ | A xóa được, B thấy A không còn trong thành viên; B còn là chủ thì app yêu cầu chuyển quyền hoặc hẹn xóa trước | [ ] | [ ] |
+
 ---
 
 ## 3. Xem dữ liệu trong Firebase Console và dấu hiệu lỗi thường gặp
@@ -118,5 +139,6 @@ Không ghi email, uid, mật khẩu, tên khách hàng thật. Có thể chụp 
 | 0 Deploy Rules | 1 | | |
 | 1 Đăng nhập và bật đồng bộ | 2 | | |
 | 2 Bảng ca kiểm | 12 | | |
+| 2R R3: không gian chung | 8 | | |
 
 Ngày kiểm: ____ · Người kiểm: ____ · Thiết bị: ____
