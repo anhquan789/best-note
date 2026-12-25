@@ -90,7 +90,8 @@ void main() {
     final seen = <List<String>>[];
     final sub = repoOn(db, store).watch('n1').listen((t) => seen.add(bodies(t)));
     await pumpEvents();
-    expect((store.watchers, seen.last), (1, ['Một']));
+    expect(store.watchers, 1);
+    expect(seen.last, ['Một']);
     await put(store, 't2', 'Hai', minute: 1);
     await pumpEvents();
     expect(seen.last, ['Hai', 'Một']);
@@ -98,7 +99,8 @@ void main() {
     final reads = store.watchedReads;
     await put(store, 't3', 'Ba', minute: 2);
     await pumpEvents();
-    expect((store.watchers, store.watchedReads, seen.last), (0, reads, ['Hai', 'Một']));
+    expect((store.watchers, store.watchedReads), (0, reads));
+    expect(seen.last, ['Hai', 'Một']);
   });
 
   test('lời chờ gửi của mình vẫn hiện khi bản từ máy chủ đến', () async {
