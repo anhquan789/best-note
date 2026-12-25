@@ -7,7 +7,7 @@ Nút "Đăng nhập bằng Google" ở dev/staging dùng SDK thật rồi đổi
 
 ## Cách hoạt động
 - `GoogleProviderSignIn` + `GoogleSignInClient` (lớp mỏng `PluginGoogleSignInClient`): khởi tạo SDK một lần, lấy idToken, ánh xạ lỗi (hủy/ngắt → hủy im lặng; cấu hình sai → `notConfigured`; mạng; còn lại → lỗi chung).
-- Khả dụng: iOS cần `iosClientId`; Android cần `serverClientId` (`--dart-define=GOOGLE_SERVER_CLIENT_ID`, client Web của project); nền tảng khác → "Chưa hỗ trợ trên thiết bị này"; thiếu → "Chưa cấu hình cho bản này". `androidClientId` (client loại Android, gắn SHA-1, nay đã có trong firebase_options) **không phải** `serverClientId`: theo README của `google_sign_in_android`, Credential Manager cần client **Web** làm `serverClientId` (hoặc `google-services.json` có client_type 3 qua plugin Gradle, dự án chưa áp). Vì vậy vẫn cần `GOOGLE_SERVER_CLIENT_ID`.
+- Khả dụng: iOS cần `iosClientId`; Android cần `serverClientId` = Web client ID, mặc định theo flavor ở `google_config.dart` (dev/staging: `86276681446-8imon7489liq54thsgmak066tlbqlj1t.apps.googleusercontent.com`, công khai; ghi đè bằng `--dart-define=GOOGLE_SERVER_CLIENT_ID`); nền tảng khác → "Chưa hỗ trợ trên thiết bị này"; thiếu → "Chưa cấu hình cho bản này". `androidClientId` (client loại Android, gắn SHA-1, nay đã có trong firebase_options) **không phải** `serverClientId`: theo README của `google_sign_in_android`, Credential Manager cần client **Web** làm `serverClientId` (hoặc `google-services.json` có client_type 3 qua plugin Gradle, dự án chưa áp). Vì vậy mã dùng Web client ID ở `google_config.dart`.
 - iOS: `Info.plist` có `CFBundleURLTypes` với `$(GOOGLE_REVERSED_CLIENT_ID)`; pbxproj gán giá trị riêng cho dev, staging (đảo ngược của iosClientId), prod là giá trị giữ chỗ (chưa có project).
 - Android: không cần sửa manifest (Credential Manager). Cần SHA-1 đã đăng ký (chủ dự án đã làm cho debug dev/staging; bản release/Play cần thêm SHA-1 tương ứng).
 - Dữ liệu/đồng bộ: không đụng.
@@ -22,6 +22,6 @@ Nút "Đăng nhập bằng Google" ở dev/staging dùng SDK thật rồi đổi
 - Đã build: `flutter build ios --flavor dev --simulator` (Info.plist thành phẩm có đúng scheme dev) và `flutter build apk --flavor dev --debug`.
 
 ## Ghi chú / việc còn lại — CHỜ CHỦ DỰ ÁN thử tay
-- **Chưa đăng nhập thử thật** (cần tài khoản Google thật, agent không nhập). Thử iOS: `flutter run --flavor dev -t lib/main_dev.dart` → "Đăng nhập bằng Google". Android: thêm `--dart-define=GOOGLE_SERVER_CLIENT_ID=<web client id>`.
+- **Chưa đăng nhập thử thật** (cần tài khoản Google thật, agent không nhập). Thử iOS: `flutter run --flavor dev -t lib/main_dev.dart` → "Đăng nhập bằng Google". Android: `flutter run --flavor dev -t lib/main_dev.dart` (không cần cờ thêm).
 - `firebase_options_dev/staging.dart` đã được cập nhật từ `flutterfire configure` (chỉ thêm dòng `androidClientId`, FlutterFire đặt trong khối iOS); mã không dùng giá trị này.
 - `Package.resolved` (SwiftPM) tự cập nhật theo plugin mới.
