@@ -8,6 +8,7 @@ class SilentReload<T> {
   final Future<T> Function() load;
   final void Function(T fresh) apply;
 
+  final Zone _zone = Zone.current;
   var _busy = 0;
   var _gen = 0; // tăng mỗi lần có thao tác ghi bắt đầu: kết quả đọc xuyên qua một thao tác ghi là cũ
   var _again = false;
@@ -37,7 +38,11 @@ class SilentReload<T> {
     if (_busy == 0 && _again) unawaited(request());
   }
 
-  Future<void> request() async {
+  /// Số ghi được tăng từ zone gốc (ngoài giao dịch Drift); đọc lại phải chạy ở zone của provider, nếu không truy vấn và hẹn giờ thoát khỏi zone đó
+  /// (test khởi động bản phát hành sẽ treo).
+  Future<void> request() => _zone.run(_request);
+
+  Future<void> _request() async {
     if (_disposed) return;
     if (_busy > 0 || _running) {
       _again = true;

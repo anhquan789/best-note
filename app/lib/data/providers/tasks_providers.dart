@@ -63,7 +63,10 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   Future<TasksData> build() {
     // Việc kéo về từ máy khác (hoặc ghi từ màn khác) tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
     _reload = SilentReload(
-      load: () => _load(watch: false),
+      load: () async {
+        await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
+        return _load(watch: false);
+      },
       apply: (d) {
         if (state.hasValue) state = AsyncData(d);
       },

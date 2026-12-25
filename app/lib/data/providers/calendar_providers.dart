@@ -43,7 +43,10 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   Future<CalendarData> build() {
     // Dữ liệu kéo về từ máy khác (hoặc ghi từ màn khác) tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
     _reload = SilentReload(
-      load: () => ref.read(calendarRepositoryProvider).load(ref.read(clockProvider)()),
+      load: () async {
+        await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
+        return ref.read(calendarRepositoryProvider).load(ref.read(clockProvider)());
+      },
       apply: (d) {
         if (state.hasValue) state = AsyncData(d);
       },
