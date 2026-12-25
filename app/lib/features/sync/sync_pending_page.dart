@@ -11,7 +11,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/db/outbox_op.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
-import 'sync_text.dart';
+import '../../core/widgets/sync_text.dart';
 import 'sync_widgets.dart';
 
 /// SCR-SYNC-PENDING — chi tiết hàng đợi chưa đồng bộ: số thay đổi, mạng, từng thay đổi (kèm số lần đã thử), gửi ngay.

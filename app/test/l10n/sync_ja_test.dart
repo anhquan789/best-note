@@ -14,7 +14,7 @@ import 'package:best_note/features/sync/sync_conflict_page.dart';
 import 'package:best_note/features/sync/sync_pending_page.dart';
 import 'package:best_note/features/sync/sync_rejected_page.dart';
 import 'package:best_note/features/sync/sync_status_page.dart';
-import 'package:best_note/features/sync/sync_text.dart';
+import 'package:best_note/core/widgets/sync_text.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';

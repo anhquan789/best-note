@@ -63,11 +63,12 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.includeOtherWorkspaces = false})
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.includeOtherWorkspaces = false, DateTime? lastSyncedAt})
       // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
-        _eligible = eligible ?? (() => true);
+        _eligible = eligible ?? (() => true),
+        _status = SyncStatus(mode: SyncMode.synced, lastSyncedAt: lastSyncedAt);
   final SyncEngine engine;
 
   /// Tính cả thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
@@ -103,7 +104,7 @@ class SyncCoordinator {
   bool _online, _disposed = false, _again = false;
   Future<SyncReport?>? _running;
   SyncTimer? _debounce, _retry;
-  SyncStatus _status = const SyncStatus(mode: SyncMode.synced);
+  SyncStatus _status;
   final _controller = StreamController<SyncStatus>.broadcast();
 
   SyncStatus get status => _status;
@@ -208,7 +209,7 @@ class SyncCoordinator {
       return null;
     }
     if (!_online) return null;
-    await db.outbox.clearBackoff();
+    includeOtherWorkspaces ? await db.outbox.clearBackoffAll() : await db.outbox.clearBackoff();
     _forcePull = true;
     return _run(force: true); // người dùng chủ động bấm: bỏ qua chính sách
   }

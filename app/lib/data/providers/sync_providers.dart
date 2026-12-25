@@ -11,6 +11,7 @@ import '../firebase/doc_store.dart';
 import '../firebase/firebase_auth_repository.dart';
 import '../firebase/firestore_remote_gateway.dart';
 import '../firebase/plugin_doc_store.dart';
+import '../profile/account_identity.dart';
 import '../sync/pull_engine.dart';
 import 'auth_providers.dart';
 import 'note_lock_providers.dart';
@@ -176,10 +177,12 @@ Future<void> _pullAll(Ref ref, AppDatabase db) async {
 final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
   final db = ref.watch(baseDatabaseProvider); // luôn DB gốc: đổi không gian đang mở không dựng lại bộ điều phối (hub đồng bộ từng không gian bằng khung nhìn)
   DateTime now() => DateTime.now().toUtc();
+  final lastSyncedKey = lastSyncedUidKey(ref.read(currentUserIdProvider));
   final coordinator = SyncCoordinator(
     engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) async => await ref.read(baseConflictResolverProvider).tryAutoMerge(opId) || await ref.read(baseFieldConflictResolverProvider).tryAutoMerge(opId)),
     db: db,
     includeOtherWorkspaces: true,
+    lastSyncedAt: DateTime.tryParse(ref.read(sharedPreferencesProvider)?.getString(lastSyncedKey) ?? ''),
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
     online: !ref.read(offlineProvider),
@@ -197,6 +200,12 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
       if (ref.mounted) ref.read(crashReporterProvider).record(ErrorSource.platform, e, st); // bộ điều phối cũ có thể báo lỗi sau khi provider đã bị hủy
     },
   );
+  // Nhớ giờ đồng bộ xong gần nhất để lần mở app sau không báo "chưa từng đồng bộ".
+  final remember = coordinator.changes.listen((s) {
+    final at = s.lastSyncedAt;
+    if (at != null) unawaited(ref.read(sharedPreferencesProvider)?.setString(lastSyncedKey, at.toIso8601String()).catchError((Object _) => false));
+  });
+  ref.onDispose(remember.cancel);
   ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
   // Chính sách hoặc loại mạng đổi: cho bộ điều phối cân lại; tạm dừng thì hẹn giờ chạy lại đúng lúc hết hạn.
   SyncTimer? pauseTimer;
