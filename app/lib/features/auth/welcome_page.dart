@@ -1,17 +1,19 @@
 import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/env/app_env.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import 'widgets/auth_widgets.dart';
 
 /// SCR-AUTH-LANG (WELCOME có nút đổi ngôn ngữ).
-class WelcomePage extends StatelessWidget {
+class WelcomePage extends ConsumerWidget {
   const WelcomePage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     return Scaffold(
       backgroundColor: t.bg,
@@ -26,7 +28,7 @@ class WelcomePage extends StatelessWidget {
                   children: [
                     const AppLogo(size: 44),
                     const SizedBox(height: AppTokens.s4),
-                    Text(context.l10n.authWelcomeTitle, style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.12, ls: -0.7)),
+                    Text(context.l10n.authWelcomeTitle(ref.watch(appEnvProvider).appName), style: ts(t.ink, AppTokens.tDisplay, w: FontWeight.w800, h: 1.12, ls: -0.7)),
                     const SizedBox(height: AppTokens.s2),
                     Text(context.l10n.authWelcomeLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                     const SizedBox(height: AppTokens.s5),

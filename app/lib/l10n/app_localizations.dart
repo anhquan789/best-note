@@ -223,8 +223,8 @@ abstract class AppLocalizations {
   /// No description provided for @aboutCopyright.
   ///
   /// In vi, this message translates to:
-  /// **'© 2026 Team Calendar Notes'**
-  String get aboutCopyright;
+  /// **'© 2026 {app}'**
+  String aboutCopyright(String app);
 
   /// No description provided for @helpTitle.
   ///
@@ -5923,8 +5923,8 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutName.
   ///
   /// In vi, this message translates to:
-  /// **'Team Calendar Notes'**
-  String get settingsAboutName;
+  /// **'{app}'**
+  String settingsAboutName(String app);
 
   /// No description provided for @settingsAboutVersion.
   ///
@@ -14418,8 +14418,8 @@ abstract class AppLocalizations {
   /// No description provided for @authDelDoneLead.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes.'**
-  String get authDelDoneLead;
+  /// **'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng {app}.'**
+  String authDelDoneLead(String app);
 
   /// No description provided for @authDelDoneNote.
   ///
@@ -15234,8 +15234,8 @@ abstract class AppLocalizations {
   /// No description provided for @authWelcomeTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Chào mừng đến Team Calendar Notes'**
-  String get authWelcomeTitle;
+  /// **'Chào mừng đến {app}'**
+  String authWelcomeTitle(String app);
 
   /// No description provided for @authWelcomeLead.
   ///

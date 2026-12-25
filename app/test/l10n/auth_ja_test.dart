@@ -49,7 +49,7 @@ void main() {
   });
 
   final cases = <(String, SessionState, String)>[
-    ('/welcome', _out, 'Team Calendar Notes へようこそ'),
+    ('/welcome', _out, 'Best Note Dev へようこそ'),
     ('/login', _out, 'ようこそ'),
     ('/legal', _out, '法務とサポート'),
     ('/session-expired', _out, 'セッションの有効期限が切れました'),

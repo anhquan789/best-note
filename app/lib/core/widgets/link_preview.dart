@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/share/share_links.dart';
+import '../env/app_env.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
@@ -8,14 +10,14 @@ import 'sheet_parts.dart';
 import '../../l10n/l10n.dart';
 
 /// SCR-LINK-PREVIEW — thẻ xem trước trong chat (Zalo/LINE): luôn là thẻ chung của app, như nhau cho ghi chú, sự kiện và lời mời.
-class LinkPreviewCard extends StatelessWidget {
+class LinkPreviewCard extends ConsumerWidget {
   const LinkPreviewCard({super.key, required this.host});
   final String host;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    final p = chatPreview(host);
+    final p = chatPreview(host, ref.watch(appEnvProvider).appName);
     return Semantics(
       container: true,
       label: '${p.title}, ${p.domain}',

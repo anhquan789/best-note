@@ -258,7 +258,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       expect(find.byKey(const Key('preview-title')), findsOneWidget);
       expect(find.byKey(const Key('preview-card')), findsNWidgets(2));
-      expect(find.text('Team Calendar Notes'), findsNWidgets(2));
+      expect(find.text('Best Note Dev'), findsNWidgets(2));
       expect(find.text(host), findsNWidgets(2));
       expect(find.descendant(of: find.byType(BottomSheet), matching: find.textContaining('Studio Hoa Mai')), findsNothing);
     });

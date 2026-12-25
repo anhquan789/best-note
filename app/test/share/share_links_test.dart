@@ -202,13 +202,13 @@ void main() {
 
   group('thẻ xem trước trong chat', () {
     test('như nhau cho mọi loại liên kết và mọi vai trò: chỉ tên app và tên miền', () {
-      final p = chatPreview(host);
-      expect(p.title, 'Team Calendar Notes');
+      final p = chatPreview(host, 'Best Note');
+      expect(p.title, 'Best Note');
       expect(p.domain, host);
     });
     test('không chứa gì ngoài hai trường đó (không có chỗ để lộ tiêu đề, giờ, địa điểm)', () {
-      final p = chatPreview(host);
-      expect('${p.title}${p.domain}'.length, 'Team Calendar Notes'.length + host.length);
+      final p = chatPreview(host, 'Best Note');
+      expect('${p.title}${p.domain}'.length, 'Best Note'.length + host.length);
     });
   });
 

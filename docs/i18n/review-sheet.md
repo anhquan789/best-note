@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3340; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3338; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,11 +70,12 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (340)
+## Chuỗi có tham số hoặc số nhiều (344)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
 | `aboutVersionLine` | about | (nhóm: about) | Phiên bản {version} | Version {version} | バージョン {version} | {version} |  |
+| `aboutCopyright` | about | (nhóm: about) | © 2026 {app} | © 2026 {app} | © 2026 {app} | {app} | en giống vi; ja giống vi |
 | `languageFormatLine` | language | (nhóm: language) | Ngày: {date} · Số: {number} | Date: {date} · Number: {number} | 日付：{date} · 数値：{number} | {date}, {number} |  |
 | `noteActLockedLabel` | note | (nhóm: note) | {title}, đã khóa | {title}, locked | {title}、ロック中 | {title} |  |
 | `noteActToastMoved` | note | (nhóm: note) | Đã chuyển vào “{folder}” | Moved to “{folder}” | 「{folder}」に移動しました | {folder} |  |
@@ -172,6 +173,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `reminderLeadDays` | reminder | (nhóm: reminder) | {n} ngày | {n, plural, =1{1 day} other{{n} days}} | {n}日 | {n} |  |
 | `reminderLeadWeeks` | reminder | (nhóm: reminder) | {n} tuần | {n, plural, =1{1 week} other{{n} weeks}} | {n}週間 | {n} |  |
 | `settingsSyncOfflinePending` | settings | (nhóm: settings) | Ngoại tuyến · {n} chờ | Offline · {n} pending | オフライン · {n}件保留 | {n} |  |
+| `settingsAboutName` | settings | (nhóm: settings) | {app} | {app} | {app} | {app} | en giống vi; ja giống vi |
 | `settingsTextSourceSystem` | settings | (nhóm: settings) | Đang theo cỡ chữ của máy ({p}%). | Following the device text size ({p}%). | 端末の文字サイズに従っています（{p}%）。 | {p} |  |
 | `settingsTextSourceCustom` | settings | (nhóm: settings) | Cỡ riêng, thay cỡ chữ của máy (máy đang đặt {p}%). | Custom size, overriding the device text size (device is set to {p}%). | 独自のサイズで、端末の文字サイズを上書きしています（端末は{p}%）。 | {p} |  |
 | `settingsUsageHistoryLine` | settings | (nhóm: settings) | {when} · chia sẻ {share} · báo lỗi {crash} | {when} · sharing {share} · crash reports {crash} | {when} · 共有 {share} · クラッシュ報告 {crash} | {when}, {share}, {crash} |  |
@@ -282,6 +284,8 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `imageOpen` | image | (nhóm: image) | Xem ảnh {name} | View image {name} | 画像{name}を表示 | {name} |  |
 | `imageNotImage` | image | (nhóm: image) | Chỉ thêm được ảnh ở đây: “{name}” không phải ảnh. | Only images can be added here: “{name}” isn't an image. | ここには画像のみ追加できます。「{name}」は画像ではありません。 | {name} |  |
 | `authConsentTitle` | auth | (nhóm: auth) | Bạn có muốn giúp cải thiện {app}? | Would you like to help improve {app}? | {app} の改善にご協力いただけますか？ | {app} |  |
+| `authDelDoneLead` | auth | (nhóm: auth) | Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng {app}. | You were signed out of this device. Thanks for using {app}. | この端末からログアウトしました。{app} をご利用いただきありがとうございました。 | {app} |  |
+| `authWelcomeTitle` | auth | (nhóm: auth) | Chào mừng đến {app} | Welcome to {app} | {app} へようこそ | {app} |  |
 | `authDelOwnerRemain` | auth | (nhóm: auth) | Còn {n} việc cần xử lý | {n, plural, =1{1 task left to handle} other{{n} tasks left to handle}} | 対応が必要なもの：{n}件 | {n} |  |
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
 | `authConsentNotIncluded` | auth | (nhóm: auth) | {label}: không có | {label}: not included | {label}：なし | {label} |  |
@@ -415,7 +419,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3340)
+## Còn lại (3338)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -438,7 +442,6 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `aboutLegal` | about | (nhóm: about) | Pháp lý | Legal | 法的情報 |  |  |
 | `aboutPrivacy` | about | (nhóm: about) | Chính sách quyền riêng tư | Privacy policy | プライバシーポリシー |  |  |
 | `aboutTerms` | about | (nhóm: about) | Điều khoản sử dụng | Terms of use | 利用規約 |  |  |
-| `aboutCopyright` | about | (nhóm: about) | © 2026 Team Calendar Notes | © 2026 Team Calendar Notes | © 2026 Team Calendar Notes |  | en giống vi; ja giống vi |
 | `helpTitle` | help | (nhóm: help) | Trợ giúp | Help | ヘルプ |  |  |
 | `helpFaq` | help | (nhóm: help) | Câu hỏi thường gặp | Frequently asked questions | よくある質問 |  |  |
 | `faq1Q` | faq1 | (nhóm: faq1) | App có dùng được khi không có mạng không? | Does the app work without a connection? | ネットに接続していなくても使えますか？ |  |  |
@@ -1031,7 +1034,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `planSoon` | plan | (nhóm: plan) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `planFree` | plan | (nhóm: plan) | Miễn phí | Free | 無料 |  |  |
 | `planTeam` | plan | (nhóm: plan) | Team | Team | Team |  | en giống vi; ja giống vi |
-| `planG1` | plan | (nhóm: plan) | Chưa bán gói nào. Giới hạn hiển thị chỉ để minh họa. | No plan is on sale. The limits shown are only illustrative. | 販売中のプランはありません。表示している上限は説明用の例です。 |  |  |
+| `planG1` | plan | (nhóm: plan) | Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí | Pending G1 — illustrative figures, prices not final · only applies if G1 decides on a 1.0 release with a paid plan | G1待ち — 数値は仮のもので価格は未確定 · G1が有料プラン付きの1.0リリースを選んだ場合のみ有効 |  |  |
 | `planCurrentTitle` | plan | (nhóm: plan) | Gói | Plan | プラン |  |  |
 | `planCurrentPlan` | plan | (nhóm: plan) | Gói hiện tại | Current plan | 現在のプラン |  |  |
 | `planPlanLimits` | plan | (nhóm: plan) | Giới hạn gói | Plan limits | プランの上限 |  |  |
@@ -1061,7 +1064,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `planUpgradeOffline` | plan | (nhóm: plan) | Ngoại tuyến — cần có mạng để nâng cấp | Offline — you need a connection to upgrade | オフライン — アップグレードにはネットワーク接続が必要です |  |  |
 | `planUpgradeOwnerOnly` | plan | (nhóm: plan) | Chỉ Chủ sở hữu mới nâng cấp được. Hãy nhờ Chủ sở hữu nâng cấp gói giúp team. | Only the Owner can upgrade. Ask the Owner to upgrade the plan for the team. | アップグレードできるのはオーナーだけです。オーナーにチームのプランのアップグレードを依頼してください。 |  |  |
 | `planBackToSettings` | plan | (nhóm: plan) | Quay lại Cài đặt | Back to Settings | 設定に戻る |  |  |
-| `planUpgradeUnavailable` | plan | (nhóm: plan) | Bản này chưa bán gói nào và chưa có thanh toán. | This version doesn't sell any plan and has no billing. | このバージョンではプランを販売しておらず、支払い機能もありません。 |  |  |
+| `planUpgradeUnavailable` | plan | (nhóm: plan) | Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1. | Billing isn't available in this version. Plans and prices will arrive once G1 is decided. | このバージョンでは課金は利用できません。プランと価格はG1の決定後に提供されます。 |  |  |
 | `planUpgradeIntro` | plan | (nhóm: plan) | Một gói trả phí cho cả team. Giới hạn cao hơn; dữ liệu đã có không bao giờ bị khóa. | One paid plan for the whole team. Higher limits; existing data is never locked. | チーム全体で1つの有料プラン。上限が上がり、既存のデータがロックされることはありません。 |  |  |
 | `planCompare` | plan | (nhóm: plan) | Bảng so sánh | Comparison | 比較表 |  |  |
 | `planAlwaysFree` | plan | (nhóm: plan) | Đọc, xuất và khôi phục luôn miễn phí | Reading, exporting and restoring are always free | 閲覧・エクスポート・復元は常に無料 |  |  |
@@ -1291,7 +1294,6 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `settingsUsageMore` | settings | (nhóm: settings) | Tìm hiểu thêm | Learn more | 詳しく見る |  |  |
 | `settingsUsagePolicy` | settings | (nhóm: settings) | Chính sách quyền riêng tư | Privacy policy | プライバシーポリシー |  |  |
 | `settingsUsageFoot` | settings | (nhóm: settings) | Lựa chọn này áp dụng cho thiết bị, không cần đăng nhập. Ngoại tuyến vẫn đổi được và có hiệu lực ngay. | This choice applies to the device and needs no sign-in. You can change it offline and it takes effect right away. | この選択は端末に適用され、サインインは不要です。オフラインでも変更でき、すぐに反映されます。 |  |  |
-| `settingsAboutName` | settings | (nhóm: settings) | Team Calendar Notes | Team Calendar Notes | Team Calendar Notes |  | en giống vi; ja giống vi |
 | `settingsAboutVersion` | settings | (nhóm: settings) | Phiên bản | Version | バージョン |  |  |
 | `settingsWhatsNewTitle` | settings | (nhóm: settings) | Có gì mới | What's new | 新機能 |  |  |
 | `settingsWhatsNewCurrent` | settings | (nhóm: settings) | Bạn đang dùng | You're using | 使用中 |  |  |
@@ -1401,6 +1403,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `settingsStatusNote` | settings | (nhóm: settings) | Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022). | Both light and dark appearances meet a text contrast of ≥ 4.5:1 (NFR-020); statuses always come with an icon and text (NFR-022). | ライトとダークの両方でテキストのコントラスト比 4.5:1 以上を満たします（NFR-020）。状態には常にアイコンと文字が付きます（NFR-022）。 |  |  |
 | `settingsSystemLanguage` | settings | (nhóm: settings) | Theo ngôn ngữ của máy | Match device language | 端末の言語に合わせる |  |  |
 | `settingsReachTitle` | settings | (nhóm: settings) | Vùng với tới của ngón cái | Thumb reach zone | 親指の届く範囲 |  |  |
+| `settingsReachProposal` | settings | (nhóm: settings) | Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33) | Proposal CS-04 · CS-03 — awaiting owner approval at G1 (GQ-33) | 提案 CS-04 · CS-03 — G1（GQ-33）でオーナーの承認待ち |  |  |
 | `settingsReachHandHead` | settings | (nhóm: settings) | 1 · Bạn cầm máy bằng tay nào? | 1 · Which hand do you hold the phone with? | 1 · どちらの手で持ちますか？ |  |  |
 | `settingsReachHandLead` | settings | (nhóm: settings) | Cầm máy như lúc bạn dùng bình thường, chỉ dùng ngón cái. Đổi tay sẽ đo lại từ đầu. | Hold the phone as you normally do, using only your thumb. Switching hands measures again from the start. | いつもどおりに持ち、親指だけを使ってください。手を変えると最初から測り直します。 |  |  |
 | `settingsReachRight` | settings | (nhóm: settings) | Tay phải | Right hand | 右手 |  |  |
@@ -1599,7 +1602,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `settingsCatGroupPlanTitle` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
 | `settingsCatGroupPlanDesc` | settings | (nhóm: settings) | Gói hiện tại, giới hạn, nâng cấp, khôi phục | Current plan, limits, upgrade, restore | 現在のプラン、上限、アップグレード、復元 |  |  |
 | `settingsCatItemPlanTitle` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
-| `settingsCatItemPlanDesc` | settings | (nhóm: settings) | Miễn phí | Free | 無料 |  |  |
+| `settingsCatItemPlanDesc` | settings | (nhóm: settings) | Miễn phí · chờ G1 | Free · pending G1 | 無料 · G1待ち |  |  |
 | `settingsCatGroupPrivacyTitle` | settings | (nhóm: settings) | Quyền riêng tư | Privacy | プライバシー |  |  |
 | `settingsCatGroupPrivacyDesc` | settings | (nhóm: settings) | Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi | Analytics consent, policy, review the intro, my data | 分析への同意、ポリシー、紹介の再表示、自分のデータ |  |  |
 | `settingsCatItemPrivacyTitle` | settings | (nhóm: settings) | Quyền riêng tư và dữ liệu của tôi | Privacy and my data | プライバシーと自分のデータ |  |  |
@@ -1675,6 +1678,7 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `settingsM2ThemeDark` | settings | (nhóm: settings) | Tối | Dark | ダーク |  |  |
 | `settingsM2TextSystem` | settings | (nhóm: settings) | Theo hệ thống | Match system | システムに合わせる |  |  |
 | `settingsM2StudioTitle` | settings | (nhóm: settings) | Studio giao diện | Appearance studio | 外観スタジオ |  |  |
+| `settingsM2StudioProposal` | settings | (nhóm: settings) | Đề xuất CS-02 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33) | Proposal CS-02 · CS-03 — awaiting owner approval at G1 (GQ-33) | 提案 CS-02 · CS-03 — G1（GQ-33）でオーナーの承認待ち |  |  |
 | `settingsM2StudioOffline` | settings | (nhóm: settings) | Ngoại tuyến — màu nhấn sẽ đồng bộ sang máy khác khi có mạng; phần còn lại chỉ ở máy này nên vẫn đổi được | Offline — the accent color will sync to other devices when you're online; the rest is only on this device so it can still be changed | オフライン — アクセントカラーはオンラインになると他の端末に同期されます。それ以外はこの端末のみなので変更できます |  |  |
 | `settingsM2StudioPreview` | settings | (nhóm: settings) | Xem trước sống | Live preview | ライブプレビュー |  |  |
 | `settingsM2StudioPreviewTitle` | settings | (nhóm: settings) | Họp kế hoạch quý 4 | Q4 planning meeting | 第4四半期の計画会議 |  |  |
@@ -2595,7 +2599,6 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `authDelDone3` | auth | (nhóm: auth) | Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team | You were removed from the workspaces; what you wrote stays for your team | ワークスペースから退出しました。あなたが書いた内容はチームに残ります |  |  |
 | `authDelDone4` | auth | (nhóm: auth) | Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư | Complete deletion on the server finishes within the period set in the Privacy Policy | サーバーでの完全な削除は、プライバシーポリシーに定める期間内に完了します |  |  |
 | `authDelDoneTitle` | auth | (nhóm: auth) | Tài khoản đã được xóa | Your account was deleted | アカウントを削除しました |  |  |
-| `authDelDoneLead` | auth | (nhóm: auth) | Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes. | You were signed out of this device. Thanks for using Team Calendar Notes. | この端末からログアウトしました。Team Calendar Notes をご利用いただきありがとうございました。 |  |  |
 | `authDelDoneNote` | auth | (nhóm: auth) | Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được. | If you change your mind you can sign up again — but it will be a new account and the old data can't be restored. | 気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。 |  |  |
 | `authDelDoneBack` | auth | (nhóm: auth) | Về màn hình đăng nhập | Back to sign in | ログイン画面へ戻る |  |  |
 | `authDelOwnerTitle` | auth | (nhóm: auth) | Xử lý không gian của bạn | Take care of your workspaces | ワークスペースの対応 |  |  |
@@ -2679,7 +2682,6 @@ Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 340; còn lại 3
 | `authExpiredContinueWith` | auth | (nhóm: auth) | Tiếp tục với | Continue with | 続ける： |  |  |
 | `authExpiredOther` | auth | (nhóm: auth) | Dùng cách đăng nhập khác | Use another way to sign in | 別の方法でログイン |  |  |
 | `authExpiredFooter` | auth | (nhóm: auth) | Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng. | For safety, the app asks again after a long time unused. | 安全のため、長時間使われないと再度確認します。 |  |  |
-| `authWelcomeTitle` | auth | (nhóm: auth) | Chào mừng đến Team Calendar Notes | Welcome to Team Calendar Notes | Team Calendar Notes へようこそ |  |  |
 | `authWelcomeLead` | auth | (nhóm: auth) | Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc. | Calendar and notes for the whole team — write together, schedule together, keep working offline. | チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。 |  |  |
 | `authWelcomeDate` | auth | (nhóm: auth) | Thứ Tư, 21/10/2026 · 14:30 | Wednesday, 21/10/2026 · 14:30 | 2026年10月21日 水曜日 · 14:30 |  |  |
 | `authWelcomeLangLabel` | auth | (nhóm: auth) | Ngôn ngữ:  | Language:  | 言語： |  |  |
