@@ -126,6 +126,9 @@ class FirestoreRemoteGateway implements RemoteGateway {
             DocWrite.set(n.path, {
               'folderId': null,
               if (toTrash) 'trashedAt': serverTimestamp,
+              // Rules: revision mới == revision cũ + lastBumps. `lastBumps` cũ (có thể >1 với ghi chú từng gộp nhiều lần sửa) còn lại do ghi gộp
+              // nên phải đặt lại 1, nếu không cả lô bị từ chối mãi (Q234).
+              'lastBumps': 1,
               'revision': ((n.data['revision'] as int?) ?? 0) + 1,
               'updatedAt': serverTimestamp,
               'updatedBy': uid,
