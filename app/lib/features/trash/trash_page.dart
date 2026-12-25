@@ -1,4 +1,5 @@
 import '../../l10n/app_localizations.dart';
+import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -86,7 +87,7 @@ class TrashPage extends ConsumerWidget {
     final role = ref.watch(currentRoleProvider);
     final trashActions = availableNoteActions(role, trashed: true);
     final folderNames = {for (final f in ref.watch(foldersProvider).asData?.value ?? const <Folder>[]) f.id: f.name};
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
     // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
     final items = (trash.asData?.value ?? const <TrashedNote>[]).where((n) => !n.isExpired(now)).toList();
     final notifier = ref.read(trashProvider.notifier);

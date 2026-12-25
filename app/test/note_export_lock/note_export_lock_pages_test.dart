@@ -293,9 +293,11 @@ void main() {
   group('danh sách', () {
     testWidgets('ghi chú khóa ẩn xem trước, hiện "Ghi chú đã khóa" và đọc là đã khóa; ghi chú thường giữ xem trước', (tester) async {
       final h = tester.ensureSemantics();
-      await tester.pumpWidget(MaterialApp(
-        theme: buildTheme(Brightness.light),
-        home: Scaffold(body: Column(children: [NoteRow(note: item('n1').copyWith(locked: true, preview: '')), NoteRow(note: item('n2'))])),
+      await tester.pumpWidget(ProviderScope(
+        child: MaterialApp(
+          theme: buildTheme(Brightness.light),
+          home: Scaffold(body: Column(children: [NoteRow(note: item('n1').copyWith(locked: true, preview: '')), NoteRow(note: item('n2'))])),
+        ),
       ));
       expect(find.byKey(const Key('note-locked-n1')), findsOneWidget);
       expect(find.text('Ghi chú đã khóa'), findsOneWidget);

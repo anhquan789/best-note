@@ -35,7 +35,7 @@ void main() {
     test('danh sách ghi chú trả về màu và biểu tượng đã đặt', () async {
       await db.notes.insert(note('n1'));
       await repo.setStyle('n1', colorIndex: 6, icon: 'flag');
-      final list = DriftNotesRepository(db, now: () => now, timeZone: () => 'Asia/Ho_Chi_Minh');
+      final list = DriftNotesRepository(db);
       final item = (await list.loadNotes()).notes.single;
       expect((item.colorIndex, item.icon), (6, 'flag'));
     });

@@ -1,7 +1,6 @@
 import 'stored_texts_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../drift/drift_note_actions_repository.dart';
 import '../drift/drift_notes_repository.dart';
@@ -15,7 +14,7 @@ import '../repositories/notes_repository.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final notesRepositoryProvider = Provider<NotesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftNotesRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), timeZone: () => ref.read(viewerTzProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftNotesRepository(ref.watch(appDatabaseProvider));
   return ref.watch(fakeNotesStoreProvider);
 });
 

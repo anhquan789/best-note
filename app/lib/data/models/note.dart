@@ -25,7 +25,7 @@ class NoteItem {
     required this.id,
     required this.title,
     required this.preview,
-    required this.time,
+    this.time = NoteTime.none,
     required this.pinned,
     required this.folderId,
     required this.tagIds,
@@ -41,6 +41,9 @@ class NoteItem {
 
   /// Lần sửa cuối ở dạng có kiểu; hiển thị bằng `AppLocalizations.noteTimeText`.
   final NoteTime time;
+
+  /// Nhãn để vẽ lúc [nowUtc]. Dữ liệu thật chỉ giữ mốc [updatedAtUtc] nên nhãn đổi theo ngày; [time] chỉ dùng cho dữ liệu mẫu có nhãn cố định.
+  NoteTime timeAt(DateTime nowUtc, String tz) => time.kind != NoteTimeKind.none || updatedAtUtc == null ? time : noteTimeOf(updatedAtUtc!, nowUtc, tz);
 
   /// Id thư mục chứa ghi chú ('' = không thư mục); tên được tra từ danh sách thư mục nên đổi tên không làm mất liên kết.
   final String folderId;

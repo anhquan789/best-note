@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/today.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -68,7 +69,7 @@ class DevicesPage extends ConsumerWidget {
     final t = context.tokens;
     final offline = ref.watch(offlineProvider);
     final async = ref.watch(devicesProvider);
-    final now = ref.watch(clockProvider)().toUtc();
+    final now = watchToday(ref).toUtc();
     final n = ref.read(devicesProvider.notifier);
     final data = async.asData?.value;
     final all = sortDevices(data?.devices ?? const []);

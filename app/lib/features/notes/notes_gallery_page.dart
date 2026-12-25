@@ -1,4 +1,5 @@
-import '../../l10n/note_text_l10n.dart';
+import '../../core/state/today.dart';
+import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -62,7 +63,7 @@ class NotesGalleryPage extends ConsumerWidget {
     final notes = ref.watch(notesProvider);
     final sort = ref.watch(gallerySortProvider);
     final tz = ref.watch(viewerTzProvider);
-    final now = ref.watch(clockProvider)().toUtc();
+    final now = watchToday(ref).toUtc();
     return Scaffold(
       backgroundColor: t.bg,
       body: SafeArea(
@@ -216,7 +217,7 @@ class _Card extends StatelessWidget {
                 const SizedBox(height: AppTokens.s1),
                 Row(children: [
                   if (note.pinned) Padding(key: Key('gallery-pin-${note.id}'), padding: const EdgeInsets.only(right: AppTokens.s1), child: AppIcon.sm('pin', color: t.accent)),
-                  Expanded(child: Text(context.l10n.noteTimeText(note.time), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs))),
+                  Expanded(child: NoteTimeLabel(note: note, builder: (context, label) => Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs)))),
                 ]),
               ]),
             ),

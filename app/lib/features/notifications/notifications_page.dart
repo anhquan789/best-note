@@ -1,4 +1,5 @@
 import '../../l10n/formats.dart';
+import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -76,7 +77,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     final offline = ref.watch(offlineProvider);
     final perm = ref.watch(notificationPermissionProvider).asData?.value;
     final pushOff = perm != null && perm != ReminderPermission.granted;
-    final now = ref.watch(clockProvider)().toUtc();
+    final now = watchToday(ref).toUtc();
     final tz = ref.watch(viewerTzProvider);
     final items = inbox.asData?.value;
     final unread = items == null ? 0 : unreadCount(items);

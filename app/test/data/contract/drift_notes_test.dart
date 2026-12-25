@@ -13,7 +13,7 @@ void main() {
   late DriftNotesRepository repo;
   setUp(() async {
     db = memoryDb();
-    repo = DriftNotesRepository(db, now: () => now, timeZone: () => 'Asia/Ho_Chi_Minh');
+    repo = DriftNotesRepository(db);
     await db.members.upsert(const Member(id: 'u1', name: 'Quân Phạm', initial: 'Q', colorIndex: 2, role: WorkspaceRole.owner));
   });
 
@@ -40,7 +40,8 @@ void main() {
     expect(n.tagIds, ['t1']);
     expect(n.colorIndex, 4);
     expect(n.pinned, isTrue);
-    expect(n.time, const NoteTime(NoteTimeKind.yesterday));
+    expect(n.time, NoteTime.none, reason: 'nhãn tính lúc vẽ, không lưu sẵn trong dữ liệu (Q248)');
+    expect(n.timeAt(now, 'Asia/Ho_Chi_Minh'), const NoteTime(NoteTimeKind.yesterday));
     expect(n.collab, 0, reason: 'hiện diện cộng tác chỉ có khi online (A3/M1)');
   });
 

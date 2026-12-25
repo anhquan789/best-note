@@ -1,4 +1,5 @@
 import '../../l10n/note_text_l10n.dart';
+import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -59,7 +60,7 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
     final role = ref.watch(currentRoleProvider);
     final offline = ref.watch(offlineProvider);
     final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
-    final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = ref.watch(clockProvider)();
+    final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = watchToday(ref);
 
     Widget? state;
     final err = threads.error ?? doc.error;
