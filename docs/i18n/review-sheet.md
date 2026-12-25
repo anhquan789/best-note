@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3700 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3318; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3699 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3317; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -404,7 +404,7 @@ Tổng: 3700 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3318)
+## Còn lại (3317)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2420,7 +2420,6 @@ Tổng: 3700 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `logoutCleanText` | logout | (nhóm: logout) | Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy. | All changes are synced. Your account's data stays on this device; sign in again to see it. | すべての変更が同期済みです。アカウントのデータはこの端末に残り、再度サインインすると表示されます。 |  |  |
 | `logoutDirtyText` | logout | (nhóm: logout) | Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được. | Some changes have not reached the server. Signing out does not delete them, but they stay only on this device until they are sent. | サーバーに未送信の変更があります。ログアウトしても削除されませんが、送信されるまではこの端末にだけあります。 |  |  |
 | `logoutTitle` | logout | (nhóm: logout) | Đăng xuất khỏi thiết bị này? | Sign out of this device? | この端末からサインアウトしますか？ |  |  |
-| `logoutAllSynced` | logout | (nhóm: logout) | Đã đồng bộ hết | Everything is synced | すべて同期済み |  |  |
 | `logoutAck` | logout | (nhóm: logout) | Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại | I understand unsent changes stay on this device and will be sent when I sign in again | 未送信の変更はこの端末に残り、再度サインインすると送信されることを理解しました |  |  |
 | `logoutSyncing` | logout | (nhóm: logout) | Đang đồng bộ… | Syncing… | 同期中… |  |  |
 | `logoutSyncAndOut` | logout | (nhóm: logout) | Đồng bộ rồi đăng xuất | Sync, then sign out | 同期してからサインアウト |  |  |
