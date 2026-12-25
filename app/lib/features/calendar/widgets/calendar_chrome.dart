@@ -20,19 +20,14 @@ class CalendarHeader extends ConsumerWidget {
     final palette = t.eventColors;
     final ws = ref.watch(currentWorkspaceProvider);
     final wsName = ws?.name ?? context.l10n.wsDefaultName;
-    // Máy hẹp: nhãn "Chỉ xem" xuống dòng riêng để tên không gian còn đọc được.
+    // Máy hẹp: nhãn "Chỉ xem" nằm dưới tên trong viên không gian (không tốn thêm chiều cao) để tên còn đọc được.
     final narrow = MediaQuery.sizeOf(context).width < AppTokens.d360;
     Widget icon(String name, String label, VoidCallback tap) => Semantics(
           button: true,
           label: label,
           child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: narrow ? AppTokens.touchMin : AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(name, color: t.ink)))),
         );
-    final badge = Container(
-            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
-            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.calViewOnlyBadge, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
-          );
-    final bar = Container(
+    return Container(
       constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
       child: Row(children: [
@@ -46,24 +41,30 @@ class CalendarHeader extends ConsumerWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: palette[(ws?.colorIndex ?? 0) % palette.length], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text(ws?.initial ?? initialOf(wsName), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1))),
                 const SizedBox(width: AppTokens.s2),
-                Flexible(child: Text(wsName, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                Flexible(
+                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(wsName, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.2)),
+                    if (!canEdit && narrow) Text(context.l10n.calViewOnlyBadge, key: const Key('cal-view-only'), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
+                  ]),
+                ),
                 const SizedBox(width: AppTokens.s2),
                 AppIcon.sm('chevron_d', color: t.ink),
               ]),
             ),
           ),
         ),
-        if (!canEdit && !narrow) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: badge),
+        if (!canEdit && !narrow)
+          Container(
+            margin: const EdgeInsets.only(left: AppTokens.s2),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
+            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm('info', color: t.ink2), const SizedBox(width: AppTokens.s1), Text(context.l10n.calViewOnlyBadge, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700))]),
+          ),
         const SizedBox(width: AppTokens.s1),
         icon('search', context.l10n.calSearch, onSearch),
         icon('more_v', context.l10n.calMore, onMore),
       ]),
     );
-    if (canEdit || !narrow) return bar;
-    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-      bar,
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s1), child: badge),
-    ]);
   }
 }
 
