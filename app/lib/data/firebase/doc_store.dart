@@ -33,6 +33,9 @@ abstract class LiveDocStore implements DocStore {
   Stream<List<DocSnap>> watch(String collectionPath, {required int limit});
 }
 
+/// Firestore từ chối (invalid-argument) truy vấn có `limit` lớn hơn số này.
+const maxQueryLimit = 10000;
+
 /// Kho đọc được một bộ sưu tập theo trang (Q210). Tách riêng như [LiveDocStore].
 abstract class PagedDocStore implements DocStore {
   /// Tối đa [limit] tài liệu theo mã tài liệu tăng dần, SAU HẲN [afterId] (null = từ đầu).

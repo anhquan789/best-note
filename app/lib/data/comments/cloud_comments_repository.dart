@@ -11,8 +11,8 @@ import 'comments.dart';
 /// Cỡ một trang bình luận; nhiều hơn thì tải tiếp trang sau theo con trỏ.
 const commentLoadLimit = 500;
 
-/// Trần của một lượt nghe (và của kho không đọc được theo trang): cao hơn mọi ghi chú thật, để không phải mở lại người nghe.
-const commentLiveCap = 100000;
+/// Trần của một lượt nghe (và của kho không đọc được theo trang): mức cao nhất Firestore cho phép, để không phải mở lại người nghe.
+const commentLiveCap = maxQueryLimit;
 
 typedef _Docs = Map<String, Map<String, Object?>>;
 

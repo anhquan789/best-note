@@ -16,6 +16,7 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
 
   @override
   Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) {
+    if (limit > maxQueryLimit) throw ArgumentError.value(limit, 'limit', 'Firestore từ chối limit trên $maxQueryLimit');
     late final ({String path, int limit, StreamController<List<DocSnap>> out}) entry;
     final out = StreamController<List<DocSnap>>(onCancel: () => _watches.remove(entry));
     entry = (path: collectionPath, limit: limit, out: out);
