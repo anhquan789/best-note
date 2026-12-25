@@ -6,8 +6,10 @@ import 'package:best_note/data/comments/comments.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
+import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
+import 'package:best_note/data/sync/sync_engine.dart';
 import 'package:best_note/data/sync/workspace_hub.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -65,5 +67,40 @@ void main() {
     final rejected = await AppDatabase.view(base('q202v'), w).outbox.byStatus(OutboxStatus.rejected);
     expect(rejected.single.payload, contains('Người xem cố ghi'));
     expect(await admin.get('workspaces/$w/notes/n1/comments/q202-v'), isNull);
+  }, skip: emulatorSkipReason);
+
+  test('gửi lại sau khi mất phản hồi: Rules từ chối lần hai nhưng không báo bị từ chối; chữ dài tối đa (emoji, tiếng Nhật) lên được', () async {
+    const ws = 'wq202b', uid = 'q202x';
+    final admin = EmulatorDocStore();
+    await admin.commit([
+      DocWrite.set('workspaces/$ws', {'name': 'Nhóm', 'ownerUid': uid, 'plan': 'free', 'kind': 'shared', 'memberCount': 1, 'createdAt': t0}, merge: false),
+      DocWrite.set('workspaces/$ws/members/$uid', {'role': 'owner', 'joinedAt': t0}, merge: false),
+    ]);
+    final db = AppDatabase(NativeDatabase.memory(), workspaceId: ws);
+    addTearDown(db.close);
+    var seq = 0;
+    final recorder = OutboxRecorder(db, now: () => t0, newOpId: () => 'x${++seq}');
+    final repo = CloudCommentsRepository(store: EmulatorDocStore(asUid: uid), wid: ws, uid: uid, db: db, outbox: recorder);
+    Future<SyncReport> push() => SyncEngine(db: db, gateway: FirestoreRemoteGateway(store: EmulatorDocStore(asUid: uid), uid: uid, workspaceIdOverride: ws), now: () => t0, jitter: () => 0.5).syncOnce();
+
+    // Cắt theo KÝ TỰ (2000) nên tối đa 4000 đơn vị UTF-16, đúng trần của Rules; trích đoạn 80 ký tự + "…".
+    var n = 0;
+    for (final text in ['😀' * 3000, '漢' * 3000, 'a' * 3000]) {
+      final id = 'big${n++}';
+      final long = DocBlock(id: 'b1', kind: DocBlockKind.paragraph, text: text);
+      final t = newThread(noteId: 'n1', block: long, threadId: id, commentId: id, authorId: uid, body: text, now: t0)!;
+      await repo.load('n1');
+      await repo.save(t);
+    }
+    final first = await push();
+    expect((first.pushed, first.rejected), (3, 0));
+    expect(((await admin.get('workspaces/$ws/notes/n1/comments/big0'))!['body']! as String).length, 4000);
+
+    // Máy chủ đã nhận nhưng máy khách không nhận được trả lời: cùng thao tác "tạo" được gửi lại.
+    final sent = (await admin.get('workspaces/$ws/notes/n1/comments/big1'))!;
+    await recorder.record(entity: 'comment', entityId: 'big1', kind: OutboxKind.create, payload: {'noteId': 'n1', 'set': {for (final k in ['threadId', 'blockId', 'quote', 'by', 'body']) k: sent[k]}}, baseRevision: -1);
+    final again = await push();
+    expect((again.pushed, again.rejected), (1, 0));
+    expect((await admin.get('workspaces/$ws/notes/n1/comments/big1'))!['at'], sent['at'], reason: 'bản đã lên giữ nguyên');
   }, skip: emulatorSkipReason);
 }
