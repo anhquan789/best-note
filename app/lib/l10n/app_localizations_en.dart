@@ -3712,7 +3712,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tap in different directions: near the edge, in the middle, and far up.';
 
   @override
-  String get settingsReachResultHead => '3 · Result and suggestions';
+  String get settingsReachResultHead => '3 · Result';
 
   @override
   String get settingsReachSavedHint =>

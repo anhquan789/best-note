@@ -3533,7 +3533,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsReachHintText => '端の近く、中央、上の方など、いろいろな方向をタップしてください。';
 
   @override
-  String get settingsReachResultHead => '3 · 結果と提案';
+  String get settingsReachResultHead => '3 · 結果';
 
   @override
   String get settingsReachSavedHint => '保存した結果を使用中です。もう一度タップすると測り直します。';

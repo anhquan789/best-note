@@ -6673,7 +6673,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReachResultHead.
   ///
   /// In vi, this message translates to:
-  /// **'3 · Kết quả và gợi ý'**
+  /// **'3 · Kết quả'**
   String get settingsReachResultHead;
 
   /// No description provided for @settingsReachSavedHint.

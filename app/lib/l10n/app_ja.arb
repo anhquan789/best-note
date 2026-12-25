@@ -1131,7 +1131,7 @@
   "settingsReachPrivacy": "結果はこの端末にのみ保存され、送信も他の端末への同期もされません。",
   "settingsReachHintTitle": "提案を見るには3か所以上タップしてください",
   "settingsReachHintText": "端の近く、中央、上の方など、いろいろな方向をタップしてください。",
-  "settingsReachResultHead": "3 · 結果と提案",
+  "settingsReachResultHead": "3 · 結果",
   "settingsReachSavedHint": "保存した結果を使用中です。もう一度タップすると測り直します。",
   "settingsReachZoneHead": "アプリの主な操作部",
   "settingsReachToolbar": "ツールバー",

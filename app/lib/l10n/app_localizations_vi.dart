@@ -3659,7 +3659,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.';
 
   @override
-  String get settingsReachResultHead => '3 · Kết quả và gợi ý';
+  String get settingsReachResultHead => '3 · Kết quả';
 
   @override
   String get settingsReachSavedHint =>
