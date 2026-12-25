@@ -68,6 +68,7 @@ void main() {
     expect(find.textContaining('Mới '), findsWidgets);
     expect(find.textContaining('Cũ '), findsNothing);
     expect(position.pixels, before);
+    await tester.pump(const Duration(seconds: 1)); // kho thư mục/thẻ giả cũng đọc lại, có độ trễ
   });
 
   testWidgets('đổi sang kho khác (đổi không gian): không để lại ghi chú của kho cũ trong lúc tải', (tester) async {
