@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3316; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3317; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (327)
+## Chuỗi có tham số hoặc số nhiều (328)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -401,8 +401,9 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `localDataUndoInfo` | local | (nhóm: local) | Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. | You can undo for {days, plural, =1{1 more day} other{{days} more days}}. Only records the move created and you haven't edited are removed. | あと{days}日以内なら元に戻せます。移行で作られ、まだ編集していない項目だけが削除されます。 | {days} (số nhiều/chọn) |  |
 | `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
+| `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3316)
+## Còn lại (3317)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3722,3 +3723,4 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `localMigResume` | local | (nhóm: local) | Tiếp tục | Continue | 続ける |  |  |
 | `settingsCatItemLocalDataTitle` | settings | (nhóm: settings) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
 | `settingsCatItemLocalDataDesc` | settings | (nhóm: settings) | Đưa vào tài khoản, hoàn tác trong 7 ngày | Move into your account, undo within 7 days | アカウントへ移行、7日以内なら元に戻せます |  |  |
+| `wsLostNoticeUnknown` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân | You are no longer in the workspace you had open, so we switched you to your personal space | 開いていたスペースから外れたため、個人用スペースに切り替えました |  |  |

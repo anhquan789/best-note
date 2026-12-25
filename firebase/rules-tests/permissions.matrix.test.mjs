@@ -13,7 +13,7 @@ const MEMBER_ROLES = capabilities.member;
 const OPS = ['get', 'list', 'create', 'update', 'delete'];
 
 /** Ghi chú có Rules CAS nên cần thân hợp lệ (permissions.json → noteSync.matrixBodies); mọi bộ sưu tập khác dùng {x:..}. */
-const bodies = { notes: matrix.noteSync.matrixBodies, ...matrix.docSync.matrixBodies };
+const bodies = { notes: matrix.noteSync.matrixBodies, ...matrix.docSync.matrixBodies, ...matrix.noteChildren.matrixBodies };
 const fill = (b, uid) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v === '$ts' ? serverTimestamp() : v === '$uid' ? uid : v]));
 const bodyOf = (name, kind, uid, fallback) => (bodies[name] ? fill(bodies[name][kind], uid) : fallback);
 

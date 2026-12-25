@@ -12446,4 +12446,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsCatItemLocalDataDesc =>
       'Đưa vào tài khoản, hoàn tác trong 7 ngày';
+
+  @override
+  String wsLostNotice(String name) {
+    return 'Bạn không còn ở “$name” nên đã chuyển về không gian cá nhân';
+  }
+
+  @override
+  String get wsLostNoticeUnknown =>
+      'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân';
 }
