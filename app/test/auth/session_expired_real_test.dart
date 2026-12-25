@@ -84,6 +84,43 @@ void main() {
     expect(auth.currentUser?.provider, AuthProviderKind.google);
   });
 
+  testWidgets('không bịa số liệu: không nêu số thay đổi hay giờ hết hạn khi app không biết', (tester) async {
+    for (final lang in ['vi', 'en', 'ja']) {
+      final l = lookupAppLocalizations(Locale(lang));
+      expect(l.authExpiredKept, isNot(matches(RegExp(r'\d'))), reason: lang);
+      expect(l.authExpiredFooter, isNot(matches(RegExp(r'\d'))), reason: lang);
+    }
+  });
+
+  test('hết phiên lần hai bằng tài khoản khác: nêu tài khoản mới nhất, không giữ tài khoản lần trước', () async {
+    final gw = FakeFirebaseAuthGateway()..addAccount('mk@x.example', 'matkhau1');
+    final repo = FirebaseAuthRepository(gw, providers: {AuthProviderKind.google: FakeProviderSignIn.google(email: 'an@gmail.example', name: 'An')});
+    final c = ProviderContainer(overrides: [authRepositoryProvider.overrideWithValue(repo)]);
+    addTearDown(c.dispose);
+    await repo.signIn(AuthProviderKind.google);
+    gw.expireRemotely();
+    await pumpEventQueue();
+    final first = c.listen(expiredAccountProvider, (_, _) {});
+    expect(first.read()?.email, 'an@gmail.example');
+    first.close();
+    await pumpEventQueue();
+    await repo.signInWithEmail('mk@x.example', 'matkhau1');
+    gw.expireRemotely();
+    await pumpEventQueue();
+    expect(c.read(expiredAccountProvider)?.email, 'mk@x.example');
+  });
+
+  test('mở lại app rồi mới hết phiên: vẫn đăng nhập lại được bằng đúng nhà cung cấp', () async {
+    final gw = FakeFirebaseAuthGateway();
+    final google = FakeProviderSignIn.google(email: 'an@gmail.example', name: 'An');
+    await FirebaseAuthRepository(gw, providers: {AuthProviderKind.google: google}).signIn(AuthProviderKind.google);
+    final reopened = FirebaseAuthRepository(gw, providers: {AuthProviderKind.google: google});
+    gw.expireRemotely();
+    await pumpEventQueue();
+    expect(reopened.lastUser?.provider, AuthProviderKind.google);
+    expect((await reopened.reauthenticate()).email, 'an@gmail.example');
+  });
+
   testWidgets('hủy cửa sổ đăng nhập lại: ở lại màn, không lỗi', (tester) async {
     final r = await boot(tester, signedWith: AuthProviderKind.google);
     google.failNext(ProviderFailure.cancelled);
