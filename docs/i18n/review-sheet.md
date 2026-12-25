@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3335; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3337; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3335)
+## Còn lại (3337)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3758,3 +3758,5 @@ Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `offlineLocalOnly` | offline | (nhóm: offline) | Ngoại tuyến — thay đổi lưu trên máy này | Offline — changes are saved on this device | オフライン — 変更はこの端末に保存されます |  |  |
 | `savedLocalOnly` | saved | (nhóm: saved) | Đã lưu trên máy này. | Saved on this device. | この端末に保存しました。 |  |  |
 | `settingsMoreOfflineLeadLocal` | settings | (nhóm: settings) | Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. | Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. | 電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。 |  |  |
+| `connectivityResultNowLocal` | connectivity | (nhóm: connectivity) | Làm được ngay. Thay đổi lưu trên máy này. | Works right away. The change is saved on this device. | すぐにできます。変更はこの端末に保存されます。 |  |  |
+| `settingsSyncRuleNoneLocal` | settings | (nhóm: settings) | Giữ lại trên máy này. | Keep on this device. | この端末に保持します。 |  |  |
