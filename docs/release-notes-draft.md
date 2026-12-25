@@ -204,6 +204,7 @@
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
 - Backlog: phần cuối. _(nguồn: docs/features/reminder-other-workspace)_
+- **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_
 - Mất phiên ngoài ý muốn → màn "Phiên hết hạn". _(nguồn: docs/features/session-expired-route)_
 - Chữ quan trọng đọc được ở máy hẹp; không lệch nút, không lặp thông tin. _(nguồn: docs/features/small-label-polish)_
 - **Lỗi:** ở Tìm kiếm khi không có kết quả, khối biểu tượng và chữ lệch về bên trái nếu chữ ngắn hơn bề ngang màn. _(nguồn: docs/features/state-block-center)_

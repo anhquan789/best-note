@@ -24,8 +24,13 @@ final Map<int, String> _fold = {
   for (final e in _accents.entries) for (final r in e.value.runes) r: e.key,
 };
 
+/// Kết quả chuẩn hóa nhớ theo ký tự: văn bản dài lặp lại ít ký tự khác nhau nên chỉ tính mỗi ký tự một lần.
+final _runeCache = <int, String>{};
+
+String _foldRune(int rune) => _runeCache[rune] ??= _foldRuneRaw(rune);
+
 /// Bỏ dấu tiếng Việt, đ→d, hạ chữ, toàn chiều → bán chiều (giống `fold` của prototype).
-String _foldRune(int rune) {
+String _foldRuneRaw(int rune) {
   final lower = String.fromCharCode(rune).toLowerCase();
   final b = StringBuffer();
   for (final r in lower.runes) {
@@ -56,4 +61,13 @@ Folded foldText(String s) {
     pos += len;
   }
   return Folded(out.toString(), starts, ends);
+}
+
+/// Như [foldText] nhưng chỉ lấy chữ (không bảng vị trí): dùng để lọc nhanh trên văn bản dài, cần tô sáng mới gọi [foldText].
+String foldPlain(String s) {
+  final out = StringBuffer();
+  for (final rune in s.runes) {
+    out.write(_foldRune(rune));
+  }
+  return out.toString();
 }
