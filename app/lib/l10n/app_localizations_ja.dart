@@ -12068,4 +12068,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authErrWrongAccount => 'ログイン中のアカウントと異なります。正しいアカウントを選んでください。';
+
+  @override
+  String get inviteLinkHint => 'またはリンクを送る：開くとアプリで招待が表示されます（プレビューのみ、まだ参加しません）';
+
+  @override
+  String get inviteLinkCopy => 'リンクをコピー';
+
+  @override
+  String get inviteLinkCopied => 'リンクをコピーしました';
+
+  @override
+  String get inviteLinkSend => 'リンクを送る';
+
+  @override
+  String get inviteLinkShareText => 'Best Note のスペースへの招待';
 }

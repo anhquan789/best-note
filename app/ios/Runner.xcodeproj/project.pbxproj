@@ -385,6 +385,7 @@
 				);
 				APP_DISPLAY_NAME = "Best Note";
 				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -568,6 +569,7 @@
 				);
 				APP_DISPLAY_NAME = "Best Note";
 				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -592,6 +594,7 @@
 				);
 				APP_DISPLAY_NAME = "Best Note";
 				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -617,6 +620,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Runner/Runner-dev.entitlements";
 				DEVELOPMENT_TEAM = GJ29F5RU9Z;
 				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -643,6 +647,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Runner/Runner-staging.entitlements";
 				DEVELOPMENT_TEAM = GJ29F5RU9Z;
 				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-iph6l2ek6b80toqp796b01a5ehuo5c0i";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -667,6 +672,7 @@
 				);
 				APP_DISPLAY_NAME = "Best Note";
 				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -693,6 +699,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Runner/Runner-dev.entitlements";
 				DEVELOPMENT_TEAM = GJ29F5RU9Z;
 				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -718,6 +725,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Runner/Runner-staging.entitlements";
 				DEVELOPMENT_TEAM = GJ29F5RU9Z;
 				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-iph6l2ek6b80toqp796b01a5ehuo5c0i";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -741,6 +749,7 @@
 				);
 				APP_DISPLAY_NAME = "Best Note";
 				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -766,6 +775,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Runner/Runner-dev.entitlements";
 				DEVELOPMENT_TEAM = GJ29F5RU9Z;
 				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -791,6 +801,7 @@
 				CODE_SIGN_ENTITLEMENTS = "Runner/Runner-staging.entitlements";
 				DEVELOPMENT_TEAM = GJ29F5RU9Z;
 				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-iph6l2ek6b80toqp796b01a5ehuo5c0i";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -814,6 +825,7 @@
 				);
 				APP_DISPLAY_NAME = "Best Note";
 				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
+				APP_LINK_SCHEME = "com.bestnote.best-note";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
