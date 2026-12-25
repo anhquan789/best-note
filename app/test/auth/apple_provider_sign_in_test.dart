@@ -10,7 +10,7 @@ class FakeAppleClient implements AppleSignInClient {
   bool available = true;
   Object? error;
   String? token = 'apple-id-token';
-  String? given = 'Lan', family = 'Tran';
+  String? given = 'Lan', family = 'Tran', mail = 'x1@privaterelay.appleid.example', code = 'auth-code-9';
   final hashedNonces = <String>[];
   @override
   Future<bool> isAvailable() async => available;
@@ -19,7 +19,7 @@ class FakeAppleClient implements AppleSignInClient {
     hashedNonces.add(hashedNonce);
     final e = error;
     if (e != null) throw e;
-    return AppleAuthorization(idToken: token, givenName: given, familyName: family);
+    return AppleAuthorization(idToken: token, givenName: given, familyName: family, email: mail, authorizationCode: code);
   }
 }
 
@@ -51,6 +51,16 @@ void main() {
     expect(cred.fullName, 'Lan Tran');
     c..given = null..family = null;
     expect((await make(c).obtain()).fullName, isNull);
+  });
+
+  test('credential mang email (chỉ để liên kết đúng tài khoản cùng email) và authorizationCode (để thu hồi khi xóa tài khoản)', () async {
+    final cred = await make(FakeAppleClient()).obtain();
+    expect(cred.email, 'x1@privaterelay.appleid.example');
+    expect(cred.authorizationCode, 'auth-code-9');
+  });
+
+  test('signOut của Apple không làm gì và không lỗi (Apple không có phiên SDK để đăng xuất)', () async {
+    await make(FakeAppleClient()).signOut();
   });
 
   test('không có idToken → failed', () async {

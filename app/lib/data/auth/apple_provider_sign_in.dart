@@ -18,10 +18,11 @@ class AppleSignInFailure implements Exception {
   String toString() => 'AppleSignInFailure(${kind.name})';
 }
 
-/// Kết quả Apple trả. Tên chỉ có ở LẦN ĐẦU cấp quyền; email (nếu có) cố ý không mang theo: app không cần và không lưu.
+/// Kết quả Apple trả. Tên và email chỉ có ở LẦN ĐẦU cấp quyền. Email chỉ để đối chiếu khi liên kết tài khoản (trong bộ nhớ, không lưu, không log);
+/// [authorizationCode] dùng một lần để thu hồi token khi xóa tài khoản (không lưu, không log).
 class AppleAuthorization {
-  const AppleAuthorization({this.idToken, this.givenName, this.familyName});
-  final String? idToken, givenName, familyName;
+  const AppleAuthorization({this.idToken, this.givenName, this.familyName, this.email, this.authorizationCode});
+  final String? idToken, givenName, familyName, email, authorizationCode;
 }
 
 /// Lớp mỏng quanh `sign_in_with_apple` (bản thật: `PluginAppleSignInClient`). Lỗi chỉ ném [AppleSignInFailure].
@@ -52,6 +53,9 @@ class AppleProviderSignIn implements ProviderSignIn {
   }
 
   @override
+  Future<void> signOut() async {} // Apple không có phiên SDK; đăng xuất Firebase là đủ
+
+  @override
   Future<ProviderCredential> obtain() async {
     if (!availability.isAvailable) throw const ProviderSignInException(ProviderFailure.notConfigured);
     try {
@@ -61,7 +65,7 @@ class AppleProviderSignIn implements ProviderSignIn {
       final a = await client.authorize(hashedNonce: sha256.convert(utf8.encode(raw)).toString());
       final token = a.idToken;
       if (token == null || token.isEmpty) throw const ProviderSignInException(ProviderFailure.failed);
-      return ProviderCredential(kind: AuthProviderKind.apple, idToken: token, rawNonce: raw, givenName: a.givenName, familyName: a.familyName);
+      return ProviderCredential(kind: AuthProviderKind.apple, idToken: token, rawNonce: raw, givenName: a.givenName, familyName: a.familyName, email: a.email, authorizationCode: a.authorizationCode);
     } on ProviderSignInException {
       rethrow;
     } on AppleSignInFailure catch (e) {
