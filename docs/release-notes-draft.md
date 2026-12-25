@@ -186,6 +186,7 @@
 - Đăng nhập trung thực khi chưa có đăng nhập đám mây. _(nguồn: docs/features/login-local-mode-honest)_
 - Hộp thoại gỡ thành viên, đổi vai và chuyển quyền đọc được trọn câu khi người kia chưa đặt tên hiển thị. _(nguồn: docs/features/member-dialog-empty-name)_
 - Ở cỡ chữ 200%, tờ ngày bên dưới (cao tối đa 34% màn) ép lưới tháng còn ~17dp mỗi hàng ở hàng cuối, nên ô ngày nhỏ hơn 44dp và bị cắt (ảnh "trước"). _(nguồn: docs/features/month-grid-200-scale)_
+- Đang tải lần đầu hoặc tải lỗi thì app chưa biết gì, nên không khẳng định đã đồng bộ và không đếm "0 ghi chú". _(nguồn: docs/features/notes-loading-status)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_

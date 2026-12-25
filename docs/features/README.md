@@ -145,6 +145,7 @@ Tổng: 232 thư mục chức năng.
 | [note-versions-more](note-versions-more/README.md) | Lịch sử phiên bản: so sánh, đặt tên, dòng thời gian (lát 2) | WP-06 | `SCR-VER-COMPARE`, `SCR-VER-NAME`, `SCR-VER-SCRUB` |
 | [note-versions-ui](note-versions-ui/README.md) | Lịch sử, xem và khôi phục phiên bản ghi chú |  |  |
 | [notes-fab-hold-hint](notes-fab-hold-hint/README.md) | Danh sách ghi chú: giữ nút "+" để chọn mẫu, kèm chú thích lần đầu | WP-19 | `SCR-NOTE-LIST` |
+| [notes-loading-status](notes-loading-status/README.md) | Màn Ghi chú không báo "Đã đồng bộ" khi chưa tải được |  |  |
 | [notes-views](notes-views/README.md) | Chế độ thư viện và Thư mục thông minh |  |  |
 | [notif-filter-chips](notif-filter-chips/README.md) | Thông báo: chip lọc "Tất cả" và "Chưa đọc · N" | WP-19 | `SCR-NOTIF-LIST` |
 | [notif-more](notif-more/README.md) | Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo |  |  |

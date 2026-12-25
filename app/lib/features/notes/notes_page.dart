@@ -210,7 +210,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
                       SliverList(
                         delegate: SliverChildListDelegate([
                           LargeTitle(context.l10n.notesTitle),
-                          if (hasData || loaded == null) SyncRow(noteCount: loaded?.length ?? 0, offline: offline),
+                          // Chỉ khi đã có ghi chú: đang tải hoặc tải lỗi thì chưa biết gì để khẳng định đã đồng bộ hay đếm số (#621).
+                          if (hasData) SyncRow(noteCount: loaded.length, offline: offline),
                           if (hasData) _PinnedLink(onTap: () => context.push('/notes/pinned')),
                           if (hasData) FilterChips(selected: filter, onSelected: (f) => setState(() => _filter = f), folders: folders, tags: tags),
                         ]),
