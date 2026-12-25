@@ -32,7 +32,7 @@ void main() {
     expect(await db.outbox.countRejectedElsewhere(), 2);
 
     final c = ProviderContainer(overrides: [
-      appDatabaseProvider.overrideWithValue(db),
+      baseDatabaseProvider.overrideWithValue(db), // đếm "ở không gian khác" luôn từ DB gốc (review Q189)
       syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.synced))),
     ]);
     addTearDown(c.dispose);

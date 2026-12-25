@@ -202,6 +202,7 @@
 - a11y-reading-order-new-screens: nhánh `test/a11y-reading-order-new-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - a11y-semantics: nhánh `chore/a11y-semantics` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - analytics-allowlist-guard: nhánh `test/analytics-allowlist-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- app-content-by-workspace: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-workspace-id-schema: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - attach-file-picker: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
