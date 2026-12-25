@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3343; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3348; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3343)
+## Còn lại (3348)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3753,3 +3753,8 @@ Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authDelAppleByHand` | auth | (nhóm: auth) | Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này. | You also sign in with Apple. This device can’t remove that access: after deleting, open Settings on an Apple device, tap your name, choose Sign in with Apple and remove this app. | Appleでのログインも設定されています。この端末ではその権限を取り消せません。削除後、Appleデバイスの「設定」で自分の名前を開き、「Appleでサインイン」からこのアプリを削除してください。 |  |  |
 | `authDelAppleOtherDevice` | auth | (nhóm: auth) | Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản. | This account only signs in with Apple, so it has to be verified on an iPhone or iPad. Open the app there to delete your account. | このアカウントはAppleでのみログインしているため、iPhoneまたはiPadでの確認が必要です。そちらでアプリを開いて削除してください。 |  |  |
 | `authErrWrongAccount` | auth | (nhóm: auth) | Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản. | That isn’t the account you’re signed in with. Please choose the right one. | ログイン中のアカウントと異なります。正しいアカウントを選んでください。 |  |  |
+| `inviteLinkHint` | invite | (nhóm: invite) | Hoặc gửi liên kết: bấm vào là mở thẳng lời mời trong app (chỉ xem trước, chưa tham gia) | Or send the link: tapping it opens the invitation in the app (preview only, nothing is joined yet) | またはリンクを送る：開くとアプリで招待が表示されます（プレビューのみ、まだ参加しません） |  |  |
+| `inviteLinkCopy` | invite | (nhóm: invite) | Sao chép liên kết | Copy link | リンクをコピー |  |  |
+| `inviteLinkCopied` | invite | (nhóm: invite) | Đã sao chép liên kết | Link copied | リンクをコピーしました |  |  |
+| `inviteLinkSend` | invite | (nhóm: invite) | Gửi liên kết | Send link | リンクを送る |  |  |
+| `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong Best Note | Invitation to a workspace in Best Note | Best Note のスペースへの招待 |  |  |

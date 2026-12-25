@@ -6244,5 +6244,10 @@
   "authDelConfirmVerifyApple": "Xác minh bằng Apple",
   "authDelAppleByHand": "Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.",
   "authDelAppleOtherDevice": "Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.",
-  "authErrWrongAccount": "Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản."
+  "authErrWrongAccount": "Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.",
+  "inviteLinkHint": "Hoặc gửi liên kết: bấm vào là mở thẳng lời mời trong app (chỉ xem trước, chưa tham gia)",
+  "inviteLinkCopy": "Sao chép liên kết",
+  "inviteLinkCopied": "Đã sao chép liên kết",
+  "inviteLinkSend": "Gửi liên kết",
+  "inviteLinkShareText": "Lời mời vào không gian trong Best Note"
 }
