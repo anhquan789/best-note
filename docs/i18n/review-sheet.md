@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3343; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3332; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -20,13 +20,13 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authDelInfo1Title` | auth | (nhóm: auth) | Hồ sơ, ảnh và email của bạn bị xóa | Your profile, photo and email are deleted | プロフィール、写真、メールが削除されます |  |  |
 | `authDelInfo1Text` | auth | (nhóm: auth) | Tên, ảnh đại diện, email và cài đặt cá nhân bị xóa khỏi hệ thống. Bạn không đăng nhập lại được bằng tài khoản này. | Your name, avatar, email and personal settings are removed from the system. You can't sign in with this account again. | 名前、アイコン、メール、個人設定がシステムから削除されます。このアカウントで再ログインすることはできません。 |  |  |
 | `authDelInfo2Title` | auth | (nhóm: auth) | Bạn bị loại khỏi mọi không gian làm việc | You're removed from every workspace | すべてのワークスペースから外されます |  |  |
-| `authDelInfo2Text` | auth | (nhóm: auth) | Bạn rời 3 không gian: Studio Hoa Mai, Kuma 開発チーム, Gia đình. Nếu bạn là chủ sở hữu, bạn phải chuyển quyền hoặc xóa không gian trước (bước tiếp theo). | You leave 3 workspaces: Studio Hoa Mai, Kuma 開発チーム, Gia đình. If you own one, you must transfer ownership or delete it first (next step). | 3つのワークスペース（Studio Hoa Mai、Kuma 開発チーム、Gia đình）から退出します。オーナーの場合は、先に権限を移すかワークスペースを削除してください（次の手順）。 |  |  |
+| `authDelInfo2Text` | auth | (nhóm: auth) | Bạn rời mọi không gian chung. Không gian bạn làm chủ phải chuyển quyền hoặc xóa trước (bước tiếp theo). | You leave every shared workspace. Workspaces you own must be transferred or deleted first (next step). | すべての共有ワークスペースから退出します。あなたがオーナーのワークスペースは、先にオーナー権限の移譲か削除が必要です（次のステップ）。 |  |  |
 | `authDelInfo3Title` | auth | (nhóm: auth) | Nội dung bạn tạo ở lại cho team | What you created stays for your team | あなたが作成した内容はチームに残ります |  |  |
-| `authDelInfo3Text` | auth | (nhóm: auth) | Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Người dùng đã xóa” (giả định, chờ chốt). | Notes and comments you wrote in shared workspaces stay so your team doesn't lose work. Your name shows as “Deleted user” (assumption, pending confirmation). | 共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「削除されたユーザー」と表示されます（仮の仕様、確定待ち）。 |  |  |
+| `authDelInfo3Text` | auth | (nhóm: auth) | Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Thành viên cũ”. | Notes and comments you wrote in shared workspaces stay so your team doesn't lose work. Your name shows as “Former member”. | 共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「元メンバー」と表示されます。 |  |  |
 | `authDelInfo4Title` | auth | (nhóm: auth) | Liên kết đăng nhập bị thu hồi | Sign-in links are revoked | ログイン連携が取り消されます |  |  |
 | `authDelInfo4Text` | auth | (nhóm: auth) | Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau. | The Google/Apple sign-in access you granted the app is revoked; Google Calendar (if connected) is disconnected too. If revoking fails, the app retries later. | アプリに付与したGoogle/Appleログインの権限は取り消され、Googleカレンダー（連携している場合）も切断されます。取り消しに失敗した場合は、後で再試行します。 |  |  |
 | `authDelInfo5Title` | auth | (nhóm: auth) | Thiết bị này ngừng nhận thông báo | This device stops getting notifications | この端末への通知が停止します |  |  |
-| `authDelInfo5Text` | auth | (nhóm: auth) | Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư (số ngày do bộ phận pháp lý chốt). | You're signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy (the number of days is set by legal). | ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います（日数は法務が確定）。 |  |  |
+| `authDelInfo5Text` | auth | (nhóm: auth) | Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. | You're signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy. | ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います。 |  |  |
 | `authDelInfoTitle` | auth | (nhóm: auth) | Xóa tài khoản | Delete account | アカウントを削除 |  |  |
 | `authDelInfoKeep` | auth | (nhóm: auth) | Giữ tài khoản | Keep my account | アカウントを残す |  |  |
 | `authDelInfoContinue` | auth | (nhóm: auth) | Tiếp tục xóa | Continue deleting | 削除を続ける |  |  |
@@ -34,7 +34,7 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authDelInfoLead` | auth | (nhóm: auth) | Việc này không hoàn tác được. Chạm từng mục để xem chi tiết. | This can't be undone. Tap each item for details. | この操作は元に戻せません。各項目をタップして詳細を確認してください。 |  |  |
 | `authDelInfoExportAsk` | auth | (nhóm: auth) | Muốn giữ bản sao dữ liệu? | Want to keep a copy of your data? | データのコピーを残しますか？ |  |  |
 | `authDelInfoExport` | auth | (nhóm: auth) | Xuất dữ liệu trước | Export data first | 先にデータをエクスポート |  |  |
-| `authDelInfoAccount` | auth | (nhóm: auth) | Bạn đang xóa tài khoản đăng nhập bằng Google (quan@example.com). | You're deleting the account signed in with Google (quan@example.com). | Googleでログインしているアカウント（quan@example.com）を削除しようとしています。 |  |  |
+| `authDelInfoAccount` | auth | (nhóm: auth) | Bạn đang xóa tài khoản {email}. | You are deleting the account {email}. | アカウント {email} を削除しようとしています。 | {email} |  |
 | `authLegalTabPrivacy` | auth | (nhóm: auth) | Quyền riêng tư | Privacy | プライバシー |  |  |
 | `authLegalTabTerms` | auth | (nhóm: auth) | Điều khoản | Terms | 利用規約 |  |  |
 | `authLegalTabSupport` | auth | (nhóm: auth) | Hỗ trợ | Support | サポート |  |  |
@@ -45,7 +45,7 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authLegalP3Title` | auth | (nhóm: auth) | Chia sẻ với ai | Who we share with | 共有先 |  |  |
 | `authLegalP3Text` | auth | (nhóm: auth) | Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng. | Members of the same workspace see content according to their role. Infrastructure providers process data only under contract. | 同じワークスペースのメンバーは、ロールに応じて内容を閲覧できます。インフラ事業者は契約の範囲でのみデータを処理します。 |  |  |
 | `authLegalP4Title` | auth | (nhóm: auth) | Quyền của bạn và xóa dữ liệu | Your rights and deleting data | あなたの権利とデータの削除 |  |  |
-| `authLegalP4Text` | auth | (nhóm: auth) | Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý). | You can export your data and delete your account in the app or on the website. The deletion period follows the policy (set by legal). | データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はポリシーに従います（法務が確定）。 |  |  |
+| `authLegalP4Text` | auth | (nhóm: auth) | Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư. | You can export your data and delete your account in the app or on the website. The deletion period follows the Privacy Policy. | データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はプライバシーポリシーに従います。 |  |  |
 | `authLegalT1Title` | auth | (nhóm: auth) | Chấp nhận điều khoản | Accepting the terms | 規約への同意 |  |  |
 | `authLegalT1Text` | auth | (nhóm: auth) | Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app. | By signing in and using the app you agree to these terms. If you don't agree, please don't use the app. | ログインしてアプリを利用すると、本規約に同意したものとみなされます。同意しない場合は、アプリを利用しないでください。 |  |  |
 | `authLegalT2Title` | auth | (nhóm: auth) | Tài khoản và không gian | Accounts and workspaces | アカウントとワークスペース |  |  |
@@ -419,7 +419,7 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3343)
+## Còn lại (3332)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2605,21 +2605,9 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authDelOwnerBanner` | auth | (nhóm: auth) | Bạn là chủ sở hữu nên chưa xóa được tài khoản. Mỗi không gian cần một chủ sở hữu — hãy chuyển quyền hoặc xóa không gian. | You own workspaces, so the account can't be deleted yet. Each workspace needs an owner — transfer ownership or delete the workspace. | オーナーのため、まだアカウントを削除できません。各ワークスペースにはオーナーが必要です。権限を移すか、ワークスペースを削除してください。 |  |  |
 | `authDelOwnerAllDone` | auth | (nhóm: auth) | Đã xử lý xong | All done | すべて完了 |  |  |
 | `authDelOwnerSub` | auth | (nhóm: auth) | Mỗi không gian cần một chủ sở hữu hoặc bị xóa | Each workspace needs an owner or must be deleted | 各ワークスペースにはオーナーが必要です。または削除してください |  |  |
-| `authDelOwnerTodoHead` | auth | (nhóm: auth) | CẦN XỬ LÝ | TO HANDLE | 要対応 |  |  |
-| `authDelOwnerWs1Sub` | auth | (nhóm: auth) | 6 thành viên · bạn là chủ sở hữu | 6 members · you are the owner | メンバー6人 · あなたがオーナー |  |  |
 | `authDelOwnerTransfer` | auth | (nhóm: auth) | Chuyển quyền | Transfer ownership | 権限を移す |  |  |
 | `authDelOwnerDelete` | auth | (nhóm: auth) | Xóa không gian | Delete workspace | ワークスペースを削除 |  |  |
-| `authDelOwnerSoloName` | auth | (nhóm: auth) | Góc riêng của Quân | Quân's own corner | Quânの個人スペース |  |  |
-| `authDelOwnerSoloSub` | auth | (nhóm: auth) | Chỉ có mình bạn · sẽ bị xóa cùng tài khoản | Only you · will be deleted with the account | あなただけ · アカウントと一緒に削除されます |  |  |
-| `authDelOwnerSoloAck` | auth | (nhóm: auth) | Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa | I understand this workspace and its 12 notes will be deleted | このワークスペースと12件のノートが削除されることを理解しました |  |  |
-| `authDelOwnerMemberHead` | auth | (nhóm: auth) | BẠN CHỈ LÀ THÀNH VIÊN — KHÔNG CẦN LÀM GÌ | YOU'RE ONLY A MEMBER — NOTHING TO DO | メンバーのみ — 対応は不要 |  |  |
-| `authDemoWsKuma` | auth | (nhóm: auth) | Kuma 開発チーム | Kuma 開発チーム | Kuma 開発チーム |  | en giống vi; ja giống vi |
-| `authDelOwnerMemberSub` | auth | (nhóm: auth) | Bạn bị loại; nội dung ở lại cho team | You're removed; content stays for your team | あなたは外れ、内容はチームに残ります |  |  |
 | `authDelOwnerRoleEditor` | auth | (nhóm: auth) | Người chỉnh sửa | Editor | 編集者 |  |  |
-| `authDemoWsFamily` | auth | (nhóm: auth) | Gia đình | Family | 家族 |  |  |
-| `authDelOwnerRoleAdmin` | auth | (nhóm: auth) | Quản trị viên | Admin | 管理者 |  |  |
-| `authDelOwnerHandled` | auth | (nhóm: auth) | Đã xử lý | Handled | 対応済み |  |  |
-| `authDelOwnerPending` | auth | (nhóm: auth) | Chưa xử lý | Not handled | 未対応 |  |  |
 | `authAuthBack` | auth | (nhóm: auth) | Quay lại | Back | 戻る |  |  |
 | `authIntroTitle1` | auth | (nhóm: auth) | Cả team dùng chung ghi chú | The whole team shares notes | チームでノートを共有 |  |  |
 | `authIntroTitle2` | auth | (nhóm: auth) | Lịch và ghi chú đi liền nhau | Calendar and notes go together | カレンダーとノートが一体に |  |  |
@@ -3766,3 +3754,4 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `memberUnnamed` | member | (nhóm: member) | thành viên này | this member | このメンバー |  |  |
 | `wsTransferTargetHead` | ws | (nhóm: ws) | Người nhận quyền chủ | New owner | 新しいオーナー |  |  |
 | `wsTransferAmbiguous` | ws | (nhóm: ws) | Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước. | Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first. | 名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。 |  |  |
+| `authDelOwnerLoadFail` | auth | (nhóm: auth) | Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục. | Couldn’t check which workspaces you own. You need a connection to continue. | オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。 |  |  |

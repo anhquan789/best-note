@@ -15,7 +15,10 @@ import '../../l10n/l10n.dart';
 
 /// SCR-WS-TRANSFER (Gói WP-13) — chọn thành viên sẽ nhận quyền chủ sở hữu. Chỉ Chủ sở hữu; người nhận phải là thành viên khác.
 class WsTransferPage extends ConsumerWidget {
-  const WsTransferPage({super.key});
+  const WsTransferPage({super.key, this.then});
+
+  /// Màn quay về sau khi chuyển xong (mở từ luồng xóa tài khoản); null = Cài đặt không gian.
+  final String? then;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -56,7 +59,7 @@ class WsTransferPage extends ConsumerWidget {
                     if (i > 0) Divider(height: 1, color: t.line),
                     InkWell(
                       key: Key('transfer-cand-${cands[i].id}'),
-                      onTap: () => context.push('/settings/workspace/transfer/confirm?to=${Uri.encodeQueryComponent(cands[i].id)}'),
+                      onTap: () => context.push('/settings/workspace/transfer/confirm?to=${Uri.encodeQueryComponent(cands[i].id)}${then == null ? '' : '&then=${Uri.encodeQueryComponent(then!)}'}'),
                       child: Container(
                         constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
