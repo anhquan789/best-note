@@ -8352,7 +8352,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get syncRejReasonPermission =>
-      'このワークスペースを編集する権限がなくなりました。内容をコピーするか自分のノートとして保存するか、オーナーに権限の復元を依頼してください。';
+      'このワークスペースを編集する権限がなくなりました。必要なら内容をコピーするか、オーナーに権限の復元を依頼してください。';
 
   @override
   String get syncRejReasonLocked =>

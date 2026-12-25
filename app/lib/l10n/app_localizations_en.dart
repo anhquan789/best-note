@@ -8970,7 +8970,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncRejReasonPermission =>
-      'You no longer have permission to edit in this workspace. Copy the content or keep it as your own note, or ask the owner to restore your access.';
+      'You no longer have permission to edit in this workspace. Copy the content if you need it, or ask the owner to restore your access.';
 
   @override
   String get syncRejReasonLocked =>

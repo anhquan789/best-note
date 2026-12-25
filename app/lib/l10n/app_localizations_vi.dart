@@ -8689,7 +8689,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get syncRejReasonPermission =>
-      'Bạn không còn quyền sửa ở không gian này. Chép lại hoặc giữ nội dung thành ghi chú riêng, hoặc nhờ chủ không gian cấp lại quyền.';
+      'Bạn không còn quyền sửa ở không gian này. Chép lại nội dung nếu cần, hoặc nhờ chủ không gian cấp lại quyền.';
 
   @override
   String get syncRejReasonLocked =>

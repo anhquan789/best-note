@@ -56,6 +56,8 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
     }
   }
 
+  String _titleOf(RejectedChange c) => c.title.isNotEmpty ? c.title : (c.isComment ? context.l10n.syncEntComment : context.l10n.syncRejFallbackTitle);
+
   Future<bool> _confirmDiscard() async {
     final t = context.tokens;
     final ok = await showDialog<bool>(
@@ -121,7 +123,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               const SizedBox(width: AppTokens.s3),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(context.l10n.syncRejTitle(c.title.isEmpty ? context.l10n.syncRejFallbackTitle : c.title), style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3)),
+                  Text(context.l10n.syncRejTitle(_titleOf(c)), style: ts(t.danger, AppTokens.tBody, w: FontWeight.w800, h: 1.3)),
                   const SizedBox(height: AppTokens.s1),
                   Text(rejectReasonText(context.l10n, c.reason), style: ts(t.ink, AppTokens.tSm, h: 1.45)),
                 ]),
@@ -137,7 +139,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
           padding: const EdgeInsets.all(AppTokens.s4),
           decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(c.title.isEmpty ? context.l10n.syncRejFallbackTitle : c.title, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.3)),
+            Text(_titleOf(c), style: ts(t.ink, AppTokens.tLg, w: FontWeight.w800, h: 1.3)),
             const SizedBox(height: AppTokens.s2),
             if (c.lines.isEmpty) Text(context.l10n.syncRejNoText, style: ts(t.ink3, AppTokens.tSm)) else for (final l in c.lines) Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s1), child: Text(l, style: ts(t.ink, AppTokens.tLead, h: 1.5))),
           ]),

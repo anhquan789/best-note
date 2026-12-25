@@ -15666,7 +15666,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncRejReasonPermission.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn không còn quyền sửa ở không gian này. Chép lại hoặc giữ nội dung thành ghi chú riêng, hoặc nhờ chủ không gian cấp lại quyền.'**
+  /// **'Bạn không còn quyền sửa ở không gian này. Chép lại nội dung nếu cần, hoặc nhờ chủ không gian cấp lại quyền.'**
   String get syncRejReasonPermission;
 
   /// No description provided for @syncRejReasonLocked.

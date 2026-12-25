@@ -37,7 +37,7 @@ Future<void> pump(WidgetTester tester, String reason, {bool dark = false, bool c
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final change = comment
-      ? RejectedChange(opId: 'op1', title: '', reason: reason, lines: const ['Mình nghĩ nên chốt trước thứ Sáu.'], canKeepAsNote: false)
+      ? RejectedChange(opId: 'op1', title: '', reason: reason, lines: const ['Mình nghĩ nên chốt trước thứ Sáu.'], canKeepAsNote: false, isComment: true)
       : RejectedChange(opId: 'op1', title: 'Kế hoạch quý', reason: reason, lines: const ['Chốt ngân sách trước thứ Sáu.'], canKeepAsNote: true);
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
@@ -93,6 +93,12 @@ void main() {
       expect(l.syncRejReasonPermission, isNot(contains(l.syncKeepMine)));
     }
     expect(vi.syncRejReasonPermission, isNot(contains('ghi chú riêng')));
+  });
+
+  testWidgets('bình luận: gọi là "Bình luận" và hiện lời đã viết', (tester) async {
+    await pump(tester, 'note_locked', comment: true);
+    expect(find.text(vi.syncRejTitle(vi.syncEntComment)), findsOneWidget);
+    expect(find.text('Mình nghĩ nên chốt trước thứ Sáu.'), findsOneWidget);
   });
 
   testWidgets('câu chữ hoặc rỗng thì không có dòng chi tiết', (tester) async {
