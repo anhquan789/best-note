@@ -53,6 +53,11 @@ void main() {
       await tester.ensureVisible(h.k('login-apple'));
       await tester.pump();
       await shot(tester, 'login-google-notconfigured-$m');
+      // 2c) Apple chỉ có trên iOS (Android/web để sau)
+      await h.pump(tester, dark: dark, apple: const UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.platformUnsupported));
+      await tester.ensureVisible(h.k('login-apple'));
+      await tester.pump();
+      await shot(tester, 'login-apple-platform-$m');
       // 3) Email đã có tài khoản khác phương thức
       final gw = FakeFirebaseAuthGateway()..addAccount('an@gmail.example', 'matkhau1');
       await h.pump(tester, dark: dark, gw: gw);
