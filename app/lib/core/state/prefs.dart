@@ -383,6 +383,8 @@ class DeviceTzNotifier extends Notifier<String?> {
     if (!ref.mounted) return;
     state = zone != null && isKnownZone(zone) ? zone : null;
   }
+
+  Future<void> refreshForBoot() => refresh();
 }
 
 final deviceTzProvider = NotifierProvider<DeviceTzNotifier, String?>(DeviceTzNotifier.new);

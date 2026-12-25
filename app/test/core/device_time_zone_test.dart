@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/services/device_time_zone.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
@@ -38,10 +40,34 @@ void main() {
   });
 
   test('mã cũ mà máy còn trả về vẫn dùng được', () async {
-    for (final z in ['Asia/Calcutta', 'Asia/Saigon', 'Europe/Kiev']) {
+    for (final z in ['Asia/Katmandu', 'Europe/Kiev']) {
       expect((await _container(FakeDeviceTimeZone(z))).read(viewerTzProvider), z);
       expect(() => wallTime(DateTime.utc(2026), z), returnsNormally);
     }
+  });
+
+  test('mã cũ của múi giờ có trong danh sách thì đổi sang mã mới (Hồ sơ và sự kiện hiện đúng tên)', () async {
+    for (final (old, now) in [('Asia/Saigon', 'Asia/Ho_Chi_Minh'), ('Japan', 'Asia/Tokyo'), ('Etc/UTC', 'UTC')]) {
+      expect((await _container(FakeDeviceTimeZone(old))).read(viewerTzProvider), now);
+    }
+  });
+
+  test('đã đọc được rồi mà lần sau lỗi thì giữ múi giờ đang dùng', () async {
+    final device = FakeDeviceTimeZone('Asia/Tokyo');
+    final c = await _container(device);
+    device.zone = null;
+    await c.read(deviceTzProvider.notifier).refresh();
+    expect(c.read(viewerTzProvider), 'Asia/Tokyo');
+  });
+
+  testWidgets('đọc múi giờ bị treo thì không giữ app ở màn mở', (tester) async {
+    final c = ProviderContainer(overrides: [deviceTimeZoneProvider.overrideWithValue(_Hanging())]);
+    addTearDown(c.dispose);
+    var ready = false;
+    c.read(deviceTzProvider.notifier).refreshForBoot().then((_) => ready = true);
+    await tester.pump(const Duration(seconds: 1));
+    expect(ready, isTrue);
+    expect(c.read(viewerTzProvider), defaultViewerTz);
   });
 
   testWidgets('máy đổi múi giờ thì cập nhật khi app trở lại', (tester) async {
@@ -113,4 +139,9 @@ void main() {
 class _Broken implements DeviceTimeZone {
   @override
   Future<String?> current() async => throw StateError('không đọc được');
+}
+
+class _Hanging implements DeviceTimeZone {
+  @override
+  Future<String?> current() => Completer<String?>().future;
 }
