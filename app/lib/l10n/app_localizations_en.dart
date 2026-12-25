@@ -13117,4 +13117,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reauthAppleOtherDevice =>
       'This account signs in with Apple only, so it has to be verified on an iPhone or iPad. Do this on that device.';
+
+  @override
+  String get memberUnnamed => 'this member';
 }

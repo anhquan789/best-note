@@ -8,6 +8,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
 import '../../l10n/l10n.dart';
+import '../../l10n/member_name_l10n.dart';
 import 'sheet_parts.dart';
 
 /// Sheet đổi vai trò: chọn một vai trò (vai trò bị khóa báo lý do), xem trước quyền, cảnh báo khi hạ xuống Người xem.
@@ -58,10 +59,11 @@ class _RoleSheetState extends State<_RoleSheet> {
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         const SheetGrabber(),
         const SizedBox(height: AppTokens.s3),
-        Semantics(header: true, child: Text(context.l10n.membersPageRoleFor(m.name), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+        Semantics(header: true, child: Text(context.l10n.withMember(m.name, context.l10n.membersPageRoleFor), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s3),
         for (final r in WorkspaceRole.values) ...[
           _Option(
+            key: Key('role-${r.name}'),
             role: r,
             selected: r == _pick,
             locked: _lockWhy(r) != null,
@@ -85,7 +87,7 @@ class _RoleSheetState extends State<_RoleSheet> {
               );
             }),
         ]),
-        if (warn) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.membersPageViewerWarn(m.name))],
+        if (warn) ...[const SizedBox(height: AppTokens.s3), NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.withMember(m.name, context.l10n.membersPageViewerWarn))],
         const SizedBox(height: AppTokens.s4),
         Row(children: [
           Expanded(child: PillButton(label: context.l10n.membersPageCancel, kind: BtnKind.outline, onTap: () => Navigator.of(context).pop())),
@@ -98,7 +100,7 @@ class _RoleSheetState extends State<_RoleSheet> {
 }
 
 class _Option extends StatelessWidget {
-  const _Option({required this.role, required this.selected, required this.locked, required this.onTap});
+  const _Option({super.key, required this.role, required this.selected, required this.locked, required this.onTap});
   final WorkspaceRole role;
   final bool selected, locked;
   final VoidCallback onTap;

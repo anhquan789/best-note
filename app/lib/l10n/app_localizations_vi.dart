@@ -12618,4 +12618,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get reauthAppleOtherDevice =>
       'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó.';
+
+  @override
+  String get memberUnnamed => 'thành viên này';
 }

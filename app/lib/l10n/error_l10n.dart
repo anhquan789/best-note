@@ -2,6 +2,7 @@ import 'dart:ui' show Locale;
 
 import '../core/models/workspace_role.dart';
 import '../data/errors/err_code.dart';
+import 'member_name_l10n.dart';
 import 'role_l10n.dart';
 import 'app_localizations.dart';
 
@@ -20,7 +21,8 @@ extension ErrorL10n on AppLocalizations {
       // Tên vai trò trong câu là tiếng Việt: đổi sang vai trò theo ngôn ngữ đang chọn.
       final vi = lookupAppLocalizations(const Locale('vi'));
       final role = WorkspaceRole.values.where((r) => vi.roleName(r) == m.group(2)).firstOrNull;
-      return errRoleChangedElsewhere(m.group(1)!, role == null ? m.group(2)! : roleName(role));
+      final name = m.group(1) == vi.memberUnnamed ? '' : m.group(1)!;
+      return withMember(name, (n) => errRoleChangedElsewhere(n, role == null ? m.group(2)! : roleName(role)));
     }
     return message;
   }

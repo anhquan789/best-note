@@ -22519,6 +22519,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó.'**
   String get reauthAppleOtherDevice;
+
+  /// No description provided for @memberUnnamed.
+  ///
+  /// In vi, this message translates to:
+  /// **'thành viên này'**
+  String get memberUnnamed;
 }
 
 class _AppLocalizationsDelegate

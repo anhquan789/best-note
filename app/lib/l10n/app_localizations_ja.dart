@@ -12113,4 +12113,7 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get reauthAppleOtherDevice =>
       'このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。';
+
+  @override
+  String get memberUnnamed => 'このメンバー';
 }
