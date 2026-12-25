@@ -12032,6 +12032,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsLostNoticeUnknown => '開いていたスペースから外れたため、個人用スペースに切り替えました';
 
   @override
+  String get reminderWorkspaceGone => 'このリマインダーは参加していないスペースのため開けません';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
   String get authLoginErrRevoke =>
       'Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。';
 

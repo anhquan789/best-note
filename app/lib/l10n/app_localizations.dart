@@ -22406,6 +22406,18 @@ abstract class AppLocalizations {
   /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân'**
   String get wsLostNoticeUnknown;
 
+  /// No description provided for @reminderWorkspaceGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được'**
+  String get reminderWorkspaceGone;
+
+  /// No description provided for @reminderWorkspaceUnreachable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.'**
+  String get reminderWorkspaceUnreachable;
+
   /// No description provided for @authLoginErrRevoke.
   ///
   /// In vi, this message translates to:

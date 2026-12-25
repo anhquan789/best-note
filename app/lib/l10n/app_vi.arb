@@ -6234,6 +6234,8 @@
     }
   },
   "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân",
+  "reminderWorkspaceGone": "Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được",
+  "reminderWorkspaceUnreachable": "Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.",
   "authLoginErrRevoke": "Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.",
   "authDelConfirmVerifyGoogle": "Xác minh bằng Google",
   "authDelConfirmVerifyApple": "Xác minh bằng Apple",

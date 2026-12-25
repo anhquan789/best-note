@@ -62,6 +62,31 @@ void main() {
     expect({for (final r in scheduler.scheduledReminders) r.eventId}, {'ep', 'ew', 'ex'});
   });
 
+  test('nhắc được gắn mã không gian chứa nó (để chạm thông báo chuyển đúng không gian)', () async {
+    final scheduler = FakeReminderScheduler();
+    final c = ProviderContainer(overrides: [
+      useLocalDataProvider.overrideWithValue(true),
+      currentUserIdProvider.overrideWithValue('u1'),
+      cloudAdminUidProvider.overrideWithValue('u1'),
+      appDatabaseOpenerProvider.overrideWithValue((_) => NativeDatabase.opened(raw, closeUnderlyingOnClose: false)),
+      calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(FakeCalendarScenario.empty)),
+      clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 15)),
+      currentRoleProvider.overrideWith(_Owner.new),
+      reminderSchedulerProvider.overrideWithValue(scheduler),
+      reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(ReminderPermission.granted)),
+    ]);
+    addTearDown(c.dispose);
+    await AppDatabase.view(c.read(baseDatabaseProvider), 'w2').events.upsert(ev('ex'));
+    await c.read(baseDatabaseProvider).events.upsert(ev('ep'));
+    c.listen(calendarProvider, (_, _) {});
+    c.listen(reminderAutoSyncProvider, (_, _) {});
+    await c.read(calendarProvider.future);
+    await Future<void>.delayed(const Duration(milliseconds: 700));
+    final by = {for (final r in scheduler.scheduledReminders) r.eventId: r.workspaceId};
+    expect(by['ex'], 'w2');
+    expect(by['ep'], 'p_u1', reason: 'nhắc của không gian cá nhân mang mã gốc');
+  });
+
   test('đọc lỗi các không gian khác: bỏ qua lượt lập nhắc đó, KHÔNG hủy nhắc đang có', () async {
     final scheduler = FakeReminderScheduler();
     final boom = _Boom();

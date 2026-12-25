@@ -12530,6 +12530,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân';
 
   @override
+  String get reminderWorkspaceGone =>
+      'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.';
+
+  @override
   String get authLoginErrRevoke =>
       'Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.';
 

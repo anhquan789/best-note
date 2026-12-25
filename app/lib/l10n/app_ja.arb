@@ -3812,6 +3812,8 @@
     }
   },
   "wsLostNoticeUnknown": "開いていたスペースから外れたため、個人用スペースに切り替えました",
+  "reminderWorkspaceGone": "このリマインダーは参加していないスペースのため開けません",
+  "reminderWorkspaceUnreachable": "このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。",
   "authLoginErrRevoke": "Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。",
   "authDelConfirmVerifyGoogle": "Googleで確認",
   "authDelConfirmVerifyApple": "Appleで確認",

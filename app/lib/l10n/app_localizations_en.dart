@@ -13029,6 +13029,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'You are no longer in the workspace you had open, so we switched you to your personal space';
 
   @override
+  String get reminderWorkspaceGone =>
+      'This reminder belongs to a workspace you are no longer in, so it can’t be opened';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'Couldn’t open this reminder’s workspace. Check your connection and try again.';
+
+  @override
   String get authLoginErrRevoke =>
       'Couldn’t revoke the Apple sign-in access, so nothing was deleted. Please try again.';
 
