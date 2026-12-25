@@ -86,7 +86,7 @@ Phải thấy đủ **17** hàm, vùng `asia-east1`, thế hệ `v2`. 14 hàm ki
 | 2R.3 | **Cùng sửa**: B sửa tiêu đề "Chung 1"; A tạo thêm "Chung 2"; đồng bộ cả hai | Mỗi bên thấy thay đổi của bên kia sau khi đồng bộ | [ ] | [ ] |
 | 2R.4 | **Đổi vai thành Người xem**: A đổi vai B; B tạo ghi chú "Thử ghi" trong không gian chung rồi đồng bộ | Ghi của B bị từ chối (Trung tâm đồng bộ báo bị từ chối), ghi chú vẫn còn trên máy B để B quyết định; Console không có "Thử ghi" | [ ] | [ ] |
 | 2R.5 | **Đuổi**: A đuổi B | Đồng bộ trên máy B: dữ liệu của "Nhóm thử" biến mất khỏi máy B, kèm thông báo; dữ liệu **cá nhân** của B còn nguyên; máy A không đổi | [ ] | [ ] |
-| 2R.6 | **Chuyển quyền**: A mời lại B (vai Quản trị); A chuyển quyền chủ cho B | B là chủ, A là quản trị; A không còn nút xóa không gian | [ ] | [ ] |
+| 2R.6 | **Chuyển quyền**: A mời lại B (vai Quản trị); chờ hơn 5 phút từ lúc A đăng nhập, rồi A chuyển quyền chủ cho B; app mở bảng "Xác minh lại để tiếp tục", A xác minh | Xác minh xong app chuyển luôn, không phải bấm lại, không bị đăng xuất; B là chủ, A là quản trị; A không còn nút xóa không gian | [ ] | [ ] |
 | 2R.7 | **Hẹn xóa rồi hoàn tác**: B (chủ) hẹn xóa, gõ **sai** tên thì bị từ chối, gõ đúng thì được; A thấy "đang chờ xóa"; B hoàn tác trong hạn | Sau khi hoàn tác cả hai thấy không gian bình thường, `deleteAt` trong Console đã gỡ | [ ] | [ ] |
 | 2R.8 | **Xóa tài khoản**: A xóa tài khoản (A chỉ còn là quản trị); thử cùng việc với B khi B còn làm chủ | A xóa được, B thấy A không còn trong thành viên; B còn là chủ thì app yêu cầu chuyển quyền hoặc hẹn xóa trước | [ ] | [ ] |
 

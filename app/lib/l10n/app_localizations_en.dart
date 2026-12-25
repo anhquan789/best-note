@@ -5953,7 +5953,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsAdminErrRecentLogin =>
-      'For your security, sign out, sign in again, then retry';
+      'For your security, verify your sign-in again before doing this';
 
   @override
   String get wsAdminErrLimit => 'You have reached the limit of the free plan';
@@ -13106,4 +13106,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String inviteLinkShareText(String app) {
     return 'Invitation to a workspace in $app';
   }
+
+  @override
+  String get reauthTitle => 'Verify it’s you to continue';
+
+  @override
+  String get reauthText =>
+      'This action needs a recent sign-in. Once verified, the app carries on; you stay signed in.';
+
+  @override
+  String get reauthAppleOtherDevice =>
+      'This account signs in with Apple only, so it has to be verified on an iPhone or iPad. Do this on that device.';
 }

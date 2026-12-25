@@ -5623,7 +5623,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsAdminErrPendingDeletion => 'このワークスペースは削除待ちです。先に削除を取り消してください';
 
   @override
-  String get wsAdminErrRecentLogin => '安全のため、一度ログアウトして再度ログインしてからお試しください';
+  String get wsAdminErrRecentLogin => '安全のため、この操作の前にもう一度ログインの確認が必要です';
 
   @override
   String get wsAdminErrLimit => '無料プランの上限に達しました';
@@ -12103,4 +12103,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String inviteLinkShareText(String app) {
     return '$app のスペースへの招待';
   }
+
+  @override
+  String get reauthTitle => '続けるには本人確認が必要です';
+
+  @override
+  String get reauthText => 'この操作には直近のログインが必要です。確認後すぐに操作を続けます。ログアウトはされません。';
+
+  @override
+  String get reauthAppleOtherDevice =>
+      'このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。';
 }
