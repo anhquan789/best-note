@@ -2956,6 +2956,12 @@ abstract class AppLocalizations {
   /// **'Đang lưu'**
   String get daySaving;
 
+  /// No description provided for @dayDailyNoneReadOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có ghi chú cho {dm}'**
+  String dayDailyNoneReadOnly(String dm);
+
   /// No description provided for @dayDailyNone.
   ///
   /// In vi, this message translates to:

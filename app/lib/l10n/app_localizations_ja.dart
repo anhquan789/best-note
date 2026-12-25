@@ -1527,6 +1527,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get daySaving => '保存中';
 
   @override
+  String dayDailyNoneReadOnly(String dm) {
+    return '$dmのノートはまだありません';
+  }
+
+  @override
   String dayDailyNone(String dm) {
     return 'まだありません — タップして$dmのノートを書く';
   }
