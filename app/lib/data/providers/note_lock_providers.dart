@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -5,6 +7,7 @@ import '../../core/state/prefs.dart';
 import '../security/app_lock.dart';
 import '../security/note_lock.dart';
 import 'app_lock_providers.dart';
+import 'database_providers.dart';
 
 const _key = 'pref.noteLocks';
 
@@ -24,6 +27,12 @@ class NoteLockSettingsNotifier extends Notifier<Map<String, NoteLockSettings>> {
       next.remove(noteId);
     }
     state = next;
+    // Khóa ghi chú thì bỏ bản lưu bình luận (trích đoạn) trên máy (Q206).
+    // Chỉ khi DB đã được dùng (trong app luôn vậy): không mở DB chỉ để xóa. Lần tải bình luận kế tiếp của ghi chú khóa cũng xóa.
+    // ignore: deprecated_member_use (thông báo gợi ý `provider.exist` nhưng riverpod 3.5.0 chưa có)
+    if (s.enabled && ref.exists(baseDatabaseProvider)) {
+      unawaited(ref.read(baseDatabaseProvider).comments.deleteNoteEverywhere(noteId));
+    }
     final p = ref.read(sharedPreferencesProvider);
     if (p != null) {
       try {

@@ -12037,4 +12037,25 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get reminderWorkspaceUnreachable =>
       'このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Googleで確認';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Appleで確認';
+
+  @override
+  String get authDelAppleByHand =>
+      'Appleでのログインも設定されています。この端末ではその権限を取り消せません。削除後、Appleデバイスの「設定」で自分の名前を開き、「Appleでサインイン」からこのアプリを削除してください。';
+
+  @override
+  String get authDelAppleOtherDevice =>
+      'このアカウントはAppleでのみログインしているため、iPhoneまたはiPadでの確認が必要です。そちらでアプリを開いて削除してください。';
+
+  @override
+  String get authErrWrongAccount => 'ログイン中のアカウントと異なります。正しいアカウントを選んでください。';
 }

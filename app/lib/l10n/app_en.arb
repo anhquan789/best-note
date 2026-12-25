@@ -3813,5 +3813,11 @@
   },
   "wsLostNoticeUnknown": "You are no longer in the workspace you had open, so we switched you to your personal space",
   "reminderWorkspaceGone": "This reminder belongs to a workspace you are no longer in, so it can’t be opened",
-  "reminderWorkspaceUnreachable": "Couldn’t open this reminder’s workspace. Check your connection and try again."
+  "reminderWorkspaceUnreachable": "Couldn’t open this reminder’s workspace. Check your connection and try again.",
+  "authLoginErrRevoke": "Couldn’t revoke the Apple sign-in access, so nothing was deleted. Please try again.",
+  "authDelConfirmVerifyGoogle": "Verify with Google",
+  "authDelConfirmVerifyApple": "Verify with Apple",
+  "authDelAppleByHand": "You also sign in with Apple. This device can’t remove that access: after deleting, open Settings on an Apple device, tap your name, choose Sign in with Apple and remove this app.",
+  "authDelAppleOtherDevice": "This account only signs in with Apple, so it has to be verified on an iPhone or iPad. Open the app there to delete your account.",
+  "authErrWrongAccount": "That isn’t the account you’re signed in with. Please choose the right one."
 }

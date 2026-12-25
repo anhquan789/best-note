@@ -13035,4 +13035,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderWorkspaceUnreachable =>
       'Couldn’t open this reminder’s workspace. Check your connection and try again.';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Couldn’t revoke the Apple sign-in access, so nothing was deleted. Please try again.';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Verify with Google';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Verify with Apple';
+
+  @override
+  String get authDelAppleByHand =>
+      'You also sign in with Apple. This device can’t remove that access: after deleting, open Settings on an Apple device, tap your name, choose Sign in with Apple and remove this app.';
+
+  @override
+  String get authDelAppleOtherDevice =>
+      'This account only signs in with Apple, so it has to be verified on an iPhone or iPad. Open the app there to delete your account.';
+
+  @override
+  String get authErrWrongAccount =>
+      'That isn’t the account you’re signed in with. Please choose the right one.';
 }

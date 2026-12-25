@@ -1,5 +1,6 @@
 // Kho tài liệu nói chuyện với Firestore Emulator qua REST (thuần Dart, không cần plugin nên chạy được trong `flutter test`).
 // Dùng "Bearer owner" của Emulator để bỏ qua Rules: kiểm hành vi cổng đồng bộ; Rules được kiểm riêng ở firebase/rules-tests.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,7 +11,7 @@ String? get emulatorHost => Platform.environment['FIRESTORE_EMULATOR_HOST'];
 /// Lý do bỏ qua khi chưa có Emulator (để test gắn tag `emulator` tự bỏ qua ở `flutter test` thường).
 String? get emulatorSkipReason => emulatorHost == null ? 'cần FIRESTORE_EMULATOR_HOST (chạy bằng firebase emulators:exec)' : null;
 
-class EmulatorDocStore implements DocStore {
+class EmulatorDocStore implements LiveDocStore {
   /// [asUid] null: "Bearer owner" (bỏ qua Rules). Có giá trị: gửi thẻ đăng nhập không ký của người dùng đó nên Emulator ÁP DỤNG Rules như máy thật.
   EmulatorDocStore({String? host, this.project = 'demo-best-note', this.asUid}) : _host = host ?? emulatorHost! {
     // flutter_test chặn mọi HttpClient (trả 400); Emulator là máy cục bộ nên gỡ chặn cho riêng nhóm test gắn tag `emulator`.
@@ -110,6 +111,31 @@ class EmulatorDocStore implements DocStore {
         if ((row as Map)['document'] != null)
           DocSnap(path: ((row['document'] as Map)['name'] as String).split('/documents/').last, data: _decodeFields((row['document'] as Map)['fields'] as Map?)),
     ];
+  }
+
+  /// Emulator REST không có luồng nghe: hỏi lại đều đặn (vẫn qua Rules thật). Bản dùng plugin nghe thật.
+  @override
+  Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) {
+    Timer? timer;
+    late final StreamController<List<DocSnap>> out;
+    Future<void> poll() async {
+      try {
+        final docs = await list(collectionPath, limit: limit);
+        if (!out.isClosed) out.add(docs);
+      } catch (e) {
+        if (!out.isClosed) out.addError(e);
+      }
+      if (!out.isClosed) timer = Timer(const Duration(milliseconds: 100), poll);
+    }
+
+    out = StreamController<List<DocSnap>>(
+      onListen: poll,
+      onCancel: () {
+        timer?.cancel();
+        unawaited(out.close());
+      },
+    );
+    return out.stream;
   }
 
   @override
