@@ -7,6 +7,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../core/widgets/workspace_switcher_sheet.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_template.dart';
 import '../../data/providers/analytics_providers.dart';
@@ -82,7 +83,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
         title: context.l10n.newNoteViewOnlyTitle,
         text: context.l10n.newNoteViewOnlyText,
         actions: [
-          PillButton(label: context.l10n.notesSwitchWorkspace, kind: BtnKind.tonal, leading: 'users', expand: false, onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.notesSwitchSoon)))),
+          PillButton(label: context.l10n.notesSwitchWorkspace, kind: BtnKind.tonal, leading: 'users', expand: false, onTap: () => showWorkspaceSwitcher(context)),
           PillButton(label: context.l10n.quickBackToList, kind: BtnKind.text, expand: false, onTap: _close),
         ],
       );

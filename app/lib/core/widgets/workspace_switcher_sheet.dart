@@ -36,10 +36,6 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
     }
   }
 
-  void _soon(BuildContext context) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(context.l10n.wsAdminSoon)));
-
   Future<void> _paste(BuildContext context) async {
     final router = GoRouter.of(context);
     final nav = Navigator.of(context);
@@ -62,6 +58,8 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
     final offline = ref.watch(offlineProvider);
     final currentId = ref.watch(currentWorkspaceIdProvider);
     final all = ref.watch(workspacesProvider);
+    final canPaste = ref.watch(inviteUsesCodeProvider);
+    final canCreate = ref.read(workspacesProvider.notifier).canCreate;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4),
@@ -80,28 +78,32 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
             if (switcherState(all.requireValue) == SwitcherState.single)
               Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2), child: Text(context.l10n.wsAdminSingle, key: const Key('switcher-single'), style: ts(t.ink2, AppTokens.tSm, h: 1.45))),
           ],
-          const SizedBox(height: AppTokens.s2),
-          Row(children: [
-            Expanded(
-              child: PillButton(
-                key: const Key('switcher-invite'),
-                label: context.l10n.wsAdminHaveInvite,
-                kind: BtnKind.tonal,
-                leading: 'link',
-                // Dán mã mời chỉ dùng được khi có máy chủ thật.
-                onTap: () => ref.read(inviteUsesCodeProvider) ? _paste(context) : _soon(context),
-              ),
-            ),
-            const SizedBox(width: AppTokens.s2),
-            Expanded(
-              child: PillButton(
-                key: const Key('switcher-create'),
-                label: context.l10n.wsAdminCreate,
-                leading: 'plus',
-                onTap: () => ref.read(workspacesProvider.notifier).canCreate ? _create(context) : _soon(context),
-              ),
-            ),
-          ]),
+          // Dán mã mời cần máy chủ thật; tạo không gian chung cần cổng tạo. Chưa có thì ẩn.
+          if (canPaste || canCreate) ...[
+            const SizedBox(height: AppTokens.s2),
+            Row(children: [
+              if (canPaste)
+                Expanded(
+                  child: PillButton(
+                    key: const Key('switcher-invite'),
+                    label: context.l10n.wsAdminHaveInvite,
+                    kind: BtnKind.tonal,
+                    leading: 'link',
+                    onTap: () => _paste(context),
+                  ),
+                ),
+              if (canPaste && canCreate) const SizedBox(width: AppTokens.s2),
+              if (canCreate)
+                Expanded(
+                  child: PillButton(
+                    key: const Key('switcher-create'),
+                    label: context.l10n.wsAdminCreate,
+                    leading: 'plus',
+                    onTap: () => _create(context),
+                  ),
+                ),
+            ]),
+          ],
         ]),
       ),
     );

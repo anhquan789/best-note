@@ -149,10 +149,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Nội dung bạn viết giữ nguyên, không bị dịch';
 
   @override
-  String get languageScope =>
-      'Áp dụng ngay cho Giới thiệu, Trợ giúp, Ngôn ngữ và lịch; các màn khác sẽ được dịch dần ở các bước sau.';
-
-  @override
   String languageFormatLine(String date, String number) {
     return 'Ngày: $date · Số: $number';
   }
@@ -741,9 +737,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notesSwitchWorkspace => 'Chuyển không gian làm việc';
 
   @override
-  String get notesSwitchSoon => 'Màn chuyển không gian sẽ có ở bước sau';
-
-  @override
   String get newNoteSaveIn => 'Lưu vào';
 
   @override
@@ -866,9 +859,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notesMenuMembers => 'Thành viên';
-
-  @override
-  String get notesSoon => 'Màn này sẽ có ở bước sau';
 
   @override
   String get notesOffline => 'Ngoại tuyến';
@@ -2354,9 +2344,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get planBack => 'Quay lại';
 
   @override
-  String get planSoon => 'Màn này sẽ có ở bước sau';
-
-  @override
   String get planFree => 'Miễn phí';
 
   @override
@@ -2392,12 +2379,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planUpgrade => 'Nâng cấp';
-
-  @override
-  String get planManage => 'Quản lý đăng ký';
-
-  @override
-  String get planRestore => 'Khôi phục giao dịch mua';
 
   @override
   String get planErrorTitle => 'Chưa tải được thông tin gói';
@@ -2685,9 +2666,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareSend => 'Gửi…';
-
-  @override
-  String get shareSoon => 'Bảng chia sẻ của hệ điều hành sẽ có ở bước sau';
 
   @override
   String get shareNoLinkYet => 'Chưa có liên kết — cần mạng để tạo';
@@ -3114,9 +3092,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsDeleteAccount => 'Xóa tài khoản';
-
-  @override
-  String get settingsSoon => 'Màn này sẽ có ở bước sau';
 
   @override
   String get settingsNoResultTitle => 'Không thấy cài đặt phù hợp';
@@ -5408,9 +5383,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsAdminBack => 'Quay lại';
-
-  @override
-  String get wsAdminSoon => 'Màn này sẽ có ở bước sau';
 
   @override
   String get wsAdminNeedNet => 'Cần có mạng để thực hiện thao tác này';

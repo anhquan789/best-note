@@ -12,6 +12,7 @@ import 'app_icon.dart';
 import 'app_widgets.dart';
 import 'state_block.dart';
 import '../../data/models/share_link.dart';
+import '../../data/providers/share_link_providers.dart' show sharePortProvider;
 import '../../data/providers/share_providers.dart';
 import '../../data/repositories/share_repository.dart';
 import '../../l10n/l10n.dart';
@@ -66,6 +67,13 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  Future<void> _send(ShareLink link) async {
+    final host = ref.read(shareHostProvider);
+    final port = ref.read(sharePortProvider);
+    if (host == null || port == null) return;
+    await port.shareText(link.url(host));
   }
 
   Future<void> _copy(ShareLink link) async {
@@ -202,8 +210,11 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
           ],
           const SizedBox(height: AppTokens.s3),
           PillButton(label: _copied ? context.l10n.shareCopied : context.l10n.shareCopy, kind: BtnKind.tonal, leading: _copied ? 'check' : 'copy', onTap: noLink || active == null ? null : () => _copy(active)),
-          const SizedBox(height: AppTokens.s2),
-          PillButton(label: context.l10n.shareSend, leading: 'share_ios', onTap: noLink || active == null ? null : () => _toast(context.l10n.shareSoon)),
+          // Chưa có bảng chia sẻ của hệ điều hành ở bản phát hành thì ẩn "Gửi" (vẫn còn "Sao chép").
+          if (ref.watch(sharePortProvider) != null) ...[
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: context.l10n.shareSend, leading: 'share_ios', onTap: noLink || active == null ? null : () => _send(active)),
+          ],
         ]);
       }
     }

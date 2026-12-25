@@ -47,7 +47,7 @@ const settingsGroups = <SettingsGroup>[
   ]),
   SettingsGroup(id: 'ws', icon: 'users', colorIndex: 4, needsAuth: true, items: [
     SettingsItem(hasDesc: true, id: 'ws-settings', icon: 'settings', keywords: 'khong gian workspace cai dat ten mau', route: '/settings/workspace', minRole: WorkspaceRole.admin),
-    SettingsItem(hasDesc: true, id: 'ws-admin', icon: 'shield', keywords: 'quan tri khong gian admin vai tro lien ket cong khai thung rac', minRole: WorkspaceRole.admin),
+    SettingsItem(hasDesc: true, id: 'ws-admin', icon: 'shield', keywords: 'quan tri khong gian admin vai tro lien ket cong khai thung rac', route: '/settings/workspace', minRole: WorkspaceRole.admin),
     SettingsItem(id: 'members', icon: 'users', keywords: 'thanh vien member moi invite vai tro role', route: '/settings/members'),
     SettingsItem(hasDesc: true, id: 'export', icon: 'download', keywords: 'xuat du lieu export backup tai ve download zip', route: '/settings/export', onlyOwner: true),
     SettingsItem(id: 'ws-leave', icon: 'logout', keywords: 'roi khong gian leave workspace', route: '/settings/workspace/leave', maxRole: WorkspaceRole.admin, danger: true),

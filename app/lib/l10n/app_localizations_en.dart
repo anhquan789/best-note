@@ -149,10 +149,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'What you write stays as it is and is never translated';
 
   @override
-  String get languageScope =>
-      'Applies now to About, Help, Language and the calendar; other screens will be translated step by step.';
-
-  @override
   String languageFormatLine(String date, String number) {
     return 'Date: $date · Number: $number';
   }
@@ -741,9 +737,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesSwitchWorkspace => 'Switch workspace';
 
   @override
-  String get notesSwitchSoon => 'Workspace switching comes in a later step';
-
-  @override
   String get newNoteSaveIn => 'Save to';
 
   @override
@@ -866,9 +859,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notesMenuMembers => 'Members';
-
-  @override
-  String get notesSoon => 'This screen comes in a later step';
 
   @override
   String get notesOffline => 'Offline';
@@ -2359,9 +2349,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get planBack => 'Back';
 
   @override
-  String get planSoon => 'This screen is coming in a later step';
-
-  @override
   String get planFree => 'Free';
 
   @override
@@ -2398,12 +2385,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planUpgrade => 'Upgrade';
-
-  @override
-  String get planManage => 'Manage subscription';
-
-  @override
-  String get planRestore => 'Restore purchases';
 
   @override
   String get planErrorTitle => 'Couldn\'t load plan info';
@@ -2692,9 +2673,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareSend => 'Send…';
-
-  @override
-  String get shareSoon => 'The system share sheet is coming in a later step';
 
   @override
   String get shareNoLinkYet =>
@@ -3159,9 +3137,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsDeleteAccount => 'Delete account';
-
-  @override
-  String get settingsSoon => 'This screen is coming in a later step';
 
   @override
   String get settingsNoResultTitle => 'No matching settings';
@@ -5502,9 +5477,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wsAdminBack => 'Back';
-
-  @override
-  String get wsAdminSoon => 'This screen is coming in a later step';
 
   @override
   String get wsAdminNeedNet => 'You need a connection to do this';

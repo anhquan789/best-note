@@ -232,7 +232,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
               const SizedBox(height: AppTokens.s2),
               Text(context.l10n.wsAdminNoOwnerText, style: ts(t.ink, AppTokens.tSm, h: 1.45)),
               const SizedBox(height: AppTokens.s3),
-              PillButton(label: context.l10n.wsAdminContactSupport, kind: BtnKind.danger, onTap: () => _toast(context.l10n.wsAdminSoon)),
+              PillButton(label: context.l10n.wsAdminContactSupport, kind: BtnKind.danger, onTap: () => context.push('/settings/help')),
               const SizedBox(height: AppTokens.s2),
               PillButton(label: context.l10n.wsAdminViewMembersReadOnly, kind: BtnKind.tonal, onTap: () => context.push('/settings/members')),
             ]),
