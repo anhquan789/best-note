@@ -42,7 +42,7 @@ import '../sync/sync_policy.dart';
 import 'analytics_providers.dart';
 import 'database_providers.dart';
 import 'sync_settings_providers.dart';
-import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
+import 'workspace_admin_providers.dart' show workspacesProvider;
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 
 /// Loại mạng hiện tại (Wi-Fi / di động / không có).
@@ -250,12 +250,8 @@ final syncOpOpenerProvider = Provider<Future<void> Function(String opId)>((ref) 
       final base = ref.read(baseDatabaseProvider);
       final wid = await base.outbox.workspaceOfOp(opId);
       if (wid == null || wid == ref.read(appDatabaseProvider).workspaceId) return;
-      if (wid == base.workspaceId) {
-        ref.read(currentWorkspaceIdProvider.notifier).set(localWorkspaceId);
-        return;
-      }
       try {
-        await ref.read(workspacesProvider.notifier).switchTo(wid);
+        await ref.read(workspacesProvider.notifier).switchTo(wid == base.workspaceId ? localWorkspaceId : wid); // switchTo đổi cả vai
       } catch (_) {} // nơi đã bị gỡ/không còn: giữ nguyên, trang chi tiết sẽ báo không còn
     });
 

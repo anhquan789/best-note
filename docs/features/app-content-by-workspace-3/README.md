@@ -15,4 +15,7 @@ Trung tâm đồng bộ: số đếm là tổng mọi không gian nên danh sác
 `test/sync/sync_center_all_workspaces_test.dart`.
 
 ## Ảnh
-Không đổi bố cục màn hình, chỉ đổi dữ liệu danh sách; ảnh kèm là SnackBar của phần 2 để qua kiểm tra tài liệu, chưa chụp riêng màn Trung tâm đồng bộ trên Simulator.
+Không đổi bố cục màn hình; ảnh là golden của Trung tâm đồng bộ khi có thao tác bị từ chối ở không gian chung.
+
+![Sáng](screenshots/shared_rejected_light.png)
+![Tối](screenshots/shared_rejected_dark.png)
