@@ -2237,7 +2237,6 @@
   "logoutCleanText": "All changes are synced. Your account's data stays on this device; sign in again to see it.",
   "logoutDirtyText": "Some changes have not reached the server. Signing out does not delete them, but they stay only on this device until they are sent.",
   "logoutTitle": "Sign out of this device?",
-  "logoutAllSynced": "Everything is synced",
   "logoutUnsynced": "{n, plural, =1{1 unsynced change} other{{n} unsynced changes}}",
   "logoutAck": "I understand unsent changes stay on this device and will be sent when I sign in again",
   "logoutSyncing": "Syncing…",

@@ -7078,9 +7078,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get logoutTitle => 'この端末からサインアウトしますか？';
 
   @override
-  String get logoutAllSynced => 'すべて同期済み';
-
-  @override
   String logoutUnsynced(int n) {
     return '未同期の変更が$n件';
   }

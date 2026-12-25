@@ -7364,9 +7364,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get logoutTitle => 'Đăng xuất khỏi thiết bị này?';
 
   @override
-  String get logoutAllSynced => 'Đã đồng bộ hết';
-
-  @override
   String logoutUnsynced(int n) {
     return '$n thay đổi chưa đồng bộ';
   }

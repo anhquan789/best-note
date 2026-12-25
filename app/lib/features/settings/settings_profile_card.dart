@@ -20,7 +20,7 @@ import '../../data/providers/workspace_admin_providers.dart' show currentWorkspa
 import '../../data/plans/plans.dart' show PlanId;
 import '../../l10n/l10n.dart';
 import '../../l10n/role_l10n.dart';
-import '../sync/sync_text.dart';
+import '../../core/widgets/sync_text.dart';
 
 /// Thẻ hồ sơ ở đầu `SCR-SET-HOME` (prototype `set-home.html`): avatar, tên, email, nhãn vai trò; hàng không gian làm việc (kèm nút chuyển),
 /// hàng Gói và hàng Đồng bộ. Mỗi hàng mở màn hiện có (hồ sơ, bảng chọn không gian, gói, trạng thái đồng bộ); dùng dữ liệu có sẵn, không nguồn mới.

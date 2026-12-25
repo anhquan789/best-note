@@ -7583,9 +7583,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutTitle => 'Sign out of this device?';
 
   @override
-  String get logoutAllSynced => 'Everything is synced';
-
-  @override
   String logoutUnsynced(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

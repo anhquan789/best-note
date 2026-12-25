@@ -13281,12 +13281,6 @@ abstract class AppLocalizations {
   /// **'Đăng xuất khỏi thiết bị này?'**
   String get logoutTitle;
 
-  /// No description provided for @logoutAllSynced.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã đồng bộ hết'**
-  String get logoutAllSynced;
-
   /// No description provided for @logoutUnsynced.
   ///
   /// In vi, this message translates to:

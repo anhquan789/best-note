@@ -9,7 +9,7 @@ import '../../data/providers/auth_providers.dart';
 import '../../data/providers/database_providers.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
-import '../../features/sync/sync_text.dart';
+import 'sync_text.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';

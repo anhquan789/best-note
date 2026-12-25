@@ -16,7 +16,7 @@ import '../../data/db/outbox_op.dart';
 import '../../data/providers/auth_providers.dart' show firebaseInitErrorProvider, firebaseReadyProvider;
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
-import 'sync_text.dart';
+import '../../core/widgets/sync_text.dart';
 import 'sync_widgets.dart';
 
 /// SCR-SYNC-STATUS — trung tâm đồng bộ: trạng thái, các thay đổi đang chờ, những gì cần xem.
