@@ -11,6 +11,7 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/folder.dart';
 import '../../data/repositories/folders_repository.dart';
 import '../../data/providers/folders_providers.dart';
+import '../../data/providers/notes_providers.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/l10n.dart';
 import '../../core/widgets/sheet_parts.dart';
@@ -20,9 +21,6 @@ import '../../core/widgets/sheet_parts.dart';
 /// TODO: kéo thả đổi thứ tự (prototype dùng tay cầm ≡) chưa dựng; hiện dùng "Đưa lên/Đưa xuống". Số ghi chú theo thư mục chờ M2.
 class FoldersPage extends ConsumerWidget {
   const FoldersPage({super.key});
-
-  /// Số ghi chú không thuộc thư mục (dữ liệu mẫu của prototype).
-  static const _noFolderCount = 4;
 
   void _toast(BuildContext c, String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(c);
@@ -47,6 +45,9 @@ class FoldersPage extends ConsumerWidget {
     final offline = ref.watch(offlineProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final list = folders.asData?.value ?? const <Folder>[];
+    // Đếm từ ghi chú thật (không gồm thùng rác); chưa tải xong hoặc lỗi thì không biết nên không ghi số (#624).
+    final notesState = ref.watch(notesProvider);
+    final notes = notesState.hasError || notesState.isLoading && !notesState.hasValue ? null : notesState.asData?.value.notes;
     final notifier = ref.read(foldersProvider.notifier);
 
     final paletteSize = t.eventColors;
@@ -116,8 +117,8 @@ class FoldersPage extends ConsumerWidget {
       data: (items) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Section(context.l10n.foldersSectionDefault),
         _Group(children: [
-          _FixedRow(icon: 'notes', title: context.l10n.foldersAllNotes, count: items.fold<int>(_noFolderCount, (a, f) => a + f.count), primary: true),
-          _FixedRow(icon: 'note', title: context.l10n.foldersNoFolder, count: _noFolderCount),
+          _FixedRow(key: const Key('folders-all'), countKey: const Key('folders-all-count'), icon: 'notes', title: context.l10n.foldersAllNotes, count: notes?.length, primary: true),
+          _FixedRow(countKey: const Key('folders-none-count'), icon: 'note', title: context.l10n.foldersNoFolder, count: notes?.where((n) => n.folderId.isEmpty).length),
         ]),
         _Section(context.l10n.foldersSectionWorkspace),
         if (items.isEmpty)
@@ -250,9 +251,10 @@ class _Group extends StatelessWidget {
 }
 
 class _FixedRow extends StatelessWidget {
-  const _FixedRow({required this.icon, required this.title, required this.count, this.primary = false});
+  const _FixedRow({super.key, required this.countKey, required this.icon, required this.title, required this.count, this.primary = false});
+  final Key countKey;
   final String icon, title;
-  final int count;
+  final int? count;
   final bool primary;
 
   @override
@@ -272,7 +274,7 @@ class _FixedRow extends StatelessWidget {
           ),
           const SizedBox(width: AppTokens.s3),
           Expanded(child: Text(title, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
-          Text('$count', style: ts(t.ink3, AppTokens.tSm)),
+          if (count != null) Text(key: countKey, '$count', style: ts(t.ink3, AppTokens.tSm)),
         ]),
       ),
     );
