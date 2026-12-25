@@ -14454,7 +14454,7 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo2Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn rời 3 không gian: Studio Hoa Mai, Kuma 開発チーム, Gia đình. Nếu bạn là chủ sở hữu, bạn phải chuyển quyền hoặc xóa không gian trước (bước tiếp theo).'**
+  /// **'Bạn rời mọi không gian chung. Không gian bạn làm chủ phải chuyển quyền hoặc xóa trước (bước tiếp theo).'**
   String get authDelInfo2Text;
 
   /// No description provided for @authDelInfo3Title.
@@ -14538,8 +14538,8 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfoAccount.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn đang xóa tài khoản đăng nhập bằng Google (quan@example.com).'**
-  String get authDelInfoAccount;
+  /// **'Bạn đang xóa tài khoản {email}.'**
+  String authDelInfoAccount(String email);
 
   /// No description provided for @authDelOwnerTitle.
   ///
@@ -14577,18 +14577,6 @@ abstract class AppLocalizations {
   /// **'Mỗi không gian cần một chủ sở hữu hoặc bị xóa'**
   String get authDelOwnerSub;
 
-  /// No description provided for @authDelOwnerTodoHead.
-  ///
-  /// In vi, this message translates to:
-  /// **'CẦN XỬ LÝ'**
-  String get authDelOwnerTodoHead;
-
-  /// No description provided for @authDelOwnerWs1Sub.
-  ///
-  /// In vi, this message translates to:
-  /// **'6 thành viên · bạn là chủ sở hữu'**
-  String get authDelOwnerWs1Sub;
-
   /// No description provided for @authDelOwnerTransfer.
   ///
   /// In vi, this message translates to:
@@ -14601,71 +14589,11 @@ abstract class AppLocalizations {
   /// **'Xóa không gian'**
   String get authDelOwnerDelete;
 
-  /// No description provided for @authDelOwnerSoloName.
-  ///
-  /// In vi, this message translates to:
-  /// **'Góc riêng của Quân'**
-  String get authDelOwnerSoloName;
-
-  /// No description provided for @authDelOwnerSoloSub.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản'**
-  String get authDelOwnerSoloSub;
-
-  /// No description provided for @authDelOwnerSoloAck.
-  ///
-  /// In vi, this message translates to:
-  /// **'Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa'**
-  String get authDelOwnerSoloAck;
-
-  /// No description provided for @authDelOwnerMemberHead.
-  ///
-  /// In vi, this message translates to:
-  /// **'BẠN CHỈ LÀ THÀNH VIÊN — KHÔNG CẦN LÀM GÌ'**
-  String get authDelOwnerMemberHead;
-
-  /// No description provided for @authDemoWsKuma.
-  ///
-  /// In vi, this message translates to:
-  /// **'Kuma 開発チーム'**
-  String get authDemoWsKuma;
-
-  /// No description provided for @authDelOwnerMemberSub.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn bị loại; nội dung ở lại cho team'**
-  String get authDelOwnerMemberSub;
-
   /// No description provided for @authDelOwnerRoleEditor.
   ///
   /// In vi, this message translates to:
   /// **'Người chỉnh sửa'**
   String get authDelOwnerRoleEditor;
-
-  /// No description provided for @authDemoWsFamily.
-  ///
-  /// In vi, this message translates to:
-  /// **'Gia đình'**
-  String get authDemoWsFamily;
-
-  /// No description provided for @authDelOwnerRoleAdmin.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quản trị viên'**
-  String get authDelOwnerRoleAdmin;
-
-  /// No description provided for @authDelOwnerHandled.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã xử lý'**
-  String get authDelOwnerHandled;
-
-  /// No description provided for @authDelOwnerPending.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa xử lý'**
-  String get authDelOwnerPending;
 
   /// No description provided for @authAuthBack.
   ///
@@ -22549,6 +22477,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước.'**
   String get wsTransferAmbiguous;
+
+  /// No description provided for @authDelOwnerLoadFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục.'**
+  String get authDelOwnerLoadFail;
 }
 
 class _AppLocalizationsDelegate

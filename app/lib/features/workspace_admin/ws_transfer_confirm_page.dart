@@ -20,8 +20,11 @@ import '../../l10n/member_name_l10n.dart';
 
 /// SCR-WS-TRANSFER-CONFIRM (Gói WP-13) — xác nhận chuyển quyền bằng cách GIỮ nút (thả sớm thì hủy). Không thể tự lấy lại.
 class WsTransferConfirmPage extends ConsumerStatefulWidget {
-  const WsTransferConfirmPage({super.key, required this.toId});
+  const WsTransferConfirmPage({super.key, required this.toId, this.then});
   final String toId;
+
+  /// Màn quay về sau khi chuyển xong. Chỉ nhận đường dẫn của luồng xóa tài khoản.
+  final String? then;
 
   @override
   ConsumerState<WsTransferConfirmPage> createState() => _WsTransferConfirmPageState();
@@ -41,7 +44,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
       await runWithRecentLogin(context, ref, () => ref.read(workspacesProvider.notifier).transferOwnership(widget.toId));
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
-      context.go('/settings/workspace');
+      context.go(widget.then == '/delete/owner' ? '/delete/owner' : '/settings/workspace');
       messenger.showSnackBar(SnackBar(content: Text(context.l10n.withMember(name, context.l10n.wsDangerTransferred))));
     } on WorkspaceAdminException catch (e) {
       if (mounted) setState(() => _error = e.error);

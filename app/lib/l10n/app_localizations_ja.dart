@@ -7731,7 +7731,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDelInfo2Text =>
-      '3つのワークスペース（Studio Hoa Mai、Kuma 開発チーム、Gia đình）から退出します。オーナーの場合は、先に権限を移すかワークスペースを削除してください（次の手順）。';
+      'すべての共有ワークスペースから退出します。あなたがオーナーのワークスペースは、先にオーナー権限の移譲か削除が必要です（次のステップ）。';
 
   @override
   String get authDelInfo3Title => 'あなたが作成した内容はチームに残ります';
@@ -7776,8 +7776,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelInfoExport => '先にデータをエクスポート';
 
   @override
-  String get authDelInfoAccount =>
-      'Googleでログインしているアカウント（quan@example.com）を削除しようとしています。';
+  String authDelInfoAccount(String email) {
+    return 'アカウント $email を削除しようとしています。';
+  }
 
   @override
   String get authDelOwnerTitle => 'ワークスペースの対応';
@@ -7799,49 +7800,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelOwnerSub => '各ワークスペースにはオーナーが必要です。または削除してください';
 
   @override
-  String get authDelOwnerTodoHead => '要対応';
-
-  @override
-  String get authDelOwnerWs1Sub => 'メンバー6人 · あなたがオーナー';
-
-  @override
   String get authDelOwnerTransfer => '権限を移す';
 
   @override
   String get authDelOwnerDelete => 'ワークスペースを削除';
 
   @override
-  String get authDelOwnerSoloName => 'Quânの個人スペース';
-
-  @override
-  String get authDelOwnerSoloSub => 'あなただけ · アカウントと一緒に削除されます';
-
-  @override
-  String get authDelOwnerSoloAck => 'このワークスペースと12件のノートが削除されることを理解しました';
-
-  @override
-  String get authDelOwnerMemberHead => 'メンバーのみ — 対応は不要';
-
-  @override
-  String get authDemoWsKuma => 'Kuma 開発チーム';
-
-  @override
-  String get authDelOwnerMemberSub => 'あなたは外れ、内容はチームに残ります';
-
-  @override
   String get authDelOwnerRoleEditor => '編集者';
-
-  @override
-  String get authDemoWsFamily => '家族';
-
-  @override
-  String get authDelOwnerRoleAdmin => '管理者';
-
-  @override
-  String get authDelOwnerHandled => '対応済み';
-
-  @override
-  String get authDelOwnerPending => '未対応';
 
   @override
   String get authAuthBack => '戻る';
@@ -12130,4 +12095,8 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get wsTransferAmbiguous =>
       '名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。';
+
+  @override
+  String get authDelOwnerLoadFail =>
+      'オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。';
 }

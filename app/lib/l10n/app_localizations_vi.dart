@@ -8045,7 +8045,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelInfo2Text =>
-      'Bạn rời 3 không gian: Studio Hoa Mai, Kuma 開発チーム, Gia đình. Nếu bạn là chủ sở hữu, bạn phải chuyển quyền hoặc xóa không gian trước (bước tiếp theo).';
+      'Bạn rời mọi không gian chung. Không gian bạn làm chủ phải chuyển quyền hoặc xóa trước (bước tiếp theo).';
 
   @override
   String get authDelInfo3Title => 'Nội dung bạn tạo ở lại cho team';
@@ -8091,8 +8091,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authDelInfoExport => 'Xuất dữ liệu trước';
 
   @override
-  String get authDelInfoAccount =>
-      'Bạn đang xóa tài khoản đăng nhập bằng Google (quan@example.com).';
+  String authDelInfoAccount(String email) {
+    return 'Bạn đang xóa tài khoản $email.';
+  }
 
   @override
   String get authDelOwnerTitle => 'Xử lý không gian của bạn';
@@ -8114,52 +8115,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authDelOwnerSub => 'Mỗi không gian cần một chủ sở hữu hoặc bị xóa';
 
   @override
-  String get authDelOwnerTodoHead => 'CẦN XỬ LÝ';
-
-  @override
-  String get authDelOwnerWs1Sub => '6 thành viên · bạn là chủ sở hữu';
-
-  @override
   String get authDelOwnerTransfer => 'Chuyển quyền';
 
   @override
   String get authDelOwnerDelete => 'Xóa không gian';
 
   @override
-  String get authDelOwnerSoloName => 'Góc riêng của Quân';
-
-  @override
-  String get authDelOwnerSoloSub =>
-      'Chỉ có mình bạn · sẽ bị xóa cùng tài khoản';
-
-  @override
-  String get authDelOwnerSoloAck =>
-      'Tôi hiểu không gian này và 12 ghi chú sẽ bị xóa';
-
-  @override
-  String get authDelOwnerMemberHead =>
-      'BẠN CHỈ LÀ THÀNH VIÊN — KHÔNG CẦN LÀM GÌ';
-
-  @override
-  String get authDemoWsKuma => 'Kuma 開発チーム';
-
-  @override
-  String get authDelOwnerMemberSub => 'Bạn bị loại; nội dung ở lại cho team';
-
-  @override
   String get authDelOwnerRoleEditor => 'Người chỉnh sửa';
-
-  @override
-  String get authDemoWsFamily => 'Gia đình';
-
-  @override
-  String get authDelOwnerRoleAdmin => 'Quản trị viên';
-
-  @override
-  String get authDelOwnerHandled => 'Đã xử lý';
-
-  @override
-  String get authDelOwnerPending => 'Chưa xử lý';
 
   @override
   String get authAuthBack => 'Quay lại';
@@ -12636,4 +12598,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsTransferAmbiguous =>
       'Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước.';
+
+  @override
+  String get authDelOwnerLoadFail =>
+      'Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục.';
 }
