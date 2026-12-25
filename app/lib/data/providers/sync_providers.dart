@@ -167,7 +167,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db) async {
   if (store == null) return;
   await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
-  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider)).syncAll();
+  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: deleteLocalFiles).syncAll();
   if (r.purged.isNotEmpty || r.synced.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
   if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
 }

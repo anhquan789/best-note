@@ -1,4 +1,5 @@
 import '../db/app_database.dart';
+import '../drift/attachment_cleanup.dart';
 import '../firebase/doc_store.dart';
 import '../firebase/firestore_remote_gateway.dart';
 import 'pull_engine.dart';
@@ -26,13 +27,16 @@ class WorkspaceSyncReport {
 /// Mất quyền (bị đuổi, không gian bị xóa): chỉ xóa dữ liệu máy khi (1) đọc được danh sách `memberships` và không gian vắng mặt, VÀ (2) máy chủ xác nhận
 /// không còn là thành viên (`members/{uid}` không có hoặc bị từ chối). Chỉ mục lỗi thời hoặc lỗi mạng thì giữ nguyên dữ liệu.
 class WorkspaceSyncHub {
-  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded}) : _jitter = jitter ?? (() => 0.5);
+  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles}) : _jitter = jitter ?? (() => 0.5);
   final AppDatabase base;
   final DocStore store;
   final String uid;
   final DateTime Function() now;
   final double Function() _jitter;
   final bool Function(String entity, String id)? isSyncExcluded;
+
+  /// Xóa tệp đính kèm của không gian đã mất quyền (null = chỉ dọn DB).
+  final LocalFileRemover? removeFiles;
 
   static const _limit = 200;
 
@@ -60,7 +64,7 @@ class WorkspaceSyncHub {
     for (final wid in known) {
       if (shared.contains(wid)) continue;
       if (await _confirmedLost(wid)) {
-        await base.purgeWorkspace(wid);
+        await base.purgeWorkspace(wid, removeFiles: removeFiles);
         report.purged.add(wid);
       }
     }

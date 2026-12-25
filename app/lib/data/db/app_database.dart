@@ -1,3 +1,4 @@
+import '../drift/attachment_cleanup.dart';
 import 'package:drift/drift.dart';
 
 import 'daos/event_notes_dao.dart';
@@ -73,15 +74,23 @@ class AppDatabase extends _$AppDatabase {
     return [for (final r in rows) r.read<String>('w')];
   }
 
-  /// Xóa MỌI dữ liệu của không gian [wid] trên máy (ghi chú và con của chúng, thư mục, thẻ, mẫu, sự kiện, việc, outbox, con trỏ, hàng trì hoãn).
+  /// Xóa MỌI dữ liệu của không gian [wid] trên máy (ghi chú và con của chúng, thư mục, thẻ, mẫu, sự kiện, việc, outbox, con trỏ, hàng trì hoãn),
+  /// rồi (sau khi giao dịch đã ghi) xóa bằng [removeFiles] các tệp đính kèm không còn ghi chú nào dùng.
   /// Chỉ dùng khi đã chắc chắn mất quyền; không đụng không gian khác.
-  Future<void> purgeWorkspace(String wid) => transaction(() async {
-        final w = [Variable<String>(wid)];
-        await customUpdate('DELETE FROM event_notes WHERE event_id IN (SELECT id FROM events WHERE workspace_id = ?)', variables: w, updates: {eventNoteRows});
-        for (final t in _scopedTables) {
-          await customStatement('DELETE FROM $t WHERE workspace_id = ?', [wid]);
-        }
-      });
+  Future<void> purgeWorkspace(String wid, {LocalFileRemover? removeFiles}) async {
+    final orphaned = await transaction(() async {
+      final w = [Variable<String>(wid)];
+      const mine = 'note_id IN (SELECT id FROM notes WHERE workspace_id = ?)';
+      final paths = {for (final r in await customSelect("SELECT local_path AS p FROM note_attachments WHERE local_path <> '' AND $mine", variables: w).get()) r.read<String>('p')};
+      await customUpdate('DELETE FROM note_attachments WHERE $mine', variables: w, updates: {noteAttachmentRows});
+      await customUpdate('DELETE FROM event_notes WHERE event_id IN (SELECT id FROM events WHERE workspace_id = ?)', variables: w, updates: {eventNoteRows});
+      for (final t in _scopedTables) {
+        await customStatement('DELETE FROM $t WHERE workspace_id = ?', [wid]);
+      }
+      return paths.difference(await attachments.pathsInUse(paths)).toList();
+    });
+    await AttachmentCleanup.removeAfterCommit(removeFiles, orphaned);
+  }
 
   @override
   int get schemaVersion => 16;
