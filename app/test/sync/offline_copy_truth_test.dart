@@ -4,6 +4,7 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/connectivity_banner.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/sync/connectivity_states.dart';
 import 'package:best_note/features/folders/folders_page.dart';
 import 'package:best_note/features/tags/tags_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
