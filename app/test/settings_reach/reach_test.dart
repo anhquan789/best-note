@@ -68,35 +68,13 @@ void main() {
 
   group('bố cục và gợi ý', () {
     test('nút + nằm cùng bên tay cầm; vùng chạm không nhỏ hơn 56', () {
-      final r = reachLayout(hand: 'R', touch: 48, oneHand: false), l = reachLayout(hand: 'L', touch: 64, oneHand: false);
+      final r = reachLayout(hand: 'R', touch: 48), l = reachLayout(hand: 'L', touch: 64);
       expect(r.fab.dx, greaterThan(refW / 2));
       expect(l.fab.dx, lessThan(refW / 2));
       expect(r.fabSize, 56);
       expect(l.fabSize, 64);
     });
 
-    test('chế độ một tay đưa thanh công cụ xuống dưới', () {
-      expect(reachLayout(hand: 'R', touch: 48, oneHand: true).toolbarY, greaterThan(reachLayout(hand: 'R', touch: 48, oneHand: false).toolbarY));
-    });
-
-    test('thanh công cụ ở trên xa tầm với: gợi ý đưa xuống, kể cả tầm với dài nhất', () {
-      expect(reachSuggestions(thumbDp: 300, hand: 'R', touch: 48, oneHand: false), contains(ReachSuggestion.oneHand));
-      expect(reachSuggestions(thumbDp: maxThumb, hand: 'R', touch: 48, oneHand: false), contains(ReachSuggestion.oneHand));
-    });
-
-    test('đã đưa thanh công cụ xuống và tầm với đủ dài: không còn gợi ý', () {
-      expect(reachSuggestions(thumbDp: maxThumb, hand: 'R', touch: 48, oneHand: true), isEmpty);
-    });
-
-    test('đã bật chế độ một tay thì không gợi ý lại', () {
-      expect(reachSuggestions(thumbDp: 300, hand: 'R', touch: 48, oneHand: true), isNot(contains(ReachSuggestion.oneHand)));
-    });
-
-    test('áp dụng tất cả gợi ý: bật một tay, giữ nguyên tay đã đo', () {
-      final v = applySuggestions(const ScopedValues(), const [ReachSuggestion.oneHand], hand: 'L');
-      expect(readReach(v).oneHand, isTrue);
-      expect(readPersonalize(v).leftHand, isTrue);
-    });
   });
 
   group('lưu và thoát về mặc định', () {
@@ -118,7 +96,7 @@ void main() {
 
     test('đặt lại: xóa kết quả, chế độ một tay và tay thuận về mặc định', () {
       var v = saveReach(const ScopedValues(), hand: 'L', thumbDp: 450);
-      v = applySuggestions(v, const [ReachSuggestion.oneHand], hand: 'L');
+      v = v.set(defLookHand, 'L').set(defLookOneHand, true); // lựa chọn cũ còn lưu trên máy
       v = resetReach(v);
       expect(v.raw, isEmpty);
     });
