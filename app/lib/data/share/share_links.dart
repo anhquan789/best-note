@@ -151,7 +151,7 @@ LinkTarget? parseShareLink(String url, {required String host}) {
 String linkUrl(LinkKind kind, String host, String token) => 'https://$host/${_prefix[kind]}/$token';
 
 /// Thẻ xem trước trong chat (Zalo/LINE): như nhau cho mọi loại liên kết, không mang tiêu đề/giờ/địa điểm/tên không gian.
-({String title, String domain}) chatPreview(String host) => (title: 'Team Calendar Notes', domain: host);
+({String title, String domain}) chatPreview(String host, String app) => (title: app, domain: host);
 
 /// Lời nhắn kèm có nêu tên không gian không (không phân biệt hoa thường và dấu): nếu có thì không cho gửi vì thẻ xem trước có thể lộ.
 bool messageLeaksWorkspace(String message, String workspaceName) {
