@@ -1573,6 +1573,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get daySaving => 'Đang lưu';
 
   @override
+  String dayDailyNoneReadOnly(String dm) {
+    return 'Chưa có ghi chú cho $dm';
+  }
+
+  @override
   String dayDailyNone(String dm) {
     return 'Chưa có — chạm để viết ghi chú cho $dm';
   }
@@ -5399,18 +5404,31 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get releaseNote010Item1 =>
-      'Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.';
+      'Lịch ngày, tuần, tháng và danh sách; sự kiện lặp lại, kéo trên lưới để tạo hoặc dời giờ.';
 
   @override
   String get releaseNote010Item2 =>
-      'Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.';
+      'Ghi chú có định dạng chữ, bảng và danh sách việc có hạn.';
 
   @override
   String get releaseNote010Item3 =>
-      'Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm.';
+      'Sắp xếp bằng thư mục, thẻ và ghim; tìm được cả khi gõ không dấu; có thùng rác.';
 
   @override
-  String get releaseNote010Item4 => 'Cỡ chữ lớn hơn và giao diện sáng/tối.';
+  String get releaseNote010Item4 =>
+      'Nhận thông báo nhắc sự kiện và việc ngay trên máy.';
+
+  @override
+  String get releaseNote010Item5 =>
+      'Khóa ứng dụng hoặc từng ghi chú, và xuất ghi chú ra tệp.';
+
+  @override
+  String get releaseNote010Item6 =>
+      'Dùng được khi không có mạng: dữ liệu lưu ngay trên máy.';
+
+  @override
+  String get releaseNote010Item7 =>
+      'Có tiếng Việt, tiếng Anh, tiếng Nhật; giao diện sáng, tối và chữ lớn.';
 
   @override
   String get settingsLockTimeoutImmediately => 'Ngay lập tức';
@@ -6595,8 +6613,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notifFlowPrimerTitle => 'Để bạn không lỡ cuộc họp';
 
   @override
-  String get notifFlowPrimerLead =>
-      'Team Notes chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.';
+  String notifFlowPrimerLead(String app) {
+    return '$app chỉ nhắn khi có việc thật sự cần bạn: lời nhắc sự kiện, việc được giao và bình luận nhắc đến bạn. Bạn tắt được bất cứ lúc nào.';
+  }
 
   @override
   String get notifFlowPrimerBadge1 => 'Chỉ 3 loại';
@@ -6631,7 +6650,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get notifFlowDeniedStep1 => 'Mở Cài đặt của máy';
 
   @override
-  String get notifFlowDeniedStep2 => 'Chọn Team Notes › Thông báo';
+  String notifFlowDeniedStep2(String app) {
+    return 'Chọn $app › Thông báo';
+  }
 
   @override
   String get notifFlowDeniedStep3 => 'Bật \"Cho phép thông báo\"';
@@ -6683,10 +6704,14 @@ class AppLocalizationsVi extends AppLocalizations {
       '\"Bạn xem giúp mục chi phí quảng cáo nhé\"';
 
   @override
-  String get notifFlowPreviewApp => 'Team Notes · bây giờ';
+  String notifFlowPreviewApp(String app) {
+    return '$app · bây giờ';
+  }
 
   @override
-  String get notifFlowOsTitle => '\"Team Notes\" muốn gửi thông báo cho bạn';
+  String notifFlowOsTitle(String app) {
+    return '\"$app\" muốn gửi thông báo cho bạn';
+  }
 
   @override
   String get notifFlowOsBody =>
@@ -7713,8 +7738,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get imagePermTitle => 'Cần quyền truy cập máy ảnh và ảnh';
 
   @override
-  String get imagePermText =>
-      'Team Notes chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.';
+  String imagePermText(String app) {
+    return '$app chỉ dùng máy ảnh và thư viện khi bạn chèn ảnh vào ghi chú. Ảnh không được tải lên nếu bạn không chèn. Bật quyền trong Cài đặt hệ thống rồi quay lại — ghi chú của bạn vẫn nguyên.';
+  }
 
   @override
   String get imageLater => 'Để sau';
@@ -7876,7 +7902,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authConsentAnonId => 'Mã ẩn danh';
 
   @override
-  String get authConsentTitle => 'Bạn có muốn giúp cải thiện Team Notes?';
+  String authConsentTitle(String app) {
+    return 'Bạn có muốn giúp cải thiện $app?';
+  }
 
   @override
   String get authConsentLead =>
@@ -12004,7 +12032,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wsUndoLeftSoon => 'sắp hết hạn';
 
   @override
-  String get authReasonUnlockApp => 'Mở khóa Ghi chú Team';
+  String authReasonUnlockApp(String app) {
+    return 'Mở khóa $app';
+  }
 
   @override
   String get authReasonEnableLock => 'Bật khóa ứng dụng';
@@ -12579,5 +12609,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get inviteLinkSend => 'Gửi liên kết';
 
   @override
-  String get inviteLinkShareText => 'Lời mời vào không gian trong Best Note';
+  String inviteLinkShareText(String app) {
+    return 'Lời mời vào không gian trong $app';
+  }
 }

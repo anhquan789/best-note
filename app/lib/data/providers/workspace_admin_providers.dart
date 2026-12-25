@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../storage/local_files.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/prefs.dart' show sharedPreferencesProvider;
@@ -29,7 +30,7 @@ final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((re
     store: ref.watch(docStoreProvider)!,
     functions: ref.watch(functionsGatewayProvider)!,
     uid: uid,
-    wipe: (wid) => ref.read(baseDatabaseProvider).purgeWorkspace(wid),
+    wipe: (wid) => ref.read(baseDatabaseProvider).purgeWorkspace(wid, removeFiles: deleteLocalFiles),
     now: ref.watch(clockProvider),
   );
 });

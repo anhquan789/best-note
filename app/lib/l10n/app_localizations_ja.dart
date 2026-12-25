@@ -1527,6 +1527,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get daySaving => '保存中';
 
   @override
+  String dayDailyNoneReadOnly(String dm) {
+    return '$dmのノートはまだありません';
+  }
+
+  @override
   String dayDailyNone(String dm) {
     return 'まだありません — タップして$dmのノートを書く';
   }
@@ -5200,16 +5205,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get releaseNote010Item1 =>
-      '月・週・日・リストのカレンダー。週の開始日、12/24時間表示、週番号の表示を選べます。';
+      '日・週・月・リストのカレンダー。繰り返し予定に対応し、グリッドをドラッグして作成や移動ができます。';
 
   @override
-  String get releaseNote010Item2 => '既定の長さを選んで、予定をすばやく作成できます。';
+  String get releaseNote010Item2 => '文字の装飾、表、期限付きのチェックリストが使えるノート。';
 
   @override
-  String get releaseNote010Item3 => 'ノート、フォルダ、タグ、ゴミ箱、検索。';
+  String get releaseNote010Item3 => 'フォルダ、タグ、ピン留めで整理。声調記号なしでも検索でき、ゴミ箱もあります。';
 
   @override
-  String get releaseNote010Item4 => '大きい文字サイズとライト/ダークの外観。';
+  String get releaseNote010Item4 => '予定とタスクのリマインダーを端末の通知でお知らせします。';
+
+  @override
+  String get releaseNote010Item5 => 'アプリやノートごとのロックと、ノートのファイル書き出し。';
+
+  @override
+  String get releaseNote010Item6 => 'オフラインで使えます。データは端末に保存されます。';
+
+  @override
+  String get releaseNote010Item7 => 'ベトナム語・英語・日本語に対応。ライトとダークのテーマ、大きな文字も選べます。';
 
   @override
   String get settingsLockTimeoutImmediately => 'すぐに';
@@ -6351,8 +6365,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifFlowPrimerTitle => '会議を見逃さないために';
 
   @override
-  String get notifFlowPrimerLead =>
-      'Team Notesは、本当に必要なときだけ通知します: 予定のリマインダー、割り当てられたタスク、あなたへのメンションです。いつでもオフにできます。';
+  String notifFlowPrimerLead(String app) {
+    return '$appは、本当に必要なときだけ通知します: 予定のリマインダー、割り当てられたタスク、あなたへのメンションです。いつでもオフにできます。';
+  }
 
   @override
   String get notifFlowPrimerBadge1 => '3種類だけ';
@@ -6386,7 +6401,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifFlowDeniedStep1 => '端末の設定を開く';
 
   @override
-  String get notifFlowDeniedStep2 => 'Team Notes › 通知 を選ぶ';
+  String notifFlowDeniedStep2(String app) {
+    return '$app › 通知 を選ぶ';
+  }
 
   @override
   String get notifFlowDeniedStep3 => '「通知を許可」をオンにする';
@@ -6431,10 +6448,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notifFlowPreviewCommentBody => '「広告費の項目を確認してもらえますか？」';
 
   @override
-  String get notifFlowPreviewApp => 'Team Notes · 今';
+  String notifFlowPreviewApp(String app) {
+    return '$app · 今';
+  }
 
   @override
-  String get notifFlowOsTitle => '「Team Notes」は通知を送信します。よろしいですか？';
+  String notifFlowOsTitle(String app) {
+    return '「$app」は通知を送信します。よろしいですか？';
+  }
 
   @override
   String get notifFlowOsBody => '通知にはアラート、サウンド、アイコンバッジが含まれる場合があります。設定で変更できます。';
@@ -7414,8 +7435,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imagePermTitle => 'カメラと写真へのアクセスが必要です';
 
   @override
-  String get imagePermText =>
-      'Team Notesは、ノートに画像を挿入するときだけカメラとライブラリを使います。挿入しない限りアップロードされません。システム設定でアクセスをオンにしてから戻ってください — ノートはそのままです。';
+  String imagePermText(String app) {
+    return '$appは、ノートに画像を挿入するときだけカメラとライブラリを使います。挿入しない限りアップロードされません。システム設定でアクセスをオンにしてから戻ってください — ノートはそのままです。';
+  }
 
   @override
   String get imageLater => 'あとで';
@@ -7573,7 +7595,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authConsentAnonId => '匿名ID';
 
   @override
-  String get authConsentTitle => 'Team Notes の改善にご協力いただけますか？';
+  String authConsentTitle(String app) {
+    return '$app の改善にご協力いただけますか？';
+  }
 
   @override
   String get authConsentLead => 'どちらを選んでもすべての機能を使えます。選ぶまでは何も送信されません。';
@@ -11541,7 +11565,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsUndoLeftSoon => 'まもなく期限切れ';
 
   @override
-  String get authReasonUnlockApp => 'チームノートのロックを解除';
+  String authReasonUnlockApp(String app) {
+    return '$appのロックを解除';
+  }
 
   @override
   String get authReasonEnableLock => 'アプリのロックをオンにする';
@@ -12078,5 +12104,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get inviteLinkSend => 'リンクを送る';
 
   @override
-  String get inviteLinkShareText => 'Best Note のスペースへの招待';
+  String inviteLinkShareText(String app) {
+    return '$app のスペースへの招待';
+  }
 }

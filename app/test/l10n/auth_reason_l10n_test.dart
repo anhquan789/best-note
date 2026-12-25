@@ -29,10 +29,10 @@ void main() {
   });
 
   test('chữ lý do theo ngôn ngữ: vi giữ nguyên, en/ja khác', () {
-    expect([for (final r in AuthReason.values) vi.authReasonText(r)], ['Mở khóa Ghi chú Team', 'Bật khóa ứng dụng', 'Tắt khóa ứng dụng', 'Mở ghi chú đã khóa']);
+    expect([for (final r in AuthReason.values) vi.authReasonText(r, app: 'Best Note')], ['Mở khóa Best Note', 'Bật khóa ứng dụng', 'Tắt khóa ứng dụng', 'Mở ghi chú đã khóa']);
     for (final r in AuthReason.values) {
-      expect(en.authReasonText(r), isNot(vi.authReasonText(r)));
-      expect(ja.authReasonText(r), isNot(vi.authReasonText(r)));
+      expect(en.authReasonText(r, app: 'Best Note'), isNot(vi.authReasonText(r, app: 'Best Note')));
+      expect(ja.authReasonText(r, app: 'Best Note'), isNot(vi.authReasonText(r, app: 'Best Note')));
     }
   });
 
