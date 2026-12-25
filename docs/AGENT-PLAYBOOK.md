@@ -22,6 +22,8 @@ Mỗi lượt, theo thứ tự:
 ## Golden test
 Ảnh golden **sinh trên CI** (workflow `golden-regen`), không sinh trên macOS. Xem từng ảnh thay đổi, không cập nhật hàng loạt; không nới ngưỡng để che test đỏ; không thêm ảnh vào `app/test/support/golden_legacy.json` (chỉ được xóa khi đã sinh lại). Chi tiết: `docs/GOLDEN.md`.
 
+**Ảnh golden không được phụ thuộc đồng hồ thật.** Màn chụp đọc `clockProvider` thì test phải ghim: `clockProvider.overrideWithValue(() => DateTime(2026, 10, 20, 10))` (`DateTime.now` không tính), và dữ liệu giả dùng mốc theo cùng đồng hồ đó. `app/test/no_wall_clock_test.dart` quét việc này; chỉ thêm vào danh sách `allowed` khi ảnh chắc chắn không vẽ gì theo giờ, kèm lý do. Bộ quét là phân tích tĩnh (không thấy đường qua hai provider hay mã gọi thẳng `DateTime.now()`), nên người review vẫn phải để ý.
+
 ## Tệp sinh ra (dev chạy trước khi mở PR)
 Ba tệp do công cụ sinh, mỗi tệp có test chống lệch trong `tool/tests/run_all.sh`; **không sửa tay**:
 - `docs/features/README.md` (mục lục chức năng): `python3 tool/features_index.py`

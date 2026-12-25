@@ -1,5 +1,6 @@
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/core/widgets/state_block.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/features/search/search_page.dart';
@@ -190,4 +191,23 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('TÌM GẦN ĐÂY'), findsNothing);
   });
+
+  for (final scale in [1.0, 2.0]) {
+    for (final tab in ['Ghi chú', 'Sự kiện']) {
+      testWidgets('không có kết quả ($tab, chữ ${scale}x): biểu tượng và chữ nằm giữa màn (Q246)', (tester) async {
+        await pump(tester, scale: scale);
+        await type(tester, 'zzzz');
+        await tester.tap(find.text(tab));
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.pump(const Duration(milliseconds: 600));
+        final block = find.byType(StateBlock);
+        expect(block, findsOneWidget);
+        for (final f in [find.descendant(of: block, matching: find.byType(ToneArt)), find.textContaining('zzzz').last, find.descendant(of: block, matching: find.byType(Text)).last]) {
+          expect(tester.getCenter(f).dx, moreOrLessEquals(201, epsilon: 1));
+        }
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
 }

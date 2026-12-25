@@ -14,17 +14,21 @@ class StateBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: AppTokens.s6, horizontal: AppTokens.s4),
-      child: Column(children: [
-        art,
-        const SizedBox(height: AppTokens.s4),
-        Text(title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
-        const SizedBox(height: AppTokens.s2),
-        Text(text, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
-        const SizedBox(height: AppTokens.s6),
-        for (final a in actions) ...[a, const SizedBox(height: AppTokens.s2)],
-      ]),
+    // Chiếm hết bề ngang được cho (cao đúng bằng nội dung) để luôn nằm giữa, kể cả khi cột cha căn trái.
+    return Align(
+      heightFactor: 1,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppTokens.s6, horizontal: AppTokens.s4),
+        child: Column(children: [
+          art,
+          const SizedBox(height: AppTokens.s4),
+          Text(title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
+          const SizedBox(height: AppTokens.s2),
+          Text(text, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+          const SizedBox(height: AppTokens.s6),
+          for (final a in actions) ...[a, const SizedBox(height: AppTokens.s2)],
+        ]),
+      ),
     );
   }
 }
