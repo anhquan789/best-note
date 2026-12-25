@@ -119,25 +119,44 @@ class FirestoreRemoteGateway implements RemoteGateway {
         final existing = await store.get(path);
         if (existing != null && existing['purged'] == true) return const PushOk(0); // đã xóa: gửi lại không làm gì (không tăng revision ghi chú lần nữa)
         final toTrash = p['notesToTrash'] == true;
-        final notes = await store.where('$_base/notes', 'folderId', op.entityId);
-        await store.commit([
-          // Bỏ qua tombstone (ghi chú đã xóa hẳn): Rules cấm sửa tài liệu `purged`, chạm vào sẽ làm cả lệnh xóa thư mục bị từ chối mãi (Q229).
-          for (final n in notes.where((n) => n.data['purged'] != true))
-            DocWrite.set(n.path, {
-              'folderId': null,
-              if (toTrash) 'trashedAt': serverTimestamp,
-              // Rules: revision mới == revision cũ + lastBumps. `lastBumps` cũ (có thể >1 với ghi chú từng gộp nhiều lần sửa) còn lại do ghi gộp
-              // nên phải đặt lại 1, nếu không cả lô bị từ chối mãi (Q234).
-              'lastBumps': 1,
-              'revision': ((n.data['revision'] as int?) ?? 0) + 1,
-              'updatedAt': serverTimestamp,
-              'updatedBy': uid,
-            }),
-          DocWrite.set(path, {'purged': true, 'updatedAt': serverTimestamp, 'updatedBy': uid}),
-        ]);
+        // Mỗi ghi chú được ĐỌC LẠI và sửa trong giao dịch (so với bản vừa đọc ở danh sách): có người sửa/xóa/chuyển nó đúng lúc thì không đè lên (Q239).
+        // Chia lô nhỏ vì Rules giới hạn số lượt đọc tài liệu mỗi lô; đứt giữa chừng thì gửi lại làm tiếp (ghi chú đã ra khỏi thư mục không còn trong danh sách,
+        // nên không tăng revision lần hai). Đọc lại danh sách vài vòng để bắt ghi chú vừa được chuyển VÀO thư mục; hết vòng mà còn thì thử lại sau.
+        var drained = false;
+        for (var round = 0; round < _folderDeleteRounds && !drained; round++) {
+          final notes = [for (final n in await store.where('$_base/notes', 'folderId', op.entityId)) if (n.data['purged'] != true) n.path];
+          if (notes.isEmpty) {
+            drained = true;
+            break;
+          }
+          for (var i = 0; i < notes.length; i += _folderDeleteChunk) {
+            final chunk = notes.sublist(i, i + _folderDeleteChunk > notes.length ? notes.length : i + _folderDeleteChunk);
+            await store.runTransaction<void>((txn) async {
+              final fresh = [for (final path in chunk) (path, await txn.get(path))];
+              for (final (path, cur) in fresh) {
+                if (cur == null || cur['purged'] == true || cur['folderId'] != op.entityId) continue; // đã xóa hẳn hoặc đã sang thư mục khác
+                txn.set(path, {
+                  'folderId': null,
+                  if (toTrash) 'trashedAt': serverTimestamp,
+                  // Rules: revision mới == revision cũ + lastBumps; `lastBumps` cũ có thể >1 nên đặt lại 1 (Q234).
+                  'lastBumps': 1,
+                  'revision': ((cur['revision'] as int?) ?? 0) + 1,
+                  'updatedAt': serverTimestamp,
+                  'updatedBy': uid,
+                });
+              }
+            });
+          }
+        }
+        if (!drained && (await store.where('$_base/notes', 'folderId', op.entityId)).any((n) => n.data['purged'] != true)) throw const DocUnavailable();
+        await store.commit([DocWrite.set(path, {'purged': true, 'updatedAt': serverTimestamp, 'updatedBy': uid})]);
     }
     return const PushOk(0);
   }
+
+  /// Xóa thư mục: số ghi chú mỗi giao dịch và số vòng đọc lại danh sách tối đa.
+  static const _folderDeleteChunk = 20;
+  static const _folderDeleteRounds = 3;
 
   /// Ghi chú lớn hơn mức này (UTF-8 của payload) không đẩy được: tài liệu Firestore tối đa 1 MiB, chừa chỗ cho trường khác.
   static const noteMaxBytes = 900 * 1024;
