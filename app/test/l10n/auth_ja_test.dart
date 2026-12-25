@@ -55,7 +55,7 @@ void main() {
     ('/session-expired', _out, 'セッションの有効期限が切れました'),
     ('/session-expired?state=deleted', _out, 'アカウントは存在しません'),
     ('/consent', _in, 'Best Note Dev の改善にご協力いただけますか？'),
-    ('/intro', _consented, 'チーム全員で1つのノートを書く'),
+    ('/intro', _consented, 'チームでノートを共有'),
     ('/choose', _consented, 'どのように始めますか？'),
     ('/settings/profile', _ready, 'プロフィール'),
     ('/delete/info', _ready, '削除する前にご確認ください'),
