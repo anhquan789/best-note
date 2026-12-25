@@ -92,11 +92,13 @@ void main() {
     await _pump();
     store.failWatchers(const DocUnavailable());
     await _pump();
-    expect((store.watchers, store.listens, timers.seconds), (0, 1, [2]));
+    expect((store.watchers, store.listens), (0, 1));
+    expect(timers.seconds, [2]);
     await _put(store, 't1', 'Đến lúc mất mạng');
     timers.fire();
     await _pump();
-    expect((store.watchers, store.listens, seen.last, errors), (1, 2, 1, isEmpty));
+    expect((store.watchers, store.listens, seen.last), (1, 2, 1));
+    expect(errors, isEmpty);
   });
 
   test('lỗi liên tiếp: chờ gấp đôi đến trần 60 giây; nhận được dữ liệu thì tính lại từ đầu', () async {
@@ -126,7 +128,9 @@ void main() {
     await _pump();
     store.revoke();
     await _pump();
-    expect((errors.single, timers.made, store.watchers), (isA<CommentException>(), isEmpty, 0));
+    expect(errors.single, isA<CommentException>());
+    expect(timers.made, isEmpty);
+    expect(store.watchers, 0);
   });
 
   test('hai lỗi liền nhau chỉ hẹn một lần; không bao giờ có hai người nghe', () async {
