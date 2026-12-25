@@ -192,7 +192,7 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(_verified ? context.l10n.authDelConfirmVerified : context.l10n.authDelConfirmVerify, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800)),
-                    Text(_real ? (ref.read(authRepositoryProvider).currentUser?.email ?? '') : 'quan@example.com', style: ts(t.ink3, AppTokens.tSm)),
+                    if ((ref.read(authRepositoryProvider).currentUser?.email ?? '').isNotEmpty) Text(ref.read(authRepositoryProvider).currentUser!.email, style: ts(t.ink3, AppTokens.tSm)),
                   ]),
                 ),
               ]),
