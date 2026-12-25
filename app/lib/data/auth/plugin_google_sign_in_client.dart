@@ -15,10 +15,13 @@ class PluginGoogleSignInClient implements GoogleSignInClient {
   Future<void> initialize({String? clientId, String? serverClientId}) => _g.initialize(clientId: clientId, serverClientId: serverClientId);
 
   @override
-  Future<String?> authenticateIdToken() async {
+  Future<void> signOut() => _g.signOut();
+
+  @override
+  Future<GoogleAuthResult> authenticate() async {
     try {
       final account = await _g.authenticate();
-      return account.authentication.idToken;
+      return GoogleAuthResult(idToken: account.authentication.idToken, email: account.email);
     } on GoogleSignInException catch (e) {
       throw GoogleSignInFailure(switch (e.code) {
         GoogleSignInExceptionCode.canceled => GoogleSignInFailureKind.canceled,

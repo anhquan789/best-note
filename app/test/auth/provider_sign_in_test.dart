@@ -108,12 +108,6 @@ void main() {
       expect(e.message, isEmpty);
     }
   });
-}
-
-class AuthGatewayExceptionStub implements Exception {
-  const AuthGatewayExceptionStub();
-  @override
-  String toString() => 'an@gmail.example';
 
   test('đăng xuất gọi signOut của từng nhà cung cấp; lỗi ở đó không chặn đăng xuất', () async {
     final gw = FakeFirebaseAuthGateway();
@@ -127,4 +121,10 @@ class AuthGatewayExceptionStub implements Exception {
     expect(a.signOuts, 1);
     expect(r.currentUser, isNull);
   });
+}
+
+class AuthGatewayExceptionStub implements Exception {
+  const AuthGatewayExceptionStub();
+  @override
+  String toString() => 'an@gmail.example';
 }

@@ -20,14 +20,22 @@ abstract class GoogleSignInClient {
   bool get supportsInteractiveSignIn;
   Future<void> initialize({String? clientId, String? serverClientId});
 
-  /// Mở cửa sổ đăng nhập; trả idToken (null nếu SDK không cấp).
-  Future<String?> authenticateIdToken();
+  /// Mở cửa sổ đăng nhập; trả idToken (null nếu SDK không cấp) và email của tài khoản Google.
+  Future<GoogleAuthResult> authenticate();
+
+  /// Đăng xuất khỏi SDK (chỉ gọi sau `initialize`).
+  Future<void> signOut();
+}
+
+class GoogleAuthResult {
+  const GoogleAuthResult({this.idToken, this.email});
+  final String? idToken, email;
 }
 
 /// Đăng nhập Google. Cấu hình:
 /// - **iOS:** `iosClientId` của `firebase_options_<flavor>.dart` (đồng thời URL scheme đảo ngược trong Info.plist theo flavor).
-/// - **Android:** `serverClientId` = OAuth client loại **Web** của project (`--dart-define=GOOGLE_SERVER_CLIENT_ID=...`). Cần cả SHA-1 đã đăng ký.
-///   `androidClientId` trong firebase_options KHÔNG dùng ở đây (không bắt buộc với Credential Manager) nên còn null cũng không sao.
+/// - **Android:** `serverClientId` = OAuth client loại **Web** của project (mặc định theo flavor ở `google_config.dart`, ghi đè bằng `--dart-define=GOOGLE_SERVER_CLIENT_ID`). Cần cả SHA-1 đã đăng ký.
+///   `androidClientId` trong firebase_options KHÔNG dùng ở đây (client Android không phải `serverClientId`).
 /// Thiếu cấu hình → [ProviderUnavailableReason.notConfigured] (nút nêu lý do, không đăng nhập giả).
 class GoogleProviderSignIn implements ProviderSignIn {
   GoogleProviderSignIn({required this.client, required this.target, this.iosClientId, this.serverClientId});
@@ -52,14 +60,14 @@ class GoogleProviderSignIn implements ProviderSignIn {
   Future<ProviderCredential> obtain() async {
     if (!availability.isAvailable) throw const ProviderSignInException(ProviderFailure.notConfigured);
     try {
-      await (_init ??= client.initialize(clientId: _has(iosClientId) ? iosClientId : null, serverClientId: _has(serverClientId) ? serverClientId : null));
-      final token = await client.authenticateIdToken();
+      await _ensureInitialized();
+      final r = await client.authenticate();
+      final token = r.idToken;
       if (token == null || token.isEmpty) throw const ProviderSignInException(ProviderFailure.failed);
-      return ProviderCredential(kind: AuthProviderKind.google, idToken: token);
+      return ProviderCredential(kind: AuthProviderKind.google, idToken: token, email: r.email);
     } on ProviderSignInException {
       rethrow;
     } on GoogleSignInFailure catch (e) {
-      _init = null; // lần sau thử khởi tạo lại
       throw ProviderSignInException(switch (e.kind) {
         GoogleSignInFailureKind.canceled || GoogleSignInFailureKind.interrupted => ProviderFailure.cancelled,
         GoogleSignInFailureKind.clientConfiguration || GoogleSignInFailureKind.providerConfiguration => ProviderFailure.notConfigured,
@@ -67,8 +75,26 @@ class GoogleProviderSignIn implements ProviderSignIn {
         GoogleSignInFailureKind.other => ProviderFailure.failed,
       });
     } catch (_) {
-      _init = null;
       throw const ProviderSignInException(ProviderFailure.failed);
     }
+  }
+
+  /// `initialize` của google_sign_in 7.x chỉ được gọi MỘT lần: hủy hay lỗi lúc đăng nhập KHÔNG đặt lại; chỉ khi chính `initialize` lỗi mới cho khởi tạo lại.
+  Future<void> _ensureInitialized() async {
+    final f = _init ??= client.initialize(clientId: _has(iosClientId) ? iosClientId : null, serverClientId: _has(serverClientId) ? serverClientId : null);
+    try {
+      await f;
+    } catch (_) {
+      _init = null;
+      rethrow;
+    }
+  }
+
+  @override
+  Future<void> signOut() async {
+    if (_init == null) return; // chưa từng dùng SDK
+    try {
+      await client.signOut();
+    } catch (_) {}
   }
 }
