@@ -32,6 +32,9 @@ const defOfflineWorkspaces = SettingDef(
   <String>[],
 );
 
+/// Cài đặt không còn lựa chọn nào trên giao diện. Giữ trong [settingDefs] để giá trị và nhật ký đã lưu vẫn đọc được.
+const retiredSettingDefs = [defLookOneHand];
+
 const settingDefs = [
   defLanguage,
   defDarkTheme,

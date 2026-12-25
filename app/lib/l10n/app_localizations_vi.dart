@@ -3678,20 +3678,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsReachNav => 'Thanh điều hướng';
 
   @override
-  String get settingsReachSuggestHead => 'Gợi ý cho bàn tay bạn';
-
-  @override
-  String get settingsReachSuggestOneHand =>
-      'Đưa thanh công cụ xuống dưới (chế độ một tay)';
-
-  @override
-  String get settingsReachNoSuggest =>
-      'Mọi điều khiển chính đã trong tầm với, không cần đổi gì.';
-
-  @override
-  String get settingsReachApplyAll => 'Áp dụng tất cả gợi ý';
-
-  @override
   String get settingsReachStudio => 'Tinh chỉnh trong Studio';
 
   @override

@@ -3731,20 +3731,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsReachNav => 'Navigation bar';
 
   @override
-  String get settingsReachSuggestHead => 'Suggestions for your hand';
-
-  @override
-  String get settingsReachSuggestOneHand =>
-      'Move the toolbar to the bottom (one-handed mode)';
-
-  @override
-  String get settingsReachNoSuggest =>
-      'All main controls are already within reach; nothing to change.';
-
-  @override
-  String get settingsReachApplyAll => 'Apply all suggestions';
-
-  @override
   String get settingsReachStudio => 'Fine-tune in Studio';
 
   @override

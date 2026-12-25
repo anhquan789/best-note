@@ -3551,18 +3551,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsReachNav => 'ナビゲーションバー';
 
   @override
-  String get settingsReachSuggestHead => 'あなたの手への提案';
-
-  @override
-  String get settingsReachSuggestOneHand => 'ツールバーを下に移動（片手モード）';
-
-  @override
-  String get settingsReachNoSuggest => '主な操作部はすべて届く範囲にあり、変更の必要はありません。';
-
-  @override
-  String get settingsReachApplyAll => 'すべての提案を適用';
-
-  @override
   String get settingsReachStudio => 'スタジオで微調整';
 
   @override
