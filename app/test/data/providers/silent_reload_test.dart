@@ -71,4 +71,15 @@ void main() {
     await r.request();
     expect(loads, 2);
   });
+
+  test('đọc lại chạy ở zone tạo ra nó, dù yêu cầu đến từ zone gốc (số ghi được tăng ngoài giao dịch Drift)', () async {
+    final zones = <Zone>[];
+    final mine = Zone.current.fork();
+    final r = mine.run(() => SilentReload<int>(load: () async {
+          zones.add(Zone.current);
+          return 1;
+        }, apply: (_) => zones.add(Zone.current)));
+    await Zone.root.run(r.request);
+    expect(zones, [mine, mine]);
+  });
 }

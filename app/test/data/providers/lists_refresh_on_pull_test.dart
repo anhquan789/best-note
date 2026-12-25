@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/db/app_database.dart';
@@ -110,6 +112,19 @@ void main() {
     await settle();
     expect(c.read(trashProvider).value!.map((n) => n.id), ['n1']);
     noSkeleton(seen);
+  });
+
+  test('dữ liệu kéo về đúng lúc lần tải đầu còn dở: không bị bỏ sót', () async {
+    final gate = Completer<void>();
+    c = make(extra: (db) => [tasksRepositoryProvider.overrideWithValue(_SlowFirstLoad(db, gate.future))]);
+    track(tasksProvider);
+    await settle(); // lần đầu đã đọc xong DB (rỗng) nhưng chưa trả về
+    await db.tasks.upsert(DayTask.dated(id: 'k1', title: 'Việc từ máy khác', dueDate: DateTime.utc(2026, 12, 22)));
+    pulled();
+    await settle();
+    gate.complete();
+    await settle();
+    expect(c.read(tasksProvider).value!.tasks.map((t) => t.id), ['k1']);
   });
 
   test('việc: tạo mới trong lúc danh sách tải lại không hiện hai bản', () async {
@@ -226,4 +241,19 @@ class _FailingTasks extends DriftTasksRepository {
   _FailingTasks(super.db) : super(timeZone: () => 'UTC');
   @override
   Future<DayTask> create(DayTask t) async => throw StateError('hỏng');
+}
+
+/// Lần tải đầu đọc xong DB nhưng trả về muộn.
+class _SlowFirstLoad extends DriftTasksRepository {
+  _SlowFirstLoad(super.db, this.gate) : super(timeZone: () => 'UTC');
+  final Future<void> gate;
+  var _first = true;
+  @override
+  Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async {
+    final first = _first;
+    _first = false;
+    final r = await super.load(today: today, from: from, to: to);
+    if (first) await gate;
+    return r;
+  }
 }
