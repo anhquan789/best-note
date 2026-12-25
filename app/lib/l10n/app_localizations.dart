@@ -14694,7 +14694,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIntroText1.
   ///
   /// In vi, this message translates to:
-  /// **'Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ.'**
+  /// **'Bật đồng bộ là mọi người trong không gian thấy cùng một bản.'**
   String get authIntroText1;
 
   /// No description provided for @authIntroText2.
@@ -14706,7 +14706,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIntroText3.
   ///
   /// In vi, this message translates to:
-  /// **'Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.'**
+  /// **'Cứ viết và sửa trên máy; khi đã bật đồng bộ, thay đổi tự gửi đi lúc có mạng.'**
   String get authIntroText3;
 
   /// No description provided for @authIntroSkip.
@@ -19853,7 +19853,7 @@ abstract class AppLocalizations {
   /// No description provided for @edEdBannerViewer.
   ///
   /// In vi, this message translates to:
-  /// **'Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.'**
+  /// **'Chỉ xem: bạn đọc được nhưng không sửa được ghi chú này.'**
   String get edEdBannerViewer;
 
   /// No description provided for @edEdBannerCommenter.

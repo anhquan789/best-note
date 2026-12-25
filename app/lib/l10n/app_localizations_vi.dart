@@ -8175,7 +8175,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authIntroText1 =>
-      'Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ.';
+      'Bật đồng bộ là mọi người trong không gian thấy cùng một bản.';
 
   @override
   String get authIntroText2 =>
@@ -8183,7 +8183,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authIntroText3 =>
-      'Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.';
+      'Cứ viết và sửa trên máy; khi đã bật đồng bộ, thay đổi tự gửi đi lúc có mạng.';
 
   @override
   String get authIntroSkip => 'Bỏ qua';
@@ -11085,7 +11085,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get edEdBannerViewer =>
-      'Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.';
+      'Chỉ xem: bạn đọc được nhưng không sửa được ghi chú này.';
 
   @override
   String get edEdBannerCommenter =>

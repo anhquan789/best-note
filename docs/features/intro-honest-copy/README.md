@@ -6,7 +6,8 @@
 Người mới không bị hứa đồng sửa thời gian thực, thứ app chưa có.
 
 ## Cách hoạt động
-Trang 1: "Cả team dùng chung ghi chú" — "Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ." Bỏ nhãn "2 người đang xem", giữ hình đại diện. Đổi lại khi đồng sửa (R4) xong.
+Trang 1: "Cả team dùng chung ghi chú" — "Bật đồng bộ là mọi người trong không gian thấy cùng một bản." (đồng bộ mặc định tắt nên câu phải nói rõ) Bỏ nhãn "2 người đang xem", giữ hình đại diện. Đổi lại khi đồng sửa (R4) xong.
+Trang 3 và dòng "Chỉ xem" trong trình soạn cũng bỏ lời hứa tự đồng bộ, thời gian thực.
 Màn chào: "cùng viết" đổi thành "dùng chung ghi chú".
 
 ## Ảnh chụp

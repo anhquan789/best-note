@@ -8446,7 +8446,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIntroText1 =>
-      'Everyone in the workspace sees the same copy, synced after each edit.';
+      'Turn on sync and everyone in the workspace sees the same copy.';
 
   @override
   String get authIntroText2 =>
@@ -8454,7 +8454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIntroText3 =>
-      'Just write and edit; every change syncs automatically when you\'re back online.';
+      'Just write and edit on your device; with sync on, changes are sent when you\'re online.';
 
   @override
   String get authIntroSkip => 'Skip';
@@ -11459,7 +11459,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edEdBannerViewer =>
-      'View only: content updates in real time but you can\'t type.';
+      'View only: you can read this note but can\'t edit it.';
 
   @override
   String get edEdBannerCommenter =>
