@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 225 thư mục chức năng.
+Tổng: 226 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -171,6 +171,7 @@ Tổng: 225 thư mục chức năng.
 | [r4-comments-live](r4-comments-live/README.md) | Bình luận tự hiện và đọc được lúc mất mạng |  |  |
 | [real-account-status](real-account-status/README.md) | Đăng xuất, giờ đồng bộ và thẻ hồ sơ dùng dữ liệu thật |  |  |
 | [real-data-in-debug-flavors](real-data-in-debug-flavors/README.md) | Dev/staging dùng dữ liệu thật kể cả ở debug; Trung tâm đồng bộ nêu lý do lỗi thật |  |  |
+| [reauth-in-place](reauth-in-place/README.md) | Xác minh lại tại chỗ khi chuyển quyền chủ hoặc xóa không gian |  |  |
 | [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
 | [release-app-lock](release-app-lock/README.md) | Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1) |  |  |

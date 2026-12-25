@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3338; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3738 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3341; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3338)
+## Còn lại (3341)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2049,7 +2049,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsAdminErrInvalidTarget` | ws | (nhóm: ws) | Người nhận phải đang là thành viên khác của không gian này | The recipient must be another member of this workspace | 受け取る人は、このワークスペースの別のメンバーである必要があります |  |  |
 | `wsAdminErrUndoExpired` | ws | (nhóm: ws) | Đã quá hạn hoàn tác | The undo window has passed | 元に戻せる期限が過ぎました |  |  |
 | `wsAdminErrPendingDeletion` | ws | (nhóm: ws) | Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước | This workspace is waiting to be deleted. Undo the deletion first | このワークスペースは削除待ちです。先に削除を取り消してください |  |  |
-| `wsAdminErrRecentLogin` | ws | (nhóm: ws) | Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại | For your security, sign out, sign in again, then retry | 安全のため、一度ログアウトして再度ログインしてからお試しください |  |  |
+| `wsAdminErrRecentLogin` | ws | (nhóm: ws) | Vì an toàn, cần xác minh lại đăng nhập trước khi làm việc này | For your security, verify your sign-in again before doing this | 安全のため、この操作の前にもう一度ログインの確認が必要です |  |  |
 | `wsAdminErrLimit` | ws | (nhóm: ws) | Đã đạt giới hạn của gói miễn phí | You have reached the limit of the free plan | 無料プランの上限に達しました |  |  |
 | `errWorkspacePendingDeletion` | err | (nhóm: err) | Không gian đang chờ xóa nên chưa đổi thành viên được. | This workspace is waiting to be deleted, so members can’t be changed. | 削除待ちのため、メンバーは変更できません。 |  |  |
 | `wsAdminCreateTitle` | ws | (nhóm: ws) | Tạo không gian chung | Create a shared workspace | 共有ワークスペースを作成 |  |  |
@@ -3761,3 +3761,6 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `inviteLinkCopy` | invite | (nhóm: invite) | Sao chép liên kết | Copy link | リンクをコピー |  |  |
 | `inviteLinkCopied` | invite | (nhóm: invite) | Đã sao chép liên kết | Link copied | リンクをコピーしました |  |  |
 | `inviteLinkSend` | invite | (nhóm: invite) | Gửi liên kết | Send link | リンクを送る |  |  |
+| `reauthTitle` | reauth | (nhóm: reauth) | Xác minh lại để tiếp tục | Verify it’s you to continue | 続けるには本人確認が必要です |  |  |
+| `reauthText` | reauth | (nhóm: reauth) | Thao tác này cần bạn vừa đăng nhập. Xác minh xong, app làm tiếp ngay; bạn không bị đăng xuất. | This action needs a recent sign-in. Once verified, the app carries on; you stay signed in. | この操作には直近のログインが必要です。確認後すぐに操作を続けます。ログアウトはされません。 |  |  |
+| `reauthAppleOtherDevice` | reauth | (nhóm: reauth) | Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó. | This account signs in with Apple only, so it has to be verified on an iPhone or iPad. Do this on that device. | このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。 |  |  |
