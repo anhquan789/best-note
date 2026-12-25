@@ -17,6 +17,7 @@ import '../../data/providers/cloud_workspace_providers.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/members_repository.dart';
+import '../../data/calendar/event_time.dart';
 import '../../l10n/error_l10n.dart';
 import '../../l10n/role_l10n.dart';
 import 'widgets/auth_widgets.dart';
@@ -67,7 +68,11 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       // Đọc trước khi chờ: đổi tên có thể dựng lại các provider.
       final publish = ref.read(publishProfileNameProvider);
       if (renamed) await ref.read(membersProvider.notifier).renameMe(name);
-      if (_tz != _origTz) ref.read(profileTzProvider.notifier).set(_tz);
+      if (_tz != _origTz) {
+        final tzPref = ref.read(profileTzProvider.notifier);
+        // Múi giờ của máy không nằm trong danh sách cố định: chọn nó nghĩa là theo máy.
+        !profileTimeZones.contains(_tz) && _tz == ref.read(deviceTzProvider) ? tzPref.followDevice() : tzPref.set(_tz);
+      }
       var shared = true;
       if (renamed && publish != null) {
         try {
@@ -121,8 +126,21 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     };
     final dirty = _dirty(lang);
     final canSave = _seeded && dirty && _valid && !_busy;
-    final tzNames = [context.l10n.authProfileTzHanoi, context.l10n.authProfileTzTokyo, 'Singapore (UTC+8)', 'UTC'];
-    final tzIndex = profileTimeZones.indexOf(_tz).clamp(0, profileTimeZones.length - 1);
+    final device = ref.watch(deviceTzProvider);
+    // Chưa chọn gì thì ô múi giờ đi theo máy, kể cả khi máy vừa đọc xong hoặc vừa đổi.
+    ref.listen(viewerTzProvider, (_, next) {
+      if (_tz == _origTz && ref.read(profileTzProvider) == null) setState(() => _tz = _origTz = next);
+    });
+    final zones = [...profileTimeZones, if (device != null && !profileTimeZones.contains(device)) device];
+    final fixed = {defaultViewerTz: context.l10n.authProfileTzHanoi, 'Asia/Tokyo': context.l10n.authProfileTzTokyo, 'Asia/Singapore': 'Singapore (UTC+8)', 'UTC': 'UTC'};
+    String zoneName(String id) {
+      final z = kTimeZones.where((x) => x.id == id).firstOrNull;
+      final name = z == null ? id : switch (langCode) { 'en' => z.en, 'ja' => z.ja, _ => z.vi };
+      return '$name (${utcOffsetLabel(id, ref.read(clockProvider)().toUtc())})';
+    }
+
+    final tzIndex = zones.indexOf(_tz).clamp(0, zones.length - 1);
+    final tzName = fixed[zones[tzIndex]] ?? zoneName(zones[tzIndex]);
     // Email của chính mình luôn lấy từ tài khoản; email trong danh sách thành viên bị xóa với người không phải quản trị (chuỗi rỗng, không phải null).
     final accountEmail = account?.email ?? '';
     final email = accountEmail.isNotEmpty ? accountEmail : (me?.email ?? '');
@@ -271,18 +289,18 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   label(context.l10n.authProfileTz),
                   Semantics(
                     button: true,
-                    label: '${context.l10n.authProfileTz}: ${tzNames[tzIndex]}',
+                    label: '${context.l10n.authProfileTz}: $tzName',
                     excludeSemantics: true,
                     child: GestureDetector(
                       key: const Key('profile-tz'),
                       behavior: HitTestBehavior.opaque,
-                      onTap: () => setState(() => _tz = profileTimeZones[(tzIndex + 1) % profileTimeZones.length]),
+                      onTap: () => setState(() => _tz = zones[(tzIndex + 1) % zones.length]),
                       child: Container(
                         height: AppTokens.d46,
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                         decoration: field(t.surface),
                         child: Row(children: [
-                          Expanded(child: Text(tzNames[tzIndex], style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
+                          Expanded(child: Text(tzName, style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
                           AppIcon.sm('chevron_d', color: t.ink2),
                         ]),
                       ),

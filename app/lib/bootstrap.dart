@@ -88,6 +88,8 @@ Future<void> bootstrap(AppEnv env) async {
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
       bootRoleOverride(),
     ]);
+    // Đọc múi giờ máy trước khung đầu tiên để giờ không nhảy sau khi mở.
+    await container.read(deviceTzProvider.notifier).refreshForBoot();
     runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
   });
 }
