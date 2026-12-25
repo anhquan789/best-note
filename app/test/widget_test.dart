@@ -31,7 +31,7 @@ void main() {
     await tester.tap(find.text('Đồng ý'));
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
-    expect(find.text('Cả team cùng viết một ghi chú'), findsOneWidget);
+    expect(find.text('Cả team dùng chung ghi chú'), findsOneWidget);
 
     await tester.tap(find.text('Bỏ qua'));
     await tester.pumpAndSettle();

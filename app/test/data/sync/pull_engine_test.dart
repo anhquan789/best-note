@@ -220,6 +220,20 @@ void main() {
       expect(await b.db.notes.byId(n.id), isNull);
     });
 
+    test('tombstone kéo về cũng gỡ bình luận đã lưu của ghi chú (Q216)', () async {
+      final a = Device('A', store), b = Device('B', store);
+      final n = await a.create('Có bình luận');
+      await a.sync();
+      await b.pull.pull();
+      await b.db.comments.put(n.id, 'c1', {'body': 'riêng tư', 'at': DateTime.utc(2026, 12, 16)});
+      await a.actions.trash(n.id);
+      await a.trash.purge(n.id);
+      await a.sync();
+      await b.pull.pull();
+      expect(await b.db.notes.byId(n.id), isNull);
+      expect(await b.db.comments.load(n.id), isEmpty);
+    });
+
     test('tombstone của ghi chú chưa từng có ở máy này: không tạo gì', () async {
       final a = Device('A', store), b = Device('B', store);
       final n = await a.create('Tạo rồi xóa');

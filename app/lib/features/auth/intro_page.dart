@@ -170,16 +170,6 @@ class _ArtCollab extends StatelessWidget {
                 Positioned(left: 18, child: _avatar(t, context.l10n.authDemoAvatarJa, t.eventColors[1])),
               ]),
             ),
-            const SizedBox(width: AppTokens.s1h),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h, vertical: AppTokens.d3),
-              decoration: BoxDecoration(color: t.successSoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: t.success.withValues(alpha: .6), shape: BoxShape.circle)),
-                const SizedBox(width: AppTokens.s1h),
-                Text(context.l10n.authIntroViewing, style: ts(t.success, AppTokens.tXs, w: FontWeight.w700)),
-              ]),
-            ),
           ]),
           const SizedBox(height: AppTokens.s2h),
           Text(context.l10n.authDemoMeetingTitle, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w800)),
