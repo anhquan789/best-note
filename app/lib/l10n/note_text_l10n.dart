@@ -27,8 +27,8 @@ extension NoteTextL10n on AppLocalizations {
   }
 
   /// Lý do hiện trong hộp thoại xác thực của hệ điều hành.
-  String authReasonText(AuthReason r) => switch (r) {
-        AuthReason.unlockApp => authReasonUnlockApp,
+  String authReasonText(AuthReason r, {required String app}) => switch (r) {
+        AuthReason.unlockApp => authReasonUnlockApp(app),
         AuthReason.enableLock => authReasonEnableLock,
         AuthReason.disableLock => authReasonDisableLock,
         AuthReason.openNote => authReasonOpenNote,

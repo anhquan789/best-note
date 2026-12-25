@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../env/app_env.dart';
 import '../../data/providers/reminder_providers.dart';
 import '../../data/reminders/reminder_permission.dart';
 import '../theme/tokens.dart';
@@ -88,14 +89,14 @@ class _Frame extends StatelessWidget {
 }
 
 /// SCR-NOTIF-PRIMER — giải thích TRƯỚC khi hỏi quyền hệ điều hành, kèm xem thử thông báo. Trả true khi người dùng đồng ý (chưa hỏi hệ điều hành ở đây).
-class NotifPrimerPage extends StatefulWidget {
+class NotifPrimerPage extends ConsumerStatefulWidget {
   const NotifPrimerPage({super.key});
 
   @override
-  State<NotifPrimerPage> createState() => _NotifPrimerPageState();
+  ConsumerState<NotifPrimerPage> createState() => _NotifPrimerPageState();
 }
 
-class _NotifPrimerPageState extends State<NotifPrimerPage> {
+class _NotifPrimerPageState extends ConsumerState<NotifPrimerPage> {
   String? _shown;
 
   static Map<String, (String, String, String, String)> _samples(AppLocalizations l) => {
@@ -138,7 +139,7 @@ class _NotifPrimerPageState extends State<NotifPrimerPage> {
     return _Frame(
       key: const Key('notif-primer'),
       title: context.l10n.notifFlowPrimerTitle,
-      lead: context.l10n.notifFlowPrimerLead,
+      lead: context.l10n.notifFlowPrimerLead(ref.watch(appEnvProvider).appName),
       body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [badge(context.l10n.notifFlowPrimerBadge1), badge(context.l10n.notifFlowPrimerBadge2), badge(context.l10n.notifFlowPrimerBadge3)]),
         const SizedBox(height: AppTokens.s4),
@@ -152,7 +153,7 @@ class _NotifPrimerPageState extends State<NotifPrimerPage> {
             padding: const EdgeInsets.all(AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line), boxShadow: t.elev1),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(context.l10n.notifFlowPreviewApp, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+              Text(context.l10n.notifFlowPreviewApp(ref.watch(appEnvProvider).appName), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
               const SizedBox(height: AppTokens.s1),
               Text(sample.$3, key: const Key('notif-preview-title'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
               Text(sample.$4, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
@@ -171,11 +172,11 @@ class _NotifPrimerPageState extends State<NotifPrimerPage> {
 }
 
 /// SCR-NOTIF-OSPROMPT — hộp thoại hệ điều hành MÔ PHỎNG, chỉ ở bản debug với dịch vụ quyền giả tương tác. Trả true khi chọn "Cho phép".
-class NotifOsPromptPage extends StatelessWidget {
+class NotifOsPromptPage extends ConsumerWidget {
   const NotifOsPromptPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     return Scaffold(
       key: const Key('notif-osprompt'),
@@ -189,7 +190,7 @@ class NotifOsPromptPage extends StatelessWidget {
                 padding: const EdgeInsets.all(AppTokens.s5),
                 decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rXl), border: Border.all(color: t.line), boxShadow: t.elev1),
                 child: Column(children: [
-                  Semantics(header: true, child: Text(context.l10n.notifFlowOsTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w700, h: 1.3))),
+                  Semantics(header: true, child: Text(context.l10n.notifFlowOsTitle(ref.watch(appEnvProvider).appName), textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tLg, w: FontWeight.w700, h: 1.3))),
                   const SizedBox(height: AppTokens.s2),
                   Text(context.l10n.notifFlowOsBody, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
                   const SizedBox(height: AppTokens.s4),
@@ -252,7 +253,7 @@ class _NotifDeniedPageState extends ConsumerState<NotifDeniedPage> {
         Text(context.l10n.notifFlowDeniedSub, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         const SizedBox(height: AppTokens.s1),
         step(1, context.l10n.notifFlowDeniedStep1),
-        step(2, context.l10n.notifFlowDeniedStep2),
+        step(2, context.l10n.notifFlowDeniedStep2(ref.watch(appEnvProvider).appName)),
         step(3, context.l10n.notifFlowDeniedStep3),
         const SizedBox(height: AppTokens.s2),
         Text(context.l10n.notifFlowDeniedNote, style: ts(t.ink3, AppTokens.tXs)),

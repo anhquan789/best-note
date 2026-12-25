@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../core/env/app_env.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,7 +50,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Semantics(header: true, child: Text(context.l10n.imagePermTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
                 const SizedBox(height: AppTokens.s2),
-                Text(context.l10n.imagePermText, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+                Text(context.l10n.imagePermText(ref.watch(appEnvProvider).appName), style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                 const SizedBox(height: AppTokens.s5),
                 Row(children: [
                   Expanded(child: PillButton(label: context.l10n.imageLater, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop())),

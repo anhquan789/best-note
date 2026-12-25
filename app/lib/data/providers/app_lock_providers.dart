@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/env/app_env.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/prefs.dart';
 import '../fake/fake_app_lock_service.dart';
@@ -21,7 +22,7 @@ final deviceAuthenticatorProvider = Provider<DeviceAuthenticator>((ref) => Plugi
 /// (không bao giờ rơi âm thầm về bản giả ở release).
 final appLockServiceProvider = Provider<AppLockService?>((ref) {
   if (ref.watch(allowFakeRemindersProvider)) return FakeAppLockService();
-  return LocalAuthAppLockService(ref.watch(deviceAuthenticatorProvider), reasonText: (r) => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).authReasonText(r));
+  return LocalAuthAppLockService(ref.watch(deviceAuthenticatorProvider), reasonText: (r) => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).authReasonText(r, app: ref.read(appEnvProvider).appName));
 });
 
 class AppLockState {
