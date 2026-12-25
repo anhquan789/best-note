@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3332; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3732 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3335; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3332)
+## Còn lại (3335)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3755,3 +3755,6 @@ Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsTransferTargetHead` | ws | (nhóm: ws) | Người nhận quyền chủ | New owner | 新しいオーナー |  |  |
 | `wsTransferAmbiguous` | ws | (nhóm: ws) | Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước. | Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first. | 名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。 |  |  |
 | `authDelOwnerLoadFail` | auth | (nhóm: auth) | Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục. | Couldn’t check which workspaces you own. You need a connection to continue. | オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。 |  |  |
+| `offlineLocalOnly` | offline | (nhóm: offline) | Ngoại tuyến — thay đổi lưu trên máy này | Offline — changes are saved on this device | オフライン — 変更はこの端末に保存されます |  |  |
+| `savedLocalOnly` | saved | (nhóm: saved) | Đã lưu trên máy này. | Saved on this device. | この端末に保存しました。 |  |  |
+| `settingsMoreOfflineLeadLocal` | settings | (nhóm: settings) | Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. | Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. | 電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。 |  |  |
