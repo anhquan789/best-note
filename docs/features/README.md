@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 227 thư mục chức năng.
+Tổng: 228 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -128,6 +128,7 @@ Tổng: 227 thư mục chức năng.
 | [login-cleanup](login-cleanup/README.md) | Dọn màn đăng nhập cũ |  |  |
 | [login-local-mode-honest](login-local-mode-honest/README.md) | Đăng nhập trung thực khi chưa có đăng nhập đám mây |  |  |
 | [meeting-find-todo](meeting-find-todo/README.md) | Tìm trong ghi chú họp + Việc từ cuộc họp |  |  |
+| [member-dialog-empty-name](member-dialog-empty-name/README.md) | Thành viên chưa có tên không còn để chỗ trống giữa câu |  |  |
 | [month-cell-more-allday](month-cell-more-allday/README.md) | Ô ngày lịch tháng: nền theo số sự kiện, dấu cả ngày, nhãn đọc được | WP-19 | `SCR-CAL-MONTH` |
 | [month-day-row-spacing](month-day-row-spacing/README.md) | Lịch tháng: dòng ngày ở bảng dưới có khoảng thở giữa "Mở ngày" và "+ Thêm" | WP-19 | `SCR-CAL-MONTH` |
 | [month-grid-200-scale](month-grid-200-scale/README.md) | Lưới tháng ở cỡ chữ 200% |  |  |
