@@ -57,7 +57,12 @@ class _Device {
   late final CloudCommentsRepository repo;
   int _ops = 0;
 
-  Future<SyncReport> push() => SyncEngine(db: db, gateway: FirestoreRemoteGateway(store: store, uid: uid, workspaceIdOverride: w), now: () => DateTime.utc(2027), jitter: () => 0.5).syncOnce();
+  int _pushes = 0;
+  // Mỗi lượt cách nhau một giờ, để thao tác đang lùi thời gian thử lại đã tới hạn.
+  Future<SyncReport> push() {
+    final at = DateTime.utc(2027, 1, 1, ++_pushes);
+    return SyncEngine(db: db, gateway: FirestoreRemoteGateway(store: store, uid: uid, workspaceIdOverride: w), now: () => at, jitter: () => 0.5).syncOnce();
+  }
   Future<List<OutboxOp>> pending() => db.outbox.byStatus(OutboxStatus.pending);
   Future<List<CommentThread>> load() => repo.load('n1');
 }
