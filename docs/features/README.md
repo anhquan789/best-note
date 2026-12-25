@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 226 thư mục chức năng.
+Tổng: 229 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -116,6 +116,7 @@ Tổng: 226 thư mục chức năng.
 | [i18n-settings-rest](i18n-settings-rest/README.md) | Đa ngôn ngữ cho Cài đặt, đợt 2a: danh mục và ba màn (Q49, phần 2b) |  |  |
 | [i18n-settings-share](i18n-settings-share/README.md) | Đa ngôn ngữ cho Gói, Thông báo và Chia sẻ (Q49, lát 1/2) |  |  |
 | [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
+| [intro-honest-copy](intro-honest-copy/README.md) | Trang giới thiệu nói đúng điều app làm được |  |  |
 | [invite-deep-link](invite-deep-link/README.md) | Liên kết mời dạng scheme riêng của app (Q194, phần còn lại của A4) |  |  |
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
 | [keep-rejected-personal](keep-rejected-personal/README.md) | Không còn quyền sửa: giữ bản của mình ở không gian cá nhân |  |  |
@@ -172,6 +173,7 @@ Tổng: 226 thư mục chức năng.
 | [r4-comments-live](r4-comments-live/README.md) | Bình luận tự hiện và đọc được lúc mất mạng |  |  |
 | [real-account-status](real-account-status/README.md) | Đăng xuất, giờ đồng bộ và thẻ hồ sơ dùng dữ liệu thật |  |  |
 | [real-data-in-debug-flavors](real-data-in-debug-flavors/README.md) | Dev/staging dùng dữ liệu thật kể cả ở debug; Trung tâm đồng bộ nêu lý do lỗi thật |  |  |
+| [reauth-in-place](reauth-in-place/README.md) | Xác minh lại tại chỗ khi chuyển quyền chủ hoặc xóa không gian |  |  |
 | [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
 | [release-app-lock](release-app-lock/README.md) | Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1) |  |  |
@@ -185,6 +187,7 @@ Tổng: 226 thư mục chức năng.
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
 | [search-filter-chips](search-filter-chips/README.md) | Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch" | WP-19 | `SCR-SRCH-HOME` |
+| [session-expired-route](session-expired-route/README.md) | Mất phiên ngoài ý muốn → màn "Phiên hết hạn" |  |  |
 | [settings-devices-report](settings-devices-report/README.md) | Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng |  |  |
 | [settings-more-2](settings-more-2/README.md) | Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện |  |  |
 | [settings-offline-layout](settings-offline-layout/README.md) | Cài đặt: tải sẵn ngoại tuyến, bố cục và xoay màn hình, phạm vi cài đặt (WP-15 lát 2) |  |  |
