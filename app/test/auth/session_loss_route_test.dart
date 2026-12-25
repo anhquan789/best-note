@@ -69,6 +69,37 @@ void main() {
     expect(c.read(sessionProvider.notifier).takePending('/x'), '/x');
   });
 
+  group('app bị tắt lúc phiên đã mất rồi mở lại', () {
+    Future<ProviderContainer> restart() async {
+      final (c, repo) = await boot();
+      repo.expireSession();
+      final next = ProviderContainer(overrides: [
+        authRepositoryProvider.overrideWithValue(FakeAuthRepository()),
+        sharedPreferencesProvider.overrideWithValue(c.read(sharedPreferencesProvider)),
+      ]);
+      addTearDown(next.dispose);
+      return next;
+    }
+
+    test('tài khoản khác không thừa hưởng cờ đồng ý và không gian; liên kết vừa mở vẫn giữ', () async {
+      final c = await restart();
+      c.read(sessionProvider.notifier)
+        ..pendingLocation = '/join/abc'
+        ..signIn(uid: 'u2');
+      final s = c.read(sessionProvider);
+      expect((s.signedIn, s.consented, s.workspaceChosen), (true, false, false));
+      expect(c.read(sharedPreferencesProvider)!.getBool('pref.session.consented'), isFalse);
+      expect(c.read(sessionProvider.notifier).takePending('/x'), '/join/abc');
+    });
+
+    test('đúng tài khoản cũ: không phải làm lại phần mở đầu', () async {
+      final c = await restart();
+      c.read(sessionProvider.notifier).signIn(uid: 'fake-u1');
+      final s = c.read(sessionProvider);
+      expect((s.signedIn, s.consented, s.workspaceChosen), (true, true, true));
+    });
+  });
+
   test('tự đăng xuất: về trạng thái trắng, không phải hết phiên', () async {
     final (c, _) = await boot();
     await c.read(authControllerProvider.notifier).signOut();
