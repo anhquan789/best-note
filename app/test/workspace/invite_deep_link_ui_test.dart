@@ -12,7 +12,6 @@ import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/sync_providers.dart' show docStoreProvider, syncNowActionProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
-import 'package:best_note/data/workspace/functions_gateway.dart';
 import 'package:best_note/features/members/invite_link_page.dart';
 import 'package:best_note/features/workspace/join_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -110,7 +109,7 @@ void main() {
       final link = inviteLink(AppEnv.prod, token);
       expect(tester.widget<Text>(find.byKey(const Key('invite-url'))).data, token, reason: 'vẫn giữ mã để nhập tay');
       expect(tester.widget<Text>(find.byKey(const Key('invite-link-url'))).data, link);
-      expect(find.text(link.contains(' ') ? '' : vi.inviteLinkHint), findsOneWidget);
+      expect(find.text(vi.inviteLinkHint), findsOneWidget);
 
       String? copied;
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {

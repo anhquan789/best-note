@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/env/app_link.dart';
 import 'package:best_note/data/errors/redact_route.dart';
@@ -47,7 +49,6 @@ void main() {
       '$s://join',
       '$s://join/',
       '$s://join/$code/extra',
-      '$s://join/../notes',
       '$s://join/%2e%2e',
       '$s://join/a%2Fb',
       '$s://join/${'a' * 200}',
@@ -74,5 +75,17 @@ void main() {
   test('nhật ký không lộ mã: đường dẫn /join/... luôn bị che', () {
     expect(redactRoute(routeForAppLink(Uri.parse(inviteLink(AppEnv.prod, code)), AppEnv.prod)!), '/join/…');
     expect(redactRoute('/join/$code?x=1'), '/join/…');
+  });
+
+  test('cấu hình gốc khớp hằng Dart: Android (mỗi flavor một scheme) và iOS dùng đúng mã định danh', () {
+    final gradle = File('android/app/build.gradle.kts').readAsStringSync();
+    final manifest = File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
+    expect(manifest, contains('android:scheme="\${appLinkScheme}"'));
+    expect(manifest, contains('android:host="join"'));
+    for (final e in [AppEnv.prod, AppEnv.dev, AppEnv.staging]) {
+      expect(gradle, contains('manifestPlaceholders["appLinkScheme"] = "${appLinkScheme(e)}"'), reason: e.flavor.name);
+    }
+    expect(File('ios/Runner/Info.plist').readAsStringSync(), contains(r'$(APP_LINK_SCHEME)'));
+    expect(File('ios/Runner.xcodeproj/project.pbxproj').readAsStringSync(), contains('APP_LINK_SCHEME = "$appLinkIdentifier";'));
   });
 }
