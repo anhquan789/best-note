@@ -5200,16 +5200,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get releaseNote010Item1 =>
-      '月・週・日・リストのカレンダー。週の開始日、12/24時間表示、週番号の表示を選べます。';
+      '日・週・月・リストのカレンダー。繰り返し予定に対応し、グリッドをドラッグして作成や移動ができます。';
 
   @override
-  String get releaseNote010Item2 => '既定の長さを選んで、予定をすばやく作成できます。';
+  String get releaseNote010Item2 => '文字の装飾、表、期限付きのチェックリストが使えるノート。';
 
   @override
-  String get releaseNote010Item3 => 'ノート、フォルダ、タグ、ゴミ箱、検索。';
+  String get releaseNote010Item3 => 'フォルダ、タグ、ピン留めで整理。声調記号なしでも検索でき、ゴミ箱もあります。';
 
   @override
-  String get releaseNote010Item4 => '大きい文字サイズとライト/ダークの外観。';
+  String get releaseNote010Item4 => '予定とタスクのリマインダーを端末の通知でお知らせします。';
+
+  @override
+  String get releaseNote010Item5 => 'アプリやノートごとのロックと、ノートのファイル書き出し。';
+
+  @override
+  String get releaseNote010Item6 => 'オフラインで使えます。データは端末に保存されます。';
+
+  @override
+  String get releaseNote010Item7 => 'ベトナム語・英語・日本語に対応。ライトとダークのテーマ、大きな文字も選べます。';
 
   @override
   String get settingsLockTimeoutImmediately => 'すぐに';

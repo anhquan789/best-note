@@ -5399,18 +5399,31 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get releaseNote010Item1 =>
-      'Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần.';
+      'Lịch ngày, tuần, tháng và danh sách; sự kiện lặp lại, kéo trên lưới để tạo hoặc dời giờ.';
 
   @override
   String get releaseNote010Item2 =>
-      'Tạo nhanh sự kiện với thời lượng mặc định tùy chọn.';
+      'Ghi chú có định dạng chữ, bảng và danh sách việc có hạn.';
 
   @override
   String get releaseNote010Item3 =>
-      'Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm.';
+      'Sắp xếp bằng thư mục, thẻ và ghim; tìm được cả khi gõ không dấu; có thùng rác.';
 
   @override
-  String get releaseNote010Item4 => 'Cỡ chữ lớn hơn và giao diện sáng/tối.';
+  String get releaseNote010Item4 =>
+      'Nhận thông báo nhắc sự kiện và việc ngay trên máy.';
+
+  @override
+  String get releaseNote010Item5 =>
+      'Khóa ứng dụng hoặc từng ghi chú, và xuất ghi chú ra tệp.';
+
+  @override
+  String get releaseNote010Item6 =>
+      'Dùng được khi không có mạng: dữ liệu lưu ngay trên máy.';
+
+  @override
+  String get releaseNote010Item7 =>
+      'Có tiếng Việt, tiếng Anh, tiếng Nhật; giao diện sáng, tối và chữ lớn.';
 
   @override
   String get settingsLockTimeoutImmediately => 'Ngay lập tức';
