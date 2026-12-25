@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3316; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3318; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -402,7 +402,7 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 
-## Còn lại (3316)
+## Còn lại (3318)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2436,7 +2436,7 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `commentsRetry` | comments | (nhóm: comments) | Thử lại | Try again | 再試行 |  |  |
 | `commentsOffline` | comments | (nhóm: comments) | Ngoại tuyến — bình luận được giữ trên máy và gửi khi có mạng | Offline — comments are kept on the device and sent when you're online | オフライン — コメントは端末に保持され、オンラインになると送信されます |  |  |
 | `commentsUnavailableTitle` | comments | (nhóm: comments) | Bình luận chưa khả dụng ở bản này | Comments aren't available in this version | このバージョンではコメントは利用できません |  |  |
-| `commentsUnavailableText` | comments | (nhóm: comments) | Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ. | Notes work as usual. Comments will arrive once the server is connected. | ノートは通常どおり使えます。サーバーに接続するとコメントが使えるようになります。 |  |  |
+| `commentsUnavailableText` | comments | (nhóm: comments) | Ghi chú vẫn dùng bình thường. Bình luận hiện chỉ có ở không gian chung; không gian cá nhân và ghi chú đang khóa chưa hỗ trợ. | Your notes work as usual. Comments are only available in shared workspaces for now; personal workspaces and locked notes are not supported yet. | ノートはこれまでどおり使えます。コメントは現在、共有ワークスペースでのみ利用できます。個人のワークスペースとロック中のノートにはまだ対応していません。 |  |  |
 | `commentsLoadError` | comments | (nhóm: comments) | Không tải được bình luận | Couldn't load comments | コメントを読み込めませんでした |  |  |
 | `commentsLoadErrorText` | comments | (nhóm: comments) | Kiểm tra kết nối rồi thử lại. | Check your connection and try again. | 接続を確認してもう一度お試しください。 |  |  |
 | `commentsNoAccessTitle` | comments | (nhóm: comments) | Không có quyền truy cập | No access | アクセス権がありません |  |  |
@@ -2785,6 +2785,8 @@ Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3
 | `syncEntTag` | sync | (nhóm: sync) | Thẻ | Tag | タグ |  |  |
 | `syncEntTemplateLower` | sync | (nhóm: sync) | mẫu | template | テンプレート |  |  |
 | `syncEntTemplate` | sync | (nhóm: sync) | Mẫu | Template | テンプレート |  |  |
+| `syncEntCommentLower` | sync | (nhóm: sync) | bình luận | comment | コメント |  |  |
+| `syncEntComment` | sync | (nhóm: sync) | Bình luận | Comment | コメント |  |  |
 | `syncEntMemberLower` | sync | (nhóm: sync) | thành viên | member | メンバー |  |  |
 | `syncEntMember` | sync | (nhóm: sync) | Thành viên | Member | メンバー |  |  |
 | `syncOpChange` | sync | (nhóm: sync) | Thay đổi | Change | 変更 |  |  |
