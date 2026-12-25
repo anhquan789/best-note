@@ -7,6 +7,7 @@ import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/features/notes/quick_note_page.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -64,6 +65,7 @@ Future<SpyDocs> pump(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.ow
       sharedPreferencesProvider.overrideWithValue(prefs),
       currentRoleProvider.overrideWith(() => _Role(role)),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       noteDocumentsRepositoryProvider.overrideWithValue(docs),
     ],
     child: MaterialApp(
