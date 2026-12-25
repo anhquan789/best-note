@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 238 thư mục chức năng.
+Tổng: 239 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -206,6 +206,7 @@ Tổng: 238 thư mục chức năng.
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
 | [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
 | [small-label-polish](small-label-polish/README.md) | Ba lỗi chữ nhỏ: tên không gian ở màn hẹp, nút liên kết mời, ngày sự kiện |  |  |
+| [state-block-center](state-block-center/README.md) | Khối trạng thái nằm giữa màn (Q246) |  |  |
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
 | [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
 | [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |
