@@ -1,5 +1,5 @@
 import '../../l10n/formats.dart';
-import '../../core/state/now.dart';
+import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';

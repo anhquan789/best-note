@@ -1,4 +1,4 @@
-import '../../core/state/now.dart';
+import '../../core/state/today.dart';
 import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';

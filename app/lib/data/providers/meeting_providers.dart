@@ -1,5 +1,5 @@
 import 'note_lock_providers.dart';
-import '../../core/state/now.dart';
+import '../../core/state/today.dart';
 import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 

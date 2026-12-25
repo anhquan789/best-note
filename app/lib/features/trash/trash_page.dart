@@ -1,5 +1,5 @@
 import '../../l10n/app_localizations.dart';
-import '../../core/state/now.dart';
+import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
