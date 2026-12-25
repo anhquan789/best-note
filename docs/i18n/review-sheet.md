@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3329; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3723 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3327; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -418,7 +418,7 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3329)
+## Còn lại (3327)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -690,8 +690,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `calQuickEndsAfter` | cal | (nhóm: cal) | Kết thúc sau | Ends after | 終了まで |  |  |
 | `calQuickMore` | cal | (nhóm: cal) | Thêm chi tiết | More details | 詳細を追加 |  |  |
 | `calQuickSave` | cal | (nhóm: cal) | Lưu | Save | 保存 |  |  |
-| `calQuickDetailSoon` | cal | (nhóm: cal) | Màn chi tiết sự kiện (lặp, mời, địa điểm…) sẽ có ở bước sau | Event details (repeat, invitees, location…) come in a later step | 予定の詳細（繰り返し、招待、場所など）は後のステップで追加されます |  |  |
-| `calQuickTimeSoon` | cal | (nhóm: cal) | Chọn giờ và múi giờ chi tiết sẽ có ở bước sau | Detailed time and time zone picking comes in a later step | 時刻とタイムゾーンの詳細選択は後のステップで追加されます |  |  |
 | `calEventTitle` | cal | (nhóm: cal) | Sự kiện | Event | 予定 |  |  |
 | `calEventOpenError` | cal | (nhóm: cal) | Chưa mở được sự kiện | Couldn’t open the event | 予定を開けませんでした |  |  |
 | `calEventNotFound` | cal | (nhóm: cal) | Sự kiện này không còn nữa hoặc chưa tải về máy. | This event no longer exists or hasn’t been downloaded to this device. | この予定は存在しないか、まだ端末に読み込まれていません。 |  |  |
@@ -700,7 +698,7 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `calDelete` | cal | (nhóm: cal) | Xóa | Delete | 削除 |  |  |
 | `calShare` | cal | (nhóm: cal) | Chia sẻ sự kiện | Share event | 予定を共有 |  |  |
 | `calMore` | cal | (nhóm: cal) | Thêm | More | その他 |  |  |
-| `calDuplicateSoon` | cal | (nhóm: cal) | Nhân bản sự kiện sẽ có ở bước sau | Duplicating events comes in a later step | 予定の複製は後のステップで追加されます |  |  |
+| `calDuplicated` | cal | (nhóm: cal) | Đã nhân bản sự kiện | Event duplicated | 予定を複製しました |  |  |
 | `calDeleteEvent` | cal | (nhóm: cal) | Xóa sự kiện | Delete event | 予定を削除 |  |  |
 | `calOfflineViewing` | cal | (nhóm: cal) | Ngoại tuyến — đang xem bản đã tải | Offline — viewing the downloaded copy | オフライン — 読み込み済みのコピーを表示中 |  |  |
 | `calViewOnlyEvent` | cal | (nhóm: cal) | Bạn chỉ xem được sự kiện này — không có lệnh Sửa hoặc Xóa. | You can only view this event — there’s no Edit or Delete. | この予定は閲覧のみです — 編集・削除はできません。 |  |  |
