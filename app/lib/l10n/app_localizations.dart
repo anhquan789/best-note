@@ -10632,7 +10632,7 @@ abstract class AppLocalizations {
   /// No description provided for @wsAdminErrRecentLogin.
   ///
   /// In vi, this message translates to:
-  /// **'Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại'**
+  /// **'Vì an toàn, cần xác minh lại đăng nhập trước khi làm việc này'**
   String get wsAdminErrRecentLogin;
 
   /// No description provided for @wsAdminErrLimit.
@@ -22501,6 +22501,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lời mời vào không gian trong {app}'**
   String inviteLinkShareText(String app);
+
+  /// No description provided for @reauthTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh lại để tiếp tục'**
+  String get reauthTitle;
+
+  /// No description provided for @reauthText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thao tác này cần bạn vừa đăng nhập. Xác minh xong, app làm tiếp ngay; bạn không bị đăng xuất.'**
+  String get reauthText;
+
+  /// No description provided for @reauthAppleOtherDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó.'**
+  String get reauthAppleOtherDevice;
 }
 
 class _AppLocalizationsDelegate
