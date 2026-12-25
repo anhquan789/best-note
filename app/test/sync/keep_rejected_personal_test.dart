@@ -8,6 +8,7 @@ import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/models/note_attachment.dart';
 import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
@@ -74,6 +75,7 @@ class _Ws extends CurrentWorkspaceIdNotifier {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(() async {
     useTolerantGoldenComparator();
@@ -114,6 +116,21 @@ void main() {
     expect((await w.shared.notes.byId('n1'))!.doc.blocks.single.text, 'Chữ tôi đã gõ');
     expect((await w.shared.attachments.forNote('n1')), hasLength(1));
     expect(await w.shared.outbox.byStatus(OutboxStatus.rejected), hasLength(1));
+  });
+
+  test('qua provider thật: hành động lưu vào cá nhân ghi đúng DB gốc và hàng đợi cá nhân', () async {
+    final w = _World();
+    final op = await w.rejected();
+    final c = ProviderContainer(overrides: [
+      baseDatabaseProvider.overrideWithValue(w.base),
+      appDatabaseProvider.overrideWithValue(w.shared),
+      docStoreProvider.overrideWithValue(null),
+    ]);
+    addTearDown(c.dispose);
+    final id = await c.read(rejectedActionsProvider).keepAsPersonalNote(op);
+    expect((await w.base.notes.byId(id!))!.doc.blocks.single.text, 'Chữ tôi đã gõ');
+    expect((await w.base.outbox.byStatus(OutboxStatus.pending)).single.entityId, id);
+    expect(await w.shared.notes.byId('n1'), isNull);
   });
 
   Future<(ProviderContainer, List<String>)> page(WidgetTester tester, WorkspaceRole role, {bool dark = false}) async {
