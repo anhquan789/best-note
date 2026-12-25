@@ -2014,14 +2014,8 @@
     }
   },
   "settingsMoreOfflineTitle": "Dùng khi không có mạng",
-  "settingsMoreOfflineLead": "Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.",
+  "settingsMoreOfflineLead": "Khi đồng bộ, app tải về máy toàn bộ ghi chú, sự kiện và việc của mọi không gian bạn tham gia. Phần đã tải đọc và sửa được khi không có mạng; có mạng lại thì thay đổi tự gửi đi.",
   "settingsMoreOfflineWait": "Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng.",
-  "settingsMoreOfflineNone": "Chưa giữ sẵn không gian nào",
-  "settingsMoreOfflineWorkspacesHead": "Không gian giữ sẵn",
-  "settingsMoreOfflineMonthsHead": "Số tháng lịch giữ sẵn",
-  "settingsMoreOfflineNoList": "Chưa có danh sách không gian",
-  "settingsMoreOfflineNoListText": "Danh sách không gian chưa khả dụng ở bản này. Số tháng lịch vẫn chỉnh được.",
-  "settingsMoreOfflineReset": "Đặt lại nhóm Dữ liệu",
   "settingsMoreOfflineStorage": "Xem dữ liệu đã tải",
   "settingsMoreOfflineStorageSub": "Dung lượng và số bản ghi trên máy",
   "settingsMoreLayoutTitle": "Bố cục và xoay màn hình",
@@ -2045,17 +2039,6 @@
   "settingsMoreChangedNoneSub": "Mặc định đã được chọn để hợp với đa số người dùng.",
   "settingsMoreResetDevice": "Đặt lại cài đặt Máy này",
   "settingsMorePrecedence": "Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích.",
-  "settingsMoreOfflineSummary": "Giữ sẵn {n} không gian · {months} tháng lịch",
-  "@settingsMoreOfflineSummary": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      },
-      "months": {
-        "type": "int"
-      }
-    }
-  },
   "settingsMoreMonths": "{n} tháng",
   "@settingsMoreMonths": {
     "placeholders": {
@@ -2159,11 +2142,11 @@
   "settingsCatItemGcalTitle": "Lịch Google",
   "settingsCatItemGcalDesc": "Chỉ mình bạn thấy",
   "settingsCatGroupDataTitle": "Dữ liệu và ngoại tuyến",
-  "settingsCatGroupDataDesc": "Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ",
+  "settingsCatGroupDataDesc": "Dung lượng, dùng ngoại tuyến, chỉ Wi-Fi, trạng thái đồng bộ",
   "settingsCatItemStorageTitle": "Dung lượng trên máy",
   "settingsCatItemStorageDesc": "Dữ liệu đã lưu trên máy",
-  "settingsCatItemOfflineTitle": "Tải sẵn để dùng ngoại tuyến",
-  "settingsCatItemOfflineDesc": "Chọn không gian và số tháng lịch",
+  "settingsCatItemOfflineTitle": "Dùng khi không có mạng",
+  "settingsCatItemOfflineDesc": "Dữ liệu nào có sẵn trên máy",
   "settingsCatItemSyncTitle": "Đồng bộ và tiết kiệm dữ liệu",
   "settingsCatItemSyncDesc": "Chỉ Wi-Fi, tiết kiệm dữ liệu di động",
   "settingsCatItemOfflineActionsTitle": "Cần mạng hay không?",
@@ -6265,7 +6248,7 @@
   "@authDelInfoAccount": {"placeholders": {"email": {"type": "String"}}},
   "offlineLocalOnly": "Ngoại tuyến — thay đổi lưu trên máy này",
   "savedLocalOnly": "Đã lưu trên máy này.",
-  "settingsMoreOfflineLeadLocal": "Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.",
+  "settingsMoreOfflineLeadLocal": "Ghi chú, sự kiện và việc của bạn nằm trên máy này nên đọc và sửa được khi không có mạng.",
   "connectivityResultNowLocal": "Làm được ngay. Thay đổi lưu trên máy này.",
   "settingsSyncRuleNoneLocal": "Giữ lại trên máy này."
 }

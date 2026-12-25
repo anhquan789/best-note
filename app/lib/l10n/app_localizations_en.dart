@@ -3953,30 +3953,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMoreOfflineLead =>
-      'Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. When you\'re back online, all changes merge automatically.';
+      'While syncing, the app downloads all notes, events and tasks from every workspace you belong to. What has been downloaded can be read and edited offline; your changes are sent when you are back online.';
 
   @override
   String get settingsMoreOfflineWait =>
       'Offline — downloads will wait until you\'re online.';
-
-  @override
-  String get settingsMoreOfflineNone => 'No workspace kept ready';
-
-  @override
-  String get settingsMoreOfflineWorkspacesHead => 'Workspaces kept ready';
-
-  @override
-  String get settingsMoreOfflineMonthsHead => 'Calendar months kept ready';
-
-  @override
-  String get settingsMoreOfflineNoList => 'No workspace list yet';
-
-  @override
-  String get settingsMoreOfflineNoListText =>
-      'The workspace list isn\'t available in this version. You can still adjust the calendar months.';
-
-  @override
-  String get settingsMoreOfflineReset => 'Reset the Data group';
 
   @override
   String get settingsMoreOfflineStorage => 'View downloaded data';
@@ -4056,23 +4037,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsMorePrecedence =>
       'When a workspace rule conflicts with your setting (e.g. the daily note), the workspace rule wins and is labeled.';
-
-  @override
-  String settingsMoreOfflineSummary(int n, int months) {
-    String _temp0 = intl.Intl.pluralLogic(
-      n,
-      locale: localeName,
-      other: '$n workspaces',
-      one: '1 workspace',
-    );
-    String _temp1 = intl.Intl.pluralLogic(
-      months,
-      locale: localeName,
-      other: '$months calendar months',
-      one: '1 calendar month',
-    );
-    return 'Keeping $_temp0 ready · $_temp1';
-  }
 
   @override
   String settingsMoreMonths(int n) {
@@ -4349,7 +4313,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCatGroupDataDesc =>
-      'Storage, preload, Wi-Fi only, sync status';
+      'Storage, offline use, Wi-Fi only, sync status';
 
   @override
   String get settingsCatItemStorageTitle => 'Storage on device';
@@ -4358,11 +4322,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatItemStorageDesc => 'Data saved on this device';
 
   @override
-  String get settingsCatItemOfflineTitle => 'Preload for offline use';
+  String get settingsCatItemOfflineTitle => 'Offline use';
 
   @override
-  String get settingsCatItemOfflineDesc =>
-      'Choose workspaces and calendar months';
+  String get settingsCatItemOfflineDesc => 'What is available on this device';
 
   @override
   String get settingsCatItemSyncTitle => 'Sync and data saver';
@@ -13119,7 +13082,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsMoreOfflineLeadLocal =>
-      'Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops.';
+      'Your notes, events and tasks are stored on this device, so you can read and edit them offline.';
 
   @override
   String get connectivityResultNowLocal =>

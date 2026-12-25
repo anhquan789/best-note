@@ -3758,29 +3758,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsMoreOfflineLead =>
-      '電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。再接続すると、すべての変更が自動的にマージされます。';
+      '同期中、参加しているすべてのワークスペースのノート、予定、タスクがこの端末にダウンロードされます。ダウンロード済みの内容はオフラインでも閲覧・編集でき、再接続すると変更が送信されます。';
 
   @override
   String get settingsMoreOfflineWait => 'オフライン — ダウンロードはオンラインになるまで待機します。';
-
-  @override
-  String get settingsMoreOfflineNone => '事前読み込みしたワークスペースはありません';
-
-  @override
-  String get settingsMoreOfflineWorkspacesHead => '事前読み込みするワークスペース';
-
-  @override
-  String get settingsMoreOfflineMonthsHead => '事前読み込みするカレンダーの月数';
-
-  @override
-  String get settingsMoreOfflineNoList => 'ワークスペースの一覧はまだありません';
-
-  @override
-  String get settingsMoreOfflineNoListText =>
-      'このバージョンではワークスペースの一覧は利用できません。カレンダーの月数は調整できます。';
-
-  @override
-  String get settingsMoreOfflineReset => '「データ」グループをリセット';
 
   @override
   String get settingsMoreOfflineStorage => 'ダウンロード済みのデータを見る';
@@ -3854,11 +3835,6 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsMorePrecedence =>
       'ワークスペースのルールとあなたの設定が競合する場合（デイリーノートなど）は、ワークスペースのルールが優先され、その旨が表示されます。';
-
-  @override
-  String settingsMoreOfflineSummary(int n, int months) {
-    return '$n件のワークスペースを事前読み込み · カレンダー$monthsか月分';
-  }
 
   @override
   String settingsMoreMonths(int n) {
@@ -4115,7 +4091,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupDataTitle => 'データとオフライン';
 
   @override
-  String get settingsCatGroupDataDesc => 'ストレージ、事前読み込み、Wi-Fiのみ、同期状況';
+  String get settingsCatGroupDataDesc => 'ストレージ、オフライン利用、Wi-Fiのみ、同期状況';
 
   @override
   String get settingsCatItemStorageTitle => '端末のストレージ';
@@ -4124,10 +4100,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatItemStorageDesc => 'この端末に保存されたデータ';
 
   @override
-  String get settingsCatItemOfflineTitle => 'オフライン用に事前読み込み';
+  String get settingsCatItemOfflineTitle => 'オフライン利用';
 
   @override
-  String get settingsCatItemOfflineDesc => 'ワークスペースとカレンダーの月数を選択';
+  String get settingsCatItemOfflineDesc => 'この端末で使えるデータ';
 
   @override
   String get settingsCatItemSyncTitle => '同期とデータ節約';
@@ -12115,7 +12091,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsMoreOfflineLeadLocal =>
-      '電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。';
+      'ノート、予定、タスクはこの端末に保存されているため、オフラインでも閲覧・編集できます。';
 
   @override
   String get connectivityResultNowLocal => 'すぐにできます。変更はこの端末に保存されます。';

@@ -3892,30 +3892,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsMoreOfflineLead =>
-      'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.';
+      'Khi đồng bộ, app tải về máy toàn bộ ghi chú, sự kiện và việc của mọi không gian bạn tham gia. Phần đã tải đọc và sửa được khi không có mạng; có mạng lại thì thay đổi tự gửi đi.';
 
   @override
   String get settingsMoreOfflineWait =>
       'Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng.';
-
-  @override
-  String get settingsMoreOfflineNone => 'Chưa giữ sẵn không gian nào';
-
-  @override
-  String get settingsMoreOfflineWorkspacesHead => 'Không gian giữ sẵn';
-
-  @override
-  String get settingsMoreOfflineMonthsHead => 'Số tháng lịch giữ sẵn';
-
-  @override
-  String get settingsMoreOfflineNoList => 'Chưa có danh sách không gian';
-
-  @override
-  String get settingsMoreOfflineNoListText =>
-      'Danh sách không gian chưa khả dụng ở bản này. Số tháng lịch vẫn chỉnh được.';
-
-  @override
-  String get settingsMoreOfflineReset => 'Đặt lại nhóm Dữ liệu';
 
   @override
   String get settingsMoreOfflineStorage => 'Xem dữ liệu đã tải';
@@ -3994,11 +3975,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsMorePrecedence =>
       'Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích.';
-
-  @override
-  String settingsMoreOfflineSummary(int n, int months) {
-    return 'Giữ sẵn $n không gian · $months tháng lịch';
-  }
 
   @override
   String settingsMoreMonths(int n) {
@@ -4268,7 +4244,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCatGroupDataDesc =>
-      'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ';
+      'Dung lượng, dùng ngoại tuyến, chỉ Wi-Fi, trạng thái đồng bộ';
 
   @override
   String get settingsCatItemStorageTitle => 'Dung lượng trên máy';
@@ -4277,10 +4253,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatItemStorageDesc => 'Dữ liệu đã lưu trên máy';
 
   @override
-  String get settingsCatItemOfflineTitle => 'Tải sẵn để dùng ngoại tuyến';
+  String get settingsCatItemOfflineTitle => 'Dùng khi không có mạng';
 
   @override
-  String get settingsCatItemOfflineDesc => 'Chọn không gian và số tháng lịch';
+  String get settingsCatItemOfflineDesc => 'Dữ liệu nào có sẵn trên máy';
 
   @override
   String get settingsCatItemSyncTitle => 'Đồng bộ và tiết kiệm dữ liệu';
@@ -12619,7 +12595,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsMoreOfflineLeadLocal =>
-      'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.';
+      'Ghi chú, sự kiện và việc của bạn nằm trên máy này nên đọc và sửa được khi không có mạng.';
 
   @override
   String get connectivityResultNowLocal =>

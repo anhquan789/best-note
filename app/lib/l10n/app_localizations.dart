@@ -7068,7 +7068,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMoreOfflineLead.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp.'**
+  /// **'Khi đồng bộ, app tải về máy toàn bộ ghi chú, sự kiện và việc của mọi không gian bạn tham gia. Phần đã tải đọc và sửa được khi không có mạng; có mạng lại thì thay đổi tự gửi đi.'**
   String get settingsMoreOfflineLead;
 
   /// No description provided for @settingsMoreOfflineWait.
@@ -7076,42 +7076,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng.'**
   String get settingsMoreOfflineWait;
-
-  /// No description provided for @settingsMoreOfflineNone.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa giữ sẵn không gian nào'**
-  String get settingsMoreOfflineNone;
-
-  /// No description provided for @settingsMoreOfflineWorkspacesHead.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không gian giữ sẵn'**
-  String get settingsMoreOfflineWorkspacesHead;
-
-  /// No description provided for @settingsMoreOfflineMonthsHead.
-  ///
-  /// In vi, this message translates to:
-  /// **'Số tháng lịch giữ sẵn'**
-  String get settingsMoreOfflineMonthsHead;
-
-  /// No description provided for @settingsMoreOfflineNoList.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa có danh sách không gian'**
-  String get settingsMoreOfflineNoList;
-
-  /// No description provided for @settingsMoreOfflineNoListText.
-  ///
-  /// In vi, this message translates to:
-  /// **'Danh sách không gian chưa khả dụng ở bản này. Số tháng lịch vẫn chỉnh được.'**
-  String get settingsMoreOfflineNoListText;
-
-  /// No description provided for @settingsMoreOfflineReset.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đặt lại nhóm Dữ liệu'**
-  String get settingsMoreOfflineReset;
 
   /// No description provided for @settingsMoreOfflineStorage.
   ///
@@ -7250,12 +7214,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Khi quy tắc của không gian và cài đặt của bạn xung đột (ví dụ ghi chú hằng ngày), quy tắc của không gian được ưu tiên và có chú thích.'**
   String get settingsMorePrecedence;
-
-  /// No description provided for @settingsMoreOfflineSummary.
-  ///
-  /// In vi, this message translates to:
-  /// **'Giữ sẵn {n} không gian · {months} tháng lịch'**
-  String settingsMoreOfflineSummary(int n, int months);
 
   /// No description provided for @settingsMoreMonths.
   ///
@@ -7752,7 +7710,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatGroupDataDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ'**
+  /// **'Dung lượng, dùng ngoại tuyến, chỉ Wi-Fi, trạng thái đồng bộ'**
   String get settingsCatGroupDataDesc;
 
   /// No description provided for @settingsCatItemStorageTitle.
@@ -7770,13 +7728,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatItemOfflineTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Tải sẵn để dùng ngoại tuyến'**
+  /// **'Dùng khi không có mạng'**
   String get settingsCatItemOfflineTitle;
 
   /// No description provided for @settingsCatItemOfflineDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn không gian và số tháng lịch'**
+  /// **'Dữ liệu nào có sẵn trên máy'**
   String get settingsCatItemOfflineDesc;
 
   /// No description provided for @settingsCatItemSyncTitle.
@@ -22511,7 +22469,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMoreOfflineLeadLocal.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng.'**
+  /// **'Ghi chú, sự kiện và việc của bạn nằm trên máy này nên đọc và sửa được khi không có mạng.'**
   String get settingsMoreOfflineLeadLocal;
 
   /// No description provided for @connectivityResultNowLocal.
