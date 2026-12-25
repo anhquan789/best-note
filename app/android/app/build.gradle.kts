@@ -43,17 +43,20 @@ android {
             dimension = "env"
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
+            manifestPlaceholders["appLinkScheme"] = "com.bestnote.best-note.dev"
             resValue("string", "app_name", "Best Note Dev")
         }
         create("staging") {
             dimension = "env"
             applicationIdSuffix = ".staging"
             versionNameSuffix = "-staging"
+            manifestPlaceholders["appLinkScheme"] = "com.bestnote.best-note.staging"
             resValue("string", "app_name", "Best Note Staging")
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "Best Note")
+            manifestPlaceholders["appLinkScheme"] = "com.bestnote.best-note"
         }
     }
 

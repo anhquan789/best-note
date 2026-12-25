@@ -2554,7 +2554,6 @@
   "authLoginErrUnknown": "Couldn't sign in. Please try again.",
   "authLoginTitle": "Welcome",
   "authLoginLead": "Sign in so your whole team can see calendars and notes.",
-  "authLoginNoPassword": "No new password needed. We only receive your name and email when you allow it.",
   "authLoginLocalButton": "Use on this device",
   "authLoginLocalNote": "Your notes and data stay on this device and aren’t synced to the cloud yet. Signing in with an account will come when this version supports sync.",
   "authLoginAgreePre": "By continuing, you agree to the ",
@@ -2580,11 +2579,11 @@
   "authExpiredTitle": "Your session expired",
   "authExpiredDeletedLead": "This account was deleted so you can't continue. You can sign in with another account.",
   "authExpiredLead": "Sign in again to continue. It only takes a few seconds.",
-  "authExpiredKept": "Your data on this device is still here. 2 unsynced changes will be sent after you sign in again.",
+  "authExpiredKept": "Your data on this device is still here. Any unsynced changes will be sent after you sign in again.",
   "authExpiredSigningIn": "Signing in…",
   "authExpiredContinueWith": "Continue with",
   "authExpiredOther": "Use another way to sign in",
-  "authExpiredFooter": "Session expired at 14:02 · for safety, the app asks again after a long time unused.",
+  "authExpiredFooter": "For safety, the app asks again after a long time unused.",
   "authWelcomeTitle": "Welcome to Team Calendar Notes",
   "authWelcomeLead": "Calendar and notes for the whole team — write together, schedule together, keep working offline.",
   "authWelcomeDate": "Wednesday, 21/10/2026 · 14:30",
@@ -3822,5 +3821,10 @@
   "authDelConfirmVerifyApple": "Verify with Apple",
   "authDelAppleByHand": "You also sign in with Apple. This device can’t remove that access: after deleting, open Settings on an Apple device, tap your name, choose Sign in with Apple and remove this app.",
   "authDelAppleOtherDevice": "This account only signs in with Apple, so it has to be verified on an iPhone or iPad. Open the app there to delete your account.",
-  "authErrWrongAccount": "That isn’t the account you’re signed in with. Please choose the right one."
+  "authErrWrongAccount": "That isn’t the account you’re signed in with. Please choose the right one.",
+  "inviteLinkHint": "Or send the link: tapping it opens the invitation in the app (preview only, nothing is joined yet)",
+  "inviteLinkCopy": "Copy link",
+  "inviteLinkCopied": "Link copied",
+  "inviteLinkSend": "Send link",
+  "inviteLinkShareText": "Invitation to a workspace in Best Note"
 }

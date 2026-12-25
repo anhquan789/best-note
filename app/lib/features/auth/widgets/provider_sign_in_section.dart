@@ -11,8 +11,11 @@ import 'email_auth_form.dart' show authErrorMessage;
 
 /// Google và Apple dưới biểu mẫu email (dev/staging, Firebase Auth). Nhà cung cấp chưa khả dụng: nút vô hiệu kèm lý do, không có đường giả.
 class ProviderSignInSection extends ConsumerStatefulWidget {
-  const ProviderSignInSection({super.key, required this.onDone});
+  const ProviderSignInSection({super.key, required this.onDone, this.withDivider = true});
   final VoidCallback onDone;
+
+  /// Dòng "hoặc" phía trên: có khi nằm dưới biểu mẫu email, không khi đứng một mình.
+  final bool withDivider;
 
   @override
   ConsumerState<ProviderSignInSection> createState() => _ProviderSignInSectionState();
@@ -40,9 +43,8 @@ class _ProviderSignInSectionState extends ConsumerState<ProviderSignInSection> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final busy = ref.watch(authControllerProvider).busy;
-    final providers = ref.watch(providerSignInsProvider);
     Widget button(AuthProviderKind kind) {
-      final a = providers[kind]?.availability ?? const ProviderAvailability.unavailable(ProviderUnavailableReason.notBuilt);
+      final a = ref.watch(providerAvailabilityProvider(kind));
       final google = kind == AuthProviderKind.google;
       final id = google ? 'google' : 'apple';
       return ProviderButton(
@@ -55,13 +57,15 @@ class _ProviderSignInSectionState extends ConsumerState<ProviderSignInSection> {
     }
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      const SizedBox(height: AppTokens.s4),
-      Row(children: [
-        Expanded(child: Divider(height: 1, thickness: 1, color: t.line)),
-        Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Text(context.l10n.authLoginOr, style: ts(t.ink3, AppTokens.tSm))),
-        Expanded(child: Divider(height: 1, thickness: 1, color: t.line)),
-      ]),
-      const SizedBox(height: AppTokens.s4),
+      if (widget.withDivider) ...[
+        const SizedBox(height: AppTokens.s4),
+        Row(children: [
+          Expanded(child: Divider(height: 1, thickness: 1, color: t.line)),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3), child: Text(context.l10n.authLoginOr, style: ts(t.ink3, AppTokens.tSm))),
+          Expanded(child: Divider(height: 1, thickness: 1, color: t.line)),
+        ]),
+        const SizedBox(height: AppTokens.s4),
+      ],
       button(AuthProviderKind.google),
       const SizedBox(height: AppTokens.s3),
       button(AuthProviderKind.apple),

@@ -8026,9 +8026,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authLoginLead => 'ログインして、チーム全員でカレンダーとノートを見られるようにしましょう。';
 
   @override
-  String get authLoginNoPassword => '新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。';
-
-  @override
   String get authLoginLocalButton => 'この端末で使う';
 
   @override
@@ -8106,7 +8103,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authExpiredLead => '続けるには再度ログインしてください。数秒で完了します。';
 
   @override
-  String get authExpiredKept => '端末内のデータは残っています。未同期の2件の変更は、再ログイン後に送信されます。';
+  String get authExpiredKept => '端末内のデータは残っています。未同期の変更がある場合は、再ログイン後に送信されます。';
 
   @override
   String get authExpiredSigningIn => 'ログイン中…';
@@ -8118,8 +8115,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authExpiredOther => '別の方法でログイン';
 
   @override
-  String get authExpiredFooter =>
-      '14:02にセッションの有効期限が切れました · 安全のため、長時間使われないと再度確認します。';
+  String get authExpiredFooter => '安全のため、長時間使われないと再度確認します。';
 
   @override
   String get authWelcomeTitle => 'Team Calendar Notes へようこそ';
@@ -12068,4 +12064,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authErrWrongAccount => 'ログイン中のアカウントと異なります。正しいアカウントを選んでください。';
+
+  @override
+  String get inviteLinkHint => 'またはリンクを送る：開くとアプリで招待が表示されます（プレビューのみ、まだ参加しません）';
+
+  @override
+  String get inviteLinkCopy => 'リンクをコピー';
+
+  @override
+  String get inviteLinkCopied => 'リンクをコピーしました';
+
+  @override
+  String get inviteLinkSend => 'リンクを送る';
+
+  @override
+  String get inviteLinkShareText => 'Best Note のスペースへの招待';
 }

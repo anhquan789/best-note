@@ -2554,7 +2554,6 @@
   "authLoginErrUnknown": "ログインできませんでした。もう一度お試しください。",
   "authLoginTitle": "ようこそ",
   "authLoginLead": "ログインして、チーム全員でカレンダーとノートを見られるようにしましょう。",
-  "authLoginNoPassword": "新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。",
   "authLoginLocalButton": "この端末で使う",
   "authLoginLocalNote": "ノートとデータはこの端末にのみ保存され、まだクラウドには同期されません。アカウントでのログインは、同期に対応した時点で利用できます。",
   "authLoginAgreePre": "続行すると、",
@@ -2580,11 +2579,11 @@
   "authExpiredTitle": "セッションの有効期限が切れました",
   "authExpiredDeletedLead": "このアカウントは削除されたため続行できません。別のアカウントでログインできます。",
   "authExpiredLead": "続けるには再度ログインしてください。数秒で完了します。",
-  "authExpiredKept": "端末内のデータは残っています。未同期の2件の変更は、再ログイン後に送信されます。",
+  "authExpiredKept": "端末内のデータは残っています。未同期の変更がある場合は、再ログイン後に送信されます。",
   "authExpiredSigningIn": "ログイン中…",
   "authExpiredContinueWith": "続ける：",
   "authExpiredOther": "別の方法でログイン",
-  "authExpiredFooter": "14:02にセッションの有効期限が切れました · 安全のため、長時間使われないと再度確認します。",
+  "authExpiredFooter": "安全のため、長時間使われないと再度確認します。",
   "authWelcomeTitle": "Team Calendar Notes へようこそ",
   "authWelcomeLead": "チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。",
   "authWelcomeDate": "2026年10月21日 水曜日 · 14:30",
@@ -3822,5 +3821,10 @@
   "authDelConfirmVerifyApple": "Appleで確認",
   "authDelAppleByHand": "Appleでのログインも設定されています。この端末ではその権限を取り消せません。削除後、Appleデバイスの「設定」で自分の名前を開き、「Appleでサインイン」からこのアプリを削除してください。",
   "authDelAppleOtherDevice": "このアカウントはAppleでのみログインしているため、iPhoneまたはiPadでの確認が必要です。そちらでアプリを開いて削除してください。",
-  "authErrWrongAccount": "ログイン中のアカウントと異なります。正しいアカウントを選んでください。"
+  "authErrWrongAccount": "ログイン中のアカウントと異なります。正しいアカウントを選んでください。",
+  "inviteLinkHint": "またはリンクを送る：開くとアプリで招待が表示されます（プレビューのみ、まだ参加しません）",
+  "inviteLinkCopy": "リンクをコピー",
+  "inviteLinkCopied": "リンクをコピーしました",
+  "inviteLinkSend": "リンクを送る",
+  "inviteLinkShareText": "Best Note のスペースへの招待"
 }
