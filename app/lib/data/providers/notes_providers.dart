@@ -11,6 +11,7 @@ import 'database_providers.dart';
 import 'note_lock_providers.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
+import '../search/note_bodies.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final notesRepositoryProvider = Provider<NotesRepository>((ref) {
@@ -35,6 +36,17 @@ final notesProvider = FutureProvider.autoDispose<NotesSnapshot>(
   },
   retry: (_, _) => null,
   dependencies: [notesRepositoryProvider],
+);
+
+/// Toàn văn ghi chú còn hoạt động của không gian đang mở. Chỉ màn Tìm kiếm dùng (danh sách Ghi chú không nạp); dữ liệu giả thì rỗng.
+final noteBodiesProvider = FutureProvider.autoDispose<NoteBodies>(
+  (ref) async {
+    ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+    if (!ref.watch(useLocalDataProvider)) return NoteBodies(const {});
+    final records = await ref.watch(appDatabaseProvider).notes.listActive();
+    return NoteBodies({for (final r in records) r.id: noteBodyText(r.doc)});
+  },
+  retry: (_, _) => null,
 );
 
 /// Thao tác trên ghi chú (ghim, chuyển thư mục, gắn thẻ, nhân đôi, xóa). Release dùng Drift; debug/test dùng bản giả trên cùng kho với danh sách.

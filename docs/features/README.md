@@ -195,6 +195,7 @@ Tổng: 243 thư mục chức năng.
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
 | [search-filter-chips](search-filter-chips/README.md) | Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch" | WP-19 | `SCR-SRCH-HOME` |
+| [search-full-text](search-full-text/README.md) | Tìm kiếm trong toàn bộ nội dung ghi chú (Q252) |  |  |
 | [session-expired-route](session-expired-route/README.md) | Mất phiên ngoài ý muốn → màn "Phiên hết hạn" |  |  |
 | [settings-devices-report](settings-devices-report/README.md) | Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng |  |  |
 | [settings-more-2](settings-more-2/README.md) | Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện |  |  |
