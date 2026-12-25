@@ -66,6 +66,35 @@ service cloud.firestore {
     }
     function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor'] && notPendingDelete(wid); }
     function canAdmin(wid) { return isMember(wid) && role(wid) in ['owner', 'admin']; }
+    function canComment(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor', 'commenter'] && notPendingDelete(wid); }
+    // Ghi chú đã xóa hẳn (tombstone) không nhận thêm nhánh con, để Function dọn xong là sạch. Ghi chú chưa đẩy lên thì cho (hàng đợi ngoại tuyến).
+    function noteNotPurged(wid, nid) {
+      return !exists(/databases/$(database)/documents/workspaces/$(wid)/notes/$(nid))
+        || get(/databases/$(database)/documents/workspaces/$(wid)/notes/$(nid)).data.get('purged', false) == false;
+    }
+    function shortId(v) { return v is string && v.size() >= 1 && v.size() <= 128; }
+    function commentBody(v) { return v is string && v.size() >= 1 && v.size() <= 4000; }
+    function commentAnchor(d) { return shortId(d.blockId) && d.quote is string && d.quote.size() <= 200; }
+    function versionName(v) { return v is string && v.size() >= 1 && v.size() <= 40; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    // Tác giả sửa lời hoặc xóa mềm (xóa thì chữ phải trống); đã xóa thì thôi.
+    function authorEdit() {
+      return resource.data.by == request.auth.uid
+        && resource.data.get('deleted', false) == false
+        && changed().hasOnly(['body', 'editedAt', 'deleted'])
+        && request.resource.data.editedAt == request.time
+        && (request.resource.data.get('deleted', false) == true
+          ? request.resource.data.body == ''
+          : request.resource.data.get('deleted', false) == false && commentBody(request.resource.data.body));
+    }
+    function resolveEdit() {
+      return changed().hasOnly(['resolvedBy', 'resolvedAt'])
+        && ((request.resource.data.get('resolvedBy', null) == request.auth.uid && request.resource.data.get('resolvedAt', null) == request.time)
+          || (request.resource.data.get('resolvedBy', null) == null && request.resource.data.get('resolvedAt', null) == null));
+    }
+    function reattachEdit() {
+      return changed().hasOnly(['blockId', 'quote']) && commentAnchor(request.resource.data);
+    }
     // Xóa tài khoản ở máy khách (Q163, SYNC-DESIGN §5; Spark không có Functions): chỉ không gian cá nhân CỦA CHÍNH MÌNH và chỉ khi hồ sơ đã đặt cờ xóa.
     function accountDeleting(wid) {
       return signedIn() && wid == personalWid(request.auth.uid)
@@ -200,8 +229,38 @@ service cloud.firestore {
       match /notes/{nid}/{sub}/{doc} {
         allow read: if isMember(wid) && sub in ['updates', 'snapshots', 'comments'];
         allow create: if canWrite(wid) && sub == 'updates';
-        allow create, update: if isMember(wid) && role(wid) != 'viewer' && sub == 'comments' && notPendingDelete(wid);
         allow write: if false;
+      }
+
+      // Bình luận (Q201, R4-DESIGN mục 5): mỗi bình luận một tài liệu; bình luận gốc có mã == threadId.
+      // Lời chỉ tác giả sửa/xóa mềm; "đã xử lý" và gắn lại khối là việc của mọi người được bình luận, chỉ trên bình luận gốc.
+      match /notes/{nid}/comments/{cid} {
+        allow create: if canComment(wid) && noteNotPurged(wid, nid)
+          && request.resource.data.keys().hasOnly(['threadId', 'blockId', 'quote', 'by', 'body', 'at'])
+          && request.resource.data.keys().hasAll(['threadId', 'blockId', 'quote', 'by', 'body', 'at'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time
+          && shortId(request.resource.data.threadId)
+          && commentAnchor(request.resource.data)
+          && commentBody(request.resource.data.body);
+        allow update: if canComment(wid) && noteNotPurged(wid, nid)
+          && (authorEdit() || (cid == resource.data.threadId && (resolveEdit() || reattachEdit())));
+      }
+
+      // Phiên bản (Q201): người được sửa tạo bản của chính mình và đặt tên; nội dung đã chụp không đổi; xóa chỉ Functions.
+      match /notes/{nid}/snapshots/{sid} {
+        allow create: if canWrite(wid) && noteNotPurged(wid, nid)
+          && request.resource.data.keys().hasOnly(['blocks', 'title', 'by', 'at', 'name', 'kind'])
+          && request.resource.data.keys().hasAll(['blocks', 'title', 'by', 'at', 'kind'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time
+          && request.resource.data.blocks is list
+          && request.resource.data.title is string
+          && request.resource.data.kind in ['auto', 'named']
+          && (!('name' in request.resource.data) || versionName(request.resource.data.name));
+        allow update: if canWrite(wid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          && versionName(request.resource.data.name);
       }
     }
 

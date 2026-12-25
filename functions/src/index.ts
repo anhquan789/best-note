@@ -21,3 +21,4 @@ export { syncMemberProfile } from './syncMemberProfile';
 export { purgeAudit } from './purgeAudit';
 export { leaveAllWorkspaces } from './leaveAllWorkspaces';
 export { updateWorkspaceInfo } from './updateWorkspaceInfo';
+export { purgeNoteChildren } from './purgeNoteChildren';
