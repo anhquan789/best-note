@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3329; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3320; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -418,7 +418,7 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3329)
+## Còn lại (3320)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -462,7 +462,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `languageNameJa` | language | (nhóm: language) | 日本語 | Japanese | 日本語 |  | ja giống vi |
 | `languagePreview` | language | (nhóm: language) | Xem trước | Preview | プレビュー |  |  |
 | `languagePreviewKept` | language | (nhóm: language) | Nội dung bạn viết giữ nguyên, không bị dịch | What you write stays as it is and is never translated | あなたが書いた内容はそのままで、翻訳されません |  |  |
-| `languageScope` | language | (nhóm: language) | Áp dụng ngay cho Giới thiệu, Trợ giúp, Ngôn ngữ và lịch; các màn khác sẽ được dịch dần ở các bước sau. | Applies now to About, Help, Language and the calendar; other screens will be translated step by step. | 「アプリについて」「ヘルプ」「言語」とカレンダーにすぐ反映されます。他の画面は順次翻訳されます。 |  |  |
 | `noteActPin` | note | (nhóm: note) | Ghim | Pin | ピン留め |  |  |
 | `noteActUnpin` | note | (nhóm: note) | Bỏ ghim | Unpin | ピン留めを外す |  |  |
 | `noteActPinSub` | note | (nhóm: note) | Chỉ bạn thấy ghim này | Only you see this pin | このピン留めは自分だけに表示されます |  |  |
@@ -621,7 +620,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `newNoteViewOnlyTitle` | new | (nhóm: new) | Bạn chỉ có quyền xem | You have view-only access | 閲覧のみの権限です |  |  |
 | `newNoteViewOnlyText` | new | (nhóm: new) | Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác. | Your current role in Studio Hoa Mai can’t create notes. Ask an admin to raise your access, or switch to another workspace. | Studio Hoa Maiでの現在の役割ではノートを作成できません。管理者に権限の変更を依頼するか、別のワークスペースに切り替えてください。 |  |  |
 | `notesSwitchWorkspace` | notes | (nhóm: notes) | Chuyển không gian làm việc | Switch workspace | ワークスペースを切り替え |  |  |
-| `notesSwitchSoon` | notes | (nhóm: notes) | Màn chuyển không gian sẽ có ở bước sau | Workspace switching comes in a later step | ワークスペースの切り替えは後のステップで追加されます |  |  |
 | `newNoteSaveIn` | new | (nhóm: new) | Lưu vào | Save to | 保存先 |  |  |
 | `newNoteStartFrom` | new | (nhóm: new) | Bắt đầu từ | Start from | 開始方法 |  |  |
 | `newNoteBlank` | new | (nhóm: new) | Ghi chú trống | Blank note | 空のノート |  |  |
@@ -662,7 +660,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `notesMenuFolders` | notes | (nhóm: notes) | Thư mục | Folders | フォルダー |  |  |
 | `notesMenuTrash` | notes | (nhóm: notes) | Thùng rác | Trash | ゴミ箱 |  |  |
 | `notesMenuMembers` | notes | (nhóm: notes) | Thành viên | Members | メンバー |  |  |
-| `notesSoon` | notes | (nhóm: notes) | Màn này sẽ có ở bước sau | This screen comes in a later step | この画面は後のステップで追加されます |  |  |
 | `notesOffline` | notes | (nhóm: notes) | Ngoại tuyến | Offline | オフライン |  |  |
 | `notesSynced` | notes | (nhóm: notes) | Đã đồng bộ | Synced | 同期済み |  |  |
 | `notesGridView` | notes | (nhóm: notes) | Dạng lưới | Grid view | グリッド表示 |  |  |
@@ -1028,7 +1025,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `calOfflineView` | cal | (nhóm: cal) | Xem khi ngoại tuyến | View offline | オフライン表示 |  |  |
 | `calDuplicate` | cal | (nhóm: cal) | Nhân bản | Duplicate | 複製 |  |  |
 | `planBack` | plan | (nhóm: plan) | Quay lại | Back | 戻る |  |  |
-| `planSoon` | plan | (nhóm: plan) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `planFree` | plan | (nhóm: plan) | Miễn phí | Free | 無料 |  |  |
 | `planTeam` | plan | (nhóm: plan) | Team | Team | Team |  | en giống vi; ja giống vi |
 | `planG1` | plan | (nhóm: plan) | Chưa bán gói nào. Giới hạn hiển thị chỉ để minh họa. | No plan is on sale. The limits shown are only illustrative. | 販売中のプランはありません。表示している上限は説明用の例です。 |  |  |
@@ -1040,8 +1036,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `planNoUsage` | plan | (nhóm: plan) | Bạn chỉ xem được tên gói của team. Mức đang dùng chỉ Chủ sở hữu và Quản trị viên thấy. Cần biết thêm thì hỏi họ. | You can only see the team's plan name. Usage is visible to the Owner and Admins only. Ask them if you need to know more. | チームのプラン名のみ表示されます。使用量はオーナーと管理者だけが確認できます。詳しくは彼らに尋ねてください。 |  |  |
 | `planOwnerOnly` | plan | (nhóm: plan) | Chỉ Chủ sở hữu mới mua hoặc quản lý gói. Bạn xem được giới hạn và mức dùng. | Only the Owner can buy or manage the plan. You can see the limits and usage. | プランの購入と管理ができるのはオーナーだけです。上限と使用量は確認できます。 |  |  |
 | `planUpgrade` | plan | (nhóm: plan) | Nâng cấp | Upgrade | アップグレード |  |  |
-| `planManage` | plan | (nhóm: plan) | Quản lý đăng ký | Manage subscription | サブスクリプションを管理 |  |  |
-| `planRestore` | plan | (nhóm: plan) | Khôi phục giao dịch mua | Restore purchases | 購入を復元 |  |  |
 | `planErrorTitle` | plan | (nhóm: plan) | Chưa tải được thông tin gói | Couldn't load plan info | プラン情報を読み込めませんでした |  |  |
 | `planErrorText` | plan | (nhóm: plan) | Dữ liệu trong app vẫn an toàn. Thử lại khi có mạng. | Your data in the app is safe. Try again when you're online. | アプリ内のデータは安全です。オンラインのときにもう一度お試しください。 |  |  |
 | `planRetry` | plan | (nhóm: plan) | Thử lại | Try again | 再試行 |  |  |
@@ -1130,7 +1124,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `shareCopied` | share | (nhóm: share) | Đã sao chép | Copied | コピーしました |  |  |
 | `shareCopiedToast` | share | (nhóm: share) | Đã sao chép liên kết | Link copied | リンクをコピーしました |  |  |
 | `shareSend` | share | (nhóm: share) | Gửi… | Send… | 送信… |  |  |
-| `shareSoon` | share | (nhóm: share) | Bảng chia sẻ của hệ điều hành sẽ có ở bước sau | The system share sheet is coming in a later step | OSの共有シートは次のステップで追加されます |  |  |
 | `shareNoLinkYet` | share | (nhóm: share) | Chưa có liên kết — cần mạng để tạo | No link yet — you need a connection to create one | リンクはまだありません — 作成にはネットワーク接続が必要です |  |  |
 | `shareUnavailableText` | share | (nhóm: share) | Chia sẻ bằng liên kết chưa khả dụng ở bản này. | Sharing by link isn't available in this version. | このバージョンではリンクでの共有は利用できません。 |  |  |
 | `shareOfflineNoLink` | share | (nhóm: share) | Ngoại tuyến — cần mạng để tạo liên kết cho ghi chú này. | Offline — you need a connection to create a link for this note. | オフライン — このノートのリンクを作成するにはネットワーク接続が必要です。 |  |  |
@@ -1247,7 +1240,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `settingsYourAccount` | settings | (nhóm: settings) | Tài khoản của bạn | Your account | あなたのアカウント |  |  |
 | `settingsSignOut` | settings | (nhóm: settings) | Đăng xuất | Sign out | サインアウト |  |  |
 | `settingsDeleteAccount` | settings | (nhóm: settings) | Xóa tài khoản | Delete account | アカウントを削除 |  |  |
-| `settingsSoon` | settings | (nhóm: settings) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `settingsNoResultTitle` | settings | (nhóm: settings) | Không thấy cài đặt phù hợp | No matching settings | 一致する設定がありません |  |  |
 | `settingsNoResultText` | settings | (nhóm: settings) | Thử từ khác, ví dụ “ngôn ngữ”, “gói”, “tối”. | Try other words, e.g. “language”, “plan”, “dark”. | 別の言葉をお試しください。例:「言語」「プラン」「ダーク」。 |  |  |
 | `settingsOpenHelp` | settings | (nhóm: settings) | Mở Trợ giúp | Open Help | ヘルプを開く |  |  |
@@ -1918,7 +1910,6 @@ Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `settingsLockTimeoutFiveMinutes` | settings | (nhóm: settings) | Sau 5 phút | After 5 minutes | 5分後 |  |  |
 | `settingsLockTimeoutFifteenMinutes` | settings | (nhóm: settings) | Sau 15 phút | After 15 minutes | 15分後 |  |  |
 | `wsAdminBack` | ws | (nhóm: ws) | Quay lại | Back | 戻る |  |  |
-| `wsAdminSoon` | ws | (nhóm: ws) | Màn này sẽ có ở bước sau | This screen is coming in a later step | この画面は次のステップで追加されます |  |  |
 | `wsAdminNeedNet` | ws | (nhóm: ws) | Cần có mạng để thực hiện thao tác này | You need a connection to do this | この操作にはネットワーク接続が必要です |  |  |
 | `wsAdminUnavailable` | ws | (nhóm: ws) | Tính năng này chưa khả dụng ở bản này | This feature isn't available in this version | この機能はこのバージョンでは利用できません |  |  |
 | `wsAdminCancel` | ws | (nhóm: ws) | Hủy | Cancel | キャンセル |  |  |

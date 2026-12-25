@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 249 thư mục chức năng.
+Tổng: 250 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -140,6 +140,7 @@ Tổng: 249 thư mục chức năng.
 | [month-grid-200-scale](month-grid-200-scale/README.md) | Lưới tháng ở cỡ chữ 200% |  |  |
 | [month-hint-arrows](month-hint-arrows/README.md) | Lịch tháng: mũi tên đổi tháng nhỏ ở dòng gợi ý | WP-19 | `SCR-CAL-MONTH` |
 | [new-screens-a11y-sweep](new-screens-a11y-sweep/README.md) | Quét a11y các màn đổi trong đợt Q118–Q134 | WP-19 |  |
+| [no-soon-toasts](no-soon-toasts/README.md) | Q260: bỏ các nút chỉ báo "sẽ có ở bước sau" |  |  |
 | [note-actions](note-actions/README.md) | Thao tác ghi chú: ghim, thư mục, thẻ, nhân đôi, xóa · Ghim và Gần đây · Ghi chú nhanh | WP-01 | `SCR-NOTE-ACTIONS`, `SCR-NOTE-PINNED`, `SCR-NOTE-QUICK` |
 | [note-attach-image](note-attach-image/README.md) | Tệp đính kèm và ảnh trong ghi chú (lát 1: lưu cục bộ) | WP-02 | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` |
 | [note-export-lock](note-export-lock/README.md) | Xuất ghi chú và khóa từng ghi chú |  |  |
