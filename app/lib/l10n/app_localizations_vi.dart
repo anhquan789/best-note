@@ -5854,7 +5854,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get wsAdminErrRecentLogin =>
-      'Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại';
+      'Vì an toàn, cần xác minh lại đăng nhập trước khi làm việc này';
 
   @override
   String get wsAdminErrLimit => 'Đã đạt giới hạn của gói miễn phí';
@@ -12619,4 +12619,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String inviteLinkShareText(String app) {
     return 'Lời mời vào không gian trong $app';
   }
+
+  @override
+  String get reauthTitle => 'Xác minh lại để tiếp tục';
+
+  @override
+  String get reauthText =>
+      'Thao tác này cần bạn vừa đăng nhập. Xác minh xong, app làm tiếp ngay; bạn không bị đăng xuất.';
+
+  @override
+  String get reauthAppleOtherDevice =>
+      'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó.';
 }

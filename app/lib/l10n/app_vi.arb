@@ -2756,7 +2756,7 @@
   "wsAdminErrInvalidTarget": "Người nhận phải đang là thành viên khác của không gian này",
   "wsAdminErrUndoExpired": "Đã quá hạn hoàn tác",
   "wsAdminErrPendingDeletion": "Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước",
-  "wsAdminErrRecentLogin": "Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại",
+  "wsAdminErrRecentLogin": "Vì an toàn, cần xác minh lại đăng nhập trước khi làm việc này",
   "wsAdminErrLimit": "Đã đạt giới hạn của gói miễn phí",
   "errWorkspacePendingDeletion": "Không gian đang chờ xóa nên chưa đổi thành viên được.",
   "wsAdminCreateTitle": "Tạo không gian chung",
@@ -6265,5 +6265,8 @@
   "inviteLinkCopied": "Đã sao chép liên kết",
   "inviteLinkSend": "Gửi liên kết",
   "inviteLinkShareText": "Lời mời vào không gian trong {app}",
-  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}}
+  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}},
+  "reauthTitle": "Xác minh lại để tiếp tục",
+  "reauthText": "Thao tác này cần bạn vừa đăng nhập. Xác minh xong, app làm tiếp ngay; bạn không bị đăng xuất.",
+  "reauthAppleOtherDevice": "Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó."
 }
