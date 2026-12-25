@@ -63,7 +63,7 @@ class ScopesPage extends ConsumerWidget {
     };
     final changed = [
       for (final d in settingDefs)
-        if (isChanged(d)) d,
+        if (isChanged(d) && !retiredSettingDefs.contains(d)) d,
     ];
     final deviceChanged = values
         .changed(workspaceId: wsId)
@@ -121,7 +121,7 @@ class ScopesPage extends ConsumerWidget {
               ],
             ),
           ),
-          for (final d in settingDefs.where((d) => d.scope == s)) row(d),
+          for (final d in settingDefs.where((d) => d.scope == s && !retiredSettingDefs.contains(d))) row(d),
         ],
       ),
     );
