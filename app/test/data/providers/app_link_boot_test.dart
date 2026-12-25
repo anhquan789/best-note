@@ -107,6 +107,33 @@ void main() {
     await settle();
     expect(loc(), '/notes');
   });
+
+  test('cổng thật: chuyển tiếp liên kết, nuốt lỗi của luồng, hủy nghe khi đóng; initialLink lỗi thì null', () async {
+    final src = StreamController<Uri>(sync: true);
+    final gw = AppLinksGateway(source: () => src.stream, initial: () async => Uri.parse('x://y'));
+    expect(await gw.initialLink(), Uri.parse('x://y'));
+    final got = <Uri>[];
+    final sub = gw.links.listen(got.add);
+    src.add(Uri.parse('a://b'));
+    src.addError(StateError('plugin'));
+    src.add(Uri.parse('c://d'));
+    await Future<void>.delayed(Duration.zero);
+    expect(got, [Uri.parse('a://b'), Uri.parse('c://d')]);
+    await sub.cancel();
+    expect(src.hasListener, isFalse);
+    expect(await AppLinksGateway(initial: () => Future.error(StateError('x'))).initialLink(), isNull);
+    final bad = AppLinksGateway(source: () => throw StateError('no plugin'));
+    await bad.links.listen((_) {}).cancel();
+  });
+
+  test('cổng rỗng (máy tính/web/test): không có liên kết; cổng thật không có plugin: initialLink là null, không ném', () async {
+    const none = NoAppLinkGateway();
+    expect(await none.initialLink(), isNull);
+    expect(await none.links.isEmpty, isTrue);
+    TestWidgetsFlutterBinding.ensureInitialized();
+    expect(await AppLinksGateway().initialLink(), isNull);
+    expect(ProviderContainer().read(appLinkGatewayProvider), isA<NoAppLinkGateway>(), reason: 'flutter test chạy trên máy dev, không phải Android/iOS');
+  });
 }
 
 class _ThrowingGateway extends _Gateway {
