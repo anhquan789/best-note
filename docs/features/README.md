@@ -215,6 +215,7 @@ Tổng: 242 thư mục chức năng.
 | [sync-gateway-contract](sync-gateway-contract/README.md) | Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân |  |  |
 | [sync-merge-no-loss](sync-merge-no-loss/README.md) | Q60: gộp ba bên không mất chữ (kiểm an toàn cho tự gộp) |  |  |
 | [sync-notes](sync-notes/README.md) | Đẩy ghi chú lên Firestore (cổng + Rules CAS) |  |  |
+| [sync-pause-expiry-label](sync-pause-expiry-label/README.md) | Hết giờ tạm dừng đồng bộ thì màn đang mở tự đổi (Q251) |  |  |
 | [sync-pull](sync-pull/README.md) | Kéo dữ liệu về theo con trỏ (pull) |  |  |
 | [sync-pull-all-entities](sync-pull-all-entities/README.md) | Kéo về cho thẻ, mẫu, sự kiện, việc và liên kết sự kiện–ghi chú |  |  |
 | [sync-reject-reasons](sync-reject-reasons/README.md) | Lý do từ chối đồng bộ bằng câu dễ hiểu |  |  |
