@@ -8,6 +8,7 @@ import '../../data/repositories/auth_repository.dart';
 import '../../core/theme/tokens.dart';
 import 'widgets/auth_widgets.dart';
 import 'widgets/email_auth_form.dart';
+import 'widgets/provider_sign_in_section.dart';
 
 /// SCR-AUTH-LOGIN — Google/Apple qua [AuthController] (bản giả ở dev; Firebase Auth thật ở M1). Hủy không báo lỗi; lỗi mạng và lỗi lạ có thông báo.
 class LoginPage extends ConsumerWidget {
@@ -57,6 +58,7 @@ class LoginPage extends ConsumerWidget {
                 KeyedSubtree(key: const Key('login-local-note'), child: Text(context.l10n.authLoginLocalNote, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4))),
               ] else if (ref.watch(emailAuthProvider) != null) ...[
                 EmailAuthForm(onDone: () => context.go('/consent')),
+                ProviderSignInSection(onDone: () => context.go('/consent')),
               ] else ...[
                 ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
                 const SizedBox(height: AppTokens.s3),
