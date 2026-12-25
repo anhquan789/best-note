@@ -135,11 +135,14 @@ class OutboxDao {
   Future<int> removeEntities(Set<String> entities) => (_db.delete(_t)..where((r) => _ws(r) & r.entity.isIn(entities))).go();
 
   /// Số thao tác bị từ chối ở các không gian KHÁC không gian của DB này (không gian chung đồng bộ nền, cùng tệp).
-  Future<int> countRejectedElsewhere() async {
+  Future<int> countRejectedElsewhere() => countElsewhere(OutboxStatus.rejected);
+
+  /// Số thao tác ở trạng thái [status] của các không gian KHÁC không gian của DB này.
+  Future<int> countElsewhere(OutboxStatus status) async {
     final n = _t.opId.count();
     final q = _db.selectOnly(_t)
       ..addColumns([n])
-      ..where(_t.workspaceId.equals(_db.workspaceId).not() & _t.status.equals(OutboxStatus.rejected.index));
+      ..where(_t.workspaceId.equals(_db.workspaceId).not() & _t.status.equals(status.index));
     return (await q.getSingle()).read(n) ?? 0;
   }
 

@@ -314,6 +314,12 @@ final sharedRejectedCountProvider = FutureProvider<int>((ref) async {
   return ref.watch(baseDatabaseProvider).outbox.countRejectedElsewhere();
 });
 
+/// Số xung đột ở các không gian khác không gian cá nhân (bộ điều phối chỉ đếm của cá nhân).
+final sharedConflictCountProvider = FutureProvider<int>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(baseDatabaseProvider).outbox.countElsewhere(OutboxStatus.conflict);
+});
+
 /// Các hành động của màn "Thay đổi bị từ chối"; thay được trong test. Sau mỗi hành động số đếm đồng bộ được làm mới.
 class RejectedActions {
   const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy});
