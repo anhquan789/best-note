@@ -22411,6 +22411,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được'**
   String get reminderWorkspaceGone;
+
+  /// No description provided for @reminderWorkspaceUnreachable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.'**
+  String get reminderWorkspaceUnreachable;
 }
 
 class _AppLocalizationsDelegate

@@ -5,20 +5,41 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/router/app_router.dart';
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../reminders/local_notifications.dart';
+import '../repositories/workspace_admin_repository.dart' show WorkspaceAdminError, WorkspaceAdminException;
 import 'database_providers.dart';
 import 'reminder_providers.dart';
 import 'workspace_admin_providers.dart';
 import 'workspace_guard_providers.dart';
 
-/// Thông báo "lời nhắc này thuộc không gian bạn không còn ở" chờ hiện một lần (xem `WorkspaceNoticeHost`).
-class ReminderGoneNoticeNotifier extends Notifier<bool> {
+/// Vì sao chạm nhắc không mở được: không còn ở không gian đó, hoặc chưa đọc được danh sách không gian (mất mạng; dữ liệu vẫn ở trên máy).
+enum ReminderTapNotice { gone, unreachable }
+
+/// Câu báo chờ hiện một lần (xem `WorkspaceNoticeHost`).
+class ReminderTapNoticeNotifier extends Notifier<ReminderTapNotice?> {
   @override
-  bool build() => false;
-  void raise() => state = true;
-  void clear() => state = false;
+  ReminderTapNotice? build() => null;
+  void raise(ReminderTapNotice n) => state = n;
+  void clear() => state = null;
 }
 
-final reminderGoneNoticeProvider = NotifierProvider<ReminderGoneNoticeNotifier, bool>(ReminderGoneNoticeNotifier.new);
+final reminderTapNoticeProvider = NotifierProvider<ReminderTapNoticeNotifier, ReminderTapNotice?>(ReminderTapNoticeNotifier.new);
+
+/// Chuyển sang [target]; null = đã chuyển. Vắng khỏi danh sách mà máy còn dữ liệu của nó thì CHƯA kết luận mất quyền
+/// (danh sách thiếu khi mất mạng; mất quyền thật thì hub đã xóa dữ liệu): tải lại danh sách một lần rồi mới báo chưa mở được.
+Future<ReminderTapNotice?> _switchForReminder(Ref ref, String target) async {
+  if (ref.read(lostWorkspaceIdsProvider).contains(target)) return ReminderTapNotice.gone;
+  for (var retried = false;; retried = true) {
+    try {
+      await ref.read(workspacesProvider.notifier).switchTo(target);
+      return null;
+    } on WorkspaceAdminException catch (e) {
+      if (e.error == WorkspaceAdminError.removed) return ReminderTapNotice.gone;
+    } catch (_) {}
+    if (target != localWorkspaceId && !(await ref.read(baseDatabaseProvider).knownWorkspaceIds()).contains(target)) return ReminderTapNotice.gone;
+    if (retried) return ReminderTapNotice.unreachable;
+    ref.invalidate(workspacesProvider);
+  }
+}
 
 /// Xử lý một lần chạm thông báo nhắc: payload lạ bị bỏ; nhắc của không gian khác không gian đang mở thì chuyển sang đúng không gian
 /// (qua `switchTo`: đổi cả vai) rồi mới mở; không gian đã bị gỡ/mất quyền/không còn thì KHÔNG mở sai nơi, báo rõ. Thông báo đặt từ bản cũ (không có mã
@@ -34,16 +55,9 @@ final reminderTapHandlerProvider = Provider<Future<void> Function(String? payloa
         final activePersonal = active == localWorkspaceId || active == base.workspaceId;
         final same = target == localWorkspaceId ? activePersonal : active == target;
         if (!same) {
-          var ok = !ref.read(lostWorkspaceIdsProvider).contains(wid);
-          if (ok) {
-            try {
-              await ref.read(workspacesProvider.notifier).switchTo(target);
-            } catch (_) {
-              ok = false;
-            }
-          }
-          if (!ok) {
-            ref.read(reminderGoneNoticeProvider.notifier).raise();
+          final notice = await _switchForReminder(ref, target);
+          if (notice != null) {
+            ref.read(reminderTapNoticeProvider.notifier).raise(notice);
             return;
           }
         }

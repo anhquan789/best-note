@@ -12532,4 +12532,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get reminderWorkspaceGone =>
       'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.';
 }

@@ -3812,5 +3812,6 @@
     }
   },
   "wsLostNoticeUnknown": "開いていたスペースから外れたため、個人用スペースに切り替えました",
-  "reminderWorkspaceGone": "このリマインダーは参加していないスペースのため開けません"
+  "reminderWorkspaceGone": "このリマインダーは参加していないスペースのため開けません",
+  "reminderWorkspaceUnreachable": "このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。"
 }

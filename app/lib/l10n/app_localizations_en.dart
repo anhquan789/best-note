@@ -13031,4 +13031,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderWorkspaceGone =>
       'This reminder belongs to a workspace you are no longer in, so it can’t be opened';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'Couldn’t open this reminder’s workspace. Check your connection and try again.';
 }

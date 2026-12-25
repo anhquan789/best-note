@@ -12033,4 +12033,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reminderWorkspaceGone => 'このリマインダーは参加していないスペースのため開けません';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。';
 }
