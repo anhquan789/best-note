@@ -14,6 +14,8 @@ import '../../data/providers/folders_providers.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/providers/templates_providers.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-NEW — chọn nơi lưu và cách bắt đầu: ghi chú trống, checklist, ghi chú nhanh hoặc từ mẫu.
 /// Trạng thái: default, không có quyền (chỉ xem), ngoại tuyến (lưu trên máy), mẫu đang tải / lỗi / rỗng.
@@ -148,7 +150,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 AppIcon.sm('cloud_off', color: t.warn),
                 const SizedBox(width: AppTokens.s2),
-                Expanded(child: Text(context.l10n.newNoteOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
+                Expanded(child: Text(offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.newNoteOffline), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
               ]),
             ),
           Expanded(child: SingleChildScrollView(child: body)),

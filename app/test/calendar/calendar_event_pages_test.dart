@@ -12,6 +12,7 @@ import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/features/calendar/calendar_event_edit_page.dart';
 import 'package:best_note/features/calendar/calendar_event_page.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -89,6 +90,7 @@ Future<Harness> open(
       calendarRepositoryProvider.overrideWithValue(repo ?? FakeCalendarRepository()),
       clockProvider.overrideWithValue(() => now ?? _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       currentRoleProvider.overrideWith(() => _Role(role)),
       if (remindersAvailable) reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(permission)) else ...[allowFakeRemindersProvider.overrideWithValue(false), reminderSchedulerProvider.overrideWithValue(null), reminderPermissionServiceProvider.overrideWithValue(null)],
     ],

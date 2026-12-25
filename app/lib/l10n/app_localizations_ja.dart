@@ -12099,4 +12099,20 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get authDelOwnerLoadFail =>
       'オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。';
+
+  @override
+  String get offlineLocalOnly => 'オフライン — 変更はこの端末に保存されます';
+
+  @override
+  String get savedLocalOnly => 'この端末に保存しました。';
+
+  @override
+  String get settingsMoreOfflineLeadLocal =>
+      '電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。';
+
+  @override
+  String get connectivityResultNowLocal => 'すぐにできます。変更はこの端末に保存されます。';
+
+  @override
+  String get settingsSyncRuleNoneLocal => 'この端末に保持します。';
 }

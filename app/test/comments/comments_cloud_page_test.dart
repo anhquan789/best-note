@@ -57,7 +57,7 @@ Future<void> pump(WidgetTester tester, {required CloudCommentsRepository? repo, 
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [commentsRepositoryProvider.overrideWithValue(repo), noteDocumentsRepositoryProvider.overrideWithValue(_Docs()), currentRoleProvider.overrideWith(_Owner.new)],
+    overrides: [commentsRepositoryProvider.overrideWithValue(repo), noteDocumentsRepositoryProvider.overrideWithValue(_Docs()), currentRoleProvider.overrideWith(_Owner.new), clockProvider.overrideWithValue(() => _now)],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(dark ? Brightness.dark : Brightness.light),
@@ -71,6 +71,9 @@ Future<void> pump(WidgetTester tester, {required CloudCommentsRepository? repo, 
   await tester.pump(const Duration(seconds: 1)); // danh sách thành viên giả trả lời sau 300 ms
   await tester.pumpAndSettle();
 }
+
+/// Đồng hồ cố định: ảnh ghi giờ khi bình luận viết trong ngày, sang ngày sau thì thành "Hôm qua".
+final _now = DateTime.utc(2026, 12, 25, 5);
 
 CloudCommentsRepository cloud(DocStore store, String uid) {
   final db = AppDatabase(NativeDatabase.memory(), workspaceId: 'w1');

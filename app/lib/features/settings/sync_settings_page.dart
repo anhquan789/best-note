@@ -10,6 +10,7 @@ import '../../data/providers/sync_providers.dart';
 import '../../data/providers/sync_settings_providers.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sync_text.dart';
 
 /// SCR-SET-SYNC — khi nào app gửi/nhận: "Chỉ Wi-Fi", "Tiết kiệm dữ liệu", tạm dừng 1 giờ, quy tắc đang áp dụng theo từng loại mạng.
 /// Dù chọn gì, thay đổi luôn được giữ trên máy tới khi gửi được. TODO: nhật ký cài đặt, đặt lại nhóm, mô phỏng mạng của prototype.
@@ -120,7 +121,7 @@ class SyncSettingsPage extends ConsumerWidget {
         card([
           ruleRow('cloud_sync', context.l10n.settingsSyncNetWifi, null, context.l10n.settingsSyncRuleWifi),
           ruleRow('cloud', context.l10n.settingsSyncNetCellular, 'sync-rule-cellular', cellular),
-          ruleRow('cloud_off', context.l10n.settingsSyncNetNone, null, context.l10n.settingsSyncRuleNone),
+          ruleRow('cloud_off', context.l10n.settingsSyncNetNone, null, offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsSyncRuleNone, otherwise: context.l10n.settingsSyncRuleNoneLocal)),
         ]),
         head(context.l10n.settingsSyncRelated),
         card([

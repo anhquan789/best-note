@@ -10,13 +10,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
 import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 
 final vi = lookupAppLocalizations(const Locale('vi'));
 
 Future<ProviderContainer> pump(WidgetTester tester, {required WorkspaceRole role, required bool offline}) async {
   await tester.binding.setSurfaceSize(const Size(402, 1800));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  final c = ProviderContainer(overrides: [connectivityServiceProvider.overrideWithValue(FakeConnectivityService(online: !offline))]);
+  final c = ProviderContainer(overrides: [connectivityServiceProvider.overrideWithValue(FakeConnectivityService(online: !offline)), syncBlockProvider.overrideWithValue(SyncBlock.none)]);
   addTearDown(c.dispose);
   c.read(currentRoleProvider.notifier).set(role);
   c.read(offlineProvider);

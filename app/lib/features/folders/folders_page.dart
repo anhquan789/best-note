@@ -15,6 +15,8 @@ import '../../data/providers/notes_providers.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../l10n/l10n.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (vẫn sửa được, đồng bộ sau), chỉ xem.
@@ -47,7 +49,7 @@ class FoldersPage extends ConsumerWidget {
     final list = folders.asData?.value ?? const <Folder>[];
     // Đếm từ ghi chú thật (không gồm thùng rác); chưa tải xong hoặc lỗi thì không biết nên không ghi số (#624).
     final notesState = ref.watch(notesProvider);
-    final notes = notesState.hasError || notesState.isLoading && !notesState.hasValue ? null : notesState.asData?.value.notes;
+    final notes = notesState.hasError ? null : notesState.value?.notes; // đang đọc lại thì giữ số cũ
     final notifier = ref.read(foldersProvider.notifier);
 
     final paletteSize = t.eventColors;
@@ -166,7 +168,7 @@ class FoldersPage extends ConsumerWidget {
               if (canEdit && folders.hasValue) _IconBtn(icon: 'plus', label: context.l10n.foldersCreateLabel, onTap: () => openForm()),
             ]),
           ),
-          if (offline) _Banner(icon: 'cloud_off', text: context.l10n.foldersOffline, warn: true),
+          if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.foldersOffline), warn: true),
           Expanded(
             child: SingleChildScrollView(
               padding: const EdgeInsets.only(bottom: AppTokens.s8),

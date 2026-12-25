@@ -13101,4 +13101,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authDelOwnerLoadFail =>
       'Couldn’t check which workspaces you own. You need a connection to continue.';
+
+  @override
+  String get offlineLocalOnly => 'Offline — changes are saved on this device';
+
+  @override
+  String get savedLocalOnly => 'Saved on this device.';
+
+  @override
+  String get settingsMoreOfflineLeadLocal =>
+      'Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops.';
+
+  @override
+  String get connectivityResultNowLocal =>
+      'Works right away. The change is saved on this device.';
+
+  @override
+  String get settingsSyncRuleNoneLocal => 'Keep on this device.';
 }

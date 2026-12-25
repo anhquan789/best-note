@@ -46,7 +46,8 @@ Future<void> pump(
     overrides: [
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
-      if (block != null) syncBlockProvider.overrideWithValue(block),
+      // Ngoại tuyến: xét trường hợp đồng bộ đang chạy (chưa chạy được thì viên ghi "Chỉ trên máy này").
+      if (block != null || offline) syncBlockProvider.overrideWithValue(block ?? SyncBlock.none),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,

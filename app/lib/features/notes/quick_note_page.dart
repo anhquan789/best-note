@@ -15,6 +15,8 @@ import '../../data/providers/analytics_providers.dart';
 import '../../data/providers/editor_providers.dart';
 import 'quick_note_logic.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/sync_text.dart';
+import '../../data/providers/sync_providers.dart';
 
 const _draftKey = 'quick.draft';
 
@@ -214,9 +216,9 @@ class _Bar extends StatelessWidget {
   }
 }
 
-class _OfflineBanner extends StatelessWidget {
+class _OfflineBanner extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     return Container(
       margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
@@ -225,7 +227,7 @@ class _OfflineBanner extends StatelessWidget {
       child: Row(children: [
         AppIcon.sm('cloud_off', color: t.warn),
         const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(context.l10n.quickOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
+        Expanded(child: Text(offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.quickOffline), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
       ]),
     );
   }
@@ -358,14 +360,14 @@ class _Chip extends StatelessWidget {
   }
 }
 
-class _Done extends StatelessWidget {
+class _Done extends ConsumerWidget {
   const _Done({required this.first, required this.offline, required this.onAgain, required this.onOpen, required this.onFinish});
   final String first;
   final bool offline;
   final VoidCallback onAgain, onOpen, onFinish;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     return Center(
       child: SingleChildScrollView(
@@ -377,7 +379,7 @@ class _Done extends StatelessWidget {
           const SizedBox(height: AppTokens.s2),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 320),
-            child: Text('${context.l10n.quickSavedIn(first)}${offline ? ' ${context.l10n.quickSyncLater}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            child: Text('${context.l10n.quickSavedIn(first)}${offline ? ' ${offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.quickSyncLater, saved: true)}' : ''}', textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           ),
           const SizedBox(height: AppTokens.s4),
           ConstrainedBox(
