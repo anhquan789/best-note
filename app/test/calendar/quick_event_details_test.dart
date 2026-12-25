@@ -30,20 +30,23 @@ final _today = DateTime(2026, 10, 26, 10, 40);
 Future<(ProviderContainer, GoRouter)> _open(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  final c = ProviderContainer(overrides: [
-    calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
-    clockProvider.overrideWithValue(() => _today),
-    currentRoleProvider.overrideWith(() => _Role(role)),
-  ]);
-  addTearDown(c.dispose);
-  c.listen(calendarProvider, (_, _) {});
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (context, _) => Scaffold(body: Center(child: TextButton(onPressed: () => showQuickEvent(context, day: DateTime(2026, 10, 26)), child: const Text('Mở'))))),
     GoRoute(path: '/calendar/new', builder: (_, s) => CalendarEventEditPage.create(draft: s.extra! as CalendarEvent)),
     GoRoute(path: '/calendar/event/:id', builder: (_, s) => CalendarEventPage(eventId: s.pathParameters['id']!, occurrenceStart: s.uri.queryParameters['at'] == null ? null : DateTime.fromMillisecondsSinceEpoch(int.parse(s.uri.queryParameters['at']!), isUtc: true))),
   ]);
   addTearDown(router.dispose);
-  await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router)));
+  await tester.pumpWidget(ProviderScope(
+    overrides: [
+      calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
+      clockProvider.overrideWithValue(() => _today),
+      currentRoleProvider.overrideWith(() => _Role(role)),
+    ],
+    child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router),
+  ));
+  final c = ProviderScope.containerOf(tester.element(find.byType(MaterialApp)));
+  c.listen(calendarProvider, (_, _) {});
+  await tester.pump(const Duration(seconds: 1)); // lịch giả tải có độ trễ
   await tester.pumpAndSettle();
   return (c, router);
 }
@@ -134,8 +137,12 @@ void main() {
   testWidgets('nhân bản: sự kiện mới cùng nội dung, không kéo ghi chú liên kết; sự kiện lặp chỉ lấy lần đang xem', (tester) async {
     final (c, router) = await _open(tester);
     final source = CalendarEvent.timed(id: 'goc', title: 'Giao ban', startUtc: DateTime.utc(2026, 10, 26, 2), endUtc: DateTime.utc(2026, 10, 26, 3), tz: 'Asia/Ho_Chi_Minh', rrule: 'FREQ=WEEKLY;BYDAY=MO', location: 'Phòng 1', colorIndex: 3, noteId: 'n1', reminders: const [10]);
-    await c.read(calendarRepositoryProvider).createEvent(source);
+    // Kho giả có độ trễ: phải cho đồng hồ test chạy thì lời hứa mới xong.
+    final created = c.read(calendarRepositoryProvider).createEvent(source);
+    await tester.pump(const Duration(seconds: 1));
+    await created;
     c.invalidate(calendarProvider);
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     final second = DateTime.utc(2026, 11, 2, 2);
     router.push('/calendar/event/goc?at=${second.millisecondsSinceEpoch}');
