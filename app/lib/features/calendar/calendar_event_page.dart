@@ -313,7 +313,7 @@ class _Body extends ConsumerWidget {
           child: ClipRRect(borderRadius: BorderRadius.circular(AppTokens.rLg - AppTokens.stroke), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: rows)),
         );
 
-    final dateText = multiDay ? '${labels.fullDate(first)} – ${labels.fullDate(last)}' : '${labels.dayLabel(first)} · ${labels.fullDate(first)}';
+    final dateText = multiDay ? '${labels.fullDate(first)} – ${labels.fullDate(last)}' : labels.dayFullLabel(first);
     String? range, duration;
     if (!event.allDay) {
       final s = event.startIn(tz), e = event.endIn(tz);

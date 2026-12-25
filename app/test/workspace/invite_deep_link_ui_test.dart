@@ -44,7 +44,7 @@ void main() {
   late ProviderContainer c;
   var synced = 0;
 
-  Future<void> boot(WidgetTester tester, String location, {bool dark = false, bool signedIn = true}) async {
+  Future<void> boot(WidgetTester tester, String location, {bool dark = false, bool signedIn = true, String lang = 'vi', double scale = 1}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     SharedPreferences.setMockInitialValues({'pref.localWs.name': 'Nhà'});
@@ -89,7 +89,8 @@ void main() {
         debugShowCheckedModeBanner: false,
         routerConfig: router,
         theme: buildTheme(dark ? Brightness.dark : Brightness.light),
-        locale: const Locale('vi'),
+        locale: Locale(lang),
+        builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)), child: child!),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
       ),
@@ -130,4 +131,29 @@ void main() {
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/invite_link_$mode.png'));
     });
   }
+
+  for (final (lang, scale) in [('vi', 1.0), ('en', 1.0), ('ja', 1.0), ('vi', 2.0), ('en', 2.0), ('ja', 2.0)]) {
+    testWidgets('hai nút liên kết cao bằng nhau, chữ một dòng ($lang, chữ ${scale}x)', (tester) async {
+      await boot(tester, '/invite', lang: lang, scale: scale);
+      fn.replies['createInvite'] = {'inviteId': 'i1', 'token': token, 'expiresAt': 0};
+      final list = find.byType(Scrollable).first;
+      // Chữ 200%: danh sách dựng lười nên phải cuộn tới.
+      await tester.scrollUntilVisible(find.byKey(const Key('invite-create')), 200, scrollable: list);
+      await tester.tap(find.byKey(const Key('invite-create')));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.byKey(const Key('invite-send-link')), 200, scrollable: list);
+      await tester.pumpAndSettle();
+      final copy = tester.getSize(find.byKey(const Key('invite-copy-link')));
+      final send = tester.getSize(find.byKey(const Key('invite-send-link')));
+      expect(copy.height, send.height);
+      if (scale == 1) {
+        for (final key in ['invite-copy-link', 'invite-send-link']) {
+          final text = find.descendant(of: find.byKey(Key(key)), matching: find.byType(Text));
+          expect(tester.getSize(text).height, lessThan(30), reason: '$key xuống dòng');
+        }
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
 }

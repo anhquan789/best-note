@@ -177,7 +177,7 @@ void main() {
     testWidgets('hiện tiêu đề, ngày, giờ, thời lượng, múi giờ người xem và đếm ngược', (tester) async {
       await open(tester, 'e2');
       expect(find.text('Khách hàng Nhật: demo'), findsOneWidget);
-      expect(find.text('Thứ Hai, 26/10 · 26/10/2026'), findsOneWidget);
+      expect(find.text('Thứ Hai, 26/10/2026'), findsOneWidget);
       expect(find.textContaining('14:00 – 15:00'), findsOneWidget);
       expect(find.textContaining('1 giờ'), findsWidgets);
       expect(find.textContaining('Giờ theo múi giờ của bạn · Asia/Ho_Chi_Minh'), findsOneWidget);

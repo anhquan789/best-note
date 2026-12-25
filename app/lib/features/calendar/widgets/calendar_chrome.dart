@@ -20,10 +20,12 @@ class CalendarHeader extends ConsumerWidget {
     final palette = t.eventColors;
     final ws = ref.watch(currentWorkspaceProvider);
     final wsName = ws?.name ?? context.l10n.wsDefaultName;
+    // Máy hẹp: nhãn "Chỉ xem" nằm dưới tên trong viên không gian (không tốn thêm chiều cao) để tên còn đọc được.
+    final narrow = MediaQuery.sizeOf(context).width < AppTokens.d360;
     Widget icon(String name, String label, VoidCallback tap) => Semantics(
           button: true,
           label: label,
-          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(name, color: t.ink)))),
+          child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: tap, child: SizedBox(width: narrow ? AppTokens.touchMin : AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(name, color: t.ink)))),
         );
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
@@ -39,14 +41,19 @@ class CalendarHeader extends ConsumerWidget {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: palette[(ws?.colorIndex ?? 0) % palette.length], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text(ws?.initial ?? initialOf(wsName), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1))),
                 const SizedBox(width: AppTokens.s2),
-                Flexible(child: Text(wsName, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                Flexible(
+                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(wsName, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.2)),
+                    if (!canEdit && narrow) Text(context.l10n.calViewOnlyBadge, key: const Key('cal-view-only'), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),
+                  ]),
+                ),
                 const SizedBox(width: AppTokens.s2),
                 AppIcon.sm('chevron_d', color: t.ink),
               ]),
             ),
           ),
         ),
-        if (!canEdit)
+        if (!canEdit && !narrow)
           Container(
             margin: const EdgeInsets.only(left: AppTokens.s2),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
