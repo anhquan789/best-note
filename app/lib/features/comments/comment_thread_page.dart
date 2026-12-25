@@ -92,6 +92,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final threads = ref.watch(commentThreadsProvider(widget.noteId));
+    ref.watch(commentsLiveProvider(widget.noteId)); // lời của người khác tự hiện khi màn đang mở
     final doc = ref.watch(noteDocumentProvider(widget.noteId));
     final role = ref.watch(currentRoleProvider);
     final offline = ref.watch(offlineProvider);
