@@ -3,14 +3,14 @@ import 'dart:async';
 import '../repositories/auth_repository.dart';
 
 /// Bản giả cho dev và test: đăng nhập tức thì (hoặc chờ [gate]), có thể buộc lần gọi kế tiếp lỗi, và mô phỏng phiên hết hạn.
-class FakeAuthRepository implements AuthRepository {
+class FakeAuthRepository implements AuthRepository, LastUserAware {
   FakeAuthRepository({AuthUser? initial, this.gate})
       : _user = initial,
         _lastKind = initial?.provider;
 
   /// Nếu có, signIn/reauthenticate chờ tới khi gate hoàn tất (mô phỏng chờ cửa sổ đăng nhập).
   final Completer<void>? gate;
-  AuthUser? _user;
+  AuthUser? _user, _lastUser;
   AuthProviderKind? _lastKind;
   Object? _next;
   int _signInCalls = 0;
@@ -28,12 +28,16 @@ class FakeAuthRepository implements AuthRepository {
   /// Phiên hết hạn/bị đăng xuất từ xa: mất người dùng hiện tại và phát null.
   void expireSession() {
     if (_user == null) return;
+    _lastUser = _user;
     _user = null;
     _changes.add(null);
   }
 
   @override
   AuthUser? get currentUser => _user;
+
+  @override
+  AuthUser? get lastUser => _user ?? _lastUser;
 
   @override
   Stream<AuthUser?> get authStateChanges => _changes.stream;
@@ -67,6 +71,7 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async {
+    _lastUser = null;
     if (_user == null) return;
     _user = null;
     _changes.add(null);

@@ -1,5 +1,7 @@
 # Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148)
 
+> ⚠ **Ảnh lỗi thời** — màn đăng nhập hiện tại có Google/Apple thật trong một khối duy nhất: xem `docs/features/auth-providers/screenshots/login-providers-ready-*.png` và `docs/features/login-cleanup/`. Ảnh dưới đây chỉ giữ để tham khảo lịch sử.
+
 > Nhánh: `feat/auth-firebase-email` · Ngày: 2026-12-15 · PR: LOGIC-FIRST **L2**, Q148 (R1 của `docs/REALITY-CHECK.md`) · Gói: R1
 
 ## Thay đổi

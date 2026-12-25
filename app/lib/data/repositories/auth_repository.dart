@@ -35,6 +35,12 @@ abstract class AuthRepository {
   Future<void> signOut();
 }
 
+/// Repository nhớ người dùng cuối cùng ngay cả khi phiên vừa mất từ xa (hết hạn): màn "phiên hết hạn" cần biết tiếp tục với tài khoản nào.
+/// Đăng xuất hoặc xóa tài khoản chủ động thì quên. Chỉ trong bộ nhớ.
+abstract class LastUserAware {
+  AuthUser? get lastUser;
+}
+
 /// Đăng nhập bằng email và mật khẩu (bản Firebase). Mật khẩu chỉ đi qua tham số, không được lưu hay ghi log.
 abstract class EmailPasswordAuth {
   Future<AuthUser> signUpWithEmail(String email, String password);

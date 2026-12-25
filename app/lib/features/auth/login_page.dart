@@ -60,11 +60,7 @@ class LoginPage extends ConsumerWidget {
                 EmailAuthForm(onDone: () => context.go('/consent')),
                 ProviderSignInSection(onDone: () => context.go('/consent')),
               ] else ...[
-                ProviderButton(google: true, onTap: () => signIn(AuthProviderKind.google)),
-                const SizedBox(height: AppTokens.s3),
-                ProviderButton(google: false, onTap: () => signIn(AuthProviderKind.apple)),
-                const SizedBox(height: AppTokens.s3),
-                Text(context.l10n.authLoginNoPassword, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs)),
+                ProviderSignInSection(withDivider: false, onDone: () => context.go('/consent')),
               ],
               const SizedBox(height: AppTokens.d28),
               Wrap(

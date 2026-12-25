@@ -15039,12 +15039,6 @@ abstract class AppLocalizations {
   /// **'Đăng nhập để cả team cùng xem lịch và ghi chú.'**
   String get authLoginLead;
 
-  /// No description provided for @authLoginNoPassword.
-  ///
-  /// In vi, this message translates to:
-  /// **'Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép.'**
-  String get authLoginNoPassword;
-
   /// No description provided for @authLoginLocalButton.
   ///
   /// In vi, this message translates to:
@@ -15198,7 +15192,7 @@ abstract class AppLocalizations {
   /// No description provided for @authExpiredKept.
   ///
   /// In vi, this message translates to:
-  /// **'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.'**
+  /// **'Dữ liệu trên máy vẫn còn. Thay đổi chưa đồng bộ (nếu có) sẽ được gửi sau khi bạn đăng nhập lại.'**
   String get authExpiredKept;
 
   /// No description provided for @authExpiredSigningIn.
@@ -15222,7 +15216,7 @@ abstract class AppLocalizations {
   /// No description provided for @authExpiredFooter.
   ///
   /// In vi, this message translates to:
-  /// **'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.'**
+  /// **'Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.'**
   String get authExpiredFooter;
 
   /// No description provided for @authWelcomeTitle.

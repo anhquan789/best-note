@@ -6,7 +6,7 @@ import 'firebase_auth_gateway.dart';
 
 /// Đăng nhập thật bằng Firebase Auth (Email/Password). Phiên do SDK lưu và khôi phục khi mở lại app.
 /// Quyền riêng tư: không lưu mật khẩu, không ghi email vào nhật ký hay đo lường, và mọi lỗi ra ngoài chỉ mang mã ([AuthException.message] luôn rỗng).
-class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, AccountAuth, ProfileNamePublisher, ProviderLinking {
+class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, AccountAuth, ProfileNamePublisher, ProviderLinking, LastUserAware {
   FirebaseAuthRepository(this.gateway, {this.providers = const {}, DateTime Function()? now, this.rememberProfileName}) : _now = now ?? DateTime.now {
     _user = _map(gateway.currentUser);
     _sub = gateway.userChanges.listen((u) {
@@ -15,6 +15,7 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
         _user = next ?? _user;
         return;
       }
+      if (next == null && _user != null) _lastUser = _user; // mất phiên từ xa: nhớ để màn hết hạn biết tài khoản
       _user = next;
       _changes.add(next);
     });
@@ -38,7 +39,7 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     _pending = null;
     _pendingAt = null;
   }
-  AuthUser? _user;
+  AuthUser? _user, _lastUser;
   AuthProviderKind? _lastKind; // cách đăng nhập gần nhất trong phiên app này (cho màn hết hạn)
   String? _revokeCode; // authorizationCode Apple vừa xin; chỉ trong bộ nhớ
   bool _revoked = false;
@@ -52,6 +53,9 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
 
   @override
   AuthUser? get currentUser => _user;
+
+  @override
+  AuthUser? get lastUser => _user ?? _lastUser;
 
   @override
   Stream<AuthUser?> get authStateChanges => _changes.stream;
@@ -184,10 +188,10 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     }
   }
 
-  /// Đăng nhập lại bằng Google/Apple nếu đó là cách đã dùng trong phiên app này; mật khẩu hoặc chưa biết: để màn đăng nhập hỏi lại.
+  /// Đăng nhập lại bằng Google/Apple nếu đó là cách đã dùng (trong phiên app này, hoặc của tài khoản vừa hết phiên khi app đã mở lại); mật khẩu hoặc chưa biết: để màn đăng nhập hỏi lại.
   @override
   Future<AuthUser> reauthenticate() {
-    final k = _lastKind;
+    final k = _lastKind ?? lastUser?.provider;
     if (k == AuthProviderKind.google || k == AuthProviderKind.apple) return signIn(k!);
     return Future.error(const AuthException(AuthErrorCode.sessionExpired));
   }
@@ -212,6 +216,7 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
       }
     }
     _user = null;
+    _lastUser = null;
     _lastKind = null;
     _resetRevoke();
     _dropPending();
@@ -278,6 +283,7 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     await revokeProviderAccess();
     await _guard(gateway.deleteCurrentUser);
     _user = null;
+    _lastUser = null;
     _lastKind = null;
     _resetRevoke();
   }
