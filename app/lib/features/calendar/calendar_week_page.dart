@@ -77,7 +77,6 @@ class _WeekViewState extends ConsumerState<_WeekView> {
     super.dispose();
   }
 
-  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
   DateTime get _today => dayOf(ref.read(nowProvider));
@@ -166,7 +165,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: () => _toast(context.l10n.calMoreSoon)),
+            CalendarHeader(canEdit: canEdit, onSearch: () => openCalendarSearch(context), onMore: () => showCalendarMore(context)),
             if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[

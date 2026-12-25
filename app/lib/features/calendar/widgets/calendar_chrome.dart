@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
@@ -8,6 +9,31 @@ import '../../../core/widgets/app_widgets.dart';
 import '../../../data/providers/workspace_admin_providers.dart' show currentWorkspaceProvider;
 import '../../../data/workspace/workspace_policy.dart' show initialOf;
 import '../../../l10n/l10n.dart';
+
+/// Nút Tìm ở các màn Lịch: màn tìm kiếm, tab Sự kiện.
+void openCalendarSearch(BuildContext context) => context.push('/calendar/search');
+
+/// Bảng "⋯" chung của các màn Lịch.
+Future<void> showCalendarMore(BuildContext context) async {
+  final t = context.tokens;
+  final box = context.findRenderObject() as RenderBox?;
+  final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+  final origin = box == null ? Offset.zero : box.localToGlobal(Offset(box.size.width, 0), ancestor: overlay);
+  final choice = await showMenu<String>(
+    context: context,
+    color: t.surface,
+    position: RelativeRect.fromLTRB(origin.dx - 220, origin.dy + 96, overlay.size.width - origin.dx, 0),
+    items: [
+      for (final (id, icon, label) in [('search', 'search', context.l10n.calSearch), ('google', 'link', context.l10n.calGoogle), ('meetings', 'note', context.l10n.meetingTitle), ('offline', 'cloud_off', context.l10n.calOfflineView)])
+        PopupMenuItem<String>(
+          value: id,
+          height: AppTokens.touch,
+          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600))]),
+        ),
+    ],
+  );
+  if (choice != null && context.mounted) context.push('/calendar/$choice');
+}
 
 class CalendarHeader extends ConsumerWidget {
   const CalendarHeader({super.key, required this.canEdit, required this.onSearch, required this.onMore});

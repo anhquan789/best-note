@@ -31,8 +31,11 @@ import '../../l10n/l10n.dart';
 /// error, noaccess, ngoại tuyến. [noAccess] chỉ để thử trạng thái (prototype `?state=noaccess`).
 /// Ghi chú: tìm trong tiêu đề, toàn văn ([noteBodiesProvider]) và thẻ; ghi chú khóa chỉ khớp tiêu đề.
 class SearchPage extends ConsumerStatefulWidget {
-  const SearchPage({super.key, this.noAccess = false});
+  const SearchPage({super.key, this.noAccess = false, this.initialEvents = false});
   final bool noAccess;
+
+  /// Mở sẵn tab Sự kiện (khi vào từ Lịch).
+  final bool initialEvents;
 
   @override
   ConsumerState<SearchPage> createState() => _SearchPageState();
@@ -40,7 +43,7 @@ class SearchPage extends ConsumerStatefulWidget {
 
 class _SearchPageState extends ConsumerState<SearchPage> {
   final _ctrl = TextEditingController();
-  bool _events = false;
+  late bool _events = widget.initialEvents;
   String _folder = '', _tag = '';
 
   @override

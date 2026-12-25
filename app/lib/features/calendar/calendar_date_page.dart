@@ -64,7 +64,6 @@ class _DateView extends ConsumerStatefulWidget {
 class _DateViewState extends ConsumerState<_DateView> {
   late DateTime _day = dayOf(widget.day);
 
-  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   void _shift(int n) => setState(() => _day = addDays(_day, n));
 
@@ -163,7 +162,7 @@ class _DateViewState extends ConsumerState<_DateView> {
                 _IconButton(icon: 'more_v', label: context.l10n.dayMore, onTap: _more),
               ]),
             ),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast(context.l10n.calOfflineDetailsSoon)),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               _Week(day: _day, today: today, firstDay: firstDay, labels: labels, index: index, taskIndex: taskIndex, onSelect: (d) => setState(() => _day = d)),

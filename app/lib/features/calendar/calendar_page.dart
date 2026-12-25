@@ -105,7 +105,6 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
 
   DateTime _monthOfPage(int page) => addMonths(firstOfMonth(_today), page - _basePage);
 
-  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   void _onPage(int page) {
     final m = _monthOfPage(page);
@@ -134,35 +133,6 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         context.go('/calendar/week?d=${dateKey(_selected)}');
       case 3:
         context.go('/calendar/list?d=${dateKey(_selected)}');
-    }
-  }
-
-  Future<void> _more() async {
-    final t = context.tokens;
-    final box = context.findRenderObject() as RenderBox?;
-    final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
-    final origin = box == null ? Offset.zero : box.localToGlobal(Offset(box.size.width, 0), ancestor: overlay);
-    final choice = await showMenu<String>(
-      context: context,
-      color: t.surface,
-      position: RelativeRect.fromLTRB(origin.dx - 220, origin.dy + 96, overlay.size.width - origin.dx, 0),
-      items: [
-        for (final (id, icon, label) in [('search', 'search', context.l10n.calSearch), ('widget', 'calendar', context.l10n.calWidget), ('google', 'link', context.l10n.calGoogle), ('meetings', 'note', context.l10n.meetingTitle), ('offline', 'cloud_off', context.l10n.calOfflineView)])
-          PopupMenuItem<String>(
-            value: id,
-            height: AppTokens.touch,
-            child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600))]),
-          ),
-      ],
-    );
-    if (choice == 'offline' && mounted) {
-      context.push('/calendar/offline');
-    } else if (choice == 'meetings' && mounted) {
-      context.push('/calendar/meetings');
-    } else if (choice == 'google' && mounted) {
-      context.push('/calendar/google');
-    } else if (choice != null && mounted) {
-      _toast(context.l10n.calMoreSoon);
     }
   }
 
@@ -206,7 +176,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: _more),
+            CalendarHeader(canEdit: canEdit, onSearch: () => openCalendarSearch(context), onMore: () => showCalendarMore(context)),
             if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
