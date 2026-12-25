@@ -1,5 +1,7 @@
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/auth/intro_page.dart';
+import 'dart:convert';
+import 'dart:io';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -28,4 +30,12 @@ void main() {
       }
     });
   }
+
+  test('màn chào cũng không hứa "cùng viết"', () {
+    const lead = {'vi': 'cùng viết', 'en': 'write together', 'ja': '一緒に書き'};
+    for (final e in lead.entries) {
+      final arb = jsonDecode(File('lib/l10n/app_${e.key}.arb').readAsStringSync()) as Map<String, dynamic>;
+      expect(arb['authWelcomeLead'] as String, isNot(contains(e.value)), reason: e.key);
+    }
+  });
 }
