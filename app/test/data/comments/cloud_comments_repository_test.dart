@@ -200,6 +200,17 @@ void main() {
     expect(await a.pending(), isEmpty);
   });
 
+  test('khóa ghi chú khi bình luận còn chờ gửi: không gửi trích đoạn lên, lời vẫn còn ở mục bị từ chối', () async {
+    final a = _Device('e1', store);
+    final t = _thread('e1', 'Viết lúc mất mạng');
+    await a.repo.save(t);
+    final gateway = FirestoreRemoteGateway(store: store, uid: 'e1', workspaceIdOverride: w, isSyncExcluded: (entity, id) => entity == 'note' && id == 'n1');
+    await SyncEngine(db: a.db, gateway: gateway, now: () => DateTime.utc(2027), jitter: () => 0.5).syncOnce();
+    expect(await store.get('$root/${t.id}'), isNull);
+    final rejected = (await a.db.outbox.byStatus(OutboxStatus.rejected)).single;
+    expect((rejected.entityId, rejected.lastError), (t.id, 'note_locked'));
+  });
+
   test('tài liệu hỏng trên máy chủ bị bỏ qua, không làm sập danh sách', () async {
     await store.commit([DocWrite.set('$root/la', {'body': 3}, merge: false), DocWrite.set('$root/mocoi', {'threadId': 'khong-co', 'by': 'x', 'body': 'trả lời mồ côi', 'blockId': 'b1', 'quote': '', 'at': serverTimestamp}, merge: false)]);
     final a = _Device('e1', store);
