@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3317; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3700 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3318; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (328)
+## Chuỗi có tham số hoặc số nhiều (329)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -258,7 +258,8 @@ Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3
 | `privacyCount` | privacy | (nhóm: privacy) | {n} báo lỗi trên máy | {n, plural, =1{1 crash report} other{{n} crash reports}} on this device | この端末に{n}件のクラッシュ報告 | {n} |  |
 | `featureOffTitle` | feature | (nhóm: feature) | {name} tạm thời tắt | {name} is temporarily off | {name}は一時的にオフです | {name} |  |
 | `logoutUnsynced` | logout | (nhóm: logout) | {n} thay đổi chưa đồng bộ | {n, plural, =1{1 unsynced change} other{{n} unsynced changes}} | 未同期の変更が{n}件 | {n} |  |
-| `logoutDiscard` | logout | (nhóm: logout) | Đăng xuất, bỏ {n} thay đổi | Sign out, discard {n, plural, =1{1 change} other{{n} changes}} | サインアウトして{n}件の変更を破棄 | {n} |  |
+| `logoutNeedsReview` | logout | (nhóm: logout) | {n} thay đổi bị từ chối hoặc xung đột, cần xem ở Trung tâm đồng bộ | {n, plural, =1{1 change was rejected or in conflict; review it in the Sync center} other{{n} changes were rejected or in conflict; review them in the Sync center}} | {n} 件の変更が拒否または競合しています。同期センターで確認してください | {n} |  |
+| `logoutKeepOut` | logout | (nhóm: logout) | Đăng xuất, giữ {n} thay đổi trên máy | {n, plural, =1{Sign out, keep 1 change on this device} other{Sign out, keep {n} changes on this device}} | {n} 件を端末に残してログアウト | {n} |  |
 | `commentsCountOpen` | comments | (nhóm: comments) | Đang mở · {n} | Open · {n} | 未解決 · {n} | {n} |  |
 | `commentsCountResolved` | comments | (nhóm: comments) | Đã xử lý · {n} | Resolved · {n} | 解決済み · {n} | {n} |  |
 | `commentsMeta` | comments | (nhóm: comments) | {n} bình luận · {when} | {n, plural, =1{1 comment} other{{n} comments}} · {when} | コメント{n}件 · {when} | {n}, {when} |  |
@@ -403,7 +404,7 @@ Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3317)
+## Còn lại (3318)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1228,7 +1229,6 @@ Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3
 | `settingsQuickExport` | settings | (nhóm: settings) | Xuất dữ liệu | Export data | データをエクスポート |  |  |
 | `settingsAllSettings` | settings | (nhóm: settings) | Mọi cài đặt | All settings | すべての設定 |  |  |
 | `settingsSyncTitle` | settings | (nhóm: settings) | Đồng bộ | Sync | 同期 |  |  |
-| `settingsSynced` | settings | (nhóm: settings) | Đã đồng bộ 14:32 | Synced 14:32 | 同期済み 14:32 |  |  |
 | `settingsSyncOffline` | settings | (nhóm: settings) | Ngoại tuyến · 3 chờ | Offline · 3 pending | オフライン · 3件保留 |  |  |
 | `settingsProfileWorkspace` | settings | (nhóm: settings) | Không gian làm việc | Workspace | ワークスペース |  |  |
 | `settingsProfilePlan` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
@@ -2415,19 +2415,21 @@ Tổng: 3698 chuỗi; pháp lý 53; có tham số/số nhiều 328; còn lại 3
 | `privacySends3` | privacy | (nhóm: privacy) | Thời điểm xảy ra, mã thiết bị ẩn danh | When it happened, an anonymous device ID | 発生時刻、匿名の端末ID |  |  |
 | `privacyNever1` | privacy | (nhóm: privacy) | Nội dung ghi chú, tiêu đề, bình luận | Note content, titles, comments | ノートの内容、タイトル、コメント |  |  |
 | `privacyNever2` | privacy | (nhóm: privacy) | Email, tên, mã đăng nhập (token) | Email, name, sign-in token | メール、名前、サインイン用トークン |  |  |
-| `logoutSample1` | logout | (nhóm: logout) | Họp kế hoạch quý 4 | Q4 planning meeting | 第4四半期の計画会議 |  |  |
-| `logoutSample2` | logout | (nhóm: logout) | Danh sách việc tuần này | This week's to-do list | 今週のタスクリスト |  |  |
-| `logoutSample3` | logout | (nhóm: logout) | 顧客インタビューまとめ | Customer interview summary | 顧客インタビューまとめ |  | ja giống vi |
 | `logoutDoneTitle` | logout | (nhóm: logout) | Đã đăng xuất | Signed out | サインアウトしました |  |  |
 | `logoutDoneText` | logout | (nhóm: logout) | Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp. | Your account's data stays on this device; sign in again to keep using it. | アカウントのデータはこの端末に残っています。再度サインインすると続けて使えます。 |  |  |
 | `logoutCleanText` | logout | (nhóm: logout) | Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy. | All changes are synced. Your account's data stays on this device; sign in again to see it. | すべての変更が同期済みです。アカウントのデータはこの端末に残り、再度サインインすると表示されます。 |  |  |
-| `logoutDirtyText` | logout | (nhóm: logout) | Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất. | Some changes haven't been sent to the server. Sync first so nothing is lost. | サーバーに送信されていない変更があります。失われないよう、先に同期してください。 |  |  |
+| `logoutDirtyText` | logout | (nhóm: logout) | Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được. | Some changes have not reached the server. Signing out does not delete them, but they stay only on this device until they are sent. | サーバーに未送信の変更があります。ログアウトしても削除されませんが、送信されるまではこの端末にだけあります。 |  |  |
 | `logoutTitle` | logout | (nhóm: logout) | Đăng xuất khỏi thiết bị này? | Sign out of this device? | この端末からサインアウトしますか？ |  |  |
 | `logoutAllSynced` | logout | (nhóm: logout) | Đã đồng bộ hết | Everything is synced | すべて同期済み |  |  |
 | `logoutAck` | logout | (nhóm: logout) | Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại | I understand unsent changes stay on this device and will be sent when I sign in again | 未送信の変更はこの端末に残り、再度サインインすると送信されることを理解しました |  |  |
 | `logoutSyncing` | logout | (nhóm: logout) | Đang đồng bộ… | Syncing… | 同期中… |  |  |
 | `logoutSyncAndOut` | logout | (nhóm: logout) | Đồng bộ rồi đăng xuất | Sync, then sign out | 同期してからサインアウト |  |  |
 | `logoutSignOut` | logout | (nhóm: logout) | Đăng xuất | Sign out | サインアウト |  |  |
+| `logoutLocalText` | logout | (nhóm: logout) | Bạn đang dùng chỉ trên máy này. Đăng xuất không xóa dữ liệu trên máy. | You are using this device only. Signing out does not delete data on this device. | この端末だけで利用中です。ログアウトしても端末のデータは削除されません。 |  |  |
+| `logoutOffText` | logout | (nhóm: logout) | Đồng bộ đang tắt nên dữ liệu chỉ nằm trên máy này. Đăng xuất không xóa gì; đăng nhập lại là thấy. | Sync is off, so your data only lives on this device. Signing out deletes nothing; sign in again to see it. | 同期がオフのため、データはこの端末にだけあります。ログアウトしても削除されません。再ログインすると表示されます。 |  |  |
+| `logoutSyncFailed` | logout | (nhóm: logout) | Chưa đồng bộ xong. Bạn vẫn đang đăng nhập: kiểm tra mạng rồi thử lại, hoặc xem Trung tâm đồng bộ. | Sync did not finish. You are still signed in: check the network and try again, or open the Sync center. | 同期が完了しませんでした。ログインしたままです。ネットワークを確認して再試行するか、同期センターを開いてください。 |  |  |
+| `settingsSyncDisabled` | settings | (nhóm: settings) | Đồng bộ đang tắt | Sync is off | 同期はオフです |  |  |
+| `settingsSyncLocalOnly` | settings | (nhóm: settings) | Chỉ trên máy này | This device only | この端末のみ |  |  |
 | `logoutCancel` | logout | (nhóm: logout) | Hủy | Cancel | キャンセル |  |  |
 | `skeletonCaption` | skeleton | (nhóm: skeleton) | Đang hiện dữ liệu đã lưu trên máy… | Showing the data saved on this device… | 端末に保存されたデータを表示中… |  |  |
 | `skeletonLoadingNotes` | skeleton | (nhóm: skeleton) | Đang tải ghi chú | Loading notes | ノートを読み込み中 |  |  |
