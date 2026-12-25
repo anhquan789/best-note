@@ -22,7 +22,7 @@ class AboutPage extends ConsumerWidget {
     final l = context.l10n;
     final info = ref.watch(appInfoProvider);
     final supportEmail = ref.watch(appEnvProvider).supportEmail;
-    final name = l.settingsAboutName;
+    final name = l.settingsAboutName(ref.watch(appEnvProvider).appName);
     final offline = ref.watch(offlineProvider);
     final messenger = ScaffoldMessenger.of(context);
 
@@ -100,7 +100,7 @@ class AboutPage extends ConsumerWidget {
           row(id: 'terms', icon: 'file', title: l.aboutTerms, onTap: () => context.push('/legal?tab=terms')),
         ]),
         const SizedBox(height: AppTokens.s4),
-        Center(child: Text(l.aboutCopyright, style: ts(t.ink3, AppTokens.tXs))),
+        Center(child: Text(l.aboutCopyright(ref.watch(appEnvProvider).appName), style: ts(t.ink3, AppTokens.tXs))),
       ]),
     );
   }

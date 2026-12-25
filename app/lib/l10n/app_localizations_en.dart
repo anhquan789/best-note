@@ -73,7 +73,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aboutTerms => 'Terms of use';
 
   @override
-  String get aboutCopyright => '© 2026 Team Calendar Notes';
+  String aboutCopyright(String app) {
+    return '© 2026 $app';
+  }
 
   @override
   String get helpTitle => 'Help';
@@ -3295,7 +3297,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This choice applies to the device and needs no sign-in. You can change it offline and it takes effect right away.';
 
   @override
-  String get settingsAboutName => 'Team Calendar Notes';
+  String settingsAboutName(String app) {
+    return '$app';
+  }
 
   @override
   String get settingsAboutVersion => 'Version';
@@ -8296,8 +8300,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authDelDoneTitle => 'Your account was deleted';
 
   @override
-  String get authDelDoneLead =>
-      'You were signed out of this device. Thanks for using Team Calendar Notes.';
+  String authDelDoneLead(String app) {
+    return 'You were signed out of this device. Thanks for using $app.';
+  }
 
   @override
   String get authDelDoneNote =>
@@ -8745,7 +8750,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'For safety, the app asks again after a long time unused.';
 
   @override
-  String get authWelcomeTitle => 'Welcome to Team Calendar Notes';
+  String authWelcomeTitle(String app) {
+    return 'Welcome to $app';
+  }
 
   @override
   String get authWelcomeLead =>

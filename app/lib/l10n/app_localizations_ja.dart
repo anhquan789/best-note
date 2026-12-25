@@ -72,7 +72,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aboutTerms => '利用規約';
 
   @override
-  String get aboutCopyright => '© 2026 Team Calendar Notes';
+  String aboutCopyright(String app) {
+    return '© 2026 $app';
+  }
 
   @override
   String get helpTitle => 'ヘルプ';
@@ -3144,7 +3146,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'この選択は端末に適用され、サインインは不要です。オフラインでも変更でき、すぐに反映されます。';
 
   @override
-  String get settingsAboutName => 'Team Calendar Notes';
+  String settingsAboutName(String app) {
+    return '$app';
+  }
 
   @override
   String get settingsAboutVersion => 'バージョン';
@@ -7713,8 +7717,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelDoneTitle => 'アカウントを削除しました';
 
   @override
-  String get authDelDoneLead =>
-      'この端末からログアウトしました。Team Calendar Notes をご利用いただきありがとうございました。';
+  String authDelDoneLead(String app) {
+    return 'この端末からログアウトしました。$app をご利用いただきありがとうございました。';
+  }
 
   @override
   String get authDelDoneNote => '気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。';
@@ -8142,7 +8147,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authExpiredFooter => '安全のため、長時間使われないと再度確認します。';
 
   @override
-  String get authWelcomeTitle => 'Team Calendar Notes へようこそ';
+  String authWelcomeTitle(String app) {
+    return '$app へようこそ';
+  }
 
   @override
   String get authWelcomeLead =>
