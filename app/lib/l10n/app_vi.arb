@@ -6268,5 +6268,7 @@
   "reauthAppleOtherDevice": "Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó.",
   "authProfileEmailApple": "Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây.",
   "authProfileEmailPassword": "Email bạn dùng để đăng nhập, không sửa ở đây.",
-  "memberUnnamed": "thành viên này"
+  "memberUnnamed": "thành viên này",
+  "wsTransferTargetHead": "Người nhận quyền chủ",
+  "wsTransferNoEmail": "Chưa có email để đối chiếu. Hãy chắc đây đúng là người bạn muốn giao."
 }

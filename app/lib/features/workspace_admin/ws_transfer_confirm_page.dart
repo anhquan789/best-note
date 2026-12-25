@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/reauth_sheet.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../data/models/member.dart';
@@ -75,6 +76,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
           ] else ...[
             if (offline) DangerNote(noteKey: 'danger-offline', text: context.l10n.wsDangerOffline, icon: 'cloud_off'),
             if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
+            if (target != null) ...[_Target(member: target), const SizedBox(height: AppTokens.s5)],
             Semantics(header: true, child: Text(context.l10n.wsDangerChangesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
             DangerCard(children: [
@@ -96,6 +98,39 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Người sẽ nhận quyền chủ: thao tác không tự lấy lại được nên phải thấy rõ là ai (ảnh đại diện, tên, email, vai).
+class _Target extends StatelessWidget {
+  const _Target({required this.member});
+  final Member member;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final email = member.email;
+    return MergeSemantics(
+      key: const Key('transfer-target'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(context.l10n.wsTransferTargetHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+        const SizedBox(height: AppTokens.s2),
+        DangerCard(children: [
+          Row(children: [
+            MemberAvatar(member: member, size: AppTokens.touchLg),
+            const SizedBox(width: AppTokens.s3),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(member.name.isEmpty ? context.l10n.membersPageNoName : member.name, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.25)),
+                Text(email ?? context.l10n.wsTransferNoEmail, style: ts(t.ink2, AppTokens.tSm, h: 1.35)),
+                const SizedBox(height: AppTokens.s1),
+                RoleChip(role: member.role),
+              ]),
+            ),
+          ]),
+        ]),
+      ]),
     );
   }
 }

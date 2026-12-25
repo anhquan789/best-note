@@ -12123,4 +12123,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memberUnnamed => 'このメンバー';
+
+  @override
+  String get wsTransferTargetHead => '新しいオーナー';
+
+  @override
+  String get wsTransferNoEmail => '照合できるメールアドレスがありません。相手に間違いがないか確認してください。';
 }

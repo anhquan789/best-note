@@ -3845,5 +3845,7 @@
   "reauthAppleOtherDevice": "This account signs in with Apple only, so it has to be verified on an iPhone or iPad. Do this on that device.",
   "authProfileEmailApple": "Taken from your Apple account (may be a private relay address); not editable here.",
   "authProfileEmailPassword": "The email you sign in with; not editable here.",
-  "memberUnnamed": "this member"
+  "memberUnnamed": "this member",
+  "wsTransferTargetHead": "New owner",
+  "wsTransferNoEmail": "No email to check against. Make sure this is the person you mean."
 }

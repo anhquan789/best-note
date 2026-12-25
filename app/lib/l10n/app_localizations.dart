@@ -22537,6 +22537,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'thành viên này'**
   String get memberUnnamed;
+
+  /// No description provided for @wsTransferTargetHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Người nhận quyền chủ'**
+  String get wsTransferTargetHead;
+
+  /// No description provided for @wsTransferNoEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có email để đối chiếu. Hãy chắc đây đúng là người bạn muốn giao.'**
+  String get wsTransferNoEmail;
 }
 
 class _AppLocalizationsDelegate

@@ -13128,4 +13128,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get memberUnnamed => 'this member';
+
+  @override
+  String get wsTransferTargetHead => 'New owner';
+
+  @override
+  String get wsTransferNoEmail =>
+      'No email to check against. Make sure this is the person you mean.';
 }
