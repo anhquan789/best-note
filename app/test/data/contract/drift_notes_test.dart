@@ -40,7 +40,8 @@ void main() {
     expect(n.tagIds, ['t1']);
     expect(n.colorIndex, 4);
     expect(n.pinned, isTrue);
-    expect(n.time, const NoteTime(NoteTimeKind.yesterday));
+    expect(n.time, NoteTime.none, reason: 'nhãn tính lúc vẽ, không lưu sẵn trong dữ liệu (Q248)');
+    expect(n.timeAt(now, 'Asia/Ho_Chi_Minh'), const NoteTime(NoteTimeKind.yesterday));
     expect(n.collab, 0, reason: 'hiện diện cộng tác chỉ có khi online (A3/M1)');
   });
 
