@@ -66,7 +66,7 @@ void main() {
     });
   });
 
-  group('bố cục và gợi ý', () {
+  group('bố cục', () {
     test('nút + nằm cùng bên tay cầm; vùng chạm không nhỏ hơn 56', () {
       final r = reachLayout(hand: 'R', touch: 48), l = reachLayout(hand: 'L', touch: 64);
       expect(r.fab.dx, greaterThan(refW / 2));
@@ -74,7 +74,6 @@ void main() {
       expect(r.fabSize, 56);
       expect(l.fabSize, 64);
     });
-
   });
 
   group('lưu và thoát về mặc định', () {

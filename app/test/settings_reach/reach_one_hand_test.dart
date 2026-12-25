@@ -32,4 +32,10 @@ void main() {
     await openPage(tester, const ScopesPage());
     expect(find.byKey(const Key('scope-row-look_onehand')), findsNothing);
   });
+
+  testWidgets('chưa đo: không hứa "gợi ý" vì màn chỉ còn kết quả đo', (tester) async {
+    await openPage(tester, const ReachPage());
+    expect(find.textContaining('gợi ý'), findsNothing);
+    expect(find.textContaining('để xem kết quả'), findsOneWidget);
+  });
 }
