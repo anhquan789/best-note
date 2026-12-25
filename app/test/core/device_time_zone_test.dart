@@ -90,6 +90,9 @@ void main() {
     Future<void> save() async {
       await tester.tap(find.byKey(const Key('profile-save')));
       await settle();
+      // Đợi thông báo "Đã lưu" tắt, không thì nó che nút ở lần sau.
+      await tester.pump(const Duration(seconds: 5));
+      await settle();
     }
 
     await settle();
