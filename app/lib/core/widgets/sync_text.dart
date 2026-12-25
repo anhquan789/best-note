@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/note_text_l10n.dart';
-import '../../data/local/local_workspace_store.dart' show localWorkspaceId;
+import '../../data/firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import '../../data/providers/sync_providers.dart' show SyncBlock, syncBlockProvider;
 import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../models/workspace_role.dart';
@@ -145,7 +145,7 @@ String offlineCopy(AppLocalizations l, SyncBlock block, String whenSyncing, {boo
 String teamCopy(WidgetRef ref, String team, {required String solo}) {
   final ws = ref.watch(currentWorkspaceIdProvider);
   final block = ref.watch(syncBlockProvider);
-  final shared = ws != localWorkspaceId && !ws.startsWith('p_');
+  final shared = !isPersonalWorkspaceId(ws);
   return shared && block == SyncBlock.none ? team : solo;
 }
 

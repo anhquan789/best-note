@@ -5,9 +5,9 @@ import '../../core/utils/ids.dart';
 import '../comments/cloud_comments_repository.dart';
 import '../comments/comments.dart';
 import '../fake/fake_comments_repository.dart';
-import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../models/note_document.dart';
 import '../repositories/comments_repository.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import 'cloud_workspace_providers.dart';
 import 'database_providers.dart';
 import 'members_providers.dart';
@@ -22,7 +22,7 @@ final commentsRepositoryProvider = Provider<CommentsRepository?>((ref) {
   final uid = ref.watch(cloudAdminUidProvider);
   if (uid == null) return ref.watch(releaseModeProvider) ? null : FakeCommentsRepository();
   final wid = ref.watch(currentWorkspaceIdProvider);
-  if (wid == localWorkspaceId || wid.startsWith('p_')) return null;
+  if (isPersonalWorkspaceId(wid)) return null;
   return CloudCommentsRepository(
     store: ref.watch(docStoreProvider)!,
     wid: wid,

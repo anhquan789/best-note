@@ -3,9 +3,18 @@ import 'dart:convert';
 import '../db/outbox_op.dart';
 import '../sync/remote_gateway.dart';
 import 'doc_store.dart';
+import '../local/local_workspace_store.dart' show localWorkspaceId;
+
+const _personalPrefix = 'p_';
 
 /// Mã không gian cá nhân của một người: cố định theo `uid` (SYNC-DESIGN §2.3, phương án B) nên mỗi người chỉ có đúng một.
-String personalWorkspaceId(String uid) => 'p_$uid';
+String personalWorkspaceId(String uid) => '$_personalPrefix$uid';
+
+/// Id của không gian cá nhân **trên máy chủ** (`p_<uid>`). Dùng khi duyệt danh sách không gian đã đăng ký.
+bool isPersonalCloudId(String id) => id.startsWith(_personalPrefix);
+
+/// Không gian cá nhân: bản trên máy (chưa đăng nhập) hoặc bản cá nhân trên máy chủ. Chuỗi rỗng không tính.
+bool isPersonalWorkspaceId(String id) => id == localWorkspaceId || isPersonalCloudId(id);
 
 /// Độ dài tên không gian tối đa mà Rules cho phép, tính theo đơn vị UTF-16 (khớp `personalWorkspace.nameMaxLength`/`nameLengthUnit` trong `firebase/permissions.json`).
 const personalWorkspaceNameMax = 80;

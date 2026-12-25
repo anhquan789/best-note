@@ -14,11 +14,11 @@ import '../db/app_database.dart';
 import '../sync/outbox_recorder.dart';
 import 'auth_providers.dart' show authRepositoryProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
-import '../local/local_workspace_store.dart' show localWorkspaceId;
 import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'sync_providers.dart';
 import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../db/open_database.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId, personalWorkspaceId;
 
 /// Bật repository thật cục bộ (Drift + outbox + đồng bộ). Mặc định TẮT (test dùng bản giả); `bootstrap` bật theo [realDataFor].
 /// Test ghi đè để chạy nhánh thật trên DB trong bộ nhớ.
@@ -59,7 +59,7 @@ final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((
 /// Đây là DB GỐC (không gian cá nhân `p_<uid>`): đồng bộ, chuyển dữ liệu `local`, xóa không gian dùng nó. Màn nội dung dùng [appDatabaseProvider].
 final baseDatabaseProvider = Provider<AppDatabase>((ref) {
   final uid = ref.watch(currentUserIdProvider);
-  final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid), workspaceId: 'p_$uid');
+  final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid), workspaceId: personalWorkspaceId(uid));
   ref.onDispose(db.close);
   return db;
 });
@@ -70,7 +70,7 @@ final baseDatabaseProvider = Provider<AppDatabase>((ref) {
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final base = ref.watch(baseDatabaseProvider);
   final wid = ref.watch(currentWorkspaceIdProvider);
-  final personal = ref.watch(cloudAdminUidProvider) == null || wid == localWorkspaceId || wid == base.workspaceId || wid.startsWith('p_');
+  final personal = ref.watch(cloudAdminUidProvider) == null || isPersonalWorkspaceId(wid) || wid == base.workspaceId;
   return personal ? base : AppDatabase.view(base, wid);
 });
 

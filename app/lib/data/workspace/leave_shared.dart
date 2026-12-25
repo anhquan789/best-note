@@ -1,5 +1,6 @@
 import '../firebase/doc_store.dart';
 import '../repositories/workspace_admin_repository.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalCloudId;
 import 'cloud_workspace_repositories.dart' show adminErrorOf;
 import 'functions_gateway.dart';
 
@@ -13,7 +14,7 @@ Future<void> leaveSharedWorkspaces({required DocStore store, required FunctionsG
   } on DocPermissionDenied {
     return; // Rules R3 chưa deploy: chưa thể có không gian chung.
   }
-  if (memberships.every((m) => m.id.startsWith('p_'))) return;
+  if (memberships.every((m) => isPersonalCloudId(m.id))) return;
   try {
     await functions.call('leaveAllWorkspaces', const {});
   } on FunctionsFailure catch (f) {
