@@ -3,6 +3,8 @@ import 'package:best_note/core/router/app_router.dart' show routerProvider;
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
+import 'package:best_note/data/fake/fake_notification_inbox_repository.dart';
+import 'package:best_note/data/providers/inbox_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -55,6 +57,8 @@ void main() {
               sharedPreferencesProvider.overrideWithValue(sp),
               sessionProvider.overrideWith(_Sess.new),
               clockProvider.overrideWithValue(() => _now),
+              // Kho thông báo giả mặc định lấy giờ máy: ghim cùng đồng hồ để ảnh không đổi theo giờ chạy.
+              inboxRepositoryProvider.overrideWithValue(FakeNotificationInboxRepository(FakeInboxScenario.normal, _now)),
             ],
             child: const BestNoteApp(),
           ));
