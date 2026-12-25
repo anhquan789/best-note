@@ -15663,6 +15663,54 @@ abstract class AppLocalizations {
   /// **'Thay đổi “{title}” không được áp dụng'**
   String syncRejTitle(String title);
 
+  /// No description provided for @syncRejReasonPermission.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn quyền sửa ở không gian này. Chép lại nội dung nếu cần, hoặc nhờ chủ không gian cấp lại quyền.'**
+  String get syncRejReasonPermission;
+
+  /// No description provided for @syncRejReasonLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú đang khóa nên phần này không được gửi ra khỏi máy. Chép lại nội dung nếu cần, rồi bỏ thay đổi.'**
+  String get syncRejReasonLocked;
+
+  /// No description provided for @syncRejReasonGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục này không còn trên máy chủ, có thể đã bị người khác xóa. Giữ lại nội dung bạn cần rồi bỏ thay đổi.'**
+  String get syncRejReasonGone;
+
+  /// No description provided for @syncRejReasonPurged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục này đã bị xóa vĩnh viễn ở nơi khác. Giữ lại nội dung bạn cần rồi bỏ thay đổi.'**
+  String get syncRejReasonPurged;
+
+  /// No description provided for @syncRejReasonTooLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn.'**
+  String get syncRejReasonTooLarge;
+
+  /// No description provided for @syncRejReasonApp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy.'**
+  String get syncRejReasonApp;
+
+  /// No description provided for @syncRejReasonUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại.'**
+  String get syncRejReasonUnknown;
+
+  /// No description provided for @syncRejTechDetail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tiết kỹ thuật: {code}'**
+  String syncRejTechDetail(String code);
+
   /// No description provided for @syncRejDefaultReason.
   ///
   /// In vi, this message translates to:
