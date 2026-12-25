@@ -460,9 +460,6 @@
       }
     }
   },
-  "calSearchSoon": "Tìm sự kiện sẽ có ở bước sau",
-  "calMoreSoon": "Màn này sẽ có ở bước sau",
-  "calOfflineDetailsSoon": "Màn xem khi ngoại tuyến sẽ có ở bước sau",
   "calNoAccessTitle": "Bạn chưa có quyền xem lịch",
   "calNoAccessText": "Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.",
   "calErrorTitle": "Chưa tải được lịch",
@@ -1370,7 +1367,6 @@
   "calViewWeek": "Tuần",
   "calViewMonth": "Tháng",
   "calViewList": "Danh sách",
-  "calWidget": "Widget lịch",
   "calGoogle": "Lịch Google",
   "calOfflineView": "Xem khi ngoại tuyến",
   "calConflictUpdated": "{message}. Đã cập nhật theo bản mới.",

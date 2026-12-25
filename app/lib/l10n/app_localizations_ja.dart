@@ -872,15 +872,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get calSearchSoon => '予定の検索は後のステップで追加されます';
-
-  @override
-  String get calMoreSoon => 'この画面は後のステップで追加されます';
-
-  @override
-  String get calOfflineDetailsSoon => 'オフライン表示は後のステップで追加されます';
-
-  @override
   String get calNoAccessTitle => 'カレンダーを見る権限がありません';
 
   @override
@@ -2256,9 +2247,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get calViewList => 'リスト';
-
-  @override
-  String get calWidget => 'カレンダーウィジェット';
 
   @override
   String get calGoogle => 'Googleカレンダー';

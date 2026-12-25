@@ -900,15 +900,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get calSearchSoon => 'Event search comes in a later step';
-
-  @override
-  String get calMoreSoon => 'This screen comes in a later step';
-
-  @override
-  String get calOfflineDetailsSoon => 'The offline view comes in a later step';
-
-  @override
   String get calNoAccessTitle => 'You don’t have access to the calendar';
 
   @override
@@ -2327,9 +2318,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calViewList => 'List';
-
-  @override
-  String get calWidget => 'Calendar widget';
 
   @override
   String get calGoogle => 'Google Calendar';

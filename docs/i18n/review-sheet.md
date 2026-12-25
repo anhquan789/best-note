@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3333; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3725 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3329; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -418,7 +418,7 @@ Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3333)
+## Còn lại (3329)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -666,9 +666,6 @@ Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `notesOffline` | notes | (nhóm: notes) | Ngoại tuyến | Offline | オフライン |  |  |
 | `notesSynced` | notes | (nhóm: notes) | Đã đồng bộ | Synced | 同期済み |  |  |
 | `notesGridView` | notes | (nhóm: notes) | Dạng lưới | Grid view | グリッド表示 |  |  |
-| `calSearchSoon` | cal | (nhóm: cal) | Tìm sự kiện sẽ có ở bước sau | Event search comes in a later step | 予定の検索は後のステップで追加されます |  |  |
-| `calMoreSoon` | cal | (nhóm: cal) | Màn này sẽ có ở bước sau | This screen comes in a later step | この画面は後のステップで追加されます |  |  |
-| `calOfflineDetailsSoon` | cal | (nhóm: cal) | Màn xem khi ngoại tuyến sẽ có ở bước sau | The offline view comes in a later step | オフライン表示は後のステップで追加されます |  |  |
 | `calNoAccessTitle` | cal | (nhóm: cal) | Bạn chưa có quyền xem lịch | You don’t have access to the calendar | カレンダーを見る権限がありません |  |  |
 | `calNoAccessText` | cal | (nhóm: cal) | Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền. | Ask the workspace owner or an admin to grant access. | ワークスペースのオーナーまたは管理者に権限を依頼してください。 |  |  |
 | `calErrorTitle` | cal | (nhóm: cal) | Chưa tải được lịch | Couldn’t load the calendar | カレンダーを読み込めませんでした |  |  |
@@ -1027,7 +1024,6 @@ Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `calViewWeek` | cal | (nhóm: cal) | Tuần | Week | 週 |  |  |
 | `calViewMonth` | cal | (nhóm: cal) | Tháng | Month | 月 |  |  |
 | `calViewList` | cal | (nhóm: cal) | Danh sách | List | リスト |  |  |
-| `calWidget` | cal | (nhóm: cal) | Widget lịch | Calendar widget | カレンダーウィジェット |  |  |
 | `calGoogle` | cal | (nhóm: cal) | Lịch Google | Google Calendar | Googleカレンダー |  |  |
 | `calOfflineView` | cal | (nhóm: cal) | Xem khi ngoại tuyến | View offline | オフライン表示 |  |  |
 | `calDuplicate` | cal | (nhóm: cal) | Nhân bản | Duplicate | 複製 |  |  |
