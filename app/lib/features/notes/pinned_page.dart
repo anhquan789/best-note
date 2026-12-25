@@ -19,7 +19,6 @@ import 'notes_l10n.dart';
 
 /// SCR-NOTE-PINNED (Gói WP-01) — Ghim và Gần đây: dải ghim (tối đa 5, riêng của bạn), dải mở gần đây, tất cả ghi chú.
 /// Trạng thái: default, empty (chưa có ghi chú), loading, error. Ghim dùng được ở mọi vai trò.
-/// TODO: "Mở gần đây" lấy theo thứ tự danh sách (5 ghi chú đầu) cho tới khi có lịch sử mở ghi chú.
 class PinnedPage extends ConsumerWidget {
   const PinnedPage({super.key});
 
