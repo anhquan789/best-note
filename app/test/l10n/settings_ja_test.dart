@@ -77,8 +77,6 @@ void main() {
     expect((en.settingsGroupTitle(settingsGroups.first), ja.settingsGroupTitle(settingsGroups.first)), ('Account', 'アカウント'));
     expect((en.settingsMoreScopeTitle(SettingScope.workspace, workspaceName: 'Kuma'), ja.settingsMoreScopeSub(SettingScope.device)), ('Workspace: Kuma', '手元の端末のみ'));
     expect((en.settingsMoreLabel('dark_theme'), en.settingsMoreOnOff(true), ja.settingsMoreOnOff(false)), ('Dark appearance', 'On', 'オフ'));
-    expect(en.settingsMoreOfflineSummary(2, 6), 'Keeping 2 workspaces ready · 6 calendar months');
-    expect(en.settingsMoreOfflineSummary(1, 1), 'Keeping 1 workspace ready · 1 calendar month');
   });
 
   test('hàm chọn chuỗi của lát cuối đúng ở ba ngôn ngữ', () {
