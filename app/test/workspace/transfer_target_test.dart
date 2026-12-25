@@ -23,27 +23,27 @@ class _Role extends CurrentRoleNotifier {
 }
 
 class _Repo extends FakeMembersRepository {
-  _Repo({required this.name, required this.email, this.otherUnnamed = false}) : super(FakeMembersScenario.normal);
+  _Repo({required this.name, required this.email, this.otherUnnamed = false, this.meUnnamed = false}) : super(FakeMembersScenario.normal);
   final String name;
-  final bool otherUnnamed;
+  final bool otherUnnamed, meUnnamed;
   final String? email;
   @override
   Future<List<Member>> load() async => [
         for (final m in await super.load())
           if (m.id == 'u3') Member(id: 'u3', name: name, initial: name.isEmpty ? '?' : name[0], colorIndex: 1, email: email, role: WorkspaceRole.editor)
-          else if (otherUnnamed && m.id == 'u4') m.copyWith(name: '', initial: '?')
+          else if ((otherUnnamed && m.id == 'u4') || (meUnnamed && m.id == FakeMembersRepository.meId)) m.copyWith(name: '', initial: '?')
           else m,
       ];
 }
 
-Future<void> _pump(WidgetTester tester, {String lang = 'vi', String name = '', String? email = 'tanaka@example.com', double width = 402, double scale = 1, bool dark = false, bool otherUnnamed = false}) async {
+Future<void> _pump(WidgetTester tester, {String lang = 'vi', String name = '', String? email = 'tanaka@example.com', double width = 402, double scale = 1, bool dark = false, bool otherUnnamed = false, bool meUnnamed = false}) async {
   await tester.binding.setSurfaceSize(Size(width, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final c = ProviderContainer(overrides: [
     currentRoleProvider.overrideWith(_Role.new),
     releaseModeProvider.overrideWithValue(false),
     meIdProvider.overrideWithValue(FakeMembersRepository.meId),
-    membersRepositoryProvider.overrideWithValue(_Repo(name: name, email: email, otherUnnamed: otherUnnamed)),
+    membersRepositoryProvider.overrideWithValue(_Repo(name: name, email: email, otherUnnamed: otherUnnamed, meUnnamed: meUnnamed)),
     workspaceAdminRepositoryProvider.overrideWithValue(FakeWorkspaceAdminRepository(now: () => DateTime.utc(2026, 12, 5))),
   ]);
   addTearDown(c.dispose);
@@ -131,6 +131,18 @@ void main() {
     expect(find.byKey(const Key('transfer-unnamed')), findsNothing);
     await _hold(tester);
     expect(_transferred(tester), isTrue);
+  });
+
+  testWidgets('chủ sở hữu và người nhận đều chưa đặt tên: không thể nhầm nên vẫn chuyển được', (tester) async {
+    await _pump(tester, email: null, meUnnamed: true);
+    expect(find.byKey(const Key('transfer-unnamed')), findsNothing);
+    await _hold(tester);
+    expect(_transferred(tester), isTrue);
+  });
+
+  testWidgets('email rỗng cũng ẩn dòng email', (tester) async {
+    await _pump(tester, email: '');
+    expect(_in(find.text('')), findsNothing);
   });
 
   testWidgets('người nhận có tên thì không khóa dù người khác chưa đặt tên', (tester) async {
