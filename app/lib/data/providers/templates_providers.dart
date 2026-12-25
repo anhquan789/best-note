@@ -3,6 +3,7 @@ import 'dart:ui' show Locale;
 
 import '../../core/state/prefs.dart';
 import '../errors/err_code.dart';
+import 'silent_reload.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -36,14 +37,29 @@ String? validateTemplateName(String raw, List<NoteTemplate> existing, {String? e
 /// Danh sách mẫu (có sẵn + của team). Cùng quy ước với folders/tags: cập nhật lạc quan và hoàn lại khi lỗi,
 /// kiểm tên và quyền (editor+) trong notifier; mẫu có sẵn không đổi tên/xóa được.
 class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
-  @override
-  Future<List<NoteTemplate>> build() async {
+  late SilentReload<List<NoteTemplate>> _reload;
+
+  Future<List<NoteTemplate>> _load({required bool watch}) async {
     // Theo ngôn ngữ đang chọn: đổi ngôn ngữ ở Cài đặt thì tên và nội dung mẫu có sẵn đổi theo. Đọc trước khi chờ để theo dõi đúng.
-    final locale = ref.watch(effectiveLocaleProvider);
-    final custom = await ref.watch(templatesRepositoryProvider).load();
+    final locale = watch ? ref.watch(effectiveLocaleProvider) : ref.read(effectiveLocaleProvider);
+    final custom = await (watch ? ref.watch(templatesRepositoryProvider) : ref.read(templatesRepositoryProvider)).load();
     // Mẫu có sẵn là nội dung sản phẩm: luôn ở đầu danh sách, dù repository là thật hay giả.
     final builtIn = builtInTemplatesFor(lookupAppLocalizations(locale));
     return [...builtIn, ...custom.where((t) => t.custom)];
+  }
+
+  @override
+  Future<List<NoteTemplate>> build() {
+    // Mẫu của nhóm kéo về từ máy khác tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
+    _reload = SilentReload(
+      load: () => _load(watch: false),
+      apply: (d) {
+        if (state.hasValue) state = AsyncData(d);
+      },
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    return _load(watch: true);
   }
 
   List<NoteTemplate> get _items => state.asData?.value ?? const [];
@@ -60,6 +76,7 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
   }
 
   Future<T> _guard<T>(List<NoteTemplate> rollback, Future<T> Function() op) async {
+    _reload.begin();
     try {
       return await op();
     } on TemplateException {
@@ -68,6 +85,8 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
     } catch (_) {
       state = AsyncData(rollback);
       throw TemplateException(ErrCode.actionFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
