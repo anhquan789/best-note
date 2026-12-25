@@ -57,11 +57,15 @@ class SyncStatusPage extends ConsumerWidget {
         onEnable: () => ref.read(syncOptInProvider.notifier).enable(),
         onOpenConflict: () async {
           final ids = await ref.read(conflictOpIdsProvider.future);
-          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/conflict/${ids.first}');
+          if (ids.isEmpty) return;
+          await ref.read(syncOpOpenerProvider)(ids.first);
+          if (context.mounted) context.push('/notes/sync/conflict/${ids.first}');
         },
         onOpenRejected: () async {
           final ids = await ref.read(rejectedOpIdsProvider.future);
-          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/rejected/${ids.first}');
+          if (ids.isEmpty) return;
+          await ref.read(syncOpOpenerProvider)(ids.first);
+          if (context.mounted) context.push('/notes/sync/rejected/${ids.first}');
         },
       ),
     );

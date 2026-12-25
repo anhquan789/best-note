@@ -143,6 +143,18 @@ class OutboxDao {
     return (await q.getSingle()).read(n) ?? 0;
   }
 
+  /// Thao tác theo trạng thái của MỌI không gian trong cùng DB (Trung tâm đồng bộ liệt kê cả không gian chung), kèm mã không gian, theo thứ tự xếp hàng.
+  Future<List<({String workspaceId, OutboxOp op})>> byStatusEverywhere(OutboxStatus status) async => [
+        for (final r in await (_db.select(_t)
+              ..where((r) => r.status.equals(status.index))
+              ..orderBy([(r) => OrderingTerm.asc(r.seq)]))
+            .get())
+          (workspaceId: r.workspaceId, op: _toOp(r)),
+      ];
+
+  /// Không gian chứa thao tác [opId] (null nếu không còn).
+  Future<String?> workspaceOfOp(String opId) async => (await (_db.select(_t)..where((r) => r.opId.equals(opId))..limit(1)).getSingleOrNull())?.workspaceId;
+
   Future<List<OutboxOp>> byStatus(OutboxStatus status) async => [
         for (final r in await (_db.select(_t)
               ..where((r) => _ws(r) & r.status.equals(status.index))
