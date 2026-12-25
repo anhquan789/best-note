@@ -27,5 +27,5 @@ Chủ sở hữu, quản trị viên tạo mã mời; người nhận dán mã, 
 
 ## Ghi chú / việc còn lại
 - Liên kết sâu `/join/<mã>` cần tên miền và cấu hình iOS/Android (chủ dự án).
-- Ghi chú của không gian mới được kéo về máy nhưng màn hình chỉ hiện sau Q189.
+- Bấm "Mở ghi chú" sau khi tham gia thì chuyển sang không gian đó (nội dung theo không gian: Q189); không tải được danh sách thì giữ nguyên nơi đang mở.
 - Chưa thử với Functions đã deploy.
