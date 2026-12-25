@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 
+import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
 
 class _Docs implements NoteDocumentsRepository {
@@ -136,6 +137,30 @@ void main() {
       await put(store, 't3', 't3', 'u2', 'da-xoa', 'Đoạn đã bỏ', 'Đoạn này còn cần không?', 7);
       await pump(tester, repo: cloud(store, 'u1'), dark: dark);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/cmt_shared_${dark ? 'dark' : 'light'}.png'));
+    });
+  }
+
+  testWidgets('mất quyền khi màn đang mở: khối "không có quyền", không còn chữ bình luận cũ', (tester) async {
+    final store = InMemoryDocStore();
+    await store.commit([DocWrite.set('workspaces/w1/notes/n1/comments/t1', {'threadId': 't1', 'blockId': 'b', 'quote': 'Chốt', 'by': 'u2', 'body': 'Lời riêng của nhóm', 'at': DateTime.utc(2026, 12, 24)}, merge: false)]);
+    await pump(tester, repo: cloud(store, 'u1'));
+    expect(find.text('Lời riêng của nhóm'), findsOneWidget);
+    store.revoke();
+    await tester.pumpAndSettle();
+    expect(find.text(vi.commentsNoAccessTitle), findsOneWidget);
+    expect(find.text('Lời riêng của nhóm'), findsNothing);
+    expect(find.byKey(const Key('cmt-error')), findsNothing);
+  });
+
+  for (final dark in [false, true]) {
+    testWidgets('ảnh: mất quyền ${dark ? 'tối' : 'sáng'}', (tester) async {
+      useTolerantGoldenComparator();
+      final store = InMemoryDocStore();
+      await pump(tester, repo: cloud(store, 'u1'), dark: dark);
+      store.revoke();
+      await tester.pumpAndSettle();
+      expect(find.text(vi.commentsNoAccessTitle), findsOneWidget);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/comments_no_access_${dark ? 'dark' : 'light'}.png'));
     });
   }
 }

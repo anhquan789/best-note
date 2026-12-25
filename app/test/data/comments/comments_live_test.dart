@@ -22,6 +22,25 @@ const root = 'workspaces/$w/notes/n1/comments';
 
 class _Store extends InMemoryDocStore {
   bool offline = false;
+
+  /// Mỗi trang đã đọc: (sau mã nào, số tài liệu trả về).
+  final pages = <(String?, int)>[];
+  int listens = 0;
+  final watchLimits = <int>[];
+
+  @override
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
+    final r = await super.pageById(collectionPath, afterId: afterId, limit: limit);
+    pages.add((afterId, r.length));
+    return r;
+  }
+
+  @override
+  Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) {
+    listens++;
+    watchLimits.add(limit);
+    return super.watch(collectionPath, limit: limit);
+  }
   @override
   Future<List<DocSnap>> list(String collectionPath, {required int limit}) async {
     if (offline) throw const DocUnavailable();
@@ -201,5 +220,50 @@ void main() {
     screen.close();
     await pumpEvents();
     expect(store.watchers, 0);
+  });
+
+  test('tải theo con trỏ: trang 3 không đọc lại trang 1 và 2', () async {
+    final db = memory(), store = _Store();
+    for (var i = 0; i < 7; i++) {
+      await put(store, 'c$i', 'lời $i', minute: i);
+    }
+    expect(await repoOn(db, store, page: 3).load('n1'), hasLength(7));
+    expect(store.pages, [(null, 3), ('c2', 3), ('c5', 1)]);
+  });
+
+  test('đang nghe nhiều hơn một trang: không mở lại người nghe, bình luận mới vẫn tự hiện', () async {
+    final db = memory(), store = _Store();
+    for (var i = 0; i < 7; i++) {
+      await put(store, 'c$i', 'lời $i', minute: i);
+    }
+    final seen = <int>[];
+    final sub = repoOn(db, store, page: 3).watch('n1').listen((t) => seen.add(t.length));
+    addTearDown(sub.cancel);
+    await pumpEvents();
+    await put(store, 'a-som', 'đầu danh sách mã', minute: 8);
+    await put(store, 'z-muon', 'cuối danh sách mã', minute: 9);
+    await pumpEvents();
+    expect((seen.last, store.listens, store.watchedReads > 0), (9, 1, true));
+    expect(store.watchLimits.single, lessThanOrEqualTo(10000), reason: 'Firestore từ chối truy vấn có limit trên 10.000');
+  });
+
+  test('bản lưu giữ đúng tiếng Nhật, emoji và giờ UTC', () async {
+    final db = memory();
+    final at = DateTime.utc(2026, 5, 1, 23, 59, 58, 123);
+    await db.comments.replace('n1', {'c': {'body': '予算を決める 👍🏽 — họp', 'at': at, 'resolvedAt': null}});
+    final got = (await db.comments.load('n1'))['c']!;
+    expect((got['body'], got['at'], (got['at']! as DateTime).isUtc, got['resolvedAt']), ('予算を決める 👍🏽 — họp', at, true, null));
+  });
+
+  test('lỗi mất quyền đến trước khi lần tải đầu xong: không bị kết quả tải ghi đè', () async {
+    final db = memory(), store = _Store();
+    await put(store, 't1', 'x');
+    final c = ProviderContainer(overrides: [commentsRepositoryProvider.overrideWithValue(repoOn(db, store))]);
+    addTearDown(c.dispose);
+    c.listen(commentThreadsProvider('n1'), (_, _) {});
+    final failed = c.read(commentThreadsProvider('n1').notifier).fail(const CommentException(CommentError.forbidden), StackTrace.current);
+    await failed;
+    await pumpEvents();
+    expect(c.read(commentThreadsProvider('n1')).error, isA<CommentException>());
   });
 }

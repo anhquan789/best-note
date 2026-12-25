@@ -105,6 +105,24 @@ void docStoreContract(String name, Future<DocStore> Function() fresh, {Object? s
       expect(await s.list('$root/tags', limit: 10), isEmpty);
     });
 
+    test('pageById: duyệt hết theo mã tài liệu, không sót không trùng, không lẫn bộ sưu tập khác', () async {
+      final p = s;
+      if (p is! PagedDocStore) fail('kho này phải đọc được theo trang');
+      await s.commit([
+        for (final id in ['d', 'a', 'e', 'c', 'b']) DocWrite.set('$root/notes/$id', {'name': id}),
+        DocWrite.set('$root/tags/a1', {'name': 'khác'}),
+      ]);
+      final pages = <List<String>>[];
+      String? after;
+      do {
+        final page = await p.pageById('$root/notes', afterId: after, limit: 2);
+        pages.add([for (final d in page) d.id]);
+        after = page.length < 2 ? null : page.last.id;
+      } while (after != null);
+      expect(pages, [['a', 'b'], ['c', 'd'], ['e']]);
+      expect(await p.pageById('$root/folders', limit: 2), isEmpty);
+    });
+
     test('DocWrite.delete: xóa tài liệu; xóa tài liệu chưa có không lỗi; lẫn với ghi trong cùng một commit', () async {
       await s.commit([DocWrite.set('$root/notes/a', {'k': 1}), DocWrite.set('$root/notes/b', {'k': 2})]);
       await s.commit([DocWrite.delete('$root/notes/a'), DocWrite.set('$root/notes/c', {'k': 3})]);
