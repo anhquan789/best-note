@@ -29,7 +29,7 @@ import '../../l10n/l10n.dart';
 
 /// SCR-SRCH-HOME — tìm chung, hai tab Ghi chú / Sự kiện. Trạng thái: default, loading, empty (không kết quả),
 /// error, noaccess, ngoại tuyến. [noAccess] chỉ để thử trạng thái (prototype `?state=noaccess`).
-/// TODO: tìm theo nội dung đầy đủ chờ repository thật (hiện tìm trong tiêu đề, xem trước, thẻ).
+/// Ghi chú: tìm trong tiêu đề, toàn văn ([noteBodiesProvider]) và thẻ; ghi chú khóa chỉ khớp tiêu đề.
 class SearchPage extends ConsumerStatefulWidget {
   const SearchPage({super.key, this.noAccess = false});
   final bool noAccess;
@@ -197,7 +197,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     final tags = ref.watch(tagsProvider).asData?.value ?? const <Tag>[];
     // Chưa gõ và chưa chọn bộ lọc: chỉ hiện Gần đây, Thử ngay và dòng quyền riêng tư (theo prototype), không dựng cả danh sách ghi chú.
     final idle = q.trim().isEmpty && _folder.isEmpty && _tag.isEmpty;
-    final hits = idle ? const <SearchHit>[] : searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name});
+    final bodies = ref.watch(noteBodiesProvider);
+    final hits = idle ? const <SearchHit>[] : searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name}, bodies: bodies.value);
+    // Toàn văn còn đang nạp thì chưa được nói "không có kết quả".
+    final stillLoading = !idle && hits.isEmpty && bodies.isLoading && !bodies.hasValue;
     final recents = ref.watch(recentSearchesProvider);
     final folders = ref.watch(foldersProvider).asData?.value ?? const <Folder>[];
     final folderNames = {for (final f in folders) f.id: f.name};
@@ -209,7 +212,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             if (recents.isNotEmpty) _Recents(items: recents, onPick: (s) => _ctrl.text = s, onRemove: (s) => ref.read(recentSearchesProvider.notifier).remove(s), onClear: () => ref.read(recentSearchesProvider.notifier).clear()),
             _TryNow(onPick: (s) => _ctrl.text = s),
             _PrivacyNote(workspace: ref.watch(currentWorkspaceProvider)?.name ?? context.l10n.settingsPrefsExportWorkspaceFallback),
-          ] else if (hits.isEmpty)
+          ] else if (stillLoading)
+            const NotesSkeleton()
+          else if (hits.isEmpty)
             StateBlock(
               art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
               title: q.trim().isEmpty ? context.l10n.searchEmptyAllTitle : context.l10n.searchNoResultTitle(q.trim()),
@@ -610,7 +615,7 @@ class _HitRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final n = hit.note;
-    final snip = snippet(n.preview, hit.bodyRanges);
+    final snip = snippet(hit.body, hit.bodyRanges);
     return Semantics(
       button: true,
       label: n.title,
@@ -624,7 +629,14 @@ class _HitRow extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text.rich(markedSpan(n.title, hit.titleRanges, ts(t.ink, AppTokens.tBody, w: FontWeight.w700), t)),
             const SizedBox(height: AppTokens.s1),
-            Text.rich(markedSpan(snip.text, snip.ranges, ts(t.ink2, AppTokens.tSm, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
+            if (n.locked)
+              Row(children: [
+                AppIcon.sm('lock', color: t.ink3),
+                const SizedBox(width: AppTokens.s1),
+                Text(context.l10n.noteActLockedPreview, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+              ])
+            else
+              Text.rich(markedSpan(snip.text, snip.ranges, ts(t.ink2, AppTokens.tSm, h: 1.4), t), maxLines: 3, overflow: TextOverflow.ellipsis),
             const SizedBox(height: AppTokens.s1),
             NoteTimeLabel(note: n, builder: (context, label) => Text([if (folderName.isNotEmpty) folderName, label].join(' · ') + (hit.foldedMatch ? context.l10n.searchFoldedMatch : ''), style: ts(t.ink3, AppTokens.tXs))),
           ]),

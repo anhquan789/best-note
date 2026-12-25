@@ -2,7 +2,11 @@ import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../models/member.dart';
 import '../models/note.dart';
+import '../models/note_document.dart';
 import '../repositories/notes_repository.dart';
+
+/// Toàn văn để xem trước và tìm kiếm: mỗi khối một đoạn, gộp khoảng trắng.
+String noteBodyText(NoteDocument doc) => doc.blocks.map((b) => b.plainText.replaceAll(RegExp(r'\s+'), ' ').trim()).where((t) => t.isNotEmpty).join(' ');
 
 /// Danh sách ghi chú đọc từ Drift. Nhãn giờ tính lúc vẽ (`NoteItem.timeAt`).
 class DriftNotesRepository implements NotesRepository {
@@ -35,7 +39,7 @@ class DriftNotesRepository implements NotesRepository {
       );
 
   static String _preview(NoteRecord r) {
-    final text = r.doc.blocks.map((b) => b.plainText.replaceAll(RegExp(r'\s+'), ' ').trim()).where((t) => t.isNotEmpty).join(' ');
+    final text = noteBodyText(r.doc);
     final runes = text.runes.toList();
     return runes.length <= _previewMax ? text : '${String.fromCharCodes(runes.take(_previewMax))}…';
   }
