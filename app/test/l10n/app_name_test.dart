@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Q222: tên app lấy từ một chỗ ([AppEnv.appName]) rồi truyền vào chữ; không viết cứng.
 void main() {
-  const names = ['Team Notes', 'TeamNotes', 'Ghi chú Team', 'チームノート', 'Best Note'];
+  const names = ['Team Calendar Notes', 'Team Notes', 'TeamNotes', 'Ghi chú Team', 'チームノート', 'Best Note'];
 
   test('ARB không viết cứng tên app', () {
     final found = <String>[];
@@ -20,6 +20,16 @@ void main() {
         if (names.any(l.contains)) found.add('$f: ${l.trim()}');
       }
     }
+    expect(found, isEmpty);
+  });
+
+  test('mã Dart không viết cứng tên app ngoài app_env.dart và tệp sinh từ ARB', () {
+    final found = [
+      for (final f in Directory('lib').listSync(recursive: true).whereType<File>())
+        if (f.path.endsWith('.dart') && !f.path.endsWith('app_env.dart') && !f.uri.pathSegments.last.startsWith('app_localizations'))
+          for (final l in f.readAsLinesSync())
+            if (!l.trimLeft().startsWith('//') && names.any((n) => l.contains("'$n") || l.contains('"$n'))) '${f.path}: ${l.trim()}',
+    ];
     expect(found, isEmpty);
   });
 
