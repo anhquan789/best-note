@@ -13,6 +13,7 @@ import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 import '../db/database_file_name.dart' show encodeUidForKey;
 import '../repositories/auth_repository.dart';
 import '../sync/account_deletion.dart';
+import '../workspace/workspace_policy.dart' show WorkspaceSummary;
 import 'auth_providers.dart';
 import 'sync_providers.dart';
 
@@ -96,8 +97,11 @@ class _ExpectedExitAuth implements AccountAuth {
 
 /// Điều cần báo trước khi xóa tài khoản: không gian chung còn làm chủ (chặn việc xóa) và đang chờ xóa (sau đó không ai hoàn tác được).
 class AccountDeletionImpact {
-  const AccountDeletionImpact({this.blocking = const [], this.pending = const []});
+  const AccountDeletionImpact({this.blocking = const [], this.pending = const [], this.owned = const []});
   final List<String> blocking, pending;
+
+  /// Không gian còn chặn việc xóa (cùng thứ tự với [blocking]), kèm mã để mở đúng màn chuyển quyền/xóa.
+  final List<WorkspaceSummary> owned;
 }
 
 /// Không đọc được (ngoại tuyến...) thì không cảnh báo trước; lúc xóa máy chủ vẫn kiểm và từ chối.
@@ -106,7 +110,7 @@ final accountDeletionImpactProvider = FutureProvider.autoDispose<AccountDeletion
   final repo = ref.watch(workspaceAdminRepositoryProvider);
   if (repo == null) return const AccountDeletionImpact();
   final owned = [for (final w in await repo.loadAll()) if (w.id != localWorkspaceId && w.role == WorkspaceRole.owner) w];
-  return AccountDeletionImpact(blocking: [for (final w in owned) if (!w.pendingDeletion) w.name], pending: [for (final w in owned) if (w.pendingDeletion) w.name]);
+  return AccountDeletionImpact(owned: [for (final w in owned) if (!w.pendingDeletion) w], blocking: [for (final w in owned) if (!w.pendingDeletion) w.name], pending: [for (final w in owned) if (w.pendingDeletion) w.name]);
 }, retry: (_, _) => null);
 
 /// Lúc mở app: nếu lần trước xóa dở thì chạy tiếp (chỉ khi máy này có dấu; không có dấu thì không gọi mạng). Lỗi được nuốt, dấu giữ nguyên.

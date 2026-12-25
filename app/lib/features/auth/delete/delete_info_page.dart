@@ -1,22 +1,39 @@
 import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../data/providers/account_deletion_providers.dart';
+import '../../../data/providers/auth_providers.dart' show authRepositoryProvider;
 import '../widgets/auth_widgets.dart';
 import 'delete_widgets.dart';
 import '../../../core/theme/app_motion.dart';
 
 /// SCR-AUTH-DELETE-INFO — nói rõ 5 hậu quả; chạm từng mục để mở chi tiết.
-class DeleteInfoPage extends StatefulWidget {
+class DeleteInfoPage extends ConsumerStatefulWidget {
   const DeleteInfoPage({super.key});
 
   @override
-  State<DeleteInfoPage> createState() => _DeleteInfoPageState();
+  ConsumerState<DeleteInfoPage> createState() => _DeleteInfoPageState();
 }
 
-class _DeleteInfoPageState extends State<DeleteInfoPage> {
+class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
+  bool _leaving = false;
+
+  /// Không còn làm chủ không gian chung nào thì bỏ qua bước xử lý. Không đọc được thì KHÔNG coi là không có.
+  Future<void> _continue() async {
+    if (_leaving) return;
+    _leaving = true;
+    var needs = true;
+    try {
+      needs = (await ref.read(accountDeletionImpactProvider.future)).owned.isNotEmpty;
+    } catch (_) {}
+    _leaving = false;
+    if (mounted) context.push(needs ? '/delete/owner' : '/delete/confirm');
+  }
+
   List<(String, String, String)> get _items => [
     ('user', context.l10n.authDelInfo1Title, context.l10n.authDelInfo1Text),
     ('users', context.l10n.authDelInfo2Title, context.l10n.authDelInfo2Text),
@@ -37,12 +54,14 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    ref.watch(accountDeletionImpactProvider); // đọc sẵn để nút Tiếp tục không phải chờ
+    final email = ref.watch(authRepositoryProvider).currentUser?.email ?? '';
     return DeleteScaffold(
       title: context.l10n.authDelInfoTitle,
       bottom: Row(children: [
         Expanded(child: PillButton(label: context.l10n.authDelInfoKeep, kind: BtnKind.tonal, onTap: () => context.canPop() ? context.pop() : context.go('/settings/profile'))),
         const SizedBox(width: AppTokens.s3),
-        Expanded(child: PillButton(label: context.l10n.authDelInfoContinue, kind: BtnKind.danger, onTap: () => context.push('/delete/owner'))),
+        Expanded(child: PillButton(key: const Key('del-info-continue'), label: context.l10n.authDelInfoContinue, kind: BtnKind.danger, onTap: _continue)),
       ]),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s5),
@@ -102,19 +121,27 @@ class _DeleteInfoPageState extends State<DeleteInfoPage> {
               ]),
               Padding(
                 padding: const EdgeInsets.only(left: AppTokens.d30, top: AppTokens.s1),
-                child: SizedBox(
-                  height: AppTokens.touchMin,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(context.l10n.authDelInfoExport,
-                        style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+                child: Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    key: const Key('del-info-export'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => context.push('/settings/export'),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+                      alignment: Alignment.centerLeft,
+                      child: Text(context.l10n.authDelInfoExport,
+                          style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+                    ),
                   ),
                 ),
               ),
             ]),
           ),
-          const SizedBox(height: AppTokens.d14),
-          Text(context.l10n.authDelInfoAccount, style: ts(t.ink3, AppTokens.tXs)),
+          if (email.isNotEmpty) ...[
+            const SizedBox(height: AppTokens.d14),
+            Text(context.l10n.authDelInfoAccount(email), key: const Key('del-info-account'), style: ts(t.ink3, AppTokens.tXs)),
+          ],
         ],
       ),
     );

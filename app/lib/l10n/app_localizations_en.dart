@@ -8315,14 +8315,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDelInfo2Text =>
-      'You leave 3 workspaces: Studio Hoa Mai, Kuma 開発チーム, Gia đình. If you own one, you must transfer ownership or delete it first (next step).';
+      'You leave every shared workspace. Workspaces you own must be transferred or deleted first (next step).';
 
   @override
   String get authDelInfo3Title => 'What you created stays for your team';
 
   @override
   String get authDelInfo3Text =>
-      'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Deleted user” (assumption, pending confirmation).';
+      'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Former member”.';
 
   @override
   String get authDelInfo4Title => 'Sign-in links are revoked';
@@ -8336,7 +8336,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDelInfo5Text =>
-      'You\'re signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy (the number of days is set by legal).';
+      'You\'re signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy.';
 
   @override
   String get authDelInfoTitle => 'Delete account';
@@ -8361,8 +8361,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authDelInfoExport => 'Export data first';
 
   @override
-  String get authDelInfoAccount =>
-      'You\'re deleting the account signed in with Google (quan@example.com).';
+  String authDelInfoAccount(String email) {
+    return 'You are deleting the account $email.';
+  }
 
   @override
   String get authDelOwnerTitle => 'Take care of your workspaces';
@@ -8385,52 +8386,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each workspace needs an owner or must be deleted';
 
   @override
-  String get authDelOwnerTodoHead => 'TO HANDLE';
-
-  @override
-  String get authDelOwnerWs1Sub => '6 members · you are the owner';
-
-  @override
   String get authDelOwnerTransfer => 'Transfer ownership';
 
   @override
   String get authDelOwnerDelete => 'Delete workspace';
 
   @override
-  String get authDelOwnerSoloName => 'Quân\'s own corner';
-
-  @override
-  String get authDelOwnerSoloSub =>
-      'Only you · will be deleted with the account';
-
-  @override
-  String get authDelOwnerSoloAck =>
-      'I understand this workspace and its 12 notes will be deleted';
-
-  @override
-  String get authDelOwnerMemberHead => 'YOU\'RE ONLY A MEMBER — NOTHING TO DO';
-
-  @override
-  String get authDemoWsKuma => 'Kuma 開発チーム';
-
-  @override
-  String get authDelOwnerMemberSub =>
-      'You\'re removed; content stays for your team';
-
-  @override
   String get authDelOwnerRoleEditor => 'Editor';
-
-  @override
-  String get authDemoWsFamily => 'Family';
-
-  @override
-  String get authDelOwnerRoleAdmin => 'Admin';
-
-  @override
-  String get authDelOwnerHandled => 'Handled';
-
-  @override
-  String get authDelOwnerPending => 'Not handled';
 
   @override
   String get authAuthBack => 'Back';
@@ -8539,7 +8501,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'You can export your data and delete your account in the app or on the website. The deletion period follows the policy (set by legal).';
+      'You can export your data and delete your account in the app or on the website. The deletion period follows the Privacy Policy.';
 
   @override
   String get authLegalT1Title => 'Accepting the terms';
@@ -13135,4 +13097,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsTransferAmbiguous =>
       'Several members have no name, so they can’t be told apart. Ask this person to set a name in Profile first.';
+
+  @override
+  String get authDelOwnerLoadFail =>
+      'Couldn’t check which workspaces you own. You need a connection to continue.';
 }
