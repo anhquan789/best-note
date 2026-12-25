@@ -86,8 +86,8 @@ void main() {
     test('reauthenticate cần mật khẩu nên báo sessionExpired (UI đưa về màn đăng nhập)', () async {
       await expectCode(repo.reauthenticate(), AuthErrorCode.sessionExpired);
     });
-    test('signIn theo Google/Apple chưa hỗ trợ: lỗi rõ ràng, không đăng nhập', () async {
-      await expectCode(repo.signIn(AuthProviderKind.google), AuthErrorCode.unknown);
+    test('signIn theo Google/Apple khi chưa nối cổng nhà cung cấp: notConfigured, không đăng nhập', () async {
+      await expectCode(repo.signIn(AuthProviderKind.google), AuthErrorCode.notConfigured);
       expect(repo.currentUser, isNull);
     });
   });
@@ -106,7 +106,7 @@ void main() {
       'network-request-failed': AuthErrorCode.network,
       'user-token-expired': AuthErrorCode.sessionExpired,
       'requires-recent-login': AuthErrorCode.sessionExpired,
-      'operation-not-allowed': AuthErrorCode.unknown,
+      'operation-not-allowed': AuthErrorCode.notConfigured,
       'mã-lạ-chưa-từng-thấy': AuthErrorCode.unknown,
     };
     for (final e in table.entries) {
