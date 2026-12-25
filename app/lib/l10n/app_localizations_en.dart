@@ -3693,14 +3693,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReachHintTitle =>
-      'Tap at least 3 points to see suggestions';
+      'Tap at least 3 points to see the result';
 
   @override
   String get settingsReachHintText =>
       'Tap in different directions: near the edge, in the middle, and far up.';
 
   @override
-  String get settingsReachResultHead => '3 · Result and suggestions';
+  String get settingsReachResultHead => '3 · Result';
 
   @override
   String get settingsReachSavedHint =>
@@ -3717,20 +3717,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReachNav => 'Navigation bar';
-
-  @override
-  String get settingsReachSuggestHead => 'Suggestions for your hand';
-
-  @override
-  String get settingsReachSuggestOneHand =>
-      'Move the toolbar to the bottom (one-handed mode)';
-
-  @override
-  String get settingsReachNoSuggest =>
-      'All main controls are already within reach; nothing to change.';
-
-  @override
-  String get settingsReachApplyAll => 'Apply all suggestions';
 
   @override
   String get settingsReachStudio => 'Fine-tune in Studio';

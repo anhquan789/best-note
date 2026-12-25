@@ -32,10 +32,9 @@ class _ReachPageState extends ConsumerState<ReachPage> {
     final hand = p.leftHand ? 'L' : 'R';
     final measured = measureThumb(hand, _taps);
     final thumb = measured ?? (saved.measured ? saved.thumbDp : null);
-    final lo = reachLayout(hand: hand, touch: p.touch, oneHand: saved.oneHand);
+    final lo = reachLayout(hand: hand, touch: p.touch);
     final anchor = reachAnchor(hand);
     ReachZone zone(List<Offset> pts) => zoneOf(pts.map((q) => (q - anchor).distance).reduce((a, b) => a + b) / pts.length, thumb!);
-    final sugg = thumb == null ? const <ReachSuggestion>[] : reachSuggestions(thumbDp: thumb, hand: hand, touch: p.touch, oneHand: saved.oneHand);
     Color zoneColor(ReachZone z) => switch (z) { ReachZone.green => t.success, ReachZone.yellow => t.warn, ReachZone.red => t.danger };
 
     return Scaffold(
@@ -133,15 +132,6 @@ class _ReachPageState extends ConsumerState<ReachPage> {
                   ]),
                 ),
               const SizedBox(height: AppTokens.s3),
-              Text(context.l10n.settingsReachSuggestHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
-              const SizedBox(height: AppTokens.s1),
-              if (sugg.isEmpty) Text(context.l10n.settingsReachNoSuggest, key: const Key('reach-nosugg'), style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
-              for (final sg in sugg) Text('• ${context.l10n.settingsReachSuggestOneHand}', key: Key('reach-sugg-${sg.name}'), style: ts(t.ink, AppTokens.tSm, h: 1.4)),
-              if (sugg.isNotEmpty) ...[
-                const SizedBox(height: AppTokens.s3),
-                PillButton(key: const Key('reach-apply-all'), label: context.l10n.settingsReachApplyAll, onTap: () => n.applyReachSuggestions(sugg, hand: hand)),
-              ],
-              const SizedBox(height: AppTokens.s2),
               PillButton(key: const Key('reach-studio'), label: context.l10n.settingsReachStudio, kind: BtnKind.text, onTap: () => context.push('/settings/studio')),
             ]),
           ],

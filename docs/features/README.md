@@ -159,6 +159,7 @@ Tổng: 247 thư mục chức năng.
 | [notif-row-style](notif-row-style/README.md) | Thông báo: dạng dòng theo prototype (avatar kèm biểu tượng loại, nhãn "Mới", thẻ theo nhóm) | WP-19 | `SCR-NOTIF-LIST` |
 | [offline-copy-truth](offline-copy-truth/README.md) | Báo mất mạng không hứa đồng bộ khi đồng bộ chưa chạy |  |  |
 | [offline-prefs-honest](offline-prefs-honest/README.md) | Màn "Dùng khi không có mạng" chỉ nói điều app làm thật (Q255) |  |  |
+| [one-hand-effect](one-hand-effect/README.md) | "Chế độ một tay" không có tác dụng (Q256) |  |  |
 | [outbox-coalesce](outbox-coalesce/README.md) | Gộp thao tác outbox `update` liên tiếp |  |  |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
 | [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |

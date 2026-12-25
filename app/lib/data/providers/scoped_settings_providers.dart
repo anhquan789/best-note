@@ -60,10 +60,8 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   /// Khôi phục lại toàn bộ giá trị (dùng cho "Hoàn tác" sau khi đặt lại).
   void restore(ScopedValues v) => _commit(v);
 
-  void setOneHand(bool v) => _commit(state.set(defLookOneHand, v));
   void saveReachResult({required String hand, required int thumbDp}) => _commit(saveReach(state, hand: hand, thumbDp: thumbDp));
   void changeReachHand(String hand) => _commit(changeHand(state, hand));
-  void applyReachSuggestions(List<ReachSuggestion> s, {required String hand}) => _commit(applySuggestions(state, s, hand: hand));
   void resetReachAll() => _commit(resetReach(state));
 
   void applyPresetTheme(ThemePreset p) => _commit(applyPreset(state, p));

@@ -1411,18 +1411,14 @@ Tổng: 3729 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `settingsReachSave` | settings | (nhóm: settings) | Xong, lưu kết quả | Done, save result | 完了して結果を保存 |  |  |
 | `settingsReachSample` | settings | (nhóm: settings) | Không muốn đo? Dùng cỡ tay trung bình | Don't want to measure? Use an average hand size | 測りたくない場合は平均的な手のサイズを使う |  |  |
 | `settingsReachPrivacy` | settings | (nhóm: settings) | Kết quả đo chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác. | The result is saved only on this device. It isn't sent anywhere or synced to other devices. | 結果はこの端末にのみ保存され、送信も他の端末への同期もされません。 |  |  |
-| `settingsReachHintTitle` | settings | (nhóm: settings) | Chạm ít nhất 3 điểm để xem gợi ý | Tap at least 3 points to see suggestions | 提案を見るには3か所以上タップしてください |  |  |
+| `settingsReachHintTitle` | settings | (nhóm: settings) | Chạm ít nhất 3 điểm để xem kết quả | Tap at least 3 points to see the result | 結果を見るには3か所以上タップしてください |  |  |
 | `settingsReachHintText` | settings | (nhóm: settings) | Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên. | Tap in different directions: near the edge, in the middle, and far up. | 端の近く、中央、上の方など、いろいろな方向をタップしてください。 |  |  |
-| `settingsReachResultHead` | settings | (nhóm: settings) | 3 · Kết quả và gợi ý | 3 · Result and suggestions | 3 · 結果と提案 |  |  |
+| `settingsReachResultHead` | settings | (nhóm: settings) | 3 · Kết quả | 3 · Result | 3 · 結果 |  |  |
 | `settingsReachSavedHint` | settings | (nhóm: settings) | Đang dùng kết quả đã lưu. Chạm lại để đo mới. | Using the saved result. Tap again to measure anew. | 保存した結果を使用中です。もう一度タップすると測り直します。 |  |  |
 | `settingsReachZoneHead` | settings | (nhóm: settings) | Điều khiển chính của app | The app's main controls | アプリの主な操作部 |  |  |
 | `settingsReachToolbar` | settings | (nhóm: settings) | Thanh công cụ | Toolbar | ツールバー |  |  |
 | `settingsReachFab` | settings | (nhóm: settings) | Nút + | + button | ＋ボタン |  |  |
 | `settingsReachNav` | settings | (nhóm: settings) | Thanh điều hướng | Navigation bar | ナビゲーションバー |  |  |
-| `settingsReachSuggestHead` | settings | (nhóm: settings) | Gợi ý cho bàn tay bạn | Suggestions for your hand | あなたの手への提案 |  |  |
-| `settingsReachSuggestOneHand` | settings | (nhóm: settings) | Đưa thanh công cụ xuống dưới (chế độ một tay) | Move the toolbar to the bottom (one-handed mode) | ツールバーを下に移動（片手モード） |  |  |
-| `settingsReachNoSuggest` | settings | (nhóm: settings) | Mọi điều khiển chính đã trong tầm với, không cần đổi gì. | All main controls are already within reach; nothing to change. | 主な操作部はすべて届く範囲にあり、変更の必要はありません。 |  |  |
-| `settingsReachApplyAll` | settings | (nhóm: settings) | Áp dụng tất cả gợi ý | Apply all suggestions | すべての提案を適用 |  |  |
 | `settingsReachStudio` | settings | (nhóm: settings) | Tinh chỉnh trong Studio | Fine-tune in Studio | スタジオで微調整 |  |  |
 | `settingsReachReset` | settings | (nhóm: settings) | Dùng mặc định (xóa kết quả đo) | Use defaults (clear measurement) | 既定を使う（測定結果を削除） |  |  |
 | `editSimImeTitle` | edit | (nhóm: edit) | Thử gõ tiếng Việt và tiếng Nhật | Try typing Vietnamese and Japanese | ベトナム語と日本語の入力を試す |  |  |

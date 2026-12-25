@@ -3639,14 +3639,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Kết quả đo chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác.';
 
   @override
-  String get settingsReachHintTitle => 'Chạm ít nhất 3 điểm để xem gợi ý';
+  String get settingsReachHintTitle => 'Chạm ít nhất 3 điểm để xem kết quả';
 
   @override
   String get settingsReachHintText =>
       'Chạm ở các hướng khác nhau: sát mép, giữa, và xa lên trên.';
 
   @override
-  String get settingsReachResultHead => '3 · Kết quả và gợi ý';
+  String get settingsReachResultHead => '3 · Kết quả';
 
   @override
   String get settingsReachSavedHint =>
@@ -3663,20 +3663,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsReachNav => 'Thanh điều hướng';
-
-  @override
-  String get settingsReachSuggestHead => 'Gợi ý cho bàn tay bạn';
-
-  @override
-  String get settingsReachSuggestOneHand =>
-      'Đưa thanh công cụ xuống dưới (chế độ một tay)';
-
-  @override
-  String get settingsReachNoSuggest =>
-      'Mọi điều khiển chính đã trong tầm với, không cần đổi gì.';
-
-  @override
-  String get settingsReachApplyAll => 'Áp dụng tất cả gợi ý';
 
   @override
   String get settingsReachStudio => 'Tinh chỉnh trong Studio';
