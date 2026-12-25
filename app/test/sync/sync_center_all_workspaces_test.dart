@@ -1,5 +1,6 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
@@ -10,10 +11,14 @@ import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
 import 'package:best_note/data/workspace/workspace_policy.dart';
+import 'package:best_note/features/sync/sync_status_page.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sqlite3/sqlite3.dart' as sql;
 
 class _Owner extends CurrentRoleNotifier {
@@ -107,4 +112,50 @@ void main() {
     expect(c.read(currentWorkspaceIdProvider), 'local-ws');
     expect(c.read(currentRoleProvider), WorkspaceRole.owner);
   });
+
+  test('đang mở cá nhân: đếm được xung đột ở không gian khác', () async {
+    final c = await make();
+    expect(await c.read(baseDatabaseProvider).outbox.countElsewhere(OutboxStatus.conflict), 1);
+    expect(await c.read(sharedConflictCountProvider.future), 1);
+  });
+
+  for (final kind in ['conflict', 'rejected']) {
+    testWidgets('chỉ không gian khác có mục "$kind": hàng vẫn hiện số và chạm được, mở đúng thao tác', (tester) async {
+      final opened = <String>[];
+      final router = GoRouter(routes: [
+        GoRoute(path: '/', builder: (_, _) => const Scaffold(body: SyncStatusPage())),
+        GoRoute(path: '/notes/sync/$kind/:id', builder: (_, s) => Text('chi tiết ${s.pathParameters['id']}')),
+      ]);
+      addTearDown(router.dispose);
+      await tester.pumpWidget(ProviderScope(
+        overrides: [
+          syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.synced))),
+          syncQueueProvider.overrideWith((ref) async => const <OutboxOp>[]),
+          sharedRejectedCountProvider.overrideWith((ref) async => kind == 'rejected' ? 2 : 0),
+          sharedConflictCountProvider.overrideWith((ref) async => kind == 'conflict' ? 2 : 0),
+          rejectedOpIdsProvider.overrideWith((ref) async => ['x1']),
+          conflictOpIdsProvider.overrideWith((ref) async => ['x1']),
+          syncOpOpenerProvider.overrideWithValue((id) async => opened.add(id)),
+        ],
+        child: MaterialApp.router(
+          theme: buildTheme(Brightness.light),
+          locale: const Locale('vi'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          routerConfig: router,
+        ),
+      ));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      final row = find.byKey(ValueKey('sync-row-$kind'));
+      expect(find.descendant(of: row, matching: find.text('2')), findsOneWidget);
+      expect(find.text(lookupAppLocalizations(const Locale('vi')).syncHeadSynced), findsNothing);
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(opened, ['x1']);
+      expect(find.text('chi tiết x1'), findsOneWidget);
+    });
+  }
 }
