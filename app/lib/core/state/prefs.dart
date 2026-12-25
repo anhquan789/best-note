@@ -1,5 +1,7 @@
 import 'dart:ui' show Locale;
 
+import '../services/device_time_zone.dart';
+import '../utils/zoned_time.dart';
 import 'package:flutter/material.dart' show ThemeMode, WidgetsBinding, WidgetsBindingObserver;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -339,7 +341,7 @@ const profileTimeZones = [defaultViewerTz, 'Asia/Tokyo', 'Asia/Singapore', 'UTC'
 
 const _viewerTzKey = 'pref.viewerTz';
 
-/// Múi giờ người xem chọn ở Hồ sơ, lưu trên máy; `null` = chưa chọn (dùng [defaultViewerTz]). Giá trị lưu lạ bị bỏ.
+/// Múi giờ người xem chọn ở Hồ sơ, lưu trên máy; `null` = chưa chọn (theo máy, không đọc được thì [defaultViewerTz]). Giá trị lưu lạ bị bỏ.
 /// `viewerTzProvider` (app_state.dart) đọc từ đây nên đổi ở Hồ sơ đổi giờ hiển thị ở khắp app.
 class ProfileTzNotifier extends Notifier<String?> {
   @override
@@ -353,6 +355,36 @@ class ProfileTzNotifier extends Notifier<String?> {
     state = tz;
     _save(ref.read(sharedPreferencesProvider), _viewerTzKey, tz);
   }
+
+  /// Bỏ lựa chọn: theo múi giờ của máy.
+  void followDevice() {
+    state = null;
+    try {
+      ref.read(sharedPreferencesProvider)?.remove(_viewerTzKey).catchError((Object _) => false);
+    } catch (_) {}
+  }
 }
+
+/// Múi giờ của máy (mã IANA đã kiểm); null = chưa đọc được hoặc mã lạ. Đọc lại khi app quay lại từ nền (`DayWatcher`).
+class DeviceTzNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    refresh();
+    return null;
+  }
+
+  Future<void> refresh() async {
+    String? zone;
+    try {
+      zone = await ref.read(deviceTimeZoneProvider).current();
+    } catch (_) {
+      zone = null;
+    }
+    if (!ref.mounted) return;
+    state = zone != null && isKnownZone(zone) ? zone : null;
+  }
+}
+
+final deviceTzProvider = NotifierProvider<DeviceTzNotifier, String?>(DeviceTzNotifier.new);
 
 final profileTzProvider = NotifierProvider<ProfileTzNotifier, String?>(ProfileTzNotifier.new);
