@@ -6236,5 +6236,8 @@
   "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân",
   "authLoginErrRevoke": "Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.",
   "authDelConfirmVerifyGoogle": "Xác minh bằng Google",
-  "authDelConfirmVerifyApple": "Xác minh bằng Apple"
+  "authDelConfirmVerifyApple": "Xác minh bằng Apple",
+  "authDelAppleByHand": "Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.",
+  "authDelAppleOtherDevice": "Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.",
+  "authErrWrongAccount": "Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản."
 }

@@ -202,6 +202,12 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
               ],
               if (!_verified && _real) ...[
                 const SizedBox(height: AppTokens.s3),
+                if (_methods.isEmpty)
+                  NoteBox(key: const Key('del-apple-device'), tone: NoteTone.warn, icon: 'info', text: context.l10n.authDelAppleOtherDevice)
+                else if (ref.read(accountAuthProvider)?.appleAccessRemovedByHand ?? false) ...[
+                  NoteBox(key: const Key('del-apple-hand'), tone: NoteTone.info, icon: 'info', text: context.l10n.authDelAppleByHand),
+                  const SizedBox(height: AppTokens.s3),
+                ],
                 if (_methods.contains(AuthProviderKind.password)) ...[
                   Container(
                     key: const Key('del-password'),

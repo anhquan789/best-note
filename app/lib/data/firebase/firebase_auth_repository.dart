@@ -223,15 +223,21 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
   @override
   Future<void> reauthenticateWithPassword(String password) => _guard(() => gateway.reauthenticate(password));
 
+  bool get _hasApple => gateway.linkedProviderIds.contains('apple.com');
+  bool get _appleHere => providers[AuthProviderKind.apple]?.availability.isAvailable ?? false;
+
+  @override
+  bool get appleAccessRemovedByHand => _hasApple && !_appleHere;
+
   @override
   List<AuthProviderKind> get reauthMethods {
     final ids = gateway.linkedProviderIds;
-    if (ids.contains('apple.com')) return const [AuthProviderKind.apple];
+    if (_hasApple && _appleHere) return const [AuthProviderKind.apple];
     final m = <AuthProviderKind>[
       if (ids.contains('password')) AuthProviderKind.password,
       if (ids.contains('google.com')) AuthProviderKind.google,
     ];
-    return m.isEmpty ? const [AuthProviderKind.password] : m;
+    return m.isEmpty && !_hasApple ? const [AuthProviderKind.password] : m;
   }
 
   @override
@@ -248,7 +254,7 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
   /// Apple: thu hồi token bằng mã vừa xin TRƯỚC khi xóa (lỗi thì chưa xóa gì, mã còn để thử lại); thu hồi xong thì không thu hồi lần hai.
   @override
   Future<void> revokeProviderAccess() async {
-    if (!gateway.linkedProviderIds.contains('apple.com') || _revoked) return;
+    if (!_hasApple || !_appleHere || _revoked) return;
     final code = _revokeCode;
     if (code == null) throw const AuthException(AuthErrorCode.sessionExpired); // phải xác minh lại bằng Apple để có mã
     try {

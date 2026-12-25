@@ -22423,6 +22423,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xác minh bằng Apple'**
   String get authDelConfirmVerifyApple;
+
+  /// No description provided for @authDelAppleByHand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.'**
+  String get authDelAppleByHand;
+
+  /// No description provided for @authDelAppleOtherDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.'**
+  String get authDelAppleOtherDevice;
+
+  /// No description provided for @authErrWrongAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.'**
+  String get authErrWrongAccount;
 }
 
 class _AppLocalizationsDelegate

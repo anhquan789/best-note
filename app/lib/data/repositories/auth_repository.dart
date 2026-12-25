@@ -10,7 +10,7 @@ class AuthUser {
 
 /// [cancelled]: người dùng đóng cửa sổ đăng nhập (không phải lỗi); [sessionExpired]: phải đăng nhập lại; [accountDeleted]: tài khoản đã bị xóa;
 /// [notConfigured]: nhà cung cấp chưa được cấu hình ở bản này; [accountExistsWithDifferentCredential]: email đã có tài khoản bằng phương thức khác (cần đăng nhập bằng cách cũ để liên kết).
-enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled, notConfigured, accountExistsWithDifferentCredential, revokeFailed }
+enum AuthErrorCode { cancelled, network, accountDeleted, sessionExpired, unknown, invalidEmail, wrongCredentials, emailInUse, weakPassword, tooManyRequests, accountDisabled, notConfigured, accountExistsWithDifferentCredential, revokeFailed, wrongAccount }
 
 class AuthException implements Exception {
   const AuthException(this.code, [this.message = '']);
@@ -55,9 +55,13 @@ abstract class AccountAuth {
   Future<void> reauthenticateWithPassword(String password);
 
   /// Cách xác minh lại dùng được cho tài khoản hiện tại. Có Apple thì CHỈ Apple (cần mã mới để thu hồi token); còn lại: mật khẩu và/hoặc Google.
+  /// Máy không có đăng nhập Apple (Android): các cách còn lại; rỗng = phải xóa trên máy Apple.
   List<AuthProviderKind> get reauthMethods;
 
-  /// Xác minh lại bằng [kind] (Google/Apple). Hủy → [AuthErrorCode.cancelled]; sai tài khoản → [AuthErrorCode.wrongCredentials].
+  /// Tài khoản có Apple nhưng máy này không thu hồi được token: người dùng tự gỡ quyền trong cài đặt Tài khoản Apple.
+  bool get appleAccessRemovedByHand;
+
+  /// Xác minh lại bằng [kind] (Google/Apple). Hủy → [AuthErrorCode.cancelled]; sai tài khoản → [AuthErrorCode.wrongAccount].
   /// Apple: giữ authorizationCode trong bộ nhớ cho [deleteAccount].
   Future<void> reauthenticateWithProvider(AuthProviderKind kind);
 
