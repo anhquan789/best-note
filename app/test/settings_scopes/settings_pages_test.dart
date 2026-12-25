@@ -88,61 +88,13 @@ void main() {
     expect(all['scopes']!.route, '/settings/scopes');
   });
 
+  // Lựa chọn không gian, số tháng và nút đặt lại đã bỏ (Q255); điều màn nói được kiểm ở test/settings/offline_prefs_honest_test.dart.
   group('SCR-SET-OFFLINE', () {
-    testWidgets('liệt kê không gian (không gồm nơi đã gỡ), mặc định chưa giữ sẵn gì, 3 tháng', (tester) async {
-      final c = await boot();
-      await pumpApp(tester, c, const OfflinePrefsPage());
-      for (final id in ['w1', 'w2', 'w3']) {
-        expect(find.byKey(Key('offline-ws-$id-switch')), findsOneWidget, reason: id);
-      }
-      expect(find.byKey(const Key('offline-ws-w4-switch')), findsNothing);
-      expect(find.text('Chưa giữ sẵn không gian nào'), findsOneWidget);
-      expect(find.textContaining('3 tháng'), findsWidgets);
-    });
-    testWidgets('bật một không gian và đổi số tháng: tóm tắt và bộ lưu đúng', (tester) async {
-      final c = await boot();
-      await pumpApp(tester, c, const OfflinePrefsPage());
-      await tapKey(tester, 'offline-ws-w1-switch');
-      expect(c.read(offlinePrefsProvider).workspaceIds, ['w1']);
-      await tapKey(tester, 'offline-months-6');
-      expect(c.read(offlinePrefsProvider).months, 6);
-      expect(find.text('Giữ sẵn 1 không gian · 6 tháng lịch'), findsOneWidget);
-      await tapKey(tester, 'offline-ws-w1-switch');
-      expect(find.text('Chưa giữ sẵn không gian nào'), findsOneWidget);
-    });
-    testWidgets('ngoại tuyến: vẫn chọn được, báo việc tải sẽ chờ có mạng', (tester) async {
-      final c = await boot(offline: true);
-      await pumpApp(tester, c, const OfflinePrefsPage());
-      expect(find.byKey(const Key('offline-wait-note')), findsOneWidget);
-      await tapKey(tester, 'offline-ws-w2-switch');
-      expect(c.read(offlinePrefsProvider).workspaceIds, ['w2']);
-    });
-    testWidgets('có mạng: không có ghi chú chờ', (tester) async {
-      final c = await boot();
-      await pumpApp(tester, c, const OfflinePrefsPage());
-      expect(find.byKey(const Key('offline-wait-note')), findsNothing);
-    });
-    testWidgets('Đặt lại nhóm Dữ liệu: về mặc định', (tester) async {
-      final c = await boot();
-      c.read(scopedSettingsProvider.notifier).setOfflineMonths(12);
-      c.read(scopedSettingsProvider.notifier).toggleOfflineWorkspace('w1', known: {'w1'});
-      await pumpApp(tester, c, const OfflinePrefsPage());
-      await tapKey(tester, 'offline-reset');
-      expect(c.read(offlinePrefsProvider).months, 3);
-      expect(c.read(offlinePrefsProvider).workspaceIds, isEmpty);
-    });
     testWidgets('Xem dữ liệu đã tải mở màn dung lượng', (tester) async {
       final c = await boot();
       await pumpApp(tester, c, const OfflinePrefsPage());
       await tapKey(tester, 'offline-open-storage');
       expect(find.text('STORAGE'), findsOneWidget);
-    });
-    testWidgets('release chưa có danh sách không gian: báo chưa khả dụng, số tháng vẫn chỉnh được', (tester) async {
-      final c = await boot(release: true);
-      await pumpApp(tester, c, const OfflinePrefsPage());
-      expect(find.byKey(const Key('offline-no-workspaces')), findsOneWidget);
-      await tapKey(tester, 'offline-months-12');
-      expect(c.read(offlinePrefsProvider).months, 12);
     });
     testWidgets('chữ 200% tối không tràn', (tester) async {
       final c = await boot(offline: true);
