@@ -206,6 +206,7 @@
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-workspace-id-schema: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - attach-file-picker: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- auth-apple: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-firebase-email: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-google: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
