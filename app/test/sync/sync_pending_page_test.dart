@@ -34,6 +34,7 @@ Future<int> pump(
   addTearDown(() => tester.binding.setSurfaceSize(null));
   var syncs = 0;
   final c = ProviderContainer(overrides: [
+    syncBlockProvider.overrideWithValue(SyncBlock.none),
     syncStatusProvider.overrideWith((ref) => loading ? StreamController<SyncStatus>().stream : (error != null ? Stream<SyncStatus>.error(error) : Stream.value(status))),
     syncQueueProvider.overrideWith((ref) async => queue ?? items),
     syncNowActionProvider.overrideWithValue(() async => syncs++),
@@ -86,6 +87,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final c = ProviderContainer(overrides: [
+    syncBlockProvider.overrideWithValue(SyncBlock.none),
       syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.pending, pending: 3))),
       syncQueueProvider.overrideWith((ref) async => items),
       syncNowActionProvider.overrideWithValue(() async => calls.add(1)),
@@ -104,6 +106,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final c = ProviderContainer(overrides: [
+    syncBlockProvider.overrideWithValue(SyncBlock.none),
       syncStatusProvider.overrideWith((ref) => Stream.value(const SyncStatus(mode: SyncMode.offline, pending: 3))),
       syncQueueProvider.overrideWith((ref) async => items),
       syncNowActionProvider.overrideWithValue(() async => calls.add(1)),

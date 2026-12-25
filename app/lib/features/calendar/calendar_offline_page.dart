@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../core/widgets/sync_text.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/calendar/offline_queue.dart';
 import '../../data/db/outbox_op.dart';
@@ -34,6 +35,8 @@ class CalendarOfflinePage extends ConsumerWidget {
     final rejected = items.where((i) => i.state == OfflineItemState.rejected).firstOrNull;
     final syncing = status?.mode == SyncMode.syncing;
 
+    final block = ref.watch(syncBlockProvider);
+    final truth = syncPill(context.l10n, block: block, status: status, offline: offline);
     final String pill, hint;
     final String icon;
     final Color fg, bg;
@@ -43,12 +46,17 @@ class CalendarOfflinePage extends ConsumerWidget {
       (pill, hint, icon, fg, bg) = (context.l10n.calOfflineOfflinePill(waiting), context.l10n.calOfflineOfflineHint, 'cloud_off', t.warn, t.warnSoft);
     } else if (waiting > 0) {
       (pill, hint, icon, fg, bg) = (context.l10n.calOfflinePendingPill(waiting), context.l10n.calOfflineSyncingHint, 'cloud_sync', t.warn, t.warnSoft);
+    } else if (truth != null && truth.tone != SyncPillTone.ok) {
+      // Chưa đồng bộ được, lỗi, còn mục cần xem hoặc chưa đồng bộ lần nào: không ghi "đã đồng bộ xong" (#626).
+      final why = block != SyncBlock.none ? context.l10n.syncHeadDisabledText : (status == null ? '' : syncHeadline(context.l10n, status).text);
+      (pill, hint, icon, fg, bg) = (truth.text, why, 'cloud_off', t.warn, t.warnSoft);
     } else {
       (pill, hint, icon, fg, bg) = (context.l10n.calOfflineAllSynced, context.l10n.calOfflineOkHint, 'check', t.success, t.successSoft);
     }
 
     Widget syncButton() {
       if (syncing) return PillButton(label: context.l10n.calOfflineSending, kind: BtnKind.outline);
+      if (block != SyncBlock.none) return PillButton(label: context.l10n.syncHeadDisabled, kind: BtnKind.outline, leading: 'cloud_off');
       if (offline) return PillButton(label: context.l10n.calOfflineWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off');
       return PillButton(label: context.l10n.calOfflineSyncNow, leading: 'refresh', onTap: () => ref.read(syncNowActionProvider)());
     }

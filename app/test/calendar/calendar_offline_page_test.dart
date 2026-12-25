@@ -80,7 +80,9 @@ Future<void> open(
       currentRoleProvider.overrideWith(() => _Role(role)),
       calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
       clockProvider.overrideWithValue(() => DateTime(2026, 12, 4, 10)),
-      syncStatusProvider.overrideWith((ref) => Stream.value(SyncStatus(mode: mode, pending: pending, rejected: ops.where((o) => o.status == OutboxStatus.rejected).length))),
+      // Đồng bộ đang chạy được và đã từng thành công; trường hợp chưa bật nằm ở notes/sync_truth_test.dart.
+      syncBlockProvider.overrideWithValue(SyncBlock.none),
+      syncStatusProvider.overrideWith((ref) => Stream.value(SyncStatus(mode: mode, pending: pending, lastSyncedAt: DateTime.utc(2026, 12, 5), rejected: ops.where((o) => o.status == OutboxStatus.rejected).length))),
       syncQueueProvider.overrideWith((ref) async => ops),
       syncNowActionProvider.overrideWithValue(() async => syncCalls++),
     ],
