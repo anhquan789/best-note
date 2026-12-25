@@ -1,5 +1,5 @@
 import 'package:flutter/semantics.dart';
-import '../../../l10n/note_text_l10n.dart';
+import '../../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/tokens.dart';
@@ -10,6 +10,7 @@ import '../../../data/models/note.dart';
 import '../../../data/settings/gesture_prefs.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../../l10n/l10n.dart';
+import '../../../l10n/note_text_l10n.dart';
 
 const _lh = 1.45;
 
@@ -115,7 +116,7 @@ class NoteRow extends StatelessWidget {
                         ),
                         if (note.pinned) ...[const SizedBox(width: AppTokens.s1h), AppIcon.sm('pin', color: t.ink)],
                         const SizedBox(width: AppTokens.s1h),
-                        Text(context.l10n.noteTimeText(note.time), style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
+                        NoteTimeLabel(note: note, builder: (context, label) => Text(label, style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh))),
                         if (onActions != null) _MoreButton(label: context.l10n.noteActSemanticsMore(note.title), onTap: onActions!),
                       ],
                     ),

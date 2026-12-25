@@ -1,4 +1,5 @@
 import '../../l10n/note_text_l10n.dart';
+import '../../core/state/now.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -97,7 +98,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
     final role = ref.watch(currentRoleProvider);
     final offline = ref.watch(offlineProvider);
     final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
-    final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = ref.watch(clockProvider)();
+    final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = watchToday(ref);
     final th = threads.asData?.value.where((x) => x.id == widget.threadId).firstOrNull;
     final blocks = doc.asData?.value.blocks;
 

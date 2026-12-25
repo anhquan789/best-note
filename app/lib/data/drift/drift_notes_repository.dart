@@ -1,4 +1,3 @@
-import '../../core/utils/note_time.dart';
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../models/member.dart';
@@ -18,15 +17,13 @@ class DriftNotesRepository implements NotesRepository {
   Future<NotesSnapshot> loadNotes() async {
     final records = await db.notes.listActive();
     final members = {for (final m in await db.members.all()) m.id: m};
-    final at = now().toUtc(), tz = timeZone();
-    return NotesSnapshot(notes: [for (final r in records) _item(r, members[r.authorId], at, tz)]);
+    return NotesSnapshot(notes: [for (final r in records) _item(r, members[r.authorId])]);
   }
 
-  NoteItem _item(NoteRecord r, Member? author, DateTime now, String tz) => NoteItem(
+  NoteItem _item(NoteRecord r, Member? author) => NoteItem(
         id: r.id,
         title: r.doc.title,
         preview: _preview(r),
-        time: noteTimeOf(r.updatedAt, now, tz),
         pinned: r.pinned,
         folderId: r.doc.folderId,
         tagIds: r.tagIds,

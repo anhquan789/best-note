@@ -1,4 +1,4 @@
-import '../../l10n/note_text_l10n.dart';
+import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -195,7 +195,7 @@ class _Card extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            Text(context.l10n.noteTimeText(note.time), style: ts(t.ink3, AppTokens.tXs)),
+            NoteTimeLabel(note: note, builder: (context, label) => Text(label, style: ts(t.ink3, AppTokens.tXs))),
           ]),
         ),
         Positioned(

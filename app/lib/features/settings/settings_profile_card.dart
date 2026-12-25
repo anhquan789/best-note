@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/now.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -55,7 +56,7 @@ class SettingsProfileCard extends ConsumerWidget {
       sync = waiting == 0 ? l.settingsSyncOffline : l.settingsSyncOfflinePending(waiting);
     } else {
       final status = ref.watch(syncStatusProvider).asData?.value;
-      sync = formatLastSynced(l, status?.lastSyncedAt, ref.watch(clockProvider)(), ref.watch(viewerTzProvider));
+      sync = formatLastSynced(l, status?.lastSyncedAt, watchToday(ref), ref.watch(viewerTzProvider));
     }
 
     Widget row({required Key key, required String icon, required Color iconBg, required Color iconFg, required String caption, required String value, String? semantic, required VoidCallback onTap, Widget? trailing}) => Semantics(

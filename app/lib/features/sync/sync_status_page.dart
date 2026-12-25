@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import '../../core/state/now.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -30,7 +31,7 @@ class SyncStatusPage extends ConsumerWidget {
     final t = context.tokens;
     final status = ref.watch(syncStatusProvider);
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
     // Chỉ đọc khi đã có trạng thái: chưa đăng nhập/đang tải thì không mở DB vì con số này.
     final shared = status.hasValue ? ref.watch(sharedRejectedCountProvider).asData?.value ?? 0 : 0;
     final sharedConflicts = status.hasValue ? ref.watch(sharedConflictCountProvider).asData?.value ?? 0 : 0;

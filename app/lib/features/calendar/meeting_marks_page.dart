@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/state/now.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,7 +54,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final async = ref.watch(meetingEntriesProvider);
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
     final today = DateTime(now.year, now.month, now.day);
 
     Widget body;
