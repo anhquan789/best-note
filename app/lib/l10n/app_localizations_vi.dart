@@ -8165,7 +8165,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authAuthBack => 'Quay lại';
 
   @override
-  String get authIntroTitle1 => 'Cả team cùng viết một ghi chú';
+  String get authIntroTitle1 => 'Cả team dùng chung ghi chú';
 
   @override
   String get authIntroTitle2 => 'Lịch và ghi chú đi liền nhau';
@@ -8175,7 +8175,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authIntroText1 =>
-      'Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.';
+      'Bật đồng bộ là mọi người trong không gian thấy cùng một bản.';
 
   @override
   String get authIntroText2 =>
@@ -8183,7 +8183,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authIntroText3 =>
-      'Cứ viết và sửa; mọi thay đổi tự đồng bộ khi có mạng trở lại.';
+      'Cứ viết và sửa trên máy; khi đã bật đồng bộ, thay đổi tự gửi đi lúc có mạng.';
 
   @override
   String get authIntroSkip => 'Bỏ qua';
@@ -8196,9 +8196,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDemoAvatarJa => '田';
-
-  @override
-  String get authIntroViewing => '2 người đang xem';
 
   @override
   String get authDemoMeetingTitle => 'Họp kế hoạch quý 4';
@@ -8475,7 +8472,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authWelcomeLead =>
-      'Lịch và ghi chú cho cả team — cùng viết, cùng lên lịch, mất mạng vẫn làm việc.';
+      'Lịch và ghi chú cho cả team — dùng chung ghi chú, cùng lên lịch, mất mạng vẫn làm việc.';
 
   @override
   String get authWelcomeDate => 'Thứ Tư, 21/10/2026 · 14:30';
@@ -11088,7 +11085,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get edEdBannerViewer =>
-      'Chỉ xem: nội dung cập nhật theo thời gian thực nhưng bạn không gõ được.';
+      'Chỉ xem: bạn đọc được nhưng không sửa được ghi chú này.';
 
   @override
   String get edEdBannerCommenter =>

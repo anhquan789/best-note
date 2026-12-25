@@ -8436,7 +8436,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authAuthBack => 'Back';
 
   @override
-  String get authIntroTitle1 => 'The whole team writes one note';
+  String get authIntroTitle1 => 'The whole team shares notes';
 
   @override
   String get authIntroTitle2 => 'Calendar and notes go together';
@@ -8446,7 +8446,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIntroText1 =>
-      'See cursors and names of people editing with you — no more sending files back and forth.';
+      'Turn on sync and everyone in the workspace sees the same copy.';
 
   @override
   String get authIntroText2 =>
@@ -8454,7 +8454,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIntroText3 =>
-      'Just write and edit; every change syncs automatically when you\'re back online.';
+      'Just write and edit on your device; with sync on, changes are sent when you\'re online.';
 
   @override
   String get authIntroSkip => 'Skip';
@@ -8467,9 +8467,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDemoAvatarJa => '田';
-
-  @override
-  String get authIntroViewing => '2 people viewing';
 
   @override
   String get authDemoMeetingTitle => 'Q4 planning meeting';
@@ -8748,7 +8745,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authWelcomeLead =>
-      'Calendar and notes for the whole team — write together, schedule together, keep working offline.';
+      'Calendar and notes for the whole team — share notes, schedule together, keep working offline.';
 
   @override
   String get authWelcomeDate => 'Wednesday, 21/10/2026 · 14:30';
@@ -11462,7 +11459,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get edEdBannerViewer =>
-      'View only: content updates in real time but you can\'t type.';
+      'View only: you can read this note but can\'t edit it.';
 
   @override
   String get edEdBannerCommenter =>

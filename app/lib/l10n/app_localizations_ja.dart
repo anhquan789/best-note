@@ -7847,7 +7847,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authAuthBack => '戻る';
 
   @override
-  String get authIntroTitle1 => 'チーム全員で1つのノートを書く';
+  String get authIntroTitle1 => 'チームでノートを共有';
 
   @override
   String get authIntroTitle2 => 'カレンダーとノートが一体に';
@@ -7856,13 +7856,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authIntroTitle3 => 'オフラインでも作業できる';
 
   @override
-  String get authIntroText1 => '一緒に編集している人のカーソルと名前が見え、ファイルのやり取りは不要です。';
+  String get authIntroText1 => '同期をオンにすると、ワークスペースの全員が同じ内容を見られます。';
 
   @override
   String get authIntroText2 => 'すべてのイベントにノートページが付属：議題、決定事項、タスク。';
 
   @override
-  String get authIntroText3 => 'そのまま書いて編集するだけ。オンラインに戻ると変更は自動で同期されます。';
+  String get authIntroText3 => 'そのまま書いて編集するだけ。同期がオンなら、オンライン時に変更が自動で送信されます。';
 
   @override
   String get authIntroSkip => 'スキップ';
@@ -7875,9 +7875,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDemoAvatarJa => '田';
-
-  @override
-  String get authIntroViewing => '2人が閲覧中';
 
   @override
   String get authDemoMeetingTitle => 'Q4計画会議';
@@ -8145,7 +8142,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authWelcomeLead =>
-      'チーム全員のためのカレンダーとノート — 一緒に書き、一緒に予定を立て、オフラインでも作業できます。';
+      'チーム全員のためのカレンダーとノート — ノートを共有し、一緒に予定を立て、オフラインでも作業できます。';
 
   @override
   String get authWelcomeDate => '2026年10月21日 水曜日 · 14:30';
@@ -10671,7 +10668,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get edEdChipCommenter => 'コメントのみ';
 
   @override
-  String get edEdBannerViewer => '閲覧のみ：内容はリアルタイムで更新されますが、入力はできません。';
+  String get edEdBannerViewer => '閲覧のみ：このノートは読めますが、編集はできません。';
 
   @override
   String get edEdBannerCommenter => '閲覧とコメントはできますが、内容の編集はまだできません。';

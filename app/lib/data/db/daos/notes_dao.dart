@@ -72,12 +72,24 @@ class NotesDao {
 
   Future<void> restore(String id) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(const NoteRowsCompanion(deletedAt: Value(null), deletedBy: Value('')));
 
-  /// Xóa hẳn; khối và liên kết thẻ đi theo nhờ khóa ngoài `ON DELETE CASCADE`. Người gọi phải dọn đính kèm TRƯỚC (`AttachmentCleanup`) để xử lý outbox và tệp cục bộ.
-  Future<int> purge(String id) => (_db.delete(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).go();
+  /// Xóa hẳn; khối và liên kết thẻ đi theo nhờ khóa ngoài `ON DELETE CASCADE`, bình luận đã lưu (`comment_cache`, không có khóa ngoài) được gỡ trong cùng giao dịch.
+  /// Người gọi phải dọn đính kèm TRƯỚC (`AttachmentCleanup`) để xử lý outbox và tệp cục bộ.
+  Future<int> purge(String id) => _db.transaction(() async {
+        final n = await (_db.delete(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).go();
+        await _db.comments.deleteNote(id);
+        return n;
+      });
 
-  /// Xóa hẳn ghi chú trong thùng rác có deletedAt TRƯỚC [cutoff] (nghiêm ngặt: đúng mốc thì còn).
+  /// Xóa hẳn ghi chú trong thùng rác có deletedAt TRƯỚC [cutoff] (nghiêm ngặt: đúng mốc thì còn); bình luận đã lưu của chúng cũng bị gỡ, cùng giao dịch.
   /// TODO: chưa có nơi gọi; khi nối phải dọn đính kèm từng ghi chú (`AttachmentCleanup`) thay vì xóa hàng loạt thẳng.
-  Future<int> purgeTrashedBefore(DateTime cutoff) => (_db.delete(_db.noteRows)..where((t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(cutoff.toUtc()) & _ws(t))).go();
+  Future<int> purgeTrashedBefore(DateTime cutoff) => _db.transaction(() async {
+        final old = (_db.selectOnly(_db.noteRows)..addColumns([_db.noteRows.id])..where(_db.noteRows.deletedAt.isNotNull() & _db.noteRows.deletedAt.isSmallerThanValue(cutoff.toUtc()) & _ws(_db.noteRows)));
+        final ids = [for (final r in await old.get()) r.read(_db.noteRows.id)!];
+        for (final id in ids) {
+          await _db.comments.deleteNote(id);
+        }
+        return (_db.delete(_db.noteRows)..where((t) => t.deletedAt.isNotNull() & t.deletedAt.isSmallerThanValue(cutoff.toUtc()) & _ws(t))).go();
+      });
 
   NoteRowsCompanion _row(NoteRecord n) => NoteRowsCompanion.insert(
         workspaceId: _db.workspaceId,
