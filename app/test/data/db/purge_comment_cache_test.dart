@@ -31,20 +31,20 @@ void main() {
   test('xóa hẳn một ghi chú gỡ bình luận đã lưu của nó, giữ của ghi chú khác và của không gian khác', () async {
     await note(base, 'a');
     await note(base, 'b');
-    await note(shared, 'a'); // cùng mã ở không gian khác
+    await note(shared, 's'); // không gian khác (mã ghi chú là khóa chính toàn cục)
     expect(await base.notes.purge('a'), 1);
     expect(await cached(base, ['a', 'b']), {'b'});
-    expect(await cached(shared, ['a']), {'a'}, reason: 'không gian khác không bị đụng');
+    expect(await cached(shared, ['s']), {'s'}, reason: 'không gian khác không bị đụng');
   });
 
   test('dọn thùng rác quá hạn gỡ bình luận của đúng các ghi chú bị xóa', () async {
     await note(base, 'old', deletedAt: _t0);
     await note(base, 'new', deletedAt: _t0.add(const Duration(days: 40)));
     await note(base, 'live');
-    await note(shared, 'old', deletedAt: _t0);
+    await note(shared, 'old2', deletedAt: _t0);
     expect(await base.notes.purgeTrashedBefore(_t0.add(const Duration(days: 30))), 1);
     expect(await cached(base, ['old', 'new', 'live']), {'new', 'live'});
-    expect(await cached(shared, ['old']), {'old'});
+    expect(await cached(shared, ['old2']), {'old2'});
   });
 
   test('xóa hẳn ghi chú không có bình luận vẫn chạy bình thường; ghi chú không tồn tại trả 0 và không đụng bình luận mồ côi của ghi chú khác', () async {
