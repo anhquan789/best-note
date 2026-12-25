@@ -30,7 +30,7 @@ void main() {
     setUp(() async {
       ops = 0;
       db = memoryDb();
-      rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${ops++}');
+      rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${ops++}', localOnly: const {});
       await db.notes.insert(note('n1'));
       await db.notes.insert(note('n2'));
       repo = drift(db, outbox: rec);

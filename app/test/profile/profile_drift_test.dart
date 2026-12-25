@@ -14,7 +14,7 @@ void main() {
   late DriftMembersRepository repo;
   setUp(() async {
     db = memoryDb();
-    repo = DriftMembersRepository(db, outbox: OutboxRecorder(db, now: () => DateTime.utc(2026, 12, 1), newOpId: () => 'op-1'));
+    repo = DriftMembersRepository(db, outbox: OutboxRecorder(db, now: () => DateTime.utc(2026, 12, 1), newOpId: () => 'op-1', localOnly: const {}));
     await db.members.upsert(const Member(id: 'u1', name: 'Quân Phạm', initial: 'Q', colorIndex: 0, role: WorkspaceRole.owner));
   });
 
