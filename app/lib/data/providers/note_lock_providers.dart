@@ -29,7 +29,8 @@ class NoteLockSettingsNotifier extends Notifier<Map<String, NoteLockSettings>> {
     state = next;
     // Khóa ghi chú thì bỏ bản lưu bình luận (trích đoạn) trên máy (Q206).
     // Chỉ khi DB đã được dùng (trong app luôn vậy): không mở DB chỉ để xóa. Lần tải bình luận kế tiếp của ghi chú khóa cũng xóa.
-    if (s.enabled && ref.read(baseDatabaseProvider.exist)) {
+    // ignore: deprecated_member_use (thông báo gợi ý `provider.exist` nhưng riverpod 3.5.0 chưa có)
+    if (s.enabled && ref.exists(baseDatabaseProvider)) {
       unawaited(ref.read(baseDatabaseProvider).comments.deleteNoteEverywhere(noteId));
     }
     final p = ref.read(sharedPreferencesProvider);
