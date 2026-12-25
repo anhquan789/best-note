@@ -7142,7 +7142,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commentsUnavailableText =>
-      'ノートは通常どおり使えます。サーバーに接続するとコメントが使えるようになります。';
+      'ノートはこれまでどおり使えます。コメントは現在、共有ワークスペースでのみ利用できます。個人のワークスペースとロック中のノートにはまだ対応していません。';
 
   @override
   String get commentsLoadError => 'コメントを読み込めませんでした';
@@ -8478,6 +8478,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get syncEntTemplate => 'テンプレート';
+
+  @override
+  String get syncEntCommentLower => 'コメント';
+
+  @override
+  String get syncEntComment => 'コメント';
 
   @override
   String get syncEntMemberLower => 'メンバー';

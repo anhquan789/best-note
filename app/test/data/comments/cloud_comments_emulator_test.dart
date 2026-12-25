@@ -25,8 +25,8 @@ void main() {
   test('chủ và người bình luận thấy lời của nhau; người xem không ghi được', () async {
     final admin = EmulatorDocStore();
     await admin.commit([
-      DocWrite.set('workspaces/$w', {'name': 'Nhóm', 'ownerUid': 'o1', 'plan': 'free', 'kind': 'shared', 'memberCount': 3, 'createdAt': t0}, merge: false),
-      for (final e in const {'o1': 'owner', 'c1': 'commenter', 'v1': 'viewer'}.entries) ...[
+      DocWrite.set('workspaces/$w', {'name': 'Nhóm', 'ownerUid': 'q202o', 'plan': 'free', 'kind': 'shared', 'memberCount': 3, 'createdAt': t0}, merge: false),
+      for (final e in const {'q202o': 'owner', 'q202c': 'commenter', 'q202v': 'viewer'}.entries) ...[
         DocWrite.set('workspaces/$w/members/${e.key}', {'role': e.value, 'joinedAt': t0}, merge: false),
         DocWrite.set('users/${e.key}/memberships/$w', {'wid': w, 'role': e.value}, merge: false),
       ],
@@ -46,23 +46,23 @@ void main() {
     Future<void> sync(String uid) => WorkspaceSyncHub(base: base(uid), store: EmulatorDocStore(asUid: uid), uid: uid, now: () => t0, jitter: () => 0.5).syncAll();
     CommentThread thread(String uid, String id, String body) => newThread(noteId: 'n1', block: block, threadId: id, commentId: id, authorId: uid, body: body, now: t0)!;
 
-    final o = repo('o1'), c = repo('c1'), v = repo('v1');
+    final o = repo('q202o'), c = repo('q202c'), v = repo('q202v');
     await o.load('n1');
-    await o.save(thread('o1', 'q202-a', 'Xem giúp đoạn này'));
-    await sync('o1');
+    await o.save(thread('q202o', 'q202-a', 'Xem giúp đoạn này'));
+    await sync('q202o');
     final seen = (await c.load('n1')).single;
-    await c.save(addReply(seen, commentId: 'q202-b', authorId: 'c1', body: 'Đã xem', now: t0)!);
-    await sync('c1');
+    await c.save(addReply(seen, commentId: 'q202-b', authorId: 'q202c', body: 'Đã xem', now: t0)!);
+    await sync('q202c');
     final back = (await o.load('n1')).single;
-    expect(back.comments.map((x) => (x.authorId, x.body)), [('o1', 'Xem giúp đoạn này'), ('c1', 'Đã xem')]);
-    await o.save(setResolved(back, true, by: 'o1', now: t0));
-    await sync('o1');
+    expect(back.comments.map((x) => (x.authorId, x.body)), [('q202o', 'Xem giúp đoạn này'), ('q202c', 'Đã xem')]);
+    await o.save(setResolved(back, true, by: 'q202o', now: t0));
+    await sync('q202o');
     expect((await c.load('n1')).single.resolved, isTrue);
 
     await v.load('n1');
-    await v.save(thread('v1', 'q202-v', 'Người xem cố ghi'));
-    await sync('v1');
-    final rejected = await AppDatabase.view(base('v1'), w).outbox.byStatus(OutboxStatus.rejected);
+    await v.save(thread('q202v', 'q202-v', 'Người xem cố ghi'));
+    await sync('q202v');
+    final rejected = await AppDatabase.view(base('q202v'), w).outbox.byStatus(OutboxStatus.rejected);
     expect(rejected.single.payload, contains('Người xem cố ghi'));
     expect(await admin.get('workspaces/$w/notes/n1/comments/q202-v'), isNull);
   }, skip: emulatorSkipReason);

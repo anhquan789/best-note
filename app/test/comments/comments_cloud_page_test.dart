@@ -1,3 +1,5 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/comments/cloud_comments_repository.dart';
 import 'package:best_note/data/db/app_database.dart';
@@ -34,6 +36,11 @@ class _Docs implements NoteDocumentsRepository {
   Future<void> discard(String id) async {}
 }
 
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 final vi = lookupAppLocalizations(const Locale('vi'));
 
 Future<void> pump(WidgetTester tester, {required CloudCommentsRepository? repo, bool dark = false, Widget? page}) async {
@@ -41,7 +48,7 @@ Future<void> pump(WidgetTester tester, {required CloudCommentsRepository? repo, 
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [commentsRepositoryProvider.overrideWithValue(repo), noteDocumentsRepositoryProvider.overrideWithValue(_Docs())],
+    overrides: [commentsRepositoryProvider.overrideWithValue(repo), noteDocumentsRepositoryProvider.overrideWithValue(_Docs()), currentRoleProvider.overrideWith(_Owner.new)],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: buildTheme(dark ? Brightness.dark : Brightness.light),
@@ -51,6 +58,8 @@ Future<void> pump(WidgetTester tester, {required CloudCommentsRepository? repo, 
       home: const CommentsListPage(noteId: 'n1'),
     ),
   ));
+  await tester.pumpAndSettle();
+  await tester.pump(const Duration(seconds: 1)); // danh sách thành viên giả trả lời sau 300 ms
   await tester.pumpAndSettle();
 }
 
@@ -76,13 +85,15 @@ void main() {
     addTearDown(container.dispose);
     container.listen(commentThreadsProvider('n1'), (_, _) {}); // trình soạn đang giữ danh sách (chip số bình luận)
     await container.read(commentThreadsProvider('n1').future);
-    await put(store, 't2', 't2', 'u3', 'a', 'Mục tiêu quý 4', 'Thêm mục tuyển dụng nhé', 5);
+    await put(store, 't2', 't2', 'u4', 'a', 'Mục tiêu quý 4', 'Thêm mục tuyển dụng nhé', 5);
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(UncontrolledProviderScope(
       container: container,
       child: MaterialApp(theme: buildTheme(Brightness.light), locale: const Locale('vi'), localizationsDelegates: AppLocalizations.localizationsDelegates, supportedLocales: AppLocalizations.supportedLocales, home: const CommentsListPage(noteId: 'n1')),
     ));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 1)); // danh sách thành viên giả trả lời sau 300 ms
     await tester.pumpAndSettle();
     expect(find.text('Thêm mục tuyển dụng nhé'), findsOneWidget);
     expect(find.text('Số này đã duyệt chưa?'), findsOneWidget);
@@ -99,8 +110,8 @@ void main() {
     testWidgets('ảnh: bình luận ở không gian chung (${dark ? 'tối' : 'sáng'})', (tester) async {
       final store = InMemoryDocStore();
       await put(store, 't1', 't1', 'u2', 'b', 'Chốt ngân sách marketing 120 triệu', 'Số này đã duyệt chưa?', 0);
-      await put(store, 'r1', 't1', 'u3', 'b', '', 'Duyệt rồi, chờ ký.', 3);
-      await put(store, 't2', 't2', 'u3', 'a', 'Mục tiêu quý 4', 'Thêm mục tuyển dụng nhé', 5);
+      await put(store, 'r1', 't1', 'u4', 'b', '', 'Duyệt rồi, chờ ký.', 3);
+      await put(store, 't2', 't2', 'u4', 'a', 'Mục tiêu quý 4', 'Thêm mục tuyển dụng nhé', 5);
       await put(store, 't3', 't3', 'u2', 'da-xoa', 'Đoạn đã bỏ', 'Đoạn này còn cần không?', 7);
       await pump(tester, repo: cloud(store, 'u1'), dark: dark);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/cmt_shared_${dark ? 'dark' : 'light'}.png'));
