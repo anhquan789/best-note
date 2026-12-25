@@ -16,7 +16,7 @@ import '../../data/db/outbox_op.dart';
 import '../../data/providers/auth_providers.dart' show firebaseInitErrorProvider, firebaseReadyProvider;
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
-import 'sync_text.dart';
+import '../../core/widgets/sync_text.dart';
 import 'sync_widgets.dart';
 
 /// SCR-SYNC-STATUS — trung tâm đồng bộ: trạng thái, các thay đổi đang chờ, những gì cần xem.
@@ -33,6 +33,7 @@ class SyncStatusPage extends ConsumerWidget {
     final now = ref.watch(clockProvider)();
     // Chỉ đọc khi đã có trạng thái: chưa đăng nhập/đang tải thì không mở DB vì con số này.
     final shared = status.hasValue ? ref.watch(sharedRejectedCountProvider).asData?.value ?? 0 : 0;
+    final sharedConflicts = status.hasValue ? ref.watch(sharedConflictCountProvider).asData?.value ?? 0 : 0;
     final tz = ref.watch(viewerTzProvider);
 
     final Widget body = status.when(
@@ -45,7 +46,7 @@ class SyncStatusPage extends ConsumerWidget {
         actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
       ),
       data: (s) => _Content(
-        status: s.withRejected(s.rejected + shared),
+        status: s.withShared(rejected: shared, conflicts: sharedConflicts),
         ownRejected: s.rejected,
         queue: queue,
         now: now,
@@ -57,11 +58,15 @@ class SyncStatusPage extends ConsumerWidget {
         onEnable: () => ref.read(syncOptInProvider.notifier).enable(),
         onOpenConflict: () async {
           final ids = await ref.read(conflictOpIdsProvider.future);
-          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/conflict/${ids.first}');
+          if (ids.isEmpty) return;
+          await ref.read(syncOpOpenerProvider)(ids.first);
+          if (context.mounted) context.push('/notes/sync/conflict/${ids.first}');
         },
         onOpenRejected: () async {
           final ids = await ref.read(rejectedOpIdsProvider.future);
-          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/rejected/${ids.first}');
+          if (ids.isEmpty) return;
+          await ref.read(syncOpOpenerProvider)(ids.first);
+          if (context.mounted) context.push('/notes/sync/rejected/${ids.first}');
         },
       ),
     );
@@ -168,7 +173,7 @@ class _Content extends StatelessWidget {
       SyncGroup(children: [
         SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: context.l10n.syncUnsyncedQueueRow, subtitle: context.l10n.syncKeptSafeSub, trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
         SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: context.l10n.syncConflictsRow, subtitle: context.l10n.syncConflictsRowSub, trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
-        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: context.l10n.syncRejectedTitle, subtitle: status.rejected > ownRejected ? context.l10n.syncRejectedSharedSub : context.l10n.syncRejectedRowSub, trailing: SyncCount(status.rejected, NoteTone.danger), onTap: ownRejected > 0 ? onOpenRejected : null),
+        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: context.l10n.syncRejectedTitle, subtitle: status.rejected > ownRejected ? context.l10n.syncRejectedSharedSub : context.l10n.syncRejectedRowSub, trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
       ]),
       SyncSectionHeader(context.l10n.syncOnDeviceSection),
       SyncGroup(children: [

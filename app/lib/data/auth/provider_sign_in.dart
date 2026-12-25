@@ -2,7 +2,7 @@ import '../repositories/auth_repository.dart';
 
 /// Credential do nhà cung cấp (Google/Apple) trả về, CHƯA đổi sang Firebase. Chỉ sống trong bộ nhớ, không lưu, không ghi log.
 class ProviderCredential {
-  const ProviderCredential({required this.kind, this.idToken, this.accessToken, this.rawNonce, this.givenName, this.familyName});
+  const ProviderCredential({required this.kind, this.idToken, this.accessToken, this.rawNonce, this.givenName, this.familyName, this.email});
   final AuthProviderKind kind;
   final String? idToken, accessToken;
 
@@ -11,6 +11,9 @@ class ProviderCredential {
 
   /// Apple chỉ trả tên ở LẦN ĐẦU cấp quyền; các lần sau là null.
   final String? givenName, familyName;
+
+  /// Email nhà cung cấp cho biết (dùng để chỉ liên kết vào đúng tài khoản cùng email); null = không biết thì không tự liên kết. Không ghi log.
+  final String? email;
 
   /// Tên đầy đủ nếu nhà cung cấp có trả; null khi trống.
   String? get fullName {
@@ -46,6 +49,9 @@ abstract class ProviderSignIn {
 
   /// Mở cửa sổ đăng nhập của nhà cung cấp. Lỗi chỉ ném [ProviderSignInException].
   Future<ProviderCredential> obtain();
+
+  /// Đăng xuất khỏi SDK của nhà cung cấp (máy dùng chung không giữ tài khoản người trước). Không ném; chưa dùng thì không làm gì.
+  Future<void> signOut();
 }
 
 /// Nhà cung cấp chưa khả dụng trong bản này; [obtain] luôn từ chối.
@@ -60,6 +66,9 @@ class UnavailableProviderSignIn implements ProviderSignIn {
 
   @override
   Future<ProviderCredential> obtain() => Future.error(const ProviderSignInException(ProviderFailure.notConfigured));
+
+  @override
+  Future<void> signOut() async {}
 }
 
 /// Nhà cung cấp tách rời nhà cung cấp Firebase: có thể liên kết thêm Google/Apple vào tài khoản đang đăng nhập.

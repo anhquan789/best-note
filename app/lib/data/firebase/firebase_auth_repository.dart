@@ -7,7 +7,7 @@ import 'firebase_auth_gateway.dart';
 /// Đăng nhập thật bằng Firebase Auth (Email/Password). Phiên do SDK lưu và khôi phục khi mở lại app.
 /// Quyền riêng tư: không lưu mật khẩu, không ghi email vào nhật ký hay đo lường, và mọi lỗi ra ngoài chỉ mang mã ([AuthException.message] luôn rỗng).
 class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, AccountAuth, ProfileNamePublisher, ProviderLinking {
-  FirebaseAuthRepository(this.gateway, {this.providers = const {}}) {
+  FirebaseAuthRepository(this.gateway, {this.providers = const {}, DateTime Function()? now, this.rememberProfileName}) : _now = now ?? DateTime.now {
     _user = _map(gateway.currentUser);
     _sub = gateway.userChanges.listen((u) {
       final next = _map(u);
@@ -24,7 +24,20 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
 
   /// Cổng nhà cung cấp theo loại; loại không có trong bản đồ thì coi như chưa cấu hình (không dùng bản giả âm thầm).
   final Map<AuthProviderKind, ProviderSignIn> providers;
-  ProviderCredential? _pending; // chỉ trong bộ nhớ
+  final DateTime Function() _now;
+
+  /// Nhớ tên chưa ghi được lên tài khoản (mất mạng lúc đăng nhập; Apple chỉ trả tên một lần) để cơ chế tự đẩy lại (`PendingProfileNames`) ghi sau.
+  final Future<void> Function(String uid, String name)? rememberProfileName;
+
+  /// Credential chờ liên kết (chỉ trong bộ nhớ): chỉ gắn vào tài khoản cùng email, bỏ sau [_pendingTtl] và khi có đăng xuất/đăng ký/đăng nhập khác.
+  ProviderCredential? _pending;
+  DateTime? _pendingAt;
+  static const _pendingTtl = Duration(minutes: 5);
+
+  void _dropPending() {
+    _pending = null;
+    _pendingAt = null;
+  }
   AuthUser? _user;
   // ignore: unused_field
   late final StreamSubscription<AuthGatewayUser?> _sub;
@@ -59,23 +72,34 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
   }
 
   @override
-  Future<AuthUser> signUpWithEmail(String email, String password) => _run(() => gateway.signUp(_normalize(email), password));
-
-  @override
-  Future<AuthUser> signInWithEmail(String email, String password) async {
-    final u = await _run(() => gateway.signIn(_normalize(email), password));
-    await _linkPending();
+  Future<AuthUser> signUpWithEmail(String email, String password) async {
+    final u = await _run(() => gateway.signUp(_normalize(email), password));
+    _dropPending();
     return u;
   }
 
   @override
-  bool get hasPendingLink => _pending != null;
+  Future<AuthUser> signInWithEmail(String email, String password) async {
+    final u = await _run(() => gateway.signIn(_normalize(email), password));
+    await _linkPending(u.email);
+    return u;
+  }
+
+  @override
+  bool get hasPendingLink {
+    final at = _pendingAt;
+    if (_pending != null && at != null && _now().difference(at) > _pendingTtl) _dropPending();
+    return _pending != null;
+  }
 
   /// Sau khi đăng nhập được bằng phương thức cũ, gắn nhà cung cấp đã bị từ chối vì trùng email. Thất bại không làm hỏng đăng nhập.
-  Future<void> _linkPending() async {
-    final c = _pending;
+  Future<void> _linkPending(String? accountEmail) async {
+    final c = hasPendingLink ? _pending : null;
+    _dropPending();
     if (c == null) return;
-    _pending = null;
+    // Không biết email của một trong hai bên, hoặc khác email: KHÔNG gắn (tránh gắn Google/Apple của người này vào tài khoản người khác).
+    final ce = c.email == null ? '' : _normalize(c.email!), ae = accountEmail == null ? '' : _normalize(accountEmail);
+    if (ce.isEmpty || ce != ae) return;
     try {
       await gateway.linkCredential(c);
     } catch (_) {}
@@ -125,16 +149,27 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     final c = await _obtain(kind);
     try {
       var g = await gateway.signInWithCredential(c);
+      _dropPending(); // đăng nhập thành công bằng nhà cung cấp khác: credential chờ cũ không còn ý nghĩa
       final name = c.fullName;
       if ((g.displayName ?? '').trim().isEmpty && name != null) {
-        await gateway.updateDisplayName(name);
-        g = gateway.currentUser ?? g;
+        // Ghi tên lỗi KHÔNG được làm đăng nhập thất bại (phiên đã có); nhớ tên để tự đẩy lại.
+        try {
+          await gateway.updateDisplayName(name);
+          g = gateway.currentUser ?? g;
+        } catch (_) {
+          try {
+            await rememberProfileName?.call(g.id, name);
+          } catch (_) {}
+        }
       }
       final u = _map(g)!;
       _user = u;
       return u;
     } on AuthGatewayException catch (e) {
-      if (e.code == 'account-exists-with-different-credential') _pending = c;
+      if (e.code == 'account-exists-with-different-credential') {
+        _pending = c;
+        _pendingAt = _now();
+      }
       // invalid-credential ở đây là credential của nhà cung cấp hỏng/hết hạn, không phải sai mật khẩu.
       throw AuthException(e.code == 'invalid-credential' ? AuthErrorCode.unknown : authCodeOfFirebase(e.code));
     } catch (_) {
@@ -152,8 +187,16 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
       await gateway.signOut();
     } catch (_) {
       throw const AuthException(AuthErrorCode.unknown);
+    } finally {
+      // Đăng xuất cả SDK của nhà cung cấp để máy dùng chung không giữ tài khoản người trước; lỗi ở đó không chặn đăng xuất.
+      for (final p in providers.values) {
+        try {
+          await p.signOut();
+        } catch (_) {}
+      }
     }
     _user = null;
+    _dropPending();
   }
 
   Future<void> _guard(Future<void> Function() op) async {

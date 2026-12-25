@@ -25,6 +25,15 @@ jobs:
         if: github.event_name == 'pull_request' && github.head_ref != 'staging'
         run: bash tool/tdd_guard.sh "origin/${{ github.base_ref }}"
 
+  # Golden cũ chỉ được co lại: cấm thêm ảnh vào danh sách ngoại lệ và nới ngưỡng (#528).
+  golden-legacy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: python3 tool/golden_legacy_guard.py "origin/${{ github.base_ref }}"
+
   # Nhánh feat/<tên> sửa app/lib phải kèm docs/features/<tên>/README.md và ảnh chụp (docs/GIT-FLOW.md mục 5).
   feature-docs:
     if: github.event_name == 'pull_request'

@@ -20,7 +20,20 @@ class FakeProviderSignIn implements ProviderSignIn {
   final String email;
   final String? displayName, givenName, familyName, sub;
   ProviderFailure? _next;
-  int calls = 0;
+  int calls = 0, signOuts = 0;
+
+  /// Lần signOut kế tiếp ném lỗi này (kiểm lỗi ở SDK không chặn đăng xuất).
+  Object? signOutError;
+
+  @override
+  Future<void> signOut() async {
+    signOuts++;
+    final e = signOutError;
+    if (e != null) {
+      signOutError = null;
+      throw e;
+    }
+  }
 
   void failNext(ProviderFailure f) => _next = f;
 
@@ -36,6 +49,6 @@ class FakeProviderSignIn implements ProviderSignIn {
       throw ProviderSignInException(f);
     }
     final token = jsonEncode({'sub': sub ?? 'sub-${kind.name}-$email', 'email': email, 'email_verified': true, if (displayName != null) 'display_name': displayName});
-    return ProviderCredential(kind: kind, idToken: token, rawNonce: kind == AuthProviderKind.apple ? 'nonce' : null, givenName: givenName, familyName: familyName);
+    return ProviderCredential(kind: kind, idToken: token, rawNonce: kind == AuthProviderKind.apple ? 'nonce' : null, givenName: givenName, familyName: familyName, email: email);
   }
 }

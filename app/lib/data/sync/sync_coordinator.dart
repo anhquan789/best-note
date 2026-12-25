@@ -51,11 +51,11 @@ class SyncStatus {
   /// Thao tác chờ gửi (kể cả đang chờ thử lại), xung đột cần gộp, và bị từ chối.
   final int pending, conflicts, rejected;
 
-  /// Bản sao với số bị từ chối [n] (để hiện gộp cả không gian chung). Còn thay đổi bị từ chối thì không còn là "đã đồng bộ",
+  /// Bản sao cộng thêm số bị từ chối và xung đột của không gian chung. Còn mục cần xem thì không còn là "đã đồng bộ",
   /// giống cách bộ điều phối xử thay đổi bị từ chối của không gian đang mở.
-  SyncStatus withRejected(int n) => SyncStatus(
-      mode: mode == SyncMode.synced && n > 0 ? SyncMode.pending : mode,
-      pending: pending, conflicts: conflicts, rejected: n, lastSyncedAt: lastSyncedAt, errorCode: errorCode, errorDetail: errorDetail);
+  SyncStatus withShared({int rejected = 0, int conflicts = 0}) => SyncStatus(
+      mode: mode == SyncMode.synced && this.rejected + rejected + this.conflicts + conflicts > 0 ? SyncMode.pending : mode,
+      pending: pending, conflicts: this.conflicts + conflicts, rejected: this.rejected + rejected, lastSyncedAt: lastSyncedAt, errorCode: errorCode, errorDetail: errorDetail);
   final DateTime? lastSyncedAt;
 }
 
@@ -63,11 +63,12 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.includeOtherWorkspaces = false})
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.includeOtherWorkspaces = false, DateTime? lastSyncedAt})
       // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
-        _eligible = eligible ?? (() => true);
+        _eligible = eligible ?? (() => true),
+        _status = SyncStatus(mode: SyncMode.synced, lastSyncedAt: lastSyncedAt);
   final SyncEngine engine;
 
   /// Tính cả thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
@@ -98,11 +99,12 @@ class SyncCoordinator {
   final Duration pullEvery;
   DateTime? _lastPull;
   bool _prepared = false, _forcePull = false;
+  var _elsewhere = 0, _sharedAttempts = 0; // thao tác chờ ở không gian khác (lần đọc gần nhất) và số lần hẹn thử lại liên tiếp
 
   bool _online, _disposed = false, _again = false;
   Future<SyncReport?>? _running;
   SyncTimer? _debounce, _retry;
-  SyncStatus _status = const SyncStatus(mode: SyncMode.synced);
+  SyncStatus _status;
   final _controller = StreamController<SyncStatus>.broadcast();
 
   SyncStatus get status => _status;
@@ -125,6 +127,7 @@ class SyncCoordinator {
   Future<OutboxCounts> _counts() async {
     if (!includeOtherWorkspaces) return db.outbox.counts();
     final c = await db.outbox.countsWithElsewhere();
+    _elsewhere = c.pendingElsewhere;
     return c.pendingElsewhere == 0 ? c.own : OutboxCounts(pending: c.own.pending + c.pendingElsewhere, conflict: c.own.conflict, rejected: c.own.rejected);
   }
 
@@ -206,7 +209,7 @@ class SyncCoordinator {
       return null;
     }
     if (!_online) return null;
-    await db.outbox.clearBackoff();
+    includeOtherWorkspaces ? await db.outbox.clearBackoffAll() : await db.outbox.clearBackoff();
     _forcePull = true;
     return _run(force: true); // người dùng chủ động bấm: bỏ qua chính sách
   }
@@ -290,6 +293,16 @@ class SyncCoordinator {
     if (next != null && _online && !_disposed) {
       final wait = next.difference(now());
       _retry = scheduler.schedule(wait.isNegative ? Duration.zero : wait, () => unawaited(_run()));
+    } else if (_elsewhere > 0 && _online && !_disposed && _eligible()) {
+      // Hub nuốt lỗi từng không gian và `nextRetryAt` chỉ đọc DB gốc: còn thao tác chờ ở không gian chung thì tự thử lại (30 giây, gấp đôi mỗi lần, tối đa 10 phút).
+      final secs = (30 << _sharedAttempts.clamp(0, 5)).clamp(30, 600);
+      _sharedAttempts++;
+      _retry = scheduler.schedule(Duration(seconds: secs), () {
+        _forcePull = true;
+        unawaited(_run());
+      });
+    } else if (_elsewhere == 0) {
+      _sharedAttempts = 0;
     }
     return report;
   }

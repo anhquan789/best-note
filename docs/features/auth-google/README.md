@@ -13,6 +13,8 @@ Nút "Đăng nhập bằng Google" ở dev/staging dùng SDK thật rồi đổi
 - Dữ liệu/đồng bộ: không đụng.
 
 ## Ảnh chụp (widget test 402×874)
+Trạng thái Google dùng được trông như nút ở [auth-providers](../auth-providers/screenshots/login-providers-ready-light.png) (#561); ảnh dưới chỉ là trạng thái mới của lát này.
+
 | | Sáng | Tối |
 |---|---|---|
 | Google chưa cấu hình (thiếu serverClientId) | ![](screenshots/login-google-notconfigured-light.png) | ![](screenshots/login-google-notconfigured-dark.png) |
@@ -20,6 +22,13 @@ Nút "Đăng nhập bằng Google" ở dev/staging dùng SDK thật rồi đổi
 ## Kiểm thử
 - `app/test/auth/google_provider_sign_in_test.dart` (khả dụng theo nền tảng/cấu hình, khởi tạo một lần, ánh xạ lỗi), `google_ios_config_test.dart` (scheme từng flavor khớp iosClientId), cùng bộ test lát 1.
 - Đã build: `flutter build ios --flavor dev --simulator` (Info.plist thành phẩm có đúng scheme dev) và `flutter build apk --flavor dev --debug`.
+
+## Sửa theo review
+- `initialize` chỉ gọi một lần: hủy hay lỗi lúc đăng nhập không đặt lại; chỉ khi chính `initialize` lỗi mới khởi tạo lại (test).
+- `ProviderCredential.email` điền từ tài khoản Google (liên kết chỉ gắn đúng tài khoản cùng email).
+- Đăng xuất gọi cả `signOut` của SDK Google (`ProviderSignIn.signOut`); lỗi ở SDK không chặn đăng xuất.
+- Người chỉ dùng Google xóa được tài khoản: Q199 (#579), phải vào `staging` trước PR này.
+- Cần chủ dự án xác nhận: `androidClientId` của staging giống hệt của dev trong `firebase_options_*` (do FlutterFire sinh). Mã không dùng giá trị này, nhưng nếu app Android staging chưa có SHA-1 riêng thì đăng nhập Google ở staging Android sẽ lỗi cấu hình.
 
 ## Ghi chú / việc còn lại — CHỜ CHỦ DỰ ÁN thử tay
 - **Chưa đăng nhập thử thật** (cần tài khoản Google thật, agent không nhập). Thử iOS: `flutter run --flavor dev -t lib/main_dev.dart` → "Đăng nhập bằng Google". Android: `flutter run --flavor dev -t lib/main_dev.dart` (không cần cờ thêm).

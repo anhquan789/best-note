@@ -48,4 +48,4 @@ app.*.map.json
 .widget_preview/
 
 # Ảnh sinh ra khi test golden lỗi (flutter test), không commit
-test/golden/failures/
+**/failures/

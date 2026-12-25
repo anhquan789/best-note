@@ -272,6 +272,30 @@
     "collections": ["notes", "events", "tasks", "tags", "templates", "eventNotes", "folders"],
     "batchSize": 500
   },
+  "noteChildren": {
+    "$comment": "Q201 (docs/R4-DESIGN.md mục 5): bình luận và phiên bản dưới ghi chú. Rules và app cùng theo; test Node comments-rules.test.mjs kiểm. matrixBodies: thân hợp lệ cho ma trận vai (cập nhật bình luận = đánh dấu đã xử lý trên bình luận gốc, việc mọi người được bình luận đều làm được; cập nhật phiên bản = đặt tên).",
+    "commentBodyMaxUtf16": 4000,
+    "quoteMaxUtf16": 200,
+    "idMax": 128,
+    "versionNameMax": 40,
+    "snapshotKinds": ["auto", "named"],
+    "fields": {
+      "comments": ["threadId", "blockId", "quote", "by", "body", "at", "editedAt", "deleted", "resolvedBy", "resolvedAt"],
+      "snapshots": ["blocks", "title", "by", "at", "name", "kind"]
+    },
+    "matrixBodies": {
+      "comments": {
+        "seed": { "threadId": "d1", "blockId": "b1", "quote": "Gốc", "by": "seed", "body": "Xin chào", "at": "$ts" },
+        "create": { "threadId": "moi", "blockId": "b1", "quote": "Gốc", "by": "$uid", "body": "Mới", "at": "$ts" },
+        "update": { "resolvedBy": "$uid", "resolvedAt": "$ts" }
+      },
+      "snapshots": {
+        "seed": { "blocks": [], "title": "Gốc", "by": "seed", "at": "$ts", "kind": "auto" },
+        "create": { "blocks": [], "title": "Mới", "by": "$uid", "at": "$ts", "kind": "auto" },
+        "update": { "name": "Bản đã duyệt" }
+      }
+    }
+  },
   "collections": {
     "workspace": { "path": "workspaces/{w}", "get": "member", "create": "none", "update": "none", "delete": "none" },
     "members": { "path": "workspaces/{w}/members/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
@@ -286,7 +310,7 @@
     "eventNotes": { "path": "workspaces/{w}/eventNotes/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
     "comments": { "path": "workspaces/{w}/notes/n1/comments/{id}", "get": "member", "list": "member", "create": "canComment", "update": "canComment", "delete": "none" },
     "updates": { "path": "workspaces/{w}/notes/n1/updates/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "none", "delete": "none" },
-    "snapshots": { "path": "workspaces/{w}/notes/n1/snapshots/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
+    "snapshots": { "path": "workspaces/{w}/notes/n1/snapshots/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
     "publicLinks": { "path": "publicLinks/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" },
     "unknownCollection": { "path": "workspaces/{w}/secrets/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" }
   }
