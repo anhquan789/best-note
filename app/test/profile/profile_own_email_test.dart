@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -7,6 +10,7 @@ import 'package:best_note/data/repositories/auth_repository.dart';
 import 'package:best_note/features/auth/profile_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -62,4 +66,19 @@ void main() {
     expect(find.text(vi.authProfileEmailPassword), findsOneWidget);
     expect(find.text(vi.authProfileEmailHelp), findsNothing);
   });
+
+  // Ảnh cho docs/features/profile-own-email/screenshots (chỉ khi có SHOTS_DIR): người xem, đăng nhập Google.
+  final dir = Platform.environment['SHOTS_DIR'];
+  for (final dark in [false, true]) {
+    testWidgets('ảnh ${dark ? 'tối' : 'sáng'}', (tester) async {
+      await boot(tester, WorkspaceRole.viewer, dark: dark);
+      final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+      await tester.runAsync(() async {
+        final bytes = (await (await boundary.toImage(pixelRatio: 2)).toByteData(format: ui.ImageByteFormat.png))!;
+        File('$dir/profile-viewer-email-${dark ? 'dark' : 'light'}.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(bytes.buffer.asUint8List());
+      });
+    }, skip: dir == null);
+  }
 }
