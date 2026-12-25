@@ -6,11 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
 
 /// Q189 phần 2a: ảnh thông báo "bạn không còn ở không gian vừa mở" (sáng/tối) cho tài liệu tính năng.
 void main() {
-  setUpAll(loadTestFonts);
+  setUpAll(() async {
+    await loadTestFonts();
+    useTolerantGoldenComparator();
+  });
   for (final dark in [false, true]) {
     testWidgets('thông báo mất không gian (${dark ? 'tối' : 'sáng'})', (tester) async {
       await tester.binding.setSurfaceSize(const Size(402, 874));

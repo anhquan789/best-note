@@ -76,7 +76,7 @@ final workspaceLostHandlerProvider = Provider<Future<void> Function(Set<String>)
 final workspaceGuardProvider = Provider<void>((ref) {
   ref.listen(workspacesProvider, (prev, next) {
     final all = next.asData?.value;
-    if (all == null) return;
+    if (all == null || next.isLoading) return; // đang tải lại: Riverpod vẫn đưa danh sách CŨ, chưa kết luận được gì
     ref.read(lostWorkspaceIdsProvider.notifier).restore({for (final w in all) if (!w.removed) w.id});
     final id = ref.read(currentWorkspaceIdProvider);
     if (_isPersonalId(id)) return;
