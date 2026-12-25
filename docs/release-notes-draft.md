@@ -230,6 +230,7 @@
 - dead-code-allow-guard: nhánh `test/dead-code-allow-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-test-only-pair: nhánh `chore/dead-code-test-only-pair` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- delete-account-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - firebase-config: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - firebase-emulator-rules: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
