@@ -18,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 
+import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
 
 class _Docs implements NoteDocumentsRepository {
@@ -150,4 +151,16 @@ void main() {
     expect(find.text('Lời riêng của nhóm'), findsNothing);
     expect(find.byKey(const Key('cmt-error')), findsNothing);
   });
+
+  for (final dark in [false, true]) {
+    testWidgets('ảnh: mất quyền ${dark ? 'tối' : 'sáng'}', (tester) async {
+      useTolerantGoldenComparator();
+      final store = InMemoryDocStore();
+      await pump(tester, repo: cloud(store, 'u1'), dark: dark);
+      store.revoke();
+      await tester.pumpAndSettle();
+      expect(find.text(vi.commentsNoAccessTitle), findsOneWidget);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/comments_no_access_${dark ? 'dark' : 'light'}.png'));
+    });
+  }
 }
