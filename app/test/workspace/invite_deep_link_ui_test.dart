@@ -136,10 +136,12 @@ void main() {
     testWidgets('hai nút liên kết cao bằng nhau, chữ một dòng ($lang, chữ ${scale}x)', (tester) async {
       await boot(tester, '/invite', lang: lang, scale: scale);
       fn.replies['createInvite'] = {'inviteId': 'i1', 'token': token, 'expiresAt': 0};
-      await tester.ensureVisible(find.byKey(const Key('invite-create')));
+      final list = find.byType(Scrollable).first;
+      // Chữ 200%: danh sách dựng lười nên phải cuộn tới.
+      await tester.scrollUntilVisible(find.byKey(const Key('invite-create')), 200, scrollable: list);
       await tester.tap(find.byKey(const Key('invite-create')));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byKey(const Key('invite-copy-link')));
+      await tester.scrollUntilVisible(find.byKey(const Key('invite-send-link')), 200, scrollable: list);
       await tester.pumpAndSettle();
       final copy = tester.getSize(find.byKey(const Key('invite-copy-link')));
       final send = tester.getSize(find.byKey(const Key('invite-send-link')));
