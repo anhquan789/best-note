@@ -31,7 +31,7 @@ void main() {
       }
       sw.stop();
       expect(sw.elapsed, lessThan(_budget), reason: '"$q": ${sw.elapsedMilliseconds} ms');
-      printOnFailure('$q: ${sw.elapsedMilliseconds} ms');
+      printOnFailure('"$q": ${sw.elapsedMilliseconds} ms');
     }
   });
 }

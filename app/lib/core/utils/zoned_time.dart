@@ -1,4 +1,5 @@
-import 'package:timezone/data/latest.dart' as tzdata;
+// Bản đầy đủ: máy còn trả mã cũ (Asia/Calcutta, Asia/Saigon...) mà bản rút gọn không có.
+import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 bool _ready = false;
@@ -31,4 +32,10 @@ DateTime utcFromWall(DateTime wall, String zone) {
 int zoneOffsetMinutes(String zone, DateTime utc) {
   _ensure();
   return tz.TZDateTime.from(utc, _loc(zone)).timeZoneOffset.inMinutes;
+}
+
+/// [zone] là mã IANA mà dữ liệu múi giờ biết.
+bool isKnownZone(String zone) {
+  _ensure();
+  return zone == 'UTC' || tz.timeZoneDatabase.locations.containsKey(zone);
 }

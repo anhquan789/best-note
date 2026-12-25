@@ -55,8 +55,8 @@ extension WorkspaceRolePermissions on WorkspaceRole {
 /// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// Múi giờ IANA của người xem. TODO(prefs): lấy từ thiết bị (flutter_timezone) và cài đặt vùng; hiện cố định để test ổn định.
-final viewerTzProvider = Provider<String>((ref) => ref.watch(profileTzProvider) ?? defaultViewerTz);
+/// Múi giờ IANA của người xem: lựa chọn ở Hồ sơ, chưa chọn thì múi giờ của máy, không đọc được thì [defaultViewerTz].
+final viewerTzProvider = Provider<String>((ref) => ref.watch(profileTzProvider) ?? ref.watch(deviceTzProvider) ?? defaultViewerTz);
 
 /// Ngôn ngữ giao diện đang dùng (đã suy ra từ lựa chọn trong Cài đặt › Ngôn ngữ, xem `prefs.dart`).
 final localeProvider = Provider<Locale>((ref) => ref.watch(effectiveLocaleProvider));

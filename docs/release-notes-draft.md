@@ -170,6 +170,7 @@
 - Người xem và người bình luận không còn thấy lệnh bấm không được. _(nguồn: docs/features/date-page-viewer-commands)_
 - Hai người dùng đăng nhập lần lượt trên cùng một máy **không bao giờ thấy dữ liệu của nhau**. _(nguồn: docs/features/db-per-user)_
 - Bước "chuyển quyền hoặc xóa không gian" trước đây là màn mẫu: không gian bịa, nút không làm gì. _(nguồn: docs/features/delete-account-real-steps)_
+- **Lỗi:** chưa chọn múi giờ thì app luôn dùng giờ Việt Nam, máy ở Nhật thấy và tạo sự kiện lệch 2 giờ. _(nguồn: docs/features/device-time-zone)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
 - "Không thư mục" và "Tất cả ghi chú" là số thật, không phải số mẫu 4 của prototype. _(nguồn: docs/features/folders-real-count)_
@@ -200,6 +201,7 @@
 - Đang mở màn bình luận thì thấy ngay lời người khác viết; mở app lúc mất mạng vẫn đọc được bình luận đã tải. _(nguồn: docs/features/r4-comments-live)_
 - Hộp đăng xuất, giờ đồng bộ ở Cài đặt và thẻ hồ sơ nói đúng tình trạng thật của tài khoản, không còn dữ liệu mẫu. _(nguồn: docs/features/real-account-status)_
 - Máy chủ đòi "vừa đăng nhập" khi chuyển quyền chủ và hẹn xóa không gian. _(nguồn: docs/features/reauth-in-place)_
+- **Lỗi:** dải "Mở gần đây" ở màn Ghim và Gần đây chỉ lấy 5 ghi chú đầu danh sách, không liên quan tới việc đã mở. _(nguồn: docs/features/recently-opened-real)_
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_

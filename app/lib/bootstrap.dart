@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb, kReleaseMode;
+import 'data/providers/recent_notes_providers.dart';
 import 'data/providers/privacy_center_providers.dart';
 import 'package:flutter/material.dart';
 import 'core/widgets/a11y_scope.dart';
@@ -87,6 +88,8 @@ Future<void> bootstrap(AppEnv env) async {
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
       bootRoleOverride(),
     ]);
+    // Đọc múi giờ máy trước khung đầu tiên để giờ không nhảy sau khi mở.
+    await container.read(deviceTzProvider.notifier).refreshForBoot();
     runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
   });
 }
@@ -120,6 +123,7 @@ class BestNoteApp extends ConsumerWidget {
     ref.watch(syncBootProvider); // đồng bộ chỉ chạy khi đủ điều kiện (đăng nhập thật + đã đồng ý + đã bật)
     ref.watch(appLinkBootProvider); // liên kết mời (scheme riêng) → màn xem trước /join/<mã> (chỉ release)
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
+    ref.watch(recentNotesCleanupProvider); // đăng xuất thì xóa danh sách "Mở gần đây"
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     return MaterialApp.router(
       title: env.appName,

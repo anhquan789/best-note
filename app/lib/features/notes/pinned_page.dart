@@ -10,6 +10,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/note.dart';
+import '../../data/providers/recent_notes_providers.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/repositories/note_actions_repository.dart';
 import '../../data/repositories/notes_repository.dart';
@@ -18,7 +19,6 @@ import 'notes_l10n.dart';
 
 /// SCR-NOTE-PINNED (Gói WP-01) — Ghim và Gần đây: dải ghim (tối đa 5, riêng của bạn), dải mở gần đây, tất cả ghi chú.
 /// Trạng thái: default, empty (chưa có ghi chú), loading, error. Ghim dùng được ở mọi vai trò.
-/// TODO: "Mở gần đây" lấy theo thứ tự danh sách (5 ghi chú đầu) cho tới khi có lịch sử mở ghi chú.
 class PinnedPage extends ConsumerWidget {
   const PinnedPage({super.key});
 
@@ -115,7 +115,8 @@ class _Body extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final pins = notes.where((n) => n.pinned).toList();
-    final recent = notes.take(5).toList();
+    final byId = {for (final n in notes) n.id: n};
+    final recent = [for (final id in ref.watch(recentNotesProvider)) ?byId[id]].take(5).toList();
     final full = pins.length >= NoteActionsRepository.maxPinned;
     void open(NoteItem n) => context.push('/notes/edit/${n.id}');
     Widget head(String icon, Color c, String title, {String? cap, bool warn = false}) => Padding(
@@ -142,9 +143,11 @@ class _Body extends ConsumerWidget {
     return ListView(padding: EdgeInsets.zero, children: [
       head('pin', t.accent, context.l10n.pinnedPinned, cap: '${pins.length}/${NoteActionsRepository.maxPinned}', warn: full),
       if (pins.isEmpty) Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3), child: Text(context.l10n.pinnedNonePinned, style: ts(t.ink3, AppTokens.tSm))) else rail(pins, keyPrefix: 'pin'),
-      head('clock', t.ink3, context.l10n.pinnedRecent),
-      rail(recent, keyPrefix: 'rec'),
-      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(context.l10n.pinnedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+      if (recent.isNotEmpty) ...[
+        head('clock', t.ink3, context.l10n.pinnedRecent),
+        rail(recent, keyPrefix: 'rec'),
+      ],
+      if (pins.isNotEmpty || recent.isNotEmpty) Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: Text(context.l10n.pinnedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
       head('notes', t.ink3, context.l10n.pinnedAll),
       Container(
         margin: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
