@@ -23,7 +23,20 @@ class FakeProviderSignIn implements ProviderSignIn {
   /// Apple: mã thu hồi giả (mỗi lần xin cấp mới).
   String? authorizationCode;
   ProviderFailure? _next;
-  int calls = 0;
+  int calls = 0, signOuts = 0;
+
+  /// Lần signOut kế tiếp ném lỗi này (kiểm lỗi ở SDK không chặn đăng xuất).
+  Object? signOutError;
+
+  @override
+  Future<void> signOut() async {
+    signOuts++;
+    final e = signOutError;
+    if (e != null) {
+      signOutError = null;
+      throw e;
+    }
+  }
 
   void failNext(ProviderFailure f) => _next = f;
 

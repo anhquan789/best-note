@@ -15,6 +15,8 @@ class _NoEmail implements ProviderSignIn {
   ProviderAvailability get availability => const ProviderAvailability.available();
   @override
   Future<ProviderCredential> obtain() async => ProviderCredential(kind: kind, idToken: jsonEncode({'sub': 's-x', 'email': 'an@gmail.example', 'email_verified': true}));
+  @override
+  Future<void> signOut() async {}
 }
 
 /// Review #561 (Q197): credential chờ liên kết chỉ gắn vào đúng tài khoản cùng email; tên không làm hỏng đăng nhập.

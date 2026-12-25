@@ -384,6 +384,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note";
+				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -566,6 +567,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note";
+				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -589,6 +591,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note";
+				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -611,6 +614,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note Dev";
+				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -634,6 +638,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note Staging";
+				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-iph6l2ek6b80toqp796b01a5ehuo5c0i";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -657,6 +662,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note";
+				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -680,6 +686,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note Dev";
+				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -702,6 +709,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note Staging";
+				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-iph6l2ek6b80toqp796b01a5ehuo5c0i";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -724,6 +732,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note";
+				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -746,6 +755,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note Dev";
+				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -768,6 +778,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note Staging";
+				GOOGLE_REVERSED_CLIENT_ID = "com.googleusercontent.apps.86276681446-iph6l2ek6b80toqp796b01a5ehuo5c0i";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote.staging;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";
@@ -790,6 +801,7 @@
 					"@executable_path/Frameworks",
 				);
 				APP_DISPLAY_NAME = "Best Note";
+				GOOGLE_REVERSED_CLIENT_ID = "bestnote.google.unconfigured";
 				PRODUCT_BUNDLE_IDENTIFIER = com.bestnote.bestNote;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_OBJC_BRIDGING_HEADER = "Runner/Runner-Bridging-Header.h";

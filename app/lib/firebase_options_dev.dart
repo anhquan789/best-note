@@ -62,6 +62,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '86276681446',
     projectId: 'best-note-cfce7',
     storageBucket: 'best-note-cfce7.firebasestorage.app',
+    androidClientId: '86276681446-g1n6f2n3tb4ufubsc1ass5ti52nagd2j.apps.googleusercontent.com',
     iosClientId: '86276681446-lo19fjd67lbgsd160a0o2pb1vv465k9a.apps.googleusercontent.com',
     iosBundleId: 'com.bestnote.bestNote.dev',
   );

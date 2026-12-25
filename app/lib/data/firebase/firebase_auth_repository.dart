@@ -203,6 +203,13 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
       await gateway.signOut();
     } catch (_) {
       throw const AuthException(AuthErrorCode.unknown);
+    } finally {
+      // Đăng xuất cả SDK của nhà cung cấp để máy dùng chung không giữ tài khoản người trước; lỗi ở đó không chặn đăng xuất.
+      for (final p in providers.values) {
+        try {
+          await p.signOut();
+        } catch (_) {}
+      }
     }
     _user = null;
     _lastKind = null;
