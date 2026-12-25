@@ -131,6 +131,9 @@ class OutboxDao {
         remote: const Value(null),
       ));
 
+  /// Bỏ mọi thao tác (kể cả bị từ chối) của các loại [entities] trong không gian này. Trả về số thao tác đã bỏ.
+  Future<int> removeEntities(Set<String> entities) => (_db.delete(_t)..where((r) => _ws(r) & r.entity.isIn(entities))).go();
+
   /// Số thao tác bị từ chối ở các không gian KHÁC không gian của DB này (không gian chung đồng bộ nền, cùng tệp).
   Future<int> countRejectedElsewhere() async {
     final n = _t.opId.count();
