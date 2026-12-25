@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../core/widgets/sync_text.dart';
 import '../../core/env/app_env.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
@@ -147,7 +148,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
           ? StateBlock(
               art: const ToneArt(icon: 'image', tone: NoteTone.neutral),
               title: context.l10n.imageEmptyTitle,
-              text: canEdit ? context.l10n.imageEmptyText : context.l10n.imageEmptyViewOnly,
+              text: canEdit ? teamCopy(ref, context.l10n.imageEmptyText, solo: context.l10n.imageEmptyTextSolo) : context.l10n.imageEmptyViewOnly,
               actions: const [],
             )
           : LayoutBuilder(builder: (context, c) {

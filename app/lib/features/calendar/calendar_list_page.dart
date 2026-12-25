@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import '../../core/widgets/sync_text.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -271,7 +272,7 @@ class _ListViewState extends ConsumerState<_ListView> {
                         child: StateBlock(
                           art: const ToneArt(icon: 'calendar', tone: NoteTone.info),
                           title: context.l10n.calEmptyTitle,
-                          text: context.l10n.calEmptyText,
+                          text: teamCopy(ref, context.l10n.calEmptyText, solo: context.l10n.calEmptyTextSolo),
                           actions: [if (canEdit) PillButton(label: context.l10n.calCreateEvent, leading: 'plus', expand: false, onTap: () => showQuickEvent(context, day: _selected))],
                         ),
                       )
