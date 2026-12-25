@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3731 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3347; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3350; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3731 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3347)
+## Còn lại (3350)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1910,10 +1910,13 @@ Tổng: 3731 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `settingsPrefsShortcutNameBack` | settings | (nhóm: settings) | Quay lại | Back | 戻る |  |  |
 | `settingsPrefsShortcutResultBack` | settings | (nhóm: settings) | Quay lại màn trước | Went back to the previous screen | 前の画面に戻りました |  |  |
 | `settingsPrefsExportWorkspaceFallback` | settings | (nhóm: settings) | Không gian | Workspace | ワークスペース |  |  |
-| `releaseNote010Item1` | release | (nhóm: release) | Lịch tháng, tuần, ngày và danh sách; chọn ngày đầu tuần, giờ 12/24 và hiện số tuần. | Month, week, day and list calendars; choose the first day of the week, 12/24-hour time and show week numbers. | 月・週・日・リストのカレンダー。週の開始日、12/24時間表示、週番号の表示を選べます。 |  |  |
-| `releaseNote010Item2` | release | (nhóm: release) | Tạo nhanh sự kiện với thời lượng mặc định tùy chọn. | Quickly create events with an optional default duration. | 既定の長さを選んで、予定をすばやく作成できます。 |  |  |
-| `releaseNote010Item3` | release | (nhóm: release) | Ghi chú, thư mục, thẻ, thùng rác và tìm kiếm. | Notes, folders, tags, trash and search. | ノート、フォルダ、タグ、ゴミ箱、検索。 |  |  |
-| `releaseNote010Item4` | release | (nhóm: release) | Cỡ chữ lớn hơn và giao diện sáng/tối. | Larger text sizes and light/dark appearance. | 大きい文字サイズとライト/ダークの外観。 |  |  |
+| `releaseNote010Item1` | release | (nhóm: release) | Lịch ngày, tuần, tháng và danh sách; sự kiện lặp lại, kéo trên lưới để tạo hoặc dời giờ. | Day, week, month and list calendars; repeating events, and drag on the grid to create or move. | 日・週・月・リストのカレンダー。繰り返し予定に対応し、グリッドをドラッグして作成や移動ができます。 |  |  |
+| `releaseNote010Item2` | release | (nhóm: release) | Ghi chú có định dạng chữ, bảng và danh sách việc có hạn. | Notes with text styles, tables and checklists with due dates. | 文字の装飾、表、期限付きのチェックリストが使えるノート。 |  |  |
+| `releaseNote010Item3` | release | (nhóm: release) | Sắp xếp bằng thư mục, thẻ và ghim; tìm được cả khi gõ không dấu; có thùng rác. | Organise with folders, tags and pins; search matches even without accents; there is a trash. | フォルダ、タグ、ピン留めで整理。声調記号なしでも検索でき、ゴミ箱もあります。 |  |  |
+| `releaseNote010Item4` | release | (nhóm: release) | Nhận thông báo nhắc sự kiện và việc ngay trên máy. | Get event and task reminders as notifications on your device. | 予定とタスクのリマインダーを端末の通知でお知らせします。 |  |  |
+| `releaseNote010Item5` | release | (nhóm: release) | Khóa ứng dụng hoặc từng ghi chú, và xuất ghi chú ra tệp. | Lock the app or single notes, and export a note to a file. | アプリやノートごとのロックと、ノートのファイル書き出し。 |  |  |
+| `releaseNote010Item6` | release | (nhóm: release) | Dùng được khi không có mạng: dữ liệu lưu ngay trên máy. | Works offline: your data is stored on your device. | オフラインで使えます。データは端末に保存されます。 |  |  |
+| `releaseNote010Item7` | release | (nhóm: release) | Có tiếng Việt, tiếng Anh, tiếng Nhật; giao diện sáng, tối và chữ lớn. | Vietnamese, English and Japanese; light and dark themes and larger text. | ベトナム語・英語・日本語に対応。ライトとダークのテーマ、大きな文字も選べます。 |  |  |
 | `settingsLockTimeoutImmediately` | settings | (nhóm: settings) | Ngay lập tức | Immediately | すぐに |  |  |
 | `settingsLockTimeoutOneMinute` | settings | (nhóm: settings) | Sau 1 phút | After 1 minute | 1分後 |  |  |
 | `settingsLockTimeoutFiveMinutes` | settings | (nhóm: settings) | Sau 5 phút | After 5 minutes | 5分後 |  |  |
