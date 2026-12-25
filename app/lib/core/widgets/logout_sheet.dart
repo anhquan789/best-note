@@ -4,20 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../router/guards.dart';
+import '../../data/db/daos/outbox_dao.dart';
+import '../../data/db/outbox_op.dart';
+import '../../data/providers/auth_providers.dart';
+import '../../data/providers/database_providers.dart';
+import '../../data/providers/sync_providers.dart';
+import '../../data/sync/sync_coordinator.dart';
+import 'sync_text.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import '../theme/app_motion.dart';
 import '../state/haptics.dart';
 import '../../l10n/l10n.dart';
 import 'sheet_parts.dart';
 
-/// SCR-AUTH-LOGOUT — bottom sheet: cảnh báo thay đổi chưa đồng bộ, đồng bộ rồi đăng xuất hoặc bỏ.
-/// TODO(M1): đọc số thay đổi chưa gửi từ hàng đợi Drift; đăng xuất thật bằng Firebase Auth và xóa dữ liệu cục bộ.
-Future<void> showLogoutSheet(BuildContext context, {bool clean = false}) {
+/// SCR-AUTH-LOGOUT — bottom sheet: nói đúng còn gì chưa gửi (hàng đợi của MỌI không gian), đồng bộ thật rồi đăng xuất, hoặc đăng xuất
+/// và giữ nguyên trên máy. Đăng xuất KHÔNG xóa dữ liệu máy (Q204; chủ dự án chưa chọn xóa).
+Future<void> showLogoutSheet(BuildContext context) {
   final router = GoRouter.of(context);
-  final session = ProviderScope.containerOf(context).read(sessionProvider.notifier);
+  final auth = ProviderScope.containerOf(context).read(authControllerProvider.notifier);
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -26,51 +31,93 @@ Future<void> showLogoutSheet(BuildContext context, {bool clean = false}) {
     shape: const RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl)),
     ),
-    builder: (_) =>
-        _LogoutSheet(clean: clean, onDone: () {
-      session.signOut();
+    builder: (_) => _LogoutSheet(onDone: () async {
+      await auth.signOut();
       router.go('/login');
     }),
   );
 }
 
-class _LogoutSheet extends StatefulWidget {
-  const _LogoutSheet({required this.clean, required this.onDone});
-  final bool clean;
-  final VoidCallback onDone;
+/// Số mục chưa gửi liệt kê trong hộp thoại.
+const _shownItems = 3;
+
+class _LogoutSheet extends ConsumerStatefulWidget {
+  const _LogoutSheet({required this.onDone});
+  final Future<void> Function() onDone;
 
   @override
-  State<_LogoutSheet> createState() => _LogoutSheetState();
+  ConsumerState<_LogoutSheet> createState() => _LogoutSheetState();
 }
 
-class _LogoutSheetState extends State<_LogoutSheet> {
-  /// Ba mục minh họa dữ liệu trên máy (biểu tượng, nhãn mẫu theo ngôn ngữ); nhãn lấy lúc dựng.
-  static const _icons = ['note', 'checklist', 'note'];
-  static const _count = 3;
-  late int _n = widget.clean ? 0 : _count;
-  bool _ack = false, _busy = false, _done = false;
-  int get _total => widget.clean ? 0 : _count;
+class _LogoutSheetState extends ConsumerState<_LogoutSheet> {
+  OutboxCounts? _counts;
+  List<OutboxOp> _items = const [];
+  bool _ack = false, _busy = false, _done = false, _failed = false;
+
+  /// Phiên chỉ trên máy không có gì để gửi đi đâu nên không đếm.
+  bool get _localOnly => ref.read(syncBlockProvider) == SyncBlock.notRealAccount;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  /// Cùng nguồn đếm với Trung tâm đồng bộ: cá nhân và chờ gửi nơi khác, cộng bị từ chối và xung đột ở không gian chung.
+  Future<OutboxCounts> _allCounts(OutboxDao outbox) async {
+    final c = await outbox.countsWithElsewhere();
+    return OutboxCounts(
+      pending: c.own.pending + c.pendingElsewhere,
+      conflict: c.own.conflict + await outbox.countElsewhere(OutboxStatus.conflict),
+      rejected: c.own.rejected + await outbox.countRejectedElsewhere(),
+    );
+  }
+
+  Future<OutboxCounts> _load() async {
+    final outbox = ref.read(baseDatabaseProvider).outbox;
+    final c = _localOnly ? const OutboxCounts(pending: 0, conflict: 0, rejected: 0) : await _allCounts(outbox);
+    final items = c.total == 0 ? const <OutboxOp>[] : await outbox.unsentAll(limit: _shownItems);
+    if (mounted) {
+      setState(() {
+        _counts = c;
+        _items = items;
+      });
+    }
+    return c;
+  }
 
   void _finish() {
-    ProviderScope.containerOf(context).read(hapticsProvider).success();
+    ref.read(hapticsProvider).success();
     setState(() => _done = true);
+    final onDone = widget.onDone;
     Timer(const Duration(milliseconds: 1300), () {
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      widget.onDone();
+      if (mounted) Navigator.of(context).pop();
+      unawaited(onDone()); // kể cả khi người dùng đã tự đóng hộp thoại: đã báo "Đã đăng xuất" thì phải đăng xuất
     });
   }
 
+  /// Chạy lượt đồng bộ THẬT. Chỉ đăng xuất khi nó chạy được, không lỗi và không còn thao tác nào chưa lên máy chủ.
   Future<void> _sync() async {
     if (_busy) return;
-    setState(() => _busy = true);
-    while (_n > 0) {
-      await Future<void>.delayed(const Duration(milliseconds: 520));
-      if (!mounted) return;
-      setState(() => _n--);
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    var ok = false;
+    try {
+      final coordinator = ref.read(syncCoordinatorProvider);
+      final report = await coordinator.syncNow();
+      final left = await _load();
+      ok = report != null && coordinator.status.mode != SyncMode.error && left.total == 0;
+    } catch (_) {
+      ok = false;
     }
-    await Future<void>.delayed(const Duration(milliseconds: 500));
-    if (mounted) _finish();
+    if (!mounted) return;
+    if (ok) return _finish();
+    setState(() {
+      _busy = false;
+      _failed = true;
+    });
   }
 
   @override
@@ -79,7 +126,8 @@ class _LogoutSheetState extends State<_LogoutSheet> {
     final bottom = MediaQuery.paddingOf(context).bottom;
     return Padding(
       padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + bottom),
-      child: Column(
+      child: SingleChildScrollView(
+        child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -87,6 +135,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
           const SizedBox(height: AppTokens.s3),
           if (_done) _doneView(t) else ..._main(t),
         ],
+        ),
       ),
     );
   }
@@ -117,13 +166,20 @@ class _LogoutSheetState extends State<_LogoutSheet> {
   );
 
   List<Widget> _main(AppTokens t) {
-    final clean = widget.clean;
-    final pending = _n > 0;
-    final cleared = _n == 0;
-    final lead = clean
-        ? context.l10n.logoutCleanText
-        : context.l10n.logoutDirtyText;
-    final canOut = !_busy && (clean || !pending || _ack);
+    final l = context.l10n;
+    final c = _counts;
+    final block = ref.watch(syncBlockProvider);
+    final syncing = block == SyncBlock.none;
+    final unsent = c?.total ?? 0;
+    final review = (c?.conflict ?? 0) + (c?.rejected ?? 0);
+    final lead = block == SyncBlock.notRealAccount
+        ? l.logoutLocalText
+        : !syncing
+            ? l.logoutOffText
+            : unsent == 0
+                ? l.logoutCleanText
+                : l.logoutDirtyText;
+    final canOut = c != null && !_busy && (unsent == 0 || _ack);
     return [
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,149 +199,77 @@ class _LogoutSheetState extends State<_LogoutSheet> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  context.l10n.logoutTitle,
-                  style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25),
-                ),
+                Text(l.logoutTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
                 const SizedBox(height: AppTokens.s2),
-                Text(lead, style: ts(t.ink2, AppTokens.tSm)),
+                if (c != null) Text(lead, style: ts(t.ink2, AppTokens.tSm)),
               ],
             ),
           ),
         ],
       ),
-      if (!clean) ...[
+      if (unsent > 0) ...[
         const SizedBox(height: AppTokens.s4),
         Container(
+          width: double.infinity,
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
-          decoration: BoxDecoration(
-            color: cleared ? t.successSoft : t.warnSoft,
-            borderRadius: BorderRadius.circular(AppTokens.rLg),
-          ),
-          child: Row(
+          decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: AppTokens.d34,
-                child: Text(
-                  '$_n',
-                  textAlign: TextAlign.center,
-                  style: ts(
-                    cleared ? t.success : t.warn,
-                    AppTokens.tDisplay,
-                    w: FontWeight.w800,
-                    h: 1,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppTokens.s4),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      cleared ? context.l10n.logoutAllSynced : context.l10n.logoutUnsynced(_n),
-                      style: ts(
-                        cleared ? t.success : t.warn,
-                        AppTokens.tBody,
-                        w: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: AppTokens.s2),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(AppTokens.rPill),
-                      child: LinearProgressIndicator(
-                        value: (_total - _n) / _total,
-                        minHeight: 8,
-                        backgroundColor: t.ink.withValues(alpha: .1),
-                        color: cleared ? t.success : t.warn,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+              Text(l.logoutUnsynced(unsent), style: ts(t.warn, AppTokens.tBody, w: FontWeight.w800)),
+              if (review > 0) Text(l.logoutNeedsReview(review), style: ts(t.ink, AppTokens.tSm)),
+              if (_busy) ...[
+                const SizedBox(height: AppTokens.s2),
+                LinearProgressIndicator(minHeight: AppTokens.s2, backgroundColor: t.surface2, color: t.warn),
+              ],
             ],
           ),
         ),
         const SizedBox(height: AppTokens.s3),
-        for (var i = 0; i < _count; i++)
-          AnimatedOpacity(
-            duration: context.motion.slow,
-            opacity: i < _n ? 1 : 0,
-            child: SizedBox(
-              height: i < _n ? AppTokens.d42 : 0,
-              child: i < _n
-                  ? Row(
-                      children: [
-                        Container(
-                          width: AppTokens.s8,
-                          height: AppTokens.s8,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: t.surface2,
-                            borderRadius: BorderRadius.circular(AppTokens.d10),
-                          ),
-                          child: AppIcon.sm(_icons[i], color: t.ink2),
-                        ),
-                        const SizedBox(width: AppTokens.s3),
-                        Expanded(
-                          child: Text(
-                            [context.l10n.logoutSample1, context.l10n.logoutSample2, context.l10n.logoutSample3][i],
-                            overflow: TextOverflow.ellipsis,
-                            style: ts(t.ink, AppTokens.tSm),
-                          ),
-                        ),
-                      ],
-                    )
-                  : null,
+        for (final op in _items)
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.d42),
+            child: Row(
+              children: [
+                Container(
+                  width: AppTokens.s8,
+                  height: AppTokens.s8,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.d10)),
+                  child: AppIcon.sm(describeOp(l, op).icon, color: t.ink2),
+                ),
+                const SizedBox(width: AppTokens.s3),
+                Expanded(child: Text(describeOp(l, op).title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tSm))),
+              ],
             ),
           ),
-        if (pending)
-          GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: _busy ? null : () => setState(() => _ack = !_ack),
-            child: Padding(
-              padding: const EdgeInsets.only(top: AppTokens.s2),
-              child: Row(
-                children: [
-                  Container(
-                    width: AppTokens.s6,
-                    height: AppTokens.s6,
-                    decoration: BoxDecoration(
-                      color: _ack ? t.primary : Colors.transparent,
-                      borderRadius: BorderRadius.circular(AppTokens.d7),
-                      border: Border.all(
-                        color: _ack ? t.primary : t.ink3,
-                        width: 2,
-                      ),
-                    ),
-                    child: _ack
-                        ? AppIcon('check', size: 18, color: t.primaryInk)
-                        : null,
-                  ),
-                  const SizedBox(width: AppTokens.s3),
-                  Expanded(
-                    child: Text(
-                      context.l10n.logoutAck,
-                      style: ts(t.ink, AppTokens.tSm),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
+        if (_failed) ...[
+          const SizedBox(height: AppTokens.s2),
+          Semantics(liveRegion: true, child: Text(l.logoutSyncFailed, style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700))),
+        ],
+        CheckboxListTile(
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          value: _ack,
+          onChanged: _busy ? null : (v) => setState(() => _ack = v ?? false),
+          title: Text(l.logoutAck, style: ts(t.ink, AppTokens.tSm)),
+        ),
+      ] else if (_failed) ...[
+        const SizedBox(height: AppTokens.s3),
+        Semantics(liveRegion: true, child: Text(l.logoutSyncFailed, style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700))),
       ],
       const SizedBox(height: AppTokens.s4),
-      if (!clean) ...[
+      if (syncing && (c?.pending ?? 0) > 0) ...[
         PillButton(
-          label: _busy ? context.l10n.logoutSyncing : context.l10n.logoutSyncAndOut,
+          label: _busy ? l.logoutSyncing : l.logoutSyncAndOut,
           leading: _busy ? null : 'cloud_sync',
           onTap: _busy ? null : _sync,
         ),
         const SizedBox(height: AppTokens.s2),
       ],
       PillButton(
-        label: clean ? context.l10n.logoutSignOut : context.l10n.logoutDiscard(_n),
-        kind: clean ? BtnKind.primary : BtnKind.dangerSoft,
+        label: unsent == 0 ? l.logoutSignOut : l.logoutKeepOut(unsent),
+        kind: unsent == 0 ? BtnKind.primary : BtnKind.dangerSoft,
         leading: 'logout',
         onTap: canOut
             ? () {
@@ -296,7 +280,7 @@ class _LogoutSheetState extends State<_LogoutSheet> {
       ),
       const SizedBox(height: AppTokens.s2),
       PillButton(
-        label: context.l10n.logoutCancel,
+        label: l.logoutCancel,
         kind: BtnKind.text,
         onTap: _busy ? null : () => Navigator.of(context).pop(),
       ),

@@ -2978,10 +2978,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSyncTitle => '同期';
 
   @override
-  String get settingsSynced => '同期済み 14:32';
+  String get settingsSyncOffline => 'オフライン';
 
   @override
-  String get settingsSyncOffline => 'オフライン · 3件保留';
+  String settingsSyncOfflinePending(int n) {
+    return 'オフライン · $n件保留';
+  }
 
   @override
   String get settingsProfileWorkspace => 'ワークスペース';
@@ -7064,15 +7066,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get logoutSample1 => '第4四半期の計画会議';
-
-  @override
-  String get logoutSample2 => '今週のタスクリスト';
-
-  @override
-  String get logoutSample3 => '顧客インタビューまとめ';
-
-  @override
   String get logoutDoneTitle => 'サインアウトしました';
 
   @override
@@ -7083,13 +7076,11 @@ class AppLocalizationsJa extends AppLocalizations {
       'すべての変更が同期済みです。アカウントのデータはこの端末に残り、再度サインインすると表示されます。';
 
   @override
-  String get logoutDirtyText => 'サーバーに送信されていない変更があります。失われないよう、先に同期してください。';
+  String get logoutDirtyText =>
+      'サーバーに未送信の変更があります。ログアウトしても削除されませんが、送信されるまではこの端末にだけあります。';
 
   @override
   String get logoutTitle => 'この端末からサインアウトしますか？';
-
-  @override
-  String get logoutAllSynced => 'すべて同期済み';
 
   @override
   String logoutUnsynced(int n) {
@@ -7109,9 +7100,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get logoutSignOut => 'サインアウト';
 
   @override
-  String logoutDiscard(int n) {
-    return 'サインアウトして$n件の変更を破棄';
+  String get logoutLocalText => 'この端末だけで利用中です。ログアウトしても端末のデータは削除されません。';
+
+  @override
+  String get logoutOffText =>
+      '同期がオフのため、データはこの端末にだけあります。ログアウトしても削除されません。再ログインすると表示されます。';
+
+  @override
+  String get logoutSyncFailed =>
+      '同期が完了しませんでした。ログインしたままです。ネットワークを確認して再試行するか、同期センターを開いてください。';
+
+  @override
+  String logoutNeedsReview(int n) {
+    return '$n 件の変更が拒否または競合しています。同期センターで確認してください';
   }
+
+  @override
+  String logoutKeepOut(int n) {
+    return '$n 件を端末に残してログアウト';
+  }
+
+  @override
+  String get settingsSyncDisabled => '同期はオフです';
+
+  @override
+  String get settingsSyncLocalOnly => 'この端末のみ';
 
   @override
   String get logoutCancel => 'キャンセル';
@@ -7142,7 +7155,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get commentsUnavailableText =>
-      'ノートは通常どおり使えます。サーバーに接続するとコメントが使えるようになります。';
+      'ノートはこれまでどおり使えます。コメントは現在、共有ワークスペースでのみ利用できます。個人のワークスペースとロック中のノートにはまだ対応していません。';
 
   @override
   String get commentsLoadError => 'コメントを読み込めませんでした';
@@ -8478,6 +8491,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get syncEntTemplate => 'テンプレート';
+
+  @override
+  String get syncEntCommentLower => 'コメント';
+
+  @override
+  String get syncEntComment => 'コメント';
 
   @override
   String get syncEntMemberLower => 'メンバー';
@@ -11971,4 +11990,12 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get authLoginErrAccountExists =>
       'このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。';
+
+  @override
+  String wsLostNotice(String name) {
+    return '「$name」から外れたため、個人用スペースに切り替えました';
+  }
+
+  @override
+  String get wsLostNoticeUnknown => '開いていたスペースから外れたため、個人用スペースに切り替えました';
 }

@@ -11,6 +11,7 @@ import '../firebase/doc_store.dart';
 import '../firebase/firebase_auth_repository.dart';
 import '../firebase/firestore_remote_gateway.dart';
 import '../firebase/plugin_doc_store.dart';
+import '../profile/account_identity.dart';
 import '../sync/pull_engine.dart';
 import 'auth_providers.dart';
 import 'note_lock_providers.dart';
@@ -34,6 +35,7 @@ import '../sync/rejected_resolver.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/workspace_hub.dart';
+import 'workspace_guard_providers.dart';
 import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
 import '../sync/unconfigured_gateway.dart';
@@ -41,6 +43,8 @@ import '../sync/sync_policy.dart';
 import 'analytics_providers.dart';
 import 'database_providers.dart';
 import 'sync_settings_providers.dart';
+import 'workspace_admin_providers.dart' show workspacesProvider;
+import '../local/local_workspace_store.dart' show localWorkspaceId;
 
 /// Loại mạng hiện tại (Wi-Fi / di động / không có).
 /// Chưa biết thì coi là Wi-Fi (không chặn đồng bộ nhầm); sự kiện mạng luôn thắng kết quả kiểm tra ban đầu về muộn.
@@ -165,6 +169,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db) async {
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
   final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider)).syncAll();
   if (r.purged.isNotEmpty || r.synced.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
+  if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
 }
 
 /// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.
@@ -172,10 +177,12 @@ Future<void> _pullAll(Ref ref, AppDatabase db) async {
 final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinator>((ref) {
   final db = ref.watch(baseDatabaseProvider); // luôn DB gốc: đổi không gian đang mở không dựng lại bộ điều phối (hub đồng bộ từng không gian bằng khung nhìn)
   DateTime now() => DateTime.now().toUtc();
+  final lastSyncedKey = lastSyncedUidKey(ref.read(currentUserIdProvider));
   final coordinator = SyncCoordinator(
     engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) async => await ref.read(baseConflictResolverProvider).tryAutoMerge(opId) || await ref.read(baseFieldConflictResolverProvider).tryAutoMerge(opId)),
     db: db,
     includeOtherWorkspaces: true,
+    lastSyncedAt: DateTime.tryParse(ref.read(sharedPreferencesProvider)?.getString(lastSyncedKey) ?? ''),
     now: now,
     scheduler: ref.watch(syncSchedulerProvider),
     online: !ref.read(offlineProvider),
@@ -193,6 +200,12 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
       if (ref.mounted) ref.read(crashReporterProvider).record(ErrorSource.platform, e, st); // bộ điều phối cũ có thể báo lỗi sau khi provider đã bị hủy
     },
   );
+  // Nhớ giờ đồng bộ xong gần nhất để lần mở app sau không báo "chưa từng đồng bộ".
+  final remember = coordinator.changes.listen((s) {
+    final at = s.lastSyncedAt;
+    if (at != null) unawaited(ref.read(sharedPreferencesProvider)?.setString(lastSyncedKey, at.toIso8601String()).catchError((Object _) => false));
+  });
+  ref.onDispose(remember.cancel);
   ref.listen(offlineProvider, (_, offline) => coordinator.onConnectivity(!offline));
   // Chính sách hoặc loại mạng đổi: cho bộ điều phối cân lại; tạm dừng thì hẹn giờ chạy lại đúng lúc hết hạn.
   SyncTimer? pauseTimer;
@@ -231,8 +244,25 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
 /// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
 final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
   ref.watch(syncStatusProvider);
-  return ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.pending);
+  return [for (final r in await ref.watch(baseDatabaseProvider).outbox.byStatusEverywhere(OutboxStatus.pending)) r.op]; // mọi không gian: khớp số đếm
 });
+
+/// Mã thao tác theo trạng thái của mọi không gian, nơi đang mở xếp trước (danh sách khớp số đếm).
+Future<List<String>> _opIdsEverywhere(Ref ref, OutboxStatus status) async {
+  final active = ref.watch(appDatabaseProvider).workspaceId;
+  final all = await ref.watch(baseDatabaseProvider).outbox.byStatusEverywhere(status);
+  return [for (final r in all.where((r) => r.workspaceId == active)) r.op.opId, for (final r in all.where((r) => r.workspaceId != active)) r.op.opId];
+}
+
+/// Mở chi tiết một thao tác: nếu nó thuộc không gian khác không gian đang mở thì chuyển sang đúng không gian trước (về cá nhân nếu là của cá nhân).
+final syncOpOpenerProvider = Provider<Future<void> Function(String opId)>((ref) => (opId) async {
+      final base = ref.read(baseDatabaseProvider);
+      final wid = await base.outbox.workspaceOfOp(opId);
+      if (wid == null || wid == ref.read(appDatabaseProvider).workspaceId) return;
+      try {
+        await ref.read(workspacesProvider.notifier).switchTo(wid == base.workspaceId ? localWorkspaceId : wid); // switchTo đổi cả vai
+      } catch (_) {} // nơi đã bị gỡ/không còn: giữ nguyên, trang chi tiết sẽ báo không còn
+    });
 
 /// "Đồng bộ ngay" / "Thử lại" / "Kiểm tra lại"; thay được trong test.
 final syncNowActionProvider = Provider<Future<void> Function()>((ref) => () async {
@@ -271,7 +301,7 @@ final resolveConflictProvider = Provider<Future<void> Function(String opId, Map<
 /// Mã các thao tác đang xung đột (theo thứ tự xếp hàng), đọc lại khi trạng thái đồng bộ đổi.
 final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
   ref.watch(syncStatusProvider);
-  return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.conflict)) o.opId];
+  return _opIdsEverywhere(ref, OutboxStatus.conflict);
 });
 
 final rejectedResolverProvider = Provider<RejectedResolver>(
@@ -284,13 +314,19 @@ final rejectedChangeProvider = FutureProvider.autoDispose.family<RejectedChange?
 /// Mã các thao tác bị từ chối (theo thứ tự xếp hàng), đọc lại khi trạng thái đồng bộ đổi.
 final rejectedOpIdsProvider = FutureProvider<List<String>>((ref) async {
   ref.watch(syncStatusProvider);
-  return [for (final o in await ref.watch(appDatabaseProvider).outbox.byStatus(OutboxStatus.rejected)) o.opId];
+  return _opIdsEverywhere(ref, OutboxStatus.rejected);
 });
 
 /// Số thao tác bị từ chối ở các không gian khác không gian đang mở.
 final sharedRejectedCountProvider = FutureProvider<int>((ref) async {
   ref.watch(syncStatusProvider);
   return ref.watch(baseDatabaseProvider).outbox.countRejectedElsewhere();
+});
+
+/// Số xung đột ở các không gian khác không gian cá nhân (bộ điều phối chỉ đếm của cá nhân).
+final sharedConflictCountProvider = FutureProvider<int>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(baseDatabaseProvider).outbox.countElsewhere(OutboxStatus.conflict);
 });
 
 /// Các hành động của màn "Thay đổi bị từ chối"; thay được trong test. Sau mỗi hành động số đếm đồng bộ được làm mới.

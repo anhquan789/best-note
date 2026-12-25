@@ -3,6 +3,7 @@ import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/workspace_switcher_sheet.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/features/settings/settings_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/l10n/role_l10n.dart';
@@ -47,6 +48,8 @@ Future<GoRouter> pump(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.o
     overrides: [
       currentRoleProvider.overrideWith(() => _Role(role)),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      // "Ngoại tuyến" chỉ có nghĩa khi đang đồng bộ.
+      if (offline) syncBlockProvider.overrideWithValue(SyncBlock.none),
       if (signedIn) sessionProvider.overrideWith(_SignedIn.new),
     ],
     child: MaterialApp.router(
@@ -86,7 +89,8 @@ void main() {
     expect(find.descendant(of: find.byKey(const Key('prof-card')), matching: find.text('Chủ sở hữu')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('prof-workspace')), matching: find.text('Studio Hoa Mai')), findsOneWidget);
     expect(find.descendant(of: find.byKey(const Key('prof-plan')), matching: find.text('Miễn phí')), findsOneWidget);
-    expect(find.descendant(of: find.byKey(const Key('prof-sync')), matching: find.textContaining('Đã đồng bộ')), findsOneWidget);
+    // Phiên không có tài khoản thật: nói đúng là chỉ trên máy (Q204), không còn "Đã đồng bộ 14:32" ghi cứng.
+    expect(find.descendant(of: find.byKey(const Key('prof-sync')), matching: find.text('Chỉ trên máy này')), findsOneWidget);
   });
 
   testWidgets('vai Thành viên (người chỉnh sửa): nhãn vai đúng và vẫn đủ các hàng', (tester) async {

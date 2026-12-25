@@ -10,6 +10,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/providers/workspace_admin_providers.dart' show workspacesProvider;
+import '../../data/repositories/workspace_admin_repository.dart';
 import 'providers.dart';
 import 'widgets.dart';
 import '../../core/theme/app_motion.dart';
@@ -61,7 +63,16 @@ class JoinPage extends ConsumerWidget {
           await ref.read(workspaceRepositoryProvider).acceptInvite(token);
         },
         // Đổi trạng thái sớm sẽ làm guard đẩy đi ngay và bỏ lỡ màn chào mừng, nên chỉ ghi nhận khi vào app.
-        onOpenNotes: () {
+        onOpenNotes: () async {
+          final joined = ref.read(joinedWorkspaceProvider);
+          if (joined != null) {
+            ref.read(joinedWorkspaceProvider.notifier).set(null);
+            // Chuyển sang không gian vừa tham gia; không tải được (mất mạng) thì giữ nguyên nơi đang mở.
+            try {
+              await ref.read(workspacesProvider.notifier).switchTo(joined);
+            } on WorkspaceAdminException {/* giữ nguyên */}
+          }
+          if (!context.mounted) return;
           session.chooseWorkspace();
           context.go('/notes');
         },

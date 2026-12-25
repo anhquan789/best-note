@@ -36,6 +36,6 @@ class FakeProviderSignIn implements ProviderSignIn {
       throw ProviderSignInException(f);
     }
     final token = jsonEncode({'sub': sub ?? 'sub-${kind.name}-$email', 'email': email, 'email_verified': true, if (displayName != null) 'display_name': displayName});
-    return ProviderCredential(kind: kind, idToken: token, rawNonce: kind == AuthProviderKind.apple ? 'nonce' : null, givenName: givenName, familyName: familyName);
+    return ProviderCredential(kind: kind, idToken: token, rawNonce: kind == AuthProviderKind.apple ? 'nonce' : null, givenName: givenName, familyName: familyName, email: email);
   }
 }

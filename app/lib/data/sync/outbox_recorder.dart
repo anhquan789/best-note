@@ -8,6 +8,9 @@ import '../db/outbox_op.dart';
 /// Khi có đường lên máy chủ thì gỡ khỏi đây.
 const localOnlyEntities = <String>{'member', 'attachment'};
 
+/// Loại thực thể KHÔNG gộp các `update` liên tiếp: Rules của bình luận từ chối một lần ghi trộn hai việc (sửa lời, đã xử lý, gắn lại).
+const uncoalescedEntities = <String>{'comment'};
+
 /// Xếp thao tác ghi vào outbox. Gọi BÊN TRONG giao dịch ghi bản ghi gốc của repository để cả hai cùng có hoặc cùng không.
 /// Thời gian qua [now], mã thao tác (khóa idempotent gửi lên máy chủ) qua [newOpId].
 class OutboxRecorder {
@@ -36,7 +39,7 @@ class OutboxRecorder {
       baseDoc: baseDoc == null ? null : jsonEncode(baseDoc),
     );
     // Các `update` liên tiếp chưa gửi gộp thành một (tiết kiệm ghi, SYNC-DESIGN §3.3); còn lại xếp hàng như thường.
-    if (!await db.outbox.coalesceUpdate(op)) await db.outbox.enqueue(op);
+    if (uncoalescedEntities.contains(entity) || !await db.outbox.coalesceUpdate(op)) await db.outbox.enqueue(op);
     onRecorded?.call();
   }
 }

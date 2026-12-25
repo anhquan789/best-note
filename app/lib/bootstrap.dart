@@ -35,6 +35,8 @@ import 'data/sync/sync_coordinator.dart' show describeSyncError;
 import 'data/providers/error_providers.dart';
 import 'data/providers/account_deletion_providers.dart' show accountDeletionResumeProvider;
 import 'data/providers/sync_providers.dart' show syncBootProvider;
+import 'data/providers/workspace_guard_providers.dart';
+import 'core/widgets/workspace_notice_host.dart';
 import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
 import 'data/providers/reminder_tap_providers.dart';
 import 'l10n/formats.dart';
@@ -110,6 +112,7 @@ class BestNoteApp extends ConsumerWidget {
     ref.watch(reminderAutoSyncProvider); // lịch/việc đổi → lập lại lịch nhắc của hệ điều hành
     ref.watch(accountDeletionResumeProvider); // xóa tài khoản dở dang lần trước thì chạy tiếp (chỉ khi máy này có dấu)
     ref.watch(profileNameRetryProvider); // tên hồ sơ đổi lúc ngoại tuyến: đẩy lại khi mở app hoặc có mạng
+    ref.watch(workspaceGuardProvider); // bị đuổi/không gian bị xóa khi đang mở: về không gian cá nhân có thông báo
     ref.watch(syncBootProvider); // đồng bộ chỉ chạy khi đủ điều kiện (đăng nhập thật + đã đồng ý + đã bật)
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
@@ -123,7 +126,7 @@ class BestNoteApp extends ConsumerWidget {
       locale: ref.watch(effectiveLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-      builder: (context, child) => AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: child ?? const SizedBox.shrink())))),
+      builder: (context, child) => AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink()))))),
       routerConfig: ref.watch(routerProvider),
     );
   }

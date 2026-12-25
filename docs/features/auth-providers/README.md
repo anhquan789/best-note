@@ -29,3 +29,8 @@ Chuẩn bị toàn bộ phần Dart cho đăng nhập Google/Apple thật: ngư�
 ## Ghi chú / việc còn lại
 - Lát 2: adapter `google_sign_in` + `Info.plist` URL scheme theo flavor + Android (CHỜ chủ dự án đăng ký SHA-1). Lát 3: `sign_in_with_apple`, entitlements (CHỜ Apple Developer). Không đụng `firebase_options`, Info.plist, pbxproj ở PR này.
 - Màn Tài khoản gọi `linkProvider` (liên kết thủ công) chưa có giao diện.
+
+## Sửa theo review #561 (Q197)
+- Credential Google/Apple chờ liên kết (vì trùng email với tài khoản mật khẩu) chỉ được gắn vào tài khoản vừa đăng nhập khi **cùng email** (chuẩn hóa chữ thường, bỏ khoảng trắng); không biết email thì không tự gắn. Credential bị bỏ khi đăng xuất, đăng ký, đăng nhập thành công bằng nhà cung cấp khác, và sau 5 phút.
+- Ghi tên hiển thị lỗi (mất mạng) không còn làm đăng nhập thất bại: phiên vẫn có, tên được nhớ qua `PendingProfileNames` để tự đẩy lại khi mở app/có mạng (Apple chỉ trả tên một lần).
+- Chưa làm: dòng lý do trên nút vẫn bị mờ theo `Opacity .55` (góp ý nhỏ); sửa kèm ảnh golden ở PR sau để không trộn thay đổi giao diện vào bản sửa bảo mật.

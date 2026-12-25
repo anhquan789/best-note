@@ -142,9 +142,9 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     final id = ref.read(currentWorkspaceIdProvider);
     await _call(() => repo.leave(id, wipeLocal: wipeLocal));
     final rest = [for (final w in state.asData?.value ?? const <WorkspaceSummary>[]) if (w.id != id) w];
-    state = AsyncData(rest);
     final next = switchable(rest).firstOrNull?.id ?? '';
-    ref.read(currentWorkspaceIdProvider.notifier).set(next);
+    ref.read(currentWorkspaceIdProvider.notifier).set(next); // đặt nơi mới TRƯỚC khi bỏ nơi cũ khỏi danh sách (guard không báo "mất quyền" khi tự rời)
+    state = AsyncData(rest);
     _followRole(rest);
     return next;
   }

@@ -101,7 +101,10 @@ class CloudShareLinkGateway implements ShareLinkGateway {
 
 /// Xem và nhận lời mời thật (`previewInvite`, `acceptInvite`). Sai, hết hạn, thu hồi, hết lượt cho CÙNG một kết quả; thông báo không bao giờ chứa mã.
 class CloudInviteRepository implements WorkspaceRepository {
-  CloudInviteRepository({required this.local, required this.functions, required this.onJoined});
+  CloudInviteRepository({required this.local, required this.functions, required this.onJoined, this.onAccepted});
+
+  /// Mã không gian vừa nhận lời mời (để mở đúng nơi đó).
+  final void Function(String workspaceId)? onAccepted;
   final WorkspaceRepository local;
   final FunctionsGateway functions;
 
@@ -142,11 +145,14 @@ class CloudInviteRepository implements WorkspaceRepository {
 
   @override
   Future<void> acceptInvite(String token) async {
+    final Map<String, Object?> res;
     try {
-      await functions.call('acceptInvite', {'token': token});
+      res = await functions.call('acceptInvite', {'token': token});
     } on FunctionsFailure catch (f) {
       throw _error(f);
     }
+    final wid = res['workspaceId'];
+    if (wid is String) onAccepted?.call(wid);
     await onJoined();
   }
 

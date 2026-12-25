@@ -40,6 +40,10 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   void failNext(String code) => _next = AuthGatewayException(code);
   void failNextWith(Object error) => _next = error;
 
+  /// Lần `updateDisplayName` kế tiếp lỗi mạng (các lệnh khác không bị ảnh hưởng).
+  void failDisplayNameNext() => _failName = true;
+  bool _failName = false;
+
   /// Phiên bị hủy từ xa (đổi mật khẩu ở máy khác, tài khoản bị khóa…).
   void expireRemotely() {
     _user = null;
@@ -169,6 +173,10 @@ class FakeFirebaseAuthGateway implements FirebaseAuthGateway {
   @override
   Future<void> updateDisplayName(String name) async {
     calls.add('updateDisplayName');
+    if (_failName) {
+      _failName = false;
+      throw const AuthGatewayException('network-request-failed');
+    }
     _maybeFail();
     final u = _user;
     if (u == null) throw const AuthGatewayException('no-current-user');

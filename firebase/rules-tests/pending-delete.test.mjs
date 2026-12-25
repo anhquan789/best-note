@@ -11,7 +11,7 @@ const { roles, capabilities, collections } = matrix;
 const DATA = ['folders', 'notes', 'events', 'tasks', 'tags', 'templates', 'eventNotes', 'comments', 'updates', 'snapshots'];
 /** Bộ sưu tập cho xóa cứng tombstone (`purged: true`). */
 const PURGEABLE = ['notes', 'events', 'tasks', 'tags', 'templates', 'eventNotes'];
-const bodies = { notes: matrix.noteSync.matrixBodies, ...matrix.docSync.matrixBodies };
+const bodies = { notes: matrix.noteSync.matrixBodies, ...matrix.docSync.matrixBodies, ...matrix.noteChildren.matrixBodies };
 const fill = (b, uid) => Object.fromEntries(Object.entries(b).map(([k, v]) => [k, v === '$ts' ? serverTimestamp() : v === '$uid' ? uid : v]));
 const bodyOf = (name, kind, uid, fallback) => (bodies[name] ? fill(bodies[name][kind], uid) : fallback);
 const uidOf = (role) => (role === 'anonymous' ? null : `${role}1`);
