@@ -60,7 +60,7 @@ class WorkspaceSyncHub {
       }
     }
     // Chỉ xét xóa những không gian CHUNG (không phải p_*): p_local và p_<mã khác> không bao giờ bị xóa ở đây.
-    final known = [for (final w in await base.knownWorkspaceIds()) if (!w.startsWith('p_')) w];
+    final known = [for (final w in await base.knownWorkspaceIds()) if (!isPersonalCloudId(w)) w];
     for (final wid in known) {
       if (shared.contains(wid)) continue;
       if (await _confirmedLost(wid)) {
