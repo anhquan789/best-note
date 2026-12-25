@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 211 thư mục chức năng.
+Tổng: 212 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -26,6 +26,7 @@ Tổng: 211 thư mục chức năng.
 | [app-workspace-real-admin](app-workspace-real-admin/README.md) | Quản trị không gian chung thật (lát A3 của R3-DESIGN, phần 1) |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
+| [auth-providers](auth-providers/README.md) | Đăng nhập Google/Apple — lát 1: cổng nhà cung cấp, lỗi có kiểu, liên kết, nút trên màn đăng nhập |  |  |
 | [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
 | [calendar-default-view](calendar-default-view/README.md) | Kiểu xem mặc định của Lịch | WP-19 |  |
 | [calendar-editor-shortcuts](calendar-editor-shortcuts/README.md) | Q89: phím tắt màn Lịch (và phần soạn thảo) | WP-15/WP-08/WP-02 | `SCR-SET-SHORTCUTS`, `SCR-CAL-MONTH` |
