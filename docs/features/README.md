@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 221 thư mục chức năng.
+Tổng: 222 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -121,6 +121,7 @@ Tổng: 221 thư mục chức năng.
 | [local-migration-settings](local-migration-settings/README.md) | Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức |  |  |
 | [local-reminders](local-reminders/README.md) | Nhắc hẹn cục bộ thật (thông báo của hệ điều hành) |  |  |
 | [locale-format-audit](locale-format-audit/README.md) | Q64: định dạng ngày, giờ, số, dung lượng theo intl và ngôn ngữ ứng dụng | WP-18 |  |
+| [login-cleanup](login-cleanup/README.md) | Dọn màn đăng nhập cũ |  |  |
 | [login-local-mode-honest](login-local-mode-honest/README.md) | Đăng nhập trung thực khi chưa có đăng nhập đám mây |  |  |
 | [meeting-find-todo](meeting-find-todo/README.md) | Tìm trong ghi chú họp + Việc từ cuộc họp |  |  |
 | [month-cell-more-allday](month-cell-more-allday/README.md) | Ô ngày lịch tháng: nền theo số sự kiện, dấu cả ngày, nhãn đọc được | WP-19 | `SCR-CAL-MONTH` |

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3343; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3726 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3342; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3343)
+## Còn lại (3342)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2645,7 +2645,6 @@ Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authLoginErrUnknown` | auth | (nhóm: auth) | Đăng nhập chưa thành công. Hãy thử lại. | Couldn't sign in. Please try again. | ログインできませんでした。もう一度お試しください。 |  |  |
 | `authLoginTitle` | auth | (nhóm: auth) | Chào mừng bạn | Welcome | ようこそ |  |  |
 | `authLoginLead` | auth | (nhóm: auth) | Đăng nhập để cả team cùng xem lịch và ghi chú. | Sign in so your whole team can see calendars and notes. | ログインして、チーム全員でカレンダーとノートを見られるようにしましょう。 |  |  |
-| `authLoginNoPassword` | auth | (nhóm: auth) | Không cần tạo mật khẩu mới. Chúng tôi chỉ nhận tên và email khi bạn cho phép. | No new password needed. We only receive your name and email when you allow it. | 新しいパスワードは不要です。許可した場合のみ、名前とメールを受け取ります。 |  |  |
 | `authLoginLocalButton` | auth | (nhóm: auth) | Dùng trên máy này | Use on this device | この端末で使う |  |  |
 | `authLoginLocalNote` | auth | (nhóm: auth) | Ghi chú và dữ liệu của bạn ở lại trong máy này, chưa đồng bộ lên đám mây. Đăng nhập tài khoản sẽ có khi bản này hỗ trợ đồng bộ. | Your notes and data stay on this device and aren’t synced to the cloud yet. Signing in with an account will come when this version supports sync. | ノートとデータはこの端末にのみ保存され、まだクラウドには同期されません。アカウントでのログインは、同期に対応した時点で利用できます。 |  |  |
 | `authLoginAgreePre` | auth | (nhóm: auth) | Khi tiếp tục, bạn đồng ý với  | By continuing, you agree to the  | 続行すると、 |  |  |
