@@ -5,11 +5,11 @@ import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
 import 'package:best_note/data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
 import 'package:best_note/data/sync/sync_coordinator.dart';
 import 'package:best_note/data/workspace/workspace_policy.dart';
-import 'package:best_note/data/repositories/workspace_admin_repository.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -69,7 +69,7 @@ void main() {
   test('byStatusEverywhere trả thao tác của mọi không gian kèm mã không gian, theo thứ tự xếp hàng', () async {
     final c = await make();
     final all = await c.read(baseDatabaseProvider).outbox.byStatusEverywhere(OutboxStatus.pending);
-    expect([for (final r in all) (r.workspaceId, r.op.opId)], [('p_u1', 'p1')].take(0).toList() + [('w1', 'a1'), ('w2', 'b2')]);
+    expect([for (final r in all) (r.workspaceId, r.op.opId)], [('w1', 'a1'), ('w2', 'b2')]);
     expect(await c.read(baseDatabaseProvider).outbox.workspaceOfOp('b1'), 'w2');
     expect(await c.read(baseDatabaseProvider).outbox.workspaceOfOp('khong-co'), isNull);
   });
