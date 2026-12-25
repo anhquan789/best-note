@@ -7,6 +7,10 @@ import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firebase_auth_repository.dart';
+import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/providers/editor_providers.dart' show noteDocumentsRepositoryProvider;
+import 'package:best_note/data/repositories/note_documents_repository.dart';
+import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/cloud_workspace_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
@@ -42,8 +46,9 @@ void main() {
   late _Store store;
   late ProviderContainer c;
   late String uid;
+  var ops = 0;
 
-  Future<void> boot(WidgetTester tester) async {
+  Future<void> boot(WidgetTester tester, {String role = 'viewer'}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     SharedPreferences.setMockInitialValues({'pref.localWs.name': 'Nhà'});
@@ -53,8 +58,8 @@ void main() {
     uid = auth.currentUser!.id;
     store = _Store();
     fn = FakeFunctionsGateway();
-    fn.replies['previewInvite'] = {'workspaceName': 'Nhóm thiết kế', 'role': 'viewer'};
-    fn.replies['acceptInvite'] = {'workspaceId': 'b', 'role': 'viewer'};
+    fn.replies['previewInvite'] = {'workspaceName': 'Nhóm thiết kế', 'role': role};
+    fn.replies['acceptInvite'] = {'workspaceId': 'b', 'role': role};
     c = ProviderContainer(overrides: [
       sharedPreferencesProvider.overrideWithValue(sp),
       useLocalDataProvider.overrideWithValue(true),
@@ -62,10 +67,12 @@ void main() {
       authRepositoryProvider.overrideWithValue(auth),
       docStoreProvider.overrideWithValue(store),
       functionsGatewayProvider.overrideWithValue(fn),
+      // Không đánh thức bộ đồng bộ thật khi ghi (nó giữ khóa DB dưới đồng hồ giả).
+      outboxRecorderProvider.overrideWith((ref) => OutboxRecorder(ref.watch(appDatabaseProvider), now: () => DateTime.utc(2026), newOpId: () => 'op${ops++}')),
       // Máy chủ thêm chỉ mục khi nhận lời mời; lượt đồng bộ sau đó là lúc danh sách có không gian mới.
       syncNowActionProvider.overrideWithValue(() async {
         await store.commit([
-          DocWrite.set('users/$uid/memberships/b', {'role': 'viewer'}),
+          DocWrite.set('users/$uid/memberships/b', {'role': role}),
           DocWrite.set('workspaces/b', {'name': 'Nhóm thiết kế'}),
         ]);
       }),
@@ -111,6 +118,18 @@ void main() {
     expect(c.read(currentWorkspaceIdProvider), 'b');
     expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
     expect(c.read(appDatabaseProvider).workspaceId, 'b');
+  });
+
+  testWidgets('ghi chú tạo sau khi mở nằm ở không gian vừa tham gia, không nằm ở không gian cá nhân', (tester) async {
+    await boot(tester, role: 'editor');
+    await join(tester);
+    await openNotes(tester);
+    final repo = c.read(noteDocumentsRepositoryProvider);
+    final note = await repo.create(const NoteDocument(id: 'n1', title: 'Ghi chú nhóm', blocks: [], revision: 0));
+    expect((await repo.load(note.id)).title, 'Ghi chú nhóm');
+    expect(c.read(appDatabaseProvider).workspaceId, 'b');
+    await c.read(workspacesProvider.notifier).switchTo('local-ws');
+    await expectLater(c.read(noteDocumentsRepositoryProvider).load(note.id), throwsA(isA<DocumentException>()));
   });
 
   testWidgets('tham gia thất bại (hết mạng): báo lỗi, vẫn ở không gian đang mở', (tester) async {
