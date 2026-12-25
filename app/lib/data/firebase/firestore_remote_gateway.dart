@@ -5,9 +5,9 @@ import '../sync/remote_gateway.dart';
 import 'doc_store.dart';
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 
-/// Mã không gian cá nhân của một người: cố định theo `uid` (SYNC-DESIGN §2.3, phương án B) nên mỗi người chỉ có đúng một.
 const _personalPrefix = 'p_';
 
+/// Mã không gian cá nhân của một người: cố định theo `uid` (SYNC-DESIGN §2.3, phương án B) nên mỗi người chỉ có đúng một.
 String personalWorkspaceId(String uid) => '$_personalPrefix$uid';
 
 /// Id của không gian cá nhân **trên máy chủ** (`p_<uid>`). Dùng khi duyệt danh sách không gian đã đăng ký.
