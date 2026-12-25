@@ -15,6 +15,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Ngoại lệ: tệp → vì sao ảnh không đổi theo giờ chạy. Thêm mục mới phải nêu lý do kiểm được.
 const allowed = <String, String>{
+  'test/folders/folders_page_test.dart': 'Màn không vẽ giờ; đồng hồ chỉ tới qua provider không gian (import kèm từ sync_text).',
+  'test/settings/logout_sheet_test.dart': 'Màn không vẽ giờ; đồng hồ chỉ tới qua provider không gian (import kèm từ sync_text).',
+  'test/sync/sync_pending_page_test.dart': 'Màn không vẽ giờ; đồng hồ chỉ tới qua provider không gian (import kèm từ sync_text).',
   'test/auth/delete_account_shared_test.dart': 'Ngày xóa lấy từ deleteAt cố định; đồng hồ chỉ dùng để lên lịch thông báo.',
   'test/calendar/reminder_permission_flow_test.dart': 'Đồng hồ chỉ dùng để lên lịch thông báo; màn chụp không vẽ giờ.',
   'test/editor/editor_page_test.dart': 'Trình soạn chỉ đọc đồng hồ khi bấm giao việc; ảnh không mở bảng đó.',
