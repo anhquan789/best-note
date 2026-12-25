@@ -25,4 +25,4 @@ Giao diện không đổi.
 | Thư mục, thẻ | Có (nhánh này) |
 | Lịch, việc, mẫu ghi chú, thùng rác | Chưa (#635) |
 
-Màn Ghi chú vẫn dựng lại khung xương trong một nhịp khi đọc lại, như trước.
+Màn Ghi chú cũng đọc lại ngầm: giữ danh sách và vị trí cuộn. Khung xương chỉ hiện khi tải lần đầu, thử lại sau lỗi, hoặc đổi không gian (`app/test/notes/notes_silent_reload_test.dart`).
