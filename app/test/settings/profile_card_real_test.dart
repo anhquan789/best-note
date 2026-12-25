@@ -1,7 +1,9 @@
 import 'package:best_note/core/router/guards.dart';
+import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
@@ -29,6 +31,11 @@ class _Down extends InMemoryDocStore {
   Future<Map<String, Object?>?> get(String path) => Future.error(const DocUnavailable());
 }
 
+class _Offline extends OfflineNotifier {
+  @override
+  bool build() => true;
+}
+
 class _NoTimer implements SyncTimer {
   @override
   void cancel() {}
@@ -39,7 +46,7 @@ class _NoTimers implements SyncScheduler {
   SyncTimer schedule(Duration delay, void Function() callback) => _NoTimer();
 }
 
-Future<ProviderContainer> pump(WidgetTester tester, {SyncBlock block = SyncBlock.none, Map<String, Object> prefs = const {}, bool down = false}) async {
+Future<ProviderContainer> pump(WidgetTester tester, {SyncBlock block = SyncBlock.none, Map<String, Object> prefs = const {}, bool down = false, bool offline = false, int queued = 0}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final auth = FirebaseAuthRepository(FakeFirebaseAuthGateway());
@@ -48,6 +55,9 @@ Future<ProviderContainer> pump(WidgetTester tester, {SyncBlock block = SyncBlock
   SharedPreferences.setMockInitialValues({for (final e in prefs.entries) e.key.replaceAll('<uid>', lastSyncedUidKey(uid)): e.value});
   final db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_$uid');
   addTearDown(db.close);
+  for (var i = 0; i < queued; i++) {
+    await db.outbox.enqueue(OutboxOp(opId: 'q$i', entity: 'folder', entityId: 'f$i', kind: OutboxKind.create, payload: '{"name":"x"}', baseRevision: -1, createdAt: DateTime.utc(2026)));
+  }
   final c = ProviderContainer(overrides: [
     sharedPreferencesProvider.overrideWithValue(await SharedPreferences.getInstance()),
     useLocalDataProvider.overrideWithValue(true),
@@ -55,6 +65,7 @@ Future<ProviderContainer> pump(WidgetTester tester, {SyncBlock block = SyncBlock
     baseDatabaseProvider.overrideWithValue(db),
     docStoreProvider.overrideWithValue(down ? _Down() : InMemoryDocStore()),
     syncBlockProvider.overrideWithValue(block),
+    if (offline) offlineProvider.overrideWith(_Offline.new),
     syncSchedulerProvider.overrideWithValue(_NoTimers()),
   ]);
   addTearDown(c.dispose);
@@ -119,6 +130,13 @@ void main() {
     expect(find.text(vi.syncLastJustNow), findsOneWidget);
     final uid = c.read(authRepositoryProvider).currentUser!.id;
     expect(c.read(sharedPreferencesProvider)!.getString(lastSyncedUidKey(uid)), isNotNull);
+  });
+
+  testWidgets('ngoại tuyến: đếm thay đổi chờ gửi thật, không còn "3 chờ" ghi cứng', (tester) async {
+    await pump(tester, offline: true);
+    expect(find.text('Ngoại tuyến'), findsOneWidget);
+    await pump(tester, offline: true, queued: 2);
+    expect(find.text('Ngoại tuyến · 2 chờ'), findsOneWidget);
   });
 
   testWidgets('đồng bộ tắt và phiên chỉ trên máy có chữ riêng', (tester) async {

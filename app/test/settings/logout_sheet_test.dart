@@ -158,6 +158,18 @@ void main() {
     expect((signedIn, auth.currentUser), (false, null));
   });
 
+  testWidgets('đóng hộp thoại khi đang báo "Đã đăng xuất" thì vẫn đăng xuất thật', (tester) async {
+    await boot(tester);
+    await open(tester);
+    await tester.tap(find.text(vi.logoutSignOut));
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text(vi.logoutDoneTitle), findsOneWidget);
+    await tester.tapAt(const Offset(200, 20)); // chạm ra ngoài
+    await settle(tester);
+    expect(find.text('DANG NHAP'), findsOneWidget);
+    expect((signedIn, auth.currentUser), (false, null));
+  });
+
   testWidgets('một thay đổi: hiện đúng số và đúng tên, không có mục mẫu', (tester) async {
     await boot(tester);
     await queue('Thư mục của tôi');
