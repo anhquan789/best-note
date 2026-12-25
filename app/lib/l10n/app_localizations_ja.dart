@@ -12030,4 +12030,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsLostNoticeUnknown => '開いていたスペースから外れたため、個人用スペースに切り替えました';
+
+  @override
+  String get reminderWorkspaceGone => 'このリマインダーは参加していないスペースのため開けません';
 }

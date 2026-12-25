@@ -13027,4 +13027,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsLostNoticeUnknown =>
       'You are no longer in the workspace you had open, so we switched you to your personal space';
+
+  @override
+  String get reminderWorkspaceGone =>
+      'This reminder belongs to a workspace you are no longer in, so it can’t be opened';
 }

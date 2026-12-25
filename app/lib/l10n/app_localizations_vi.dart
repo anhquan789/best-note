@@ -12528,4 +12528,8 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsLostNoticeUnknown =>
       'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân';
+
+  @override
+  String get reminderWorkspaceGone =>
+      'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được';
 }

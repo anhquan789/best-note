@@ -6233,5 +6233,6 @@
       }
     }
   },
-  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân"
+  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân",
+  "reminderWorkspaceGone": "Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được"
 }

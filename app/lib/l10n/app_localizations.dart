@@ -22405,6 +22405,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân'**
   String get wsLostNoticeUnknown;
+
+  /// No description provided for @reminderWorkspaceGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được'**
+  String get reminderWorkspaceGone;
 }
 
 class _AppLocalizationsDelegate

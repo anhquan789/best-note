@@ -22,7 +22,15 @@ int notificationIdOf(String reminderId) {
 String routeForReminder(Reminder r) => r.eventId.startsWith('task:') ? '/calendar/day' : '/calendar/event/${Uri.encodeComponent(r.eventId)}';
 
 /// Payload ghi vào thông báo: id lần nhắc (để biết thông báo nào do ta lên lịch) và đường dẫn mở.
-String encodePayload(Reminder r) => jsonEncode({'rid': r.id, 'route': routeForReminder(r)});
+String encodePayload(Reminder r) => jsonEncode({'rid': r.id, 'route': routeForReminder(r), if (r.workspaceId != null) 'wid': r.workspaceId});
+
+final _widPattern = RegExp(r'^[A-Za-z0-9_\-]{1,128}$');
+
+/// Mã không gian trong payload (null nếu thông báo đặt từ bản cũ, hoặc mã không phải chuỗi an toàn).
+String? widForPayload(String? payload) {
+  final w = _decode(payload)?['wid'];
+  return w is String && _widPattern.hasMatch(w) ? w : null;
+}
 
 final _eventRoute = RegExp(r'^/calendar/event/[A-Za-z0-9%_\-@.:]+$');
 
