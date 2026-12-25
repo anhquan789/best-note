@@ -40,6 +40,7 @@ import 'data/providers/sync_providers.dart' show syncBootProvider;
 import 'data/providers/workspace_guard_providers.dart';
 import 'core/widgets/workspace_notice_host.dart';
 import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
+import 'data/providers/app_link_providers.dart';
 import 'data/providers/reminder_tap_providers.dart';
 import 'l10n/formats.dart';
 
@@ -116,6 +117,7 @@ class BestNoteApp extends ConsumerWidget {
     ref.watch(profileNameRetryProvider); // tên hồ sơ đổi lúc ngoại tuyến: đẩy lại khi mở app hoặc có mạng
     ref.watch(workspaceGuardProvider); // bị đuổi/không gian bị xóa khi đang mở: về không gian cá nhân có thông báo
     ref.watch(syncBootProvider); // đồng bộ chỉ chạy khi đủ điều kiện (đăng nhập thật + đã đồng ý + đã bật)
+    ref.watch(appLinkBootProvider); // liên kết mời (scheme riêng) → màn xem trước /join/<mã> (chỉ release)
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     return MaterialApp.router(

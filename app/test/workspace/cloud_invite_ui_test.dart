@@ -104,6 +104,7 @@ void main() {
       expect(find.textContaining('https://'), findsNothing);
       expect(find.text(vi.inviteCodeShownOnce), findsOneWidget);
       expect(find.text(vi.inviteCodeTitle), findsOneWidget);
+      await tester.scrollUntilVisible(find.text(vi.inviteCodeManage.toUpperCase()), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text(vi.inviteCodeManage.toUpperCase()), findsOneWidget);
       expect(find.text(vi.linkShareInviteTitle), findsNothing);
       expect(find.text(vi.linkShareRoleNoAdminCode), findsOneWidget);

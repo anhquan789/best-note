@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/env/app_env.dart';
+import '../../core/env/app_link.dart';
 import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -68,6 +70,12 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// Nội dung gửi kèm liên kết: lời nhắn của người mời (không nêu tên không gian) hoặc câu chung.
+  String _linkShareText(BuildContext context) {
+    final link = inviteLink(ref.read(appEnvProvider), _url!), note = _msg.text.trim();
+    return '${note.isEmpty ? context.l10n.inviteLinkShareText : note}\n$link';
   }
 
   @override
@@ -151,6 +159,44 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
             if (port != null) ...[
               const SizedBox(width: AppTokens.s2),
               Expanded(child: KeyedSubtree(key: const Key('invite-send'), child: PillButton(label: code ? context.l10n.inviteCodeSend : context.l10n.linkShareSendLink, leading: 'share', onTap: () => port.shareText(_msg.text.trim().isEmpty ? _url! : '${_msg.text.trim()}\n$_url')))),
+            ],
+          ]),
+        ],
+        // Mời bằng mã (cloud): ngoài mã nhập tay còn có liên kết scheme riêng của app, mở thẳng màn xem trước lời mời.
+        if (code && _url != null) ...[
+          const SizedBox(height: AppTokens.s3),
+          Text(context.l10n.inviteLinkHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          const SizedBox(height: AppTokens.s1),
+          Container(padding: const EdgeInsets.all(AppTokens.s3), decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(inviteLink(ref.watch(appEnvProvider), _url!), key: const Key('invite-link-url'), style: ts(t.ink2, AppTokens.tSm))),
+          const SizedBox(height: AppTokens.s2),
+          Row(children: [
+            Expanded(
+              child: KeyedSubtree(
+                key: const Key('invite-copy-link'),
+                child: PillButton(
+                  label: context.l10n.inviteLinkCopy,
+                  kind: BtnKind.tonal,
+                  leading: 'copy',
+                  onTap: () async {
+                    final copiedText = context.l10n.inviteLinkCopied;
+                    await Clipboard.setData(ClipboardData(text: inviteLink(ref.read(appEnvProvider), _url!)));
+                    if (mounted) _toast(copiedText);
+                  },
+                ),
+              ),
+            ),
+            if (port != null) ...[
+              const SizedBox(width: AppTokens.s2),
+              Expanded(
+                child: KeyedSubtree(
+                  key: const Key('invite-send-link'),
+                  child: PillButton(
+                    label: context.l10n.inviteLinkSend,
+                    leading: 'share',
+                    onTap: () => port.shareText(_linkShareText(context)),
+                  ),
+                ),
+              ),
             ],
           ]),
         ],

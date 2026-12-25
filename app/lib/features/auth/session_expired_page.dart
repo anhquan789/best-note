@@ -10,23 +10,45 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../data/providers/auth_providers.dart' show authControllerProvider, expiredAccountProvider;
+import '../../data/repositories/auth_repository.dart';
 import 'widgets/auth_widgets.dart';
+import 'widgets/email_auth_form.dart' show authErrorMessage;
 
 /// SCR-AUTH-SESSION-EXPIRED — vòng đếm ngược rồi khóa lại; `deleted` = tài khoản đã bị xóa.
-/// TODO(M1): "Tiếp tục với …" gọi đăng nhập lại Firebase thật; hiện vào thẳng /notes.
-class SessionExpiredPage extends StatefulWidget {
+/// "Tiếp tục với …" nêu đúng email và nhà cung cấp (Google/Apple) của tài khoản vừa hết phiên rồi đăng nhập lại thật;
+/// tài khoản mật khẩu hoặc chưa biết tài khoản thì chỉ có "Dùng tài khoản khác".
+class SessionExpiredPage extends ConsumerStatefulWidget {
   const SessionExpiredPage({super.key, this.deleted = false});
   final bool deleted;
 
   @override
-  State<SessionExpiredPage> createState() => _SessionExpiredPageState();
+  ConsumerState<SessionExpiredPage> createState() => _SessionExpiredPageState();
 }
 
-class _SessionExpiredPageState extends State<SessionExpiredPage>
+class _SessionExpiredPageState extends ConsumerState<SessionExpiredPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _arc = AnimationController(vsync: this);
   Timer? _lockTimer;
   bool _closed = false, _busy = false, _started = false;
+  AuthErrorCode? _error;
+
+  /// Đăng nhập lại thật bằng nhà cung cấp của tài khoản vừa hết phiên. Hủy: ở lại, không lỗi; lỗi khác: báo và ở lại.
+  Future<void> _continue() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final router = GoRouter.of(context);
+    final ok = await ref.read(authControllerProvider.notifier).reauthenticate();
+    if (!mounted) return;
+    if (ok) return router.go('/notes');
+    setState(() {
+      _busy = false;
+      _error = ref.read(authControllerProvider).error;
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -63,7 +85,12 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
     final t = context.tokens;
     final d = widget.deleted;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final gFg = BrandPalette.googleFg(dark);
+    final acct = ref.watch(expiredAccountProvider);
+    final kind = acct?.provider;
+    final canContinue = !d && acct != null && (kind == AuthProviderKind.google || kind == AuthProviderKind.apple);
+    final apple = kind == AuthProviderKind.apple;
+    final gBg = apple ? BrandPalette.appleBg(dark) : BrandPalette.googleBg(dark);
+    final gFg = apple ? BrandPalette.appleFg(dark) : BrandPalette.googleFg(dark);
     return Scaffold(
       backgroundColor: t.bg,
       body: AuthStage(
@@ -145,86 +172,54 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                   text: context.l10n.authExpiredKept,
                 ),
                 const SizedBox(height: AppTokens.s5),
-                GestureDetector(
-                  onTap: _busy
-                      ? null
-                      : () {
-                          setState(() => _busy = true);
-                          final router = GoRouter.of(context);
-                          Future<void>.delayed(
-                            const Duration(milliseconds: 1300),
-                            () {
-                              if (mounted) router.go('/notes');
-                            },
-                          );
-                        },
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 54),
-                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
-                    decoration: BoxDecoration(
-                      color: BrandPalette.googleBg(dark),
-                      borderRadius: BorderRadius.circular(AppTokens.rLg),
-                      boxShadow: [
-                        BoxShadow(
-                          color: BrandPalette.googleLine(dark),
-                          spreadRadius: 1.5,
+                if (canContinue)
+                  Semantics(
+                    button: true,
+                    enabled: !_busy,
+                    child: GestureDetector(
+                      key: Key('expired-continue-${kind!.name}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _busy ? null : _continue,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 54),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
+                        decoration: BoxDecoration(
+                          color: gBg,
+                          borderRadius: BorderRadius.circular(AppTokens.rLg),
+                          boxShadow: [if (!apple) BoxShadow(color: BrandPalette.googleLine(dark), spreadRadius: 1.5), ...t.elev1],
                         ),
-                        ...t.elev1,
-                      ],
+                        child: _busy
+                            ? Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(width: AppTokens.s5, height: AppTokens.s5, child: CircularProgressIndicator(strokeWidth: 2.5, color: gFg)),
+                                  const SizedBox(width: AppTokens.s3),
+                                  Text(context.l10n.authExpiredSigningIn, style: ts(gFg, AppTokens.tBody, w: FontWeight.w700)),
+                                ],
+                              )
+                            : Row(
+                                children: [
+                                  apple ? ProviderButton.appleMark(gFg) : ProviderButton.mark(),
+                                  const SizedBox(width: AppTokens.s3),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(context.l10n.authExpiredContinueWith, style: ts(gFg.withValues(alpha: .7), AppTokens.tSm, h: 1.1)),
+                                        Text(acct.email, overflow: TextOverflow.ellipsis, style: ts(gFg, AppTokens.tBody, w: FontWeight.w700, h: 1.2)),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                      ),
                     ),
-                    child: _busy
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                width: AppTokens.s5,
-                                height: AppTokens.s5,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: gFg,
-                                ),
-                              ),
-                              const SizedBox(width: AppTokens.s3),
-                              Text(
-                                context.l10n.authExpiredSigningIn,
-                                style: ts(gFg, AppTokens.tBody, w: FontWeight.w700),
-                              ),
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              ProviderButton.mark(),
-                              const SizedBox(width: AppTokens.s3),
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      context.l10n.authExpiredContinueWith,
-                                      style: ts(
-                                        gFg.withValues(alpha: .7),
-                                        AppTokens.tSm,
-                                        h: 1.1,
-                                      ),
-                                    ),
-                                    Text(
-                                      'quan@example.com',
-                                      overflow: TextOverflow.ellipsis,
-                                      style: ts(
-                                        gFg,
-                                        AppTokens.tBody,
-                                        w: FontWeight.w700,
-                                        h: 1.2,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
                   ),
-                ),
+                if (_error != null) ...[
+                  const SizedBox(height: AppTokens.s3),
+                  Semantics(liveRegion: true, child: Text(authErrorMessage(context, _error!), key: const Key('expired-error'), textAlign: TextAlign.center, style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700))),
+                ],
                 const SizedBox(height: AppTokens.s3),
               ],
               PillButton(

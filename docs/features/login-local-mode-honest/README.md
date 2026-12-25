@@ -1,5 +1,7 @@
 # Đăng nhập trung thực khi chưa có đăng nhập đám mây
 
+> ⚠ **Ảnh lỗi thời** — màn đăng nhập hiện tại có Google/Apple thật trong một khối duy nhất: xem `docs/features/auth-providers/screenshots/login-providers-ready-*.png` và `docs/features/login-cleanup/`. Ảnh dưới đây chỉ giữ để tham khảo lịch sử.
+
 > Nhánh: `fix/login-local-mode-honest` · Ngày: 2026-12-15 · PR: Q147 (ƯU TIÊN CAO) · R0 của `docs/REALITY-CHECK.md`, hậu quả của Q145 (#430)
 
 ## Vấn đề

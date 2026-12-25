@@ -706,7 +706,8 @@ class _Header extends StatelessWidget {
     final t = context.tokens;
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
-      child: Row(children: [
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+       Row(children: [
         Semantics(
           button: true,
           label: context.l10n.edPageBackToList,
@@ -743,8 +744,7 @@ class _Header extends StatelessWidget {
               ),
             ),
           ),
-        if (roleChip != null) Flexible(child: _RoleChip(label: roleChip!)),
-        if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
+        if (status != null && roleChip == null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
         if (onShare != null)
           Semantics(
             button: true,
@@ -755,6 +755,16 @@ class _Header extends StatelessWidget {
               child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('share', color: t.ink))),
             ),
           ),
+       ]),
+       // Chỉ đọc: nhãn quyền và trạng thái lưu xuống hàng riêng, để tên ghi chú và nhãn không chèn nhau ở màn hẹp, chữ lớn (#583).
+       if (roleChip != null)
+         Padding(
+           padding: const EdgeInsets.only(left: AppTokens.touch),
+           child: Wrap(spacing: AppTokens.s1, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
+             _RoleChip(label: roleChip!),
+             if (status != null) _SavePill(status: status!, onRetry: onRetry, onConflict: onConflict),
+           ]),
+         ),
       ]),
     );
   }
