@@ -123,7 +123,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     final canSave = _seeded && dirty && _valid && !_busy;
     final tzNames = [context.l10n.authProfileTzHanoi, context.l10n.authProfileTzTokyo, 'Singapore (UTC+8)', 'UTC'];
     final tzIndex = profileTimeZones.indexOf(_tz).clamp(0, profileTimeZones.length - 1);
-    final email = me?.email ?? account?.email ?? '';
+    // Email của chính mình luôn lấy từ tài khoản; email trong danh sách thành viên bị xóa với người không phải quản trị (chuỗi rỗng, không phải null).
+    final accountEmail = account?.email ?? '';
+    final email = accountEmail.isNotEmpty ? accountEmail : (me?.email ?? '');
 
     Widget label(String s) => Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: Text(s, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)));
     Widget help(String s, {Color? color}) => Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(s, style: ts(color ?? t.ink3, AppTokens.tXs)));
@@ -225,7 +227,13 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
-                  help(ref.watch(localAuthModeProvider) ? context.l10n.authProfileEmailLocal : context.l10n.authProfileEmailHelp),
+                  help(ref.watch(localAuthModeProvider)
+                      ? context.l10n.authProfileEmailLocal
+                      : switch (account?.provider) {
+                          AuthProviderKind.apple => context.l10n.authProfileEmailApple,
+                          AuthProviderKind.password => context.l10n.authProfileEmailPassword,
+                          _ => context.l10n.authProfileEmailHelp,
+                        }),
                   const SizedBox(height: AppTokens.d14),
                   label(context.l10n.authProfileLanguage),
                   Container(

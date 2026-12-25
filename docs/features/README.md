@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 228 thư mục chức năng.
+Tổng: 229 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -163,6 +163,7 @@ Tổng: 228 thư mục chức năng.
 | [perf-search-5000](perf-search-5000/README.md) | Đo tìm kiếm với 5.000 ghi chú và quyết định về `NoteSearchIndex` | WP-19 | `SCR-SEARCH` |
 | [perf-startup](perf-startup/README.md) | Ngân sách hiệu năng và danh sách ghi chú dựng lười (Q50) |  |  |
 | [plans-limits](plans-limits/README.md) | Gói và giới hạn: gói hiện tại, so sánh/nâng cấp, chạm giới hạn |  |  |
+| [profile-own-email](profile-own-email/README.md) | Hồ sơ: luôn thấy email của chính mình |  |  |
 | [profile-real-save](profile-real-save/README.md) | Hồ sơ: nối dữ liệu thật, Lưu ghi thật, kiểm tên | WP-19 | `SCR-AUTH-PROFILE` |
 | [prototype-token-burndown](prototype-token-burndown/README.md) | Giảm ngoại lệ màu hardcode ở prototype (components.css) | WP-19 |  |
 | [prototype-token-guard](prototype-token-guard/README.md) | Q101: test cấm hardcode màu trong prototype | WP-19 |  |
@@ -186,6 +187,7 @@ Tổng: 228 thư mục chức năng.
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
 | [search-filter-chips](search-filter-chips/README.md) | Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch" | WP-19 | `SCR-SRCH-HOME` |
+| [session-expired-route](session-expired-route/README.md) | Mất phiên ngoài ý muốn → màn "Phiên hết hạn" |  |  |
 | [settings-devices-report](settings-devices-report/README.md) | Thiết bị đã đăng nhập, Bảo mật, Báo cáo lạm dụng |  |  |
 | [settings-more-2](settings-more-2/README.md) | Nhật ký cài đặt, Cài đặt nhanh, Tùy chỉnh lần đầu, Studio giao diện |  |  |
 | [settings-offline-layout](settings-offline-layout/README.md) | Cài đặt: tải sẵn ngoại tuyến, bố cục và xoay màn hình, phạm vi cài đặt (WP-15 lát 2) |  |  |
@@ -196,7 +198,6 @@ Tổng: 228 thư mục chức năng.
 | [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
 | [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
-| [small-label-polish](small-label-polish/README.md) | Ba lỗi chữ nhỏ: tên không gian ở màn hẹp, nút liên kết mời, ngày sự kiện |  |  |
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
 | [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
 | [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |

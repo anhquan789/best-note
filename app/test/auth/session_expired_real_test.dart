@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:best_note/core/router/guards.dart' show sessionProvider;
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/auth/provider_sign_in.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
@@ -40,6 +41,7 @@ void main() {
     if (signedWith != null && expire) gw.expireRemotely();
     final router = GoRouter(initialLocation: '/session-expired', routes: [
       GoRoute(path: '/session-expired', builder: (_, _) => const SessionExpiredPage()),
+      GoRoute(path: '/notes/n1', builder: (_, _) => const Scaffold(body: Text('GHI CHU N1'))),
       GoRoute(path: '/notes', builder: (_, _) => const Scaffold(body: Text('GHI CHU'))),
       GoRoute(path: '/login', builder: (_, _) => const Scaffold(body: Text('DANG NHAP'))),
     ]);
@@ -169,6 +171,14 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('Tiếp tục: về đúng màn đang mở lúc mất phiên (đích đã lưu)', (tester) async {
+    await boot(tester, signedWith: AuthProviderKind.google);
+    ProviderScope.containerOf(tester.element(find.byType(SessionExpiredPage))).read(sessionProvider.notifier).pendingLocation = '/notes/n1';
+    await tester.tap(find.byKey(const Key('expired-continue-google')));
+    await tester.pumpAndSettle();
+    expect(find.text('GHI CHU N1'), findsOneWidget);
+  });
 
   // Ảnh cho docs/features/login-cleanup/screenshots (chỉ khi có SHOTS_DIR).
   final dir = Platform.environment['SHOTS_DIR'];
