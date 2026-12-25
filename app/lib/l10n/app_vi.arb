@@ -1673,7 +1673,6 @@
   "settingsQuickExport": "Xuất dữ liệu",
   "settingsAllSettings": "Mọi cài đặt",
   "settingsSyncTitle": "Đồng bộ",
-  "settingsSynced": "Đã đồng bộ 14:32",
   "settingsSyncOffline": "Ngoại tuyến · 3 chờ",
   "settingsProfileWorkspace": "Không gian làm việc",
   "settingsProfilePlan": "Gói",
@@ -3617,13 +3616,10 @@
       }
     }
   },
-  "logoutSample1": "Họp kế hoạch quý 4",
-  "logoutSample2": "Danh sách việc tuần này",
-  "logoutSample3": "顧客インタビューまとめ",
   "logoutDoneTitle": "Đã đăng xuất",
   "logoutDoneText": "Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp.",
   "logoutCleanText": "Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy.",
-  "logoutDirtyText": "Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.",
+  "logoutDirtyText": "Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được.",
   "logoutTitle": "Đăng xuất khỏi thiết bị này?",
   "logoutAllSynced": "Đã đồng bộ hết",
   "logoutUnsynced": "{n} thay đổi chưa đồng bộ",
@@ -3638,14 +3634,27 @@
   "logoutSyncing": "Đang đồng bộ…",
   "logoutSyncAndOut": "Đồng bộ rồi đăng xuất",
   "logoutSignOut": "Đăng xuất",
-  "logoutDiscard": "Đăng xuất, bỏ {n} thay đổi",
-  "@logoutDiscard": {
+  "logoutLocalText": "Bạn đang dùng chỉ trên máy này. Đăng xuất không xóa dữ liệu trên máy.",
+  "logoutOffText": "Đồng bộ đang tắt nên dữ liệu chỉ nằm trên máy này. Đăng xuất không xóa gì; đăng nhập lại là thấy.",
+  "logoutSyncFailed": "Chưa đồng bộ xong. Bạn vẫn đang đăng nhập: kiểm tra mạng rồi thử lại, hoặc xem Trung tâm đồng bộ.",
+  "logoutNeedsReview": "{n} thay đổi bị từ chối hoặc xung đột, cần xem ở Trung tâm đồng bộ",
+  "@logoutNeedsReview": {
     "placeholders": {
       "n": {
         "type": "int"
       }
     }
   },
+  "logoutKeepOut": "Đăng xuất, giữ {n} thay đổi trên máy",
+  "@logoutKeepOut": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsSyncDisabled": "Đồng bộ đang tắt",
+  "settingsSyncLocalOnly": "Chỉ trên máy này",
   "logoutCancel": "Hủy",
   "skeletonCaption": "Đang hiện dữ liệu đã lưu trên máy…",
   "skeletonLoadingNotes": "Đang tải ghi chú",

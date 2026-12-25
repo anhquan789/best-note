@@ -3120,9 +3120,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsSyncTitle => 'Sync';
 
   @override
-  String get settingsSynced => 'Synced 14:32';
-
-  @override
   String get settingsSyncOffline => 'Offline · 3 pending';
 
   @override
@@ -7568,15 +7565,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get logoutSample1 => 'Q4 planning meeting';
-
-  @override
-  String get logoutSample2 => 'This week\'s to-do list';
-
-  @override
-  String get logoutSample3 => 'Customer interview summary';
-
-  @override
   String get logoutDoneTitle => 'Signed out';
 
   @override
@@ -7589,7 +7577,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoutDirtyText =>
-      'Some changes haven\'t been sent to the server. Sync first so nothing is lost.';
+      'Some changes have not reached the server. Signing out does not delete them, but they stay only on this device until they are sent.';
 
   @override
   String get logoutTitle => 'Sign out of this device?';
@@ -7622,15 +7610,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutSignOut => 'Sign out';
 
   @override
-  String logoutDiscard(int n) {
+  String get logoutLocalText =>
+      'You are using this device only. Signing out does not delete data on this device.';
+
+  @override
+  String get logoutOffText =>
+      'Sync is off, so your data only lives on this device. Signing out deletes nothing; sign in again to see it.';
+
+  @override
+  String get logoutSyncFailed =>
+      'Sync did not finish. You are still signed in: check the network and try again, or open the Sync center.';
+
+  @override
+  String logoutNeedsReview(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
       locale: localeName,
-      other: '$n changes',
-      one: '1 change',
+      other:
+          '$n changes were rejected or in conflict; review them in the Sync center',
+      one: '1 change was rejected or in conflict; review it in the Sync center',
     );
-    return 'Sign out, discard $_temp0';
+    return '$_temp0';
   }
+
+  @override
+  String logoutKeepOut(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Sign out, keep $n changes on this device',
+      one: 'Sign out, keep 1 change on this device',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsSyncDisabled => 'Sync is off';
+
+  @override
+  String get settingsSyncLocalOnly => 'This device only';
 
   @override
   String get logoutCancel => 'Cancel';
