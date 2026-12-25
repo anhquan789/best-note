@@ -113,6 +113,9 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     return (_start + d > 1440) ? 1440 - _start : d;
   }
 
+  /// Thời lượng để tô chip: đã chỉnh giờ ở bảng chọn thì theo khoảng giờ đó.
+  int get _shownDuration => _time == null ? _duration : _dur;
+
   /// Chạm chip ngày: chuyển lần lượt các ngày kế tiếp trong 7 ngày (như prototype), ghi đè ngày trong câu gõ.
   void _cycleDay() {
     final today = dayOf(ref.read(nowProvider));
@@ -268,7 +271,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
             const SizedBox(height: AppTokens.s1),
             Wrap(spacing: 8, runSpacing: 8, children: [
               chip(p.hasDay && !_dayOverride ? 'sparkle' : 'calendar', '${labels.dayLabel(date)}${rel.isEmpty ? '' : ' · $rel'}', _cycleDay, parsed: p.hasDay && !_dayOverride, label: labels.dayLabel(date)),
-              chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', _pickTime, parsed: p.hasTime && _time == null),
+              chip(p.hasTime && _time == null ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', _pickTime, parsed: p.hasTime && _time == null),
               chip('globe', _eventTz ?? ref.watch(viewerTzProvider), _pickZone),
             ]),
             const SizedBox(height: AppTokens.s4),
@@ -278,7 +281,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               for (final m in _durations)
                 Semantics(
                   button: true,
-                  selected: _duration == m,
+                  selected: _shownDuration == m,
                   label: labels.duration(m),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
@@ -291,9 +294,9 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 44, minWidth: 64),
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-                      decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _duration == m ? Border.all(color: t.primary) : null),
+                      decoration: BoxDecoration(color: _shownDuration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _shownDuration == m ? Border.all(color: t.primary) : null),
                       // widthFactor: 1 giữ chip ôm sát chữ (Container có alignment sẽ giãn hết bề ngang trong Wrap).
-                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_duration == m ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
+                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_shownDuration == m ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
                     ),
                   ),
                 ),
