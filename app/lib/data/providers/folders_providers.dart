@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' show Locale;
 
 import '../../l10n/app_localizations.dart';
@@ -38,8 +39,27 @@ String? validateFolderName(String raw, List<Folder> existing, {String? exceptId}
 /// Mọi thay đổi cập nhật ngay (lạc quan) và HOÀN LẠI khi repository lỗi, rồi ném [FolderException].
 /// Tên và quyền (editor+) được kiểm lại trong notifier nên không phụ thuộc giao diện; Security Rules vẫn là kiểm soát thật ở M2.
 class FoldersNotifier extends AsyncNotifier<List<Folder>> {
+  /// Số lần tải lại đã bắt đầu: chỉ kết quả của lần mới nhất được dùng.
+  int _reloads = 0;
+
   @override
-  Future<List<Folder>> build() => ref.watch(foldersRepositoryProvider).load();
+  Future<List<Folder>> build() {
+    // Ghi cục bộ hay kéo từ máy chủ: đọc lại NGẦM (không dựng lại provider nên không quay về trạng thái đang tải).
+    ref.listen(localWriteTickProvider, (_, _) => unawaited(_reload()));
+    return ref.watch(foldersRepositoryProvider).load();
+  }
+
+  Future<void> _reload() async {
+    final mine = ++_reloads;
+    try {
+      // Lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè.
+      await future;
+      final list = await _repo.load();
+      if (ref.mounted && mine == _reloads) state = AsyncData(list);
+    } catch (_) {
+      // Đọc lại hỏng thì giữ danh sách đang có.
+    }
+  }
 
   List<Folder> get _items => state.asData?.value ?? const [];
   FoldersRepository get _repo => ref.read(foldersRepositoryProvider);
@@ -49,13 +69,19 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
   }
 
   Future<T> _guard<T>(List<Folder> rollback, Future<T> Function() op) async {
+    final before = _reloads;
+    void restore() {
+      state = AsyncData(rollback);
+      if (_reloads != before) unawaited(_reload()); // đã đọc lại giữa chừng: bản chụp cũ có thể thiếu dữ liệu mới
+    }
+
     try {
       return await op();
     } on FolderException {
-      state = AsyncData(rollback);
+      restore();
       rethrow;
     } catch (_) {
-      state = AsyncData(rollback);
+      restore();
       throw FolderException(ErrCode.actionFailed.msg);
     }
   }
@@ -67,7 +93,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
     final before = _items;
     final created = await _guard(before, () => _repo.create(name.trim(), colorIndex));
     // Ghép vào danh sách HIỆN TẠI: trong lúc chờ repository, danh sách có thể đã đổi (ví dụ đổi thứ tự).
-    state = AsyncData([..._items, created]);
+    state = AsyncData([..._items.where((x) => x.id != created.id), created]); // có thể đã được đọc lại trong lúc chờ
   }
 
   Future<void> edit(String id, String name, int colorIndex) async {
