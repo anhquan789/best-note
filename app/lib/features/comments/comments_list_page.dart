@@ -65,7 +65,7 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
     final err = threads.error ?? doc.error;
     if (threads.isLoading && !threads.hasValue || doc.isLoading && !doc.hasValue) {
       state = const SingleChildScrollView(child: NotesSkeleton());
-    } else if (err is DocumentException && err.noAccess) {
+    } else if (err is DocumentException && err.noAccess || err is CommentException && err.error == CommentError.forbidden) {
       state = StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.commentsNoAccessTitle, text: context.l10n.commentsNoAccessText, actions: [PillButton(label: context.l10n.commentsToNotes, kind: BtnKind.outline, expand: false, onTap: () => context.go('/notes'))]);
     } else if (err is CommentException && err.error == CommentError.unavailable) {
       state = StateBlock(key: const Key('cmt-unavailable'), art: AppIcon('note', size: AppTokens.s10, color: t.ink3), title: context.l10n.commentsUnavailableTitle, text: context.l10n.commentsUnavailableText);

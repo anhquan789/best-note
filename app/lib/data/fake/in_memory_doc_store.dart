@@ -3,7 +3,7 @@ import 'dart:async';
 import '../firebase/doc_store.dart';
 
 /// Kho tài liệu trong bộ nhớ, cùng hợp đồng với bản Emulator (test chung ở `test/data/firebase/doc_store_contract.dart`).
-class InMemoryDocStore implements LiveDocStore {
+class InMemoryDocStore implements LiveDocStore, PagedDocStore {
   InMemoryDocStore({DateTime Function()? now}) : _now = now ?? (() => DateTime.now().toUtc());
   final DateTime Function() _now;
   final _docs = <String, Map<String, Object?>>{};
@@ -85,6 +85,14 @@ class InMemoryDocStore implements LiveDocStore {
         for (final e in _docs.entries)
           if (_parent(e.key) == collectionPath) DocSnap(path: e.key, data: _copy(e.value)! as Map<String, Object?>),
       ].take(limit).toList();
+
+  /// Đi qua [list] để bản giả ghi đè [list] (mất mạng) cũng áp dụng cho trang.
+  @override
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
+    final all = await list(collectionPath, limit: 1 << 30)
+      ..sort((a, b) => a.id.compareTo(b.id));
+    return [for (final d in all) if (afterId == null || d.id.compareTo(afterId) > 0) d].take(limit).toList();
+  }
 
   String _parent(String path) => path.substring(0, path.lastIndexOf('/'));
 

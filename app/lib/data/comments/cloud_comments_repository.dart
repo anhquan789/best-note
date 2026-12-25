@@ -8,8 +8,11 @@ import '../repositories/comments_repository.dart';
 import '../sync/outbox_recorder.dart';
 import 'comments.dart';
 
-/// Cỡ một trang bình luận; nhiều hơn thì tải tiếp trang lớn hơn.
+/// Cỡ một trang bình luận; nhiều hơn thì tải tiếp trang sau theo con trỏ.
 const commentLoadLimit = 500;
+
+/// Trần của một lượt nghe (và của kho không đọc được theo trang): cao hơn mọi ghi chú thật, để không phải mở lại người nghe.
+const commentLiveCap = 100000;
 
 typedef _Docs = Map<String, Map<String, Object?>>;
 
@@ -42,16 +45,23 @@ class CloudCommentsRepository implements CommentsRepository {
     throw const CommentException(CommentError.forbidden);
   }
 
+  /// Mỗi tài liệu đọc đúng một lần.
+  Future<List<DocSnap>> _all(String path) async {
+    final paged = store;
+    if (paged is! PagedDocStore) return paged.list(path, limit: commentLiveCap);
+    final out = <DocSnap>[];
+    while (true) {
+      final page = await paged.pageById(path, afterId: out.isEmpty ? null : out.last.id, limit: pageSize);
+      out.addAll(page);
+      if (page.length < pageSize) return out;
+    }
+  }
+
   @override
   Future<List<CommentThread>> load(String noteId) async {
     await _need(noteId);
     try {
-      var limit = pageSize;
-      var snaps = await store.list(_path(noteId), limit: limit);
-      while (snaps.length >= limit) {
-        limit += pageSize;
-        snaps = await store.list(_path(noteId), limit: limit);
-      }
+      final snaps = await _all(_path(noteId));
       await db.comments.replace(noteId, {for (final d in snaps) d.id: d.data});
     } on DocUnavailable {
       // Giữ bản đã lưu; chưa từng tải thì chỉ còn lời đang chờ gửi.
@@ -68,7 +78,6 @@ class CloudCommentsRepository implements CommentsRepository {
     if (live is! LiveDocStore) return const Stream.empty();
     StreamSubscription<List<DocSnap>>? sub;
     late final StreamController<List<CommentThread>> out;
-    var limit = pageSize;
     Future<void> serial = Future<void>.value();
 
     Future<void> stop() async {
@@ -78,15 +87,9 @@ class CloudCommentsRepository implements CommentsRepository {
     }
 
     void listen() {
-      sub = live.watch(_path(noteId), limit: limit).listen((snaps) {
+      sub = live.watch(_path(noteId), limit: commentLiveCap).listen((snaps) {
         serial = serial.then((_) async {
           if (out.isClosed || isNoteExcluded?.call(noteId) == true) return;
-          if (snaps.length >= limit) {
-            limit += pageSize;
-            await stop();
-            if (!out.isClosed) listen();
-            return;
-          }
           await db.comments.replace(noteId, {for (final d in snaps) d.id: d.data});
           if (isNoteExcluded?.call(noteId) == true) return await db.comments.deleteNote(noteId); // khóa đúng lúc đang lưu
           final threads = _threads(noteId, await _view(noteId));
@@ -94,7 +97,7 @@ class CloudCommentsRepository implements CommentsRepository {
         }).catchError((Object _) {}); // một bản hỏng (hoặc DB vừa đóng) không được chặn các bản sau
       }, onError: (Object e) async {
         if (e is! DocPermissionDenied) return;
-        await stop();
+        unawaited(stop()); // không đợi: lỗi phải đến màn hình ngay
         await db.comments.deleteNote(noteId);
         if (!out.isClosed) out.addError(const CommentException(CommentError.forbidden));
       });

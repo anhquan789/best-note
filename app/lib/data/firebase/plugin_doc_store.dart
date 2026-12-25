@@ -5,7 +5,7 @@ import 'doc_store.dart';
 
 /// [DocStore] thật trên plugin `cloud_firestore` (lớp mỏng: chuyển đổi kiểu và ánh xạ lỗi). Hợp đồng được kiểm bằng bản trong bộ nhớ và Emulator
 /// qua REST (`test/data/firebase/*_contract.dart`); lớp này CHƯA được kiểm trên Firestore thật (cần Rules đã deploy bởi chủ dự án).
-class PluginDocStore implements LiveDocStore {
+class PluginDocStore implements LiveDocStore, PagedDocStore {
   PluginDocStore([this._given]);
   final fs.FirebaseFirestore? _given;
 
@@ -84,6 +84,13 @@ class PluginDocStore implements LiveDocStore {
         final code = e is fs.FirebaseException ? e.code : '';
         if (code == 'permission-denied' || code == 'unauthenticated') throw DocPermissionDenied(op: 'watch', path: collectionPath);
         throw const DocUnavailable();
+      });
+
+  @override
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) => _guard('pageById', collectionPath, () async {
+        var q = _db.collection(collectionPath).orderBy(fs.FieldPath.documentId);
+        if (afterId != null) q = q.startAfter([afterId]);
+        return [for (final d in (await q.limit(limit).get(_server)).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
   @override

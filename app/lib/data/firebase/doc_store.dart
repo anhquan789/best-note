@@ -33,6 +33,12 @@ abstract class LiveDocStore implements DocStore {
   Stream<List<DocSnap>> watch(String collectionPath, {required int limit});
 }
 
+/// Kho đọc được một bộ sưu tập theo trang (Q210). Tách riêng như [LiveDocStore].
+abstract class PagedDocStore implements DocStore {
+  /// Tối đa [limit] tài liệu theo mã tài liệu tăng dần, SAU HẲN [afterId] (null = từ đầu).
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit});
+}
+
 /// Một giao dịch đang chạy (xem [DocStore.runTransaction]).
 abstract class DocTxn {
   Future<Map<String, Object?>?> get(String path);
