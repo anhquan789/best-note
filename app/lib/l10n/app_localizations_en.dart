@@ -8702,7 +8702,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authExpiredKept =>
-      'Your data on this device is still here. 2 unsynced changes will be sent after you sign in again.';
+      'Your data on this device is still here. Any unsynced changes will be sent after you sign in again.';
 
   @override
   String get authExpiredSigningIn => 'Signing in…';
@@ -8715,7 +8715,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authExpiredFooter =>
-      'Session expired at 14:02 · for safety, the app asks again after a long time unused.';
+      'For safety, the app asks again after a long time unused.';
 
   @override
   String get authWelcomeTitle => 'Welcome to Team Calendar Notes';

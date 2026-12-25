@@ -15192,7 +15192,7 @@ abstract class AppLocalizations {
   /// No description provided for @authExpiredKept.
   ///
   /// In vi, this message translates to:
-  /// **'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.'**
+  /// **'Dữ liệu trên máy vẫn còn. Thay đổi chưa đồng bộ (nếu có) sẽ được gửi sau khi bạn đăng nhập lại.'**
   String get authExpiredKept;
 
   /// No description provided for @authExpiredSigningIn.
@@ -15216,7 +15216,7 @@ abstract class AppLocalizations {
   /// No description provided for @authExpiredFooter.
   ///
   /// In vi, this message translates to:
-  /// **'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.'**
+  /// **'Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.'**
   String get authExpiredFooter;
 
   /// No description provided for @authWelcomeTitle.

@@ -188,10 +188,10 @@ class FirebaseAuthRepository implements AuthRepository, EmailPasswordAuth, Accou
     }
   }
 
-  /// Đăng nhập lại bằng Google/Apple nếu đó là cách đã dùng trong phiên app này; mật khẩu hoặc chưa biết: để màn đăng nhập hỏi lại.
+  /// Đăng nhập lại bằng Google/Apple nếu đó là cách đã dùng (trong phiên app này, hoặc của tài khoản vừa hết phiên khi app đã mở lại); mật khẩu hoặc chưa biết: để màn đăng nhập hỏi lại.
   @override
   Future<AuthUser> reauthenticate() {
-    final k = _lastKind;
+    final k = _lastKind ?? lastUser?.provider;
     if (k == AuthProviderKind.google || k == AuthProviderKind.apple) return signIn(k!);
     return Future.error(const AuthException(AuthErrorCode.sessionExpired));
   }

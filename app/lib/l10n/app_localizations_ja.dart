@@ -8103,7 +8103,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authExpiredLead => '続けるには再度ログインしてください。数秒で完了します。';
 
   @override
-  String get authExpiredKept => '端末内のデータは残っています。未同期の2件の変更は、再ログイン後に送信されます。';
+  String get authExpiredKept => '端末内のデータは残っています。未同期の変更がある場合は、再ログイン後に送信されます。';
 
   @override
   String get authExpiredSigningIn => 'ログイン中…';
@@ -8115,8 +8115,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authExpiredOther => '別の方法でログイン';
 
   @override
-  String get authExpiredFooter =>
-      '14:02にセッションの有効期限が切れました · 安全のため、長時間使われないと再度確認します。';
+  String get authExpiredFooter => '安全のため、長時間使われないと再度確認します。';
 
   @override
   String get authWelcomeTitle => 'Team Calendar Notes へようこそ';

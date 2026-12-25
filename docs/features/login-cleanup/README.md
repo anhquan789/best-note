@@ -7,6 +7,8 @@ Bỏ phần còn sót của form đăng nhập cũ: màn "phiên hết hạn" d�
 
 ## Cách hoạt động
 - **Phiên hết hạn** (`session_expired_page.dart`): hiện "Tiếp tục với" + email thật và nhà cung cấp (Google/Apple) của tài khoản vừa hết phiên (`expiredAccountProvider`, nhớ qua `LastUserAware.lastUser`). Bấm → `reauthenticate()` thật rồi vào `/notes`; hủy thì ở lại, im lặng; lỗi thì báo (`expired-error`). Tài khoản mật khẩu/chưa biết tài khoản: chỉ có "Dùng cách đăng nhập khác".
+- Không còn số liệu ghi cứng ("2 thay đổi", "lúc 14:02"): app không biết thì không nêu.
+- Mở lại app rồi mới hết phiên vẫn đăng nhập lại được bằng đúng nhà cung cấp.
 - Màu và logo nút qua `BrandPalette` + `ProviderButton.mark()/appleMark()`, không hardcode.
 - **Màn đăng nhập** (nhánh giả debug/test): bỏ hai nút trần trùng lặp và dòng `authLoginNoPassword`; dùng chung `ProviderSignInSection(withDivider: false)`. Nhánh Firebase vẫn là `EmailAuthForm` + `ProviderSignInSection`.
 - Khả dụng nhà cung cấp qua `providerAvailabilityProvider` (không Firebase → khả dụng).

@@ -189,7 +189,8 @@ final currentAccountProvider = Provider<AuthUser?>((ref) {
 });
 
 /// Tài khoản vừa hết phiên (hoặc đang đăng nhập) để màn "phiên hết hạn" nêu đúng email và nhà cung cấp; null nếu chưa biết.
-final expiredAccountProvider = Provider<AuthUser?>((ref) {
+/// autoDispose: mỗi lần mở màn đọc lại, không giữ tài khoản của lần hết phiên trước.
+final expiredAccountProvider = Provider.autoDispose<AuthUser?>((ref) {
   try {
     final r = ref.watch(authRepositoryProvider);
     return r is LastUserAware ? (r as LastUserAware).lastUser : r.currentUser;

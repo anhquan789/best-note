@@ -8429,7 +8429,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authExpiredKept =>
-      'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.';
+      'Dữ liệu trên máy vẫn còn. Thay đổi chưa đồng bộ (nếu có) sẽ được gửi sau khi bạn đăng nhập lại.';
 
   @override
   String get authExpiredSigningIn => 'Đang đăng nhập…';
@@ -8442,7 +8442,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authExpiredFooter =>
-      'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.';
+      'Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.';
 
   @override
   String get authWelcomeTitle => 'Chào mừng đến Team Calendar Notes';
