@@ -3705,7 +3705,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReachHintTitle =>
-      'Tap at least 3 points to see suggestions';
+      'Tap at least 3 points to see the result';
 
   @override
   String get settingsReachHintText =>

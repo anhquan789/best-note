@@ -3652,7 +3652,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Kết quả đo chỉ lưu trên máy này, không gửi đi và không đồng bộ sang máy khác.';
 
   @override
-  String get settingsReachHintTitle => 'Chạm ít nhất 3 điểm để xem gợi ý';
+  String get settingsReachHintTitle => 'Chạm ít nhất 3 điểm để xem kết quả';
 
   @override
   String get settingsReachHintText =>

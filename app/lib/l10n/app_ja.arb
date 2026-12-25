@@ -1129,7 +1129,7 @@
   "settingsReachSave": "完了して結果を保存",
   "settingsReachSample": "測りたくない場合は平均的な手のサイズを使う",
   "settingsReachPrivacy": "結果はこの端末にのみ保存され、送信も他の端末への同期もされません。",
-  "settingsReachHintTitle": "提案を見るには3か所以上タップしてください",
+  "settingsReachHintTitle": "結果を見るには3か所以上タップしてください",
   "settingsReachHintText": "端の近く、中央、上の方など、いろいろな方向をタップしてください。",
   "settingsReachResultHead": "3 · 結果",
   "settingsReachSavedHint": "保存した結果を使用中です。もう一度タップすると測り直します。",

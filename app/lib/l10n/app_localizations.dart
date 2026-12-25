@@ -6661,7 +6661,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReachHintTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Chạm ít nhất 3 điểm để xem gợi ý'**
+  /// **'Chạm ít nhất 3 điểm để xem kết quả'**
   String get settingsReachHintTitle;
 
   /// No description provided for @settingsReachHintText.

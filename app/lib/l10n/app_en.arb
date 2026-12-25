@@ -1129,7 +1129,7 @@
   "settingsReachSave": "Done, save result",
   "settingsReachSample": "Don't want to measure? Use an average hand size",
   "settingsReachPrivacy": "The result is saved only on this device. It isn't sent anywhere or synced to other devices.",
-  "settingsReachHintTitle": "Tap at least 3 points to see suggestions",
+  "settingsReachHintTitle": "Tap at least 3 points to see the result",
   "settingsReachHintText": "Tap in different directions: near the edge, in the middle, and far up.",
   "settingsReachResultHead": "3 · Result",
   "settingsReachSavedHint": "Using the saved result. Tap again to measure anew.",

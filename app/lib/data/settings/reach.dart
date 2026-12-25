@@ -81,7 +81,6 @@ ReachLayout reachLayout({required String hand, required int touch}) {
   );
 }
 
-
 class ReachPrefs {
   const ReachPrefs({this.thumbDp = 0});
 

@@ -3527,7 +3527,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsReachPrivacy => '結果はこの端末にのみ保存され、送信も他の端末への同期もされません。';
 
   @override
-  String get settingsReachHintTitle => '提案を見るには3か所以上タップしてください';
+  String get settingsReachHintTitle => '結果を見るには3か所以上タップしてください';
 
   @override
   String get settingsReachHintText => '端の近く、中央、上の方など、いろいろな方向をタップしてください。';
