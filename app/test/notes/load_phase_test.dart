@@ -100,7 +100,8 @@ void main() {
     h.dispose();
   });
 
-  testWidgets('Ghi chú: đã có dữ liệu mà tải lại → "Đang cập nhật dữ liệu…", rồi "Đã tải xong"', (tester) async {
+  testWidgets('Ghi chú: đã có dữ liệu mà tải lại → "Đang cập nhật dữ liệu…", rồi "Đã tải xong"; danh sách vẫn hiện', (tester) async {
+    final h = tester.ensureSemantics();
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(_host(const NotesPage()));
@@ -108,10 +109,13 @@ void main() {
     await tester.pump();
     ProviderScope.containerOf(tester.element(find.byType(NotesPage))).invalidate(notesProvider);
     await tester.pump(const Duration(milliseconds: 50));
-    expect(find.text(_l('vi').loadPhaseUpdating), findsOneWidget);
+    expect(_sem(tester).label, _l('vi').loadPhaseUpdating);
+    expect(find.byType(AppOpenSkeleton), findsNothing);
+    expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 600));
     await tester.pump();
-    expect(find.text(_l('vi').loadPhaseUpdating), findsNothing);
+    expect(_sem(tester).label, _l('vi').loadPhaseDone);
+    h.dispose();
   });
 
   testWidgets('Ghi chú: có dữ liệu nhưng ngoại tuyến → nhãn "đang dùng dữ liệu đã lưu"', (tester) async {
