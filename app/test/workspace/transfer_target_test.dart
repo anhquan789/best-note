@@ -1,0 +1,113 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/core/widgets/member_widgets.dart';
+import 'package:best_note/data/fake/fake_members_repository.dart';
+import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
+import 'package:best_note/data/models/member.dart';
+import 'package:best_note/data/providers/members_providers.dart';
+import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
+import 'package:best_note/data/providers/workspace_admin_providers.dart';
+import 'package:best_note/features/workspace_admin/ws_transfer_confirm_page.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/test_fonts.dart';
+
+class _Role extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
+class _Repo extends FakeMembersRepository {
+  _Repo({required this.name, required this.email}) : super(FakeMembersScenario.normal);
+  final String name;
+  final String? email;
+  @override
+  Future<List<Member>> load() async => [
+        for (final m in await super.load())
+          m.id == 'u3' ? Member(id: 'u3', name: name, initial: name.isEmpty ? '?' : name[0], colorIndex: 1, email: email, role: WorkspaceRole.editor) : m,
+      ];
+}
+
+Future<void> _pump(WidgetTester tester, {String lang = 'vi', String name = '', String? email = 'tanaka@example.com', double width = 402, double scale = 1, bool dark = false}) async {
+  await tester.binding.setSurfaceSize(Size(width, 874));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  final c = ProviderContainer(overrides: [
+    currentRoleProvider.overrideWith(_Role.new),
+    releaseModeProvider.overrideWithValue(false),
+    meIdProvider.overrideWithValue(FakeMembersRepository.meId),
+    membersRepositoryProvider.overrideWithValue(_Repo(name: name, email: email)),
+    workspaceAdminRepositoryProvider.overrideWithValue(FakeWorkspaceAdminRepository(now: () => DateTime.utc(2026, 12, 5))),
+  ]);
+  addTearDown(c.dispose);
+  c.listen(workspacesProvider, (_, _) {});
+  c.listen(membersProvider, (_, _) {});
+  await tester.pumpWidget(UncontrolledProviderScope(
+    container: c,
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      locale: Locale(lang),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: buildTheme(dark ? Brightness.dark : Brightness.light),
+      builder: (context, child) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)), child: child!),
+      home: const WsTransferConfirmPage(toId: 'u3'),
+    ),
+  ));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
+  await tester.pump(const Duration(milliseconds: 600));
+}
+
+const _card = Key('transfer-target');
+Finder _in(Finder f) => find.descendant(of: find.byKey(_card), matching: f);
+
+void main() {
+  setUpAll(loadTestFonts);
+
+  for (final (lang, unnamed, noEmail) in [
+    ('vi', 'Chưa đặt tên', 'Chưa có email để đối chiếu. Hãy chắc đây đúng là người bạn muốn giao.'),
+    ('en', 'No name yet', 'No email to check against. Make sure this is the person you mean.'),
+    ('ja', '名前未設定', '照合できるメールアドレスがありません。相手に間違いがないか確認してください。'),
+  ]) {
+    testWidgets('người nhận chưa đặt tên: ảnh đại diện, "chưa đặt tên" và email ($lang)', (tester) async {
+      await _pump(tester, lang: lang);
+      expect(_in(find.byType(MemberAvatar)), findsOneWidget);
+      expect(_in(find.text(unnamed)), findsOneWidget);
+      expect(_in(find.text('tanaka@example.com')), findsOneWidget);
+    });
+
+    testWidgets('không có email: có câu rõ nghĩa ($lang)', (tester) async {
+      await _pump(tester, lang: lang, email: null);
+      expect(_in(find.text(noEmail)), findsOneWidget);
+    });
+  }
+
+  testWidgets('có tên: hiện tên và email', (tester) async {
+    await _pump(tester, name: 'Linh Trần');
+    expect(_in(find.text('Linh Trần')), findsOneWidget);
+    expect(_in(find.text('tanaka@example.com')), findsOneWidget);
+  });
+
+  testWidgets('trình đọc màn hình đọc người nhận trước nút giữ', (tester) async {
+    final handle = tester.ensureSemantics();
+    await _pump(tester);
+    final labels = tester.semantics.simulatedAccessibilityTraversal().map((n) => n.label).toList();
+    final who = labels.indexWhere((l) => l.contains('tanaka@example.com'));
+    final hold = labels.indexWhere((l) => l.contains(lookupAppLocalizations(const Locale('vi')).wsDangerHold));
+    expect(who, greaterThanOrEqualTo(0));
+    expect(hold, greaterThan(who));
+    handle.dispose();
+  });
+
+  for (final (width, scale) in [(300.0, 1.0), (300.0, 2.0), (402.0, 2.0)]) {
+    testWidgets('không tràn ở ${width.toInt()} px chữ ${scale}x', (tester) async {
+      await _pump(tester, name: 'Nguyễn Thị Phương Thảo Quỳnh Anh', email: 'nguyen.thi.phuong.thao.quynh.anh@example.com', width: width, scale: scale);
+      expect(find.byKey(_card), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}
