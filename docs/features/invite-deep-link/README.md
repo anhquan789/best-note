@@ -10,7 +10,8 @@
 
 ## Cấu hình cho chủ dự án (đã làm trong mã, cần biết khi build)
 - **Android**: `AndroidManifest.xml` có `intent-filter` VIEW/BROWSABLE với `android:scheme="${appLinkScheme}"`, host `join`; `build.gradle.kts` đặt `manifestPlaceholders["appLinkScheme"]` cho từng flavor. Không cần khóa hay tên miền.
-- **iOS**: `Info.plist` có `CFBundleURLTypes` thứ hai với `$(APP_LINK_SCHEME)`; `project.pbxproj` đặt `APP_LINK_SCHEME = "com.bestnote.best-note"`. **Dự án iOS hiện chỉ có MỘT mã gói (`com.bestnote.bestNote`) cho cả ba flavor**, nên cả bản dev lẫn prod build từ iOS đều đăng ký scheme của prod. Khi tách iOS theo flavor (mỗi flavor một cấu hình build), đặt `APP_LINK_SCHEME` riêng cho từng cấu hình theo bảng trên; nếu không thì bản dev trên iOS (đặt `FLAVOR=dev`) sẽ không nhận được liên kết (Dart chỉ nhận scheme của flavor mình).
+- **iOS**: `Info.plist` có `CFBundleURLTypes` thứ hai với `$(APP_LINK_SCHEME)`; `project.pbxproj` đặt `APP_LINK_SCHEME` theo từng flavor (dev/staging/prod như bảng trên, cùng chỗ với mã gói).
+- Cả hai nền tảng tắt bộ xử lý deep link mặc định của Flutter (`flutter_deeplinking_enabled`, `FlutterDeepLinkingEnabled`): chỉ `app_links` nhận liên kết, luôn qua `routeForAppLink`.
 - Test `test/core/app_link_test.dart` kiểm hằng Dart khớp cấu hình Android/iOS.
 
 ## Chưa làm / giới hạn

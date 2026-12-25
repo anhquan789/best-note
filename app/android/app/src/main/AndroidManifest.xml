@@ -27,6 +27,8 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
+            <!-- Liên kết do plugin app_links nhận; tắt bộ xử lý mặc định của Flutter để nó không tự đẩy liên kết vào router. -->
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
             <!-- Liên kết mời `<scheme>://join/<mã>`: scheme theo flavor (manifestPlaceholders trong build.gradle.kts). App khác có thể đăng ký cùng scheme nên app chỉ hiện màn xem trước. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>

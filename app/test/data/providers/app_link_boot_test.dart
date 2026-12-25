@@ -21,7 +21,7 @@ class _Gateway implements AppLinkGateway {
   Stream<Uri> get links => controller.stream;
 }
 
-/// Q194: mở liên kết mời khi app đang chạy và khi app đóng. Chỉ hiện màn xem trước (/join/<mã>), không tự tham gia.
+/// Q194: mở liên kết mời khi app đang chạy và khi app đóng. Chỉ hiện màn xem trước (`/join/<mã>`), không tự tham gia.
 void main() {
   const code = 'a.Abc_def-ghiJKLmnopQRStuvwxyz0123456789ABCDE';
   late GoRouter router;
