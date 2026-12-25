@@ -89,8 +89,6 @@ class _ListViewState extends ConsumerState<_ListView> {
 
   DateTime get _today => dayOf(ref.read(nowProvider));
 
-  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
-
   GlobalKey _keyOf(DateTime d) => _groupKeys.putIfAbsent(dateKey(d), GlobalKey.new);
 
   /// Khoảng cách từ đỉnh vùng cuộn tới nhóm [d]; null nếu nhóm chưa được dựng (danh sách dựng lười).
@@ -249,8 +247,8 @@ class _ListViewState extends ConsumerState<_ListView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast(context.l10n.calSearchSoon), onMore: () => _toast(context.l10n.calMoreSoon)),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast(context.l10n.calOfflineDetailsSoon)),
+            CalendarHeader(canEdit: canEdit, onSearch: () => openCalendarSearch(context), onMore: () => showCalendarMore(context)),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 3, onSelect: _onSwitch),
