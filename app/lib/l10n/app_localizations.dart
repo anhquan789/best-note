@@ -22507,6 +22507,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lời mời vào không gian trong {app}'**
   String inviteLinkShareText(String app);
+
+  /// No description provided for @authProfileEmailApple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây.'**
+  String get authProfileEmailApple;
+
+  /// No description provided for @authProfileEmailPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Email bạn dùng để đăng nhập, không sửa ở đây.'**
+  String get authProfileEmailPassword;
 }
 
 class _AppLocalizationsDelegate

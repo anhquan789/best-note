@@ -3840,5 +3840,7 @@
   "inviteLinkCopied": "Link copied",
   "inviteLinkSend": "Send link",
   "inviteLinkShareText": "Invitation to a workspace in {app}",
-  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}}
+  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}},
+  "authProfileEmailApple": "Taken from your Apple account (may be a private relay address); not editable here.",
+  "authProfileEmailPassword": "The email you sign in with; not editable here."
 }

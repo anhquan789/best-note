@@ -12106,4 +12106,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String inviteLinkShareText(String app) {
     return '$app のスペースへの招待';
   }
+
+  @override
+  String get authProfileEmailApple =>
+      'Apple アカウントから取得（Apple の非公開リレーアドレスの場合があります）。ここでは編集できません。';
+
+  @override
+  String get authProfileEmailPassword => 'ログインに使うメールアドレスです。ここでは編集できません。';
 }

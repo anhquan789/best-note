@@ -3840,5 +3840,7 @@
   "inviteLinkCopied": "リンクをコピーしました",
   "inviteLinkSend": "リンクを送る",
   "inviteLinkShareText": "{app} のスペースへの招待",
-  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}}
+  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}},
+  "authProfileEmailApple": "Apple アカウントから取得（Apple の非公開リレーアドレスの場合があります）。ここでは編集できません。",
+  "authProfileEmailPassword": "ログインに使うメールアドレスです。ここでは編集できません。"
 }

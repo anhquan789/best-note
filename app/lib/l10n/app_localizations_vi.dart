@@ -12610,4 +12610,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String inviteLinkShareText(String app) {
     return 'Lời mời vào không gian trong $app';
   }
+
+  @override
+  String get authProfileEmailApple =>
+      'Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây.';
+
+  @override
+  String get authProfileEmailPassword =>
+      'Email bạn dùng để đăng nhập, không sửa ở đây.';
 }

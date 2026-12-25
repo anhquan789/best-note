@@ -13109,4 +13109,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String inviteLinkShareText(String app) {
     return 'Invitation to a workspace in $app';
   }
+
+  @override
+  String get authProfileEmailApple =>
+      'Taken from your Apple account (may be a private relay address); not editable here.';
+
+  @override
+  String get authProfileEmailPassword =>
+      'The email you sign in with; not editable here.';
 }

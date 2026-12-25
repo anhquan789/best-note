@@ -6263,5 +6263,7 @@
   "inviteLinkCopied": "Đã sao chép liên kết",
   "inviteLinkSend": "Gửi liên kết",
   "inviteLinkShareText": "Lời mời vào không gian trong {app}",
-  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}}
+  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}},
+  "authProfileEmailApple": "Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây.",
+  "authProfileEmailPassword": "Email bạn dùng để đăng nhập, không sửa ở đây."
 }

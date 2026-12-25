@@ -35,7 +35,9 @@ void main() {
         home: const Scaffold(body: ProfilePage()),
       ),
     ));
+    await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
+    addTearDown(() async => tester.pumpWidget(const SizedBox()));
   }
 
   Finder emailBox() => find.byKey(const Key('profile-email'));
