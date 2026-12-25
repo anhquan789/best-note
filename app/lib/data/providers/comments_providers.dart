@@ -2,15 +2,36 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
+import '../comments/cloud_comments_repository.dart';
 import '../comments/comments.dart';
 import '../fake/fake_comments_repository.dart';
+import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../models/note_document.dart';
 import '../repositories/comments_repository.dart';
+import 'cloud_workspace_providers.dart';
+import 'database_providers.dart';
 import 'members_providers.dart';
+import 'note_lock_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
+import 'sync_providers.dart' show docStoreProvider;
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 
-/// Bản giả chỉ dùng khi KHÔNG phải release; release chưa có cổng thật (TODO lưu cục bộ + outbox + máy chủ) nên giao diện báo "chưa khả dụng".
-final commentsRepositoryProvider = Provider<CommentsRepository?>((ref) => ref.watch(releaseModeProvider) ? null : FakeCommentsRepository());
+/// Tài khoản thật ở không gian chung: cổng máy chủ (Q202). Không gian cá nhân chưa hỗ trợ (null → giao diện nói rõ).
+/// Không có máy chủ: bản giả khi không phải release, ngược lại null.
+final commentsRepositoryProvider = Provider<CommentsRepository?>((ref) {
+  final uid = ref.watch(cloudAdminUidProvider);
+  if (uid == null) return ref.watch(releaseModeProvider) ? null : FakeCommentsRepository();
+  final wid = ref.watch(currentWorkspaceIdProvider);
+  if (wid == localWorkspaceId || wid.startsWith('p_')) return null;
+  return CloudCommentsRepository(
+    store: ref.watch(docStoreProvider)!,
+    wid: wid,
+    uid: uid,
+    db: ref.watch(appDatabaseProvider),
+    outbox: ref.watch(outboxRecorderProvider),
+    isNoteExcluded: (id) => ref.read(noteLockSettingsProvider).containsKey(id),
+  );
+});
 
 /// Luồng bình luận của một ghi chú. Mọi thao tác kiểm quyền (người xem chỉ đọc), kiểm nội dung, lưu rồi mới cập nhật trạng thái (lỗi lưu giữ nguyên trạng thái cũ).
 class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
@@ -51,7 +72,8 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
   /// Bình luận mới vào [block]. Cần quyền bình luận; nội dung trống → invalid.
   Future<CommentThread> addThread(DocBlock block, String body) async {
     _need(canAddComment(ref.read(currentRoleProvider)));
-    final t = newThread(noteId: noteId, block: block, threadId: newUuid(), commentId: newUuid(), authorId: _me, body: body, now: _now);
+    final id = newUuid(); // bình luận gốc mang mã của luồng (CloudCommentsRepository dựa vào đó)
+    final t = newThread(noteId: noteId, block: block, threadId: id, commentId: id, authorId: _me, body: body, now: _now);
     if (t == null) throw const CommentException(CommentError.invalid);
     return await _commit(t);
   }

@@ -35,6 +35,7 @@ Map<String, (String, NoteTone, String, String)> _entities(AppLocalizations l) =>
       'tag': ('tag', NoteTone.neutral, l.syncEntTagLower, l.syncEntTag),
       'template': ('star', NoteTone.neutral, l.syncEntTemplateLower, l.syncEntTemplate),
       'member': ('users', NoteTone.info, l.syncEntMemberLower, l.syncEntMember),
+      'comment': ('note', NoteTone.info, l.syncEntCommentLower, l.syncEntComment),
     };
 
 SyncItem describeOp(AppLocalizations l, OutboxOp op) {
@@ -44,7 +45,9 @@ SyncItem describeOp(AppLocalizations l, OutboxOp op) {
     return SyncItem(icon: 'info', tone: NoteTone.neutral, title: l.syncOpChange, subtitle: switch (op.kind) { OutboxKind.create => l.syncOpCreateNew, OutboxKind.update => l.syncOpUpdate, OutboxKind.delete => l.syncOpDelete });
   }
   final (icon, tone, noun, general) = known;
-  final raw = body['title'] ?? body['name'];
+  // Bình luận: hiện chính lời đã viết, để thao tác bị từ chối vẫn đọc và chép lại được.
+  final set = body['set'];
+  final raw = body['title'] ?? body['name'] ?? (op.entity == 'comment' && set is Map ? set['body'] : null);
   final named = raw is String && raw.trim().isNotEmpty ? raw.trim() : null;
   final title = named == null ? general : (op.entity == 'tag' ? '#$named' : named);
 
