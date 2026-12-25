@@ -59,14 +59,15 @@ Future<void> tapKey(WidgetTester tester, String key) async {
 void main() {
   setUpAll(loadTestFonts);
 
-  testWidgets('dùng Firebase: có ô email, mật khẩu, nút đăng nhập; không còn nút Google/Apple/"Dùng trên máy này"', (tester) async {
+  testWidgets('dùng Firebase: có ô email, mật khẩu, nút đăng nhập; Google/Apple chỉ hiện lý do chưa khả dụng, không có "Dùng trên máy này"', (tester) async {
     await pump(tester);
     expect(k('login-email'), findsOneWidget);
     expect(k('login-password'), findsOneWidget);
     expect(k('login-submit'), findsOneWidget);
     expect(k('login-forgot'), findsOneWidget);
     expect(k('login-local'), findsNothing);
-    expect(find.textContaining('Google'), findsNothing);
+    // Google/Apple có mặt nhưng chưa nối nhà cung cấp: nêu lý do, không có đường giả (xem login_providers_test).
+    expect(find.text('Chưa khả dụng trong bản này'), findsNWidgets(2));
   });
   testWidgets('không dùng Firebase (phiên cục bộ): không có ô email', (tester) async {
     await pump(tester, firebase: false);

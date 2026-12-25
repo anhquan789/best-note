@@ -1,9 +1,9 @@
 import '../../l10n/note_text_l10n.dart';
 import 'dart:convert';
 
-import '../../core/models/workspace_role.dart';
-import '../../core/utils/note_time.dart';
-import '../../core/widgets/app_widgets.dart';
+import '../models/workspace_role.dart';
+import '../utils/note_time.dart';
+import 'app_widgets.dart';
 import '../../data/db/outbox_op.dart';
 import '../../data/sync/sync_coordinator.dart';
 import '../../l10n/app_localizations.dart';

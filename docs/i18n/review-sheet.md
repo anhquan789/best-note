@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3326; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 330; còn lại 3325; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (329)
+## Chuỗi có tham số hoặc số nhiều (330)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -170,6 +170,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `reminderLeadHours` | reminder | (nhóm: reminder) | {n} giờ | {n, plural, =1{1 hour} other{{n} hours}} | {n}時間 | {n} |  |
 | `reminderLeadDays` | reminder | (nhóm: reminder) | {n} ngày | {n, plural, =1{1 day} other{{n} days}} | {n}日 | {n} |  |
 | `reminderLeadWeeks` | reminder | (nhóm: reminder) | {n} tuần | {n, plural, =1{1 week} other{{n} weeks}} | {n}週間 | {n} |  |
+| `settingsSyncOfflinePending` | settings | (nhóm: settings) | Ngoại tuyến · {n} chờ | Offline · {n} pending | オフライン · {n}件保留 | {n} |  |
 | `settingsTextSourceSystem` | settings | (nhóm: settings) | Đang theo cỡ chữ của máy ({p}%). | Following the device text size ({p}%). | 端末の文字サイズに従っています（{p}%）。 | {p} |  |
 | `settingsTextSourceCustom` | settings | (nhóm: settings) | Cỡ riêng, thay cỡ chữ của máy (máy đang đặt {p}%). | Custom size, overriding the device text size (device is set to {p}%). | 独自のサイズで、端末の文字サイズを上書きしています（端末は{p}%）。 | {p} |  |
 | `settingsUsageHistoryLine` | settings | (nhóm: settings) | {when} · chia sẻ {share} · báo lỗi {crash} | {when} · sharing {share} · crash reports {crash} | {when} · 共有 {share} · クラッシュ報告 {crash} | {when}, {share}, {crash} |  |
@@ -258,7 +259,8 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `privacyCount` | privacy | (nhóm: privacy) | {n} báo lỗi trên máy | {n, plural, =1{1 crash report} other{{n} crash reports}} on this device | この端末に{n}件のクラッシュ報告 | {n} |  |
 | `featureOffTitle` | feature | (nhóm: feature) | {name} tạm thời tắt | {name} is temporarily off | {name}は一時的にオフです | {name} |  |
 | `logoutUnsynced` | logout | (nhóm: logout) | {n} thay đổi chưa đồng bộ | {n, plural, =1{1 unsynced change} other{{n} unsynced changes}} | 未同期の変更が{n}件 | {n} |  |
-| `logoutDiscard` | logout | (nhóm: logout) | Đăng xuất, bỏ {n} thay đổi | Sign out, discard {n, plural, =1{1 change} other{{n} changes}} | サインアウトして{n}件の変更を破棄 | {n} |  |
+| `logoutNeedsReview` | logout | (nhóm: logout) | {n} thay đổi bị từ chối hoặc xung đột, cần xem ở Trung tâm đồng bộ | {n, plural, =1{1 change was rejected or in conflict; review it in the Sync center} other{{n} changes were rejected or in conflict; review them in the Sync center}} | {n} 件の変更が拒否または競合しています。同期センターで確認してください | {n} |  |
+| `logoutKeepOut` | logout | (nhóm: logout) | Đăng xuất, giữ {n} thay đổi trên máy | {n, plural, =1{Sign out, keep 1 change on this device} other{Sign out, keep {n} changes on this device}} | {n} 件を端末に残してログアウト | {n} |  |
 | `commentsCountOpen` | comments | (nhóm: comments) | Đang mở · {n} | Open · {n} | 未解決 · {n} | {n} |  |
 | `commentsCountResolved` | comments | (nhóm: comments) | Đã xử lý · {n} | Resolved · {n} | 解決済み · {n} | {n} |  |
 | `commentsMeta` | comments | (nhóm: comments) | {n} bình luận · {when} | {n, plural, =1{1 comment} other{{n} comments}} · {when} | コメント{n}件 · {when} | {n}, {when} |  |
@@ -277,7 +279,6 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
 | `authConsentNotIncluded` | auth | (nhóm: auth) | {label}: không có | {label}: not included | {label}：なし | {label} |  |
 | `syncRejTitle` | sync | (nhóm: sync) | Thay đổi “{title}” không được áp dụng | The change “{title}” wasn't applied | 変更「{title}」は適用されませんでした | {title} |  |
-| `syncRejTechDetail` | sync | (nhóm: sync) | Chi tiết kỹ thuật: {code} | Technical detail: {code} | 技術情報：{code} | {code} |  |
 | `authDelSharedBlocked` | auth | (nhóm: auth) | Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản. | You still own: {names}. Transfer ownership or delete these workspaces before deleting your account. | あなたがオーナーのワークスペース：{names}。アカウントを削除する前に、オーナー権限を譲渡するか削除してください。 | {names} |  |
 | `authDelSharedPending` | auth | (nhóm: auth) | Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa. | Waiting to be deleted: {names}. Once your account is deleted, nobody can undo this. | 削除待ち：{names}。アカウントを削除すると、この削除は誰も取り消せません。 | {names} |  |
 | `syncOpRoleChangeTo` | sync | (nhóm: sync) | Đổi vai trò thành {role} | Change role to {role} | ロールを{role}に変更 | {role} |  |
@@ -404,7 +405,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3326)
+## Còn lại (3325)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1229,8 +1230,7 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `settingsQuickExport` | settings | (nhóm: settings) | Xuất dữ liệu | Export data | データをエクスポート |  |  |
 | `settingsAllSettings` | settings | (nhóm: settings) | Mọi cài đặt | All settings | すべての設定 |  |  |
 | `settingsSyncTitle` | settings | (nhóm: settings) | Đồng bộ | Sync | 同期 |  |  |
-| `settingsSynced` | settings | (nhóm: settings) | Đã đồng bộ 14:32 | Synced 14:32 | 同期済み 14:32 |  |  |
-| `settingsSyncOffline` | settings | (nhóm: settings) | Ngoại tuyến · 3 chờ | Offline · 3 pending | オフライン · 3件保留 |  |  |
+| `settingsSyncOffline` | settings | (nhóm: settings) | Ngoại tuyến | Offline | オフライン |  |  |
 | `settingsProfileWorkspace` | settings | (nhóm: settings) | Không gian làm việc | Workspace | ワークスペース |  |  |
 | `settingsProfilePlan` | settings | (nhóm: settings) | Gói | Plan | プラン |  |  |
 | `settingsProfileSwitch` | settings | (nhóm: settings) | Chuyển không gian | Switch workspace | ワークスペースを切り替え |  |  |
@@ -2416,19 +2416,20 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `privacySends3` | privacy | (nhóm: privacy) | Thời điểm xảy ra, mã thiết bị ẩn danh | When it happened, an anonymous device ID | 発生時刻、匿名の端末ID |  |  |
 | `privacyNever1` | privacy | (nhóm: privacy) | Nội dung ghi chú, tiêu đề, bình luận | Note content, titles, comments | ノートの内容、タイトル、コメント |  |  |
 | `privacyNever2` | privacy | (nhóm: privacy) | Email, tên, mã đăng nhập (token) | Email, name, sign-in token | メール、名前、サインイン用トークン |  |  |
-| `logoutSample1` | logout | (nhóm: logout) | Họp kế hoạch quý 4 | Q4 planning meeting | 第4四半期の計画会議 |  |  |
-| `logoutSample2` | logout | (nhóm: logout) | Danh sách việc tuần này | This week's to-do list | 今週のタスクリスト |  |  |
-| `logoutSample3` | logout | (nhóm: logout) | 顧客インタビューまとめ | Customer interview summary | 顧客インタビューまとめ |  | ja giống vi |
 | `logoutDoneTitle` | logout | (nhóm: logout) | Đã đăng xuất | Signed out | サインアウトしました |  |  |
 | `logoutDoneText` | logout | (nhóm: logout) | Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại để dùng tiếp. | Your account's data stays on this device; sign in again to keep using it. | アカウントのデータはこの端末に残っています。再度サインインすると続けて使えます。 |  |  |
 | `logoutCleanText` | logout | (nhóm: logout) | Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy. | All changes are synced. Your account's data stays on this device; sign in again to see it. | すべての変更が同期済みです。アカウントのデータはこの端末に残り、再度サインインすると表示されます。 |  |  |
-| `logoutDirtyText` | logout | (nhóm: logout) | Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất. | Some changes haven't been sent to the server. Sync first so nothing is lost. | サーバーに送信されていない変更があります。失われないよう、先に同期してください。 |  |  |
+| `logoutDirtyText` | logout | (nhóm: logout) | Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được. | Some changes have not reached the server. Signing out does not delete them, but they stay only on this device until they are sent. | サーバーに未送信の変更があります。ログアウトしても削除されませんが、送信されるまではこの端末にだけあります。 |  |  |
 | `logoutTitle` | logout | (nhóm: logout) | Đăng xuất khỏi thiết bị này? | Sign out of this device? | この端末からサインアウトしますか？ |  |  |
-| `logoutAllSynced` | logout | (nhóm: logout) | Đã đồng bộ hết | Everything is synced | すべて同期済み |  |  |
 | `logoutAck` | logout | (nhóm: logout) | Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại | I understand unsent changes stay on this device and will be sent when I sign in again | 未送信の変更はこの端末に残り、再度サインインすると送信されることを理解しました |  |  |
 | `logoutSyncing` | logout | (nhóm: logout) | Đang đồng bộ… | Syncing… | 同期中… |  |  |
 | `logoutSyncAndOut` | logout | (nhóm: logout) | Đồng bộ rồi đăng xuất | Sync, then sign out | 同期してからサインアウト |  |  |
 | `logoutSignOut` | logout | (nhóm: logout) | Đăng xuất | Sign out | サインアウト |  |  |
+| `logoutLocalText` | logout | (nhóm: logout) | Bạn đang dùng chỉ trên máy này. Đăng xuất không xóa dữ liệu trên máy. | You are using this device only. Signing out does not delete data on this device. | この端末だけで利用中です。ログアウトしても端末のデータは削除されません。 |  |  |
+| `logoutOffText` | logout | (nhóm: logout) | Đồng bộ đang tắt nên dữ liệu chỉ nằm trên máy này. Đăng xuất không xóa gì; đăng nhập lại là thấy. | Sync is off, so your data only lives on this device. Signing out deletes nothing; sign in again to see it. | 同期がオフのため、データはこの端末にだけあります。ログアウトしても削除されません。再ログインすると表示されます。 |  |  |
+| `logoutSyncFailed` | logout | (nhóm: logout) | Chưa đồng bộ xong. Bạn vẫn đang đăng nhập: kiểm tra mạng rồi thử lại, hoặc xem Trung tâm đồng bộ. | Sync did not finish. You are still signed in: check the network and try again, or open the Sync center. | 同期が完了しませんでした。ログインしたままです。ネットワークを確認して再試行するか、同期センターを開いてください。 |  |  |
+| `settingsSyncDisabled` | settings | (nhóm: settings) | Đồng bộ đang tắt | Sync is off | 同期はオフです |  |  |
+| `settingsSyncLocalOnly` | settings | (nhóm: settings) | Chỉ trên máy này | This device only | この端末のみ |  |  |
 | `logoutCancel` | logout | (nhóm: logout) | Hủy | Cancel | キャンセル |  |  |
 | `skeletonCaption` | skeleton | (nhóm: skeleton) | Đang hiện dữ liệu đã lưu trên máy… | Showing the data saved on this device… | 端末に保存されたデータを表示中… |  |  |
 | `skeletonLoadingNotes` | skeleton | (nhóm: skeleton) | Đang tải ghi chú | Loading notes | ノートを読み込み中 |  |  |
@@ -2743,13 +2744,6 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `syncOpenNewNote` | sync | (nhóm: sync) | Mở ghi chú mới | Open new note | 新しいノートを開く |  |  |
 | `syncRejDoneTitle` | sync | (nhóm: sync) | Thay đổi này đã được xử lý | This change has been handled | この変更は処理済みです |  |  |
 | `syncRejDoneBody` | sync | (nhóm: sync) | Không còn gì cần làm ở đây. | Nothing left to do here. | ここで必要な操作はありません。 |  |  |
-| `syncRejReasonPermission` | sync | (nhóm: sync) | Bạn không còn quyền sửa ở không gian này. Chép lại hoặc giữ nội dung thành ghi chú riêng, hoặc nhờ chủ không gian cấp lại quyền. | You no longer have permission to edit in this workspace. Copy the content or keep it as your own note, or ask the owner to restore your access. | このワークスペースを編集する権限がなくなりました。内容をコピーするか自分のノートとして保存するか、オーナーに権限の復元を依頼してください。 |  |  |
-| `syncRejReasonLocked` | sync | (nhóm: sync) | Ghi chú đang khóa nên phần này không được gửi ra khỏi máy. Chép lại nội dung nếu cần, rồi bỏ thay đổi. | The note is locked, so this was not sent from your device. Copy the content if you need it, then discard the change. | ノートがロックされているため、端末の外には送信されませんでした。必要なら内容をコピーしてから、変更を破棄してください。 |  |  |
-| `syncRejReasonGone` | sync | (nhóm: sync) | Mục này không còn trên máy chủ, có thể đã bị người khác xóa. Giữ lại nội dung bạn cần rồi bỏ thay đổi. | This item is no longer on the server; someone else may have deleted it. Keep what you need, then discard the change. | この項目はサーバーにありません。ほかの人が削除した可能性があります。必要な内容を残してから破棄してください。 |  |  |
-| `syncRejReasonPurged` | sync | (nhóm: sync) | Mục này đã bị xóa vĩnh viễn ở nơi khác. Giữ lại nội dung bạn cần rồi bỏ thay đổi. | This item was permanently deleted elsewhere. Keep what you need, then discard the change. | この項目は別の場所で完全に削除されました。必要な内容を残してから破棄してください。 |  |  |
-| `syncRejReasonTooLarge` | sync | (nhóm: sync) | Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn. | The content is too large to sync (about 900 KB at most). Split it into several shorter notes. | 内容が大きすぎて同期できません（上限は約900KB）。短いノートに分けてください。 |  |  |
-| `syncRejReasonApp` | sync | (nhóm: sync) | Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy. | The app could not send this change. Update the app; your content is still on this device. | アプリがこの変更を送信できませんでした。アプリを更新してください。内容は端末に残っています。 |  |  |
-| `syncRejReasonUnknown` | sync | (nhóm: sync) | Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại. | The server did not accept this change. Your content is still on this device; copy it if needed and try editing again. | サーバーがこの変更を受け付けませんでした。内容は端末に残っています。必要ならコピーして、もう一度編集してください。 |  |  |
 | `syncRejDefaultReason` | sync | (nhóm: sync) | Máy chủ không nhận thay đổi này. | The server didn't accept this change. | サーバーがこの変更を受け付けませんでした。 |  |  |
 | `syncRejOthersOk` | sync | (nhóm: sync) | Các thay đổi khác của bạn vẫn đồng bộ bình thường. | Your other changes are still syncing normally. | ほかの変更は通常どおり同期されます。 |  |  |
 | `syncRejActionFail` | sync | (nhóm: sync) | Chưa thực hiện được. Nội dung của bạn vẫn an toàn trên máy. Thử lại nhé. | Couldn't do that. Your content is still safe on this device. Please try again. | 実行できませんでした。内容はこの端末に安全に保存されています。もう一度お試しください。 |  |  |
@@ -3733,4 +3727,10 @@ Tổng: 3708 chuỗi; pháp lý 53; có tham số/số nhiều 329; còn lại 3
 | `localMigResume` | local | (nhóm: local) | Tiếp tục | Continue | 続ける |  |  |
 | `settingsCatItemLocalDataTitle` | settings | (nhóm: settings) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
 | `settingsCatItemLocalDataDesc` | settings | (nhóm: settings) | Đưa vào tài khoản, hoàn tác trong 7 ngày | Move into your account, undo within 7 days | アカウントへ移行、7日以内なら元に戻せます |  |  |
+| `authLoginOr` | auth | (nhóm: auth) | hoặc | or | または |  |  |
+| `authProviderUnavailableNotBuilt` | auth | (nhóm: auth) | Chưa khả dụng trong bản này | Not available in this version | このバージョンでは利用できません |  |  |
+| `authProviderUnavailableNotConfigured` | auth | (nhóm: auth) | Chưa cấu hình cho bản này | Not set up for this version | このバージョンでは未設定です |  |  |
+| `authProviderUnavailablePlatform` | auth | (nhóm: auth) | Chưa hỗ trợ trên thiết bị này | Not supported on this device | この端末では対応していません |  |  |
+| `authLoginErrNotConfigured` | auth | (nhóm: auth) | Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau. | This sign-in method isn’t set up yet. Use email or try again later. | このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。 |  |  |
+| `authLoginErrAccountExists` | auth | (nhóm: auth) | Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động. | This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically. | このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。 |  |  |
 | `wsLostNoticeUnknown` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân | You are no longer in the workspace you had open, so we switched you to your personal space | 開いていたスペースから外れたため、個人用スペースに切り替えました |  |  |

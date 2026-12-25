@@ -74,9 +74,15 @@ class AppLogo extends StatelessWidget {
 
 /// `.au-prov` — nút đăng nhập Google / Apple, cao 54, bo 16.
 class ProviderButton extends StatelessWidget {
-  const ProviderButton({super.key, required this.google, required this.onTap});
+  const ProviderButton({super.key, required this.google, required this.onTap, this.reason, this.reasonKey});
   final bool google;
-  final VoidCallback onTap;
+
+  /// null = vô hiệu (đang tải hoặc chưa khả dụng).
+  final VoidCallback? onTap;
+
+  /// Lý do nút chưa dùng được; hiện dưới nhãn và đọc cùng nhãn.
+  final String? reason;
+  final Key? reasonKey;
 
   static Widget mark() => SvgPicture.string(BrandPalette.googleMarkSvg, width: 20, height: 20);
 
@@ -99,12 +105,18 @@ class ProviderButton extends StatelessWidget {
     }
     final label = google ? context.l10n.authSignInGoogle : context.l10n.authSignInApple;
     final hex = '#${(fg.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+    final why = reason;
     return Semantics(
       button: true,
-      label: label,
+      enabled: onTap != null,
+      label: why == null ? label : '$label. $why',
+      excludeSemantics: why != null,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
+        child: Opacity(
+          opacity: onTap == null ? .55 : 1,
+          child: Container(
           constraints: const BoxConstraints(minHeight: 54),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1h),
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: border, boxShadow: shadow),
@@ -113,9 +125,15 @@ class ProviderButton extends StatelessWidget {
             children: [
               SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20),
               const SizedBox(width: AppTokens.s3),
-              Flexible(child: Text(label, textAlign: TextAlign.center, style: ts(fg, AppTokens.tBody, w: FontWeight.w700))),
+              Flexible(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(label, textAlign: TextAlign.center, style: ts(fg, AppTokens.tBody, w: FontWeight.w700)),
+                  if (why != null) Text(why, key: reasonKey, textAlign: TextAlign.center, style: ts(fg, AppTokens.tXs)),
+                ]),
+              ),
             ],
           ),
+        ),
         ),
       ),
     );
