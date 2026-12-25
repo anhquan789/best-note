@@ -121,12 +121,18 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
               ]),
               Padding(
                 padding: const EdgeInsets.only(left: AppTokens.d30, top: AppTokens.s1),
-                child: SizedBox(
-                  height: AppTokens.touchMin,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(context.l10n.authDelInfoExport,
-                        style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+                child: Semantics(
+                  button: true,
+                  child: GestureDetector(
+                    key: const Key('del-info-export'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => context.push('/settings/export'),
+                    child: Container(
+                      constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+                      alignment: Alignment.centerLeft,
+                      child: Text(context.l10n.authDelInfoExport,
+                          style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700).copyWith(decoration: TextDecoration.underline, decorationColor: t.primary)),
+                    ),
                   ),
                 ),
               ),

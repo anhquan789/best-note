@@ -7738,7 +7738,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDelInfo3Text =>
-      '共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「削除されたユーザー」と表示されます（仮の仕様、確定待ち）。';
+      '共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「元メンバー」と表示されます。';
 
   @override
   String get authDelInfo4Title => 'ログイン連携が取り消されます';
@@ -7752,7 +7752,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDelInfo5Text =>
-      'ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います（日数は法務が確定）。';
+      'ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います。';
 
   @override
   String get authDelInfoTitle => 'アカウントを削除';
@@ -7912,7 +7912,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はポリシーに従います（法務が確定）。';
+      'データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はプライバシーポリシーに従います。';
 
   @override
   String get authLegalT1Title => '規約への同意';

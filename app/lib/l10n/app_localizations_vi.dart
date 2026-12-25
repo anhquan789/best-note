@@ -8052,7 +8052,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelInfo3Text =>
-      'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Người dùng đã xóa” (giả định, chờ chốt).';
+      'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Thành viên cũ”.';
 
   @override
   String get authDelInfo4Title => 'Liên kết đăng nhập bị thu hồi';
@@ -8066,7 +8066,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelInfo5Text =>
-      'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư (số ngày do bộ phận pháp lý chốt).';
+      'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.';
 
   @override
   String get authDelInfoTitle => 'Xóa tài khoản';
@@ -8230,7 +8230,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý).';
+      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.';
 
   @override
   String get authLegalT1Title => 'Chấp nhận điều khoản';

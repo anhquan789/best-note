@@ -8322,7 +8322,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDelInfo3Text =>
-      'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Deleted user” (assumption, pending confirmation).';
+      'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Former member”.';
 
   @override
   String get authDelInfo4Title => 'Sign-in links are revoked';
@@ -8336,7 +8336,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDelInfo5Text =>
-      'You\'re signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy (the number of days is set by legal).';
+      'You\'re signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy.';
 
   @override
   String get authDelInfoTitle => 'Delete account';
@@ -8501,7 +8501,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'You can export your data and delete your account in the app or on the website. The deletion period follows the policy (set by legal).';
+      'You can export your data and delete your account in the app or on the website. The deletion period follows the Privacy Policy.';
 
   @override
   String get authLegalT1Title => 'Accepting the terms';

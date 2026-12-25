@@ -14466,7 +14466,7 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo3Text.
   ///
   /// In vi, this message translates to:
-  /// **'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Người dùng đã xóa” (giả định, chờ chốt).'**
+  /// **'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Thành viên cũ”.'**
   String get authDelInfo3Text;
 
   /// No description provided for @authDelInfo4Title.
@@ -14490,7 +14490,7 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo5Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư (số ngày do bộ phận pháp lý chốt).'**
+  /// **'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.'**
   String get authDelInfo5Text;
 
   /// No description provided for @authDelInfoTitle.
@@ -14796,7 +14796,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalP4Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất: theo chính sách (chốt bởi pháp lý).'**
+  /// **'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.'**
   String get authLegalP4Text;
 
   /// No description provided for @authLegalT1Title.

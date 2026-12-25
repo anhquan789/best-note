@@ -10,12 +10,14 @@ Bước "chuyển quyền hoặc xóa không gian" trước đây là màn mẫu
 - "Chuyển quyền" và "Xóa không gian" chuyển sang đúng không gian rồi mở màn thật; quay lại thì đọc lại danh sách. Chuyển quyền xong tự về bước này.
 - Không còn gì cần xử lý: bước thông tin đi thẳng tới xác nhận.
 - Không kiểm được (mất mạng...): báo và cho thử lại, không coi là "không có". Máy chủ vẫn là nơi chặn cuối.
+- "Xuất dữ liệu trước" mở màn xuất dữ liệu (#633).
 - Email hiện là của người đang đăng nhập; không có thì ẩn. Bỏ các tên mẫu và 12 chuỗi không còn dùng.
 
 ## Câu chữ mới hoặc đổi (chờ chủ dự án duyệt)
 - `authDelInfo2Text`: "Bạn rời mọi không gian chung. Không gian bạn làm chủ phải chuyển quyền hoặc xóa trước (bước tiếp theo)."
 - `authDelInfoAccount`: "Bạn đang xóa tài khoản {email}."
 - `authDelOwnerLoadFail`: "Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục."
+- `authDelInfo3Text`, `authDelInfo5Text`, `authLegalP4Text`: bỏ ghi chú nội bộ ("giả định, chờ chốt"...); tên sau khi xóa ghi đúng như app hiện ("Thành viên cũ").
 
 ## Ảnh chụp
 ![Còn việc (sáng)](screenshots/owner-light.png)
@@ -27,5 +29,5 @@ Bước "chuyển quyền hoặc xóa không gian" trước đây là màn mẫu
 `app/test/auth/delete_real_steps_test.dart`: vi/en/ja, mở màn thật, cập nhật khi quay lại, bỏ qua bước, lỗi tải, chuyển quyền rồi quay về.
 
 ## Ghi chú / việc còn lại
-- "Xuất dữ liệu" ở màn thông tin chưa bấm được (#633).
+- Xóa tài khoản khi đang mở không gian mình không làm chủ: màn Xuất dữ liệu chỉ cho chủ sở hữu, sẽ báo không đủ quyền.
 - Chưa thử trên thiết bị với Firebase và Functions thật (cần chủ dự án).
