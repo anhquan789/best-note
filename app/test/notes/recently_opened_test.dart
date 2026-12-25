@@ -1,5 +1,4 @@
 import 'package:best_note/core/router/guards.dart';
-import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/providers/database_providers.dart';

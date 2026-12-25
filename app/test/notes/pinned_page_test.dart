@@ -3,6 +3,7 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/providers/recent_notes_providers.dart';
 import 'package:best_note/data/repositories/note_actions_repository.dart';
 import 'package:best_note/features/notes/pinned_page.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,12 @@ class _Role extends CurrentRoleNotifier {
   final WorkspaceRole r;
   @override
   WorkspaceRole build() => r;
+}
+
+/// Năm ghi chú đầu coi như vừa mở (dải "Mở gần đây" chỉ hiện ghi chú đã mở, Q253).
+class _Opened extends RecentNotesNotifier {
+  @override
+  List<String> build() => ['n1', 'n2', 'n3', 'n4', 'n5'];
 }
 
 /// Bản từ chối mọi lần ghim như khi đã đủ 5 (để thử thông báo giới hạn trên giao diện).
@@ -44,6 +51,7 @@ Future<void> pump(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner
     key: UniqueKey(),
     overrides: [
       currentRoleProvider.overrideWith(() => _Role(role)),
+      recentNotesProvider.overrideWith(_Opened.new),
       if (empty) notesRepositoryProvider.overrideWithValue(const FakeNotesRepository(FakeNotesScenario.empty)),
       if (full) noteActionsRepositoryProvider.overrideWithValue(_Full()),
     ],
