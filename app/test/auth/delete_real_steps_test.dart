@@ -66,6 +66,7 @@ Future<ProviderContainer> _pump(WidgetTester tester, _Repo repo, {String start =
     GoRoute(path: '/settings/profile', builder: (_, _) => stub('HO-SO')),
     GoRoute(path: '/settings/workspace/transfer', builder: (_, st) => stub('CHUYEN then=${st.uri.queryParameters['then']}')),
     GoRoute(path: '/settings/workspace/delete', builder: (_, _) => stub('XOA-KG')),
+    GoRoute(path: '/settings/export', builder: (_, _) => stub('XUAT')),
   ]);
   addTearDown(_router.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(
@@ -183,6 +184,25 @@ void main() {
       _noSamples();
     });
   }
+
+  testWidgets('"Xuất dữ liệu trước" mở màn xuất dữ liệu, vùng chạm đủ 44 (#633)', (tester) async {
+    await _pump(tester, _two(), start: '/delete/info');
+    final link = find.byKey(const Key('del-info-export'));
+    await tester.scrollUntilVisible(link, 200, scrollable: find.byType(Scrollable).first);
+    expect(tester.getSize(link).height, greaterThanOrEqualTo(44));
+    await _tap(tester, link);
+    expect(_location, '/settings/export');
+  });
+
+  test('câu giải thích không lọt ghi chú nội bộ và gọi đúng tên hiện sau khi xóa', () {
+    for (final lang in ['vi', 'en', 'ja']) {
+      final l = lookupAppLocalizations(Locale(lang));
+      for (final s in [l.authDelInfo3Text, l.authDelInfo5Text, l.authLegalP4Text]) {
+        expect(s, isNot(matches(RegExp('giả định|chờ chốt|pháp lý|assumption|pending|legal|仮の|法務'))), reason: lang);
+      }
+      expect(l.authDelInfo3Text, contains(l.edVerUnknownAuthor), reason: lang);
+    }
+  });
 
   testWidgets('không có email thì ẩn dòng tài khoản', (tester) async {
     await _pump(tester, _two(), start: '/delete/info', user: null);
