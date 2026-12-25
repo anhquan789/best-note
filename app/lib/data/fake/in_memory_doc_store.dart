@@ -22,7 +22,12 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
     entry = (path: collectionPath, limit: limit, out: out);
     out.onListen = () {
       _watches.add(entry);
-      _emit(entry);
+      final error = failOnListen;
+      if (error == null) {
+        _emit(entry);
+      } else {
+        out.addError(error);
+      }
     };
     return out.stream;
   }
@@ -38,11 +43,17 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
   }
 
   /// Giả lập mất quyền: mọi người đang nghe nhận lỗi.
-  void revoke() {
+  void revoke() => failWatchers(const DocPermissionDenied());
+
+  /// Mọi người đang nghe nhận [error].
+  void failWatchers(Object error) {
     for (final w in [..._watches]) {
-      w.out.addError(const DocPermissionDenied());
+      w.out.addError(error);
     }
   }
+
+  /// Khác null: người nghe mới nhận lỗi này thay vì dữ liệu.
+  Object? failOnListen;
 
   Object? _copy(Object? v) {
     if (v is List) return [for (final e in v) _copy(e)];
