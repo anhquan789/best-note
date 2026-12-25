@@ -98,6 +98,7 @@ class SyncCoordinator {
   final Duration pullEvery;
   DateTime? _lastPull;
   bool _prepared = false, _forcePull = false;
+  var _elsewhere = 0, _sharedAttempts = 0; // thao tác chờ ở không gian khác (lần đọc gần nhất) và số lần hẹn thử lại liên tiếp
 
   bool _online, _disposed = false, _again = false;
   Future<SyncReport?>? _running;
@@ -125,6 +126,7 @@ class SyncCoordinator {
   Future<OutboxCounts> _counts() async {
     if (!includeOtherWorkspaces) return db.outbox.counts();
     final c = await db.outbox.countsWithElsewhere();
+    _elsewhere = c.pendingElsewhere;
     return c.pendingElsewhere == 0 ? c.own : OutboxCounts(pending: c.own.pending + c.pendingElsewhere, conflict: c.own.conflict, rejected: c.own.rejected);
   }
 
@@ -290,6 +292,16 @@ class SyncCoordinator {
     if (next != null && _online && !_disposed) {
       final wait = next.difference(now());
       _retry = scheduler.schedule(wait.isNegative ? Duration.zero : wait, () => unawaited(_run()));
+    } else if (_elsewhere > 0 && _online && !_disposed && _eligible()) {
+      // Hub nuốt lỗi từng không gian và `nextRetryAt` chỉ đọc DB gốc: còn thao tác chờ ở không gian chung thì tự thử lại (30 giây, gấp đôi mỗi lần, tối đa 10 phút).
+      final secs = (30 << _sharedAttempts.clamp(0, 5)).clamp(30, 600);
+      _sharedAttempts++;
+      _retry = scheduler.schedule(Duration(seconds: secs), () {
+        _forcePull = true;
+        unawaited(_run());
+      });
+    } else if (_elsewhere == 0) {
+      _sharedAttempts = 0;
     }
     return report;
   }

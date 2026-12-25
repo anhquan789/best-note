@@ -156,6 +156,7 @@
 
 - Xóa tài khoản ở máy khách (gói Spark, không Functions). _(nguồn: docs/features/account-delete-client)_
 - Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
+- Nội dung theo không gian, phần 2. _(nguồn: docs/features/app-content-by-workspace-2)_
 - Chủ sở hữu, quản trị viên tạo mã mời; người nhận dán mã, xem tên không gian và vai, rồi tham gia. _(nguồn: docs/features/app-invite-real)_
 - Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
 - Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện). _(nguồn: docs/features/app-multi-workspace-sync)_

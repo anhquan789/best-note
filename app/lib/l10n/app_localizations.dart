@@ -22297,6 +22297,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đưa vào tài khoản, hoàn tác trong 7 ngày'**
   String get settingsCatItemLocalDataDesc;
+
+  /// No description provided for @wsLostNotice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân'**
+  String wsLostNotice(String name);
+
+  /// No description provided for @wsLostNoticeUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân'**
+  String get wsLostNoticeUnknown;
 }
 
 class _AppLocalizationsDelegate

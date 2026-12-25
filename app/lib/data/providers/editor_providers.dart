@@ -19,6 +19,8 @@ import '../models/note_document.dart';
 import '../models/note_template.dart';
 import '../repositories/note_documents_repository.dart';
 import 'templates_providers.dart';
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
+import 'workspace_guard_providers.dart' show lostWorkspaceIdsProvider;
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
@@ -79,12 +81,14 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
 
   /// Chốt repository của không gian lúc MỞ ghi chú: đổi không gian khi đang soạn thì vẫn lưu vào chỗ ghi chú thuộc về (Q189).
   late final NoteDocumentsRepository _repo = ref.read(noteDocumentsRepositoryProvider);
+  late final String _wid = ref.read(currentWorkspaceIdProvider);
 
   @override
   Future<EditorState> build() async {
     ref.onDispose(() => _timer?.cancel());
     if (!args.isNew) return EditorState(doc: await _repo.load(args.noteId));
     _repo; // chốt ngay cả khi là ghi chú mới
+    _wid;
     return EditorState(doc: await _draft(), persisted: false);
   }
 
@@ -285,6 +289,11 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     if (!_s.persisted && doc.isEmpty) {
       _savedVersion = startVersion;
       state = AsyncData(_s.copyWith(save: SaveStatus.saved));
+      return;
+    }
+    // Không gian đã mất quyền (bị đuổi/bị xóa): không ghi nữa (sẽ thành thao tác chờ mồ côi); chữ vẫn còn trên màn hình để sao chép, báo lưu lỗi.
+    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) {
+      state = AsyncData(_s.copyWith(save: SaveStatus.failed));
       return;
     }
     state = AsyncData(_s.copyWith(save: SaveStatus.saving));

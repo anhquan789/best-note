@@ -34,6 +34,7 @@ import '../sync/rejected_resolver.dart';
 import '../sync/remote_gateway.dart';
 import '../sync/sync_coordinator.dart';
 import '../sync/workspace_hub.dart';
+import 'workspace_guard_providers.dart';
 import '../sync/sync_engine.dart';
 import '../sync/timer_scheduler.dart';
 import '../sync/unconfigured_gateway.dart';
@@ -165,6 +166,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db) async {
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
   final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider)).syncAll();
   if (r.purged.isNotEmpty || r.synced.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
+  if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
 }
 
 /// Bộ điều phối đồng bộ: nghe ghi cục bộ (qua `OutboxRecorder.onRecorded`), trạng thái mạng của app và vòng đời app.

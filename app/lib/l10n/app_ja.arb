@@ -3786,5 +3786,14 @@
   "localMigPausedText": "送信キューが満杯か、利用上限に達しました。ここまでに移した分は保持されます。数分後または明日に「続ける」を押してください。",
   "localMigResume": "続ける",
   "settingsCatItemLocalDataTitle": "この端末のデータ",
-  "settingsCatItemLocalDataDesc": "アカウントへ移行、7日以内なら元に戻せます"
+  "settingsCatItemLocalDataDesc": "アカウントへ移行、7日以内なら元に戻せます",
+  "wsLostNotice": "「{name}」から外れたため、個人用スペースに切り替えました",
+  "@wsLostNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsLostNoticeUnknown": "開いていたスペースから外れたため、個人用スペースに切り替えました"
 }

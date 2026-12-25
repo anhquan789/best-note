@@ -11957,4 +11957,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCatItemLocalDataDesc => 'アカウントへ移行、7日以内なら元に戻せます';
+
+  @override
+  String wsLostNotice(String name) {
+    return '「$name」から外れたため、個人用スペースに切り替えました';
+  }
+
+  @override
+  String get wsLostNoticeUnknown => '開いていたスペースから外れたため、個人用スペースに切り替えました';
 }

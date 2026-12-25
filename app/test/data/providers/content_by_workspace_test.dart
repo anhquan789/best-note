@@ -8,6 +8,7 @@ import 'package:best_note/data/providers/cloud_workspace_providers.dart' show cl
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/providers/workspace_guard_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -116,5 +117,58 @@ void main() {
     expect((await c.read(baseDatabaseProvider).notes.byId('nw')), isNull, reason: 'không tạo/ghi vào cá nhân');
     final w1 = AppDatabase.view(c.read(baseDatabaseProvider), 'w1');
     expect((await w1.notes.byId('nw'))!.doc.title, 'Sửa sau khi đổi không gian');
+  });
+
+  group('bị đuổi khi đang soạn (review Q189 phần 2)', () {
+    test('ghi chú đã có: không ghi vào không gian đã mất, chữ còn nguyên trên màn, báo lưu lỗi', () async {
+      final c = make();
+      open(c, 'w1');
+      await c.read(appDatabaseProvider).notes.insert(rec('nw', 'Gốc'));
+      const args = EditorArgs(noteId: 'nw');
+      final sub = c.listen(editorProvider(args), (_, _) {});
+      addTearDown(sub.close);
+      await c.read(editorProvider(args).future);
+      c.read(lostWorkspaceIdsProvider.notifier).add('w1');
+      final ed = c.read(editorProvider(args).notifier);
+      ed.setTitle('Chữ đang gõ');
+      await ed.flush();
+      final w1 = AppDatabase.view(c.read(baseDatabaseProvider), 'w1');
+      expect((await w1.notes.byId('nw'))!.doc.title, 'Gốc');
+      expect(c.read(editorProvider(args)).requireValue.save, SaveStatus.failed);
+      expect(c.read(editorProvider(args)).requireValue.doc.title, 'Chữ đang gõ');
+    });
+
+    test('ghi chú mới chưa lưu: không create() vào không gian đã mất, không có thao tác chờ mồ côi', () async {
+      final c = make();
+      open(c, 'w1');
+      const args = EditorArgs();
+      final sub = c.listen(editorProvider(args), (_, _) {});
+      addTearDown(sub.close);
+      await c.read(editorProvider(args).future);
+      c.read(lostWorkspaceIdsProvider.notifier).add('w1');
+      final ed = c.read(editorProvider(args).notifier);
+      ed.setTitle('Ghi chú mới');
+      await ed.flush();
+      final w1 = AppDatabase.view(c.read(baseDatabaseProvider), 'w1');
+      expect(await w1.notes.listActive(), isEmpty);
+      expect(await w1.outbox.byStatus(OutboxStatus.pending), isEmpty);
+      expect(c.read(editorProvider(args)).requireValue.save, SaveStatus.failed);
+      expect(c.read(editorProvider(args)).requireValue.doc.title, 'Ghi chú mới');
+    });
+
+    test('không gian khác (còn quyền) vẫn lưu bình thường', () async {
+      final c = make();
+      open(c, 'w1');
+      await c.read(appDatabaseProvider).notes.insert(rec('nw', 'Gốc'));
+      const args = EditorArgs(noteId: 'nw');
+      final sub = c.listen(editorProvider(args), (_, _) {});
+      addTearDown(sub.close);
+      await c.read(editorProvider(args).future);
+      c.read(lostWorkspaceIdsProvider.notifier).add('w9');
+      final ed = c.read(editorProvider(args).notifier);
+      ed.setTitle('Vẫn lưu');
+      await ed.flush();
+      expect((await AppDatabase.view(c.read(baseDatabaseProvider), 'w1').notes.byId('nw'))!.doc.title, 'Vẫn lưu');
+    });
   });
 }

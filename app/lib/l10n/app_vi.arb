@@ -6193,5 +6193,14 @@
   "localMigPausedText": "Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.",
   "localMigResume": "Tiếp tục",
   "settingsCatItemLocalDataTitle": "Dữ liệu trên máy này",
-  "settingsCatItemLocalDataDesc": "Đưa vào tài khoản, hoàn tác trong 7 ngày"
+  "settingsCatItemLocalDataDesc": "Đưa vào tài khoản, hoàn tác trong 7 ngày",
+  "wsLostNotice": "Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân",
+  "@wsLostNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsLostNoticeUnknown": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân"
 }
