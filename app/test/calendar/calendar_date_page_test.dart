@@ -314,7 +314,7 @@ void main() {
 
   testWidgets('người chỉ xem: ô trống không mở được, ô có ghi chú vẫn mở để đọc (Q168)', (tester) async {
     final h = await open(tester, role: WorkspaceRole.viewer);
-    await tester.tap(find.text('Chưa có — chạm để viết ghi chú cho 26/10'));
+    await tester.tap(find.text('Chưa có ghi chú cho 26/10'));
     await tester.pumpAndSettle();
     expect(h.location, '/calendar/date/2026-10-26');
     final repo = h.container.read(noteDocumentsRepositoryProvider);
