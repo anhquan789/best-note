@@ -7439,7 +7439,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get commentsUnavailableText =>
-      'Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.';
+      'Ghi chú vẫn dùng bình thường. Bình luận hiện chỉ có ở không gian chung; không gian cá nhân và ghi chú đang khóa chưa hỗ trợ.';
 
   @override
   String get commentsLoadError => 'Không tải được bình luận';
@@ -8827,6 +8827,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get syncEntTemplate => 'Mẫu';
+
+  @override
+  String get syncEntCommentLower => 'bình luận';
+
+  @override
+  String get syncEntComment => 'Bình luận';
 
   @override
   String get syncEntMemberLower => 'thành viên';

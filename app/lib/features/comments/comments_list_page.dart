@@ -37,6 +37,15 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
   bool? _resolved = false; // false = đang mở (mặc định), true = đã xử lý, null = tất cả
   CommentScope _scope = CommentScope.all;
 
+  @override
+  void initState() {
+    super.initState();
+    // Trình soạn giữ danh sách đã tải (chip số bình luận): mở màn này thì tải lại để thấy lời người khác vừa viết.
+    Future.microtask(() {
+      if (mounted) ref.invalidate(commentThreadsProvider(widget.noteId));
+    });
+  }
+
   void _toggleScope(CommentScope s) => setState(() => _scope = _scope == s ? CommentScope.all : s);
 
   void _back() => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}');

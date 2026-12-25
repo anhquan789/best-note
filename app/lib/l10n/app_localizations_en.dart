@@ -7678,7 +7678,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commentsUnavailableText =>
-      'Notes work as usual. Comments will arrive once the server is connected.';
+      'Your notes work as usual. Comments are only available in shared workspaces for now; personal workspaces and locked notes are not supported yet.';
 
   @override
   String get commentsLoadError => 'Couldn\'t load comments';
@@ -9109,6 +9109,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncEntTemplate => 'Template';
+
+  @override
+  String get syncEntCommentLower => 'comment';
+
+  @override
+  String get syncEntComment => 'Comment';
 
   @override
   String get syncEntMemberLower => 'member';

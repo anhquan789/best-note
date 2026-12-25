@@ -13410,7 +13410,7 @@ abstract class AppLocalizations {
   /// No description provided for @commentsUnavailableText.
   ///
   /// In vi, this message translates to:
-  /// **'Ghi chú vẫn dùng bình thường. Bình luận sẽ có khi kết nối máy chủ.'**
+  /// **'Ghi chú vẫn dùng bình thường. Bình luận hiện chỉ có ở không gian chung; không gian cá nhân và ghi chú đang khóa chưa hỗ trợ.'**
   String get commentsUnavailableText;
 
   /// No description provided for @commentsLoadError.
@@ -15932,6 +15932,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mẫu'**
   String get syncEntTemplate;
+
+  /// No description provided for @syncEntCommentLower.
+  ///
+  /// In vi, this message translates to:
+  /// **'bình luận'**
+  String get syncEntCommentLower;
+
+  /// No description provided for @syncEntComment.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bình luận'**
+  String get syncEntComment;
 
   /// No description provided for @syncEntMemberLower.
   ///
