@@ -186,6 +186,7 @@
 - Ở cỡ chữ 200%, tờ ngày bên dưới (cao tối đa 34% màn) ép lưới tháng còn ~17dp mỗi hàng ở hàng cuối, nên ô ngày nhỏ hơn 44dp và bị cắt (ảnh "trước"). _(nguồn: docs/features/month-grid-200-scale)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
+- Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
 - Đang mở màn bình luận thì thấy ngay lời người khác viết; mở app lúc mất mạng vẫn đọc được bình luận đã tải. _(nguồn: docs/features/r4-comments-live)_
 - Hộp đăng xuất, giờ đồng bộ ở Cài đặt và thẻ hồ sơ nói đúng tình trạng thật của tài khoản, không còn dữ liệu mẫu. _(nguồn: docs/features/real-account-status)_
