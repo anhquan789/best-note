@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -14,16 +16,47 @@ import '../../core/widgets/sync_text.dart';
 
 /// SCR-SET-SYNC — khi nào app gửi/nhận: "Chỉ Wi-Fi", "Tiết kiệm dữ liệu", tạm dừng 1 giờ, quy tắc đang áp dụng theo từng loại mạng.
 /// Dù chọn gì, thay đổi luôn được giữ trên máy tới khi gửi được. TODO: nhật ký cài đặt, đặt lại nhóm, mô phỏng mạng của prototype.
-class SyncSettingsPage extends ConsumerWidget {
+class SyncSettingsPage extends ConsumerStatefulWidget {
   const SyncSettingsPage({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<SyncSettingsPage> createState() => _SyncSettingsPageState();
+}
+
+class _SyncSettingsPageState extends ConsumerState<SyncSettingsPage> with WidgetsBindingObserver {
+  /// Hẹn đúng lúc hết tạm dừng để thẻ và nút tự đổi; hủy khi rời màn.
+  Timer? _resumeTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    _resumeTimer?.cancel();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Hẹn giờ có thể không chạy khi app ở nền: quay lại thì đọc đồng hồ lại.
+    if (state == AppLifecycleState.resumed) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = context.tokens;
     final s = ref.watch(syncSettingsProvider);
     final n = ref.read(syncSettingsProvider.notifier);
     final now = ref.watch(clockProvider)();
     final paused = s.isPaused(now);
+    _resumeTimer?.cancel();
+    if (paused) {
+      _resumeTimer = Timer(s.pausedUntil!.difference(now), () => setState(() {}));
+    }
 
     Widget toggleRow(String id, String icon, String title, String sub, bool on, VoidCallback onTap) => Semantics(
           container: true,

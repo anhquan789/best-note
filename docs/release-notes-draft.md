@@ -213,6 +213,7 @@
 - Lỗi đồng bộ ở bản release không lộ uid. _(nguồn: docs/features/sync-error-log-release)_
 - Cổng đồng bộ Firestore: hợp đồng chung, thư mục, không gian cá nhân. _(nguồn: docs/features/sync-gateway-contract)_
 - Đẩy ghi chú lên Firestore (cổng + Rules CAS). _(nguồn: docs/features/sync-notes)_
+- **Lỗi:** tạm dừng 1 giờ rồi để màn Cài đặt đồng bộ mở: hết giờ đồng bộ đã chạy lại nhưng màn vẫn ghi đang tạm dừng. _(nguồn: docs/features/sync-pause-expiry-label)_
 - Kéo dữ liệu về theo con trỏ (pull). _(nguồn: docs/features/sync-pull)_
 - Kéo về cho thẻ, mẫu, sự kiện, việc và liên kết sự kiện–ghi chú. _(nguồn: docs/features/sync-pull-all-entities)_
 - Lý do từ chối đồng bộ bằng câu dễ hiểu. _(nguồn: docs/features/sync-reject-reasons)_
