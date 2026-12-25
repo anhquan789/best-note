@@ -487,6 +487,7 @@
   "dayTasksFailedTitle": "タスク一覧を読み込めませんでした",
   "dayRetry": "再試行",
   "daySaving": "保存中",
+  "dayDailyNoneReadOnly": "{dm}のノートはまだありません",
   "dayDailyNone": "まだありません — タップして{dm}のノートを書く",
   "dayOverdueMore": "ほか{n}件の期限切れタスク",
   "daySummary": "予定{events}件 · タスク残り{open}/{total}",

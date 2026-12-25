@@ -1578,6 +1578,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daySaving => 'Saving';
 
   @override
+  String dayDailyNoneReadOnly(String dm) {
+    return 'No note yet for $dm';
+  }
+
+  @override
   String dayDailyNone(String dm) {
     return 'None yet — tap to write a note for $dm';
   }

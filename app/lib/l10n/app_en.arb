@@ -487,6 +487,7 @@
   "dayTasksFailedTitle": "Couldn’t load the task list",
   "dayRetry": "Retry",
   "daySaving": "Saving",
+  "dayDailyNoneReadOnly": "No note yet for {dm}",
   "dayDailyNone": "None yet — tap to write a note for {dm}",
   "dayOverdueMore": "and {n} more overdue tasks",
   "daySummary": "{events} events · {open}/{total} tasks left",

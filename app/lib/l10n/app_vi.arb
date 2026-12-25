@@ -792,6 +792,8 @@
   "dayTasksFailedTitle": "Chưa tải được danh sách việc",
   "dayRetry": "Thử lại",
   "daySaving": "Đang lưu",
+  "dayDailyNoneReadOnly": "Chưa có ghi chú cho {dm}",
+  "@dayDailyNoneReadOnly": {"placeholders": {"dm": {"type": "String"}}},
   "dayDailyNone": "Chưa có — chạm để viết ghi chú cho {dm}",
   "@dayDailyNone": {
     "placeholders": {

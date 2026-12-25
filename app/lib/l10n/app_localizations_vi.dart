@@ -1575,6 +1575,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get daySaving => 'Đang lưu';
 
   @override
+  String dayDailyNoneReadOnly(String dm) {
+    return 'Chưa có ghi chú cho $dm';
+  }
+
+  @override
   String dayDailyNone(String dm) {
     return 'Chưa có — chạm để viết ghi chú cho $dm';
   }
