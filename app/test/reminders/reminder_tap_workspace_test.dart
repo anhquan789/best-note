@@ -6,6 +6,7 @@ import 'package:best_note/core/widgets/workspace_notice_host.dart';
 import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
 import 'package:best_note/data/fake/fake_notifications_gateway.dart';
 import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
+import 'package:best_note/data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/providers/reminder_tap_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
@@ -72,13 +73,14 @@ void main() {
         releaseModeProvider.overrideWithValue(true),
         workspaceAdminRepositoryProvider.overrideWithValue(_Repo()),
         currentRoleProvider.overrideWith(_Role.new),
+        cloudAdminUidProvider.overrideWithValue('u1'),
         routerProvider.overrideWithValue(router),
       ]);
       addTearDown(c.dispose);
       return c;
     }
 
-    String loc() => router.routerDelegate.currentConfiguration.uri.toString();
+    String loc() => router.routeInformationProvider.value.uri.toString();
 
     test('đang ở cá nhân, chạm nhắc của w2: chuyển sang w2, vai theo w2 (người xem), rồi mở đúng sự kiện', () async {
       final c = make();
