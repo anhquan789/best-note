@@ -56,7 +56,7 @@ class _World {
 }
 
 class _ThrowingRecorder extends OutboxRecorder {
-  _ThrowingRecorder(AppDatabase db) : super(db, now: () => t0, newOpId: () => 'x');
+  _ThrowingRecorder(super.db) : super(now: () => t0, newOpId: () => 'x');
   @override
   Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async => throw StateError('đầy đĩa');
 }
