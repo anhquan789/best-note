@@ -8169,7 +8169,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authAuthBack => 'Quay lại';
 
   @override
-  String get authIntroTitle1 => 'Cả team cùng viết một ghi chú';
+  String get authIntroTitle1 => 'Cả team dùng chung ghi chú';
 
   @override
   String get authIntroTitle2 => 'Lịch và ghi chú đi liền nhau';
@@ -8179,7 +8179,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authIntroText1 =>
-      'Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.';
+      'Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ.';
 
   @override
   String get authIntroText2 =>
@@ -8200,9 +8200,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDemoAvatarJa => '田';
-
-  @override
-  String get authIntroViewing => '2 người đang xem';
 
   @override
   String get authDemoMeetingTitle => 'Họp kế hoạch quý 4';

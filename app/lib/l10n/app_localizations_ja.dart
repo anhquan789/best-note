@@ -7850,7 +7850,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authAuthBack => '戻る';
 
   @override
-  String get authIntroTitle1 => 'チーム全員で1つのノートを書く';
+  String get authIntroTitle1 => 'チームでノートを共有';
 
   @override
   String get authIntroTitle2 => 'カレンダーとノートが一体に';
@@ -7859,7 +7859,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authIntroTitle3 => 'オフラインでも作業できる';
 
   @override
-  String get authIntroText1 => '一緒に編集している人のカーソルと名前が見え、ファイルのやり取りは不要です。';
+  String get authIntroText1 => 'ワークスペースの全員が同じノートを見られ、編集後に同期されます。';
 
   @override
   String get authIntroText2 => 'すべてのイベントにノートページが付属：議題、決定事項、タスク。';
@@ -7878,9 +7878,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDemoAvatarJa => '田';
-
-  @override
-  String get authIntroViewing => '2人が閲覧中';
 
   @override
   String get authDemoMeetingTitle => 'Q4計画会議';

@@ -8439,7 +8439,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authAuthBack => 'Back';
 
   @override
-  String get authIntroTitle1 => 'The whole team writes one note';
+  String get authIntroTitle1 => 'The whole team shares notes';
 
   @override
   String get authIntroTitle2 => 'Calendar and notes go together';
@@ -8449,7 +8449,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authIntroText1 =>
-      'See cursors and names of people editing with you — no more sending files back and forth.';
+      'Everyone in the workspace sees the same copy, synced after each edit.';
 
   @override
   String get authIntroText2 =>
@@ -8470,9 +8470,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDemoAvatarJa => '田';
-
-  @override
-  String get authIntroViewing => '2 people viewing';
 
   @override
   String get authDemoMeetingTitle => 'Q4 planning meeting';

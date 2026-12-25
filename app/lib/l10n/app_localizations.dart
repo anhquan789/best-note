@@ -14688,7 +14688,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIntroTitle1.
   ///
   /// In vi, this message translates to:
-  /// **'Cả team cùng viết một ghi chú'**
+  /// **'Cả team dùng chung ghi chú'**
   String get authIntroTitle1;
 
   /// No description provided for @authIntroTitle2.
@@ -14706,7 +14706,7 @@ abstract class AppLocalizations {
   /// No description provided for @authIntroText1.
   ///
   /// In vi, this message translates to:
-  /// **'Thấy con trỏ và tên người cùng sửa, không còn gửi file qua lại.'**
+  /// **'Mọi người trong không gian thấy cùng một bản, sửa xong là đồng bộ.'**
   String get authIntroText1;
 
   /// No description provided for @authIntroText2.
@@ -14744,12 +14744,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'田'**
   String get authDemoAvatarJa;
-
-  /// No description provided for @authIntroViewing.
-  ///
-  /// In vi, this message translates to:
-  /// **'2 người đang xem'**
-  String get authIntroViewing;
 
   /// No description provided for @authDemoMeetingTitle.
   ///
