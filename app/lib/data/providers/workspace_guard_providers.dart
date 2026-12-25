@@ -6,6 +6,7 @@ import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../local/local_workspace_store.dart';
 import '../workspace/workspace_policy.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'sync_providers.dart' show syncCoordinatorProvider;
 import 'workspace_admin_providers.dart';
@@ -42,7 +43,7 @@ final lostWorkspaceIdsProvider = NotifierProvider<LostWorkspaceIdsNotifier, Set<
 /// hub (đã được máy chủ xác nhận `members/{uid}`) mới xóa dữ liệu và báo qua [workspaceLostHandlerProvider]. Thay được trong test.
 final workspaceAbsentCheckProvider = Provider<Future<void> Function()>((ref) => () => ref.read(syncCoordinatorProvider).syncNow());
 
-bool _isPersonalId(String id) => id.isEmpty || id == localWorkspaceId || id.startsWith('p_');
+bool _isPersonalId(String id) => id.isEmpty || isPersonalWorkspaceId(id);
 
 /// Về không gian cá nhân (vai chủ sở hữu: dữ liệu cá nhân không bị khóa theo vai ở nơi vừa mất) và báo người dùng một lần.
 void _fallBackToPersonal(Ref ref, String lostId, String name) {
