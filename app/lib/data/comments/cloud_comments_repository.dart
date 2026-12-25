@@ -14,6 +14,10 @@ const commentLoadLimit = 500;
 /// Trần của một lượt nghe (và của kho không đọc được theo trang): mức cao nhất Firestore cho phép, để không phải mở lại người nghe.
 const commentLiveCap = maxQueryLimit;
 
+/// Chờ trước khi nghe lại sau lỗi tạm thời: gấp đôi mỗi lần, có trần.
+const commentRetryFirst = Duration(seconds: 2);
+const commentRetryMax = Duration(seconds: 60);
+
 typedef _Docs = Map<String, Map<String, Object?>>;
 
 /// Bình luận thật của KHÔNG GIAN CHUNG (Q202): mỗi bình luận là một tài liệu `notes/{nid}/comments/{cid}`, bình luận gốc có mã
@@ -22,7 +26,10 @@ typedef _Docs = Map<String, Map<String, Object?>>;
 ///
 /// Bản đã tải lưu trong DB máy (Q206) nên mở app lúc mất mạng vẫn đọc được; khóa ghi chú hoặc mất quyền thì xóa bản lưu.
 class CloudCommentsRepository implements CommentsRepository {
-  CloudCommentsRepository({required this.store, required this.wid, required this.uid, required this.db, required this.outbox, this.isNoteExcluded, this.pageSize = commentLoadLimit});
+  CloudCommentsRepository({required this.store, required this.wid, required this.uid, required this.db, required this.outbox, this.isNoteExcluded, this.pageSize = commentLoadLimit, this.timer = Timer.new});
+
+  /// Hẹn giờ nghe lại (test thay bằng bản điều khiển được).
+  final Timer Function(Duration wait, void Function() run) timer;
   final int pageSize;
   final DocStore store;
   final String wid, uid;
@@ -79,6 +86,9 @@ class CloudCommentsRepository implements CommentsRepository {
     StreamSubscription<List<DocSnap>>? sub;
     late final StreamController<List<CommentThread>> out;
     Future<void> serial = Future<void>.value();
+    Timer? retry;
+    var wait = commentRetryFirst;
+    var closed = false; // màn đã đóng: hẹn giờ lỡ chạy cũng không nghe lại
 
     Future<void> stop() async {
       final s = sub;
@@ -87,7 +97,9 @@ class CloudCommentsRepository implements CommentsRepository {
     }
 
     void listen() {
+      if (closed || sub != null || isNoteExcluded?.call(noteId) == true) return;
       sub = live.watch(_path(noteId), limit: commentLiveCap).listen((snaps) {
+        wait = commentRetryFirst;
         serial = serial.then((_) async {
           if (out.isClosed || isNoteExcluded?.call(noteId) == true) return;
           await db.comments.replace(noteId, {for (final d in snaps) d.id: d.data});
@@ -96,7 +108,17 @@ class CloudCommentsRepository implements CommentsRepository {
           if (!out.isClosed) out.add(threads);
         }).catchError((Object _) {}); // một bản hỏng (hoặc DB vừa đóng) không được chặn các bản sau
       }, onError: (Object e) async {
-        if (e is! DocPermissionDenied) return;
+        if (e is! DocPermissionDenied) {
+          // Máy chủ đóng luồng khi lỗi: bỏ người nghe này rồi hẹn nghe lại.
+          if (closed || retry != null) return;
+          unawaited(stop());
+          retry = timer(wait, () {
+            retry = null;
+            listen();
+          });
+          wait = wait * 2 > commentRetryMax ? commentRetryMax : wait * 2;
+          return;
+        }
         unawaited(stop()); // không đợi: lỗi phải đến màn hình ngay
         await db.comments.deleteNote(noteId);
         if (!out.isClosed) out.addError(const CommentException(CommentError.forbidden));
@@ -106,6 +128,8 @@ class CloudCommentsRepository implements CommentsRepository {
     out = StreamController<List<CommentThread>>(
       onListen: listen,
       onCancel: () async {
+        closed = true;
+        retry?.cancel();
         await stop();
         unawaited(out.close());
       },
