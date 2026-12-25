@@ -121,7 +121,7 @@ class SyncSettingsPage extends ConsumerWidget {
         card([
           ruleRow('cloud_sync', context.l10n.settingsSyncNetWifi, null, context.l10n.settingsSyncRuleWifi),
           ruleRow('cloud', context.l10n.settingsSyncNetCellular, 'sync-rule-cellular', cellular),
-          ruleRow('cloud_off', context.l10n.settingsSyncNetNone, null, offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsSyncRuleNone, saved: true)),
+          ruleRow('cloud_off', context.l10n.settingsSyncNetNone, null, offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.settingsSyncRuleNone, otherwise: context.l10n.settingsSyncRuleNoneLocal)),
         ]),
         head(context.l10n.settingsSyncRelated),
         card([

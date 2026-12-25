@@ -75,7 +75,7 @@ class _OfflineActionsPageState extends ConsumerState<OfflineActionsPage> {
                     switch (res) {
                       GateReason.noPermission => context.l10n.connectivityNeedRole(context.l10n.roleName(a.minRole)),
                       GateReason.needsNetwork => context.l10n.connectivityNeedTitle(context.l10n.offlineActionVerb(a)),
-                      GateReason.allowed => need ? context.l10n.connectivityResultOnline : offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.connectivityResultNow, saved: true),
+                      GateReason.allowed => need ? context.l10n.connectivityResultOnline : offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.connectivityResultNow, otherwise: context.l10n.connectivityResultNowLocal),
                     },
                     key: Key('result-${a.id}'),
                     style: ts(res == GateReason.allowed ? t.success : t.warn, AppTokens.tSm, w: FontWeight.w700, h: 1.35),

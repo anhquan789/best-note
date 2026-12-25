@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/connectivity_banner.dart';
@@ -21,6 +22,11 @@ class _Offline extends OfflineNotifier {
   bool build() => true;
 }
 
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 /// Các câu hứa "sẽ đồng bộ / gửi / gộp khi có mạng": chỉ được dùng qua `offlineCopy` (quyết định theo `syncBlockProvider`).
 const _promises = [
   'quickOffline', 'quickSyncLater', 'newNoteOffline', 'calQuickOffline', 'calQuickSavedOffline', 'meetTasksOffline', 'calOfflineOfflineHint', 'planLimitOffline',
@@ -37,12 +43,12 @@ const _allowed = {
   'lib/features/settings/merge_lab_page.dart': 'màn thử gộp (mô phỏng), không nói về dữ liệu thật',
 };
 
-Future<void> _pump(WidgetTester tester, Widget page, {required SyncBlock block, required String lang}) async {
+Future<void> _pump(WidgetTester tester, Widget page, {required SyncBlock block, required String lang, bool owner = false}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [offlineProvider.overrideWith(_Offline.new), syncBlockProvider.overrideWithValue(block)],
+    overrides: [offlineProvider.overrideWith(_Offline.new), syncBlockProvider.overrideWithValue(block), if (owner) currentRoleProvider.overrideWith(_Owner.new)],
     child: MaterialApp(
       locale: Locale(lang),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -99,7 +105,11 @@ void main() {
   for (final lang in local.keys) {
     final l = lookupAppLocalizations(Locale(lang));
     testWidgets('màn "làm được gì khi mất mạng", đồng bộ chưa chạy được ($lang): nói làm được ngay, không ghi "đã lưu"', (tester) async {
-      await _pump(tester, const OfflineActionsPage(), block: SyncBlock.disabled, lang: lang);
+      await _pump(tester, const OfflineActionsPage(), block: SyncBlock.disabled, lang: lang, owner: true);
+      final edit = find.byKey(const Key('action-edit'));
+      await tester.scrollUntilVisible(edit, 200, scrollable: find.byType(Scrollable).first);
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 600));
       expect(find.textContaining(l.connectivityResultNowLocal), findsWidgets);
       expect(find.textContaining(l.savedLocalOnly), findsNothing);
       expect(find.textContaining(l.connectivityResultNow), findsNothing);

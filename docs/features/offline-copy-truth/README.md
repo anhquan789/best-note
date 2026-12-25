@@ -15,6 +15,8 @@
 | --- | --- | --- | --- |
 | `offlineLocalOnly` | Ngoại tuyến — thay đổi lưu trên máy này | Offline — changes are saved on this device | オフライン — 変更はこの端末に保存されます |
 | `savedLocalOnly` | Đã lưu trên máy này. | Saved on this device. | この端末に保存しました。 |
+| `connectivityResultNowLocal` | Làm được ngay. Thay đổi lưu trên máy này. | Works right away. The change is saved on this device. | すぐにできます。変更はこの端末に保存されます。 |
+| `settingsSyncRuleNoneLocal` | Giữ lại trên máy này. | Keep on this device. | この端末に保持します。 |
 | `settingsMoreOfflineLeadLocal` | Phần dẫn cũ của màn Ngoại tuyến, bỏ câu "Khi có mạng lại, mọi thay đổi tự gộp." | tương tự | tương tự |
 
 ## Ảnh chụp (đồng bộ đang tắt, ngoại tuyến)
