@@ -71,14 +71,14 @@ class PluginDocStore implements LiveDocStore {
         return [for (final d in (await q.limit(limit).get(_server)).docs) DocSnap(path: d.reference.path, data: _map(d.data()))];
       });
 
-  /// Nghe bộ sưu tập. Bản từ bộ nhớ tạm của plugin bị bỏ qua (có thể thiếu); cần sự kiện đổi siêu dữ liệu để nhận bản máy chủ xác nhận.
+  /// Nghe bộ sưu tập. Bản từ bộ nhớ tạm của plugin (có thể thiếu) và bản còn ghi dở (giờ máy chủ đang là null) bị bỏ qua; cần sự kiện đổi siêu dữ liệu để nhận bản máy chủ xác nhận.
   @override
   Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) => _db
       .collection(collectionPath)
       .orderBy(fs.FieldPath.documentId)
       .limit(limit)
       .snapshots(includeMetadataChanges: true)
-      .where((q) => !q.metadata.isFromCache)
+      .where((q) => !q.metadata.isFromCache && !q.metadata.hasPendingWrites)
       .map((q) => [for (final d in q.docs) DocSnap(path: d.reference.path, data: _map(d.data()))])
       .handleError((Object e) {
         final code = e is fs.FirebaseException ? e.code : '';

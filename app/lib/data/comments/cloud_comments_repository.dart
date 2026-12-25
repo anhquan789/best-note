@@ -88,9 +88,10 @@ class CloudCommentsRepository implements CommentsRepository {
             return;
           }
           await db.comments.replace(noteId, {for (final d in snaps) d.id: d.data});
+          if (isNoteExcluded?.call(noteId) == true) return await db.comments.deleteNote(noteId); // khóa đúng lúc đang lưu
           final threads = _threads(noteId, await _view(noteId));
           if (!out.isClosed) out.add(threads);
-        });
+        }).catchError((Object _) {}); // một bản hỏng (hoặc DB vừa đóng) không được chặn các bản sau
       }, onError: (Object e) async {
         if (e is! DocPermissionDenied) return;
         await stop();
