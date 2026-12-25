@@ -169,6 +169,7 @@
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
 - Người xem và người bình luận không còn thấy lệnh bấm không được. _(nguồn: docs/features/date-page-viewer-commands)_
 - Hai người dùng đăng nhập lần lượt trên cùng một máy **không bao giờ thấy dữ liệu của nhau**. _(nguồn: docs/features/db-per-user)_
+- Bước "chuyển quyền hoặc xóa không gian" trước đây là màn mẫu: không gian bịa, nút không làm gì. _(nguồn: docs/features/delete-account-real-steps)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
 - Người dùng tự tìm câu trả lời cho các thắc mắc phổ biến và lấy được địa chỉ email hỗ trợ khi cần liên hệ. _(nguồn: docs/features/help-faq)_
