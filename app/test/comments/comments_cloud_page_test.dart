@@ -138,4 +138,16 @@ void main() {
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/cmt_shared_${dark ? 'dark' : 'light'}.png'));
     });
   }
+
+  testWidgets('mất quyền khi màn đang mở: khối "không có quyền", không còn chữ bình luận cũ', (tester) async {
+    final store = InMemoryDocStore();
+    await store.commit([DocWrite.set('workspaces/w1/notes/n1/comments/t1', {'threadId': 't1', 'blockId': 'b', 'quote': 'Chốt', 'by': 'u2', 'body': 'Lời riêng của nhóm', 'at': DateTime.utc(2026, 12, 24)}, merge: false)]);
+    await pump(tester, repo: cloud(store, 'u1'));
+    expect(find.text('Lời riêng của nhóm'), findsOneWidget);
+    store.revoke();
+    await tester.pumpAndSettle();
+    expect(find.text(vi.commentsNoAccessTitle), findsOneWidget);
+    expect(find.text('Lời riêng của nhóm'), findsNothing);
+    expect(find.byKey(const Key('cmt-error')), findsNothing);
+  });
 }
