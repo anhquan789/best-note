@@ -3077,10 +3077,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSyncTitle => 'Đồng bộ';
 
   @override
-  String get settingsSynced => 'Đã đồng bộ 14:32';
+  String get settingsSyncOffline => 'Ngoại tuyến';
 
   @override
-  String get settingsSyncOffline => 'Ngoại tuyến · 3 chờ';
+  String settingsSyncOfflinePending(int n) {
+    return 'Ngoại tuyến · $n chờ';
+  }
 
   @override
   String get settingsProfileWorkspace => 'Không gian làm việc';
@@ -7349,15 +7351,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get logoutSample1 => 'Họp kế hoạch quý 4';
-
-  @override
-  String get logoutSample2 => 'Danh sách việc tuần này';
-
-  @override
-  String get logoutSample3 => '顧客インタビューまとめ';
-
-  @override
   String get logoutDoneTitle => 'Đã đăng xuất';
 
   @override
@@ -7370,13 +7363,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get logoutDirtyText =>
-      'Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.';
+      'Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được.';
 
   @override
   String get logoutTitle => 'Đăng xuất khỏi thiết bị này?';
-
-  @override
-  String get logoutAllSynced => 'Đã đồng bộ hết';
 
   @override
   String logoutUnsynced(int n) {
@@ -7397,9 +7387,32 @@ class AppLocalizationsVi extends AppLocalizations {
   String get logoutSignOut => 'Đăng xuất';
 
   @override
-  String logoutDiscard(int n) {
-    return 'Đăng xuất, bỏ $n thay đổi';
+  String get logoutLocalText =>
+      'Bạn đang dùng chỉ trên máy này. Đăng xuất không xóa dữ liệu trên máy.';
+
+  @override
+  String get logoutOffText =>
+      'Đồng bộ đang tắt nên dữ liệu chỉ nằm trên máy này. Đăng xuất không xóa gì; đăng nhập lại là thấy.';
+
+  @override
+  String get logoutSyncFailed =>
+      'Chưa đồng bộ xong. Bạn vẫn đang đăng nhập: kiểm tra mạng rồi thử lại, hoặc xem Trung tâm đồng bộ.';
+
+  @override
+  String logoutNeedsReview(int n) {
+    return '$n thay đổi bị từ chối hoặc xung đột, cần xem ở Trung tâm đồng bộ';
   }
+
+  @override
+  String logoutKeepOut(int n) {
+    return 'Đăng xuất, giữ $n thay đổi trên máy';
+  }
+
+  @override
+  String get settingsSyncDisabled => 'Đồng bộ đang tắt';
+
+  @override
+  String get settingsSyncLocalOnly => 'Chỉ trên máy này';
 
   @override
   String get logoutCancel => 'Hủy';

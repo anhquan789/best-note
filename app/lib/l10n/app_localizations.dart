@@ -5602,17 +5602,17 @@ abstract class AppLocalizations {
   /// **'Đồng bộ'**
   String get settingsSyncTitle;
 
-  /// No description provided for @settingsSynced.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã đồng bộ 14:32'**
-  String get settingsSynced;
-
   /// No description provided for @settingsSyncOffline.
   ///
   /// In vi, this message translates to:
-  /// **'Ngoại tuyến · 3 chờ'**
+  /// **'Ngoại tuyến'**
   String get settingsSyncOffline;
+
+  /// No description provided for @settingsSyncOfflinePending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngoại tuyến · {n} chờ'**
+  String settingsSyncOfflinePending(int n);
 
   /// No description provided for @settingsProfileWorkspace.
   ///
@@ -13257,24 +13257,6 @@ abstract class AppLocalizations {
   /// **'{name} tạm thời tắt'**
   String featureOffTitle(String name);
 
-  /// No description provided for @logoutSample1.
-  ///
-  /// In vi, this message translates to:
-  /// **'Họp kế hoạch quý 4'**
-  String get logoutSample1;
-
-  /// No description provided for @logoutSample2.
-  ///
-  /// In vi, this message translates to:
-  /// **'Danh sách việc tuần này'**
-  String get logoutSample2;
-
-  /// No description provided for @logoutSample3.
-  ///
-  /// In vi, this message translates to:
-  /// **'顧客インタビューまとめ'**
-  String get logoutSample3;
-
   /// No description provided for @logoutDoneTitle.
   ///
   /// In vi, this message translates to:
@@ -13296,7 +13278,7 @@ abstract class AppLocalizations {
   /// No description provided for @logoutDirtyText.
   ///
   /// In vi, this message translates to:
-  /// **'Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.'**
+  /// **'Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được.'**
   String get logoutDirtyText;
 
   /// No description provided for @logoutTitle.
@@ -13304,12 +13286,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đăng xuất khỏi thiết bị này?'**
   String get logoutTitle;
-
-  /// No description provided for @logoutAllSynced.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã đồng bộ hết'**
-  String get logoutAllSynced;
 
   /// No description provided for @logoutUnsynced.
   ///
@@ -13341,11 +13317,47 @@ abstract class AppLocalizations {
   /// **'Đăng xuất'**
   String get logoutSignOut;
 
-  /// No description provided for @logoutDiscard.
+  /// No description provided for @logoutLocalText.
   ///
   /// In vi, this message translates to:
-  /// **'Đăng xuất, bỏ {n} thay đổi'**
-  String logoutDiscard(int n);
+  /// **'Bạn đang dùng chỉ trên máy này. Đăng xuất không xóa dữ liệu trên máy.'**
+  String get logoutLocalText;
+
+  /// No description provided for @logoutOffText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ đang tắt nên dữ liệu chỉ nằm trên máy này. Đăng xuất không xóa gì; đăng nhập lại là thấy.'**
+  String get logoutOffText;
+
+  /// No description provided for @logoutSyncFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đồng bộ xong. Bạn vẫn đang đăng nhập: kiểm tra mạng rồi thử lại, hoặc xem Trung tâm đồng bộ.'**
+  String get logoutSyncFailed;
+
+  /// No description provided for @logoutNeedsReview.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} thay đổi bị từ chối hoặc xung đột, cần xem ở Trung tâm đồng bộ'**
+  String logoutNeedsReview(int n);
+
+  /// No description provided for @logoutKeepOut.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất, giữ {n} thay đổi trên máy'**
+  String logoutKeepOut(int n);
+
+  /// No description provided for @settingsSyncDisabled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đồng bộ đang tắt'**
+  String get settingsSyncDisabled;
+
+  /// No description provided for @settingsSyncLocalOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ trên máy này'**
+  String get settingsSyncLocalOnly;
 
   /// No description provided for @logoutCancel.
   ///

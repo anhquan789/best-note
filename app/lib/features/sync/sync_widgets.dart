@@ -6,7 +6,7 @@ import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../data/db/outbox_op.dart';
 import '../../data/sync/sync_coordinator.dart';
-import 'sync_text.dart';
+import '../../core/widgets/sync_text.dart';
 
 /// Các thành phần dùng chung của nhóm màn SYNC-* (dòng, nhóm, tiêu đề mục, chip đếm, dòng thao tác chờ).
 (Color, Color) syncToneColors(AppTokens t, NoteTone tone) => switch (tone) {
