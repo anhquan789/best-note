@@ -5,6 +5,7 @@ import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/note_lock_providers.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/search/note_bodies.dart';
 import 'package:best_note/data/security/note_lock.dart';
 import 'package:best_note/features/search/search_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -25,7 +26,7 @@ List<DocBlock> _long(String id, String tail) => [
       DocBlock(id: '$id-3', kind: DocBlockKind.paragraph, text: tail),
     ];
 
-Future<ProviderContainer> _open(WidgetTester tester, AppDatabase db) async {
+Future<ProviderContainer> _open(WidgetTester tester, AppDatabase db, {Future<NoteBodies> Function()? bodies}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(ProviderScope(
@@ -34,6 +35,7 @@ Future<ProviderContainer> _open(WidgetTester tester, AppDatabase db) async {
       appDatabaseProvider.overrideWithValue(db),
       baseDatabaseProvider.overrideWithValue(db),
       notesRepositoryProvider.overrideWithValue(DriftNotesRepository(db)),
+      if (bodies != null) noteBodiesProvider.overrideWith((ref) => bodies()),
     ],
     child: MaterialApp(
       locale: const Locale('vi'),
@@ -147,6 +149,21 @@ void main() {
     expect(_shown('Biên bản'), findsNothing);
     await db.notes.upsert(note('n1', title: 'Biên bản', blocks: _long('n1', 'bổ sung sau'), revision: 2));
     c.read(localWriteTickProvider.notifier).bump();
+    await _settle(tester);
+    expect(_shown('Biên bản'), findsOneWidget);
+    await _close(tester);
+  });
+
+  testWidgets('nạp toàn văn bị lỗi: báo lỗi và cho thử lại, không nói "không có kết quả"', (tester) async {
+    final db = memoryDb();
+    await db.notes.insert(note('n1', title: 'Biên bản', blocks: _long('n1', 'kho báu')));
+    var broken = true;
+    await _open(tester, db, bodies: () async => broken ? throw StateError('hỏng') : NoteBodies({'n1': 'kho báu'}));
+    await _type(tester, 'kho báu');
+    expect(_shown('Không có kết quả'), findsNothing);
+    expect(find.text('Chưa tìm được lúc này'), findsOneWidget);
+    broken = false;
+    await tester.tap(find.text('Thử lại'));
     await _settle(tester);
     expect(_shown('Biên bản'), findsOneWidget);
     await _close(tester);
