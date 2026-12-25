@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:go_router/go_router.dart';
 
+import '../../core/state/haptics.dart';
 import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -55,8 +55,9 @@ class QuickSettingsPage extends ConsumerWidget {
             key: Key('quick-${x.id}'),
             borderRadius: BorderRadius.circular(AppTokens.rLg),
             onTap: () {
-              HapticFeedback.selectionClick();
               x.toggle();
+              // Đọc sau khi đổi: vừa tắt rung thì không rung cho chính cú chạm này.
+              ref.read(hapticsProvider).select();
             },
             onLongPress: () => context.push(x.route),
             child: Container(
