@@ -12123,4 +12123,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get memberUnnamed => 'このメンバー';
+
+  @override
+  String get wsTransferTargetHead => '新しいオーナー';
+
+  @override
+  String get wsTransferAmbiguous =>
+      '名前未設定のメンバーが複数いて区別できません。先にプロフィールで名前を設定してもらってください。';
 }

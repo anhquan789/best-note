@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 232 thư mục chức năng.
+Tổng: 233 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -218,6 +218,7 @@ Tổng: 232 thư mục chức năng.
 | [test-only-code-triage](test-only-code-triage/README.md) | Q71: rà 44 mục "chỉ test dùng" của dead_code_allow | WP-19 |  |
 | [time-format](time-format/README.md) | Định dạng giờ 12/24 |  |  |
 | [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
+| [transfer-show-target](transfer-show-target/README.md) | Màn xác nhận chuyển quyền cho thấy người nhận |  |  |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |

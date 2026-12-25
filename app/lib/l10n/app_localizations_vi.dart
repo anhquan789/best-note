@@ -12629,4 +12629,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get memberUnnamed => 'thành viên này';
+
+  @override
+  String get wsTransferTargetHead => 'Người nhận quyền chủ';
+
+  @override
+  String get wsTransferAmbiguous =>
+      'Có nhiều thành viên chưa đặt tên nên không phân biệt được. Hãy nhờ người này đặt tên trong Hồ sơ trước.';
 }

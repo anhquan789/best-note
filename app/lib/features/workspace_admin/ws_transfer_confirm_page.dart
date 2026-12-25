@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/reauth_sheet.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../data/models/member.dart';
@@ -60,6 +61,8 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
     final target = list.where((m) => m.id == widget.toId).firstOrNull;
     final valid = members.hasValue && isValidTransferTarget(list, meId, widget.toId);
     final allowed = canUseDanger(role);
+    // Từ hai người chưa đặt tên (không tính mình) thì không biết chắc đang giao cho ai (thành viên trên máy chủ không có email): khóa nút.
+    final ambiguous = target != null && target.name.isEmpty && list.where((m) => m.id != meId && m.name.isEmpty).length > 1;
     return Scaffold(
       backgroundColor: t.bg,
       body: SubpageScaffold(
@@ -75,6 +78,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
           ] else ...[
             if (offline) DangerNote(noteKey: 'danger-offline', text: context.l10n.wsDangerOffline, icon: 'cloud_off'),
             if (_error != null) DangerNote(noteKey: 'danger-error', text: context.l10n.wsAdminErrorText(_error!), tone: NoteTone.danger),
+            if (target != null) ...[_Target(member: target), const SizedBox(height: AppTokens.s5)],
             Semantics(header: true, child: Text(context.l10n.wsDangerChangesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
             DangerCard(children: [
@@ -83,9 +87,10 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
               DangerPoint(context.l10n.wsDangerIrreversible, icon: 'alert'),
             ]),
             const SizedBox(height: AppTokens.s5),
+            if (ambiguous) DangerNote(noteKey: 'transfer-unnamed', text: context.l10n.wsTransferAmbiguous),
             KeyedSubtree(
               key: const Key('transfer-hold'),
-              child: HoldToConfirmButton(label: context.l10n.wsDangerHold, holdingLabel: context.l10n.wsDangerHolding, enabled: !offline && !_busy && valid, onConfirmed: () => _go(target?.name ?? '')),
+              child: HoldToConfirmButton(label: context.l10n.wsDangerHold, holdingLabel: context.l10n.wsDangerHolding, enabled: !offline && !_busy && valid && !ambiguous, onConfirmed: () => _go(target?.name ?? '')),
             ),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.wsDangerHoldHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
@@ -96,6 +101,38 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Người sẽ nhận quyền chủ: thao tác không tự lấy lại được nên phải thấy rõ là ai (ảnh đại diện, tên, email, vai).
+class _Target extends StatelessWidget {
+  const _Target({required this.member});
+  final Member member;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return MergeSemantics(
+      key: const Key('transfer-target'),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(context.l10n.wsTransferTargetHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),
+        const SizedBox(height: AppTokens.s2),
+        DangerCard(children: [
+          Row(children: [
+            MemberAvatar(member: member, size: AppTokens.touchLg),
+            const SizedBox(width: AppTokens.s3),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(member.name.isEmpty ? context.l10n.membersPageNoName : member.name, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800, h: 1.25)),
+                if (member.email?.isNotEmpty ?? false) Text(member.email!, style: ts(t.ink2, AppTokens.tSm, h: 1.35)),
+                const SizedBox(height: AppTokens.s1),
+                RoleChip(role: member.role),
+              ]),
+            ),
+          ]),
+        ]),
+      ]),
     );
   }
 }
