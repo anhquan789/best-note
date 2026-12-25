@@ -29,6 +29,9 @@ class _Store extends InMemoryDocStore {
   }
 }
 
+/// Giá trị không mã hóa JSON được.
+class _Odd {}
+
 Future<void> put(InMemoryDocStore store, String id, String body, {String thread = '', String by = 'u2', int minute = 0}) =>
     store.commit([DocWrite.set('$root/$id', {'threadId': thread.isEmpty ? id : thread, 'blockId': 'b1', 'quote': 'Đoạn', 'by': by, 'body': body, 'at': DateTime.utc(2026, 5, 1, 9, minute)}, merge: false)]);
 
@@ -127,6 +130,32 @@ void main() {
     await pumpEvents();
     expect(errors.single, isA<CommentException>().having((e) => e.error, 'error', CommentError.forbidden));
     expect(store.watchers, 0);
+    expect(await db.comments.load('n1'), isEmpty);
+  });
+
+  test('một bản hỏng (không lưu được) không làm chết luồng nghe: bản sau vẫn tới', () async {
+    final db = memory(), store = _Store();
+    final seen = <List<String>>[];
+    final sub = repoOn(db, store).watch('n1').listen((t) => seen.add(bodies(t)));
+    addTearDown(sub.cancel);
+    await pumpEvents();
+    await store.commit([DocWrite.set('$root/x', {'threadId': 'x', 'by': 'u2', 'body': 'hỏng', 'at': DateTime.utc(2026), 'la': _Odd()}, merge: false)]);
+    await pumpEvents();
+    await store.commit([const DocWrite.delete('$root/x')]);
+    await put(store, 't2', 'Hai');
+    await pumpEvents();
+    expect(seen.last, ['Hai']);
+  });
+
+  test('khóa ghi chú đúng lúc đang lưu bản mới: bản lưu không sống lại', () async {
+    final db = memory(), store = _Store();
+    await put(store, 't1', 'x');
+    var locked = false, asked = 0;
+    // Lần hỏi đầu (trước khi lưu) chưa khóa; khóa ngay sau đó.
+    final sub = repoOn(db, store, locked: (_) => asked++ == 0 ? false : (locked = true)).watch('n1').listen((_) {});
+    addTearDown(sub.cancel);
+    await pumpEvents();
+    expect(locked, isTrue);
     expect(await db.comments.load('n1'), isEmpty);
   });
 
