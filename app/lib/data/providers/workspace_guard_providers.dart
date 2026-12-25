@@ -6,6 +6,7 @@ import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../local/local_workspace_store.dart';
 import '../workspace/workspace_policy.dart';
+import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'sync_providers.dart' show syncCoordinatorProvider;
 import 'workspace_admin_providers.dart';
 
@@ -22,8 +23,17 @@ final workspaceNoticeProvider = NotifierProvider<WorkspaceNoticeNotifier, String
 /// Các không gian đã MẤT quyền (máy chủ xác nhận, hoặc đã bị gỡ rõ ràng): trình soạn đang mở ở đó không được ghi nữa (chữ vẫn còn trên màn hình).
 class LostWorkspaceIdsNotifier extends Notifier<Set<String>> {
   @override
-  Set<String> build() => const {};
+  Set<String> build() {
+    ref.watch(cloudAdminUidProvider); // đổi tài khoản thì bỏ: người khác có thể vẫn còn quyền
+    return const {};
+  }
+
   void add(String id) => state = {...state, id};
+
+  /// Được mời lại: các không gian [ids] có quyền trở lại.
+  void restore(Set<String> ids) {
+    if (state.any(ids.contains)) state = state.difference(ids);
+  }
 }
 
 final lostWorkspaceIdsProvider = NotifierProvider<LostWorkspaceIdsNotifier, Set<String>>(LostWorkspaceIdsNotifier.new);
@@ -67,6 +77,7 @@ final workspaceGuardProvider = Provider<void>((ref) {
   ref.listen(workspacesProvider, (prev, next) {
     final all = next.asData?.value;
     if (all == null) return;
+    ref.read(lostWorkspaceIdsProvider.notifier).restore({for (final w in all) if (!w.removed) w.id});
     final id = ref.read(currentWorkspaceIdProvider);
     if (_isPersonalId(id)) return;
     final cur = all.where((w) => w.id == id).firstOrNull;
