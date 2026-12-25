@@ -21,10 +21,12 @@ import 'l10n/app_localizations.dart';
 import 'data/errors/crash_reporter.dart';
 import 'data/errors/error_log.dart';
 import 'data/errors/redact_route.dart';
+import 'data/auth/apple_provider_sign_in.dart';
 import 'data/auth/google_config.dart';
 import 'data/auth/google_provider_sign_in.dart';
+import 'data/auth/plugin_apple_sign_in_client.dart';
 import 'data/auth/plugin_google_sign_in_client.dart';
-import 'data/auth/provider_sign_in.dart' show ProviderSignIn, ProviderUnavailableReason, UnavailableProviderSignIn;
+import 'data/auth/provider_sign_in.dart' show ProviderSignIn;
 import 'data/repositories/auth_repository.dart' show AuthProviderKind;
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
@@ -136,7 +138,7 @@ class BestNoteApp extends ConsumerWidget {
 /// Ghi đè Web client ID lúc build (tùy chọn): `--dart-define=GOOGLE_SERVER_CLIENT_ID=...`. Mặc định theo flavor ở `google_config.dart`.
 const _googleServerClientIdOverride = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
 
-/// Cổng nhà cung cấp thật. Google: cấu hình theo flavor (iosClientId từ firebase_options); Apple: chưa có (lát 3), nút nêu lý do.
+/// Cổng nhà cung cấp thật. Google: cấu hình theo flavor (iosClientId từ firebase_options); Apple: chỉ iOS (nonce), nền tảng khác nút nêu lý do.
 Map<AuthProviderKind, ProviderSignIn> _providerSignIns(AppEnv env) {
   final target = kIsWeb
       ? GoogleTarget.other
@@ -152,6 +154,6 @@ Map<AuthProviderKind, ProviderSignIn> _providerSignIns(AppEnv env) {
       iosClientId: firebaseOptionsFor(env.flavor)?.iosClientId,
       serverClientId: googleServerClientIdFor(env.flavor, override: _googleServerClientIdOverride),
     ),
-    AuthProviderKind.apple: const UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.notBuilt),
+    AuthProviderKind.apple: AppleProviderSignIn(client: PluginAppleSignInClient(), target: !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS ? AppleTarget.ios : AppleTarget.other),
   };
 }

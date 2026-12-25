@@ -1,6 +1,6 @@
 # Đăng nhập Google và Apple (mốc R1)
 
-Thiết kế ngắn + việc chủ dự án cần làm. Trạng thái: **lát 1 xong** (cổng, lỗi có kiểu, liên kết, màn đăng nhập, Emulator); **lát 2 xong phần mã** (adapter Google thật, URL scheme iOS theo flavor, Android; chờ thử tay trên máy thật); **lát 3** (adapter thật Apple, capability) còn chờ.
+Thiết kế ngắn + việc chủ dự án cần làm. Trạng thái: **lát 1 xong** (cổng, lỗi có kiểu, liên kết, màn đăng nhập, Emulator); **lát 2 xong phần mã** (adapter Google thật, URL scheme iOS theo flavor, Android; chờ thử tay trên máy thật); **lát 3 xong phần mã iOS** (Apple có nonce, entitlements theo flavor; chờ thử tay).
 
 ## 1. Luồng và ranh giới
 
@@ -67,9 +67,12 @@ Nút Google/Apple **luôn hiện** ở màn đăng nhập Firebase (dev/staging)
    Bản phát hành qua Play cần thêm SHA-1 của **khóa ký app của Play** (Play Console → Integrity). Agent không tự đăng ký.
 3. **iOS:** mỗi flavor (dev/staging) có `iosClientId` riêng trong `firebase_options_<flavor>.dart`; lát 2 sẽ thêm `CFBundleURLTypes` với **REVERSED_CLIENT_ID** tương ứng vào Info.plist theo flavor (sẽ báo Tech Lead trên PR trước khi sửa vì là tệp nhạy cảm).
 
-### Apple (lát 3) — cần tài khoản Apple Developer
-- Bật capability **Sign in with Apple** cho App ID của từng flavor; entitlements theo flavor (`com.apple.developer.applesignin`).
-- Trong Firebase Console → Apple: cần **Services ID**, **Team ID**, **Key ID** và **khóa riêng `.p8`** (chỉ cần cho web/Android hoặc khi Firebase đổi mã; iOS gốc dùng được chỉ với bundle ID). **Không đưa `.p8` vào repo.**
+### Apple (lát 3)
+**Đã có trong mã:** `AppleProviderSignIn` (`sign_in_with_apple` 8.x), chỉ iOS. Mỗi lần: nonce gốc ngẫu nhiên 32 byte, gửi Apple bản SHA-256, đưa nonce gốc cho Firebase. Scope tên + email; tên được ghi vào hồ sơ (nếu chưa có), email chỉ nằm trong `ProviderCredential` trong bộ nhớ để liên kết đúng tài khoản cùng email (không lưu, không log; địa chỉ relay không khớp tài khoản nào nên không tự liên kết), `authorizationCode` chỉ để thu hồi token khi xóa tài khoản (Q199). Entitlements `com.apple.developer.applesignin` ở `ios/Runner/Runner-dev.entitlements` và `Runner-staging.entitlements`, trỏ bằng `CODE_SIGN_ENTITLEMENTS` ở các cấu hình dev/staging trong pbxproj; prod chưa có App ID nên không khai. Android/web: nút ghi "Chưa hỗ trợ trên thiết bị này".
+
+**Ký Xcode (chủ dự án):** App ID `com.bestnote.bestNote.dev` và `.staging` (team của chủ dự án, Team ID `GJ29F5RU9Z`, công khai) đã bật Sign in with Apple; pbxproj đã gán `DEVELOPMENT_TEAM` cho dev/staging với ký tự động. Trên máy thật: mở `app/ios/Runner.xcworkspace`, chọn scheme `dev` hoặc `staging`, tab Signing & Capabilities phải thấy "Sign in with Apple" và provisioning tự sinh (đăng nhập đúng Apple ID thuộc team). Simulator build không cần ký.
+
+**Firebase Console → Authentication → Apple:** với iOS gốc (bundle ID) chỉ cần bật nhà cung cấp Apple. Services ID, Team ID, Key ID và khóa `.p8` chỉ cần cho web/Android hoặc để Firebase thu hồi token khi xóa tài khoản (R7); chủ dự án dán thẳng khóa vào Console, **không bao giờ vào repo hay chat** (test `apple_ios_config_test.dart` chặn `.p8/.p12` trong `ios/`).
 - Android và web: để sau.
 
 ## 8. Xóa tài khoản và thu hồi token (Q199)

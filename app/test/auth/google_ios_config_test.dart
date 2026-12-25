@@ -20,7 +20,7 @@ void main() {
     test('${f.name}: mọi cấu hình build của flavor có scheme đảo ngược của iosClientId', () {
       final id = (f == Flavor.dev ? dev.DefaultFirebaseOptions.ios : staging.DefaultFirebaseOptions.ios).iosClientId!;
       final name = f == Flavor.dev ? 'Best Note Dev' : 'Best Note Staging';
-      final blocks = RegExp('APP_DISPLAY_NAME = "$name";\\s*GOOGLE_REVERSED_CLIENT_ID = "([^"]+)";').allMatches(pbx).toList();
+      final blocks = RegExp('APP_DISPLAY_NAME = "$name";[^}]*?GOOGLE_REVERSED_CLIENT_ID = "([^"]+)";').allMatches(pbx).toList();
       expect(blocks.length, greaterThanOrEqualTo(3), reason: 'Debug/Release/Profile');
       for (final m in blocks) {
         expect(m.group(1), reversed(id));
@@ -29,7 +29,7 @@ void main() {
   }
 
   test('prod chưa có project: scheme giữ chỗ, không trùng của flavor khác', () {
-    final prod = RegExp('APP_DISPLAY_NAME = "Best Note";\\s*GOOGLE_REVERSED_CLIENT_ID = "([^"]+)";').allMatches(pbx);
+    final prod = RegExp('APP_DISPLAY_NAME = "Best Note";[^}]*?GOOGLE_REVERSED_CLIENT_ID = "([^"]+)";').allMatches(pbx);
     expect(prod, isNotEmpty);
     for (final m in prod) {
       expect(m.group(1), isNot(startsWith('com.googleusercontent.apps.')));
