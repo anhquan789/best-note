@@ -12938,4 +12938,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsCatItemLocalDataDesc =>
       'Move into your account, undo within 7 days';
+
+  @override
+  String wsLostNotice(String name) {
+    return 'You are no longer in “$name”, so we switched you to your personal space';
+  }
+
+  @override
+  String get wsLostNoticeUnknown =>
+      'You are no longer in the workspace you had open, so we switched you to your personal space';
 }
