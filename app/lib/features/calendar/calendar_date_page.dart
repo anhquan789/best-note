@@ -373,19 +373,21 @@ class _Main extends ConsumerWidget {
       Builder(builder: (context) {
         final daily = ref.watch(dailyNoteProvider(dateKey(day))).value;
         final preview = daily == null ? '' : dailyPreview(dailyNoteText(daily));
-        final none = context.l10n.dayDailyNone(labels.dayMonth(day));
+        // Chỉ đọc mà chưa có chữ thì không có gì để mở: không mời viết, không phải nút.
+        final opens = canEdit || preview.isNotEmpty;
+        final none = canEdit ? context.l10n.dayDailyNone(labels.dayMonth(day)) : context.l10n.dayDailyNoneReadOnly(labels.dayMonth(day));
         return Semantics(
-          button: true,
+          button: opens,
           label: preview.isEmpty ? none : preview,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: canEdit || daily != null ? onDaily : null,
+            onTap: opens ? onDaily : null,
             child: Container(
               constraints: const BoxConstraints(minHeight: AppTokens.d64),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: AppTokens.d1p5)),
               child: Row(children: [
-                AppIcon(preview.isEmpty ? 'plus' : 'note', color: t.ink3),
+                AppIcon(preview.isEmpty && canEdit ? 'plus' : 'note', color: t.ink3),
                 const SizedBox(width: AppTokens.s3),
                 Expanded(child: Text(preview.isEmpty ? none : preview, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(preview.isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w700))),
               ]),

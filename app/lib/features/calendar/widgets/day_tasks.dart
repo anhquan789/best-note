@@ -84,7 +84,8 @@ class TaskLine extends ConsumerWidget {
             ]),
           ),
         ),
-        if (!compact || time != null)
+        // Chỉ đọc: giờ đã đặt vẫn hiện (không màu nút); chưa có giờ thì không mời đặt.
+        if (time != null || (!compact && canEdit))
           Semantics(
             button: canEdit,
             label: time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : context.l10n.daySetTime,
@@ -96,9 +97,9 @@ class TaskLine extends ConsumerWidget {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    AppIcon.sm('clock', color: t.primary),
+                    AppIcon.sm('clock', color: canEdit ? t.primary : t.ink3),
                     const SizedBox(width: AppTokens.s1),
-                    Text(time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : context.l10n.daySetTime, style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700)),
+                    Text(time != null ? labels.hm(DateTime(2000, 1, 1, time ~/ 60, time % 60)) : context.l10n.daySetTime, style: ts(canEdit ? t.primary : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                   ]),
                 ),
               ),
