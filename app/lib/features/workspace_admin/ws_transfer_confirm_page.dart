@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/reauth_sheet.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../data/models/member.dart';
 import '../../data/providers/members_providers.dart';
@@ -35,7 +36,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
       _error = null;
     });
     try {
-      await ref.read(workspacesProvider.notifier).transferOwnership(widget.toId);
+      await runWithRecentLogin(context, ref, () => ref.read(workspacesProvider.notifier).transferOwnership(widget.toId));
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
       context.go('/settings/workspace');

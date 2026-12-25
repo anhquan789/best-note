@@ -7,25 +7,11 @@ import '../../../core/theme/tokens.dart';
 import '../../../data/providers/auth_providers.dart';
 import '../../../data/repositories/auth_repository.dart';
 import 'auth_widgets.dart';
+import '../../../l10n/auth_error_l10n.dart';
+
+export '../../../l10n/auth_error_l10n.dart' show authErrorMessage;
 
 /// Thông báo đã dịch cho một mã lỗi đăng nhập.
-String authErrorMessage(BuildContext context, AuthErrorCode code) => switch (code) {
-      AuthErrorCode.network => context.l10n.authLoginErrNetwork,
-      AuthErrorCode.accountDeleted => context.l10n.authLoginErrDeleted,
-      AuthErrorCode.sessionExpired => context.l10n.authLoginErrExpired,
-      AuthErrorCode.invalidEmail => context.l10n.authLoginErrEmail,
-      AuthErrorCode.wrongCredentials => context.l10n.authLoginErrWrong,
-      AuthErrorCode.emailInUse => context.l10n.authLoginErrEmailInUse,
-      AuthErrorCode.weakPassword => context.l10n.authLoginErrWeak,
-      AuthErrorCode.tooManyRequests => context.l10n.authLoginErrTooMany,
-      AuthErrorCode.accountDisabled => context.l10n.authLoginErrDisabled,
-      AuthErrorCode.wrongAccount => context.l10n.authErrWrongAccount,
-      AuthErrorCode.revokeFailed => context.l10n.authLoginErrRevoke,
-      AuthErrorCode.notConfigured => context.l10n.authLoginErrNotConfigured,
-      AuthErrorCode.accountExistsWithDifferentCredential => context.l10n.authLoginErrAccountExists,
-      AuthErrorCode.cancelled || AuthErrorCode.unknown => context.l10n.authLoginErrUnknown,
-    };
-
 final _emailPattern = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
 const _minPassword = 6;
 

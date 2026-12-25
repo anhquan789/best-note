@@ -1790,7 +1790,7 @@
   "wsAdminErrInvalidTarget": "受け取る人は、このワークスペースの別のメンバーである必要があります",
   "wsAdminErrUndoExpired": "元に戻せる期限が過ぎました",
   "wsAdminErrPendingDeletion": "このワークスペースは削除待ちです。先に削除を取り消してください",
-  "wsAdminErrRecentLogin": "安全のため、一度ログアウトして再度ログインしてからお試しください",
+  "wsAdminErrRecentLogin": "安全のため、この操作の前にもう一度ログインの確認が必要です",
   "wsAdminErrLimit": "無料プランの上限に達しました",
   "errWorkspacePendingDeletion": "削除待ちのため、メンバーは変更できません。",
   "wsAdminCreateTitle": "共有ワークスペースを作成",
@@ -3839,5 +3839,8 @@
   "inviteLinkCopied": "リンクをコピーしました",
   "inviteLinkSend": "リンクを送る",
   "inviteLinkShareText": "{app} のスペースへの招待",
-  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}}
+  "@inviteLinkShareText": {"placeholders": {"app": {"type": "String"}}},
+  "reauthTitle": "続けるには本人確認が必要です",
+  "reauthText": "この操作には直近のログインが必要です。確認後すぐに操作を続けます。ログアウトはされません。",
+  "reauthAppleOtherDevice": "このアカウントは Apple のみでログインするため、iPhone か iPad での本人確認が必要です。その端末で操作してください。"
 }

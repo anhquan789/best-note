@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/reauth_sheet.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../data/providers/members_providers.dart';
@@ -53,7 +54,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
     }
   }
 
-  Future<void> _delete() => _run(() => ref.read(workspacesProvider.notifier).requestDelete(_name.text).then((_) {}));
+  Future<void> _delete() => _run(() => runWithRecentLogin(context, ref, () => ref.read(workspacesProvider.notifier).requestDelete(_name.text)).then((_) {}));
 
   Future<void> _undo() => _run(() async {
         await ref.read(workspacesProvider.notifier).undoDelete();
