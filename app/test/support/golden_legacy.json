@@ -226,8 +226,6 @@
  "note_new/goldens/tpl-offline_light.png": 2.09,
  "note_new/goldens/tpl-viewer_dark.png": 1.62,
  "note_new/goldens/tpl-viewer_light.png": 1.63,
- "notes/goldens/notes_default_dark.png": 36.72,
- "notes/goldens/notes_default_light.png": 36.76,
  "notes/goldens/notes_empty-viewer_dark.png": 2.74,
  "notes/goldens/notes_empty-viewer_light.png": 2.74,
  "notes/goldens/notes_empty_dark.png": 2.49,
@@ -236,8 +234,6 @@
  "notes/goldens/notes_error_light.png": 1.66,
  "notes/goldens/notes_loading_dark.png": 3.31,
  "notes/goldens/notes_loading_light.png": 3.36,
- "notes/goldens/notes_offline_dark.png": 36.87,
- "notes/goldens/notes_offline_light.png": 37.2,
  "search/goldens/search_default_dark.png": 3.41,
  "search/goldens/search_default_light.png": 3.41,
  "search/goldens/search_error_dark.png": 1.4,
@@ -309,7 +305,5 @@
  "workspace/goldens/join_not-found_dark.png": 1.63,
  "workspace/goldens/join_not-found_light.png": 1.63,
  "workspace/goldens/join_revoked_dark.png": 1.95,
- "workspace/goldens/join_revoked_light.png": 1.95,
- "workspace/goldens/join_wrong-account_dark.png": 10.31,
- "workspace/goldens/join_wrong-account_light.png": 10.37
+ "workspace/goldens/join_revoked_light.png": 1.95
 }
