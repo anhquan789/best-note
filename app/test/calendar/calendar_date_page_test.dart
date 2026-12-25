@@ -314,7 +314,7 @@ void main() {
 
   testWidgets('người chỉ xem: ô trống không mở được, ô có ghi chú vẫn mở để đọc (Q168)', (tester) async {
     final h = await open(tester, role: WorkspaceRole.viewer);
-    await tester.tap(find.text('Chưa có — chạm để viết ghi chú cho 26/10'));
+    await tester.tap(find.text('Chưa có ghi chú cho 26/10'));
     await tester.pumpAndSettle();
     expect(h.location, '/calendar/date/2026-10-26');
     final repo = h.container.read(noteDocumentsRepositoryProvider);
@@ -454,6 +454,40 @@ void main() {
       expect(again.tasks.map((t) => t.id), contains('near'));
       expect(again.tasks.map((t) => t.id), isNot(contains('far')));
       expect(again.from, DateTime(2026, 8, 1));
+    });
+  });
+
+  group('người chỉ đọc không thấy lệnh bấm không được (Q223)', () {
+    const invite = 'Chưa có — chạm để viết ghi chú cho 26/10';
+    const plain = 'Chưa có ghi chú cho 26/10';
+    Semantics node(WidgetTester tester, String label) => tester.widget<Semantics>(find.byWidgetPredicate((w) => w is Semantics && w.properties.label == label).first);
+
+    for (final role in [WorkspaceRole.viewer, WorkspaceRole.commenter]) {
+      testWidgets('${role.name}: ô ghi chú trống không mời viết và không phải nút', (tester) async {
+        await open(tester, role: role);
+        expect(find.text(invite), findsNothing);
+        expect(find.text(plain), findsOneWidget);
+        expect(node(tester, plain).properties.button, isNot(isTrue));
+        await tester.tap(find.text(plain));
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.textContaining('Ghi chú ngày'), findsNothing);
+      });
+
+      testWidgets('${role.name}: việc chưa có giờ không hiện "Đặt giờ"; việc có giờ hiện giờ, không phải nút', (tester) async {
+        await open(tester, role: role);
+        expect(find.text('Đặt giờ'), findsNothing);
+        expect(find.text('16:00'), findsWidgets);
+        final time = find.byWidgetPredicate((w) => w is Semantics && w.properties.label == '16:00');
+        expect(tester.widget<Semantics>(time.first).properties.button, isFalse);
+        expect(tester.widget<Text>(find.descendant(of: time.first, matching: find.text('16:00'))).style!.color, isNot(buildTheme(Brightness.light).colorScheme.primary));
+      });
+    }
+
+    testWidgets('người sửa không đổi', (tester) async {
+      await open(tester, role: WorkspaceRole.editor);
+      expect(find.text(invite), findsOneWidget);
+      expect(node(tester, invite).properties.button, isTrue);
+      expect(find.text('Đặt giờ'), findsWidgets);
     });
   });
 }
