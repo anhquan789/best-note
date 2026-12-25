@@ -3,6 +3,7 @@ import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
+import 'package:best_note/data/models/note_attachment.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/sync/payloads.dart';
@@ -64,10 +65,11 @@ void main() {
         DocWrite.delete('users/$uid/memberships/$wid'),
       ]);
 
-  WorkspaceSyncHub hub(AppDatabase base, String uid, {bool Function(String, String)? excluded}) => WorkspaceSyncHub(
+  WorkspaceSyncHub hub(AppDatabase base, String uid, {bool Function(String, String)? excluded, Future<void> Function(List<String>)? removeFiles}) => WorkspaceSyncHub(
         base: base,
         store: store,
         uid: uid,
+        removeFiles: removeFiles,
         now: () => t0,
         jitter: () => 0.5,
         isSyncExcluded: excluded ?? (e, id) => e == 'note' && locked.contains(id),
@@ -203,5 +205,18 @@ void main() {
     expect((await a.knownWorkspaceIds()).toSet(), {'w1', 'p_u1'});
     await AppDatabase.view(a, 'w1').close();
     expect(await titles(a, 'p_u1'), ['N2']);
+  });
+
+  test('mất quyền: tệp đính kèm của không gian bị xóa khỏi máy (Q214)', () async {
+    await join('u1', 'w1');
+    await hub(a, 'u1').syncAll();
+    final view = AppDatabase.view(a, 'w1');
+    await view.notes.insert(NoteRecord(doc: const NoteDocument(id: 'n-tep', title: 't', revision: 1, blocks: []), updatedAt: t0, authorId: 'u1', colorIndex: 0));
+    await view.attachments.insert(NoteAttachment(id: 'a1', noteId: 'n-tep', name: 'a.pdf', sizeBytes: 1, addedBy: 'u1', addedAt: t0, status: AttachmentStatus.values.first, localPath: '/t/a.pdf'));
+    await leave('u1', 'w1');
+    final removed = <String>[];
+    final r = await hub(a, 'u1', removeFiles: (p) async => removed.addAll(p)).syncAll();
+    expect(r.purged, ['w1']);
+    expect(removed, ['/t/a.pdf']);
   });
 }
