@@ -2356,8 +2356,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get planTeam => 'Team';
 
   @override
-  String get planG1 =>
-      'Chờ G1 — Số liệu minh họa, chưa chốt giá · chỉ có hiệu lực nếu G1 chọn phát hành 1.0 có gói trả phí';
+  String get planG1 => 'Chưa bán gói nào. Giới hạn hiển thị chỉ để minh họa.';
 
   @override
   String get planCurrentTitle => 'Gói';
@@ -2456,7 +2455,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get planUpgradeUnavailable =>
-      'Thanh toán chưa khả dụng ở bản này. Gói và giá sẽ có khi có quyết định G1.';
+      'Bản này chưa bán gói nào và chưa có thanh toán.';
 
   @override
   String get planUpgradeIntro =>
@@ -3601,17 +3600,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsStatusNote =>
-      'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1 (NFR-020); trạng thái luôn có biểu tượng và chữ đi kèm (NFR-022).';
+      'Cả giao diện sáng và tối đều đạt độ tương phản chữ ≥ 4,5:1; trạng thái luôn có biểu tượng và chữ đi kèm.';
 
   @override
   String get settingsSystemLanguage => 'Theo ngôn ngữ của máy';
 
   @override
   String get settingsReachTitle => 'Vùng với tới của ngón cái';
-
-  @override
-  String get settingsReachProposal =>
-      'Đề xuất CS-04 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)';
 
   @override
   String get settingsReachHandHead => '1 · Bạn cầm máy bằng tay nào?';
@@ -4330,7 +4325,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatItemPlanTitle => 'Gói';
 
   @override
-  String get settingsCatItemPlanDesc => 'Miễn phí · chờ G1';
+  String get settingsCatItemPlanDesc => 'Miễn phí';
 
   @override
   String get settingsCatGroupPrivacyTitle => 'Quyền riêng tư';
@@ -4573,10 +4568,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsM2StudioTitle => 'Studio giao diện';
-
-  @override
-  String get settingsM2StudioProposal =>
-      'Đề xuất CS-02 · CS-03 — chờ chủ dự án duyệt ở G1 (GQ-33)';
 
   @override
   String get settingsM2StudioOffline =>

@@ -90,6 +90,20 @@ Phải thấy đủ **17** hàm, vùng `asia-east1`, thế hệ `v2`. 14 hàm ki
 | 2R.7 | **Hẹn xóa rồi hoàn tác**: B (chủ) hẹn xóa, gõ **sai** tên thì bị từ chối, gõ đúng thì được; A thấy "đang chờ xóa"; B hoàn tác trong hạn | Sau khi hoàn tác cả hai thấy không gian bình thường, `deleteAt` trong Console đã gỡ | [ ] | [ ] |
 | 2R.8 | **Xóa tài khoản**: A xóa tài khoản (A chỉ còn là quản trị); thử cùng việc với B khi B còn làm chủ | A xóa được, B thấy A không còn trong thành viên; B còn là chủ thì app yêu cầu chuyển quyền hoặc hẹn xóa trước | [ ] | [ ] |
 
+## 2M. Đưa dữ liệu dùng thử trên máy vào tài khoản (MIGRATION-DESIGN M4)
+
+Test tự động tương ứng (Firestore Emulator, Rules thật): `app/test/data/firebase/local_migration_journey_emulator_test.dart`. Bản chạy tay trên `best-note-cfce7`, dùng một tài khoản thử mới (**A**) và một tài khoản thử khác (**B**).
+
+| # | Việc làm | Kết quả mong đợi | Đạt | Không đạt |
+|---|---|---|:-:|:-:|
+| 2M.1 | **Chuẩn bị**: cài app mới, chọn "Dùng trên máy này", tạo vài ghi chú (có thư mục, thẻ, một ghi chú **khóa**, một ghi chú đã xóa vào thùng rác), một sự kiện, một việc | Mọi thứ hiện bình thường, chưa có gì lên Console | [ ] | [ ] |
+| 2M.2 | **Đăng nhập A lần đầu** | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" nêu đúng số ghi chú (không tính thùng rác), việc, sự kiện | [ ] | [ ] |
+| 2M.3 | **Ngắt giữa chừng**: bấm "Đưa vào", ngay khi đang chạy bật chế độ máy bay hoặc đóng hẳn app; mở lại, có mạng, chọn tiếp tục | Chạy tiếp được, không có ghi chú/việc/sự kiện nào bị nhân đôi; Console đếm đúng từng loại | [ ] | [ ] |
+| 2M.4 | **Kiểm Console** | Có thư mục, thẻ, ghi chú, sự kiện, việc; **không** có ghi chú khóa, **không** có ghi chú trong thùng rác; ghi chú khóa vẫn mở được trên máy này | [ ] | [ ] |
+| 2M.5 | **Máy thứ hai** đăng nhập A | Thấy đủ dữ liệu vừa đưa (trừ ghi chú khóa) | [ ] | [ ] |
+| 2M.6 | **Hoàn tác** (Cài đặt → Dữ liệu trên máy này → Hoàn tác, trong 7 ngày): trước đó sửa nội dung một ghi chú đã đưa | Bản chưa sửa biến mất khỏi tài khoản và máy 2; bản đã sửa còn; dữ liệu trên máy (chế độ dùng thử) không đổi. Đã biết: ghi chú **có gắn thẻ** có thể bị giữ lại dù chưa sửa | [ ] | [ ] |
+| 2M.7 | **Tài khoản khác**: đăng xuất A, đăng nhập B trên cùng máy | Không hỏi đưa dữ liệu (dữ liệu trên máy có thể của người khác); B không thấy gì của A | [ ] | [ ] |
+
 ---
 
 ## 3. Xem dữ liệu trong Firebase Console và dấu hiệu lỗi thường gặp
@@ -140,5 +154,6 @@ Không ghi email, uid, mật khẩu, tên khách hàng thật. Có thể chụp 
 | 1 Đăng nhập và bật đồng bộ | 2 | | |
 | 2 Bảng ca kiểm | 12 | | |
 | 2R R3: không gian chung | 8 | | |
+| 2M Đưa dữ liệu dùng thử | 7 | | |
 
 Ngày kiểm: ____ · Người kiểm: ____ · Thiết bị: ____

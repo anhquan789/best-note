@@ -43,7 +43,6 @@ class _ReachPageState extends ConsumerState<ReachPage> {
       body: SettingsSubpage(
         title: context.l10n.settingsReachTitle,
         children: [
-          Text(context.l10n.settingsReachProposal, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           SmHead(context.l10n.settingsReachHandHead),
           Text(context.l10n.settingsReachHandLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
           const SizedBox(height: AppTokens.s3),
