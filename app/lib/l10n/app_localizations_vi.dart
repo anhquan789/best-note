@@ -8751,6 +8751,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get syncRejLoadFailBody => 'Nội dung của bạn vẫn an toàn trên máy.';
 
   @override
+  String get syncKeepPersonal => 'Lưu vào không gian cá nhân';
+
+  @override
+  String get syncRejKeptPersonalTitle => 'Đã lưu vào không gian cá nhân';
+
+  @override
+  String get syncRejKeptPersonalBody =>
+      'Nội dung của bạn thành ghi chú mới trong không gian cá nhân, kèm tệp đính kèm, và sẽ được gửi lên tài khoản khi có mạng. Ghi chú của nhóm giữ nguyên.';
+
+  @override
   String get syncKeepMine => 'Giữ bản của tôi';
 
   @override
@@ -12528,4 +12538,34 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsLostNoticeUnknown =>
       'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân';
+
+  @override
+  String get reminderWorkspaceGone =>
+      'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Xác minh bằng Google';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Xác minh bằng Apple';
+
+  @override
+  String get authDelAppleByHand =>
+      'Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.';
+
+  @override
+  String get authDelAppleOtherDevice =>
+      'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.';
+
+  @override
+  String get authErrWrongAccount =>
+      'Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.';
 }

@@ -173,6 +173,7 @@
 - Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
 - Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
+- Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
 - Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức. _(nguồn: docs/features/local-migration-settings)_
@@ -187,6 +188,7 @@
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_
 - Khóa ứng dụng thật ở bản release (LOGIC-FIRST L1). _(nguồn: docs/features/release-app-lock)_
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
+- Backlog: phần cuối. _(nguồn: docs/features/reminder-other-workspace)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
 - Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú. _(nguồn: docs/features/sync-calendar-tasks)_
 - Hai máy sửa cùng một bản ghi khi ngoại tuyến rồi đồng bộ lại thì hội tụ mà **không mất chữ của người dùng**; chỉ khi hai bên sửa CÙNG một khối nội dung mới chờ người dùng chọn. _(nguồn: docs/features/sync-conflicts)_
@@ -212,7 +214,9 @@
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-workspace-id-schema: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - attach-file-picker: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- auth-apple: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-firebase-email: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- auth-google: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - backlog-lint: nhánh `chore/backlog-lint` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-1: nhánh `chore/container-size-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
@@ -230,6 +234,7 @@
 - dead-code-allow-guard: nhánh `test/dead-code-allow-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-sweep: nhánh `chore/dead-code-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - dead-code-test-only-pair: nhánh `chore/dead-code-test-only-pair` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- delete-account-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - firebase-config: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - firebase-emulator-rules: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại

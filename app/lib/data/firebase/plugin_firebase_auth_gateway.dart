@@ -81,6 +81,19 @@ class PluginFirebaseAuthGateway implements FirebaseAuthGateway {
       });
 
   @override
+  List<String> get linkedProviderIds => [for (final i in _auth.currentUser?.providerData ?? const <UserInfo>[]) i.providerId];
+
+  @override
+  Future<void> reauthenticateWithCredential(ProviderCredential credential) => _guard(() async {
+        final u = _auth.currentUser;
+        if (u == null) throw const AuthGatewayException('no-current-user');
+        await u.reauthenticateWithCredential(_credential(credential));
+      });
+
+  @override
+  Future<void> revokeAppleToken(String authorizationCode) => _guard(() => _auth.revokeTokenWithAuthorizationCode(authorizationCode));
+
+  @override
   Future<void> deleteCurrentUser() => _guard(() async {
         final u = _auth.currentUser;
         if (u == null) throw const AuthGatewayException('no-current-user');

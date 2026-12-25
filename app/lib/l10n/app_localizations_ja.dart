@@ -8410,6 +8410,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get syncRejLoadFailBody => '内容はこの端末に安全に保存されています。';
 
   @override
+  String get syncKeepPersonal => '個人スペースに保存';
+
+  @override
+  String get syncRejKeptPersonalTitle => '個人スペースに保存しました';
+
+  @override
+  String get syncRejKeptPersonalBody =>
+      '内容は添付ファイルとともに個人スペースの新しいノートになり、オンラインになるとアカウントに送信されます。チームのノートはそのままです。';
+
+  @override
   String get syncKeepMine => '自分の版を残す';
 
   @override
@@ -12030,4 +12040,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsLostNoticeUnknown => '開いていたスペースから外れたため、個人用スペースに切り替えました';
+
+  @override
+  String get reminderWorkspaceGone => 'このリマインダーは参加していないスペースのため開けません';
+
+  @override
+  String get reminderWorkspaceUnreachable =>
+      'このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
+  String get authLoginErrRevoke =>
+      'Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。';
+
+  @override
+  String get authDelConfirmVerifyGoogle => 'Googleで確認';
+
+  @override
+  String get authDelConfirmVerifyApple => 'Appleで確認';
+
+  @override
+  String get authDelAppleByHand =>
+      'Appleでのログインも設定されています。この端末ではその権限を取り消せません。削除後、Appleデバイスの「設定」で自分の名前を開き、「Appleでサインイン」からこのアプリを削除してください。';
+
+  @override
+  String get authDelAppleOtherDevice =>
+      'このアカウントはAppleでのみログインしているため、iPhoneまたはiPadでの確認が必要です。そちらでアプリを開いて削除してください。';
+
+  @override
+  String get authErrWrongAccount => 'ログイン中のアカウントと異なります。正しいアカウントを選んでください。';
 }

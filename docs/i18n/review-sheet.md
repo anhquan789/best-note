@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3332; cần nhìn kỹ (có ghi chú) 47.
+Tổng: 3727 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3343; cần nhìn kỹ (có ghi chú) 47.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -406,7 +406,7 @@ Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 
-## Còn lại (3332)
+## Còn lại (3343)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2761,6 +2761,9 @@ Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `syncRejectedTitle` | sync | (nhóm: sync) | Thay đổi bị từ chối | Rejected changes | 拒否された変更 |  |  |
 | `syncRejLoadFail` | sync | (nhóm: sync) | Chưa mở được thay đổi này | Couldn't open this change | この変更を開けませんでした |  |  |
 | `syncRejLoadFailBody` | sync | (nhóm: sync) | Nội dung của bạn vẫn an toàn trên máy. | Your content is still safe on this device. | 内容はこの端末に安全に保存されています。 |  |  |
+| `syncKeepPersonal` | sync | (nhóm: sync) | Lưu vào không gian cá nhân | Save to my personal space | 個人スペースに保存 |  |  |
+| `syncRejKeptPersonalTitle` | sync | (nhóm: sync) | Đã lưu vào không gian cá nhân | Saved to your personal space | 個人スペースに保存しました |  |  |
+| `syncRejKeptPersonalBody` | sync | (nhóm: sync) | Nội dung của bạn thành ghi chú mới trong không gian cá nhân, kèm tệp đính kèm, và sẽ được gửi lên tài khoản khi có mạng. Ghi chú của nhóm giữ nguyên. | Your content is now a new note in your personal space, with its attachments, and will be sent to your account when online. The team note is unchanged. | 内容は添付ファイルとともに個人スペースの新しいノートになり、オンラインになるとアカウントに送信されます。チームのノートはそのままです。 |  |  |
 | `syncKeepMine` | sync | (nhóm: sync) | Giữ bản của tôi | Keep my version | 自分の版を残す |  |  |
 | `syncCopy` | sync | (nhóm: sync) | Sao chép | Copy | コピー |  |  |
 | `syncCopied` | sync | (nhóm: sync) | Đã sao chép nội dung | Content copied | 内容をコピーしました |  |  |
@@ -3742,3 +3745,11 @@ Tổng: 3716 chuỗi; pháp lý 53; có tham số/số nhiều 331; còn lại 3
 | `authLoginErrNotConfigured` | auth | (nhóm: auth) | Cách đăng nhập này chưa được cấu hình. Hãy dùng email hoặc thử lại sau. | This sign-in method isn’t set up yet. Use email or try again later. | このログイン方法はまだ設定されていません。メールを使うか、後でもう一度お試しください。 |  |  |
 | `authLoginErrAccountExists` | auth | (nhóm: auth) | Email này đã có tài khoản đăng ký bằng cách khác. Hãy đăng nhập bằng cách đó trước, tài khoản sẽ được liên kết tự động. | This email already has an account created another way. Sign in that way first and we’ll link the accounts automatically. | このメールアドレスは別の方法で登録済みです。先にその方法でログインすると、アカウントが自動的に連携されます。 |  |  |
 | `wsLostNoticeUnknown` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân | You are no longer in the workspace you had open, so we switched you to your personal space | 開いていたスペースから外れたため、個人用スペースに切り替えました |  |  |
+| `reminderWorkspaceGone` | reminder | (nhóm: reminder) | Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được | This reminder belongs to a workspace you are no longer in, so it can’t be opened | このリマインダーは参加していないスペースのため開けません |  |  |
+| `reminderWorkspaceUnreachable` | reminder | (nhóm: reminder) | Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại. | Couldn’t open this reminder’s workspace. Check your connection and try again. | このリマインダーのスペースを開けませんでした。接続を確認して、もう一度お試しください。 |  |  |
+| `authLoginErrRevoke` | auth | (nhóm: auth) | Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại. | Couldn’t revoke the Apple sign-in access, so nothing was deleted. Please try again. | Appleのログイン権限を取り消せなかったため、何も削除していません。もう一度お試しください。 |  |  |
+| `authDelConfirmVerifyGoogle` | auth | (nhóm: auth) | Xác minh bằng Google | Verify with Google | Googleで確認 |  |  |
+| `authDelConfirmVerifyApple` | auth | (nhóm: auth) | Xác minh bằng Apple | Verify with Apple | Appleで確認 |  |  |
+| `authDelAppleByHand` | auth | (nhóm: auth) | Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này. | You also sign in with Apple. This device can’t remove that access: after deleting, open Settings on an Apple device, tap your name, choose Sign in with Apple and remove this app. | Appleでのログインも設定されています。この端末ではその権限を取り消せません。削除後、Appleデバイスの「設定」で自分の名前を開き、「Appleでサインイン」からこのアプリを削除してください。 |  |  |
+| `authDelAppleOtherDevice` | auth | (nhóm: auth) | Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản. | This account only signs in with Apple, so it has to be verified on an iPhone or iPad. Open the app there to delete your account. | このアカウントはAppleでのみログインしているため、iPhoneまたはiPadでの確認が必要です。そちらでアプリを開いて削除してください。 |  |  |
+| `authErrWrongAccount` | auth | (nhóm: auth) | Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản. | That isn’t the account you’re signed in with. Please choose the right one. | ログイン中のアカウントと異なります。正しいアカウントを選んでください。 |  |  |

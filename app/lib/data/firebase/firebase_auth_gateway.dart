@@ -39,6 +39,15 @@ abstract class FirebaseAuthGateway {
   /// Đăng nhập lại người dùng hiện tại bằng mật khẩu (không đổi phiên). Chưa đăng nhập → mã `no-current-user`.
   Future<void> reauthenticate(String password);
 
+  /// Nhà cung cấp đã liên kết với người dùng hiện tại (`password`, `google.com`, `apple.com`); rỗng khi chưa đăng nhập.
+  List<String> get linkedProviderIds;
+
+  /// Đăng nhập lại người dùng hiện tại bằng credential của nhà cung cấp (không đổi phiên). Credential của tài khoản khác → `user-mismatch`.
+  Future<void> reauthenticateWithCredential(ProviderCredential credential);
+
+  /// Thu hồi token Apple bằng `authorizationCode` vừa xin (bắt buộc của Apple khi xóa tài khoản). Mã không được lưu hay ghi log.
+  Future<void> revokeAppleToken(String authorizationCode);
+
   /// Xóa vĩnh viễn tài khoản của người dùng hiện tại. Cần đăng nhập lại gần đây (`requires-recent-login`). Chưa đăng nhập → `no-current-user`.
   Future<void> deleteCurrentUser();
 
@@ -49,6 +58,7 @@ abstract class FirebaseAuthGateway {
 /// Mã lỗi Firebase → mã của app. Sai mật khẩu và không có tài khoản đều thành [AuthErrorCode.wrongCredentials] để không lộ email nào đã đăng ký.
 AuthErrorCode authCodeOfFirebase(String code) => switch (code) {
       'invalid-email' => AuthErrorCode.invalidEmail,
+      'user-mismatch' => AuthErrorCode.wrongAccount,
       'wrong-password' || 'invalid-credential' || 'invalid-login-credentials' || 'user-not-found' => AuthErrorCode.wrongCredentials,
       'email-already-in-use' => AuthErrorCode.emailInUse,
       'weak-password' => AuthErrorCode.weakPassword,
