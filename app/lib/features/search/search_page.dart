@@ -214,6 +214,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             _PrivacyNote(workspace: ref.watch(currentWorkspaceProvider)?.name ?? context.l10n.settingsPrefsExportWorkspaceFallback),
           ] else if (stillLoading)
             const NotesSkeleton()
+          else if (hits.isEmpty && q.trim().isNotEmpty && bodies.hasError && !bodies.hasValue) // chưa dò được nội dung: không được nói "không có kết quả"
+            StateBlock(
+              art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
+              title: context.l10n.searchErrorTitle,
+              text: context.l10n.searchErrorText,
+              actions: [PillButton(label: context.l10n.searchRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(noteBodiesProvider))],
+            )
           else if (hits.isEmpty)
             StateBlock(
               art: const ToneArt(icon: 'search', tone: NoteTone.neutral),
