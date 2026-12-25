@@ -49,7 +49,7 @@ class FoldersPage extends ConsumerWidget {
     final list = folders.asData?.value ?? const <Folder>[];
     // Đếm từ ghi chú thật (không gồm thùng rác); chưa tải xong hoặc lỗi thì không biết nên không ghi số (#624).
     final notesState = ref.watch(notesProvider);
-    final notes = notesState.hasError || notesState.isLoading && !notesState.hasValue ? null : notesState.asData?.value.notes;
+    final notes = notesState.hasError ? null : notesState.value?.notes; // đang đọc lại thì giữ số cũ
     final notifier = ref.read(foldersProvider.notifier);
 
     final paletteSize = t.eventColors;

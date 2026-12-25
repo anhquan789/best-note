@@ -3,6 +3,7 @@ import 'dart:ui' show Locale;
 
 import '../../l10n/app_localizations.dart';
 import '../errors/err_code.dart';
+import 'silent_reload.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -36,8 +37,24 @@ String? validateEventTitle(String raw) {
 /// Sự kiện đã tải về máy quanh "hôm nay" (đồng hồ thay được trong test) và là NGUỒN DUY NHẤT cho các màn lịch.
 /// Cùng quy ước với TagsNotifier: cập nhật lạc quan, hoàn lại khi repository lỗi, kiểm tên và quyền (editor+) trong notifier.
 class CalendarNotifier extends AsyncNotifier<CalendarData> {
+  late SilentReload<CalendarData> _reload;
+
   @override
-  Future<CalendarData> build() => ref.watch(calendarRepositoryProvider).load(ref.watch(clockProvider)());
+  Future<CalendarData> build() {
+    // Dữ liệu kéo về từ máy khác (hoặc ghi từ màn khác) tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
+    _reload = SilentReload(
+      load: () async {
+        await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
+        return ref.read(calendarRepositoryProvider).load(ref.read(clockProvider)());
+      },
+      apply: (d) {
+        if (state.hasValue) state = AsyncData(d);
+      },
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    return ref.watch(calendarRepositoryProvider).load(ref.watch(clockProvider)());
+  }
 
   List<CalendarEvent> get _events => state.asData?.value.events ?? const [];
 
@@ -53,6 +70,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     if (data == null) throw CalendarException(ErrCode.calendarNotLoaded.msg);
     final draft = CalendarEvent.timed(id: id ?? newUuid(), title: title.trim(), startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: normalizeReminders(reminders), rrule: rrule);
     state = AsyncData(data.copyWith(events: [for (final e in _events) if (e.id != draft.id) e, draft]));
+    _reload.begin();
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
       // Ghép vào danh sách hiện tại (có thể đã đổi trong lúc chờ): thay bản nháp bằng bản đã lưu (cùng id).
@@ -64,6 +82,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } catch (_) {
       _swap(draft, null);
       throw CalendarException(ErrCode.eventSaveFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
@@ -81,6 +101,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     if (data == null || before == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     final clean = next.copyWith(title: next.title.trim());
     state = AsyncData(data.copyWith(events: [for (final e in data.events) e.id == next.id ? clean : e]));
+    _reload.begin();
     try {
       final saved = await ref.read(calendarRepositoryProvider).updateEvent(clean);
       _swap(clean, saved);
@@ -91,6 +112,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } catch (_) {
       _swap(clean, before);
       throw CalendarException(ErrCode.eventSaveFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
@@ -103,6 +126,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     final removed = data?.eventById(id);
     if (data == null || removed == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
     state = AsyncData(data.copyWith(events: [for (final e in data.events) if (e.id != id) e]));
+    _reload.begin();
     try {
       final linksBefore = await _links();
       await ref.read(calendarRepositoryProvider).deleteEvent(id, revision: revision ?? removed.revision);
@@ -115,6 +139,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } catch (_) {
       _readdIfAbsent(removed);
       throw CalendarException(ErrCode.eventDeleteFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
@@ -122,6 +148,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   Future<void> restore(CalendarEvent event) async {
     _requireEdit(ErrCode.noPermRestoreEvent);
     _readd(event);
+    _reload.begin();
     try {
       // Dùng bản đã lưu (revision mới) để lần sửa kế tiếp không bị coi là xung đột với chính mình.
       final links = _unlinked.remove(event.id) ?? const <EventNoteLink>[];
@@ -136,6 +163,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } catch (_) {
       _swap(event, null);
       throw CalendarException(ErrCode.eventRestoreFailed.msg);
+    } finally {
+      _reload.end();
     }
   }
 
@@ -222,6 +251,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
         if (data.eventById(u.id) == null) u,
     ];
     state = AsyncData(data.copyWith(events: optimistic));
+    _reload.begin();
     try {
       final saved = await ref.read(calendarRepositoryProvider).applyScoped(change);
       if (change.linkOps.isNotEmpty || change.deletes.isNotEmpty) ref.invalidate(eventNotesProvider); // liên kết đã đổi ở lớp dữ liệu
@@ -235,6 +265,8 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } catch (_) {
       _rollbackScoped(before, change, null);
       throw CalendarException(failure);
+    } finally {
+      _reload.end();
     }
   }
 
