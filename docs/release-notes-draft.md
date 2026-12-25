@@ -184,6 +184,7 @@
 - Phần tính lời nhắc, đồng bộ và xin quyền đã có, nhưng ở release không có bộ lập lịch thật nên lời nhắc "chưa khả dụng": không có thông báo nào hiện. _(nguồn: docs/features/local-reminders)_
 - Dọn màn đăng nhập cũ. _(nguồn: docs/features/login-cleanup)_
 - Đăng nhập trung thực khi chưa có đăng nhập đám mây. _(nguồn: docs/features/login-local-mode-honest)_
+- Hộp thoại gỡ thành viên, đổi vai và chuyển quyền đọc được trọn câu khi người kia chưa đặt tên hiển thị. _(nguồn: docs/features/member-dialog-empty-name)_
 - Ở cỡ chữ 200%, tờ ngày bên dưới (cao tối đa 34% màn) ép lưới tháng còn ~17dp mỗi hàng ở hàng cuối, nên ô ngày nhỏ hơn 44dp và bị cắt (ảnh "trước"). _(nguồn: docs/features/month-grid-200-scale)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_

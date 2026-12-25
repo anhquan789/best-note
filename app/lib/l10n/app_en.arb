@@ -3844,5 +3844,6 @@
   "reauthText": "This action needs a recent sign-in. Once verified, the app carries on; you stay signed in.",
   "reauthAppleOtherDevice": "This account signs in with Apple only, so it has to be verified on an iPhone or iPad. Do this on that device.",
   "authProfileEmailApple": "Taken from your Apple account (may be a private relay address); not editable here.",
-  "authProfileEmailPassword": "The email you sign in with; not editable here."
+  "authProfileEmailPassword": "The email you sign in with; not editable here.",
+  "memberUnnamed": "this member"
 }

@@ -448,11 +448,20 @@ class LocalDataMigrator {
       final doc = rec.doc.copyWith(revision: 1, folderId: folderIds.contains(rec.doc.folderId) ? rec.doc.folderId : '');
       final tags = [for (final t in rec.tagIds) if (tagIds.contains(t)) t];
       await target.notes.insert(NoteRecord(doc: doc, updatedAt: rec.updatedAt, pinned: rec.pinned, colorIndex: rec.colorIndex, icon: rec.icon, authorId: _who(rec.authorId), tagIds: tags));
-      await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.create, payload: documentPayload(doc), baseRevision: 0);
-      if (tags.isNotEmpty) await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: 1);
-      if (rec.colorIndex != 0 || rec.icon.isNotEmpty) {
-        await outbox.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': rec.colorIndex, 'icon': rec.icon}, baseRevision: 1);
-      }
+      // Thẻ, màu, biểu tượng đi CÙNG thao tác tạo: xếp thành cập nhật riêng thì được gộp vào lệnh tạo làm máy chủ tính thêm lần sửa (revision 2, 3),
+      // và hoàn tác sẽ coi ghi chú chưa đụng tới là "đã sửa" (Q229).
+      await outbox.record(
+        entity: 'note',
+        entityId: id,
+        kind: OutboxKind.create,
+        payload: {
+          ...documentPayload(doc),
+          if (tags.isNotEmpty) 'tagIds': tags,
+          if (rec.colorIndex != 0) 'colorIndex': rec.colorIndex,
+          if (rec.icon.isNotEmpty) 'icon': rec.icon,
+        },
+        baseRevision: 0,
+      );
       present.add(id);
       _made('note', id);
       r.notes++;

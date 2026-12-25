@@ -101,7 +101,7 @@ Test tự động tương ứng (Firestore Emulator, Rules thật): `app/test/da
 | 2M.3 | **Ngắt giữa chừng**: bấm "Đưa vào", ngay khi đang chạy bật chế độ máy bay hoặc đóng hẳn app; mở lại, có mạng, chọn tiếp tục | Chạy tiếp được, không có ghi chú/việc/sự kiện nào bị nhân đôi; Console đếm đúng từng loại | [ ] | [ ] |
 | 2M.4 | **Kiểm Console** | Có thư mục, thẻ, ghi chú, sự kiện, việc; **không** có ghi chú khóa, **không** có ghi chú trong thùng rác; ghi chú khóa vẫn mở được trên máy này | [ ] | [ ] |
 | 2M.5 | **Máy thứ hai** đăng nhập A | Thấy đủ dữ liệu vừa đưa (trừ ghi chú khóa) | [ ] | [ ] |
-| 2M.6 | **Hoàn tác** (Cài đặt → Dữ liệu trên máy này → Hoàn tác, trong 7 ngày): trước đó sửa nội dung một ghi chú đã đưa | Bản chưa sửa biến mất khỏi tài khoản và máy 2; bản đã sửa còn; dữ liệu trên máy (chế độ dùng thử) không đổi. Đã biết: ghi chú **có gắn thẻ** có thể bị giữ lại dù chưa sửa | [ ] | [ ] |
+| 2M.6 | **Hoàn tác** (Cài đặt → Dữ liệu trên máy này → Hoàn tác, trong 7 ngày): trước đó sửa nội dung một ghi chú đã đưa | Bản chưa sửa biến mất khỏi tài khoản và máy 2; bản đã sửa còn; dữ liệu trên máy (chế độ dùng thử) không đổi. | [ ] | [ ] |
 | 2M.7 | **Tài khoản khác**: đăng xuất A, đăng nhập B trên cùng máy | Không hỏi đưa dữ liệu (dữ liệu trên máy có thể của người khác); B không thấy gì của A | [ ] | [ ] |
 
 ---

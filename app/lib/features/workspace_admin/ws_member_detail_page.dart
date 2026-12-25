@@ -19,6 +19,7 @@ import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/role_sheet.dart';
 import '../../core/widgets/subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
+import '../../l10n/member_name_l10n.dart';
 
 /// SCR-WS-MEMBER-DETAIL — chi tiết một thành viên: đổi vai trò (có hoàn tác), xem họ làm được gì, xóa khỏi không gian.
 /// Đổi vai trò và xóa cần mạng; quyền kiểm bằng [canChangeRole] / [checkRemoveMember] (không có quyền thì nút tắt kèm lý do), Security Rules mới là chốt chặn thật.
@@ -37,7 +38,7 @@ class WsMemberDetailPage extends ConsumerWidget {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!context.mounted) return;
-      _toast(context, '${context.l10n.wsAdminRoleOf(m.name)}: ${context.l10n.roleName(picked)}', action: SnackBarAction(label: context.l10n.wsAdminUndo, onPressed: () => _undo(context, ref, m.id, old, picked)));
+      _toast(context, '${context.l10n.withMember(m.name, context.l10n.wsAdminRoleOf)}: ${context.l10n.roleName(picked)}', action: SnackBarAction(label: context.l10n.wsAdminUndo, onPressed: () => _undo(context, ref, m.id, old, picked)));
     } on MemberException catch (e) {
       if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
     }
@@ -60,9 +61,9 @@ class WsMemberDetailPage extends ConsumerWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Semantics(header: true, child: Text(context.l10n.wsAdminRemoveTitle(m.name), key: const Key('remove-title'), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
+            Semantics(header: true, child: Text(context.l10n.withMember(m.name, context.l10n.wsAdminRemoveTitle), key: const Key('remove-title'), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.wsAdminRemoveText(m.name), style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
+            Text(context.l10n.withMember(m.name, context.l10n.wsAdminRemoveText), style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
             const SizedBox(height: AppTokens.s4),
             Row(children: [
               Expanded(child: PillButton(label: context.l10n.wsAdminCancel, kind: BtnKind.tonal, onTap: () => Navigator.of(ctx).pop(false))),
@@ -77,7 +78,7 @@ class WsMemberDetailPage extends ConsumerWidget {
     try {
       await ref.read(membersProvider.notifier).remove(m.id);
       if (!context.mounted) return;
-      _toast(context, context.l10n.wsAdminRemoved(m.name));
+      _toast(context, context.l10n.withMember(m.name, context.l10n.wsAdminRemoved));
       context.canPop() ? context.pop() : context.go('/settings/members');
     } on MemberException catch (e) {
       if (context.mounted) _toast(context, context.l10n.errMsg(e.message));

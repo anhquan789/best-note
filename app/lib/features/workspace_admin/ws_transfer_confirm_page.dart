@@ -15,6 +15,7 @@ import '../../data/workspace/danger_policy.dart';
 import 'ws_danger_widgets.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/admin_l10n.dart';
+import '../../l10n/member_name_l10n.dart';
 
 /// SCR-WS-TRANSFER-CONFIRM (Gói WP-13) — xác nhận chuyển quyền bằng cách GIỮ nút (thả sớm thì hủy). Không thể tự lấy lại.
 class WsTransferConfirmPage extends ConsumerStatefulWidget {
@@ -40,7 +41,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
       context.go('/settings/workspace');
-      messenger.showSnackBar(SnackBar(content: Text(context.l10n.wsDangerTransferred(name))));
+      messenger.showSnackBar(SnackBar(content: Text(context.l10n.withMember(name, context.l10n.wsDangerTransferred))));
     } on WorkspaceAdminException catch (e) {
       if (mounted) setState(() => _error = e.error);
     } finally {
@@ -77,7 +78,7 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
             Semantics(header: true, child: Text(context.l10n.wsDangerChangesHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s2),
             DangerCard(children: [
-              DangerPoint(context.l10n.wsDangerBecomesOwner(target?.name ?? ''), icon: 'crown'),
+              DangerPoint(context.l10n.withMember(target?.name ?? '', context.l10n.wsDangerBecomesOwner), icon: 'crown'),
               DangerPoint(context.l10n.wsDangerYouBecomeAdmin, icon: 'shield'),
               DangerPoint(context.l10n.wsDangerIrreversible, icon: 'alert'),
             ]),

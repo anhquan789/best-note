@@ -6267,5 +6267,6 @@
   "reauthText": "Thao tác này cần bạn vừa đăng nhập. Xác minh xong, app làm tiếp ngay; bạn không bị đăng xuất.",
   "reauthAppleOtherDevice": "Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy làm thao tác này trên thiết bị đó.",
   "authProfileEmailApple": "Lấy từ tài khoản Apple (có thể là email ẩn do Apple tạo), không sửa ở đây.",
-  "authProfileEmailPassword": "Email bạn dùng để đăng nhập, không sửa ở đây."
+  "authProfileEmailPassword": "Email bạn dùng để đăng nhập, không sửa ở đây.",
+  "memberUnnamed": "thành viên này"
 }

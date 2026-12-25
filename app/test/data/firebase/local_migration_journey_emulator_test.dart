@@ -137,13 +137,11 @@ void main() {
     final undo = await migrator(phone).undo();
     expect(undo.keptEdited, greaterThanOrEqualTo(1));
     await sync(phone, u);
-    // Còn lại: n2 (người dùng đã sửa) và n1. n1 có gắn thẻ nên khi lên máy chủ bị tính thêm một lần sửa (revision 2, cả hai máy cùng thấy), hoàn tác coi là
-    // "đã sửa" và giữ lại. Thiên về an toàn (không xóa nhầm dữ liệu) nhưng chưa đúng ý "chỉ giữ bản đã sửa": ghi nhận trong PR để Tech Lead quyết có sửa không.
-    expect(await ids('notes'), ['n1', 'n2'], reason: 'chỉ còn bản đã sửa (và n1 có thẻ, xem chú thích)');
+    expect(await ids('notes'), ['n2'], reason: 'chỉ còn ghi chú người dùng đã sửa; n1 có thẻ nhưng chưa đụng tới nên cũng được gỡ (Q229)');
     expect(await ids('events'), isEmpty);
     expect(await ids('tasks'), isEmpty);
     await sync(tablet, u);
-    expect(await titles(tablet), ['Ghi chú 1', 'Ghi chú 2 (đã sửa)']);
+    expect(await titles(tablet), ['Ghi chú 2 (đã sửa)']);
     expect(await titles(local), [for (var i = 1; i <= 6; i++) 'Ghi chú $i', 'Bí mật']..sort(), reason: 'DB local không bị đụng');
 
     // 6. Tài khoản khác đăng nhập trên máy này sau khi đã xử lý cho tài khoản đầu: không hỏi (dữ liệu local có thể của người khác).

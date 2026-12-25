@@ -13125,4 +13125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authProfileEmailPassword =>
       'The email you sign in with; not editable here.';
+
+  @override
+  String get memberUnnamed => 'this member';
 }
