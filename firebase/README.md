@@ -67,3 +67,12 @@ Chạy ở cùng thư mục như lệnh của mục Rules R3 ở trên:
 firebase deploy --only firestore:rules --project best-note-cfce7
 firebase deploy --only functions --project best-note-cfce7   # cần Blaze, xem BLAZE-SETUP.md
 ```
+
+## Bình luận, phiên bản và dọn nhánh con (Q201): cần chủ dự án deploy lại Rules và Functions
+
+Rules: chỉ tác giả sửa/xóa mềm lời bình luận của mình (trước đây mọi người không phải viewer sửa được lời người khác); người được sửa tạo và đặt tên phiên bản; ghi chú đã xóa hẳn không nhận thêm bình luận/phiên bản. Function `purgeNoteChildren` dọn các nhánh con khi xóa hẳn ghi chú (trigger Firestore: lần deploy đầu Firebase sẽ xin bật Eventarc).
+
+```bash
+firebase deploy --only firestore:rules --project best-note-cfce7
+firebase deploy --only functions:purgeNoteChildren --project best-note-cfce7   # cần Blaze, xem BLAZE-SETUP.md
+```
