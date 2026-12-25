@@ -73,7 +73,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get aboutTerms => 'Điều khoản sử dụng';
 
   @override
-  String get aboutCopyright => '© 2026 Team Calendar Notes';
+  String aboutCopyright(String app) {
+    return '© 2026 $app';
+  }
 
   @override
   String get helpTitle => 'Trợ giúp';
@@ -3252,7 +3254,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Lựa chọn này áp dụng cho thiết bị, không cần đăng nhập. Ngoại tuyến vẫn đổi được và có hiệu lực ngay.';
 
   @override
-  String get settingsAboutName => 'Team Calendar Notes';
+  String settingsAboutName(String app) {
+    return '$app';
+  }
 
   @override
   String get settingsAboutVersion => 'Phiên bản';
@@ -8027,8 +8031,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authDelDoneTitle => 'Tài khoản đã được xóa';
 
   @override
-  String get authDelDoneLead =>
-      'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng Team Calendar Notes.';
+  String authDelDoneLead(String app) {
+    return 'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng $app.';
+  }
 
   @override
   String get authDelDoneNote =>
@@ -8470,7 +8475,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.';
 
   @override
-  String get authWelcomeTitle => 'Chào mừng đến Team Calendar Notes';
+  String authWelcomeTitle(String app) {
+    return 'Chào mừng đến $app';
+  }
 
   @override
   String get authWelcomeLead =>

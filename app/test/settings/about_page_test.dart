@@ -57,7 +57,7 @@ void main() {
 
   testWidgets('hiện tên app và phiên bản (bản dựng) lấy từ appInfo', (tester) async {
     await open(tester);
-    expect(find.text('Team Calendar Notes'), findsOneWidget);
+    expect(find.text('Best Note Dev'), findsOneWidget);
     expect(find.textContaining('2.3.4 (77)'), findsWidgets);
   });
 
@@ -67,7 +67,7 @@ void main() {
     await tester.tap(find.byKey(const Key('about-copy-info')));
     await tester.pump();
     expect(copied, hasLength(1));
-    for (final part in ['Team Calendar Notes', '2.3.4', '77', 'iOS']) {
+    for (final part in ['Best Note Dev', '2.3.4', '77', 'iOS']) {
       expect(copied.single, contains(part), reason: part);
     }
     expect(find.byType(SnackBar), findsOneWidget);

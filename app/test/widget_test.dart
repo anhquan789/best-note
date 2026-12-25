@@ -18,7 +18,7 @@ void main() {
 
     await tester.pumpWidget(const ProviderScope(child: BestNoteApp()));
     await tester.pumpAndSettle();
-    expect(find.text('Chào mừng đến Team Calendar Notes'), findsOneWidget);
+    expect(find.text('Chào mừng đến Best Note Dev'), findsOneWidget);
 
     await tester.tap(find.text('Bắt đầu'));
     await tester.pumpAndSettle();

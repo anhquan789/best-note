@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/env/app_env.dart';
 import '../../../core/router/guards.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../widgets/auth_widgets.dart';
 
 /// SCR-AUTH-DELETE-DONE — đã xóa, về màn hình đăng nhập.
-class DeleteDonePage extends StatelessWidget {
+class DeleteDonePage extends ConsumerWidget {
   const DeleteDonePage({super.key, this.cloud = false});
 
   /// true: vừa xóa thật tài khoản đám mây (Firebase); false: luồng cũ ở phiên cục bộ.
@@ -25,7 +26,7 @@ class DeleteDonePage extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     return Scaffold(
       backgroundColor: t.bg,
@@ -47,7 +48,7 @@ class DeleteDonePage extends StatelessWidget {
             const SizedBox(height: AppTokens.d22),
             Text(context.l10n.authDelDoneTitle, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tHeadline, w: FontWeight.w800, h: 1.15, ls: -0.6)),
             const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.authDelDoneLead, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
+            Text(context.l10n.authDelDoneLead(ref.watch(appEnvProvider).appName), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
             const SizedBox(height: AppTokens.d22),
             for (final s in _lines(context, cloud)) ...[
               Container(
