@@ -49,7 +49,7 @@ void main() {
     ops = 0;
     db = memoryDb();
     files = _Files();
-    rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${ops++}');
+    rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${ops++}', localOnly: const {});
     trash = DriftTrashRepository(db, now: () => t0, actorId: () => 'u1', outbox: rec, removeFiles: files.call);
     await db.notes.insert(note('n1'));
     await db.notes.insert(note('n2'));

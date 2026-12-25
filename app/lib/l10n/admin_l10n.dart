@@ -18,6 +18,9 @@ extension AdminL10n on AppLocalizations {
         WorkspaceAdminError.nameMismatch => wsAdminErrNameMismatch,
         WorkspaceAdminError.invalidTarget => wsAdminErrInvalidTarget,
         WorkspaceAdminError.undoExpired => wsAdminErrUndoExpired,
+        WorkspaceAdminError.pendingDeletion => wsAdminErrPendingDeletion,
+        WorkspaceAdminError.recentLoginRequired => wsAdminErrRecentLogin,
+        WorkspaceAdminError.limitReached => wsAdminErrLimit,
       };
 
   /// "5 chưa đọc"; từ 100 trở lên hiện "99+ chưa đọc".

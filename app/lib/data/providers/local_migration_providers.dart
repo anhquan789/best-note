@@ -11,6 +11,7 @@ import '../migration/local_migration_store.dart';
 import 'auth_providers.dart' show authRepositoryProvider;
 import 'database_providers.dart';
 import 'note_lock_providers.dart';
+import 'sync_providers.dart' show syncEligibleProvider;
 
 /// Cách mở DB `local` để đọc dữ liệu cũ; null khi không có tệp. Test ghi đè bằng DB trong bộ nhớ.
 final localSourceOpenerProvider = Provider<Future<QueryExecutor?> Function()>((ref) => openExistingLocalDatabase);
@@ -28,12 +29,18 @@ final localMigratorProvider = FutureProvider<LocalDataMigrator?>((ref) async {
   if (exec == null) return null;
   final source = AppDatabase(exec);
   ref.onDispose(source.close);
-  return LocalDataMigrator(
-    source: source,
-    target: ref.read(appDatabaseProvider),
-    uid: uid,
-    outbox: ref.read(outboxRecorderProvider),
-    isLocked: (id) => ref.read(noteLockSettingsProvider).containsKey(id),
-    store: PrefsLocalMigrationStore(prefs),
-  );
+  return ref.read(localMigratorBuilderProvider)(source: source, uid: uid, store: PrefsLocalMigrationStore(prefs));
+});
+
+/// Dựng bộ chuyển dữ liệu: luôn đích là DB GỐC và outbox GỐC (không gian cá nhân), dù đang mở không gian chung (Q189); thay được trong test.
+final localMigratorBuilderProvider = Provider<LocalDataMigrator Function({required AppDatabase source, required String uid, required LocalMigrationStore store})>((ref) {
+  return ({required source, required uid, required store}) => LocalDataMigrator(
+        source: source,
+        target: ref.read(baseDatabaseProvider),
+        uid: uid,
+        outbox: ref.read(baseOutboxRecorderProvider),
+        isLocked: (id) => ref.read(noteLockSettingsProvider).containsKey(id),
+        store: store,
+        pauseWhen: () => outboxBacklogFull(ref.read(baseDatabaseProvider), syncing: ref.read(syncEligibleProvider)),
+      );
 });

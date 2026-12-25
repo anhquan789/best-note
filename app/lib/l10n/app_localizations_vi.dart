@@ -2826,6 +2826,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.';
 
   @override
+  String get linkShareRoleNoAdminCode =>
+      'Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời.';
+
+  @override
+  String get linkShareMessageNoNameCode =>
+      'Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết.';
+
+  @override
   String get linkShareTtlLabel => 'Hạn dùng';
 
   @override
@@ -2876,6 +2884,12 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get linkShareShownOnce =>
       'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.';
+
+  @override
+  String get inviteCodeTitle => 'Gửi mã mời';
+
+  @override
+  String get inviteCodeManage => 'Quản lý và thu hồi mã';
 
   @override
   String get linkShareForbidden => 'Bạn không có quyền thực hiện thao tác này';
@@ -5811,6 +5825,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wsAdminErrUndoExpired => 'Đã quá hạn hoàn tác';
 
   @override
+  String get wsAdminErrPendingDeletion =>
+      'Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước';
+
+  @override
+  String get wsAdminErrRecentLogin =>
+      'Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại';
+
+  @override
+  String get wsAdminErrLimit => 'Đã đạt giới hạn của gói miễn phí';
+
+  @override
+  String get errWorkspacePendingDeletion =>
+      'Không gian đang chờ xóa nên chưa đổi thành viên được.';
+
+  @override
+  String get wsAdminCreateTitle => 'Tạo không gian chung';
+
+  @override
+  String get wsAdminCreateName => 'Tên không gian';
+
+  @override
+  String get membersPageNoName => 'Chưa đặt tên';
+
+  @override
   String membersPageCount(int n) {
     return 'Thành viên · $n';
   }
@@ -8357,6 +8395,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authProfileSaved => 'Đã lưu hồ sơ';
 
   @override
+  String get authProfileNotShared =>
+      'Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng';
+
+  @override
   String get authProfileNameEmpty => 'Vui lòng nhập tên hiển thị';
 
   @override
@@ -8706,6 +8748,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get syncRejectedRowSub => 'Thường do hết quyền sửa';
+
+  @override
+  String authDelSharedBlocked(String names) {
+    return 'Bạn còn làm chủ: $names. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản.';
+  }
+
+  @override
+  String authDelSharedPending(String names) {
+    return 'Đang chờ xóa: $names. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa.';
+  }
+
+  @override
+  String get syncRejectedSharedSub =>
+      'Có thay đổi ở không gian chung, vẫn giữ trên máy này';
 
   @override
   String get syncOnDeviceSection => 'Dữ liệu trên máy';
@@ -9463,6 +9519,61 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsfInviteNotFoundText =>
       'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.';
+
+  @override
+  String get errInviteInvalid =>
+      'Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.';
+
+  @override
+  String get errInviteJoinBlocked =>
+      'Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau.';
+
+  @override
+  String get linkShareLimit =>
+      'Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau';
+
+  @override
+  String get inviteCodeHeadline => 'Mời đồng đội bằng một mã mời';
+
+  @override
+  String get inviteCodeShownOnce =>
+      'Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay.';
+
+  @override
+  String get inviteCodeCreate => 'Tạo mã mời';
+
+  @override
+  String get inviteCodeCopy => 'Sao chép mã';
+
+  @override
+  String get inviteCodeCopied => 'Đã sao chép mã mời';
+
+  @override
+  String get inviteCodeSend => 'Gửi mã';
+
+  @override
+  String get wsfPasteTitle => 'Nhập mã mời';
+
+  @override
+  String get wsfPasteHint => 'Dán mã mời vào đây';
+
+  @override
+  String get wsfPasteOpen => 'Xem lời mời';
+
+  @override
+  String get wsfLoginToSee => 'Đăng nhập để xem lời mời';
+
+  @override
+  String get wsfLoginToSeeText =>
+      'Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này.';
+
+  @override
+  String get wsfLogin => 'Đăng nhập';
+
+  @override
+  String wsfJoinedPlain(String role) {
+    return 'Bạn vào với vai trò $role.';
+  }
 
   @override
   String get wsfInviteExpired => 'Liên kết đã hết hạn';
@@ -12246,4 +12357,93 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get localMigClose => 'Đóng';
+
+  @override
+  String get localDataTitle => 'Dữ liệu trên máy này';
+
+  @override
+  String get localDataLead =>
+      'Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy.';
+
+  @override
+  String get localDataNone =>
+      'Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào.';
+
+  @override
+  String get localDataStateNever => 'Chưa đưa vào tài khoản';
+
+  @override
+  String get localDataStateDone => 'Đã đưa vào tài khoản';
+
+  @override
+  String get localDataStateInProgress => 'Đang đưa dở, chưa xong';
+
+  @override
+  String get localDataMove => 'Đưa vào tài khoản';
+
+  @override
+  String get localDataResume => 'Tiếp tục đưa';
+
+  @override
+  String localDataUndoInfo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days ngày',
+    );
+    return 'Bạn có thể hoàn tác trong $_temp0 nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa.';
+  }
+
+  @override
+  String get localDataUndo => 'Hoàn tác lần đưa';
+
+  @override
+  String get localDataUndoAskTitle => 'Gỡ những gì vừa đưa khỏi tài khoản?';
+
+  @override
+  String get localDataUndoAskText =>
+      'Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau.';
+
+  @override
+  String get localDataUndoConfirm => 'Hoàn tác';
+
+  @override
+  String get localDataUndoCancel => 'Giữ lại';
+
+  @override
+  String localDataUndoResult(int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      removed,
+      locale: localeName,
+      other: '$removed bản ghi',
+    );
+    return 'Đã gỡ $_temp0 khỏi tài khoản.';
+  }
+
+  @override
+  String localDataUndoKept(int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other: '$kept bản ghi',
+    );
+    return 'Giữ lại $_temp0 bạn đã sửa hoặc còn đang dùng.';
+  }
+
+  @override
+  String get localMigPausedTitle => 'Tạm dừng';
+
+  @override
+  String get localMigPausedText =>
+      'Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.';
+
+  @override
+  String get localMigResume => 'Tiếp tục';
+
+  @override
+  String get settingsCatItemLocalDataTitle => 'Dữ liệu trên máy này';
+
+  @override
+  String get settingsCatItemLocalDataDesc =>
+      'Đưa vào tài khoản, hoàn tác trong 7 ngày';
 }

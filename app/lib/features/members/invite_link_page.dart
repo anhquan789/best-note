@@ -48,18 +48,21 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
         ShareLinkError.needsNetwork => context.l10n.linkShareNeedNet,
         ShareLinkError.messageLeaks => context.l10n.linkShareMessageLeaks,
         ShareLinkError.failed => context.l10n.linkShareFailed,
+        ShareLinkError.limitReached => context.l10n.linkShareLimit,
+        ShareLinkError.pendingDeletion => context.l10n.wsAdminErrPendingDeletion,
       };
 
   Future<void> _create() async {
     final host = ref.read(shareHostProvider);
-    if (host == null) return;
+    final code = ref.read(inviteUsesCodeProvider);
+    if (host == null && !code) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
       final issued = await ref.read(inviteLinksProvider.notifier).create(role: _role, ttl: _ttl, message: _msg.text);
-      if (mounted) setState(() => _url = linkUrl(LinkKind.invite, host, issued.token));
+      if (mounted) setState(() => _url = code ? issued.token : linkUrl(LinkKind.invite, host!, issued.token));
     } on ShareLinkException catch (e) {
       if (mounted) setState(() => _error = _errorText(e.error));
     } finally {
@@ -76,7 +79,8 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
     final links = ref.watch(inviteLinksProvider);
     final workspace = ref.watch(currentWorkspaceNameProvider);
     final ttlLabels = {LinkTtl.day: context.l10n.linkShareTtlDay, LinkTtl.week: context.l10n.linkShareTtlWeek, LinkTtl.month: context.l10n.linkShareTtlMonth};
-    final available = ref.watch(shareLinkGatewayProvider) != null;
+    final available = ref.watch(inviteLinkGatewayProvider) != null;
+    final code = ref.watch(inviteUsesCodeProvider);
 
     final List<Widget> body;
     if (!role.canAdmin) {
@@ -87,12 +91,12 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
         const SizedBox(height: AppTokens.s3),
         PillButton(label: context.l10n.linkShareViewMembers, kind: BtnKind.tonal, onTap: () => context.canPop() ? context.pop() : context.go('/settings/members')),
       ];
-    } else if (!available || host == null) {
+    } else if (!available || (host == null && !code)) {
       body = [NoteBox(key: Key('invite-unavailable'), tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.linkShareUnavailable)];
     } else {
       body = [
         Text(workspace, style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700)),
-        Semantics(header: true, child: Text(context.l10n.linkShareInviteHeadline, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+        Semantics(header: true, child: Text(code ? context.l10n.inviteCodeHeadline : context.l10n.linkShareInviteHeadline, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s4),
         Text(context.l10n.linkShareRoleLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
@@ -100,7 +104,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
           for (final r in inviteLinkRoles) KeyedSubtree(key: Key('role-${r.name}'), child: RoleFilterChip(label: context.l10n.roleName(r), selected: _role == r, onTap: () => setState(() => _role = r))),
         ]),
         const SizedBox(height: AppTokens.s2),
-        Text(context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+        Text(code ? context.l10n.linkShareRoleNoAdminCode : context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
         const SizedBox(height: AppTokens.s4),
         Text(context.l10n.linkShareTtlLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
@@ -118,26 +122,26 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
           child: TextField(key: const Key('invite-message'), controller: _msg, maxLength: 140, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.linkShareMessageHint)),
         ),
         const SizedBox(height: AppTokens.s1),
-        Text(context.l10n.linkShareMessageNoName, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+        Text(code ? context.l10n.linkShareMessageNoNameCode : context.l10n.linkShareMessageNoName, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
         const SizedBox(height: AppTokens.s3),
         if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: NoteBox(key: const Key('invite-error'), tone: NoteTone.warn, icon: 'alert', text: _error!)),
         if (_url == null)
-          KeyedSubtree(key: const Key('invite-create'), child: PillButton(label: context.l10n.linkShareCreateLink, leading: 'link', onTap: _busy ? null : _create))
+          KeyedSubtree(key: const Key('invite-create'), child: PillButton(label: code ? context.l10n.inviteCodeCreate : context.l10n.linkShareCreateLink, leading: 'link', onTap: _busy ? null : _create))
         else ...[
           Container(padding: const EdgeInsets.all(AppTokens.s3), decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(_url!, key: const Key('invite-url'), style: ts(t.ink, AppTokens.tSm, h: 1.4))),
           const SizedBox(height: AppTokens.s1),
-          Text(context.l10n.linkShareShownOnce, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          Text(code ? context.l10n.inviteCodeShownOnce : context.l10n.linkShareShownOnce, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s2),
           Row(children: [
             Expanded(
               child: KeyedSubtree(
                 key: const Key('invite-copy'),
                 child: PillButton(
-                  label: context.l10n.linkShareCopy,
+                  label: code ? context.l10n.inviteCodeCopy : context.l10n.linkShareCopy,
                   kind: BtnKind.tonal,
                   leading: 'copy',
                   onTap: () async {
-                    final copiedText = context.l10n.linkShareCopied;
+                    final copiedText = code ? context.l10n.inviteCodeCopied : context.l10n.linkShareCopied;
                     await Clipboard.setData(ClipboardData(text: _url!));
                     if (mounted) _toast(copiedText);
                   },
@@ -146,15 +150,18 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
             ),
             if (port != null) ...[
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: KeyedSubtree(key: const Key('invite-send'), child: PillButton(label: context.l10n.linkShareSendLink, leading: 'share', onTap: () => port.shareText(_msg.text.trim().isEmpty ? _url! : '${_msg.text.trim()}\n$_url')))),
+              Expanded(child: KeyedSubtree(key: const Key('invite-send'), child: PillButton(label: code ? context.l10n.inviteCodeSend : context.l10n.linkShareSendLink, leading: 'share', onTap: () => port.shareText(_msg.text.trim().isEmpty ? _url! : '${_msg.text.trim()}\n$_url')))),
             ],
           ]),
         ],
         const SizedBox(height: AppTokens.s2),
-        Text(context.l10n.linkShareForwardedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-        PillButton(key: const Key('invite-preview'), label: context.l10n.linkShareWhatNonUsersSee, kind: BtnKind.text, expand: false, onTap: () => showLinkPreviewSheet(context, host: host)),
+        // Xem trước thẻ trong chat chỉ có nghĩa với liên kết (cần tên miền).
+        if (!code && host != null) ...[
+          Text(context.l10n.linkShareForwardedHint, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          PillButton(key: const Key('invite-preview'), label: context.l10n.linkShareWhatNonUsersSee, kind: BtnKind.text, expand: false, onTap: () => showLinkPreviewSheet(context, host: host)),
+        ],
         const SizedBox(height: AppTokens.s3),
-        Text(context.l10n.linkShareManage.toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
+        Text((code ? context.l10n.inviteCodeManage : context.l10n.linkShareManage).toUpperCase(), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800, ls: .6)),
         const SizedBox(height: AppTokens.s2),
         if (links.asData?.value.isEmpty ?? true)
           Text(context.l10n.linkShareNoLinks, key: const Key('no-links'), style: ts(t.ink3, AppTokens.tSm))
@@ -191,6 +198,6 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
             ),
       ];
     }
-    return Scaffold(backgroundColor: t.bg, body: SubpageScaffold(title: context.l10n.linkShareInviteTitle, backLabel: context.l10n.linkShareBack, fallbackRoute: '/settings/members', children: body));
+    return Scaffold(backgroundColor: t.bg, body: SubpageScaffold(title: code ? context.l10n.inviteCodeTitle : context.l10n.linkShareInviteTitle, backLabel: context.l10n.linkShareBack, fallbackRoute: '/settings/members', children: body));
   }
 }

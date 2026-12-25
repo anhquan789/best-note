@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../db/app_database.dart';
+import 'outbox_recorder.dart' show localOnlyEntities;
 import 'remote_gateway.dart';
 
 const _baseDelayMs = 5000;
@@ -50,6 +51,8 @@ class SyncEngine {
   Future<SyncReport> _run() async {
     var pushed = 0, conflicts = 0, rejected = 0, autoMerged = 0;
     SyncReport report({int failed = 0, bool stopped = false, Object? error, StackTrace? stack}) => SyncReport(pushed: pushed, conflicts: conflicts, rejected: rejected, failed: failed, autoMerged: autoMerged, stoppedOffline: stopped, error: error, errorStack: stack);
+    // Dọn thao tác cũ của loại chưa có đường lên máy chủ (đã xếp trước Q193); sau lượt đầu không còn gì để dọn.
+    await db.outbox.removeEntities(localOnlyEntities);
     while (true) {
       final ops = await db.outbox.ready(now());
       if (ops.isEmpty) return report();

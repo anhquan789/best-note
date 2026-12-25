@@ -140,5 +140,8 @@ extension ErrorL10n on AppLocalizations {
         ErrCode.noPermViewNote => errNoPermViewNote,
         ErrCode.saveFailed => errSaveFailed,
         ErrCode.shareStateLoadFail => errShareStateLoadFail,
+        ErrCode.workspacePendingDeletion => errWorkspacePendingDeletion,
+        ErrCode.inviteInvalid => errInviteInvalid,
+        ErrCode.inviteJoinBlocked => errInviteJoinBlocked,
       };
 }

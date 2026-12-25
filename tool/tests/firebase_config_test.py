@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """LOGIC-FIRST L0: cấu hình Firebase trong kho công khai.
-- `firebase/.firebaserc`: default, dev, staging trỏ `teamnotes-dev`; prod chưa có project nên không được trỏ tới `bestnote-*` cũ.
+- `firebase/.firebaserc`: default, dev, staging trỏ `best-note-cfce7`; prod chưa có project nên không được trỏ tới `bestnote-*` cũ.
 - `firebase/README.md` ghi lệnh chạy test Rules bằng Emulator.
 - Không có tệp dịch vụ/bí mật bị commit (google-services.json, GoogleService-Info.plist, khóa service account).
 Chạy: python3 tool/tests/firebase_config_test.py"""
@@ -10,13 +10,14 @@ import subprocess
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
+PROJECT = json.loads((ROOT / ".firebaserc").read_text())["projects"]["default"]  # một nguồn: .firebaserc (đổi bằng tool/set_firebase_project.py)
 
 
 class FirebaseConfig(unittest.TestCase):
-    def test_firebaserc_points_to_teamnotes_dev(self):
+    def test_firebaserc_aliases_share_one_project(self):
         p = json.loads((ROOT / ".firebaserc").read_text())["projects"]
         for alias in ("default", "dev", "staging"):
-            self.assertEqual(p.get(alias), "teamnotes-dev", alias)
+            self.assertEqual(p.get(alias), PROJECT, alias)
 
     def test_prod_has_no_project_yet(self):
         p = json.loads((ROOT / ".firebaserc").read_text())["projects"]
@@ -25,7 +26,7 @@ class FirebaseConfig(unittest.TestCase):
 
     def test_readme_documents_emulator_rules_tests(self):
         t = (ROOT / "firebase/README.md").read_text()
-        for needle in ("cd firebase/rules-tests", "npm ci", "npm test", "Emulator", "teamnotes-dev", "không deploy"):
+        for needle in ("cd firebase/rules-tests", "npm ci", "npm test", "Emulator", PROJECT, "không deploy"):
             self.assertIn(needle, t, needle)
 
     def test_firebase_json_at_repo_root_with_no_path_outside_project(self):
@@ -55,6 +56,11 @@ class FirebaseConfig(unittest.TestCase):
         for f in ("functions/README.md", "firebase/BLAZE-SETUP.md", "firebase/README.md"):
             t = (ROOT / f).read_text()
             self.assertNotRegex(t, r"Node 20|cần 20", f)
+
+    def test_blaze_setup_has_deploy_lessons(self):
+        t = (ROOT / "firebase/BLAZE-SETUP.md").read_text()
+        for needle in ("roles/cloudbuild.builds.builder", "compute@developer.gserviceaccount.com", "functions:delete", "Failed to set invoker", "iam.allowedPolicyMemberDomains", "thư mục gốc repo", "Node 22", "set_firebase_project.py", "compute.googleapis.com", "gcloud auth login", "firebase logout"):
+            self.assertIn(needle, t, needle)
 
     def test_no_secret_files_tracked(self):
         files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()

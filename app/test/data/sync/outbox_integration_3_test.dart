@@ -32,7 +32,7 @@ void main() {
   setUp(() {
     seq = 0;
     db = memoryDb();
-    rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${seq++}');
+    rec = OutboxRecorder(db, now: () => t0, newOpId: () => 'op-${seq++}', localOnly: const {});
   });
 
   Future<List<OutboxOp>> pending() => db.outbox.byStatus(OutboxStatus.pending);

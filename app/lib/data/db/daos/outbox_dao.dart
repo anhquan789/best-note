@@ -131,6 +131,18 @@ class OutboxDao {
         remote: const Value(null),
       ));
 
+  /// Bỏ mọi thao tác (kể cả bị từ chối) của các loại [entities] trong không gian này. Trả về số thao tác đã bỏ.
+  Future<int> removeEntities(Set<String> entities) => (_db.delete(_t)..where((r) => _ws(r) & r.entity.isIn(entities))).go();
+
+  /// Số thao tác bị từ chối ở các không gian KHÁC không gian của DB này (không gian chung đồng bộ nền, cùng tệp).
+  Future<int> countRejectedElsewhere() async {
+    final n = _t.opId.count();
+    final q = _db.selectOnly(_t)
+      ..addColumns([n])
+      ..where(_t.workspaceId.equals(_db.workspaceId).not() & _t.status.equals(OutboxStatus.rejected.index));
+    return (await q.getSingle()).read(n) ?? 0;
+  }
+
   Future<List<OutboxOp>> byStatus(OutboxStatus status) async => [
         for (final r in await (_db.select(_t)
               ..where((r) => _ws(r) & r.status.equals(status.index))
@@ -168,6 +180,16 @@ class OutboxDao {
 
   /// Bỏ giờ hẹn thử lại của mọi thao tác đang chờ (giữ số lần thử và lỗi gần nhất) để lượt kế tiếp thử ngay; dùng khi người dùng bấm "Thử lại".
   Future<void> clearBackoff() => (_db.update(_t)..where((r) => _ws(r) & r.status.equals(OutboxStatus.pending.index))).write(const OutboxRowsCompanion(nextAttemptAt: Value(null)));
+
+  /// Số đếm của không gian này VÀ số thao tác đang chờ ở các không gian khác, trong MỘT truy vấn (đọc hai lần liên tiếp ở Zone gốc từng làm treo DB, review Q189).
+  Future<({OutboxCounts own, int pendingElsewhere})> countsWithElsewhere() async {
+    final rows = await _db.customSelect('SELECT (workspace_id = ?) AS own, status, COUNT(*) AS n FROM outbox GROUP BY own, status', variables: [Variable<String>(_db.workspaceId)], readsFrom: {_t}).get();
+    int of(bool own, OutboxStatus s) => rows.where((r) => (r.read<int>('own') == 1) == own && r.read<int>('status') == s.index).map((r) => r.read<int>('n')).firstOrNull ?? 0;
+    return (
+      own: OutboxCounts(pending: of(true, OutboxStatus.pending), conflict: of(true, OutboxStatus.conflict), rejected: of(true, OutboxStatus.rejected)),
+      pendingElsewhere: of(false, OutboxStatus.pending),
+    );
+  }
 
   Future<OutboxCounts> counts() async {
     final rows = await _db.customSelect('SELECT status, COUNT(*) AS n FROM outbox WHERE workspace_id = ? GROUP BY status', variables: [Variable<String>(_db.workspaceId)], readsFrom: {_t}).get();

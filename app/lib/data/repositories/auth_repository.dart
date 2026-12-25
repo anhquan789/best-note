@@ -43,6 +43,11 @@ abstract class EmailPasswordAuth {
   Future<void> sendPasswordReset(String email);
 }
 
+/// Ghi tên hiển thị lên tài khoản đăng nhập, để token (nguồn tên của Cloud Functions) mang tên mới.
+abstract class ProfileNamePublisher {
+  Future<void> publishDisplayName(String name);
+}
+
 /// Xác minh lại và xóa tài khoản đăng nhập (bản Firebase email/mật khẩu). Mật khẩu chỉ đi qua tham số, không được lưu hay ghi log.
 abstract class AccountAuth {
   /// Đăng nhập lại bằng mật khẩu để xác minh trước thao tác nhạy cảm. Sai mật khẩu → [AuthErrorCode.wrongCredentials]; chưa đăng nhập → [AuthErrorCode.sessionExpired].

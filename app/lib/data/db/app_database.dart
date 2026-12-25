@@ -31,6 +31,15 @@ export 'daos/templates_dao.dart';
 
 part 'app_database.g.dart';
 
+/// Mã [id] của [entity] đã thuộc về một KHÔNG GIAN KHÁC trong cùng DB (khóa chính là `id` toàn DB, mã từ máy chủ do thành viên khác ghi).
+/// Là `Exception` để lượt kéo bỏ qua đúng tài liệu đó (con trỏ vẫn đi tiếp); không bao giờ chuyển hay ghi đè bản ghi của không gian kia.
+class WorkspaceIdCollision implements Exception {
+  const WorkspaceIdCollision(this.entity, this.id);
+  final String entity, id;
+  @override
+  String toString() => 'WorkspaceIdCollision: $entity $id belongs to another workspace';
+}
+
 /// DB cục bộ của app (offline-first): nguồn dữ liệu cho repository thật ở A2 và hàng đợi gửi ở A3.
 /// Phiên bản lược đồ và file schema từng phiên bản nằm ở `drift_schemas/` (xem README ở đó).
 ///  - v1: ghi chú (+khối, thẻ), thư mục, thẻ, mẫu, sự kiện, việc, thành viên.
@@ -42,9 +51,35 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
   /// (`p_local` khi chưa đăng nhập); khi nâng cấp từ v14, mọi hàng cũ được gán giá trị này.
-  AppDatabase(super.executor, {this.workspaceId = 'p_local'});
+  AppDatabase(super.executor, {this.workspaceId = 'p_local'}) : _isView = false;
+
+  /// Khung nhìn của một không gian KHÁC trên cùng kết nối với [base] (đồng bộ nhiều không gian, R3 lát A2): cùng tệp, DAO lọc theo [workspaceId].
+  /// Đóng khung nhìn không đóng kết nối chung (chỉ đóng [base]).
+  AppDatabase.view(AppDatabase base, this.workspaceId) : _isView = true, super(base.executor);
 
   final String workspaceId;
+  final bool _isView;
+
+  @override
+  Future<void> close() => _isView ? Future<void>.value() : super.close();
+
+  static const _scopedTables = ['notes', 'folders', 'tags', 'templates', 'events', 'tasks', 'outbox', 'sync_cursors', 'sync_deferred'];
+
+  /// Mọi không gian có dữ liệu trong DB này (để biết không gian nào đã mất quyền).
+  Future<List<String>> knownWorkspaceIds() async {
+    final rows = await customSelect(_scopedTables.map((t) => 'SELECT DISTINCT workspace_id AS w FROM $t').join(' UNION ')).get();
+    return [for (final r in rows) r.read<String>('w')];
+  }
+
+  /// Xóa MỌI dữ liệu của không gian [wid] trên máy (ghi chú và con của chúng, thư mục, thẻ, mẫu, sự kiện, việc, outbox, con trỏ, hàng trì hoãn).
+  /// Chỉ dùng khi đã chắc chắn mất quyền; không đụng không gian khác.
+  Future<void> purgeWorkspace(String wid) => transaction(() async {
+        final w = [Variable<String>(wid)];
+        await customUpdate('DELETE FROM event_notes WHERE event_id IN (SELECT id FROM events WHERE workspace_id = ?)', variables: w, updates: {eventNoteRows});
+        for (final t in _scopedTables) {
+          await customStatement('DELETE FROM $t WHERE workspace_id = ?', [wid]);
+        }
+      });
 
   @override
   int get schemaVersion => 15;

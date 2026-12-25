@@ -14,8 +14,9 @@ async function claim(db: Firestore, ref: DocumentReference, now: Date): Promise<
     if (!deleteAt || deleteAt.toMillis() > now.getTime()) return false;
     if (data?.purgeStartedAt) return true; // lượt trước đứt giữa chừng: làm tiếp
     const limit = ownedLimitRef(db, String(data?.ownerUid));
-    const owned = Number((await txn.get(limit)).data()?.owned ?? 0);
-    txn.set(limit, { owned: Math.max(0, owned - 1), updatedAt: FieldValue.serverTimestamp() }, { merge: true });
+    const snap = await txn.get(limit);
+    // Chủ đã xóa tài khoản (`leaveAllWorkspaces` xóa bộ đếm) thì không tạo lại.
+    if (snap.exists) txn.update(limit, { owned: Math.max(0, Number(snap.data()?.owned ?? 0) - 1), updatedAt: FieldValue.serverTimestamp() });
     txn.update(ref, { purgeStartedAt: FieldValue.serverTimestamp() });
     return true;
   });

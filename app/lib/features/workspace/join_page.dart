@@ -10,6 +10,8 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/providers/workspace_admin_providers.dart' show workspacesProvider;
+import '../../data/repositories/workspace_admin_repository.dart';
 import 'providers.dart';
 import 'widgets.dart';
 import '../../core/theme/app_motion.dart';
@@ -61,7 +63,16 @@ class JoinPage extends ConsumerWidget {
           await ref.read(workspaceRepositoryProvider).acceptInvite(token);
         },
         // Đổi trạng thái sớm sẽ làm guard đẩy đi ngay và bỏ lỡ màn chào mừng, nên chỉ ghi nhận khi vào app.
-        onOpenNotes: () {
+        onOpenNotes: () async {
+          final joined = ref.read(joinedWorkspaceProvider);
+          if (joined != null) {
+            ref.read(joinedWorkspaceProvider.notifier).set(null);
+            // Chuyển sang không gian vừa tham gia; không tải được (mất mạng) thì giữ nguyên nơi đang mở.
+            try {
+              await ref.read(workspacesProvider.notifier).switchTo(joined);
+            } on WorkspaceAdminException {/* giữ nguyên */}
+          }
+          if (!context.mounted) return;
           session.chooseWorkspace();
           context.go('/notes');
         },
@@ -205,7 +216,8 @@ class _JoinViewState extends State<JoinView> {
         return StateBlock(
           art: const ToneArt(icon: 'link', tone: NoteTone.neutral),
           title: context.l10n.wsfInviteNotFound,
-          text: context.l10n.wsfInviteNotFoundText,
+          // Máy chủ không nói lý do (sai, hết hạn, thu hồi như nhau).
+          text: inv.workspaceName.isEmpty ? context.l10n.errInviteInvalid : context.l10n.wsfInviteNotFoundText,
           actions: [_toList()],
         );
       case InviteStatus.expired:
@@ -240,6 +252,15 @@ class _JoinViewState extends State<JoinView> {
       case InviteStatus.needLogin:
         if (_joined) return _success(t);
         final needLogin = inv.status == InviteStatus.needLogin;
+        // Máy chủ chỉ cho xem lời mời sau khi đăng nhập: chưa đăng nhập thì không có gì để vẽ thẻ.
+        if (needLogin && inv.workspaceName.isEmpty) {
+          return StateBlock(
+            art: const ToneArt(icon: 'user', tone: NoteTone.neutral),
+            title: context.l10n.wsfLoginToSee,
+            text: context.l10n.wsfLoginToSeeText,
+            actions: [PillButton(label: context.l10n.wsfLogin, leading: 'login', onTap: widget.onLogin), _toList()],
+          );
+        }
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (needLogin) _flow(t),
           _Ticket(invite: inv),
@@ -283,7 +304,7 @@ class _JoinViewState extends State<JoinView> {
   Widget _success(AppTokens t) => StateBlock(
         art: const ToneArt(icon: 'check', tone: NoteTone.ok, size: 112),
         title: context.l10n.wsfWelcomeTo(inv.workspaceName),
-        text: context.l10n.wsfJoinedText(context.l10n.roleName(inv.role), inv.inviterName),
+        text: inv.inviterName.isEmpty ? context.l10n.wsfJoinedPlain(context.l10n.roleName(inv.role)) : context.l10n.wsfJoinedText(context.l10n.roleName(inv.role), inv.inviterName),
         actions: [PillButton(label: context.l10n.wsfOpenNotes, leading: 'notes', onTap: widget.onOpenNotes)],
       );
 }
@@ -311,10 +332,15 @@ class _Ticket extends StatelessWidget {
             WorkspaceTile(name: invite.workspaceName, colorIndex: invite.colorIndex, size: 84),
             const SizedBox(height: AppTokens.s3),
             Text(invite.workspaceName, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
-            const SizedBox(height: AppTokens.s3),
-            Text(context.l10n.wsfInvitedYou(invite.inviterName), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm)),
-            const SizedBox(height: AppTokens.s2),
-            Text(context.l10n.wsfMemberCount(invite.memberCount), style: ts(t.ink3, AppTokens.tXs)),
+            // Chỉ vẽ những gì biết thật (máy chủ chỉ trả tên và vai).
+            if (invite.inviterName.isNotEmpty) ...[
+              const SizedBox(height: AppTokens.s3),
+              Text(context.l10n.wsfInvitedYou(invite.inviterName), textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tSm)),
+            ],
+            if (invite.memberCount > 0) ...[
+              const SizedBox(height: AppTokens.s2),
+              Text(context.l10n.wsfMemberCount(invite.memberCount), style: ts(t.ink3, AppTokens.tXs)),
+            ],
           ]),
         ),
         Container(
@@ -340,7 +366,7 @@ class _Ticket extends StatelessWidget {
             for (final s in yes) _pt(t, 'check', s, t.success, t.ink),
             for (final s in no) _pt(t, 'lock', s, t.ink3, t.ink3),
             const SizedBox(height: AppTokens.s2),
-            Row(children: [
+            if (invite.inviterName.isNotEmpty) Row(children: [
               AppIcon.sm('clock', color: t.ink3),
               const SizedBox(width: AppTokens.s1h),
               Expanded(child: Text(context.l10n.wsfLinkValid6, style: ts(t.ink3, AppTokens.tXs))),

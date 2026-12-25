@@ -11,6 +11,7 @@ import '../firebase/firebase_auth_gateway.dart';
 import '../firebase/firebase_auth_repository.dart';
 import '../firebase/plugin_firebase_auth_gateway.dart';
 import '../repositories/auth_repository.dart';
+import 'cloud_workspace_providers.dart' show cloudAdminUidProvider, pendingProfileNamesProvider;
 
 /// Firebase đã khởi tạo thành công và flavor có project (dev/staging); `bootstrap` ghi đè bằng kết quả `initFirebase`. Prod và khi khởi tạo lỗi: false.
 final firebaseReadyProvider = Provider<bool>((_) => false);
@@ -37,7 +38,10 @@ final localAuthModeProvider = Provider<bool>((ref) => ref.watch(authRepositoryPr
 /// sau khi tạo không gian vẫn không tạo/sửa được gì). Khi có thành viên thật (R3) vai trò phải đọc từ `members/{uid}`.
 class LocalModeRoleNotifier extends CurrentRoleNotifier {
   @override
-  WorkspaceRole build() => ref.watch(soleUserModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
+  WorkspaceRole build() {
+    ref.watch(cloudAdminUidProvider); // đổi tài khoản/đăng xuất: bỏ vai của không gian chung, cùng lúc mã không gian về mặc định
+    return ref.watch(soleUserModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
+  }
 }
 
 /// Đăng nhập bằng email/mật khẩu, null khi không dùng Firebase.
@@ -128,8 +132,21 @@ class AuthController extends Notifier<AuthUiState> {
     }
   }
 
+  /// Bản release chưa nối Firebase có repository ném lỗi khi hỏi người dùng: coi như không có.
+  String? _currentUid() {
+    try {
+      return ref.read(authRepositoryProvider).currentUser?.id;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Đăng xuất khỏi repository rồi xóa phiên và đích đã lưu. Gọi khi đã đăng xuất không ném.
   Future<void> signOut() async {
+    // Đăng xuất thì bỏ tên chưa đẩy của tài khoản này.
+    final uid = _currentUid();
+    if (uid != null) await ref.read(pendingProfileNamesProvider).clear(uid);
+    if (!ref.mounted) return;
     try {
       await ref.read(authRepositoryProvider).signOut();
     } catch (_) {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
 import '../db/app_database.dart';
+import '../db/outbox_op.dart' show OutboxCounts;
 import '../firebase/doc_store.dart' show DocPermissionDenied;
 import 'sync_engine.dart';
 import 'sync_policy.dart';
@@ -49,6 +50,12 @@ class SyncStatus {
 
   /// Thao tác chờ gửi (kể cả đang chờ thử lại), xung đột cần gộp, và bị từ chối.
   final int pending, conflicts, rejected;
+
+  /// Bản sao với số bị từ chối [n] (để hiện gộp cả không gian chung). Còn thay đổi bị từ chối thì không còn là "đã đồng bộ",
+  /// giống cách bộ điều phối xử thay đổi bị từ chối của không gian đang mở.
+  SyncStatus withRejected(int n) => SyncStatus(
+      mode: mode == SyncMode.synced && n > 0 ? SyncMode.pending : mode,
+      pending: pending, conflicts: conflicts, rejected: n, lastSyncedAt: lastSyncedAt, errorCode: errorCode, errorDetail: errorDetail);
   final DateTime? lastSyncedAt;
 }
 
@@ -56,12 +63,16 @@ class SyncStatus {
 /// Mất mạng thì không gọi máy chủ. Kích hoạt chồng lên lượt đang chạy thì chạy thêm một lượt sau đó để không bỏ sót thao tác mới.
 class SyncCoordinator {
   // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
-  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1)})
+  SyncCoordinator({required this.engine, required this.db, required this.now, required this.scheduler, required bool online, this.debounce = const Duration(seconds: 2), SyncGate Function()? gate, this.onFinished, this.onError, bool Function()? eligible, this.prepare, this.pull, this.pullEvery = const Duration(minutes: 1), this.includeOtherWorkspaces = false})
       // ignore: prefer_initializing_formals (tham số công khai `online`, trạng thái riêng tư `_online` đổi theo thời gian)
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
         _eligible = eligible ?? (() => true);
   final SyncEngine engine;
+
+  /// Tính cả thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
+  /// Chỉ MỘT truy vấn cho cả hai số (`countsWithElsewhere`).
+  final bool includeOtherWorkspaces;
   final AppDatabase db;
   final DateTime Function() now;
   final SyncScheduler scheduler;
@@ -111,17 +122,31 @@ class SyncCoordinator {
         lastSyncedAt: lastSyncedAt ?? _status.lastSyncedAt,
       );
 
+  Future<OutboxCounts> _counts() async {
+    if (!includeOtherWorkspaces) return db.outbox.counts();
+    final c = await db.outbox.countsWithElsewhere();
+    return c.pendingElsewhere == 0 ? c.own : OutboxCounts(pending: c.own.pending + c.pendingElsewhere, conflict: c.own.conflict, rejected: c.own.rejected);
+  }
+
   /// Đọc lại số đếm từ hàng đợi và đặt trạng thái nghỉ (ngoại tuyến / chờ xử lý / đã đồng bộ).
   Future<void> refresh() async {
-    final c = await db.outbox.counts();
+    final OutboxCounts c;
+    try {
+      c = await _counts();
+    } catch (_) {
+      if (_disposed) return; // DB đã đóng cùng lúc bộ điều phối bị hủy: bỏ qua lượt đọc dở
+      rethrow;
+    }
     if (_disposed) return;
     final mode = !_eligible() ? SyncMode.disabled : (!_online ? SyncMode.offline : (c.total > 0 ? SyncMode.pending : SyncMode.synced));
     _set(_with(mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
   }
 
   /// Gọi sau mỗi lần ghi cục bộ (đã xếp thao tác vào outbox).
-  void onLocalWrite() {
+  /// [shared]: ghi ở không gian chung (không nằm trong hàng đợi của [db]); lượt kế tiếp phải kéo/đẩy qua hub ngay, không chờ `pullEvery`.
+  void onLocalWrite({bool shared = false}) {
     if (_disposed) return;
+    if (shared) _forcePull = true;
     if (!_eligible()) {
       unawaited(refresh()); // chưa đủ điều kiện: thao tác nằm lại hàng đợi, không gọi máy chủ
       return;
@@ -226,7 +251,7 @@ class SyncCoordinator {
     do {
       if (failed) break;
       _again = false;
-      final c = await db.outbox.counts();
+      final c = await _counts();
       _set(_with(SyncMode.syncing, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
       try {
         report = await engine.syncOnce();
@@ -252,7 +277,7 @@ class SyncCoordinator {
     } while (_again && _online && !_disposed && !failed);
     if (_disposed) return report;
     if (_online) onFinished?.call(!failed);
-    final c = await db.outbox.counts();
+    final c = await _counts();
     final mode = !_eligible()
         ? SyncMode.disabled
         : !_online

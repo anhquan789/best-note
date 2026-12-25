@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3270; cần nhìn kỹ (có ghi chú) 48.
+Tổng: 3696 chuỗi; pháp lý 53; có tham số/số nhiều 327; còn lại 3316; cần nhìn kỹ (có ghi chú) 48.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (321)
+## Chuỗi có tham số hoặc số nhiều (327)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -277,6 +277,8 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
 | `authConsentNotIncluded` | auth | (nhóm: auth) | {label}: không có | {label}: not included | {label}：なし | {label} |  |
 | `syncRejTitle` | sync | (nhóm: sync) | Thay đổi “{title}” không được áp dụng | The change “{title}” wasn't applied | 変更「{title}」は適用されませんでした | {title} |  |
+| `authDelSharedBlocked` | auth | (nhóm: auth) | Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản. | You still own: {names}. Transfer ownership or delete these workspaces before deleting your account. | あなたがオーナーのワークスペース：{names}。アカウントを削除する前に、オーナー権限を譲渡するか削除してください。 | {names} |  |
+| `authDelSharedPending` | auth | (nhóm: auth) | Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa. | Waiting to be deleted: {names}. Once your account is deleted, nobody can undo this. | 削除待ち：{names}。アカウントを削除すると、この削除は誰も取り消せません。 | {names} |  |
 | `syncOpRoleChangeTo` | sync | (nhóm: sync) | Đổi vai trò thành {role} | Change role to {role} | ロールを{role}に変更 | {role} |  |
 | `syncOpCreateNoun` | sync | (nhóm: sync) | Tạo {noun} | Create {noun} | {noun}を作成 | {noun} |  |
 | `syncOpEditNoun` | sync | (nhóm: sync) | Sửa {noun} | Edit {noun} | {noun}を編集 | {noun} |  |
@@ -299,6 +301,7 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `gcalDayLabel` | gcal | (nhóm: gcal) | {wd}, {d}/{m} | {wd}, {d}/{m} | {m}/{d}（{wd}） | {wd}, {d}, {m} | en giống vi |
 | `wsfNameTooLong` | wsf | (nhóm: wsf) | Tên tối đa {max} ký tự, đang dư {over} | Name can be at most {max} characters, {over} over | 名前は最大{max}文字です（{over}文字超過） | {max}, {over} |  |
 | `wsfAskedName` | wsf | (nhóm: wsf) | Đã nhắn {name} | Messaged {name} | {name}にメッセージを送りました | {name} |  |
+| `wsfJoinedPlain` | wsf | (nhóm: wsf) | Bạn vào với vai trò {role}. | You joined as {role}. | {role}として参加しました。 | {role} |  |
 | `wsfInviteExpiredText` | wsf | (nhóm: wsf) | Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin {name} một liên kết mới. | This invite link expired 2 days ago. Ask {name} for a new link. | この招待リンクは2日前に期限切れになりました。{name}に新しいリンクを依頼してください。 | {name} |  |
 | `wsfAskNewLink` | wsf | (nhóm: wsf) | Nhắn {name} xin liên kết mới | Message {name} for a new link | {name}に新しいリンクを依頼 | {name} |  |
 | `wsfAskNewInvite` | wsf | (nhóm: wsf) | Nhắn {name} xin lời mời mới | Message {name} for a new invitation | {name}に新しい招待を依頼 | {name} |  |
@@ -395,8 +398,11 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `localMigDoneText` | local | (nhóm: local) | Đã đưa {notes} ghi chú, {tasks} việc, {events} sự kiện vào tài khoản. | Moved {notes, plural, =1{1 note} other{{notes} notes}}, {tasks, plural, =1{1 task} other{{tasks} tasks}} and {events, plural, =1{1 event} other{{events} events}} into your account. | メモ{notes}件、タスク{tasks}件、予定{events}件をアカウントに移しました。 | {notes}, {tasks}, {events} |  |
 | `localMigLockedNote` | local | (nhóm: local) | {n} ghi chú khóa vẫn chỉ ở máy này, không đồng bộ. | {n, plural, =1{1 locked note stays} other{{n} locked notes stay}} on this device only and won't sync. | ロックしたメモ{n}件はこの端末にだけ残り、同期されません。 | {n} |  |
 | `localMigBroken` | local | (nhóm: local) | {n} mục không đọc được nên đã bỏ qua. | Skipped {n, plural, =1{1 item} other{{n} items}} that couldn't be read. | 読み取れない項目が{n}件あり、スキップしました。 | {n} |  |
+| `localDataUndoInfo` | local | (nhóm: local) | Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. | You can undo for {days, plural, =1{1 more day} other{{days} more days}}. Only records the move created and you haven't edited are removed. | あと{days}日以内なら元に戻せます。移行で作られ、まだ編集していない項目だけが削除されます。 | {days} (số nhiều/chọn) |  |
+| `localDataUndoResult` | local | (nhóm: local) | Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản. | Removed {removed, plural, =1{1 record} other{{removed} records}} from your account. | アカウントから{removed}件を削除しました。 | {removed} (số nhiều/chọn) |  |
+| `localDataUndoKept` | local | (nhóm: local) | Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng. | Kept {kept, plural, =1{1 record} other{{kept} records}} you edited or that are still in use. | 編集済みまたは使用中の{kept}件は残しました。 | {kept} (số nhiều/chọn) |  |
 
-## Còn lại (3270)
+## Còn lại (3316)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1157,6 +1163,8 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `linkShareInviteHeadline` | link | (nhóm: link) | Mời đồng đội vào bằng một liên kết | Invite teammates with a single link | リンク1つでチームメイトを招待 |  |  |
 | `linkShareRoleLabel` | link | (nhóm: link) | Vai trò khi vào | Role on joining | 参加時のロール |  |  |
 | `linkShareRoleNoAdmin` | link | (nhóm: link) | Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp. | Admin is only granted via an email invite or a role change — not through a link, because links can be forwarded. | 管理者はメール招待またはロール変更でのみ付与されます — リンクは転送される可能性があるため、リンクでは付与されません。 |  |  |
+| `linkShareRoleNoAdminCode` | link | (nhóm: link) | Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời. | Make someone an admin by changing their role after they join, not with an invite code. | 管理者は、参加後にロールを変更して任命します。招待コードでは任命できません。 |  |  |
+| `linkShareMessageNoNameCode` | link | (nhóm: link) | Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết. | Keep the workspace name out of the note, so a wrong recipient learns nothing. | 宛先を間違えても分からないよう、メッセージにワークスペース名を入れないでください。 |  |  |
 | `linkShareTtlLabel` | link | (nhóm: link) | Hạn dùng | Expires after | 有効期限 |  |  |
 | `linkShareTtlDay` | link | (nhóm: link) | 24 giờ | 24 hours | 24時間 |  |  |
 | `linkShareTtlWeek` | link | (nhóm: link) | 7 ngày | 7 days | 7日間 |  |  |
@@ -1173,6 +1181,8 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `linkShareWhatNonUsersSee` | link | (nhóm: link) | Người chưa cài app sẽ thấy gì? | What do people without the app see? | アプリを入れていない人には何が見える？ |  |  |
 | `linkShareCreateLink` | link | (nhóm: link) | Tạo liên kết | Create link | リンクを作成 |  |  |
 | `linkShareShownOnce` | link | (nhóm: link) | Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay. | The link is shown only once. Copy or send it now. | リンクが表示されるのは1回だけです。今すぐコピーまたは送信してください。 |  |  |
+| `inviteCodeTitle` | invite | (nhóm: invite) | Gửi mã mời | Send an invite code | 招待コードを送る |  |  |
+| `inviteCodeManage` | invite | (nhóm: invite) | Quản lý và thu hồi mã | Manage and revoke codes | コードの管理と取り消し |  |  |
 | `linkShareForbidden` | link | (nhóm: link) | Bạn không có quyền thực hiện thao tác này | You don't have permission to do this | この操作を行う権限がありません |  |  |
 | `linkShareOpenTitle` | link | (nhóm: link) | Mở liên kết | Open link | リンクを開く |  |  |
 | `linkShareOpenEvent` | link | (nhóm: link) | Mở sự kiện | Open event | 予定を開く |  |  |
@@ -2021,6 +2031,13 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `wsAdminErrNameMismatch` | ws | (nhóm: ws) | Tên bạn gõ chưa khớp với tên không gian | The name you typed doesn't match the workspace name | 入力した名前がワークスペース名と一致しません |  |  |
 | `wsAdminErrInvalidTarget` | ws | (nhóm: ws) | Người nhận phải đang là thành viên khác của không gian này | The recipient must be another member of this workspace | 受け取る人は、このワークスペースの別のメンバーである必要があります |  |  |
 | `wsAdminErrUndoExpired` | ws | (nhóm: ws) | Đã quá hạn hoàn tác | The undo window has passed | 元に戻せる期限が過ぎました |  |  |
+| `wsAdminErrPendingDeletion` | ws | (nhóm: ws) | Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước | This workspace is waiting to be deleted. Undo the deletion first | このワークスペースは削除待ちです。先に削除を取り消してください |  |  |
+| `wsAdminErrRecentLogin` | ws | (nhóm: ws) | Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại | For your security, sign out, sign in again, then retry | 安全のため、一度ログアウトして再度ログインしてからお試しください |  |  |
+| `wsAdminErrLimit` | ws | (nhóm: ws) | Đã đạt giới hạn của gói miễn phí | You have reached the limit of the free plan | 無料プランの上限に達しました |  |  |
+| `errWorkspacePendingDeletion` | err | (nhóm: err) | Không gian đang chờ xóa nên chưa đổi thành viên được. | This workspace is waiting to be deleted, so members can’t be changed. | 削除待ちのため、メンバーは変更できません。 |  |  |
+| `wsAdminCreateTitle` | ws | (nhóm: ws) | Tạo không gian chung | Create a shared workspace | 共有ワークスペースを作成 |  |  |
+| `wsAdminCreateName` | ws | (nhóm: ws) | Tên không gian | Workspace name | ワークスペース名 |  |  |
+| `membersPageNoName` | members | (nhóm: members) | Chưa đặt tên | No name yet | 名前未設定 |  |  |
 | `membersPageSentNow` | members | (nhóm: members) | Gửi vừa xong | Sent just now | たった今送信 |  |  |
 | `membersPageSentYesterday` | members | (nhóm: members) | Gửi hôm qua | Sent yesterday | 昨日送信 |  |  |
 | `trashPurge` | trash | (nhóm: trash) | Xóa vĩnh viễn | Delete permanently | 完全に削除 |  |  |
@@ -2643,6 +2660,7 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `authProfileUndo` | auth | (nhóm: auth) | Hoàn tác | Undo | 元に戻す |  |  |
 | `authProfileSave` | auth | (nhóm: auth) | Lưu | Save | 保存 |  |  |
 | `authProfileSaved` | auth | (nhóm: auth) | Đã lưu hồ sơ | Profile saved | プロフィールを保存しました |  |  |
+| `authProfileNotShared` | auth | (nhóm: auth) | Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng | Saved on this device. Your account name will update when you’re back online | この端末に保存しました。オンラインになるとアカウントの名前が自動で更新されます |  |  |
 | `authProfileNameEmpty` | auth | (nhóm: auth) | Vui lòng nhập tên hiển thị | Please enter a display name | 表示名を入力してください |  |  |
 | `authProfileNameTooLong` | auth | (nhóm: auth) | Tên quá dài (tối đa 40 ký tự) | Name is too long (40 characters max) | 名前が長すぎます（最大40文字） |  |  |
 | `authExpiredDeletedTitle` | auth | (nhóm: auth) | Tài khoản không còn tồn tại | This account no longer exists | アカウントは存在しません |  |  |
@@ -2747,6 +2765,7 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `syncConflictsRow` | sync | (nhóm: sync) | Xung đột cần gộp | Conflicts to merge | マージが必要な競合 |  |  |
 | `syncConflictsRowSub` | sync | (nhóm: sync) | Gộp để không mất chữ nào | Merge so nothing is lost | 何も失わないようマージ |  |  |
 | `syncRejectedRowSub` | sync | (nhóm: sync) | Thường do hết quyền sửa | Usually because edit access was lost | 多くは編集権限がなくなったため |  |  |
+| `syncRejectedSharedSub` | sync | (nhóm: sync) | Có thay đổi ở không gian chung, vẫn giữ trên máy này | Includes shared workspace changes, still kept on this device | 共有ワークスペースの変更を含みます。この端末に保存されています |  |  |
 | `syncOnDeviceSection` | sync | (nhóm: sync) | Dữ liệu trên máy | On this device | この端末のデータ |  |  |
 | `syncViewOfflineRow` | sync | (nhóm: sync) | Xem được khi ngoại tuyến | Viewable offline | オフラインで閲覧可能 |  |  |
 | `syncViewOfflineSub` | sync | (nhóm: sync) | Ghi chú và lịch đã lưu trên máy | Notes and calendar saved on this device | この端末に保存済みのノートとカレンダー |  |  |
@@ -2949,6 +2968,21 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `wsfInviteLoading` | wsf | (nhóm: wsf) | Đang tải lời mời | Loading the invitation | 招待を読み込み中 |  |  |
 | `wsfInviteNotFound` | wsf | (nhóm: wsf) | Không tìm thấy lời mời | Invitation not found | 招待が見つかりません |  |  |
 | `wsfInviteNotFoundText` | wsf | (nhóm: wsf) | Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn. | This link is wrong or was deleted. Check with the person who sent it to you. | このリンクは正しくないか削除されています。送ってくれた人に確認してください。 |  |  |
+| `errInviteInvalid` | err | (nhóm: err) | Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi. | This invite code is wrong, has expired or was revoked. | 招待コードが正しくないか、期限切れ、または取り消されています。 |  |  |
+| `errInviteJoinBlocked` | err | (nhóm: err) | Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau. | Couldn’t join: the workspace is full or you’ve tried too many times. Try again later. | 参加できません。ワークスペースが満員か、試行回数が多すぎます。しばらくしてからお試しください。 |  |  |
+| `linkShareLimit` | link | (nhóm: link) | Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau | You’ve reached the invite limit. Revoke some or try again later | 招待の上限に達しました。一部を取り消すか、後でお試しください |  |  |
+| `inviteCodeHeadline` | invite | (nhóm: invite) | Mời đồng đội bằng một mã mời | Invite teammates with an invite code | 招待コードでメンバーを招待 |  |  |
+| `inviteCodeShownOnce` | invite | (nhóm: invite) | Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay. | The code is shown once and works for one person. Copy or send it now. | コードは一度だけ表示され、1人が使用できます。今すぐコピーか送信してください。 |  |  |
+| `inviteCodeCreate` | invite | (nhóm: invite) | Tạo mã mời | Create invite code | 招待コードを作成 |  |  |
+| `inviteCodeCopy` | invite | (nhóm: invite) | Sao chép mã | Copy code | コードをコピー |  |  |
+| `inviteCodeCopied` | invite | (nhóm: invite) | Đã sao chép mã mời | Invite code copied | 招待コードをコピーしました |  |  |
+| `inviteCodeSend` | invite | (nhóm: invite) | Gửi mã | Send code | コードを送る |  |  |
+| `wsfPasteTitle` | wsf | (nhóm: wsf) | Nhập mã mời | Enter an invite code | 招待コードを入力 |  |  |
+| `wsfPasteHint` | wsf | (nhóm: wsf) | Dán mã mời vào đây | Paste the invite code here | 招待コードを貼り付けてください |  |  |
+| `wsfPasteOpen` | wsf | (nhóm: wsf) | Xem lời mời | View invite | 招待を確認 |  |  |
+| `wsfLoginToSee` | wsf | (nhóm: wsf) | Đăng nhập để xem lời mời | Sign in to view the invite | 招待を確認するにはログインしてください |  |  |
+| `wsfLoginToSeeText` | wsf | (nhóm: wsf) | Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này. | After signing in you’ll come back to this invite. | ログイン後、この招待に戻ります。 |  |  |
+| `wsfLogin` | wsf | (nhóm: wsf) | Đăng nhập | Sign in | ログイン |  |  |
 | `wsfInviteExpired` | wsf | (nhóm: wsf) | Liên kết đã hết hạn | The link has expired | リンクの有効期限が切れました |  |  |
 | `wsfInviteRevoked` | wsf | (nhóm: wsf) | Liên kết không còn hiệu lực | The link is no longer valid | リンクは無効になりました |  |  |
 | `wsfInviteRevokedText` | wsf | (nhóm: wsf) | Quản trị viên đã thu hồi liên kết này. Bạn chưa thể tham gia bằng nó. | An admin revoked this link. You can't join with it. | 管理者がこのリンクを取り消しました。これでは参加できません。 |  |  |
@@ -3670,3 +3704,21 @@ Tổng: 3644 chuỗi; pháp lý 53; có tham số/số nhiều 321; còn lại 3
 | `localMigFailText` | local | (nhóm: local) | Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau. | What was already moved is kept. You can try again now, or the app will ask again next time you open it. | 移せた分はそのまま残ります。今すぐ再試行するか、次回アプリを開いたときにもう一度確認します。 |  |  |
 | `localMigRetry` | local | (nhóm: local) | Thử lại | Try again | 再試行 |  |  |
 | `localMigClose` | local | (nhóm: local) | Đóng | Close | 閉じる |  |  |
+| `localDataTitle` | local | (nhóm: local) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
+| `localDataLead` | local | (nhóm: local) | Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy. | What you created before signing in is still on this device. You can move it into your account any time; nothing is removed from the device. | ログイン前に作成した内容はこの端末に残っています。いつでもアカウントに移せます。端末からは何も削除されません。 |  |  |
+| `localDataNone` | local | (nhóm: local) | Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào. | There is no signed-out data on this device, or you are not signed in to a real account yet, so nothing can be moved. | この端末にログイン前のデータがないか、実際のアカウントにログインしていないため移せません。 |  |  |
+| `localDataStateNever` | local | (nhóm: local) | Chưa đưa vào tài khoản | Not moved into your account | アカウントに未移行 |  |  |
+| `localDataStateDone` | local | (nhóm: local) | Đã đưa vào tài khoản | Moved into your account | アカウントに移行済み |  |  |
+| `localDataStateInProgress` | local | (nhóm: local) | Đang đưa dở, chưa xong | Move started, not finished | 移行が途中です |  |  |
+| `localDataMove` | local | (nhóm: local) | Đưa vào tài khoản | Move into account | アカウントに移す |  |  |
+| `localDataResume` | local | (nhóm: local) | Tiếp tục đưa | Continue moving | 移行を続ける |  |  |
+| `localDataUndo` | local | (nhóm: local) | Hoàn tác lần đưa | Undo the move | 移行を元に戻す |  |  |
+| `localDataUndoAskTitle` | local | (nhóm: local) | Gỡ những gì vừa đưa khỏi tài khoản? | Remove what was just moved from your account? | 移したデータをアカウントから削除しますか？ |  |  |
+| `localDataUndoAskText` | local | (nhóm: local) | Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau. | Only records created by the move and not edited by you are removed. The originals on this device are untouched and you can move them again later. | 移行で作られ、編集していない項目だけを削除します。この端末の元データには触れず、後で再度移せます。 |  |  |
+| `localDataUndoConfirm` | local | (nhóm: local) | Hoàn tác | Undo | 元に戻す |  |  |
+| `localDataUndoCancel` | local | (nhóm: local) | Giữ lại | Keep | 残す |  |  |
+| `localMigPausedTitle` | local | (nhóm: local) | Tạm dừng | Paused | 一時停止 |  |  |
+| `localMigPausedText` | local | (nhóm: local) | Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai. | The send queue is full or a usage limit was reached. Everything moved so far is kept; tap Continue in a few minutes or tomorrow. | 送信キューが満杯か、利用上限に達しました。ここまでに移した分は保持されます。数分後または明日に「続ける」を押してください。 |  |  |
+| `localMigResume` | local | (nhóm: local) | Tiếp tục | Continue | 続ける |  |  |
+| `settingsCatItemLocalDataTitle` | settings | (nhóm: settings) | Dữ liệu trên máy này | Data on this device | この端末のデータ |  |  |
+| `settingsCatItemLocalDataDesc` | settings | (nhóm: settings) | Đưa vào tài khoản, hoàn tác trong 7 ngày | Move into your account, undo within 7 days | アカウントへ移行、7日以内なら元に戻せます |  |  |

@@ -164,7 +164,7 @@ class MemberRow extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Flexible(child: Text(member.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
+              Flexible(child: Text(member.name.isEmpty ? context.l10n.membersPageNoName : member.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3))),
               if (isMe) Container(
                 margin: const EdgeInsets.only(left: AppTokens.s1h),
                 padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.dPx),
@@ -176,7 +176,7 @@ class MemberRow extends StatelessWidget {
           ]),
         ),
         const SizedBox(width: AppTokens.s2),
-        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.membersPageChangeRoleOf(member.name)),
+        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.membersPageChangeRoleOf(member.name.isEmpty ? context.l10n.membersPageNoName : member.name)),
       ]),),
     );
   }

@@ -6,7 +6,7 @@ import { getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore } from 'firebase-admin/firestore';
 import type { CallableFunction, CallableRequest } from 'firebase-functions/v2/https';
 
-/** Project `demo-*`: Emulator không gọi mạng và không chạm `teamnotes-dev`. */
+/** Project `demo-*`: Emulator không gọi mạng và không chạm `best-note-cfce7`. */
 export const TEST_PROJECT = 'demo-best-note-functions';
 
 /** Lý do bỏ qua test (không có Emulator), hoặc `undefined` khi chạy được. */

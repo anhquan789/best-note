@@ -2733,6 +2733,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '管理者はメール招待またはロール変更でのみ付与されます — リンクは転送される可能性があるため、リンクでは付与されません。';
 
   @override
+  String get linkShareRoleNoAdminCode =>
+      '管理者は、参加後にロールを変更して任命します。招待コードでは任命できません。';
+
+  @override
+  String get linkShareMessageNoNameCode =>
+      '宛先を間違えても分からないよう、メッセージにワークスペース名を入れないでください。';
+
+  @override
   String get linkShareTtlLabel => '有効期限';
 
   @override
@@ -2780,6 +2788,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get linkShareShownOnce => 'リンクが表示されるのは1回だけです。今すぐコピーまたは送信してください。';
+
+  @override
+  String get inviteCodeTitle => '招待コードを送る';
+
+  @override
+  String get inviteCodeManage => 'コードの管理と取り消し';
 
   @override
   String get linkShareForbidden => 'この操作を行う権限がありません';
@@ -5594,6 +5608,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsAdminErrUndoExpired => '元に戻せる期限が過ぎました';
 
   @override
+  String get wsAdminErrPendingDeletion => 'このワークスペースは削除待ちです。先に削除を取り消してください';
+
+  @override
+  String get wsAdminErrRecentLogin => '安全のため、一度ログアウトして再度ログインしてからお試しください';
+
+  @override
+  String get wsAdminErrLimit => '無料プランの上限に達しました';
+
+  @override
+  String get errWorkspacePendingDeletion => '削除待ちのため、メンバーは変更できません。';
+
+  @override
+  String get wsAdminCreateTitle => '共有ワークスペースを作成';
+
+  @override
+  String get wsAdminCreateName => 'ワークスペース名';
+
+  @override
+  String get membersPageNoName => '名前未設定';
+
+  @override
   String membersPageCount(int n) {
     return 'メンバー · $n';
   }
@@ -8036,6 +8071,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authProfileSaved => 'プロフィールを保存しました';
 
   @override
+  String get authProfileNotShared => 'この端末に保存しました。オンラインになるとアカウントの名前が自動で更新されます';
+
+  @override
   String get authProfileNameEmpty => '表示名を入力してください';
 
   @override
@@ -8370,6 +8408,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get syncRejectedRowSub => '多くは編集権限がなくなったため';
+
+  @override
+  String authDelSharedBlocked(String names) {
+    return 'あなたがオーナーのワークスペース：$names。アカウントを削除する前に、オーナー権限を譲渡するか削除してください。';
+  }
+
+  @override
+  String authDelSharedPending(String names) {
+    return '削除待ち：$names。アカウントを削除すると、この削除は誰も取り消せません。';
+  }
+
+  @override
+  String get syncRejectedSharedSub => '共有ワークスペースの変更を含みます。この端末に保存されています';
 
   @override
   String get syncOnDeviceSection => 'この端末のデータ';
@@ -9100,6 +9151,57 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsfInviteNotFoundText => 'このリンクは正しくないか削除されています。送ってくれた人に確認してください。';
+
+  @override
+  String get errInviteInvalid => '招待コードが正しくないか、期限切れ、または取り消されています。';
+
+  @override
+  String get errInviteJoinBlocked =>
+      '参加できません。ワークスペースが満員か、試行回数が多すぎます。しばらくしてからお試しください。';
+
+  @override
+  String get linkShareLimit => '招待の上限に達しました。一部を取り消すか、後でお試しください';
+
+  @override
+  String get inviteCodeHeadline => '招待コードでメンバーを招待';
+
+  @override
+  String get inviteCodeShownOnce => 'コードは一度だけ表示され、1人が使用できます。今すぐコピーか送信してください。';
+
+  @override
+  String get inviteCodeCreate => '招待コードを作成';
+
+  @override
+  String get inviteCodeCopy => 'コードをコピー';
+
+  @override
+  String get inviteCodeCopied => '招待コードをコピーしました';
+
+  @override
+  String get inviteCodeSend => 'コードを送る';
+
+  @override
+  String get wsfPasteTitle => '招待コードを入力';
+
+  @override
+  String get wsfPasteHint => '招待コードを貼り付けてください';
+
+  @override
+  String get wsfPasteOpen => '招待を確認';
+
+  @override
+  String get wsfLoginToSee => '招待を確認するにはログインしてください';
+
+  @override
+  String get wsfLoginToSeeText => 'ログイン後、この招待に戻ります。';
+
+  @override
+  String get wsfLogin => 'ログイン';
+
+  @override
+  String wsfJoinedPlain(String role) {
+    return '$roleとして参加しました。';
+  }
 
   @override
   String get wsfInviteExpired => 'リンクの有効期限が切れました';
@@ -11777,4 +11879,76 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get localMigClose => '閉じる';
+
+  @override
+  String get localDataTitle => 'この端末のデータ';
+
+  @override
+  String get localDataLead =>
+      'ログイン前に作成した内容はこの端末に残っています。いつでもアカウントに移せます。端末からは何も削除されません。';
+
+  @override
+  String get localDataNone => 'この端末にログイン前のデータがないか、実際のアカウントにログインしていないため移せません。';
+
+  @override
+  String get localDataStateNever => 'アカウントに未移行';
+
+  @override
+  String get localDataStateDone => 'アカウントに移行済み';
+
+  @override
+  String get localDataStateInProgress => '移行が途中です';
+
+  @override
+  String get localDataMove => 'アカウントに移す';
+
+  @override
+  String get localDataResume => '移行を続ける';
+
+  @override
+  String localDataUndoInfo(int days) {
+    return 'あと$days日以内なら元に戻せます。移行で作られ、まだ編集していない項目だけが削除されます。';
+  }
+
+  @override
+  String get localDataUndo => '移行を元に戻す';
+
+  @override
+  String get localDataUndoAskTitle => '移したデータをアカウントから削除しますか？';
+
+  @override
+  String get localDataUndoAskText =>
+      '移行で作られ、編集していない項目だけを削除します。この端末の元データには触れず、後で再度移せます。';
+
+  @override
+  String get localDataUndoConfirm => '元に戻す';
+
+  @override
+  String get localDataUndoCancel => '残す';
+
+  @override
+  String localDataUndoResult(int removed) {
+    return 'アカウントから$removed件を削除しました。';
+  }
+
+  @override
+  String localDataUndoKept(int kept) {
+    return '編集済みまたは使用中の$kept件は残しました。';
+  }
+
+  @override
+  String get localMigPausedTitle => '一時停止';
+
+  @override
+  String get localMigPausedText =>
+      '送信キューが満杯か、利用上限に達しました。ここまでに移した分は保持されます。数分後または明日に「続ける」を押してください。';
+
+  @override
+  String get localMigResume => '続ける';
+
+  @override
+  String get settingsCatItemLocalDataTitle => 'この端末のデータ';
+
+  @override
+  String get settingsCatItemLocalDataDesc => 'アカウントへ移行、7日以内なら元に戻せます';
 }

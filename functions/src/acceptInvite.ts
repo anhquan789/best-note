@@ -2,6 +2,7 @@ import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { invalidInvite, inviteRef, isActive, parseToken, takeRate, type InviteData } from './invite_common';
 import { PLAN_LIMITS, RATE_LIMITS } from './limits';
+import { profileFromToken } from './profile';
 import { membershipRef, roleOf, wsRef, writeAudit } from './workspace_common';
 
 /**
@@ -29,7 +30,7 @@ export const acceptInvite = onCall(async (request) => {
     const count = Number(wsSnap.data()?.memberCount ?? 0);
     if (count >= PLAN_LIMITS.free.members) throw new HttpsError('resource-exhausted', `Không gian đã đủ ${PLAN_LIMITS.free.members} thành viên (gói miễn phí)`);
 
-    txn.set(wsRef(db, wid).collection('members').doc(uid), { role: inv.role, joinedAt: FieldValue.serverTimestamp(), invitedBy: inv.createdBy, joinedVia: 'link' });
+    txn.set(wsRef(db, wid).collection('members').doc(uid), { role: inv.role, joinedAt: FieldValue.serverTimestamp(), invitedBy: inv.createdBy, joinedVia: 'link', ...profileFromToken(request.auth?.token) });
     txn.set(membershipRef(db, uid, wid), { wid, role: inv.role, joinedAt: FieldValue.serverTimestamp() });
     txn.update(wsRef(db, wid), { memberCount: FieldValue.increment(1) });
     txn.update(invRef, { uses: FieldValue.increment(1), lastUsedAt: FieldValue.serverTimestamp() });

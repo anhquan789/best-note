@@ -31,6 +31,9 @@ abstract class FirebaseAuthGateway {
 
   /// Xóa vĩnh viễn tài khoản của người dùng hiện tại. Cần đăng nhập lại gần đây (`requires-recent-login`). Chưa đăng nhập → `no-current-user`.
   Future<void> deleteCurrentUser();
+
+  /// Đổi tên hiển thị của người dùng hiện tại và LÀM MỚI token để tên mới có trong token ngay. Chưa đăng nhập → `no-current-user`.
+  Future<void> updateDisplayName(String name);
 }
 
 /// Mã lỗi Firebase → mã của app. Sai mật khẩu và không có tài khoản đều thành [AuthErrorCode.wrongCredentials] để không lộ email nào đã đăng ký.

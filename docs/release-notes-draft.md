@@ -156,7 +156,11 @@
 
 - Xóa tài khoản ở máy khách (gói Spark, không Functions). _(nguồn: docs/features/account-delete-client)_
 - Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
+- Chủ sở hữu, quản trị viên tạo mã mời; người nhận dán mã, xem tên không gian và vai, rồi tham gia. _(nguồn: docs/features/app-invite-real)_
 - Người dùng bật khóa app bằng xác thực của hệ điều hành (Face ID / vân tay / mật mã máy); app che nội dung khi vào màn hình đa nhiệm và hỏi xác thực lại sau khoảng thời gian chờ… _(nguồn: docs/features/app-lock)_
+- Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện). _(nguồn: docs/features/app-multi-workspace-sync)_
+- Xóa tài khoản không để lại hồ sơ trong không gian chung; thay đổi bị máy chủ từ chối ở không gian chung không bị giấu. _(nguồn: docs/features/app-workspace-account-cleanup)_
+- Người đã đăng nhập thật tạo được không gian chung, thấy các không gian mình thuộc và quản trị thành viên qua Cloud Functions. _(nguồn: docs/features/app-workspace-real-admin)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
 - Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
@@ -169,6 +173,7 @@
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
+- Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức. _(nguồn: docs/features/local-migration-settings)_
 - Phần tính lời nhắc, đồng bộ và xin quyền đã có, nhưng ở release không có bộ lập lịch thật nên lời nhắc "chưa khả dụng": không có thông báo nào hiện. _(nguồn: docs/features/local-reminders)_
 - Đăng nhập trung thực khi chưa có đăng nhập đám mây. _(nguồn: docs/features/login-local-mode-honest)_
 - Ở cỡ chữ 200%, tờ ngày bên dưới (cao tối đa 34% màn) ép lưới tháng còn ~17dp mỗi hàng ở hàng cuối, nên ô ngày nhỏ hơn 44dp và bị cắt (ảnh "trước"). _(nguồn: docs/features/month-grid-200-scale)_
@@ -189,6 +194,7 @@
 - Lần đầu **nối đồng bộ Firestore vào app**, nhưng an toàn theo quyết định của chủ dự án: **mặc định TẮT**, hỏi **một lần**, chỉ chạy khi đủ **ba điều kiện**, ghi chú khóa **không… _(nguồn: docs/features/sync-status-real)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
+- Chủ sở hữu và quản trị viên đổi được tên, màu không gian chung; đổi tên hồ sơ thì thành viên khác thấy tên mới. _(nguồn: docs/features/workspace-info-real)_
 
 ## Nội bộ (không đưa vào Có gì mới)
 
@@ -196,6 +202,7 @@
 - a11y-reading-order-new-screens: nhánh `test/a11y-reading-order-new-screens` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - a11y-semantics: nhánh `chore/a11y-semantics` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - analytics-allowlist-guard: nhánh `test/analytics-allowlist-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- app-content-by-workspace: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-workspace-id-schema: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - attach-file-picker: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
@@ -219,6 +226,7 @@
 - edit-ime-offline: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - firebase-config: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - firebase-emulator-rules: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- firebase-project-best-note: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - first-sync-permission: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - flutter-token-scan-ratchet: nhánh `test/flutter-token-scan-ratchet` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - font-size-ts-helper: nhánh `chore/font-size-ts-helper` là việc nội bộ (test/chore), không đưa vào Có gì mới

@@ -21,7 +21,7 @@ abstract class WorkspaceAdminRepository {
   Future<void> undoDelete(String id);
 }
 
-enum WorkspaceAdminError { unavailable, forbidden, needsNetwork, emptyName, nameTooLong, notFound, removed, ownerMustTransfer, onlyMember, notMember, nameMismatch, invalidTarget, undoExpired }
+enum WorkspaceAdminError { unavailable, forbidden, needsNetwork, emptyName, nameTooLong, notFound, removed, ownerMustTransfer, onlyMember, notMember, nameMismatch, invalidTarget, undoExpired, pendingDeletion, recentLoginRequired, limitReached }
 
 class WorkspaceAdminException implements Exception {
   const WorkspaceAdminException(this.error);

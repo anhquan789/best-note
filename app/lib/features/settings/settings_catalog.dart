@@ -79,6 +79,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(hasDesc: true, id: 'storage', icon: 'folder', keywords: 'dung luong storage bo nho cache xoa bo nho dem tep file anh', route: '/settings/storage'),
     SettingsItem(hasDesc: true, id: 'offline', icon: 'cloud', keywords: 'ngoai tuyen offline tai truoc download preload', route: '/settings/offline'),
     SettingsItem(hasDesc: true, id: 'sync', icon: 'cloud_sync', keywords: 'dong bo sync wifi tiet kiem du lieu low data', route: '/settings/sync'),
+    SettingsItem(hasDesc: true, id: 'local-data', icon: 'folder', keywords: 'du lieu tren may nay local chua dang nhap dua vao tai khoan chuyen hoan tac 7 ngay migrate undo', route: '/settings/local-data'),
     SettingsItem(hasDesc: true, id: 'offline-actions', icon: 'cloud_off', keywords: 'can mang ngoai tuyen offline thao tac network khong co mang', route: '/settings/offline-actions'),
     SettingsItem(hasDesc: true, id: 'log', icon: 'refresh', keywords: 'nhat ky cai dat log lich su thay doi hoan tac dat lai mac dinh reset', route: '/settings/log'),
     SettingsItem(hasDesc: true, id: 'sync-status', icon: 'refresh', keywords: 'dong bo sync trang thai status trung tam hang doi queue pending', route: '/notes/sync'),

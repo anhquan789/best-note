@@ -4,9 +4,16 @@ import '../../core/models/workspace_role.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_share_link_gateway.dart';
 import '../repositories/share_link_gateway.dart';
+import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../share/share_links.dart';
+import '../workspace/cloud_invites.dart';
+import 'cloud_workspace_providers.dart';
+import 'sync_providers.dart' show docStoreProvider;
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
 import 'share_providers.dart';
+
+export '../share/share_links.dart' show ShareLinkError, ShareLinkException;
 
 /// Cổng liên kết: null (ẩn chia sẻ) khi flavor không có tên miền (prod chưa có) hoặc release chưa nối bản thật (TODO M4).
 final shareLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
@@ -14,17 +21,19 @@ final shareLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
   return FakeShareLinkGateway();
 });
 
+/// Cổng của LỜI MỜI cho không gian đang mở.
+final inviteLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
+  if (ref.watch(cloudAdminUidProvider) == null) return ref.watch(shareLinkGatewayProvider);
+  final wid = ref.watch(currentWorkspaceIdProvider);
+  if (wid == localWorkspaceId) return null; // không gian cá nhân không mời ai
+  return CloudShareLinkGateway(store: ref.watch(docStoreProvider)!, functions: ref.watch(functionsGatewayProvider)!, wid: wid, now: ref.watch(clockProvider));
+});
+
+/// Mời bằng mã để sao chép (chưa có tên miền cho liên kết).
+final inviteUsesCodeProvider = Provider<bool>((ref) => ref.watch(cloudAdminUidProvider) != null);
+
 /// Cổng gửi ra bảng chia sẻ của hệ điều hành; null thì chỉ có nút Sao chép.
 final sharePortProvider = Provider<SharePort?>((ref) => ref.watch(releaseModeProvider) ? null : FakeSharePort());
-
-enum ShareLinkError { unavailable, forbidden, needsNetwork, messageLeaks, failed }
-
-class ShareLinkException implements Exception {
-  const ShareLinkException(this.error);
-  final ShareLinkError error;
-  @override
-  String toString() => 'ShareLinkException($error)';
-}
 
 /// Liên kết mời của không gian đang mở: tạo (Chủ sở hữu/Quản trị viên, cần mạng, lời nhắn không nêu tên không gian), thu hồi, liệt kê.
 /// Token gốc chỉ trả về MỘT LẦN lúc tạo; danh sách chỉ có bản ghi (không có token).
@@ -33,13 +42,13 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
 
   @override
   Future<List<LinkRecord>> build() async {
-    final g = ref.watch(shareLinkGatewayProvider);
+    final g = ref.watch(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     return g.list(kind: LinkKind.invite, targetId: _ws);
   }
 
   Future<IssuedLink> create({required WorkspaceRole role, required LinkTtl ttl, int? maxUses, String message = ''}) async {
-    final g = ref.read(shareLinkGatewayProvider);
+    final g = ref.read(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     if (!ref.read(currentRoleProvider).canAdmin) throw const ShareLinkException(ShareLinkError.forbidden);
     if (ref.read(offlineProvider)) throw const ShareLinkException(ShareLinkError.needsNetwork);
@@ -48,6 +57,8 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
     final IssuedLink issued;
     try {
       issued = await g.issue(kind: LinkKind.invite, targetId: _ws, role: role, ttl: ttl.duration, maxUses: maxUses);
+    } on ShareLinkException {
+      rethrow;
     } on ArgumentError {
       throw const ShareLinkException(ShareLinkError.forbidden);
     } catch (_) {
@@ -58,12 +69,14 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
   }
 
   Future<void> revoke(String id) async {
-    final g = ref.read(shareLinkGatewayProvider);
+    final g = ref.read(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     if (!ref.read(currentRoleProvider).canAdmin) throw const ShareLinkException(ShareLinkError.forbidden);
     if (ref.read(offlineProvider)) throw const ShareLinkException(ShareLinkError.needsNetwork);
     try {
       await g.revoke(id);
+    } on ShareLinkException {
+      rethrow;
     } catch (_) {
       throw const ShareLinkException(ShareLinkError.failed);
     }

@@ -2833,6 +2833,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Admin is only granted via an email invite or a role change — not through a link, because links can be forwarded.';
 
   @override
+  String get linkShareRoleNoAdminCode =>
+      'Make someone an admin by changing their role after they join, not with an invite code.';
+
+  @override
+  String get linkShareMessageNoNameCode =>
+      'Keep the workspace name out of the note, so a wrong recipient learns nothing.';
+
+  @override
   String get linkShareTtlLabel => 'Expires after';
 
   @override
@@ -2883,6 +2891,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linkShareShownOnce =>
       'The link is shown only once. Copy or send it now.';
+
+  @override
+  String get inviteCodeTitle => 'Send an invite code';
+
+  @override
+  String get inviteCodeManage => 'Manage and revoke codes';
 
   @override
   String get linkShareForbidden => 'You don\'t have permission to do this';
@@ -5918,6 +5932,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wsAdminErrUndoExpired => 'The undo window has passed';
 
   @override
+  String get wsAdminErrPendingDeletion =>
+      'This workspace is waiting to be deleted. Undo the deletion first';
+
+  @override
+  String get wsAdminErrRecentLogin =>
+      'For your security, sign out, sign in again, then retry';
+
+  @override
+  String get wsAdminErrLimit => 'You have reached the limit of the free plan';
+
+  @override
+  String get errWorkspacePendingDeletion =>
+      'This workspace is waiting to be deleted, so members can’t be changed.';
+
+  @override
+  String get wsAdminCreateTitle => 'Create a shared workspace';
+
+  @override
+  String get wsAdminCreateName => 'Workspace name';
+
+  @override
+  String get membersPageNoName => 'No name yet';
+
+  @override
   String membersPageCount(int n) {
     return 'Members · $n';
   }
@@ -8623,6 +8661,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authProfileSaved => 'Profile saved';
 
   @override
+  String get authProfileNotShared =>
+      'Saved on this device. Your account name will update when you’re back online';
+
+  @override
   String get authProfileNameEmpty => 'Please enter a display name';
 
   @override
@@ -8981,6 +9023,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get syncRejectedRowSub => 'Usually because edit access was lost';
+
+  @override
+  String authDelSharedBlocked(String names) {
+    return 'You still own: $names. Transfer ownership or delete these workspaces before deleting your account.';
+  }
+
+  @override
+  String authDelSharedPending(String names) {
+    return 'Waiting to be deleted: $names. Once your account is deleted, nobody can undo this.';
+  }
+
+  @override
+  String get syncRejectedSharedSub =>
+      'Includes shared workspace changes, still kept on this device';
 
   @override
   String get syncOnDeviceSection => 'On this device';
@@ -9788,6 +9844,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsfInviteNotFoundText =>
       'This link is wrong or was deleted. Check with the person who sent it to you.';
+
+  @override
+  String get errInviteInvalid =>
+      'This invite code is wrong, has expired or was revoked.';
+
+  @override
+  String get errInviteJoinBlocked =>
+      'Couldn’t join: the workspace is full or you’ve tried too many times. Try again later.';
+
+  @override
+  String get linkShareLimit =>
+      'You’ve reached the invite limit. Revoke some or try again later';
+
+  @override
+  String get inviteCodeHeadline => 'Invite teammates with an invite code';
+
+  @override
+  String get inviteCodeShownOnce =>
+      'The code is shown once and works for one person. Copy or send it now.';
+
+  @override
+  String get inviteCodeCreate => 'Create invite code';
+
+  @override
+  String get inviteCodeCopy => 'Copy code';
+
+  @override
+  String get inviteCodeCopied => 'Invite code copied';
+
+  @override
+  String get inviteCodeSend => 'Send code';
+
+  @override
+  String get wsfPasteTitle => 'Enter an invite code';
+
+  @override
+  String get wsfPasteHint => 'Paste the invite code here';
+
+  @override
+  String get wsfPasteOpen => 'View invite';
+
+  @override
+  String get wsfLoginToSee => 'Sign in to view the invite';
+
+  @override
+  String get wsfLoginToSeeText =>
+      'After signing in you’ll come back to this invite.';
+
+  @override
+  String get wsfLogin => 'Sign in';
+
+  @override
+  String wsfJoinedPlain(String role) {
+    return 'You joined as $role.';
+  }
 
   @override
   String get wsfInviteExpired => 'The link has expired';
@@ -12734,4 +12845,97 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get localMigClose => 'Close';
+
+  @override
+  String get localDataTitle => 'Data on this device';
+
+  @override
+  String get localDataLead =>
+      'What you created before signing in is still on this device. You can move it into your account any time; nothing is removed from the device.';
+
+  @override
+  String get localDataNone =>
+      'There is no signed-out data on this device, or you are not signed in to a real account yet, so nothing can be moved.';
+
+  @override
+  String get localDataStateNever => 'Not moved into your account';
+
+  @override
+  String get localDataStateDone => 'Moved into your account';
+
+  @override
+  String get localDataStateInProgress => 'Move started, not finished';
+
+  @override
+  String get localDataMove => 'Move into account';
+
+  @override
+  String get localDataResume => 'Continue moving';
+
+  @override
+  String localDataUndoInfo(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days more days',
+      one: '1 more day',
+    );
+    return 'You can undo for $_temp0. Only records the move created and you haven\'t edited are removed.';
+  }
+
+  @override
+  String get localDataUndo => 'Undo the move';
+
+  @override
+  String get localDataUndoAskTitle =>
+      'Remove what was just moved from your account?';
+
+  @override
+  String get localDataUndoAskText =>
+      'Only records created by the move and not edited by you are removed. The originals on this device are untouched and you can move them again later.';
+
+  @override
+  String get localDataUndoConfirm => 'Undo';
+
+  @override
+  String get localDataUndoCancel => 'Keep';
+
+  @override
+  String localDataUndoResult(int removed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      removed,
+      locale: localeName,
+      other: '$removed records',
+      one: '1 record',
+    );
+    return 'Removed $_temp0 from your account.';
+  }
+
+  @override
+  String localDataUndoKept(int kept) {
+    String _temp0 = intl.Intl.pluralLogic(
+      kept,
+      locale: localeName,
+      other: '$kept records',
+      one: '1 record',
+    );
+    return 'Kept $_temp0 you edited or that are still in use.';
+  }
+
+  @override
+  String get localMigPausedTitle => 'Paused';
+
+  @override
+  String get localMigPausedText =>
+      'The send queue is full or a usage limit was reached. Everything moved so far is kept; tap Continue in a few minutes or tomorrow.';
+
+  @override
+  String get localMigResume => 'Continue';
+
+  @override
+  String get settingsCatItemLocalDataTitle => 'Data on this device';
+
+  @override
+  String get settingsCatItemLocalDataDesc =>
+      'Move into your account, undo within 7 days';
 }

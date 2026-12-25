@@ -1537,6 +1537,8 @@
   "linkShareInviteHeadline": "Mời đồng đội vào bằng một liên kết",
   "linkShareRoleLabel": "Vai trò khi vào",
   "linkShareRoleNoAdmin": "Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.",
+  "linkShareRoleNoAdminCode": "Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời.",
+  "linkShareMessageNoNameCode": "Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết.",
   "linkShareTtlLabel": "Hạn dùng",
   "linkShareTtlDay": "24 giờ",
   "linkShareTtlWeek": "7 ngày",
@@ -1553,6 +1555,8 @@
   "linkShareWhatNonUsersSee": "Người chưa cài app sẽ thấy gì?",
   "linkShareCreateLink": "Tạo liên kết",
   "linkShareShownOnce": "Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.",
+  "inviteCodeTitle": "Gửi mã mời",
+  "inviteCodeManage": "Quản lý và thu hồi mã",
   "linkShareForbidden": "Bạn không có quyền thực hiện thao tác này",
   "linkShareOpenTitle": "Mở liên kết",
   "linkShareOpenEvent": "Mở sự kiện",
@@ -2743,6 +2747,13 @@
   "wsAdminErrNameMismatch": "Tên bạn gõ chưa khớp với tên không gian",
   "wsAdminErrInvalidTarget": "Người nhận phải đang là thành viên khác của không gian này",
   "wsAdminErrUndoExpired": "Đã quá hạn hoàn tác",
+  "wsAdminErrPendingDeletion": "Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước",
+  "wsAdminErrRecentLogin": "Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại",
+  "wsAdminErrLimit": "Đã đạt giới hạn của gói miễn phí",
+  "errWorkspacePendingDeletion": "Không gian đang chờ xóa nên chưa đổi thành viên được.",
+  "wsAdminCreateTitle": "Tạo không gian chung",
+  "wsAdminCreateName": "Tên không gian",
+  "membersPageNoName": "Chưa đặt tên",
   "membersPageCount": "Thành viên · {n}",
   "@membersPageCount": {
     "placeholders": {
@@ -4038,6 +4049,7 @@
   "authProfileUndo": "Hoàn tác",
   "authProfileSave": "Lưu",
   "authProfileSaved": "Đã lưu hồ sơ",
+  "authProfileNotShared": "Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng",
   "authProfileNameEmpty": "Vui lòng nhập tên hiển thị",
   "authProfileNameTooLong": "Tên quá dài (tối đa 40 ký tự)",
   "authExpiredDeletedTitle": "Tài khoản không còn tồn tại",
@@ -4174,6 +4186,11 @@
   "syncConflictsRow": "Xung đột cần gộp",
   "syncConflictsRowSub": "Gộp để không mất chữ nào",
   "syncRejectedRowSub": "Thường do hết quyền sửa",
+  "authDelSharedBlocked": "Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản.",
+  "@authDelSharedBlocked": {"placeholders": {"names": {"type": "String"}}},
+  "authDelSharedPending": "Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa.",
+  "@authDelSharedPending": {"placeholders": {"names": {"type": "String"}}},
+  "syncRejectedSharedSub": "Có thay đổi ở không gian chung, vẫn giữ trên máy này",
   "syncOnDeviceSection": "Dữ liệu trên máy",
   "syncViewOfflineRow": "Xem được khi ngoại tuyến",
   "syncViewOfflineSub": "Ghi chú và lịch đã lưu trên máy",
@@ -4579,6 +4596,23 @@
   },
   "wsfInviteNotFound": "Không tìm thấy lời mời",
   "wsfInviteNotFoundText": "Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.",
+  "errInviteInvalid": "Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.",
+  "errInviteJoinBlocked": "Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau.",
+  "linkShareLimit": "Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau",
+  "inviteCodeHeadline": "Mời đồng đội bằng một mã mời",
+  "inviteCodeShownOnce": "Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay.",
+  "inviteCodeCreate": "Tạo mã mời",
+  "inviteCodeCopy": "Sao chép mã",
+  "inviteCodeCopied": "Đã sao chép mã mời",
+  "inviteCodeSend": "Gửi mã",
+  "wsfPasteTitle": "Nhập mã mời",
+  "wsfPasteHint": "Dán mã mời vào đây",
+  "wsfPasteOpen": "Xem lời mời",
+  "wsfLoginToSee": "Đăng nhập để xem lời mời",
+  "wsfLoginToSeeText": "Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này.",
+  "wsfLogin": "Đăng nhập",
+  "wsfJoinedPlain": "Bạn vào với vai trò {role}.",
+  "@wsfJoinedPlain": {"placeholders": {"role": {"type": "String"}}},
   "wsfInviteExpired": "Liên kết đã hết hạn",
   "wsfInviteExpiredText": "Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin {name} một liên kết mới.",
   "@wsfInviteExpiredText": {
@@ -6115,5 +6149,47 @@
   "localMigFailTitle": "Chưa đưa xong",
   "localMigFailText": "Phần đã đưa được vẫn giữ nguyên. Bạn có thể thử lại ngay, hoặc app sẽ hỏi tiếp lần mở sau.",
   "localMigRetry": "Thử lại",
-  "localMigClose": "Đóng"
+  "localMigClose": "Đóng",
+  "localDataTitle": "Dữ liệu trên máy này",
+  "localDataLead": "Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy.",
+  "localDataNone": "Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào.",
+  "localDataStateNever": "Chưa đưa vào tài khoản",
+  "localDataStateDone": "Đã đưa vào tài khoản",
+  "localDataStateInProgress": "Đang đưa dở, chưa xong",
+  "localDataMove": "Đưa vào tài khoản",
+  "localDataResume": "Tiếp tục đưa",
+  "localDataUndoInfo": "Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa.",
+  "@localDataUndoInfo": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "localDataUndo": "Hoàn tác lần đưa",
+  "localDataUndoAskTitle": "Gỡ những gì vừa đưa khỏi tài khoản?",
+  "localDataUndoAskText": "Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau.",
+  "localDataUndoConfirm": "Hoàn tác",
+  "localDataUndoCancel": "Giữ lại",
+  "localDataUndoResult": "Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản.",
+  "@localDataUndoResult": {
+    "placeholders": {
+      "removed": {
+        "type": "int"
+      }
+    }
+  },
+  "localDataUndoKept": "Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng.",
+  "@localDataUndoKept": {
+    "placeholders": {
+      "kept": {
+        "type": "int"
+      }
+    }
+  },
+  "localMigPausedTitle": "Tạm dừng",
+  "localMigPausedText": "Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.",
+  "localMigResume": "Tiếp tục",
+  "settingsCatItemLocalDataTitle": "Dữ liệu trên máy này",
+  "settingsCatItemLocalDataDesc": "Đưa vào tài khoản, hoàn tác trong 7 ngày"
 }

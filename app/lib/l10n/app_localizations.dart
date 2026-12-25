@@ -5164,6 +5164,18 @@ abstract class AppLocalizations {
   /// **'Quản trị viên chỉ cấp qua lời mời email hoặc đổi vai trò — không qua liên kết, vì liên kết có thể bị chuyển tiếp.'**
   String get linkShareRoleNoAdmin;
 
+  /// No description provided for @linkShareRoleNoAdminCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản trị viên được cấp bằng cách đổi vai trò sau khi người đó đã tham gia, không qua mã mời.'**
+  String get linkShareRoleNoAdminCode;
+
+  /// No description provided for @linkShareMessageNoNameCode.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắn không nêu tên không gian, để người nhận nhầm cũng không biết.'**
+  String get linkShareMessageNoNameCode;
+
   /// No description provided for @linkShareTtlLabel.
   ///
   /// In vi, this message translates to:
@@ -5259,6 +5271,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Liên kết chỉ hiện một lần. Hãy sao chép hoặc gửi ngay.'**
   String get linkShareShownOnce;
+
+  /// No description provided for @inviteCodeTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã mời'**
+  String get inviteCodeTitle;
+
+  /// No description provided for @inviteCodeManage.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quản lý và thu hồi mã'**
+  String get inviteCodeManage;
 
   /// No description provided for @linkShareForbidden.
   ///
@@ -10587,6 +10611,48 @@ abstract class AppLocalizations {
   /// **'Đã quá hạn hoàn tác'**
   String get wsAdminErrUndoExpired;
 
+  /// No description provided for @wsAdminErrPendingDeletion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian đang chờ xóa. Hãy hoàn tác việc xóa trước'**
+  String get wsAdminErrPendingDeletion;
+
+  /// No description provided for @wsAdminErrRecentLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vì an toàn, hãy đăng xuất, đăng nhập lại rồi thử lại'**
+  String get wsAdminErrRecentLogin;
+
+  /// No description provided for @wsAdminErrLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn của gói miễn phí'**
+  String get wsAdminErrLimit;
+
+  /// No description provided for @errWorkspacePendingDeletion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian đang chờ xóa nên chưa đổi thành viên được.'**
+  String get errWorkspacePendingDeletion;
+
+  /// No description provided for @wsAdminCreateTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo không gian chung'**
+  String get wsAdminCreateTitle;
+
+  /// No description provided for @wsAdminCreateName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên không gian'**
+  String get wsAdminCreateName;
+
+  /// No description provided for @membersPageNoName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đặt tên'**
+  String get membersPageNoName;
+
   /// No description provided for @membersPageCount.
   ///
   /// In vi, this message translates to:
@@ -15075,6 +15141,12 @@ abstract class AppLocalizations {
   /// **'Đã lưu hồ sơ'**
   String get authProfileSaved;
 
+  /// No description provided for @authProfileNotShared.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu trên máy này. Tên sẽ tự cập nhật lên tài khoản khi có mạng'**
+  String get authProfileNotShared;
+
   /// No description provided for @authProfileNameEmpty.
   ///
   /// In vi, this message translates to:
@@ -15722,6 +15794,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thường do hết quyền sửa'**
   String get syncRejectedRowSub;
+
+  /// No description provided for @authDelSharedBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn còn làm chủ: {names}. Hãy chuyển quyền hoặc xóa các không gian này rồi mới xóa được tài khoản.'**
+  String authDelSharedBlocked(String names);
+
+  /// No description provided for @authDelSharedPending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chờ xóa: {names}. Sau khi xóa tài khoản, không ai hoàn tác được việc xóa này nữa.'**
+  String authDelSharedPending(String names);
+
+  /// No description provided for @syncRejectedSharedSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có thay đổi ở không gian chung, vẫn giữ trên máy này'**
+  String get syncRejectedSharedSub;
 
   /// No description provided for @syncOnDeviceSection.
   ///
@@ -17066,6 +17156,102 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.'**
   String get wsfInviteNotFoundText;
+
+  /// No description provided for @errInviteInvalid.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.'**
+  String get errInviteInvalid;
+
+  /// No description provided for @errInviteJoinBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tham gia được: không gian đã đủ người hoặc bạn đã thử quá nhiều lần. Hãy thử lại sau.'**
+  String get errInviteJoinBlocked;
+
+  /// No description provided for @linkShareLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đạt giới hạn lời mời. Hãy thu hồi bớt hoặc thử lại sau'**
+  String get linkShareLimit;
+
+  /// No description provided for @inviteCodeHeadline.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mời đồng đội bằng một mã mời'**
+  String get inviteCodeHeadline;
+
+  /// No description provided for @inviteCodeShownOnce.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã chỉ hiện một lần và dùng được cho một người. Hãy sao chép hoặc gửi ngay.'**
+  String get inviteCodeShownOnce;
+
+  /// No description provided for @inviteCodeCreate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mã mời'**
+  String get inviteCodeCreate;
+
+  /// No description provided for @inviteCodeCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép mã'**
+  String get inviteCodeCopy;
+
+  /// No description provided for @inviteCodeCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép mã mời'**
+  String get inviteCodeCopied;
+
+  /// No description provided for @inviteCodeSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã'**
+  String get inviteCodeSend;
+
+  /// No description provided for @wsfPasteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã mời'**
+  String get wsfPasteTitle;
+
+  /// No description provided for @wsfPasteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán mã mời vào đây'**
+  String get wsfPasteHint;
+
+  /// No description provided for @wsfPasteOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lời mời'**
+  String get wsfPasteOpen;
+
+  /// No description provided for @wsfLoginToSee.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập để xem lời mời'**
+  String get wsfLoginToSee;
+
+  /// No description provided for @wsfLoginToSeeText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau khi đăng nhập bạn sẽ quay lại đúng lời mời này.'**
+  String get wsfLoginToSeeText;
+
+  /// No description provided for @wsfLogin.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập'**
+  String get wsfLogin;
+
+  /// No description provided for @wsfJoinedPlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn vào với vai trò {role}.'**
+  String wsfJoinedPlain(String role);
 
   /// No description provided for @wsfInviteExpired.
   ///
@@ -21973,6 +22159,132 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đóng'**
   String get localMigClose;
+
+  /// No description provided for @localDataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy này'**
+  String get localDataTitle;
+
+  /// No description provided for @localDataLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Những gì bạn tạo trước khi đăng nhập vẫn nằm trên máy này. Bạn có thể đưa vào tài khoản bất cứ lúc nào; không có gì bị xóa khỏi máy.'**
+  String get localDataLead;
+
+  /// No description provided for @localDataNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy này không có dữ liệu chưa đăng nhập, hoặc bạn chưa đăng nhập tài khoản thật nên chưa thể đưa vào.'**
+  String get localDataNone;
+
+  /// No description provided for @localDataStateNever.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đưa vào tài khoản'**
+  String get localDataStateNever;
+
+  /// No description provided for @localDataStateDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đưa vào tài khoản'**
+  String get localDataStateDone;
+
+  /// No description provided for @localDataStateInProgress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đưa dở, chưa xong'**
+  String get localDataStateInProgress;
+
+  /// No description provided for @localDataMove.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa vào tài khoản'**
+  String get localDataMove;
+
+  /// No description provided for @localDataResume.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục đưa'**
+  String get localDataResume;
+
+  /// No description provided for @localDataUndoInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể hoàn tác trong {days, plural, other{{days} ngày}} nữa. Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa.'**
+  String localDataUndoInfo(int days);
+
+  /// No description provided for @localDataUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác lần đưa'**
+  String get localDataUndo;
+
+  /// No description provided for @localDataUndoAskTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gỡ những gì vừa đưa khỏi tài khoản?'**
+  String get localDataUndoAskTitle;
+
+  /// No description provided for @localDataUndoAskText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ gỡ bản ghi do lần đưa tạo mà bạn chưa sửa. Bản gốc trên máy này không bị đụng tới và bạn có thể đưa lại sau.'**
+  String get localDataUndoAskText;
+
+  /// No description provided for @localDataUndoConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get localDataUndoConfirm;
+
+  /// No description provided for @localDataUndoCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại'**
+  String get localDataUndoCancel;
+
+  /// No description provided for @localDataUndoResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã gỡ {removed, plural, other{{removed} bản ghi}} khỏi tài khoản.'**
+  String localDataUndoResult(int removed);
+
+  /// No description provided for @localDataUndoKept.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại {kept, plural, other{{kept} bản ghi}} bạn đã sửa hoặc còn đang dùng.'**
+  String localDataUndoKept(int kept);
+
+  /// No description provided for @localMigPausedTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạm dừng'**
+  String get localMigPausedTitle;
+
+  /// No description provided for @localMigPausedText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hàng đợi gửi đang đầy hoặc đã chạm hạn mức. Những gì đã đưa được giữ nguyên; bấm Tiếp tục sau ít phút hoặc ngày mai.'**
+  String get localMigPausedText;
+
+  /// No description provided for @localMigResume.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get localMigResume;
+
+  /// No description provided for @settingsCatItemLocalDataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trên máy này'**
+  String get settingsCatItemLocalDataTitle;
+
+  /// No description provided for @settingsCatItemLocalDataDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đưa vào tài khoản, hoàn tác trong 7 ngày'**
+  String get settingsCatItemLocalDataDesc;
 }
 
 class _AppLocalizationsDelegate
