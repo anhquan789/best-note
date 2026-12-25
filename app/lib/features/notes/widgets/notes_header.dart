@@ -25,6 +25,10 @@ class NotesAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    // Máy hẹp: bỏ mũi tên và khoảng hở giữa các nút để tên không gian còn đọc được.
+    final narrow = MediaQuery.sizeOf(context).width < AppTokens.d360;
+    final iconWidth = narrow ? AppTokens.touchMin : AppTokens.touch;
+    final iconGap = narrow ? 0.0 : AppTokens.s1;
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
@@ -62,8 +66,7 @@ class NotesAppBar extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600, height: _lh)),
                     ),
-                    const SizedBox(width: AppTokens.s2),
-                    AppIcon.sm('chevron_d', color: t.ink),
+                    if (!narrow) ...[const SizedBox(width: AppTokens.s2), AppIcon.sm('chevron_d', color: t.ink)],
                   ],
                 ),
               ),
@@ -74,11 +77,11 @@ class NotesAppBar extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppTokens.s2),
-          _IconBtn('search', context.l10n.notesSearch, t.ink, onTap: () => context.push('/notes/search')),
-          const SizedBox(width: AppTokens.s1),
-          _IconBtn('bell', unread > 0 ? '${context.l10n.notesNotifications}, ${context.l10n.unreadBadgeLabel(unread)}' : context.l10n.notesNotifications, t.ink, key: const Key('bell'), badge: unread > 0 ? UnreadBadge(key: const Key('bell-badge'), count: unread) : null, onTap: () => context.push('/notifications')),
-          const SizedBox(width: AppTokens.s1),
-          _IconBtn('more_v', context.l10n.notesMore, t.ink, onTap: () => _openMore(context)),
+          _IconBtn('search', context.l10n.notesSearch, t.ink, width: iconWidth, onTap: () => context.push('/notes/search')),
+          SizedBox(width: iconGap),
+          _IconBtn('bell', unread > 0 ? '${context.l10n.notesNotifications}, ${context.l10n.unreadBadgeLabel(unread)}' : context.l10n.notesNotifications, t.ink, width: iconWidth, key: const Key('bell'), badge: unread > 0 ? UnreadBadge(key: const Key('bell-badge'), count: unread) : null, onTap: () => context.push('/notifications')),
+          SizedBox(width: iconGap),
+          _IconBtn('more_v', context.l10n.notesMore, t.ink, width: iconWidth, onTap: () => _openMore(context)),
         ],
       ),
     );
@@ -114,7 +117,8 @@ Future<void> _openMore(BuildContext context) async {
 }
 
 class _IconBtn extends StatelessWidget {
-  const _IconBtn(this.icon, this.label, this.color, {super.key, this.onTap, this.badge});
+  const _IconBtn(this.icon, this.label, this.color, {super.key, required this.width, this.onTap, this.badge});
+  final double width;
   final String icon, label;
   final Color color;
   final VoidCallback? onTap;
@@ -132,7 +136,7 @@ class _IconBtn extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: SizedBox(
-            width: AppTokens.touch,
+            width: width,
             height: AppTokens.touch,
             child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [Center(child: AppIcon(icon, color: color)), if (badge != null) Positioned(top: AppTokens.s1, right: 0, child: badge!)]),
           ),
@@ -165,6 +169,8 @@ class SyncRow extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
       child: Row(
         children: [
+          Expanded(
+            child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
           Container(
             height: AppTokens.s8,
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
@@ -178,9 +184,10 @@ class SyncRow extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: AppTokens.s2),
           Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
-          const Spacer(),
+            ]),
+          ),
+          const SizedBox(width: AppTokens.s2),
           Container(
             width: AppTokens.d96,
             padding: const EdgeInsets.all(AppTokens.d3),

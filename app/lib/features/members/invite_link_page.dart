@@ -169,36 +169,27 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
           const SizedBox(height: AppTokens.s1),
           Container(padding: const EdgeInsets.all(AppTokens.s3), decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)), child: Text(inviteLink(ref.watch(appEnvProvider), _url!), key: const Key('invite-link-url'), style: ts(t.ink2, AppTokens.tSm))),
           const SizedBox(height: AppTokens.s2),
-          Row(children: [
-            Expanded(
-              child: KeyedSubtree(
-                key: const Key('invite-copy-link'),
-                child: PillButton(
-                  label: context.l10n.inviteLinkCopy,
-                  kind: BtnKind.tonal,
-                  leading: 'copy',
-                  onTap: () async {
-                    final copiedText = context.l10n.inviteLinkCopied;
-                    await Clipboard.setData(ClipboardData(text: inviteLink(ref.read(appEnvProvider), _url!)));
-                    if (mounted) _toast(copiedText);
-                  },
-                ),
-              ),
+          // Xếp dọc: xếp ngang thì "Sao chép liên kết" xuống hai dòng và hai nút lệch chiều cao.
+          KeyedSubtree(
+            key: const Key('invite-copy-link'),
+            child: PillButton(
+              label: context.l10n.inviteLinkCopy,
+              kind: BtnKind.tonal,
+              leading: 'copy',
+              onTap: () async {
+                final copiedText = context.l10n.inviteLinkCopied;
+                await Clipboard.setData(ClipboardData(text: inviteLink(ref.read(appEnvProvider), _url!)));
+                if (mounted) _toast(copiedText);
+              },
             ),
-            if (port != null) ...[
-              const SizedBox(width: AppTokens.s2),
-              Expanded(
-                child: KeyedSubtree(
-                  key: const Key('invite-send-link'),
-                  child: PillButton(
-                    label: context.l10n.inviteLinkSend,
-                    leading: 'share',
-                    onTap: () => port.shareText(_linkShareText(context)),
-                  ),
-                ),
-              ),
-            ],
-          ]),
+          ),
+          if (port != null) ...[
+            const SizedBox(height: AppTokens.s2),
+            KeyedSubtree(
+              key: const Key('invite-send-link'),
+              child: PillButton(label: context.l10n.inviteLinkSend, leading: 'share', onTap: () => port.shareText(_linkShareText(context))),
+            ),
+          ],
         ],
         const SizedBox(height: AppTokens.s2),
         // Xem trước thẻ trong chat chỉ có nghĩa với liên kết (cần tên miền).
