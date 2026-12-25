@@ -102,19 +102,27 @@ class RejectedResolver {
     if (op == null) return null;
     final doc = await _noteDoc(op);
     if (doc == null) return null;
-    final files = <String>[];
-    final id = await db.transaction(() async {
+    return db.transaction(() async {
       final old = await db.notes.byId(op.entityId);
       final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
-      files.addAll(await AttachmentCleanup(db, recorder).dropForNote(op.entityId));
       await db.outbox.removeForEntity('note', op.entityId);
-      await db.notes.purge(op.entityId);
       await db.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
+      // Chuyển đính kèm TRƯỚC khi gỡ ghi chú cũ: khóa ngoài xóa theo sẽ cuốn mất hàng đính kèm.
+      await _moveAttachments(op.entityId, fresh.id);
+      await db.notes.purge(op.entityId);
       await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
       return fresh.id;
     });
-    await AttachmentCleanup.removeAfterCommit(removeFiles, files);
-    return id;
+  }
+
+  /// Đính kèm đi theo ghi chú mới, tệp trên máy giữ nguyên; thao tác đang chờ của tệp được thay bằng thao tác trỏ sang [to].
+  Future<void> _moveAttachments(String from, String to) async {
+    await db.attachments.moveToNote(from, to);
+    for (final a in await db.attachments.forNote(to)) {
+      final unsent = await db.outbox.hasUnsentCreate('attachment', a.id);
+      await db.outbox.removeForEntity('attachment', a.id);
+      await recorder.record(entity: 'attachment', entityId: a.id, kind: unsent ? OutboxKind.create : OutboxKind.update, payload: attachmentPayload(a), baseRevision: -1);
+    }
   }
 
   /// Không còn quyền sửa ở không gian đang mở: tạo ghi chú MỚI ở không gian cá nhân (tệp đính kèm đi theo), rồi mới gỡ bản ở đây.
