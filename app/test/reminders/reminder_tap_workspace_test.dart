@@ -3,10 +3,12 @@ import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/workspace_notice_host.dart';
+import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
 import 'package:best_note/data/fake/fake_notifications_gateway.dart';
 import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
 import 'package:best_note/data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider;
+import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/providers/reminder_tap_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart';
@@ -19,6 +21,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+
+/// Mất mạng: máy chủ không đọc được nên danh sách chỉ còn không gian trên máy; có mạng lại thì đủ.
+class _FlakyRepo extends FakeWorkspaceAdminRepository {
+  bool online = false;
+  @override
+  Future<List<WorkspaceSummary>> loadAll() async => [
+        const WorkspaceSummary(id: 'local-ws', name: 'Cá nhân', initial: 'C', colorIndex: 0, role: WorkspaceRole.owner),
+        if (online) const WorkspaceSummary(id: 'w2', name: 'Hai', initial: 'H', colorIndex: 2, role: WorkspaceRole.viewer),
+      ];
+}
 
 class _Repo extends FakeWorkspaceAdminRepository {
   @override
@@ -63,7 +75,7 @@ void main() {
 
   group('chạm thông báo', () {
     late GoRouter router;
-    ProviderContainer make() {
+    ProviderContainer make([FakeWorkspaceAdminRepository? repo]) {
       router = GoRouter(routes: [
         GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('HOME'))),
         GoRoute(path: '/calendar/day', builder: (_, _) => const Scaffold(body: Text('DAY'))),
@@ -71,7 +83,7 @@ void main() {
       ]);
       final c = ProviderContainer(overrides: [
         releaseModeProvider.overrideWithValue(true),
-        workspaceAdminRepositoryProvider.overrideWithValue(_Repo()),
+        workspaceAdminRepositoryProvider.overrideWithValue(repo ?? _Repo()),
         currentRoleProvider.overrideWith(_Role.new),
         cloudAdminUidProvider.overrideWithValue('u1'),
         routerProvider.overrideWithValue(router),
@@ -118,8 +130,23 @@ void main() {
         await c.read(reminderTapHandlerProvider)(encodePayload(rem(wid: wid)));
         expect(c.read(currentWorkspaceIdProvider), localWorkspaceId, reason: wid);
         expect(loc(), '/', reason: wid);
-        expect(c.read(reminderGoneNoticeProvider), isTrue, reason: wid);
+        expect(c.read(reminderTapNoticeProvider), ReminderTapNotice.gone, reason: wid);
       }
+    });
+
+    test('mất mạng, dữ liệu w2 vẫn ở trên máy: KHÔNG nói là không còn ở, chỉ nói chưa mở được; có mạng lại thì chạm là mở', () async {
+      final repo = _FlakyRepo();
+      final c = make(repo);
+      await AppDatabase.view(c.read(baseDatabaseProvider), 'w2').syncDeferred.add('notes', 'n1');
+      await c.read(workspacesProvider.future);
+      await c.read(reminderTapHandlerProvider)(encodePayload(rem(wid: 'w2')));
+      expect(c.read(currentWorkspaceIdProvider), localWorkspaceId);
+      expect(loc(), '/');
+      expect(c.read(reminderTapNoticeProvider), ReminderTapNotice.unreachable);
+      repo.online = true;
+      await c.read(reminderTapHandlerProvider)(encodePayload(rem(wid: 'w2')));
+      expect(c.read(currentWorkspaceIdProvider), 'w2');
+      expect(loc(), '/calendar/event/e1');
     });
 
     test('payload lạ: bỏ qua, không đổi gì, không báo', () async {
@@ -127,7 +154,7 @@ void main() {
       await c.read(workspacesProvider.future);
       await c.read(reminderTapHandlerProvider)('{"route":"https://x.example","wid":"w2"}');
       expect(c.read(currentWorkspaceIdProvider), localWorkspaceId);
-      expect(c.read(reminderGoneNoticeProvider), isFalse);
+      expect(c.read(reminderTapNoticeProvider), isNull);
       expect(loc(), '/');
     });
 
@@ -151,7 +178,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text(lookupAppLocalizations(const Locale('vi')).reminderWorkspaceGone), findsOneWidget);
       expect(find.text('HOME'), findsOneWidget);
-      expect(c.read(reminderGoneNoticeProvider), isFalse, reason: 'chỉ hiện một lần');
+      expect(c.read(reminderTapNoticeProvider), isNull, reason: 'chỉ hiện một lần');
     });
 
     testWidgets('mức màn hình: chạm nhắc của w2 mở đúng màn sự kiện sau khi chuyển không gian', (tester) async {

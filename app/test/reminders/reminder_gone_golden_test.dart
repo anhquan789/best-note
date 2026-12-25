@@ -33,7 +33,7 @@ void main() {
           home: const Scaffold(body: Center(child: Text('Lịch'))),
         ),
       ));
-      c.read(reminderGoneNoticeProvider.notifier).raise();
+      c.read(reminderTapNoticeProvider.notifier).raise(ReminderTapNotice.gone);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 600));
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/reminder_gone_notice_${dark ? 'dark' : 'light'}.png'));
