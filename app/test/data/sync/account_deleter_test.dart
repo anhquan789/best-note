@@ -1,4 +1,5 @@
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
+import 'package:best_note/data/fake/fake_provider_sign_in.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firebase_auth_repository.dart';
@@ -94,6 +95,47 @@ void main() {
     gw.failNext('requires-recent-login');
     expect(await make().resumeIfPending(), false);
     expect(marker.isSet, true);
+  });
+
+  group('tài khoản Apple', () {
+    late FakeProviderSignIn apple;
+    setUp(() async {
+      gw = FakeFirebaseAuthGateway();
+      apple = FakeProviderSignIn.apple(email: 'x@privaterelay.appleid.example', authorizationCode: 'ma-1');
+      auth = FirebaseAuthRepository(gw, providers: {AuthProviderKind.apple: apple});
+      await auth.signIn(AuthProviderKind.apple);
+      uid = auth.currentUser!.id;
+      await store.commit([
+        DocWrite.set('users/$uid', {'name': 'Lan'}),
+        DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}),
+        DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}),
+        DocWrite.set('workspaces/p_$uid/notes/n1', {'title': 'x'}),
+      ]);
+    });
+
+    AccountDeleter withLeave() => AccountDeleter(service: AccountDeletionService(store: store, uid: uid), auth: auth, marker: marker, stopSync: () => events.add('stopSync'), leaveShared: () async => events.add('leave'));
+
+    test('thu hồi lỗi: CHƯA rời không gian chung nào (báo "chưa xóa gì" phải đúng)', () async {
+      await auth.reauthenticateWithProvider(AuthProviderKind.apple);
+      gw.failNextRevoke = true;
+      await expectLater(withLeave().run(), throwsA(isA<AuthException>().having((e) => e.code, 'code', AuthErrorCode.revokeFailed)));
+      expect(events, isEmpty);
+      expect(marker.isSet, isFalse);
+    });
+
+    test('app bị tắt giữa chừng (có dấu, mất mã): đám mây vẫn được xóa hết; xác minh lại Apple thì xóa nốt tài khoản', () async {
+      marker.value = true;
+      expect(await withLeave().resumeIfPending(), isFalse);
+      expect(await store.get('workspaces/p_$uid'), isNull);
+      expect(await store.get('users/$uid'), isNull);
+      expect(marker.isSet, isTrue);
+      await auth.reauthenticateWithProvider(AuthProviderKind.apple);
+      await withLeave().run();
+      expect(auth.currentUser, isNull);
+      expect(gw.revokedCodes, ['ma-1']);
+      expect(marker.isSet, isFalse);
+      expect(events, isNot(contains('leave')));
+    });
   });
 }
 

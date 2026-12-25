@@ -196,6 +196,7 @@ Tổng: 217 thư mục chức năng.
 | [sync-notes](sync-notes/README.md) | Đẩy ghi chú lên Firestore (cổng + Rules CAS) |  |  |
 | [sync-pull](sync-pull/README.md) | Kéo dữ liệu về theo con trỏ (pull) |  |  |
 | [sync-pull-all-entities](sync-pull-all-entities/README.md) | Kéo về cho thẻ, mẫu, sự kiện, việc và liên kết sự kiện–ghi chú |  |  |
+| [sync-reject-reasons](sync-reject-reasons/README.md) | Lý do từ chối đồng bộ bằng câu dễ hiểu |  |  |
 | [sync-states](sync-states/README.md) | Trạng thái kết nối: ngoại tuyến, cần mạng, khung chờ mở app |  |  |
 | [sync-status](sync-status/README.md) | Trạng thái đồng bộ (lối vào từ Cài đặt) |  |  |
 | [sync-status-real](sync-status-real/README.md) | Đồng bộ lên tài khoản: nối vào app (mặc định tắt) |  |  |

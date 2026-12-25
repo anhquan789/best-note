@@ -71,7 +71,7 @@ abstract class PendingDeletionMarker {
   Future<void> clear();
 }
 
-/// Điều phối xóa tài khoản: rời không gian chung → thu hồi quyền nhà cung cấp (Apple) → tắt đồng bộ → đánh dấu → xóa đám mây → xóa tài khoản đăng nhập → bỏ dấu. Dữ liệu trên máy KHÔNG bị đụng.
+/// Điều phối xóa tài khoản: thu hồi quyền nhà cung cấp (Apple) → rời không gian chung → tắt đồng bộ → đánh dấu → xóa đám mây → xóa tài khoản đăng nhập → bỏ dấu. Dữ liệu trên máy KHÔNG bị đụng.
 class AccountDeleter {
   AccountDeleter({
     required this.service,
@@ -81,7 +81,7 @@ class AccountDeleter {
     this.leaveShared,
   });
 
-  /// Rời các không gian chung; chạy TRƯỚC mọi việc khác để bị chặn (còn làm chủ) thì chưa xóa gì.
+  /// Rời các không gian chung; chạy trước mọi bước xóa để bị chặn (còn làm chủ) thì chưa xóa gì.
   final Future<void> Function()? leaveShared;
   final AccountDeletionService service;
   final AccountAuth auth;
@@ -94,8 +94,11 @@ class AccountDeleter {
   /// dấu còn nguyên để chạy lại là tiếp tục.
   Future<void> run() async {
     // Đã có dấu nghĩa là bước này xong từ lượt trước (dấu chỉ đặt sau nó): chạy tiếp không gọi lại hàm đòi đăng nhập gần đây.
-    if (!marker.isSet) await leaveShared?.call();
-    await auth.revokeProviderAccess(); // Apple: lỗi thì chưa xóa gì (kể cả dữ liệu đám mây)
+    // Thu hồi Apple đi trước: lỗi thì chưa làm gì không quay lại được (rời không gian chung phải được mời lại mới vào được).
+    if (!marker.isSet) {
+      await auth.revokeProviderAccess();
+      await leaveShared?.call();
+    }
     stopSync();
     await marker.set();
     await service.run();

@@ -8688,6 +8688,39 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get syncRejReasonPermission =>
+      'Bạn không còn quyền sửa ở không gian này. Chép lại nội dung nếu cần, hoặc nhờ chủ không gian cấp lại quyền.';
+
+  @override
+  String get syncRejReasonLocked =>
+      'Ghi chú đang khóa nên phần này không được gửi ra khỏi máy. Chép lại nội dung nếu cần, rồi bỏ thay đổi.';
+
+  @override
+  String get syncRejReasonGone =>
+      'Mục này không còn trên máy chủ, có thể đã bị người khác xóa. Giữ lại nội dung bạn cần rồi bỏ thay đổi.';
+
+  @override
+  String get syncRejReasonPurged =>
+      'Mục này đã bị xóa vĩnh viễn ở nơi khác. Giữ lại nội dung bạn cần rồi bỏ thay đổi.';
+
+  @override
+  String get syncRejReasonTooLarge =>
+      'Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn.';
+
+  @override
+  String get syncRejReasonApp =>
+      'Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy.';
+
+  @override
+  String get syncRejReasonUnknown =>
+      'Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại.';
+
+  @override
+  String syncRejTechDetail(String code) {
+    return 'Chi tiết kỹ thuật: $code';
+  }
+
+  @override
   String get syncRejDefaultReason => 'Máy chủ không nhận thay đổi này.';
 
   @override
@@ -12505,4 +12538,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelConfirmVerifyApple => 'Xác minh bằng Apple';
+
+  @override
+  String get authDelAppleByHand =>
+      'Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.';
+
+  @override
+  String get authDelAppleOtherDevice =>
+      'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.';
+
+  @override
+  String get authErrWrongAccount =>
+      'Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.';
 }

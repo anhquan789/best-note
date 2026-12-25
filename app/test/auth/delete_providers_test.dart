@@ -42,6 +42,35 @@ void main() {
     });
   });
 
+  group('máy không có Apple (Android)', () {
+    FirebaseAuthRepository android(FakeFirebaseAuthGateway gw) => FirebaseAuthRepository(gw, providers: {
+          AuthProviderKind.google: FakeProviderSignIn.google(email: 'an@gmail.example', name: 'An'),
+          AuthProviderKind.apple: const UnavailableProviderSignIn(AuthProviderKind.apple, ProviderUnavailableReason.platformUnsupported),
+        });
+
+    test('Apple + Google: xác minh bằng Google rồi xóa được, báo cần tự gỡ quyền Apple', () async {
+      final gw = FakeFirebaseAuthGateway();
+      final ios = repoOf(gw);
+      await ios.signIn(AuthProviderKind.google);
+      await ios.linkProvider(AuthProviderKind.apple);
+      expect(ios.appleAccessRemovedByHand, isFalse);
+      final r = android(gw);
+      expect(r.reauthMethods, [AuthProviderKind.google]);
+      expect(r.appleAccessRemovedByHand, isTrue);
+      await r.reauthenticateWithProvider(AuthProviderKind.google);
+      await r.revokeProviderAccess();
+      await r.deleteAccount();
+      expect(gw.calls, contains('deleteCurrentUser'));
+      expect(gw.calls, isNot(contains('revokeAppleToken')));
+    });
+
+    test('chỉ Apple: không có cách nào (không đưa nút hỏng)', () async {
+      final gw = FakeFirebaseAuthGateway();
+      await repoOf(gw).signIn(AuthProviderKind.apple);
+      expect(android(gw).reauthMethods, isEmpty);
+    });
+  });
+
   group('xóa tài khoản', () {
     test('mật khẩu: luồng cũ, không đụng nhà cung cấp', () async {
       final gw = FakeFirebaseAuthGateway();
@@ -129,7 +158,7 @@ void main() {
       gw.addAccount('mat-khau@x.example', 'matkhau1');
       await r.signOut();
       await r.signInWithEmail('mat-khau@x.example', 'matkhau1');
-      await expectLater(r.reauthenticateWithProvider(AuthProviderKind.google), code(AuthErrorCode.wrongCredentials));
+      await expectLater(r.reauthenticateWithProvider(AuthProviderKind.google), code(AuthErrorCode.wrongAccount));
     });
 
     test('đăng xuất xóa mã thu hồi còn nhớ', () async {
