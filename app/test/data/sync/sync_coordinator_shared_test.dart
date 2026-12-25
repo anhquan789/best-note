@@ -96,6 +96,29 @@ void main() {
     expect((v.own.pending, v.own.rejected, v.pendingElsewhere), (1, 1, 1));
   });
 
+  test('còn thao tác chờ ở không gian chung sau lượt chạy (đẩy lỗi tạm thời): tự hẹn thử lại, lùi gấp đôi, và lượt thử lại ép pull để hub đẩy', () async {
+    await seedElsewhere(1);
+    await coord.syncNow();
+    expect(sched.active, contains(const Duration(seconds: 30)));
+    final before = pulls;
+    await sched.fire(upTo: const Duration(seconds: 30));
+    for (var i = 0; i < 6; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+    expect(pulls, before + 1, reason: 'lượt thử lại ép pull (hub đẩy không gian chung)');
+    expect(sched.active, contains(const Duration(seconds: 60)), reason: 'còn chờ nên hẹn tiếp, lùi gấp đôi');
+  });
+
+  test('hết thao tác chờ ở không gian chung thì không hẹn thử lại; ngoại tuyến cũng không hẹn', () async {
+    await coord.syncNow();
+    expect(sched.active, isEmpty);
+    await seedElsewhere(1);
+    coord.onConnectivity(false);
+    await coord.refresh();
+    await coord.syncNow();
+    expect(sched.active.where((d) => d >= const Duration(seconds: 30)), isEmpty);
+  });
+
   test('refresh khi DB lỗi lúc đọc: bộ điều phối còn sống thì báo lỗi thật, đã hủy thì bỏ qua lặng lẽ', () async {
     final boom = _Boom();
     final d2 = AppDatabase(NativeDatabase.memory().interceptWith(boom));
