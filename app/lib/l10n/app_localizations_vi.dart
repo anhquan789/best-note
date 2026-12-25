@@ -996,14 +996,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calQuickSave => 'Lưu';
 
   @override
-  String get calQuickDetailSoon =>
-      'Màn chi tiết sự kiện (lặp, mời, địa điểm…) sẽ có ở bước sau';
-
-  @override
-  String get calQuickTimeSoon =>
-      'Chọn giờ và múi giờ chi tiết sẽ có ở bước sau';
-
-  @override
   String get calEventTitle => 'Sự kiện';
 
   @override
@@ -1029,7 +1021,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calMore => 'Thêm';
 
   @override
-  String get calDuplicateSoon => 'Nhân bản sự kiện sẽ có ở bước sau';
+  String get calDuplicated => 'Đã nhân bản sự kiện';
 
   @override
   String get calDeleteEvent => 'Xóa sự kiện';

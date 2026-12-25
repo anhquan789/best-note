@@ -43,7 +43,12 @@ import '../../data/providers/sync_providers.dart';
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
 /// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
 class CalendarEventEditPage extends ConsumerWidget {
-  const CalendarEventEditPage({super.key, required this.eventId, this.occurrenceStart});
+  const CalendarEventEditPage({super.key, required this.eventId, this.occurrenceStart}) : draft = null;
+
+  /// Sự kiện mới từ bản nháp ("Thêm chi tiết" ở tạo nhanh): chưa có gì được lưu cho tới khi bấm Lưu.
+  CalendarEventEditPage.create({super.key, required CalendarEvent this.draft}) : eventId = draft.id, occurrenceStart = null;
+
+  final CalendarEvent? draft;
   final String eventId;
 
   /// Lần xảy ra đang xem/sửa (UTC) khi mở từ sự kiện lặp; null = chính sự kiện.
@@ -53,6 +58,8 @@ class CalendarEventEditPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final data = ref.watch(calendarProvider);
+    final fresh = draft;
+    if (fresh != null && data.hasValue) return _EditForm(event: fresh, isNew: true);
     final event = data.asData?.value.eventById(eventId);
     if (event != null) return _EditForm(event: event, occurrenceStart: occurrenceStart);
     return Scaffold(
@@ -72,7 +79,8 @@ class CalendarEventEditPage extends ConsumerWidget {
 }
 
 class _EditForm extends ConsumerStatefulWidget {
-  const _EditForm({required this.event, this.occurrenceStart});
+  const _EditForm({required this.event, this.occurrenceStart, this.isNew = false});
+  final bool isNew;
   final CalendarEvent event;
   final DateTime? occurrenceStart;
 
@@ -256,7 +264,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     if (_rangeBad) return;
     await _dropNonMembers();
     if (!mounted) return;
-    if (widget.event.isRecurring) {
+    if (widget.event.isRecurring && !widget.isNew) {
       final scope = await showEditScopeDialog(context);
       if (scope == null || !mounted) return;
       _scope = scope;
@@ -275,7 +283,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
     });
     try {
       final scope = _scope;
-      if (scope == null || !widget.event.isRecurring) {
+      if (widget.isNew) {
+        await ref.read(calendarProvider.notifier).create(_build());
+      } else if (scope == null || !widget.event.isRecurring) {
         await ref.read(calendarProvider.notifier).edit(_build());
       } else {
         await ref.read(calendarProvider.notifier).editScoped(widget.event.id, widget.occurrenceStart ?? (widget.event.allDay ? widget.event.startDate! : widget.event.startUtc!), _build(), scope);
@@ -283,7 +293,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       container.read(hapticsProvider).success();
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calSavedChanges)));
+        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : (widget.isNew ? l10n.calQuickCreated(_title.text.trim()) : l10n.calSavedChanges))));
       if (mounted) {
         _snapshotSaved = true;
         context.pop();
@@ -423,7 +433,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               child: Row(children: [
                 Semantics(button: true, label: context.l10n.calClose, child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => Navigator.of(context).maybePop(), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink))))),
-                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEditTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w700)))),
+                Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(widget.isNew ? context.l10n.calQuickTitle : context.l10n.calEditTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w700)))),
                 if (canEdit) PillButton(label: context.l10n.calQuickSave, kind: BtnKind.text, expand: false, onTap: _busy ? null : _save),
               ]),
             ),

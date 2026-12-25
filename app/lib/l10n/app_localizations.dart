@@ -1888,18 +1888,6 @@ abstract class AppLocalizations {
   /// **'Lưu'**
   String get calQuickSave;
 
-  /// No description provided for @calQuickDetailSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn chi tiết sự kiện (lặp, mời, địa điểm…) sẽ có ở bước sau'**
-  String get calQuickDetailSoon;
-
-  /// No description provided for @calQuickTimeSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Chọn giờ và múi giờ chi tiết sẽ có ở bước sau'**
-  String get calQuickTimeSoon;
-
   /// No description provided for @calEventTitle.
   ///
   /// In vi, this message translates to:
@@ -1948,11 +1936,11 @@ abstract class AppLocalizations {
   /// **'Thêm'**
   String get calMore;
 
-  /// No description provided for @calDuplicateSoon.
+  /// No description provided for @calDuplicated.
   ///
   /// In vi, this message translates to:
-  /// **'Nhân bản sự kiện sẽ có ở bước sau'**
-  String get calDuplicateSoon;
+  /// **'Đã nhân bản sự kiện'**
+  String get calDuplicated;
 
   /// No description provided for @calDeleteEvent.
   ///

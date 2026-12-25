@@ -35,6 +35,7 @@ import '../../features/calendar/calendar_week_page.dart';
 import '../../features/calendar/daily_note_page.dart';
 import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
+import '../../data/models/calendar_event.dart';
 import '../../data/providers/note_lock_providers.dart';
 import '../../features/calendar/task_done_page.dart';
 import '../../features/editor/editor_page.dart';
@@ -270,6 +271,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'event/:id', builder: (_, state) => CalendarEventPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri)), routes: [
                   appRoute(path: 'edit', builder: (_, state) => CalendarEventEditPage(eventId: state.pathParameters['id'] ?? '', occurrenceStart: occurrenceFromQuery(state.uri))),
                 ]),
+                // Chỉ tới được từ tạo nhanh (mang bản nháp theo); mở thẳng địa chỉ thì về Lịch.
+                appRoute(
+                  path: 'new',
+                  redirect: (_, state) => state.extra is CalendarEvent ? null : '/calendar',
+                  builder: (_, state) => CalendarEventEditPage.create(draft: state.extra! as CalendarEvent),
+                ),
                 appRoute(path: 'offline', builder: (_, _) => const CalendarOfflinePage()),
                 appRoute(path: 'google', builder: (_, _) => const GcalOverlayPage()),
                 appRoute(path: 'meetings', builder: (_, _) => const MeetingMarksPage(), routes: [
