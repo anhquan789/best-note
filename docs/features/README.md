@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 212 thư mục chức năng.
+Tổng: 213 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -159,6 +159,7 @@ Tổng: 212 thư mục chức năng.
 | [quick-parse-dates](quick-parse-dates/README.md) | Q66: câu nhập nhanh hiểu ngày cụ thể, "tuần sau" và khoảng giờ | WP-18 |  |
 | [quick-parse-multilang](quick-parse-multilang/README.md) | Q62: câu nhập nhanh hiểu tiếng Việt, tiếng Anh, tiếng Nhật | WP-18 |  |
 | [r4-comments](r4-comments/README.md) | Bình luận thật ở không gian chung |  |  |
+| [r4-comments-live](r4-comments-live/README.md) | Bình luận tự hiện và đọc được lúc mất mạng |  |  |
 | [real-data-in-debug-flavors](real-data-in-debug-flavors/README.md) | Dev/staging dùng dữ liệu thật kể cả ở debug; Trung tâm đồng bộ nêu lý do lỗi thật |  |  |
 | [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |
 | [region-settings](region-settings/README.md) | Ngày đầu tuần theo cài đặt vùng |  |  |
