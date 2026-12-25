@@ -54,7 +54,13 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
     if (ref.mounted) state = AsyncData(threads);
   }
 
-  void fail(Object error, StackTrace stack) => state = AsyncError(error, stack);
+  /// Như [replace]: đợi lần tải đầu để kết quả đến muộn không đè lỗi.
+  Future<void> fail(Object error, StackTrace stack) async {
+    try {
+      await future;
+    } catch (_) {}
+    if (ref.mounted) state = AsyncError(error, stack);
+  }
 
   String get _me => ref.read(meIdProvider);
   DateTime get _now => ref.read(clockProvider)();
