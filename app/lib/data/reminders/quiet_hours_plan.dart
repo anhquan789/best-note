@@ -22,7 +22,7 @@ List<Reminder> applyQuietHours(List<Reminder> reminders, QuietHours quiet, {requ
     final endWall = DateTime(local.year, local.month, local.day + (nextDay ? 1 : 0), endH, endM);
     final deferred = utcFromWall(endWall, viewerTz);
     if (deferred.isAfter(r.occurrenceStartUtc)) continue;
-    out.add(Reminder(eventId: r.eventId, title: r.title, occurrenceStartUtc: r.occurrenceStartUtc, fireAtUtc: deferred, minutesBefore: r.minutesBefore, idOverride: r.idOverride));
+    out.add(Reminder(eventId: r.eventId, title: r.title, occurrenceStartUtc: r.occurrenceStartUtc, fireAtUtc: deferred, minutesBefore: r.minutesBefore, idOverride: r.idOverride, workspaceId: r.workspaceId));
   }
   out.sort((a, b) {
     final c = a.fireAtUtc.compareTo(b.fireAtUtc);

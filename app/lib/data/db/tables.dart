@@ -309,3 +309,19 @@ class SyncLogRows extends Table {
   TextColumn get detail => text().withDefault(const Constant(''))();
 }
 
+
+/// Bình luận đã tải của một ghi chú (v16, Q206): mở lúc mất mạng vẫn đọc được. Chỉ là bản lưu, nguồn thật ở máy chủ.
+@DataClassName('CommentCacheRow')
+class CommentCacheRows extends Table {
+  @override
+  String get tableName => 'comment_cache';
+
+  TextColumn get workspaceId => text().named('workspace_id')();
+  TextColumn get noteId => text().named('note_id')();
+  TextColumn get commentId => text().named('comment_id')();
+
+  /// Tài liệu dạng JSON; giờ lưu chuỗi ISO 8601 UTC.
+  TextColumn get data => text()();
+  @override
+  Set<Column> get primaryKey => {workspaceId, noteId, commentId};
+}

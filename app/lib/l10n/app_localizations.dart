@@ -22423,6 +22423,54 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân'**
   String get wsLostNoticeUnknown;
+
+  /// No description provided for @reminderWorkspaceGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắc này thuộc một không gian bạn không còn ở nên không mở được'**
+  String get reminderWorkspaceGone;
+
+  /// No description provided for @reminderWorkspaceUnreachable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được không gian của lời nhắc này. Kiểm tra mạng rồi thử lại.'**
+  String get reminderWorkspaceUnreachable;
+
+  /// No description provided for @authLoginErrRevoke.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thu hồi được quyền đăng nhập Apple nên chưa xóa gì. Hãy thử lại.'**
+  String get authLoginErrRevoke;
+
+  /// No description provided for @authDelConfirmVerifyGoogle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh bằng Google'**
+  String get authDelConfirmVerifyGoogle;
+
+  /// No description provided for @authDelConfirmVerifyApple.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh bằng Apple'**
+  String get authDelConfirmVerifyApple;
+
+  /// No description provided for @authDelAppleByHand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn cũng đăng nhập bằng Apple. Máy này không gỡ được quyền đó: sau khi xóa, hãy vào Cài đặt trên thiết bị Apple, mở tên bạn, chọn Đăng nhập bằng Apple rồi gỡ ứng dụng này.'**
+  String get authDelAppleByHand;
+
+  /// No description provided for @authDelAppleOtherDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản này chỉ đăng nhập bằng Apple nên cần xác minh trên iPhone hoặc iPad. Hãy mở ứng dụng ở đó để xóa tài khoản.'**
+  String get authDelAppleOtherDevice;
+
+  /// No description provided for @authErrWrongAccount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.'**
+  String get authErrWrongAccount;
 }
 
 class _AppLocalizationsDelegate
