@@ -12564,4 +12564,20 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authErrWrongAccount =>
       'Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.';
+
+  @override
+  String get inviteLinkHint =>
+      'Hoặc gửi liên kết: bấm vào là mở thẳng lời mời trong app (chỉ xem trước, chưa tham gia)';
+
+  @override
+  String get inviteLinkCopy => 'Sao chép liên kết';
+
+  @override
+  String get inviteLinkCopied => 'Đã sao chép liên kết';
+
+  @override
+  String get inviteLinkSend => 'Gửi liên kết';
+
+  @override
+  String get inviteLinkShareText => 'Lời mời vào không gian trong Best Note';
 }

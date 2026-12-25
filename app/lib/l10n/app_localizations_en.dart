@@ -13063,4 +13063,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authErrWrongAccount =>
       'That isn’t the account you’re signed in with. Please choose the right one.';
+
+  @override
+  String get inviteLinkHint =>
+      'Or send the link: tapping it opens the invitation in the app (preview only, nothing is joined yet)';
+
+  @override
+  String get inviteLinkCopy => 'Copy link';
+
+  @override
+  String get inviteLinkCopied => 'Link copied';
+
+  @override
+  String get inviteLinkSend => 'Send link';
+
+  @override
+  String get inviteLinkShareText => 'Invitation to a workspace in Best Note';
 }

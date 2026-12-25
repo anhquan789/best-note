@@ -22465,6 +22465,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đây không phải tài khoản đang đăng nhập. Hãy chọn đúng tài khoản.'**
   String get authErrWrongAccount;
+
+  /// No description provided for @inviteLinkHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoặc gửi liên kết: bấm vào là mở thẳng lời mời trong app (chỉ xem trước, chưa tham gia)'**
+  String get inviteLinkHint;
+
+  /// No description provided for @inviteLinkCopy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao chép liên kết'**
+  String get inviteLinkCopy;
+
+  /// No description provided for @inviteLinkCopied.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã sao chép liên kết'**
+  String get inviteLinkCopied;
+
+  /// No description provided for @inviteLinkSend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi liên kết'**
+  String get inviteLinkSend;
+
+  /// No description provided for @inviteLinkShareText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời vào không gian trong Best Note'**
+  String get inviteLinkShareText;
 }
 
 class _AppLocalizationsDelegate

@@ -3821,5 +3821,10 @@
   "authDelConfirmVerifyApple": "Appleで確認",
   "authDelAppleByHand": "Appleでのログインも設定されています。この端末ではその権限を取り消せません。削除後、Appleデバイスの「設定」で自分の名前を開き、「Appleでサインイン」からこのアプリを削除してください。",
   "authDelAppleOtherDevice": "このアカウントはAppleでのみログインしているため、iPhoneまたはiPadでの確認が必要です。そちらでアプリを開いて削除してください。",
-  "authErrWrongAccount": "ログイン中のアカウントと異なります。正しいアカウントを選んでください。"
+  "authErrWrongAccount": "ログイン中のアカウントと異なります。正しいアカウントを選んでください。",
+  "inviteLinkHint": "またはリンクを送る：開くとアプリで招待が表示されます（プレビューのみ、まだ参加しません）",
+  "inviteLinkCopy": "リンクをコピー",
+  "inviteLinkCopied": "リンクをコピーしました",
+  "inviteLinkSend": "リンクを送る",
+  "inviteLinkShareText": "Best Note のスペースへの招待"
 }
