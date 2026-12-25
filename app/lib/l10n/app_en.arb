@@ -3784,5 +3784,14 @@
   "localMigPausedText": "The send queue is full or a usage limit was reached. Everything moved so far is kept; tap Continue in a few minutes or tomorrow.",
   "localMigResume": "Continue",
   "settingsCatItemLocalDataTitle": "Data on this device",
-  "settingsCatItemLocalDataDesc": "Move into your account, undo within 7 days"
+  "settingsCatItemLocalDataDesc": "Move into your account, undo within 7 days",
+  "wsLostNotice": "You are no longer in “{name}”, so we switched you to your personal space",
+  "@wsLostNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "wsLostNoticeUnknown": "You are no longer in the workspace you had open, so we switched you to your personal space"
 }
