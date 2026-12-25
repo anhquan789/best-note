@@ -112,7 +112,7 @@ Cần kèm: test ma trận quyền sinh từ `permissions.json` (thêm mục `st
 ## 9. Rủi ro và cách giảm
 
 - **Ghi chú khóa:** tệp bị chặn ở app; nếu client lỗi đẩy nhầm thì Rules không cản được. Giảm: kiểm `isSyncExcluded` ngay trước bước (1) và có test; chấp nhận rủi ro còn lại, ghi rõ trong màn khóa ("khóa không phải mã hóa").
-- **Lạm dụng:** App Check bắt buộc cho Storage (ARCHITECTURE mục 5), hạn mức theo không gian và theo người (Functions), tần suất `reserveAttachment` có giới hạn như `RATE_LIMITS`.
+- **Lạm dụng:** App Check bắt buộc cho Storage (ARCHITECTURE mục 7), hạn mức theo không gian và theo người (Functions), tần suất `reserveAttachment` có giới hạn như `RATE_LIMITS`.
 - **Nội dung độc hại / riêng tư:** chỉ xác thực loại theo phần mở rộng và `contentType` khai báo; **không quét virus** (ngoài phạm vi, nêu rõ cho người dùng khi mở tệp lạ). Tên tệp hiển thị luôn qua `cleanAttachmentName`.
 - **Chi phí đọc Rules:** mỗi lần ghi Storage tốn `firestore.get` (tối đa 2 lượt đọc Firestore tính phí); chấp nhận được ở quy mô tệp (ít hơn ghi chú rất nhiều).
 - **Hai máy cùng thêm tên trùng:** tên hiển thị duy nhất theo ghi chú hiện xử lý ở máy; đồng bộ hai tên trùng thì hậu tố số (`uniqueAttachmentName`) áp ở máy kéo về, không đổi tên đối tượng Storage (đặt theo mã).
