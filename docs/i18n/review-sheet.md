@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3343; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3733 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3337; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (344)
+## Chuỗi có tham số hoặc số nhiều (343)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -184,7 +184,6 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `editSimImeComposing` | edit | (nhóm: edit) | Đang soạn [{a}–{b}] | Composing [{a}–{b}] | 変換中 [{a}–{b}] | {a}, {b} |  |
 | `editSimMergedAuto` | edit | (nhóm: edit) | Đã tự gộp {n} khối chỉ một bên sửa. | Auto-merged {n, plural, =1{1 block} other{{n} blocks}} that only one side edited. | 片方だけが編集した{n}ブロックを自動で統合しました。 | {n} |  |
 | `settingsAboutReport` | settings | (nhóm: settings) | {name} {label}<br>Bản dựng: {build}<br>Nền tảng: {platform} | {name} {label}<br>Build: {build}<br>Platform: {platform} | {name} {label}<br>ビルド: {build}<br>プラットフォーム: {platform} | {name}, {label}, {build}, {platform} |  |
-| `settingsMoreOfflineSummary` | settings | (nhóm: settings) | Giữ sẵn {n} không gian · {months} tháng lịch | Keeping {n, plural, =1{1 workspace} other{{n} workspaces}} ready · {months, plural, =1{1 calendar month} other{{months} calendar months}} | {n}件のワークスペースを事前読み込み · カレンダー{months}か月分 | {n}, {months} |  |
 | `settingsMoreMonths` | settings | (nhóm: settings) | {n} tháng | {n, plural, =1{1 month} other{{n} months}} | {n}か月 | {n} |  |
 | `settingsMoreNavChoice` | settings | (nhóm: settings) | {n} mục | {n} items | {n}項目 | {n} |  |
 | `settingsMoreScopeWorkspaceNamed` | settings | (nhóm: settings) | Không gian: {name} | Workspace: {name} | ワークスペース: {name} | {name} |  |
@@ -419,7 +418,7 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3343)
+## Còn lại (3337)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1477,14 +1476,8 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `settingsReachZoneRed` | settings | (nhóm: settings) | đỏ (khó) | red (hard) | 赤（難しい） |  |  |
 | `editSimMergedAutoNone` | edit | (nhóm: edit) | Không cần gộp tự động. | No automatic merge needed. | 自動マージは不要です。 |  |  |
 | `settingsMoreOfflineTitle` | settings | (nhóm: settings) | Dùng khi không có mạng | Use without a connection | ネットワークなしで使う |  |  |
-| `settingsMoreOfflineLead` | settings | (nhóm: settings) | Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. Khi có mạng lại, mọi thay đổi tự gộp. | Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. When you're back online, all changes merge automatically. | 電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。再接続すると、すべての変更が自動的にマージされます。 |  |  |
+| `settingsMoreOfflineLead` | settings | (nhóm: settings) | Khi đồng bộ, app tải về máy toàn bộ ghi chú, sự kiện và việc của mọi không gian bạn tham gia. Phần đã tải đọc và sửa được khi không có mạng; có mạng lại thì thay đổi tự gửi đi. | While syncing, the app downloads all notes, events and tasks from every workspace you belong to. What has been downloaded can be read and edited offline; your changes are sent when you are back online. | 同期中、参加しているすべてのワークスペースのノート、予定、タスクがこの端末にダウンロードされます。ダウンロード済みの内容はオフラインでも閲覧・編集でき、再接続すると変更が送信されます。 |  |  |
 | `settingsMoreOfflineWait` | settings | (nhóm: settings) | Ngoại tuyến — việc tải xuống sẽ chờ đến khi có mạng. | Offline — downloads will wait until you're online. | オフライン — ダウンロードはオンラインになるまで待機します。 |  |  |
-| `settingsMoreOfflineNone` | settings | (nhóm: settings) | Chưa giữ sẵn không gian nào | No workspace kept ready | 事前読み込みしたワークスペースはありません |  |  |
-| `settingsMoreOfflineWorkspacesHead` | settings | (nhóm: settings) | Không gian giữ sẵn | Workspaces kept ready | 事前読み込みするワークスペース |  |  |
-| `settingsMoreOfflineMonthsHead` | settings | (nhóm: settings) | Số tháng lịch giữ sẵn | Calendar months kept ready | 事前読み込みするカレンダーの月数 |  |  |
-| `settingsMoreOfflineNoList` | settings | (nhóm: settings) | Chưa có danh sách không gian | No workspace list yet | ワークスペースの一覧はまだありません |  |  |
-| `settingsMoreOfflineNoListText` | settings | (nhóm: settings) | Danh sách không gian chưa khả dụng ở bản này. Số tháng lịch vẫn chỉnh được. | The workspace list isn't available in this version. You can still adjust the calendar months. | このバージョンではワークスペースの一覧は利用できません。カレンダーの月数は調整できます。 |  |  |
-| `settingsMoreOfflineReset` | settings | (nhóm: settings) | Đặt lại nhóm Dữ liệu | Reset the Data group | 「データ」グループをリセット |  |  |
 | `settingsMoreOfflineStorage` | settings | (nhóm: settings) | Xem dữ liệu đã tải | View downloaded data | ダウンロード済みのデータを見る |  |  |
 | `settingsMoreOfflineStorageSub` | settings | (nhóm: settings) | Dung lượng và số bản ghi trên máy | Storage and number of records on the device | 端末内のストレージとレコード数 |  |  |
 | `settingsMoreLayoutTitle` | settings | (nhóm: settings) | Bố cục và xoay màn hình | Layout and rotation | レイアウトと画面の回転 |  |  |
@@ -1587,11 +1580,11 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `settingsCatItemGcalTitle` | settings | (nhóm: settings) | Lịch Google | Google Calendar | Googleカレンダー |  |  |
 | `settingsCatItemGcalDesc` | settings | (nhóm: settings) | Chỉ mình bạn thấy | Only you can see it | 自分だけが見られます |  |  |
 | `settingsCatGroupDataTitle` | settings | (nhóm: settings) | Dữ liệu và ngoại tuyến | Data and offline | データとオフライン |  |  |
-| `settingsCatGroupDataDesc` | settings | (nhóm: settings) | Dung lượng, tải trước, chỉ Wi-Fi, trạng thái đồng bộ | Storage, preload, Wi-Fi only, sync status | ストレージ、事前読み込み、Wi-Fiのみ、同期状況 |  |  |
+| `settingsCatGroupDataDesc` | settings | (nhóm: settings) | Dung lượng, dùng ngoại tuyến, chỉ Wi-Fi, trạng thái đồng bộ | Storage, offline use, Wi-Fi only, sync status | ストレージ、オフライン利用、Wi-Fiのみ、同期状況 |  |  |
 | `settingsCatItemStorageTitle` | settings | (nhóm: settings) | Dung lượng trên máy | Storage on device | 端末のストレージ |  |  |
 | `settingsCatItemStorageDesc` | settings | (nhóm: settings) | Dữ liệu đã lưu trên máy | Data saved on this device | この端末に保存されたデータ |  |  |
-| `settingsCatItemOfflineTitle` | settings | (nhóm: settings) | Tải sẵn để dùng ngoại tuyến | Preload for offline use | オフライン用に事前読み込み |  |  |
-| `settingsCatItemOfflineDesc` | settings | (nhóm: settings) | Chọn không gian và số tháng lịch | Choose workspaces and calendar months | ワークスペースとカレンダーの月数を選択 |  |  |
+| `settingsCatItemOfflineTitle` | settings | (nhóm: settings) | Dùng khi không có mạng | Offline use | オフライン利用 |  |  |
+| `settingsCatItemOfflineDesc` | settings | (nhóm: settings) | Dữ liệu nào có sẵn trên máy | What is available on this device | この端末で使えるデータ |  |  |
 | `settingsCatItemSyncTitle` | settings | (nhóm: settings) | Đồng bộ và tiết kiệm dữ liệu | Sync and data saver | 同期とデータ節約 |  |  |
 | `settingsCatItemSyncDesc` | settings | (nhóm: settings) | Chỉ Wi-Fi, tiết kiệm dữ liệu di động | Wi-Fi only, mobile data saver | Wi-Fiのみ、モバイルデータの節約 |  |  |
 | `settingsCatItemOfflineActionsTitle` | settings | (nhóm: settings) | Cần mạng hay không? | Needs a connection? | 接続は必要？ |  |  |
@@ -3763,6 +3756,6 @@ Tổng: 3740 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `authDelOwnerLoadFail` | auth | (nhóm: auth) | Chưa kiểm tra được không gian bạn đang làm chủ. Cần có mạng để tiếp tục. | Couldn’t check which workspaces you own. You need a connection to continue. | オーナーになっているワークスペースを確認できませんでした。続けるには接続が必要です。 |  |  |
 | `offlineLocalOnly` | offline | (nhóm: offline) | Ngoại tuyến — thay đổi lưu trên máy này | Offline — changes are saved on this device | オフライン — 変更はこの端末に保存されます |  |  |
 | `savedLocalOnly` | saved | (nhóm: saved) | Đã lưu trên máy này. | Saved on this device. | この端末に保存しました。 |  |  |
-| `settingsMoreOfflineLeadLocal` | settings | (nhóm: settings) | Chọn nơi app giữ sẵn bản sao trên máy để bạn vẫn đọc và sửa được trên tàu, trong thang máy hay khi mất sóng. | Choose where the app keeps a copy on the device so you can still read and edit on a train, in an elevator or when the signal drops. | 電車内、エレベーター内、電波が切れたときでも読み書きできるよう、アプリが端末にコピーを保持する場所を選びます。 |  |  |
+| `settingsMoreOfflineLeadLocal` | settings | (nhóm: settings) | Ghi chú, sự kiện và việc của bạn nằm trên máy này nên đọc và sửa được khi không có mạng. | Your notes, events and tasks are stored on this device, so you can read and edit them offline. | ノート、予定、タスクはこの端末に保存されているため、オフラインでも閲覧・編集できます。 |  |  |
 | `connectivityResultNowLocal` | connectivity | (nhóm: connectivity) | Làm được ngay. Thay đổi lưu trên máy này. | Works right away. The change is saved on this device. | すぐにできます。変更はこの端末に保存されます。 |  |  |
 | `settingsSyncRuleNoneLocal` | settings | (nhóm: settings) | Giữ lại trên máy này. | Keep on this device. | この端末に保持します。 |  |  |
