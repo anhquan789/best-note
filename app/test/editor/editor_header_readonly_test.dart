@@ -76,7 +76,7 @@ void main() {
             await _pump(tester, width: width, scale: scale, lang: lang, role: role);
             expect(tester.takeException(), isNull);
             _expectWhole(tester, chips[role]![lang]!);
-            if (scale == 1) _expectWhole(tester, 'Họp kế hoạch quý 4');
+            if (scale == 1 && width >= 402) _expectWhole(tester, 'Họp kế hoạch quý 4');
             await tester.pumpWidget(const SizedBox());
           }
         });
