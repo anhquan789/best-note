@@ -51,7 +51,7 @@ void main() {
     expect((vi.privacyFeatureNameText('gcal'), en.privacyFeatureNameText('sync'), ja.privacyFeatureNameText('notes'), en.privacyFeatureNameText('khac')), ('Lịch Google', 'Sync', 'ノート', 'khac'));
     expect((vi.privacyCount(2), en.privacyCount(1), en.privacyCount(3), ja.privacyCount(5)), ('2 báo lỗi trên máy', '1 crash report on this device', '3 crash reports on this device', 'この端末に5件のクラッシュ報告'));
     expect((vi.featureOffTitle('Đồng bộ'), en.featureOffTitle('Sync'), ja.featureOffTitle('同期')), ('Đồng bộ tạm thời tắt', 'Sync is temporarily off', '同期は一時的にオフです'));
-    expect((en.logoutUnsynced(1), en.logoutDiscard(2), ja.logoutUnsynced(3)), ('1 unsynced change', 'Sign out, discard 2 changes', '未同期の変更が3件'));
+    expect((en.logoutUnsynced(1), en.logoutKeepOut(2), ja.logoutUnsynced(3)), ('1 unsynced change', 'Sign out, keep 2 changes on this device', '未同期の変更が3件'));
     expect(vi.privacyStatusText(const PrivacyState(), needsChoice: false), vi.privacyStatusNone);
     expect(en.privacySampleStack, contains('\n'), reason: 'dấu xuống dòng của vết lỗi mẫu được giữ');
   });

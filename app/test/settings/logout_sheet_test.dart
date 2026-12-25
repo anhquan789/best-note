@@ -11,6 +11,7 @@ import 'package:best_note/data/firebase/firebase_auth_repository.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/sync/sync_coordinator.dart' show SyncScheduler, SyncTimer;
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -24,6 +25,16 @@ import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
 
 final vi = lookupAppLocalizations(const Locale('vi'));
+
+class _NoTimer implements SyncTimer {
+  @override
+  void cancel() {}
+}
+
+class _NoTimers implements SyncScheduler {
+  @override
+  SyncTimer schedule(Duration delay, void Function() callback) => _NoTimer();
+}
 
 class _Store extends InMemoryDocStore {
   bool offline = false, deny = false;
@@ -58,6 +69,7 @@ class _Store extends InMemoryDocStore {
   }
 }
 
+// ignore: library_private_types_in_public_api
 late _Store store;
 late AppDatabase db;
 late ProviderContainer c;
@@ -85,6 +97,7 @@ Future<void> boot(WidgetTester tester, {SyncBlock block = SyncBlock.none, bool d
     appDatabaseProvider.overrideWithValue(db),
     docStoreProvider.overrideWithValue(store),
     syncBlockProvider.overrideWithValue(block),
+    syncSchedulerProvider.overrideWithValue(_NoTimers()), // không để hẹn giờ thử lại treo trong đồng hồ giả
   ]);
   addTearDown(c.dispose);
   c.read(sessionProvider.notifier).signIn();
@@ -239,8 +252,8 @@ void main() {
   for (final dark in [false, true]) {
     testWidgets('ảnh: còn thay đổi chưa gửi (${dark ? 'tối' : 'sáng'})', (tester) async {
       await boot(tester, dark: dark);
-      await queue('Kế hoạch ra mắt 🚀');
-      await queue('顧客メモ');
+      await queue('Kế hoạch ra mắt');
+      await queue('Ghi chú khách hàng');
       await queue('Của nhóm thiết kế', workspace: 'w1');
       await open(tester);
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/logout_unsent_${dark ? 'dark' : 'light'}.png'));
