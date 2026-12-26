@@ -1,7 +1,7 @@
 import 'dart:ui' show Locale;
 
 /// Nhãn ngày giờ hiển thị của lịch theo ngôn ngữ (vi/en/ja), tách khỏi phần tính toán ngày trong `calendar_dates.dart`.
-/// TODO(i18n): thay bằng `intl` `DateFormat` + ARB khi làm bước i18n; giữ chữ ký (nhận [Locale]) để chỉ đổi phần thân.
+/// TODO(chờ chủ dự án): thay bằng `intl` `DateFormat` + ARB; giữ chữ ký (nhận [Locale]) để chỉ đổi phần thân.
 /// Tham số thứ (`weekday`) theo `DateTime.weekday`: 1 = Thứ Hai … 7 = Chủ Nhật.
 class CalendarLabels {
   const CalendarLabels(this.locale, {this.use24h = true});

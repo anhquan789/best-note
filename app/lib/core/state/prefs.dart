@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// Tùy chọn người dùng trên máy này (giao diện, ngôn ngữ). Đổi là áp dụng ngay, không cần mạng.
 /// Lưu cục bộ bằng shared_preferences, đọc xong TRƯỚC runApp (xem bootstrap) nên không nháy giao diện sai lúc khởi động.
-/// TODO(sync): đồng bộ theo tài khoản (Firestore users/{uid}/prefs) khi nối Firebase.
+/// TODO(chờ chủ dự án): đồng bộ theo tài khoản (Firestore users/{uid}/prefs).
 
 /// Kho tùy chọn đã nạp sẵn. `null` (mặc định, như trong test) nghĩa là chỉ giữ trong bộ nhớ.
 final sharedPreferencesProvider = Provider<SharedPreferences?>((ref) => null);

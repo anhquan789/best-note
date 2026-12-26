@@ -28,7 +28,6 @@ import '../../core/widgets/sheet_parts.dart';
 /// SCR-CAL-MONTH — lịch tháng: vuốt ngang đổi tháng, chạm ngày để xem trước, nút Hôm nay.
 /// Trạng thái: default, empty, loading, error (thử lại), noaccess, ngoại tuyến, chỉ xem, tháng chưa tải về máy.
 /// [scenario] chỉ để thử trạng thái và chỉ có tác dụng ở debug (prototype `?state=`).
-/// TODO(M4): tuần/ngày/danh sách, tạo-sửa sự kiện, lặp, múi giờ, ghi chú gắn sự kiện, lớp Google Calendar.
 class CalendarPage extends StatelessWidget {
   const CalendarPage({super.key, this.scenario = '', this.initialDay});
   final String scenario;

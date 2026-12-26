@@ -12,7 +12,7 @@ import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
 
 /// SCR-PRIV-MANAGE — chia sẻ dữ liệu sử dụng ẩn danh + báo lỗi + lịch sử lựa chọn. Lựa chọn của THIẾT BỊ: không cần đăng nhập, ngoại tuyến vẫn đổi được.
-/// TODO: bộ đếm sự kiện và hoạt cảnh luồng dữ liệu của prototype chưa làm.
+/// TODO(chờ chủ dự án): bộ đếm sự kiện và hoạt cảnh luồng dữ liệu của prototype chưa làm.
 class UsagePage extends ConsumerWidget {
   const UsagePage({super.key});
 

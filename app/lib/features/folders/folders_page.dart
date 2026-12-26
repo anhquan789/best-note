@@ -20,7 +20,7 @@ import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (vẫn sửa được, đồng bộ sau), chỉ xem.
-/// TODO: kéo thả đổi thứ tự (prototype dùng tay cầm ≡) chưa dựng; hiện dùng "Đưa lên/Đưa xuống". Số ghi chú theo thư mục chờ M2.
+/// TODO(chờ chủ dự án): kéo thả đổi thứ tự (prototype dùng tay cầm ≡) chưa dựng; hiện dùng "Đưa lên/Đưa xuống".
 class FoldersPage extends ConsumerWidget {
   const FoldersPage({super.key});
 

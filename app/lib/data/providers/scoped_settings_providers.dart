@@ -12,13 +12,12 @@ import '../settings/setup_flow.dart';
 import 'settings_log_providers.dart';
 import '../settings/layout_class.dart';
 import '../settings/notes_prefs.dart';
-import '../settings/offline_prefs.dart';
 import '../settings/setting_scopes.dart';
 
 const _scopedKey = 'pref.scoped';
 
 /// Cài đặt theo phạm vi (máy / tài khoản / không gian), lưu cục bộ bằng shared_preferences. Ngoại tuyến vẫn đổi được.
-/// Dữ liệu lưu hỏng thì về mặc định. TODO(M1): đồng bộ phạm vi tài khoản và không gian khi có mạng.
+/// Dữ liệu lưu hỏng thì về mặc định. TODO(chờ chủ dự án): đồng bộ phạm vi tài khoản và không gian khi có mạng.
 class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   @override
   ScopedValues build() {
@@ -46,14 +45,6 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   void resetScope(SettingScope s, {String? workspaceId}) => _commit(state.resetScope(s, workspaceId: workspaceId));
   void resetAll() => _commit(const ScopedValues());
 
-  /// Bật/tắt giữ sẵn một không gian cho ngoại tuyến ([known] = các mã không gian hiện có).
-  void toggleOfflineWorkspace(String id, {required Set<String> known}) => _commit(writeOfflinePrefs(state, toggleOfflineWorkspacePrefs(readOfflinePrefs(state), id, known: known)));
-
-  void setOfflineMonths(int months) {
-    final p = readOfflinePrefs(state);
-    _commit(writeOfflinePrefs(state, OfflinePrefs(workspaceIds: p.workspaceIds, months: months)));
-  }
-
   /// Quay một dòng nhật ký về giá trị cũ (dòng che giá trị thì không đổi gì).
   void revert(SettingsLogEntry e) => _commit(revertEntry(state, e));
 
@@ -79,7 +70,6 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
 
 final scopedSettingsProvider = NotifierProvider<ScopedSettingsNotifier, ScopedValues>(ScopedSettingsNotifier.new);
 
-final offlinePrefsProvider = Provider<OfflinePrefs>((ref) => readOfflinePrefs(ref.watch(scopedSettingsProvider)));
 
 /// Số mục thanh điều hướng (3 hoặc 4).
 final navItemCountProvider = Provider<int>((ref) => normalizeNavItems(ref.watch(scopedSettingsProvider).valueOf(defNavItems)));

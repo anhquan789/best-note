@@ -14,7 +14,7 @@ import '../../l10n/l10n.dart';
 const _presets = [85, 100, 115, 130, 150, 175, 200];
 
 /// SCR-SET-TEXT — thanh trượt cỡ chữ 85–200% (kéo = xem trước, nhả = áp dụng cho cả app), mức chọn nhanh, ghi chú xem trước.
-/// TODO: ba công tắc "Giảm chuyển động / Tăng tương phản / Chữ đậm" và phần trình đọc màn hình của prototype chưa làm.
+/// TODO(chờ chủ dự án): công tắc "Tăng tương phản" và phần trình đọc màn hình của prototype chưa làm.
 class TextSizePage extends ConsumerStatefulWidget {
   const TextSizePage({super.key});
 

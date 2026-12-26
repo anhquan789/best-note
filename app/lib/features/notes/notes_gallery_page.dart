@@ -21,7 +21,7 @@ import '../../l10n/l10n.dart';
 import 'notes_l10n.dart';
 
 /// SCR-NOTE-GALLERY (Gói WP-05) — chế độ thư viện: ghi chú dạng thẻ, gom theo thời gian sửa (hoặc một danh sách khi sắp theo tên).
-/// Ghi chú khóa ẩn xem trước chỉ hiện tiêu đề và "Ghi chú đã khóa". TODO: "Ngày tạo" khi dữ liệu có ngày tạo; ảnh bìa khi có ảnh đính kèm.
+/// Ghi chú khóa ẩn xem trước chỉ hiện tiêu đề và "Ghi chú đã khóa". TODO(chờ chủ dự án): "Ngày tạo" khi dữ liệu có ngày tạo; ảnh bìa khi có ảnh đính kèm.
 class NotesGalleryPage extends ConsumerWidget {
   const NotesGalleryPage({super.key});
 

@@ -6,7 +6,7 @@ import '../repositories/presence_gateway.dart';
 import 'members_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Release chưa có cổng thật (TODO M3/M4) nên null → giao diện báo "chưa khả dụng", không giả âm thầm.
+/// Release chưa có cổng thật (TODO(chờ chủ dự án): nối máy chủ) nên null → giao diện báo "chưa khả dụng", không giả âm thầm.
 final presenceGatewayProvider = Provider<PresenceGateway?>((ref) => ref.watch(releaseModeProvider) ? null : FakePresenceGateway());
 
 /// Những người đang xem [noteId] (mình đứng đầu). Rỗng khi chưa có cổng.

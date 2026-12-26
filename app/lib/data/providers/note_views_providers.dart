@@ -34,7 +34,7 @@ class SmartFolderException implements Exception {
 const smartFolderMax = 20;
 
 /// Thư mục thông minh của máy này (lưu cục bộ). Chưa lưu gì thì có hai thư mục gợi ý (Việc cần làm, Mới sửa tuần này).
-/// Tạo/xóa cần quyền sửa; thư mục chỉ gom để xem, không chuyển ghi chú đi. TODO(sync): lưu theo không gian.
+/// Tạo/xóa cần quyền sửa; thư mục chỉ gom để xem, không chuyển ghi chú đi. TODO(chờ chủ dự án): lưu theo không gian.
 const _foldersKey = 'pref.smartFolders';
 const _sortKey = 'pref.gallerySort';
 

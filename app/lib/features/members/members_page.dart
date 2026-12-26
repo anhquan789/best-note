@@ -22,7 +22,7 @@ import '../../l10n/member_name_l10n.dart';
 import '../../data/providers/entry_providers.dart';
 
 /// SCR-WS-MEMBERS — thanh tỉ lệ vai trò, lọc theo vai trò, tìm tên/email, lời mời đang chờ (admin+), đổi vai trò (có hoàn tác).
-/// TODO(M5): màn chi tiết thành viên, Vai trò và quyền, Mời (nút hiện báo "sẽ có ở bước sau"); bố cục hai cột trên máy tính bảng.
+/// TODO(chờ chủ dự án): bố cục hai cột trên máy tính bảng.
 class MembersPage extends ConsumerStatefulWidget {
   const MembersPage({super.key});
 

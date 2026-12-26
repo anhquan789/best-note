@@ -11,7 +11,7 @@ import '../../l10n/l10n.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-HELP — câu hỏi thường gặp (mở một câu mỗi lần) và liên hệ hỗ trợ.
-/// TODO: mở email/trang hỗ trợ thật (cần url_launcher), tìm trong câu hỏi.
+/// TODO(chờ chủ dự án): mở email/trang hỗ trợ thật (cần url_launcher), tìm trong câu hỏi.
 class HelpPage extends ConsumerStatefulWidget {
   const HelpPage({super.key});
 

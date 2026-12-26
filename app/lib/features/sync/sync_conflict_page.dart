@@ -17,7 +17,7 @@ import '../../data/sync/note_merge.dart';
 enum _Tab { mine, merge, theirs }
 
 /// SCR-SYNC-CONFLICT — gộp thay đổi khi bạn và đồng đội cùng sửa một ghi chú. Gộp theo khối; mặc định giữ cả hai nên không mất chữ nào.
-/// Lưu bản gộp: từ Người chỉnh sửa trở lên. TODO: gộp ở mức ký tự (cần bản gốc/CRDT, M3) và xung đột cho việc/sự kiện.
+/// Lưu bản gộp: từ Người chỉnh sửa trở lên. TODO(chờ chủ dự án): gộp ở mức ký tự (cần bản gốc/CRDT) và xung đột cho việc/sự kiện.
 class SyncConflictPage extends ConsumerStatefulWidget {
   const SyncConflictPage({super.key, required this.opId});
   final String opId;

@@ -9,7 +9,7 @@ import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 
 /// SCR-SET-ACCOUNT — người dùng đang đăng nhập và nhà cung cấp (Google/Apple). Tài khoản không có mật khẩu riêng.
-/// TODO: sức khỏe tài khoản, phiên đăng nhập, liên kết thêm nhà cung cấp, xóa tài khoản (cần Firebase Auth thật).
+/// TODO(chờ chủ dự án): sức khỏe tài khoản, phiên đăng nhập, liên kết thêm nhà cung cấp.
 class AccountPage extends ConsumerWidget {
   const AccountPage({super.key});
 

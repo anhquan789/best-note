@@ -12,7 +12,7 @@ import '../../l10n/l10n.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-ABOUT — tên app, phiên bản, hỗ trợ, thông tin kèm khi báo lỗi (sao chép), pháp lý.
-/// TODO: chế độ thử nghiệm ẩn (chạm phiên bản 7 lần), mở email/trang web thật (cần url_launcher), danh sách giấy phép tự sinh.
+/// TODO(chờ chủ dự án): chế độ thử nghiệm ẩn (chạm phiên bản 7 lần), mở email/trang web thật (cần url_launcher), danh sách giấy phép tự sinh.
 class AboutPage extends ConsumerWidget {
   const AboutPage({super.key});
 

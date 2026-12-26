@@ -15,7 +15,7 @@ import 'note_view_strings.dart';
 
 /// SCR-NOTE-FIND (Gói WP-03, lát 2) — Tìm trong một ghi chú: tô sáng mọi chỗ khớp, nhảy giữa các kết quả (nút, Enter / Shift+Enter),
 /// tiếng Việt có/không dấu và tiếng Nhật, tùy chọn phân biệt hoa/thường. Chỉ đọc nên dùng được ở mọi vai trò và khi ngoại tuyến.
-/// TODO(WP-03): thay thế (Thay / Thay tất cả, editor+) khi trình soạn thảo nhận lệnh sửa từ ngoài.
+/// TODO(SCR-EDIT-FIND): thay thế (Thay / Thay tất cả, editor+) chưa làm.
 /// Trạng thái: default (có kết quả), none (không có kết quả), đang tải, lỗi.
 class NoteFindPage extends ConsumerStatefulWidget {
   const NoteFindPage({super.key, required this.noteId});

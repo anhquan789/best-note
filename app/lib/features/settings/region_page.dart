@@ -13,7 +13,7 @@ import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 
 /// SCR-SET-REGION — ngôn ngữ (đi tới màn Ngôn ngữ) và "Tuần bắt đầu từ" (theo ngôn ngữ / Thứ Hai / Chủ Nhật / Thứ Bảy) kèm xem trước.
-/// Chọn là áp dụng ngay cho mọi màn lịch. TODO: định dạng giờ 12/24, định dạng ngày, múi giờ, giờ làm việc của prototype.
+/// Chọn là áp dụng ngay cho mọi màn lịch. TODO(chờ chủ dự án): định dạng ngày, múi giờ mặc định, giờ làm việc của prototype.
 class RegionPage extends ConsumerWidget {
   const RegionPage({super.key});
 
