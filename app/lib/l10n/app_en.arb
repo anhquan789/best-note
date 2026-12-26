@@ -2640,6 +2640,7 @@
   "syncRejReasonPurged": "This item was permanently deleted elsewhere. Keep what you need, then discard the change.",
   "syncRejReasonTooLarge": "The content is too large to sync (about 900 KB at most). Split it into several shorter notes.",
   "syncRejReasonApp": "The app could not send this change. Update the app; your content is still on this device.",
+  "syncRejReasonInvalidData": "The server could not accept the data in this change, so it was not synced. Your content is still on this device; copy it if needed, or update the app and edit again.",
   "syncRejReasonUnknown": "The server did not accept this change. Your content is still on this device; copy it if needed and try editing again.",
   "syncRejTechDetail": "Technical detail: {code}",
   "syncRejDefaultReason": "The server didn't accept this change.",

@@ -16,7 +16,8 @@ Sự kiện, việc (mảng phẳng), thẻ, thư mục, thứ tự thư mục, 
 Kho giả giờ từ chối mảng lồng nên toàn bộ test gateway/đồng bộ kiểm luôn điều này.
 
 ## Giao diện
-Không đổi giao diện, không có chuỗi mới nên không có ảnh chụp.
+Màn "Thay đổi bị từ chối" có thêm một câu cho mã `invalid_data` (chuỗi mới `syncRejReasonInvalidData`, chờ chủ dự án duyệt).
+Bố cục không đổi nên không có ảnh chụp.
 
 ## Triển khai
 Không cần deploy Rules hay Functions.
