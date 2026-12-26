@@ -130,4 +130,30 @@ void main() {
     expect(tester.getSemantics(find.text('09:10').last).flagsCollection.isSelected.toBoolOrNull(), isTrue);
     await close(tester);
   });
+
+  testWidgets('trình đọc màn hình bấm được ô giờ và ô Giờ khác', (tester) async {
+    final context = await boot(tester);
+    showTaskTimeSheet(context, tasks().firstWhere((t) => t.id == 't2')).ignore();
+    await settle(tester);
+    for (final text in ['09:00', l.dayOtherTime]) {
+      expect(tester.getSemantics(find.text(text)), isSemantics(label: text, isButton: true, hasTapAction: true), reason: text);
+    }
+    await close(tester);
+  });
+
+  testWidgets('bảng thêm việc: chữ phóng to 200% trên máy hẹp, đã chọn giờ vẫn không tràn', (tester) async {
+    final context = await boot(tester);
+    await tester.binding.setSurfaceSize(const Size(320, 900));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    showAddTask(context, _now).ignore();
+    await settle(tester);
+    await tester.tap(find.text(l.dayOtherTime));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('time-done')));
+    await settle(tester);
+    expect(find.text(l.dayRemoveTime), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await close(tester);
+  });
 }
