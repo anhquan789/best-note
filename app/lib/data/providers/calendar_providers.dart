@@ -419,6 +419,22 @@ final nearestOccurrencesProvider = Provider.autoDispose<Map<String, CalendarEven
   return {for (final e in events) if (e.isRecurring) e.id: nearestOccurrence(e, today, tz)};
 }, dependencies: [searchableEventsProvider, calendarProvider, viewerTzProvider]);
 
+/// Số lần tính [eventDaysAwayProvider] (để test khẳng định gõ tìm không tính lại).
+@visibleForTesting
+int eventDaysAwayBuilds = 0;
+
+/// Số ngày từ hôm nay tới từng sự kiện (sự kiện lặp: tới lần gần nhất), theo múi giờ người xem, để xếp kết quả Tìm kiếm. Đổi múi giờ cho hàng
+/// nghìn sự kiện tốn hàng chục ms nên tính một lần cho mỗi bộ dữ liệu, không phải mỗi phím gõ (Q309).
+final eventDaysAwayProvider = Provider.autoDispose<Map<String, int>>((ref) {
+  final events = ref.watch(searchableEventsProvider).asData?.value ?? ref.watch(calendarProvider).asData?.value.events ?? const <CalendarEvent>[];
+  final nearest = ref.watch(nearestOccurrencesProvider);
+  final tz = ref.watch(viewerTzProvider);
+  ref.watch(dayProvider); // sang ngày mới thì tính lại
+  final today = dayOf(ref.read(clockProvider)());
+  eventDaysAwayBuilds++;
+  return {for (final e in events) e.id: daysBetween(today, occurrenceDay(nearest[e.id] ?? e, tz)).abs()};
+}, dependencies: [searchableEventsProvider, calendarProvider, nearestOccurrencesProvider, viewerTzProvider]);
+
 /// Tìm sự kiện mở thẳng theo mã mà danh sách chưa nạp: có trong máy thì ghim vào danh sách và trả true.
 final farEventProvider = FutureProvider.autoDispose.family<bool, String>((ref, id) async {
   ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());

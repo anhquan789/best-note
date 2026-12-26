@@ -6,10 +6,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../core/utils/event_route.dart';
-import '../../data/meeting/nearest_occurrence.dart';
 import '../../core/widgets/card_segment.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -48,6 +46,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   final _ctrl = TextEditingController();
   late bool _events = widget.initialEvents;
   String _folder = '', _tag = '';
+
+  /// Kết quả của lần lọc trước, kèm đầu vào của nó: vẽ lại mà đầu vào không đổi (di con trỏ, đổi trạng thái khác) thì không lọc và xếp lại (Q309).
+  (Object, Object, String, String, String, Object?)? _noteKey;
+  List<SearchHit> _noteHits = const [];
+  (Object, Object, String, Object)? _eventKey;
+  List<EventHit> _eventHits = const [];
 
   @override
   void initState() {
@@ -152,7 +156,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         // Đặt trước nhánh "chưa gõ" để xóa ô tìm không bỏ kết quả đã tính.
         final all = ref.watch(searchableEventsProvider).asData?.value ?? data.events;
         final nearest = ref.watch(nearestOccurrencesProvider);
-        final today = dayOf(ref.watch(clockProvider)());
+        final away = ref.watch(eventDaysAwayProvider);
         CalendarEvent shown(CalendarEvent e) => nearest[e.id] ?? e;
         if (q.trim().isEmpty) {
           return [
@@ -162,12 +166,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           ];
         }
         // Tìm trong MỌI sự kiện của máy, không chỉ khoảng lịch đang nạp (Q299).
-        final hits = searchEvents(
-          all,
-          q,
-          noteTitles: {for (final n in snap.notes) n.id: n.title},
-          daysAway: (e) => daysBetween(today, occurrenceDay(shown(e), tz)).abs(),
-        );
+        final key = (all, snap.notes, q, away);
+        if (_eventKey != key) {
+          _eventKey = key;
+          _eventHits = searchEvents(all, q, noteTitles: {for (final n in snap.notes) n.id: n.title}, daysAway: (e) => away[e.id] ?? 0);
+        }
+        final hits = _eventHits;
         if (hits.isEmpty) {
           return [
             SliverToBoxAdapter(
@@ -216,7 +220,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
     // Chưa gõ và chưa chọn bộ lọc: chỉ hiện Gần đây, Thử ngay và dòng quyền riêng tư (theo prototype), không dựng cả danh sách ghi chú.
     final idle = q.trim().isEmpty && _folder.isEmpty && _tag.isEmpty;
     final bodies = ref.watch(noteBodiesProvider);
-    final hits = idle ? const <SearchHit>[] : searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name}, bodies: bodies.value);
+    final key = (snap.notes, tags, q, _folder, _tag, bodies.value);
+    if (!idle && _noteKey != key) {
+      _noteKey = key;
+      _noteHits = searchNotes(snap.notes, q, folder: _folder, tag: _tag, tagNames: {for (final t in tags) t.id: t.name}, bodies: bodies.value);
+    }
+    final hits = idle ? const <SearchHit>[] : _noteHits;
     // Toàn văn còn đang nạp thì chưa được nói "không có kết quả".
     final stillLoading = !idle && hits.isEmpty && bodies.isLoading && !bodies.hasValue;
     final recents = ref.watch(recentSearchesProvider);
