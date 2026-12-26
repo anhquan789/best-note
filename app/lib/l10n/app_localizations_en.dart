@@ -8897,6 +8897,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The server could not accept the data in this change, so it was not synced. Your content is still on this device; copy it if needed, or update the app and edit again.';
 
   @override
+  String get syncRejReasonUnexpected =>
+      'The app kept hitting an error while sending this change, so it was set aside. Your content is still on this device; update the app and try sending it again.';
+
+  @override
   String get syncRejReasonUnknown =>
       'The server did not accept this change. Your content is still on this device; copy it if needed and try editing again.';
 
