@@ -3913,5 +3913,7 @@
   "edGoneRestore": "復元",
   "edGoneKeep": "新しいノートとして保存",
   "edGoneClose": "閉じる",
-  "edGoneFailed": "実行できませんでした。入力内容は画面に残っています。もう一度お試しください。"
+  "edGoneFailed": "実行できませんでした。入力内容は画面に残っています。もう一度お試しください。",
+  "syncHeadFirstDownload": "初回のダウンロード中",
+  "syncHeadFirstDownloadText": "ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。"
 }

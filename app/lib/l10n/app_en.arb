@@ -3913,5 +3913,7 @@
   "edGoneRestore": "Restore",
   "edGoneKeep": "Keep as a new note",
   "edGoneClose": "Close",
-  "edGoneFailed": "That didn’t work. Your text is still on screen; please try again."
+  "edGoneFailed": "That didn’t work. Your text is still on screen; please try again.",
+  "syncHeadFirstDownload": "Downloading your data",
+  "syncHeadFirstDownloadText": "Your notes, calendar and tasks are being downloaded to this device. You can keep using the app."
 }

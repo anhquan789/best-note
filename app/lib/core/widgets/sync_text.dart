@@ -85,6 +85,7 @@ class SyncHeadline {
 
 /// Tiêu đề và lời giải thích của trung tâm đồng bộ theo trạng thái.
 SyncHeadline syncHeadline(AppLocalizations l, SyncStatus s) {
+  if (s.firstDownload) return SyncHeadline(l.syncHeadFirstDownload, l.syncHeadFirstDownloadText);
   switch (s.mode) {
     case SyncMode.pending:
       if (s.pending == 0 && (s.conflicts > 0 || s.rejected > 0)) {
@@ -121,6 +122,7 @@ String formatLastSynced(AppLocalizations l, DateTime? at, DateTime now, String t
 
 /// Tiêu đề và lời giải thích của màn "Thay đổi chưa đồng bộ" (chi tiết hàng đợi).
 SyncHeadline pendingHeadline(AppLocalizations l, SyncStatus s) {
+  if (s.firstDownload) return SyncHeadline(l.syncHeadFirstDownload, l.syncHeadFirstDownloadText);
   if (s.mode == SyncMode.disabled && s.pending == 0) return SyncHeadline(l.syncHeadDisabled, l.syncHeadDisabledText);
   if (s.pending == 0) {
     return s.conflicts + s.rejected > 0

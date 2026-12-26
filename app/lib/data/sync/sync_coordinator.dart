@@ -39,8 +39,11 @@ String _redactIds(String text) => text
 String? syncErrorLogLine(Object e, {bool release = kReleaseMode}) => release ? null : '[sync] sync error: ${describeSyncError(e, redact: false)}';
 
 class SyncStatus {
-  const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt, this.errorCode, this.errorDetail});
+  const SyncStatus({required this.mode, this.pending = 0, this.conflicts = 0, this.rejected = 0, this.lastSyncedAt, this.errorCode, this.errorDetail, this.firstDownload = false});
   final SyncMode mode;
+
+  /// Đang kéo dữ liệu về lần đầu (máy mới cài, máy thứ hai): chưa từng đồng bộ xong và chưa kéo trọn lần nào.
+  final bool firstDownload;
 
   /// Chỉ khi [mode] là `error`: `permission` = máy chủ từ chối quyền ghi/đọc (ví dụ Rules chưa được triển khai), null = lỗi mạng chung.
   final String? errorCode;
@@ -55,7 +58,7 @@ class SyncStatus {
   /// giống cách bộ điều phối xử thay đổi bị từ chối của không gian đang mở.
   SyncStatus withShared({int rejected = 0, int conflicts = 0}) => SyncStatus(
       mode: mode == SyncMode.synced && this.rejected + rejected + this.conflicts + conflicts > 0 ? SyncMode.pending : mode,
-      pending: pending, conflicts: this.conflicts + conflicts, rejected: this.rejected + rejected, lastSyncedAt: lastSyncedAt, errorCode: errorCode, errorDetail: errorDetail);
+      pending: pending, conflicts: this.conflicts + conflicts, rejected: this.rejected + rejected, lastSyncedAt: lastSyncedAt, errorCode: errorCode, errorDetail: errorDetail, firstDownload: firstDownload);
   final DateTime? lastSyncedAt;
 }
 
@@ -287,6 +290,9 @@ class SyncCoordinator {
       }
       if (!failed && pull != null && (_forcePull || _lastPull == null || now().difference(_lastPull!) >= pullEvery)) {
         _forcePull = false;
+        if (_lastPull == null && _status.lastSyncedAt == null) {
+          _set(SyncStatus(mode: SyncMode.syncing, pending: _status.pending, conflicts: _status.conflicts, rejected: _status.rejected, firstDownload: true));
+        }
         try {
           await pull!();
           _lastPull = now();

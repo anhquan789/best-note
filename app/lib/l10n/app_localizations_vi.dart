@@ -12886,4 +12886,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get edGoneFailed =>
       'Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại.';
+
+  @override
+  String get syncHeadFirstDownload => 'Đang tải dữ liệu lần đầu';
+
+  @override
+  String get syncHeadFirstDownloadText =>
+      'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.';
 }

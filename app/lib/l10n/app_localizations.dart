@@ -22945,6 +22945,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại.'**
   String get edGoneFailed;
+
+  /// No description provided for @syncHeadFirstDownload.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải dữ liệu lần đầu'**
+  String get syncHeadFirstDownload;
+
+  /// No description provided for @syncHeadFirstDownloadText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.'**
+  String get syncHeadFirstDownloadText;
 }
 
 class _AppLocalizationsDelegate

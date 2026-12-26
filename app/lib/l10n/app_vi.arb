@@ -6349,5 +6349,7 @@
   "edGoneRestore": "Khôi phục",
   "edGoneKeep": "Giữ thành ghi chú mới",
   "edGoneClose": "Đóng",
-  "edGoneFailed": "Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại."
+  "edGoneFailed": "Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại.",
+  "syncHeadFirstDownload": "Đang tải dữ liệu lần đầu",
+  "syncHeadFirstDownloadText": "Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường."
 }

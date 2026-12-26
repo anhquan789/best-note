@@ -13408,4 +13408,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get edGoneFailed =>
       'That didn’t work. Your text is still on screen; please try again.';
+
+  @override
+  String get syncHeadFirstDownload => 'Downloading your data';
+
+  @override
+  String get syncHeadFirstDownloadText =>
+      'Your notes, calendar and tasks are being downloaded to this device. You can keep using the app.';
 }
