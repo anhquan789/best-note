@@ -108,6 +108,18 @@ void main() {
     expect(find.textContaining('6/3/2023 · 09:00'), findsOneWidget);
   });
 
+  testWidgets('gõ tiếp hay xóa ô tìm không trải lại chuỗi lặp', (tester) async {
+    await _search(tester, [_timed('w', DateTime.utc(2024, 1, 1, 2), rrule: 'FREQ=WEEKLY;BYDAY=MO')]);
+    final builds = nearestOccurrenceBuilds;
+    for (final q in ['họp w', '', 'họp']) {
+      await tester.enterText(find.byType(TextField), q);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+    expect(find.byKey(const Key('event-hit-w')), findsOneWidget);
+    expect(nearestOccurrenceBuilds, builds);
+  });
+
   testWidgets('cùng điểm khớp: gần hôm nay đứng trước', (tester) async {
     await _search(tester, [
       _timed('a', DateTime.utc(2024, 10, 28, 2)),

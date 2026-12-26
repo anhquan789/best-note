@@ -405,12 +405,17 @@ final searchableEventsProvider = FutureProvider.autoDispose<List<CalendarEvent>>
   return (await ref.watch(calendarProvider.future)).events;
 }, dependencies: [calendarRepositoryProvider, calendarProvider]);
 
+/// Số lần tính [nearestOccurrencesProvider] (để test khẳng định gõ tìm không tính lại).
+@visibleForTesting
+int nearestOccurrenceBuilds = 0;
+
 /// Lần gần hôm nay nhất của từng sự kiện lặp (theo mã), cho kết quả Tìm kiếm. Tính một lần cho mỗi bộ dữ liệu, không tính lại mỗi phím gõ (Q306).
 final nearestOccurrencesProvider = Provider.autoDispose<Map<String, CalendarEvent>>((ref) {
   final events = ref.watch(searchableEventsProvider).asData?.value ?? ref.watch(calendarProvider).asData?.value.events ?? const <CalendarEvent>[];
   final tz = ref.watch(viewerTzProvider);
   ref.watch(dayProvider); // sang ngày mới thì tính lại
   final today = dayOf(ref.read(clockProvider)());
+  nearestOccurrenceBuilds++;
   return {for (final e in events) if (e.isRecurring) e.id: nearestOccurrence(e, today, tz)};
 }, dependencies: [searchableEventsProvider, calendarProvider, viewerTzProvider]);
 
