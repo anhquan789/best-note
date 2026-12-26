@@ -194,6 +194,7 @@
 - Hộp thoại gỡ thành viên, đổi vai và chuyển quyền đọc được trọn câu khi người kia chưa đặt tên hiển thị. _(nguồn: docs/features/member-dialog-empty-name)_
 - Ở cỡ chữ 200%, tờ ngày bên dưới (cao tối đa 34% màn) ép lưới tháng còn ~17dp mỗi hàng ở hàng cuối, nên ô ngày nhỏ hơn 44dp và bị cắt (ảnh "trước"). _(nguồn: docs/features/month-grid-200-scale)_
 - Quy tắc: chỗ đã có màn đích thì nối tới, chỗ chưa có thì ẩn. _(nguồn: docs/features/no-soon-toasts)_
+- Màn Tìm trong ghi chú có thêm nút "Thay thế": ô "Thay bằng…", nút "Thay" (chỗ đang chọn) và "Thay tất cả". _(nguồn: docs/features/note-find-replace)_
 - Đang tải lần đầu hoặc tải lỗi thì app chưa biết gì, nên không khẳng định đã đồng bộ và không đếm "0 ghi chú". _(nguồn: docs/features/notes-loading-status)_
 - Không ghi "Đã đồng bộ" khi ghi chú thật ra chỉ nằm trên máy. _(nguồn: docs/features/notes-sync-pill-truth)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
