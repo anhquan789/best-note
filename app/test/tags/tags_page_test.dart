@@ -7,6 +7,7 @@ import 'package:best_note/data/providers/tags_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
 import 'package:best_note/features/tags/tags_page.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -49,6 +50,7 @@ Future<void> pump(
     overrides: [
       tagsRepositoryProvider.overrideWithValue(FakeTagsRepository(scenario)),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       currentRoleProvider.overrideWith(() => _Role(role)),
     ],
     child: MaterialApp(
@@ -320,14 +322,16 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400)); // danh sách ghi chú tải lại sau khi xóa
       await tester.pump();
-      expect(find.text('Danh sách việc tuần này'), findsOneWidget, reason: 'đã về Tất cả');
+      // Danh sách dựng lười: dòng ngoài màn hình có trong cây sau khi cuộn tới.
+      await tester.scrollUntilVisible(find.text('Danh sách việc tuần này'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text('Chưa có ghi chú nào'), findsNothing);
     });
 
     testWidgets('mở với id thẻ không tồn tại: về "Tất cả", không rơi vào khối rỗng', (tester) async {
       await pumpNotes(tester, 't:khong-ton-tai');
       await tester.pump();
-      expect(find.text('Danh sách việc tuần này'), findsOneWidget);
+      // Danh sách dựng lười: dòng ngoài màn hình có trong cây sau khi cuộn tới.
+      await tester.scrollUntilVisible(find.text('Danh sách việc tuần này'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text('Không có ghi chú nào trong mục này.'), findsNothing);
     });
 
@@ -340,7 +344,8 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       await tester.pump();
-      expect(find.text('Danh sách việc tuần này'), findsOneWidget);
+      // Danh sách dựng lười: dòng ngoài màn hình có trong cây sau khi cuộn tới.
+      await tester.scrollUntilVisible(find.text('Danh sách việc tuần này'), 200, scrollable: find.byType(Scrollable).first);
     });
 
     testWidgets('thẻ đang lọc ngoài 3 chip đầu vẫn hiện, đang chọn, có nút bỏ lọc', (tester) async {
@@ -353,7 +358,8 @@ void main() {
       expect(find.text('Danh sách việc tuần này'), findsNothing);
       await tester.tap(find.bySemanticsLabel('Bỏ lọc #retro'));
       await tester.pump();
-      expect(find.text('Danh sách việc tuần này'), findsOneWidget, reason: 'bỏ lọc thì về Tất cả');
+      // Danh sách dựng lười: dòng ngoài màn hình có trong cây sau khi cuộn tới.
+      await tester.scrollUntilVisible(find.text('Danh sách việc tuần này'), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text('retro'), findsNothing, reason: 'chip phụ biến mất cùng bộ lọc');
       handle.dispose();
     });

@@ -1,11 +1,14 @@
 import 'dart:ui' show Locale;
 
 /// Nhãn ngày giờ hiển thị của lịch theo ngôn ngữ (vi/en/ja), tách khỏi phần tính toán ngày trong `calendar_dates.dart`.
-/// TODO(i18n): thay bằng `intl` `DateFormat` + ARB khi làm bước i18n; giữ chữ ký (nhận [Locale]) để chỉ đổi phần thân.
+/// TODO(chờ chủ dự án): thay bằng `intl` `DateFormat` + ARB; giữ chữ ký (nhận [Locale]) để chỉ đổi phần thân.
 /// Tham số thứ (`weekday`) theo `DateTime.weekday`: 1 = Thứ Hai … 7 = Chủ Nhật.
 class CalendarLabels {
-  const CalendarLabels(this.locale);
+  const CalendarLabels(this.locale, {this.use24h = true});
   final Locale locale;
+
+  /// Giờ 24 giờ (mặc định) hay 12 giờ có SA/CH, AM/PM, 午前/午後.
+  final bool use24h;
 
   static const _short = {
     'vi': ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'],
@@ -38,6 +41,12 @@ class CalendarLabels {
         'ja' => '${d.month}月${d.day}日 ${dowLong(d.weekday)}',
         _ => '${dowLong(d.weekday)}, ${d.day}/${d.month}',
       };
+
+  /// Thứ kèm ngày đủ năm, ghi một lần: "Thứ Hai, 26/10/2026" / "Monday, 10/26/2026" / "2026年10月26日 月曜日".
+  String dayFullLabel(DateTime d) => _code == 'ja' ? '${fullDate(d)} ${dowLong(d.weekday)}' : '${dowLong(d.weekday)}, ${fullDate(d)}';
+
+  /// Ngày trong một danh sách trộn nhiều năm: cùng [thisYear] thì [dayLabel], khác năm thì [dayFullLabel].
+  String dayInYear(DateTime d, int thisYear) => d.year == thisYear ? dayLabel(d) : dayFullLabel(d);
 
   /// "26/10 – 1/11/2026" / "Oct 26 – Nov 1, 2026" / "2026年10月26日〜11月1日" cho tuần từ [a] đến [b].
   String weekTitle(DateTime a, DateTime b) => switch (_code) {
@@ -77,8 +86,17 @@ class CalendarLabels {
         _ => '',
       };
 
-  /// Giờ 24 giờ "09:05".
-  String hm(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+  /// Giờ "09:05" (24 giờ) hoặc 12 giờ: "9:05 SA" (vi), "9:05 AM" (en), "午前9:05" (ja). 0 giờ = 12:xx sáng, 12 giờ = 12:xx chiều.
+  String hm(DateTime d) {
+    final mm = d.minute.toString().padLeft(2, '0');
+    if (use24h) return '${d.hour.toString().padLeft(2, '0')}:$mm';
+    final h12 = d.hour % 12 == 0 ? 12 : d.hour % 12, am = d.hour < 12;
+    return switch (_code) {
+      'ja' => '${am ? '午前' : '午後'}$h12:$mm',
+      'en' => '$h12:$mm ${am ? 'AM' : 'PM'}',
+      _ => '$h12:$mm ${am ? 'SA' : 'CH'}',
+    };
+  }
 
   /// "3 sự kiện" / "Không có sự kiện".
   String eventCount(int n) => switch (_code) {

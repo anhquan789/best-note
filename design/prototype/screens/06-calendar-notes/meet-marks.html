@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Họp và ghi chú trên lịch</title>
+<meta name="scr-id" content="SCR-MEET-MARKS">
+<meta name="scr-title" content="Họp và ghi chú trên lịch">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="NS-20">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default,empty">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.mk-week{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--s1);padding:var(--s2) var(--s3)}
+.mk-day{min-height:64px;border-radius:var(--r-md);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-2);font-size:var(--t-xs);font-weight:650}
+.mk-day b{font-size:var(--t-body);color:var(--ink)}
+.mk-day.today{background:var(--accent-soft)}
+.mk-day.sel{box-shadow:inset 0 0 0 2px var(--primary)}
+.mk-dots{display:flex;gap:3px;height:8px;align-items:center}
+.mk-dot{width:7px;height:7px;border-radius:50%;background:var(--primary)}
+.mk-dot.miss{background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink-3)}
+.mk-dot.fut{background:var(--surface-3)}
+.mk-filter{display:flex;gap:var(--s2);overflow-x:auto;scrollbar-width:none;padding:var(--s2) var(--s4) var(--s3)}
+.mk-filter::-webkit-scrollbar{display:none}
+.mk-filter .chip{flex:none}
+.mk-g{margin:0 var(--s4) var(--s3);background:var(--surface);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1px var(--line);scroll-margin-top:var(--s3)}
+.mk-gh{display:flex;align-items:center;gap:var(--s2);padding:var(--s2) var(--s4);min-height:48px;background:var(--surface-2);border-radius:var(--r-lg) var(--r-lg) 0 0;font-size:var(--t-sm);font-weight:700}
+.mk-g.today .mk-gh{background:var(--accent-soft)}
+.mk-gh .rel{margin-left:auto;font-size:var(--t-xs);font-weight:650;color:var(--ink-3)}
+.mk-row{display:flex;gap:var(--s3);padding:var(--s3) var(--s4);width:100%;text-align:left;min-height:72px}
+.mk-row+.mk-row{box-shadow:inset 0 1px 0 var(--line)}
+.mk-bar{width:4px;border-radius:var(--r-grab);flex:none;align-self:stretch}
+.mk-tm{width:44px;flex:none;font-size:var(--t-xs);color:var(--ink-3);font-variant-numeric:tabular-nums;line-height:1.5}
+.mk-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.mk-t{font-weight:700}
+.mk-m{display:flex;gap:var(--s2);align-items:center;flex-wrap:wrap}
+.mk-pre{font-size:var(--t-sm);color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mk-pre b{color:var(--ink-3);font-weight:700}
+.mk-act{margin-top:2px}
+.mk-chip{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 var(--s2);border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700}
+.mk-chip.has{background:var(--primary-soft);color:var(--primary)}
+.mk-chip.miss{border:1.5px dashed var(--ink-3);color:var(--ink-3)}
+.mk-chip.todo{background:var(--warn-soft);color:var(--warn)}
+.mk-legend{display:flex;gap:var(--s4);flex-wrap:wrap;padding:0 var(--s4) var(--s6);font-size:var(--t-xs);color:var(--ink-3)}
+.mk-legend span{display:inline-flex;align-items:center;gap:6px}
+.mk-ta{min-height:120px;padding:var(--s3)}
+</style>
+</head>
+<body data-shell="calendar">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-MEET-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Họp và ghi chú" data-en="Meetings and notes" data-ja="会議とノート">Họp và ghi chú</h1>
+    <button class="icon-btn" data-go="SCR-MEET-FIND" data-t="fade" aria-label="Tìm trong ghi chú họp" data-al-vi="Tìm trong ghi chú họp" data-al-en="Search meeting notes" data-al-ja="会議ノートを検索"><i data-icon="search"></i></button>
+  </header>
+  <div class="banner warn offline-banner"><i data-icon="cloud_off" data-c="sm"></i><span data-vi="Ngoại tuyến — chỉ hiện ghi chú đã tải" data-en="Offline — showing loaded notes only" data-ja="オフライン — 読み込み済みのノートのみ表示">Ngoại tuyến — chỉ hiện ghi chú đã tải</span></div>
+  <div class="content nopad-bottom" id="sc">
+    <div class="mk-week" id="week" role="group" aria-label="Tuần này" data-al-vi="Tuần này" data-al-en="This week" data-al-ja="今週"></div>
+    <div class="mk-filter" id="flt" role="toolbar" aria-label="Lọc theo ghi chú" data-al-vi="Lọc theo ghi chú" data-al-en="Filter by notes" data-al-ja="ノートで絞り込み"></div>
+    <div data-state-show="empty"><div class="empty"><div class="art"><i data-icon="calendar" data-c="lg"></i></div><h3 data-vi="Không có cuộc họp nào" data-en="No meetings" data-ja="会議はありません">Không có cuộc họp nào</h3></div></div>
+    <div id="list" data-state-hide="empty"></div>
+    <div class="mk-legend" data-state-hide="empty"><span><i class="mk-dot"></i><span data-vi="Có ghi chú" data-en="Has notes" data-ja="ノートあり">Có ghi chú</span></span><span><i class="mk-dot miss"></i><span data-vi="Đã họp, chưa ghi" data-en="Held, no notes" data-ja="開催済み・未記入">Đã họp, chưa ghi</span></span><span><i class="mk-dot fut"></i><span data-vi="Sắp tới" data-en="Upcoming" data-ja="今後">Sắp tới</span></span></div>
+  </div>
+</div></div>
+<div class="sheet" id="sQuick"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Ghi nhanh cho cuộc họp" data-en="Quick note for this meeting" data-ja="会議のクイックメモ">Ghi nhanh cho cuộc họp</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body"><p class="soft t-sm" id="qkFor" style="margin-bottom:var(--s3)"></p><textarea class="textarea mk-ta" id="qkTa" data-ph-vi="Quyết định, việc cần làm, ý chính…" data-ph-en="Decisions, to-dos, key points…" data-ph-ja="決定事項、やること、要点…" placeholder="Quyết định, việc cần làm, ý chính…" aria-label="Nội dung ghi nhanh" data-al-vi="Nội dung ghi nhanh" data-al-en="Quick note text" data-al-ja="クイックメモ"></textarea></div>
+  <div class="sheet-actions"><button class="btn outline" data-close data-vi="Để sau" data-en="Later" data-ja="後で">Để sau</button><button class="btn primary" id="qkSave" data-vi="Lưu vào cuộc họp" data-en="Save to meeting" data-ja="会議に保存">Lưu vào cuộc họp</button></div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mn.js"></script>
+<script>
+(function(){
+var S=MN.S,flt='all',pre=true,cur=null,P=TCN.params;
+var list=MN.meetings.filter(function(m){return m.off>=-14});
+function counts(){var h=list.filter(function(m){return m.note}).length,x=list.filter(function(m){return m.past&&!m.note}).length;return {all:list.length,has:h,miss:x}}
+function show(m){return flt==='all'||(flt==='has'&&m.note)||(flt==='miss'&&m.past&&!m.note)}
+function chips(){
+  var c=counts();
+  var defs=[['all',S('Tất cả','All','すべて'),c.all],['has',S('Có ghi chú','With notes','ノートあり'),c.has],['miss',S('Chưa có ghi chú','No notes yet','ノート未記入'),c.miss]];
+  TCN.render('#flt',defs.map(function(d){return '<button class="chip tap'+(flt===d[0]?' sel':'')+'" data-f="'+d[0]+'" aria-pressed="'+(flt===d[0])+'">'+d[1]+' <span class="t-xs">'+d[2]+'</span></button>'}).join('')+'<button class="chip tap'+(pre?' sel':'')+'" data-pre="1" aria-pressed="'+pre+'">'+(pre?TCN.icon('check'):'')+S('Xem trước','Preview','プレビュー')+'</button>');
+}
+function week(){
+  var h='';for(var i=0;i<7;i++){var d=MN.add(i),k=MN.key(d),ms=MN.meetings.filter(function(m){return MN.key(m.date)===k});
+    h+='<button class="mk-day'+(i===0?' today':'')+'" data-day="'+k+'" aria-label="'+MN.dow(d)+' '+MN.dm(d)+'"><span>'+MN.dowS(d)+'</span><b>'+d.getDate()+'</b><span class="mk-dots">'+ms.slice(0,3).map(function(m){return '<i class="mk-dot '+(m.note?'':m.past?'miss':'fut')+'"></i>'}).join('')+'</span></button>'}
+  TCN.render('#week',h);
+}
+function row(m){
+  var mark=m.note?'<span class="mk-chip has">'+TCN.icon('note','sm')+S('Ghi chú','Notes','ノート')+'</span>'+(MN.open(m)?'<span class="mk-chip todo">'+TCN.icon('checklist','sm')+S(MN.open(m)+' việc mở',MN.open(m)+' open',MN.open(m)+'件未完了')+'</span>':''):(m.past?'<span class="mk-chip miss">'+TCN.icon('note','sm')+S('Chưa ghi','No notes','未記入')+'</span>':'');
+  var pv=(pre&&m.note&&m.decisions.length)?'<div class="mk-pre"><b>'+S('Quyết định: ','Decision: ','決定：')+'</b>'+MN.esc(m.decisions[0])+'</div>':'';
+  var act=(m.past&&!m.note)?'<div class="mk-act" data-role-min="editor"><button class="btn tonal sm" data-quick="'+m.id+'"><i data-icon="edit" data-c="sm"></i><span>'+S('Ghi nhanh','Quick note','クイックメモ')+'</span></button></div>':'';
+  return '<div class="mk-row"><span class="mk-bar" style="background:var(--c'+m.color+')"></span><span class="mk-tm">'+m.start+'<br>'+m.end+'</span><div class="mk-main"><button class="mk-t" style="text-align:left;min-height:44px" data-go="SCR-EVN-NOTE" data-t="push">'+MN.esc(m.title)+'</button><div class="mk-m">'+mark+MN.avatars(m.people)+'</div>'+pv+act+'</div></div>';
+}
+function render(){
+  chips();week();
+  var days={};list.filter(show).forEach(function(m){var k=MN.key(m.date);(days[k]=days[k]||[]).push(m)});
+  var ks=Object.keys(days).sort();
+  if(P.state==='empty'||!ks.length){document.getElementById('list').innerHTML=ks.length?'':'<div class="empty"><h3>'+S('Không có cuộc họp nào khớp','No matching meetings','一致する会議はありません')+'</h3></div>';return}
+  TCN.render('#list',ks.map(function(k){var d=days[k][0].date,off=days[k][0].off;
+    return '<section class="mk-g'+(off===0?' today':'')+'" id="d'+k+'"><div class="mk-gh"><span>'+MN.dow(d)+' · '+MN.dm(d)+'</span><span class="rel">'+(off===0?S('Hôm nay','Today','今日'):off===-1?S('Hôm qua','Yesterday','昨日'):off===1?S('Ngày mai','Tomorrow','明日'):'')+'</span></div>'+days[k].map(row).join('')+'</section>'}).join(''));
+}
+document.addEventListener('click',function(e){
+  var t=e.target,f=t.closest('[data-f]');if(f){flt=f.getAttribute('data-f');render();TCN.goal('meeting-filter');return}
+  if(t.closest('[data-pre]')){pre=!pre;render();return}
+  var dd=t.closest('[data-day]');if(dd){var el=document.getElementById('d'+dd.getAttribute('data-day'));document.querySelectorAll('.mk-day').forEach(function(x){x.classList.toggle('sel',x===dd)});if(el)el.scrollIntoView({block:'start',behavior:P.motion==='1'?'auto':'smooth'});else TCN.toast({vi:'Ngày này chưa có cuộc họp',en:'No meetings that day',ja:'この日は会議がありません'});return}
+  var q=t.closest('[data-quick]');if(q){cur=MN.byId(q.getAttribute('data-quick'));document.getElementById('qkFor').textContent=cur.title+' · '+MN.dow(cur.date)+' '+MN.dm(cur.date)+' '+cur.start;document.getElementById('qkTa').value='';TCN.open('sQuick');return}
+  if(t.closest('#qkSave')){var v=document.getElementById('qkTa').value.trim();if(!v){TCN.toast({vi:'Hãy ghi ít nhất một dòng',en:'Write at least one line',ja:'1行以上入力してください'});return}cur.note=true;cur.decisions=[v.split('\n')[0]];cur.text=v;TCN.close();render();TCN.goal('meeting-note-added');TCN.toast({vi:'Đã lưu ghi chú cho “'+cur.title+'”',en:'Saved notes for “'+cur.title+'”',ja:'「'+cur.title+'」のノートを保存しました'})}
+});
+window.addEventListener('tcn:params',function(){P=TCN.params;render()});
+render();
+var td=document.getElementById('d'+MN.key(MN.today));if(td)setTimeout(function(){td.scrollIntoView({block:'start'})},120);
+})();
+</script>
+</body>
+</html>

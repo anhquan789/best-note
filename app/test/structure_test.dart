@@ -4,13 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Quy tắc cấu trúc (docs/APP-FLOW-AND-STRUCTURE.md): feature KHÔNG import feature khác, chỉ qua `core` hoặc `data`;
 /// widget dùng ≥ 2 feature thì đưa lên `core/widgets`.
-/// Danh sách `legacy` là NỢ có sẵn từ trước test này (ghi lại để không tăng thêm); xóa dòng khi gỡ được import. Không được thêm dòng mới.
-const legacy = {
-  'settings/settings_page.dart -> auth',
-  'workspace/workspace_routes.dart -> members',
-  'members/members_page.dart -> search',
-  'editor/editor_page.dart -> share',
-};
+/// Danh sách `legacy` (nợ có sẵn) đã rỗng: không được thêm dòng mới; import chéo mới phải đưa phần dùng chung xuống `core` hoặc `data`.
+const legacy = <String>{};
 
 void main() {
   final root = Directory('lib/features');

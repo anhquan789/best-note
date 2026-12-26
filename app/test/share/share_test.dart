@@ -6,7 +6,7 @@ import 'package:best_note/data/fake/fake_share_repository.dart';
 import 'package:best_note/data/models/share_link.dart';
 import 'package:best_note/data/providers/share_providers.dart';
 import 'package:best_note/data/repositories/share_repository.dart';
-import 'package:best_note/features/share/share_note_sheet.dart';
+import 'package:best_note/core/widgets/share_note_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -168,10 +168,10 @@ void main() {
   });
 
   group('tên miền theo flavor và tên không gian từ provider', () {
-    test('mỗi flavor có tên miền riêng, prod là tên miền chính thức', () {
+    test('dev và staging có tên miền riêng; prod chưa có tên miền thật nên null (xem share_prod_host_test.dart)', () {
       final hosts = {AppEnv.dev.shareHost, AppEnv.staging.shareHost, AppEnv.prod.shareHost};
       expect(hosts.length, 3);
-      expect(AppEnv.prod.shareHost, 'teamnotes.example');
+      expect(AppEnv.prod.shareHost, isNull);
     });
 
     test('shareHostProvider theo appEnvProvider', () {

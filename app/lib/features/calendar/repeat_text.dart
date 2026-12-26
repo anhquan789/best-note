@@ -1,21 +1,15 @@
+import 'dart:ui' show Locale;
+
 import '../../core/utils/calendar_labels.dart';
 import '../../data/calendar/repeat_draft.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Câu mô tả luật lặp ("Mỗi 2 tuần vào Thứ Hai, Thứ Tư, đến 31/12").
-/// TODO(i18n): chuyển sang ARB cùng bước i18n; hiện hỗ trợ vi/en/ja như prototype (`CAL.repText`).
+/// Chữ lấy từ ARB (`rep*`) theo ngôn ngữ của [labels]; không cần BuildContext.
 String repeatSentence(RepeatDraft d, CalendarLabels labels) {
-  final lang = switch (labels.locale.languageCode) {
-    'en' => 'en',
-    'ja' => 'ja',
-    _ => 'vi',
-  };
-  String pick(String vi, String en, String ja) => switch (lang) {
-        'en' => en,
-        'ja' => ja,
-        _ => vi,
-      };
-  if (d.isRaw) return pick('Lặp theo luật tùy chỉnh', 'Custom repeat rule', 'カスタムの繰り返し');
-  if (d.option == RepeatOption.none) return pick('Không lặp', 'Does not repeat', '繰り返しなし');
+  final l = lookupAppLocalizations(const ['vi', 'en', 'ja'].contains(labels.locale.languageCode) ? Locale(labels.locale.languageCode) : const Locale('vi'));
+  if (d.isRaw) return l.repCustom;
+  if (d.option == RepeatOption.none) return l.repNone;
 
   final RepeatUnit unit;
   final int n;
@@ -34,18 +28,18 @@ String repeatSentence(RepeatDraft d, CalendarLabels labels) {
   var out = '';
   switch (unit) {
     case RepeatUnit.daily:
-      out = n > 1 ? pick('Mỗi $n ngày', 'Every $n days', '$n日ごと') : pick('Mỗi ngày', 'Every day', '毎日');
+      out = n > 1 ? l.repEveryNDays(n) : l.repEveryDay;
     case RepeatUnit.weekly:
       final sorted = ([...days]..sort());
       if (n == 1 && sorted.join(',') == '1,2,3,4,5') {
-        out = pick('Các ngày trong tuần', 'Every weekday', '平日（月〜金）');
+        out = l.repWeekdays;
       } else {
-        final names = sorted.map(labels.dowLong).join(lang == 'ja' ? '・' : ', ');
-        out = n > 1 ? pick('Mỗi $n tuần vào $names', 'Every $n weeks on $names', '$n週間ごとの$names') : pick('Mỗi $names', 'Every $names', '毎週$names');
+        final names = sorted.map(labels.dowLong).join(l.repListSep);
+        out = n > 1 ? l.repEveryNWeeks(n, names) : l.repEveryWeek(names);
       }
     case RepeatUnit.monthly:
       final day = d.startDay.day;
-      out = n > 1 ? pick('Mỗi $n tháng vào ngày $day', 'Every $n months on day $day', '$nか月ごと$day日') : pick('Mỗi tháng vào ngày $day', 'Every month on day $day', '毎月$day日');
+      out = n > 1 ? l.repEveryNMonths(n, day) : l.repEveryMonth(day);
   }
 
   switch (d.end) {
@@ -54,9 +48,9 @@ String repeatSentence(RepeatDraft d, CalendarLabels labels) {
     case RepeatEnd.date:
       final e = d.endDate;
       final x = e.year == d.startDay.year ? labels.dayMonth(e) : labels.fullDate(e);
-      out += pick(', đến $x', ', until $x', '、$xまで');
+      out += l.repUntil(x);
     case RepeatEnd.count:
-      out += pick(', ${d.count} lần', ', ${d.count} times', '、${d.count}回');
+      out += l.repCount(d.count);
   }
   return out;
 }

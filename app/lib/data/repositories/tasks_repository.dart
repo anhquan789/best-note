@@ -1,3 +1,4 @@
+import '../errors/err_code.dart';
 import '../models/day_task.dart';
 
 /// Việc có hạn của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/tasks` qua Drift (offline-first).
@@ -14,15 +15,31 @@ abstract class TasksRepository {
   Future<DayTask> update(DayTask task);
 }
 
+/// Kho xóa được việc (người dùng xóa, hoặc hoàn tác lượt nhập).
+abstract class TaskRemover {
+  Future<void> remove(String id);
+}
+
+/// Kho đọc thêm được việc ngoài khoảng nền (Q299).
+abstract class TaskRangeSource {
+  Future<List<DayTask>> range(DateTime from, DateTime to);
+
+  /// Việc chưa xong có hạn trước [day] (để nhóm quá hạn không mất việc cũ).
+  Future<List<DayTask>> openBefore(DateTime day);
+}
+
 class TaskException implements Exception {
   const TaskException(this.message) : remote = null;
 
   /// Việc đã được sửa ở nơi khác; [remote] là bản mới nhất.
-  const TaskException.conflict(DayTask this.remote) : message = 'Việc đã được sửa ở nơi khác';
+  TaskException.conflict(DayTask this.remote) : message = ErrCode.taskEditedElsewhere.msg;
   final String message;
   final DayTask? remote;
 
   bool get isConflict => remote != null;
+
+  /// Việc đang sửa không còn (đã bị xóa ở nơi khác).
+  bool get isGone => message == ErrCode.taskNotFoundDeleted.msg || message == ErrCode.taskNotFoundElsewhere.msg;
 
   @override
   String toString() => message;

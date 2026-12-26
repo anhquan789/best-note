@@ -1,12 +1,14 @@
 import 'dart:ui' show Locale;
 
+import '../services/device_time_zone.dart';
+import '../utils/zoned_time.dart';
 import 'package:flutter/material.dart' show ThemeMode, WidgetsBinding, WidgetsBindingObserver;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Tùy chọn người dùng trên máy này (giao diện, ngôn ngữ). Đổi là áp dụng ngay, không cần mạng.
 /// Lưu cục bộ bằng shared_preferences, đọc xong TRƯỚC runApp (xem bootstrap) nên không nháy giao diện sai lúc khởi động.
-/// TODO(sync): đồng bộ theo tài khoản (Firestore users/{uid}/prefs) khi nối Firebase.
+/// TODO(chờ chủ dự án): đồng bộ theo tài khoản (Firestore users/{uid}/prefs).
 
 /// Kho tùy chọn đã nạp sẵn. `null` (mặc định, như trong test) nghĩa là chỉ giữ trong bộ nhớ.
 final sharedPreferencesProvider = Provider<SharedPreferences?>((ref) => null);
@@ -122,3 +124,366 @@ class TextScaleNotifier extends Notifier<int?> {
 }
 
 final textScaleProvider = NotifierProvider<TextScaleNotifier, int?>(TextScaleNotifier.new);
+
+/// Lựa chọn ngày đầu tuần: theo ngôn ngữ (vi → Thứ Hai, còn lại → Chủ Nhật) hoặc chọn rõ.
+enum FirstDayChoice { auto, monday, sunday, saturday }
+
+const _firstDayKey = 'pref.firstDay';
+
+class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
+  @override
+  FirstDayChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_firstDayKey);
+    } catch (_) {}
+    return FirstDayChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? FirstDayChoice.auto;
+  }
+
+  void set(FirstDayChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_firstDayKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final firstDayChoiceProvider = NotifierProvider<FirstDayChoiceNotifier, FirstDayChoice>(FirstDayChoiceNotifier.new);
+
+/// Lựa chọn định dạng giờ: theo ngôn ngữ (English → 12 giờ, còn lại → 24 giờ), 24 giờ, hoặc 12 giờ.
+enum TimeFormatChoice { auto, h24, h12 }
+
+const _timeFormatKey = 'pref.timeFormat';
+
+class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
+  @override
+  TimeFormatChoice build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_timeFormatKey);
+    } catch (_) {}
+    return TimeFormatChoice.values.where((c) => raw is String && c.name == raw).firstOrNull ?? TimeFormatChoice.auto;
+  }
+
+  void set(TimeFormatChoice c) {
+    state = c;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_timeFormatKey, c.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final timeFormatChoiceProvider = NotifierProvider<TimeFormatChoiceNotifier, TimeFormatChoice>(TimeFormatChoiceNotifier.new);
+
+/// Thời lượng mặc định của sự kiện tạo nhanh (phút), dùng khi tạo nhanh không chỉ định (SCR-SET-CALENDAR).
+const calendarDurationChoices = [15, 30, 45, 60, 90, 120];
+
+const _calDurationKey = 'pref.cal.duration';
+
+class DefaultEventDurationNotifier extends Notifier<int> {
+  @override
+  int build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calDurationKey);
+    } catch (_) {}
+    return raw is int && calendarDurationChoices.contains(raw) ? raw : 60;
+  }
+
+  /// Giá trị ngoài danh sách bị bỏ qua.
+  void set(int minutes) {
+    if (!calendarDurationChoices.contains(minutes)) return;
+    state = minutes;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setInt(_calDurationKey, minutes);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
+
+/// Lời nhắc mặc định cho sự kiện TẠO MỚI (số phút nhắc trước; null = không nhắc, mặc định). Sự kiện cả ngày tính từ 09:00.
+const timedReminderChoices = [0, 5, 10, 30, 60, 1440];
+const allDayReminderChoices = [0, 1440, 2880, 10080];
+
+class DefaultReminderNotifier extends Notifier<int?> {
+  DefaultReminderNotifier(this._key, this.choices);
+  final String _key;
+  final List<int> choices;
+
+  @override
+  int? build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_key);
+    } catch (_) {}
+    return raw is int && choices.contains(raw) ? raw : null; // dữ liệu hỏng: không nhắc
+  }
+
+  /// null = không nhắc; giá trị ngoài danh sách bị bỏ qua.
+  void set(int? minutes) {
+    if (minutes != null && !choices.contains(minutes)) return;
+    state = minutes;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        minutes == null ? await p.remove(_key) : await p.setInt(_key, minutes);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultTimedReminderProvider = NotifierProvider<DefaultReminderNotifier, int?>(() => DefaultReminderNotifier('pref.cal.reminderTimed', timedReminderChoices));
+final defaultAllDayReminderProvider = NotifierProvider<DefaultReminderNotifier, int?>(() => DefaultReminderNotifier('pref.cal.reminderAllDay', allDayReminderChoices));
+
+/// Danh sách lời nhắc của một sự kiện mới theo loại.
+List<int> defaultReminders(Ref ref, {required bool allDay}) => [?ref.read(allDay ? defaultAllDayReminderProvider : defaultTimedReminderProvider)];
+
+const _calViewKey = 'pref.cal.view';
+
+/// Kiểu xem Lịch (SCR-SET-CALENDAR › Khi mở lịch). Tên là giá trị lưu; [route] là đường dẫn của kiểu đó.
+enum CalendarViewKind {
+  month('/calendar'),
+  week('/calendar/week'),
+  day('/calendar/day'),
+  list('/calendar/list');
+
+  const CalendarViewKind(this.route);
+  final String route;
+}
+
+/// Kiểu xem Lịch mở ra lần đầu mỗi lần vào app (mặc định Tháng). Giá trị lưu lạ thì về Tháng.
+class DefaultCalendarViewNotifier extends Notifier<CalendarViewKind> {
+  @override
+  CalendarViewKind build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_calViewKey);
+    } catch (_) {}
+    return CalendarViewKind.values.where((k) => k.name == raw).firstOrNull ?? CalendarViewKind.month;
+  }
+
+  void set(CalendarViewKind kind) {
+    state = kind;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setString(_calViewKey, kind.name);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultCalendarViewProvider = NotifierProvider<DefaultCalendarViewNotifier, CalendarViewKind>(DefaultCalendarViewNotifier.new);
+
+/// Lịch đã được mở trong lần chạy này chưa: kiểu mặc định chỉ áp dụng lần đầu, sau đó chuyển kiểu trong lịch tự do.
+class CalendarOpenedNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  /// true đúng một lần (lần gọi đầu).
+  bool take() {
+    if (state) return false;
+    state = true;
+    return true;
+  }
+}
+
+final calendarOpenedProvider = NotifierProvider<CalendarOpenedNotifier, bool>(CalendarOpenedNotifier.new);
+
+const _weekNumKey = 'pref.cal.weekNum';
+
+/// Hiện cột số tuần ISO ở lịch tháng (SCR-SET-CALENDAR › Hiển thị). Mặc định tắt.
+class ShowWeekNumbersNotifier extends Notifier<bool> {
+  @override
+  bool build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_weekNumKey);
+    } catch (_) {}
+    return raw == true;
+  }
+
+  void set(bool v) {
+    state = v;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        await p.setBool(_weekNumKey, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);
+
+const _workHoursKey = 'pref.cal.workHours';
+
+/// Bước chỉnh giờ làm việc (phút).
+const workingHoursStep = 30;
+
+/// Giờ làm việc trong ngày, tính bằng phút đồng hồ của múi giờ đang xem (0 ≤ [start] < [end] ≤ 24:00, bội 30).
+class WorkingHours {
+  const WorkingHours(this.start, this.end);
+  final int start, end;
+
+  static const standard = WorkingHours(9 * 60, 18 * 60);
+
+  bool get isValid => start >= 0 && end <= 24 * 60 && start < end && start % workingHoursStep == 0 && end % workingHoursStep == 0;
+
+  @override
+  bool operator ==(Object other) => other is WorkingHours && other.start == start && other.end == end;
+
+  @override
+  int get hashCode => Object.hash(start, end);
+}
+
+/// Lưu trên máy dạng "đầu-cuối"; dữ liệu hỏng về 9:00–18:00. Giá trị không hợp lệ khi đặt thì bỏ qua.
+class WorkingHoursNotifier extends Notifier<WorkingHours> {
+  @override
+  WorkingHours build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_workHoursKey);
+    } catch (_) {}
+    final m = raw is String ? RegExp(r'^(\d{1,4})-(\d{1,4})$').firstMatch(raw) : null;
+    final v = m == null ? null : WorkingHours(int.parse(m[1]!), int.parse(m[2]!));
+    return v != null && v.isValid ? v : WorkingHours.standard;
+  }
+
+  void setStart(int minutes) => _set(WorkingHours(minutes, state.end));
+  void setEnd(int minutes) => _set(WorkingHours(state.start, minutes));
+
+  void _set(WorkingHours v) {
+    if (!v.isValid) return;
+    state = v;
+    _save(ref.read(sharedPreferencesProvider), _workHoursKey, '${v.start}-${v.end}');
+  }
+}
+
+final workingHoursProvider = NotifierProvider<WorkingHoursNotifier, WorkingHours>(WorkingHoursNotifier.new);
+
+const _reduceMotionKey = 'pref.reduceMotion';
+const _boldTextKey = 'pref.boldText';
+const _highContrastKey = 'pref.highContrast';
+
+/// Công tắc bool lưu cục bộ cho trợ năng (mặc định tắt). Hỏng/không đọc được thì tắt.
+class _BoolPref extends Notifier<bool> {
+  _BoolPref(this._key);
+  final String _key;
+  @override
+  bool build() {
+    try {
+      return ref.read(sharedPreferencesProvider)?.getBool(_key) ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void set(bool v) {
+    state = v;
+    () async {
+      try {
+        await ref.read(sharedPreferencesProvider)?.setBool(_key, v);
+      } catch (_) {}
+    }();
+  }
+}
+
+/// "Giảm chuyển động" trong app (SCR-SET-TEXT): cộng với cài đặt của hệ thống, bật một trong hai là tắt hoạt ảnh.
+class ReduceMotionNotifier extends _BoolPref {
+  ReduceMotionNotifier() : super(_reduceMotionKey);
+}
+
+/// "Chữ đậm" trong app: cộng với cài đặt của hệ thống.
+class BoldTextNotifier extends _BoolPref {
+  BoldTextNotifier() : super(_boldTextKey);
+}
+
+/// "Tăng độ tương phản" trong app: cộng với cài đặt của hệ thống.
+class HighContrastNotifier extends _BoolPref {
+  HighContrastNotifier() : super(_highContrastKey);
+}
+
+final highContrastProvider = NotifierProvider<HighContrastNotifier, bool>(HighContrastNotifier.new);
+final reduceMotionProvider = NotifierProvider<ReduceMotionNotifier, bool>(ReduceMotionNotifier.new);
+final boldTextProvider = NotifierProvider<BoldTextNotifier, bool>(BoldTextNotifier.new);
+
+/// Múi giờ mặc định của người xem khi chưa chọn trong Hồ sơ.
+const defaultViewerTz = 'Asia/Ho_Chi_Minh';
+
+/// Múi giờ chọn được ở Hồ sơ (SCR-AUTH-PROFILE).
+const profileTimeZones = [defaultViewerTz, 'Asia/Tokyo', 'Asia/Singapore', 'UTC'];
+
+const _viewerTzKey = 'pref.viewerTz';
+
+/// Múi giờ người xem chọn ở Hồ sơ, lưu trên máy; `null` = chưa chọn (theo máy, không đọc được thì [defaultViewerTz]). Giá trị lưu lạ bị bỏ.
+/// `viewerTzProvider` (app_state.dart) đọc từ đây nên đổi ở Hồ sơ đổi giờ hiển thị ở khắp app.
+class ProfileTzNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    final saved = ref.read(sharedPreferencesProvider)?.getString(_viewerTzKey);
+    return profileTimeZones.contains(saved) ? saved : null;
+  }
+
+  void set(String tz) {
+    if (!profileTimeZones.contains(tz)) return;
+    state = tz;
+    _save(ref.read(sharedPreferencesProvider), _viewerTzKey, tz);
+  }
+
+  /// Bỏ lựa chọn: theo múi giờ của máy.
+  void followDevice() {
+    state = null;
+    try {
+      ref.read(sharedPreferencesProvider)?.remove(_viewerTzKey).catchError((Object _) => false);
+    } catch (_) {}
+  }
+}
+
+/// Mã cũ mà máy còn trả về → mã trong danh sách của app, để Hồ sơ và sự kiện hiện đúng tên.
+const _zoneAliases = {'Asia/Saigon': defaultViewerTz, 'Japan': 'Asia/Tokyo', 'ROK': 'Asia/Seoul', 'Singapore': 'Asia/Singapore', 'Etc/UTC': 'UTC', 'GMT': 'UTC', 'Etc/GMT': 'UTC'};
+
+/// Múi giờ của máy (mã IANA đã kiểm); null = chưa đọc được hoặc mã lạ. Đọc lại khi app quay lại từ nền (`DayWatcher`).
+class DeviceTzNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    refresh();
+    return null;
+  }
+
+  Future<void> refresh() async {
+    String? zone;
+    try {
+      zone = await ref.read(deviceTimeZoneProvider).current();
+    } catch (_) {
+      zone = null;
+    }
+    if (!ref.mounted) return;
+    if (zone == null) return; // không đọc được: giữ múi giờ đang dùng (lần đầu là null → mặc định)
+    zone = _zoneAliases[zone] ?? zone;
+    state = isKnownZone(zone) ? zone : null;
+  }
+
+  /// Như [refresh] nhưng chờ nhiều nhất 500 ms để plugin treo không giữ app ở màn mở; đọc xong muộn thì vẫn cập nhật.
+  Future<void> refreshForBoot() => refresh().timeout(const Duration(milliseconds: 500), onTimeout: () {});
+}
+
+final deviceTzProvider = NotifierProvider<DeviceTzNotifier, String?>(DeviceTzNotifier.new);
+
+final profileTzProvider = NotifierProvider<ProfileTzNotifier, String?>(ProfileTzNotifier.new);

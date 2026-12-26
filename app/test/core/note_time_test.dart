@@ -1,7 +1,14 @@
+import 'dart:ui' show Locale;
+
 import 'package:best_note/core/utils/note_time.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/note_text_l10n.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  final vi = lookupAppLocalizations(const Locale('vi'));
+  // Nhãn tiếng Việt của [noteTimeOf] (giữ nguyên bảng kỳ vọng cũ).
+  String fmt(DateTime at, DateTime now, String tz) => vi.noteTimeText(noteTimeOf(at, now, tz));
   const tz = 'Asia/Ho_Chi_Minh'; // UTC+7, không có giờ mùa hè
   // "Bây giờ" = Thứ Sáu 20/11/2026 15:00 giờ Việt Nam (08:00Z).
   final now = DateTime.utc(2026, 11, 20, 8);
@@ -29,18 +36,38 @@ void main() {
     ('tương lai ngày khác hiện ngày/tháng, không sập', DateTime.utc(2026, 11, 25, 9), tz, '25/11'),
   ];
   for (final (name, at, zone, want) in cases) {
-    test(name, () => expect(formatNoteTime(at, now, zone), want));
+    test(name, () => expect(fmt(at, now, zone), want));
   }
 
   test('"bây giờ" tính theo múi giờ của người xem, không theo múi giờ máy', () {
     // 00:30 ngày 21/11 ở Việt Nam; ghi chú sửa 23:00 ngày 20/11 ở Việt Nam → hôm qua.
     final late = DateTime.utc(2026, 11, 20, 17, 30);
-    expect(formatNoteTime(DateTime.utc(2026, 11, 20, 16), late, 'Asia/Ho_Chi_Minh'), 'Hôm qua');
+    expect(fmt(DateTime.utc(2026, 11, 20, 16), late, 'Asia/Ho_Chi_Minh'), 'Hôm qua');
   });
 
   test('qua giờ mùa hè: ranh giới ngày vẫn theo giờ tường (New York 8/3/2026)', () {
     final n = DateTime.utc(2026, 3, 8, 16); // 12:00 EDT ngày 8/3
-    expect(formatNoteTime(DateTime.utc(2026, 3, 7, 12), n, 'America/New_York'), 'Hôm qua');
-    expect(formatNoteTime(DateTime.utc(2026, 3, 8, 5), n, 'America/New_York'), '00:00'); // 05:00Z = 00:00 EST
+    expect(fmt(DateTime.utc(2026, 3, 7, 12), n, 'America/New_York'), 'Hôm qua');
+    expect(fmt(DateTime.utc(2026, 3, 8, 5), n, 'America/New_York'), '00:00'); // 05:00Z = 00:00 EST
+  });
+
+  test('kết quả có kiểu: loại, chữ trung tính và thứ (không chứa chữ Việt)', () {
+    NoteTime of(DateTime a) => noteTimeOf(a, now, tz);
+    expect(of(DateTime.utc(2026, 11, 20, 1, 5)), const NoteTime(NoteTimeKind.clock, text: '08:05'));
+    expect(of(DateTime.utc(2026, 11, 19, 3)), const NoteTime(NoteTimeKind.yesterday));
+    expect(of(DateTime.utc(2026, 11, 18, 3)), const NoteTime(NoteTimeKind.weekday, weekday: DateTime.wednesday));
+    expect(of(DateTime.utc(2026, 11, 15, 3)), const NoteTime(NoteTimeKind.weekday, weekday: DateTime.sunday));
+    expect(of(DateTime.utc(2026, 11, 13, 3)), const NoteTime(NoteTimeKind.date, text: '13/11'));
+    expect(of(DateTime.utc(2025, 12, 31, 3)), const NoteTime(NoteTimeKind.date, text: '31/12/2025'));
+    expect(NoteTime.none.kind, NoteTimeKind.none);
+    expect(const NoteTime(NoteTimeKind.clock, text: '08:05').hashCode, const NoteTime(NoteTimeKind.clock, text: '08:05').hashCode);
+  });
+
+  test('so sánh theo giá trị và có mô tả để gỡ lỗi', () {
+    const a = NoteTime(NoteTimeKind.clock, text: '08:05');
+    expect(a == const NoteTime(NoteTimeKind.clock, text: '08:06'), isFalse);
+    expect(a == const NoteTime(NoteTimeKind.date, text: '08:05'), isFalse);
+    expect(a == Object(), isFalse);
+    expect(a.toString(), contains('08:05'));
   });
 }

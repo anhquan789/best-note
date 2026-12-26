@@ -3,23 +3,39 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/sync_text.dart' show SyncPill, SyncPillTone;
+import '../../../core/widgets/unread_badge.dart';
 import '../../../data/models/folder.dart';
 import '../../../data/models/tag.dart';
+import '../../../l10n/l10n.dart';
 
 const _lh = 1.45; // line-height 23.2/16 trong prototype
 
 /// `.appbar`: cao 56, padding ngang 8; nút workspace dạng viên thuốc + 3 icon 48dp.
 class NotesAppBar extends StatelessWidget {
-  const NotesAppBar({super.key, required this.workspaceName, required this.workspaceInitial, required this.workspaceColor});
+  const NotesAppBar({super.key, required this.workspaceName, required this.workspaceInitial, required this.workspaceColor, this.onWorkspaceTap, this.unread = 0, this.unreadElsewhere = 0, this.showInbox = true});
+
+  /// Ẩn chuông khi chưa có cổng hộp thư (Q262).
+  final bool showInbox;
   final String workspaceName, workspaceInitial;
   final Color workspaceColor;
+
+  /// Mở bảng chuyển không gian (SCR-WS-SWITCHER).
+  final VoidCallback? onWorkspaceTap;
+
+  /// Số thông báo chưa đọc (huy hiệu trên chuông, SCR-NOTIF-LIST) và tổng chưa đọc ở các không gian khác (huy hiệu trên nút chuyển, SCR-WS-SWITCHER).
+  final int unread, unreadElsewhere;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    // Máy hẹp: bỏ mũi tên và khoảng hở giữa các nút để tên không gian còn đọc được.
+    final narrow = MediaQuery.sizeOf(context).width < AppTokens.d360;
+    final iconWidth = narrow ? AppTokens.touchMin : AppTokens.touch;
+    final iconGap = narrow ? 0.0 : AppTokens.s1;
     return Container(
       constraints: const BoxConstraints(minHeight: 56),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
       color: t.bg,
       child: Row(
         children: [
@@ -28,50 +44,57 @@ class NotesAppBar extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Semantics(
               button: true,
-              label: 'Chuyển không gian làm việc',
-              child: Container(
+              label: unreadElsewhere > 0 ? '${context.l10n.notesSwitchWorkspace}, ${context.l10n.unreadElsewhereLabel(unreadElsewhere)}' : context.l10n.notesSwitchWorkspace,
+              child: GestureDetector(
+                key: const Key('workspace-chip'),
+                behavior: HitTestBehavior.opaque,
+                onTap: onWorkspaceTap,
+                child: Stack(clipBehavior: Clip.none, children: [Container(
                 constraints: const BoxConstraints(minHeight: 44),
-                padding: const EdgeInsets.fromLTRB(6, 6, 12, 6),
-                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+                padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
+                decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
-                      width: 32,
-                      height: 32,
+                      width: AppTokens.s8,
+                      height: AppTokens.s8,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(10)),
-                      child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: 14, fontWeight: FontWeight.w800, height: _lh)),
+                      decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(AppTokens.d10)),
+                      child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: AppTokens.tSm, fontWeight: FontWeight.w800, height: _lh)),
                     ),
-                    const SizedBox(width: 8),
+                    const SizedBox(width: AppTokens.s2),
                     Flexible(
                       child: Text(workspaceName,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600, height: _lh)),
+                          style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600, height: _lh)),
                     ),
-                    const SizedBox(width: 8),
-                    AppIcon.sm('chevron_d', color: t.ink),
+                    if (!narrow) ...[const SizedBox(width: AppTokens.s2), AppIcon.sm('chevron_d', color: t.ink)],
                   ],
                 ),
               ),
+              if (unreadElsewhere > 0) Positioned(top: -AppTokens.s1, right: -AppTokens.s1, child: UnreadBadge(key: const Key('workspace-badge'), count: unreadElsewhere)),
+            ]),
+            ),
             ),
             ),
           ),
-          const SizedBox(width: 8),
-          _IconBtn('search', 'Tìm kiếm', t.ink, onTap: () => context.push('/notes/search')),
-          const SizedBox(width: 4),
-          _IconBtn('bell', 'Thông báo', t.ink),
-          const SizedBox(width: 4),
-          _IconBtn('more_v', 'Thêm', t.ink, onTap: () => _openMore(context)),
+          const SizedBox(width: AppTokens.s2),
+          _IconBtn('search', context.l10n.notesSearch, t.ink, width: iconWidth, onTap: () => context.push('/notes/search')),
+          SizedBox(width: iconGap),
+          if (showInbox) ...[
+            _IconBtn('bell', unread > 0 ? '${context.l10n.notesNotifications}, ${context.l10n.unreadBadgeLabel(unread)}' : context.l10n.notesNotifications, t.ink, width: iconWidth, key: const Key('bell'), badge: unread > 0 ? UnreadBadge(key: const Key('bell-badge'), count: unread) : null, onTap: () => context.push('/notifications')),
+            SizedBox(width: iconGap),
+          ],
+          _IconBtn('more_v', context.l10n.notesMore, t.ink, width: iconWidth, onTap: () => _openMore(context)),
         ],
       ),
     );
   }
 }
 
-/// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Thùng rác, Thành viên.
-/// TODO: Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
+/// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Sổ thông minh, Thùng rác, Thành viên.
 Future<void> _openMore(BuildContext context) async {
   final box = context.findRenderObject() as RenderBox?;
   final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -82,36 +105,42 @@ Future<void> _openMore(BuildContext context) async {
     color: t.surface,
     position: RelativeRect.fromLTRB(origin.dx - 200, origin.dy, overlay.size.width - origin.dx, 0),
     items: [
-      for (final (id, icon, label) in const [('folders', 'folder', 'Thư mục'), ('tags', 'tag', 'Thẻ'), ('trash', 'trash', 'Thùng rác'), ('members', 'users', 'Thành viên')])
+      for (final (id, icon, label) in [('folders', 'folder', context.l10n.notesMenuFolders), ('tags', 'tag', context.l10n.noteViewsRuleTag), ('smart', 'filter', context.l10n.noteViewsSmartTitle), ('trash', 'trash', context.l10n.notesMenuTrash), ('members', 'users', context.l10n.notesMenuMembers)])
         PopupMenuItem<String>(
           value: id,
           height: AppTokens.touch,
-          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: 12), Text(label, style: TextStyle(color: t.ink, fontSize: 16, fontWeight: FontWeight.w600))]),
+          child: Row(children: [AppIcon(icon, color: t.ink), const SizedBox(width: AppTokens.s3), Text(label, style: TextStyle(color: t.ink, fontSize: AppTokens.tBody, fontWeight: FontWeight.w600))]),
         ),
     ],
   );
   if (!context.mounted || choice == null) return;
-  if (choice == 'trash' || choice == 'folders' || choice == 'tags') {
-    context.push('/notes/$choice');
-  } else {
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Màn này sẽ có ở bước sau')));
-  }
+  context.push(choice == 'members' ? '/settings/members' : '/notes/$choice');
 }
 
 class _IconBtn extends StatelessWidget {
-  const _IconBtn(this.icon, this.label, this.color, {this.onTap});
+  const _IconBtn(this.icon, this.label, this.color, {super.key, required this.width, this.onTap, this.badge});
+  final double width;
   final String icon, label;
   final Color color;
   final VoidCallback? onTap;
+
+  /// Huy hiệu góc trên phải của biểu tượng (nhãn Semantics của nút đã nêu số).
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
         label: label,
+        onTap: onTap,
+        excludeSemantics: true,
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: color))),
+          child: SizedBox(
+            width: width,
+            height: AppTokens.touch,
+            child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [Center(child: AppIcon(icon, color: color)), if (badge != null) Positioned(top: AppTokens.s1, right: 0, child: badge!)]),
+          ),
         ),
       );
 }
@@ -123,49 +152,43 @@ class LargeTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-        child: Text(text, style: TextStyle(color: context.tokens.ink, fontSize: 28, fontWeight: FontWeight.w800, letterSpacing: -0.56, height: 1.1)),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
+        child: Text(text, style: TextStyle(color: context.tokens.ink, fontSize: AppTokens.tDisplay, fontWeight: FontWeight.w800, letterSpacing: -0.56, height: 1.1)),
       );
 }
 
 /// `.sync-row`: viên "Đã đồng bộ" + số ghi chú + nút chuyển danh sách/lưới (96dp, đẩy sang phải).
 class SyncRow extends StatelessWidget {
-  const SyncRow({super.key, required this.noteCount, this.offline = false});
+  const SyncRow({super.key, required this.noteCount, this.pill, this.onPillTap});
   final int noteCount;
-  final bool offline;
+
+  /// Trạng thái đồng bộ; null = chưa biết, không hiện viên.
+  final SyncPill? pill;
+  final VoidCallback? onPillTap;
 
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
       child: Row(
         children: [
-          Container(
-            height: 32,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            decoration: BoxDecoration(color: offline ? t.warnSoft : t.successSoft, borderRadius: BorderRadius.circular(999)),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(width: 8, height: 8, decoration: BoxDecoration(color: offline ? t.warn : t.success, shape: BoxShape.circle)),
-                const SizedBox(width: 6),
-                Text(offline ? 'Ngoại tuyến' : 'Đã đồng bộ', style: TextStyle(color: offline ? t.warn : t.success, fontSize: 12, fontWeight: FontWeight.w700, height: _lh)),
-              ],
-            ),
+          Expanded(
+            child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          if (pill != null) _SyncPill(pill!, onTap: onPillTap),
+          Text(context.l10n.notesCount(noteCount), style: TextStyle(color: t.ink3, fontSize: AppTokens.tXs, height: _lh)),
+            ]),
           ),
-          const SizedBox(width: 8),
-          Text('$noteCount ghi chú', style: TextStyle(color: t.ink3, fontSize: 12, height: _lh)),
-          const Spacer(),
+          const SizedBox(width: AppTokens.s2),
           Container(
-            width: 96,
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(999)),
+            width: AppTokens.d96,
+            padding: const EdgeInsets.all(AppTokens.d3),
+            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
             child: Row(
               children: [
-                _SegBtn('list', 'Dạng danh sách', on: true, t: t),
-                const SizedBox(width: 2),
-                _SegBtn('grid', 'Dạng lưới', on: false, t: t),
+                _SegBtn('list', context.l10n.noteViewsListView, on: true, t: t),
+                const SizedBox(width: AppTokens.sHalf),
+                _SegBtn('grid', context.l10n.notesGridView, on: false, t: t, onTap: () => context.push('/notes/gallery')),
               ],
             ),
           ),
@@ -175,27 +198,73 @@ class SyncRow extends StatelessWidget {
   }
 }
 
+/// Viên trạng thái, chạm để mở trung tâm đồng bộ (vùng chạm 44, hình viên giữ cao 32).
+class _SyncPill extends StatelessWidget {
+  const _SyncPill(this.pill, {this.onTap});
+  final SyncPill pill;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    final (fg, bg) = switch (pill.tone) {
+      SyncPillTone.ok => (t.success, t.successSoft),
+      SyncPillTone.warn => (t.warn, t.warnSoft),
+      SyncPillTone.danger => (t.danger, t.dangerSoft),
+      SyncPillTone.busy => (t.info, t.infoSoft),
+    };
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        key: const Key('notes-sync-pill'),
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+          child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+            Container(
+              constraints: const BoxConstraints(minHeight: AppTokens.s8),
+              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2h),
+              decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: fg, shape: BoxShape.circle)),
+                const SizedBox(width: AppTokens.s1h),
+                Flexible(child: Text(pill.text, style: TextStyle(color: fg, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, height: _lh))),
+              ]),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
 class _SegBtn extends StatelessWidget {
-  const _SegBtn(this.icon, this.label, {required this.on, required this.t});
+  const _SegBtn(this.icon, this.label, {required this.on, required this.t, this.onTap});
   final String icon, label;
   final bool on;
   final AppTokens t;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
         selected: on,
         label: label,
-        child: Container(
-          width: 44,
-          height: 44,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Container(
+          width: AppTokens.touchMin,
+          height: AppTokens.touchMin,
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: on ? t.surface : Colors.transparent,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppTokens.rPill),
             boxShadow: on ? t.elev1 : null,
           ),
           child: AppIcon.sm(icon, color: on ? t.ink : t.ink2),
+        ),
         ),
       );
 }
@@ -222,8 +291,8 @@ class FilterChips extends StatelessWidget {
       if (extraTag != null) shownTags.add(extraTag);
     }
     final chips = <Widget>[
-      _Chip(label: 'Tất cả', sel: selected == 'all', onTap: () => onSelected('all')),
-      _Chip(label: 'Đã ghim', icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
+      _Chip(label: context.l10n.noteViewsGroupAll, sel: selected == 'all', onTap: () => onSelected('all')),
+      _Chip(label: context.l10n.pinnedPinned, icon: 'pin', iconColor: t.ink, sel: selected == 'pin', onTap: () => onSelected('pin')),
       for (final f in folders)
         _Chip(
           label: f.name,
@@ -243,12 +312,12 @@ class FilterChips extends StatelessWidget {
         ),
     ];
     return SizedBox(
-      height: 56,
+      height: AppTokens.touchLg,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s3),
         itemCount: chips.length,
-        separatorBuilder: (_, _) => const SizedBox(width: 8),
+        separatorBuilder: (_, _) => const SizedBox(width: AppTokens.s2),
         itemBuilder: (_, i) => chips[i],
       ),
     );
@@ -276,27 +345,27 @@ class _Chip extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          height: 44,
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          height: AppTokens.touchMin,
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
           decoration: BoxDecoration(
             color: sel ? t.primarySoft : t.surface2,
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppTokens.rPill),
             border: Border.all(color: sel ? t.primary : Colors.transparent),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: 6)],
-              if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
-              Text(label, style: TextStyle(color: fg, fontSize: 14, fontWeight: FontWeight.w600, height: _lh)),
+              if (icon != null) ...[AppIcon.sm(icon!, color: sel ? t.primary : iconColor), const SizedBox(width: AppTokens.s1h)],
+              if (tag) Text('#', style: TextStyle(color: fg.withValues(alpha: .6), fontSize: AppTokens.tSm, fontWeight: FontWeight.w600, height: _lh)),
+              Text(label, style: TextStyle(color: fg, fontSize: AppTokens.tSm, fontWeight: FontWeight.w600, height: _lh)),
               if (onClear != null)
                 Semantics(
                   button: true,
-                  label: 'Bỏ lọc #$label',
+                  label: context.l10n.notesClearFilter(label),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onClear,
-                    child: SizedBox(width: 36, height: 44, child: Center(child: AppIcon.sm('x', color: fg))),
+                    child: SizedBox(width: AppTokens.d36, height: AppTokens.touchMin, child: Center(child: AppIcon.sm('x', color: fg))),
                   ),
                 ),
             ],
@@ -314,8 +383,8 @@ class SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+        padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s5, AppTokens.s4, AppTokens.s2),
         child: Text(text.toUpperCase(),
-            style: TextStyle(color: context.tokens.ink3, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: .72, height: _lh)),
+            style: TextStyle(color: context.tokens.ink3, fontSize: AppTokens.tXs, fontWeight: FontWeight.w700, letterSpacing: .72, height: _lh)),
       );
 }

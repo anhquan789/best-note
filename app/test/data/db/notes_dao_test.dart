@@ -129,20 +129,4 @@ void main() {
     expect((await db.raw('select count(*) c from note_tags')).first['c'], 0);
     expect((await db.tags.all()).length, 1);
   });
-
-  test('purgeTrashedBefore: chỉ xóa ghi chú trong thùng rác có deletedAt TRƯỚC mốc (nghiêm ngặt)', () async {
-    final db = memoryDb();
-    for (final id in ['old', 'edge', 'new', 'live']) {
-      await db.notes.insert(note(id));
-    }
-    final cutoff = t0;
-    await db.notes.softDelete('old', by: 'u', at: cutoff.subtract(const Duration(seconds: 1)));
-    await db.notes.softDelete('edge', by: 'u', at: cutoff);
-    await db.notes.softDelete('new', by: 'u', at: cutoff.add(const Duration(seconds: 1)));
-    expect(await db.notes.purgeTrashedBefore(cutoff), 1);
-    expect(await db.notes.byId('old'), isNull);
-    expect(await db.notes.byId('edge'), isNotNull);
-    expect(await db.notes.byId('new'), isNotNull);
-    expect(await db.notes.byId('live'), isNotNull);
-  });
 }

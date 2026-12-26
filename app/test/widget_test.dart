@@ -18,7 +18,7 @@ void main() {
 
     await tester.pumpWidget(const ProviderScope(child: BestNoteApp()));
     await tester.pumpAndSettle();
-    expect(find.text('Chào mừng đến Team Calendar Notes'), findsOneWidget);
+    expect(find.text('Chào mừng đến Best Note Dev'), findsOneWidget);
 
     await tester.tap(find.text('Bắt đầu'));
     await tester.pumpAndSettle();
@@ -26,12 +26,12 @@ void main() {
 
     await tester.tap(find.text('Đăng nhập bằng Google'));
     await tester.pumpAndSettle();
-    expect(find.text('Bạn có muốn giúp cải thiện Team Notes?'), findsOneWidget);
+    expect(find.text('Bạn có muốn giúp cải thiện Best Note Dev?'), findsOneWidget);
 
     await tester.tap(find.text('Đồng ý'));
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
-    expect(find.text('Cả team cùng viết một ghi chú'), findsOneWidget);
+    expect(find.text('Cả team dùng chung ghi chú'), findsOneWidget);
 
     await tester.tap(find.text('Bỏ qua'));
     await tester.pumpAndSettle();

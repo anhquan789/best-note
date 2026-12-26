@@ -1,0 +1,42 @@
+import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/core/widgets/workspace_notice_host.dart';
+import 'package:best_note/data/providers/reminder_tap_providers.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/golden_comparator.dart';
+import '../support/test_fonts.dart';
+
+/// Q189 phần d: ảnh thông báo khi chạm nhắc của không gian không còn (sáng/tối) cho tài liệu tính năng.
+void main() {
+  setUpAll(() async {
+    await loadTestFonts();
+    useTolerantGoldenComparator();
+  });
+  for (final dark in [false, true]) {
+    testWidgets('nhắc của không gian không còn (${dark ? 'tối' : 'sáng'})', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(402, 874));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final c = ProviderContainer();
+      addTearDown(c.dispose);
+      await tester.pumpWidget(UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(dark ? Brightness.dark : Brightness.light),
+          locale: const Locale('vi'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          builder: (context, child) => WorkspaceNoticeHost(child: child!),
+          home: const Scaffold(body: Center(child: Text('Lịch'))),
+        ),
+      ));
+      c.read(reminderTapNoticeProvider.notifier).raise(ReminderTapNotice.gone);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 600));
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/reminder_gone_notice_${dark ? 'dark' : 'light'}.png'));
+    });
+  }
+}

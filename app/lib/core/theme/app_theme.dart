@@ -5,8 +5,11 @@ import '../router/app_page.dart';
 import 'app_motion.dart';
 import 'tokens.dart';
 
-ThemeData buildTheme(Brightness brightness) {
-  final t = brightness == Brightness.light ? AppTokens.light : AppTokens.dark;
+ThemeData buildTheme(Brightness brightness, {bool highContrast = false}) {
+  final light = brightness == Brightness.light;
+  final t = highContrast
+      ? (light ? AppTokens.lightHighContrast : AppTokens.darkHighContrast)
+      : (light ? AppTokens.light : AppTokens.dark);
   final scheme = ColorScheme(
     brightness: brightness,
     primary: t.primary,

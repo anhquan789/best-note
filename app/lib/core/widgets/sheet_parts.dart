@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/tokens.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
-import 'sheet_strings.dart';
+import '../../l10n/l10n.dart';
 
 /// Phần dùng chung của các sheet (Địa điểm, Người tham gia, Múi giờ, Lời nhắc, Giao việc…): khung sheet, thanh kéo, tiêu đề và hàng nút.
 Future<T?> showEventSheet<T>(BuildContext context, WidgetBuilder builder) => showModalBottomSheet<T>(
@@ -30,14 +30,14 @@ class SheetFrame extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .92),
         child: Padding(
-          padding: EdgeInsets.fromLTRB(20, 8, 20, 16 + (bottom - MediaQuery.paddingOf(context).bottom)),
+          padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + (bottom - MediaQuery.paddingOf(context).bottom)),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Center(child: Container(width: 40, height: 4, decoration: BoxDecoration(color: t.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)))),
-            const SizedBox(height: 12),
-            Semantics(header: true, child: Text(title, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-            const SizedBox(height: 12),
+            const SheetGrabber(),
+            const SizedBox(height: AppTokens.s3),
+            Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+            const SizedBox(height: AppTokens.s3),
             Flexible(child: SingleChildScrollView(child: body)),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppTokens.s4),
             actions,
           ]),
         ),
@@ -57,12 +57,12 @@ class SheetActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!canEdit) {
-      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: SheetStrings.close, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
+      return KeyedSubtree(key: Key('$prefix-close'), child: PillButton(label: context.l10n.sheetClose, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop()));
     }
     return Row(children: [
-      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: SheetStrings.cancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
-      const SizedBox(width: 8),
-      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: SheetStrings.done, leading: 'check', onTap: doneEnabled ? onDone : null))),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-cancel'), child: PillButton(label: context.l10n.sheetCancel, kind: BtnKind.text, onTap: () => Navigator.of(context).pop()))),
+      const SizedBox(width: AppTokens.s2),
+      Expanded(child: KeyedSubtree(key: Key('$prefix-done'), child: PillButton(label: context.l10n.sheetDone, leading: 'check', onTap: doneEnabled ? onDone : null))),
     ]);
   }
 }
@@ -81,11 +81,11 @@ class SheetField extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     return Container(
-      padding: const EdgeInsets.only(left: 16, right: 4),
+      padding: const EdgeInsets.only(left: AppTokens.s4, right: AppTokens.s1),
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: error ? t.danger : t.line, width: 1.5)),
       child: Row(children: [
         AppIcon.sm(icon, color: t.ink3),
-        const SizedBox(width: 12),
+        const SizedBox(width: AppTokens.s3),
         Expanded(
           child: Semantics(
             label: label,
@@ -94,8 +94,8 @@ class SheetField extends StatelessWidget {
               controller: controller,
               enabled: enabled,
               onChanged: onChanged,
-              style: ts(t.ink, 16),
-              decoration: InputDecoration(border: InputBorder.none, isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: 15), hintText: hint, hintStyle: ts(t.ink3, 16)),
+              style: ts(t.ink, AppTokens.tBody),
+              decoration: InputDecoration(border: InputBorder.none, isDense: true, contentPadding: const EdgeInsets.symmetric(vertical: AppTokens.d15), hintText: hint, hintStyle: ts(t.ink3, AppTokens.tBody)),
             ),
           ),
         ),
@@ -124,4 +124,20 @@ class SheetAvatar extends StatelessWidget {
       child: Text(initial, style: ts(t.onColor, size * .42, w: FontWeight.w800)),
     );
   }
+}
+
+/// Thanh kéo ở đầu bảng dưới: rộng/cao theo token `grabberW`/`grabberH`, màu `surface3`, bo `rGrab`. [topMargin] chừa khoảng phía trên khi bảng không có đệm.
+class SheetGrabber extends StatelessWidget {
+  const SheetGrabber({super.key, this.topMargin = 0});
+  final double topMargin;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Container(
+          width: AppTokens.grabberW,
+          height: AppTokens.grabberH,
+          margin: EdgeInsets.only(top: topMargin),
+          decoration: BoxDecoration(color: context.tokens.surface3, borderRadius: BorderRadius.circular(AppTokens.rGrab)),
+        ),
+      );
 }

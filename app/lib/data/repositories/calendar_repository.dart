@@ -1,4 +1,5 @@
 import '../calendar/recurrence_edit.dart';
+import '../errors/err_code.dart';
 import '../models/calendar_event.dart';
 
 /// Sự kiện của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/events` qua Drift (offline-first), mở rộng RRULE.
@@ -27,16 +28,29 @@ abstract class CalendarRepository {
   Future<List<CalendarEvent>> applyScoped(ScopedChange change);
 }
 
+/// Kho có toàn bộ dữ liệu trong máy nên đọc thêm được ngoài khoảng nền (Q299). Kho giả không cài.
+abstract class CalendarRangeSource {
+  Future<List<CalendarEvent>> range(DateTime from, DateTime to);
+  Future<List<CalendarEvent>> byIds(Set<String> ids);
+  Future<List<CalendarEvent>> allEvents();
+
+  /// Sự kiện có tờ ghi chú riêng [noteId]; null nếu không có.
+  Future<CalendarEvent?> ofNote(String noteId);
+}
+
 class CalendarException implements Exception {
   const CalendarException(this.message, {this.noAccess = false}) : remote = null;
 
   /// Sự kiện đã được sửa ở nơi khác; [remote] là bản mới nhất.
-  const CalendarException.conflict(CalendarEvent this.remote) : message = 'Sự kiện đã được sửa ở nơi khác', noAccess = false;
+  CalendarException.conflict(CalendarEvent this.remote) : message = ErrCode.eventEditedElsewhere.msg, noAccess = false;
   final String message;
   final bool noAccess;
   final CalendarEvent? remote;
 
   bool get isConflict => remote != null;
+
+  /// Sự kiện đang sửa không còn (đã bị xóa ở nơi khác).
+  bool get isGone => message == ErrCode.eventNotFoundElsewhere.msg || message == ErrCode.eventNotFoundDeleted.msg;
   @override
   String toString() => message;
 }

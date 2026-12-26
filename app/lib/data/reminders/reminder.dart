@@ -5,10 +5,18 @@ import '../models/calendar_event.dart';
 
 /// Một lần nhắc hẹn đã tính sẵn: nhắc [minutesBefore] phút trước LẦN XẢY RA bắt đầu lúc [occurrenceStartUtc].
 class Reminder {
-  const Reminder({required this.eventId, required this.title, required this.occurrenceStartUtc, required this.fireAtUtc, required this.minutesBefore, this.idOverride});
+  const Reminder({required this.eventId, required this.title, required this.occurrenceStartUtc, required this.fireAtUtc, required this.minutesBefore, this.idOverride, this.workspaceId});
   final String eventId, title;
   final DateTime occurrenceStartUtc, fireAtUtc;
   final int minutesBefore;
+
+  /// Không gian chứa sự kiện/việc (để chạm thông báo chuyển đúng không gian). Không nằm trong [id]: đổi nó không lập lại lịch hàng loạt.
+  final String? workspaceId;
+
+  Reminder withWorkspace(String? wid) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: idOverride, workspaceId: wid);
+
+  /// Bản đổi giờ nhắc (giữ id đã tính sẵn, không đổi theo giờ mới) — chỉ để test.
+  Reminder withFire(DateTime fireUtc) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireUtc, minutesBefore: minutesBefore, idOverride: id, workspaceId: workspaceId);
 
   /// Chỉ để test; bình thường id suy ra từ sự kiện, lần xảy ra và số phút.
   final String? idOverride;

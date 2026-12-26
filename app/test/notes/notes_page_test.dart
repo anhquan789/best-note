@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/providers/folders_providers.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/features/notes/notes_page.dart';
 import 'package:best_note/features/notes/widgets/notes_header.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +11,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../support/golden_comparator.dart';
 import '../support/test_fonts.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+
+final vi = lookupAppLocalizations(const Locale('vi'));
 
 class _Offline extends OfflineNotifier {
   _Offline(this.v);
@@ -33,6 +37,7 @@ Future<void> pump(
   WorkspaceRole role = WorkspaceRole.owner,
   bool dark = false,
   double scale = 1,
+  SyncBlock? block,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -41,6 +46,8 @@ Future<void> pump(
     overrides: [
       offlineProvider.overrideWith(() => _Offline(offline)),
       currentRoleProvider.overrideWith(() => _Role(role)),
+      // Ngoại tuyến: xét trường hợp đồng bộ đang chạy (chưa chạy được thì viên ghi "Chỉ trên máy này").
+      if (block != null || offline) syncBlockProvider.overrideWithValue(block ?? SyncBlock.none),
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
@@ -84,6 +91,17 @@ void main() {
     });
   }
 
+  for (final scenario in ['loading', 'error']) {
+    for (final offline in [false, true]) {
+      testWidgets('$scenario ${offline ? 'ngoại tuyến' : 'có mạng'}: không khẳng định đã đồng bộ, không đếm 0 ghi chú (#621)', (tester) async {
+        await pump(tester, scenario: scenario, offline: offline);
+        expect(find.byType(SyncRow), findsNothing);
+        expect(find.text(vi.notesSynced), findsNothing);
+        expect(find.text(vi.notesCount(0)), findsNothing);
+      });
+    }
+  }
+
   testWidgets('tải xong: hiện ghi chú đã ghim và nút tạo cho người chỉnh sửa', (tester) async {
     await pump(tester);
     expect(find.text('Họp kế hoạch quý 4'), findsOneWidget);
@@ -100,7 +118,7 @@ void main() {
     final handle = tester.ensureSemantics();
     await pump(tester, scenario: 'loading');
     expect(skeleton, findsOneWidget);
-    expect(find.text('Đang hiện dữ liệu đã lưu trên máy…'), findsOneWidget);
+    expect(find.text(vi.connectivityFirstLaunchCaption), findsOneWidget, reason: 'chưa có dữ liệu đã lưu nên không nói "đang hiện dữ liệu đã lưu"');
     expect(find.text('Họp kế hoạch quý 4'), findsNothing);
     handle.dispose();
   });
@@ -130,10 +148,29 @@ void main() {
   });
 
   testWidgets('ngoại tuyến: banner, nút Chi tiết và nhãn trên dòng đồng bộ', (tester) async {
-    await pump(tester, offline: true);
+    await pump(tester, offline: true, block: SyncBlock.none);
     expect(find.text('Ngoại tuyến — thay đổi sẽ đồng bộ khi có mạng'), findsOneWidget);
     expect(find.text('Ngoại tuyến'), findsOneWidget);
     expect(find.text('Đã đồng bộ'), findsNothing);
+    expect(find.byKey(const Key('connectivity-offline')), findsOneWidget, reason: 'dùng biểu ngữ kết nối dùng chung');
+    expect(find.byKey(const Key('connectivity-details')), findsOneWidget);
+  });
+
+  testWidgets('chạm tên không gian ở thanh trên mở bảng chuyển nhanh', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const Key('workspace-chip')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text(vi.wsAdminSwitcherTitle), findsOneWidget);
+    expect(find.byKey(const Key('ws-w2')), findsOneWidget);
+  });
+
+  testWidgets('chưa có dữ liệu (đang tải lần đầu): khung chờ, chờ lâu thì giải thích lần đầu mở', (tester) async {
+    await pump(tester, scenario: 'loading');
+    expect(skeleton, findsWidgets);
+    expect(find.byKey(const Key('first-launch-note')), findsNothing);
+    await tester.pump(const Duration(seconds: 2));
+    expect(find.byKey(const Key('first-launch-note')), findsOneWidget);
   });
 
   testWidgets('vùng chạm các nút ≥ 44dp ở mọi trạng thái', (tester) async {

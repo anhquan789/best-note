@@ -114,7 +114,7 @@ void outboxWiringTests() {
     expect((await c.read(appDatabaseProvider).outbox.counts()).pending, 3);
   });
 
-  test('release: thùng rác và đổi vai trò thành viên cũng xếp thao tác vào outbox', () async {
+  test('release: thùng rác xếp thao tác vào outbox; đổi vai trò thành viên trên máy thì không (Q193)', () async {
     final c = ProviderContainer(overrides: [useLocalDataProvider.overrideWithValue(true)]);
     addTearDown(c.dispose);
     final db = c.read(appDatabaseProvider);
@@ -123,6 +123,6 @@ void outboxWiringTests() {
     await c.read(trashRepositoryProvider).restore('n1');
     await db.members.upsert(const Member(id: 'u2', name: 'L', initial: 'L', colorIndex: 0, role: WorkspaceRole.editor));
     await c.read(membersRepositoryProvider).setRole('u2', expected: WorkspaceRole.editor, to: WorkspaceRole.viewer);
-    expect((await db.outbox.counts()).pending, 3, reason: 'create ghi chú + restore + đổi vai trò');
+    expect((await db.outbox.counts()).pending, 1, reason: 'create ghi chú (restore gộp vào create chưa gửi, Q155); member chưa có đường lên máy chủ');
   });
 }

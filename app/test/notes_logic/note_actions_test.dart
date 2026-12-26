@@ -76,9 +76,9 @@ void main() {
       }
     });
 
-    test('Người bình luận và Người xem: chỉ xem được (xuất), không sửa gì', () {
+    test('Người bình luận và Người xem: xuất và ghim (ghim là riêng của mỗi người), không sửa gì', () {
       for (final r in [WorkspaceRole.commenter, WorkspaceRole.viewer]) {
-        expect(a(r), {NoteAction.export}, reason: r.name);
+        expect(a(r), {NoteAction.export, NoteAction.pin}, reason: r.name);
       }
     });
 

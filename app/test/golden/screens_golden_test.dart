@@ -1,4 +1,7 @@
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/data/fake/fake_auth_repository.dart';
+import 'package:best_note/data/providers/auth_providers.dart';
+import 'package:best_note/data/repositories/auth_repository.dart';
 import 'package:best_note/features/auth/choose_page.dart';
 import 'package:best_note/features/auth/consent_page.dart';
 import 'package:best_note/features/auth/intro_page.dart';
@@ -42,6 +45,8 @@ void main() {
           final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => entry.value())]);
           addTearDown(router.dispose);
           await tester.pumpWidget(ProviderScope(
+            // Hồ sơ cần tài khoản đang đăng nhập để ô email không trống.
+            overrides: [if (entry.key == 'profile') authRepositoryProvider.overrideWithValue(FakeAuthRepository(initial: const AuthUser(id: 'u1', name: 'Quân Phạm', email: 'quan@example.com', provider: AuthProviderKind.google)))],
             child: MaterialApp.router(
               debugShowCheckedModeBanner: false,
               theme: buildTheme(dark ? Brightness.dark : Brightness.light),

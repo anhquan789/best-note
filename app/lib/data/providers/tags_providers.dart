@@ -1,5 +1,10 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../errors/err_code.dart';
+import 'silent_reload.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_tags_repository.dart';
 import 'database_providers.dart';
@@ -24,36 +29,52 @@ String normalizeTagName(String raw) => raw.trim().replaceFirst(RegExp(r'^#+'), '
 String? validateTagName(String raw, List<Tag> existing, {String? exceptId}) {
   final n = normalizeTagName(raw);
   final len = n.runes.length;
-  if (len == 0) return 'Hãy nhập tên thẻ';
-  if (len > maxTagName) return 'Tên tối đa $maxTagName ký tự, đang dư ${len - maxTagName}';
-  if (existing.any((t) => t.id != exceptId && t.name == n)) return 'Đã có thẻ này';
+  if (len == 0) return ErrCode.tagNameEmpty.msg;
+  if (len > maxTagName) return lookupAppLocalizations(const Locale('vi')).wsfNameTooLong(maxTagName, len - maxTagName);
+  if (existing.any((t) => t.id != exceptId && t.name == n)) return ErrCode.tagTaken.msg;
   return null;
 }
 
 /// Danh sách thẻ, NGUỒN DUY NHẤT cho màn Thẻ, bộ lọc ở Ghi chú/Tìm kiếm. Cùng quy ước với FoldersNotifier:
 /// cập nhật lạc quan, hoàn lại khi repository lỗi, kiểm tên và quyền (editor+) ngay trong notifier.
 class TagsNotifier extends AsyncNotifier<List<Tag>> {
+  late SilentReload<List<Tag>> _reload;
+
   @override
-  Future<List<Tag>> build() => ref.watch(tagsRepositoryProvider).load();
+  Future<List<Tag>> build() {
+    // Ghi cục bộ hay kéo từ máy chủ: đọc lại lặng lẽ (không dựng lại provider nên không quay về trạng thái đang tải).
+    _reload = SilentReload(
+      load: () async {
+        await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
+        return _repo.load();
+      },
+      apply: (d) {
+        if (state.hasValue) state = AsyncData(d);
+      },
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    return ref.watch(tagsRepositoryProvider).load();
+  }
 
   List<Tag> get _items => state.asData?.value ?? const [];
   TagsRepository get _repo => ref.read(tagsRepositoryProvider);
 
   void _requireEdit() {
-    if (!ref.read(currentRoleProvider).canEdit) throw const TagException('Bạn không có quyền sửa thẻ');
+    if (!ref.read(currentRoleProvider).canEdit) throw TagException(ErrCode.noPermEditTag.msg);
   }
 
-  Future<T> _guard<T>(List<Tag> rollback, Future<T> Function() op) async {
-    try {
-      return await op();
-    } on TagException {
-      state = AsyncData(rollback);
-      rethrow;
-    } catch (_) {
-      state = AsyncData(rollback);
-      throw const TagException('Không thực hiện được. Kiểm tra mạng rồi thử lại.');
-    }
-  }
+  Future<T> _guard<T>(List<Tag> rollback, Future<T> Function() op) => _reload.track(() async {
+        try {
+          return await op();
+        } on TagException {
+          state = AsyncData(rollback);
+          rethrow;
+        } catch (_) {
+          state = AsyncData(rollback);
+          throw TagException(ErrCode.actionFailed.msg);
+        }
+      });
 
   /// Tạo thẻ, trả về thẻ đã tạo (để giao diện mở sheet chọn màu).
   Future<Tag> create(String rawName, [int? colorIndex]) async {
@@ -62,12 +83,13 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
     if (err != null) throw TagException(err);
     final color = colorIndex ?? _items.length % 8;
     final created = await _guard(_items, () => _repo.create(normalizeTagName(rawName), color));
-    state = AsyncData([..._items, created]);
+    state = AsyncData([..._items.where((x) => x.id != created.id), created]); // có thể đã được đọc lại trong lúc chờ
     return created;
   }
 
   Future<void> edit(String id, String rawName, int colorIndex) async {
     _requireEdit();
+    if (!_items.any((t) => t.id == id)) throw TagException(ErrCode.itemDeletedElsewhere.msg);
     final err = validateTagName(rawName, _items, exceptId: id);
     if (err != null) throw TagException(err);
     final before = _items;
@@ -82,7 +104,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
     final before = _items;
     final from = before.where((t) => t.id == fromId).firstOrNull;
     final to = before.where((t) => t.id == toId).firstOrNull;
-    if (fromId == toId || from == null || to == null) throw const TagException('Không gộp được thẻ này');
+    if (fromId == toId || from == null || to == null) throw TagException(ErrCode.tagMergeFailed.msg);
     state = AsyncData([for (final t in before) if (t.id != fromId) t.id == toId ? t.copyWith(count: t.count + from.count) : t]);
     await _guard(before, () => _repo.merge(fromId, toId));
     ref.invalidate(notesProvider);

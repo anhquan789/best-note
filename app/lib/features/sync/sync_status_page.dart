@@ -1,9 +1,11 @@
 import 'dart:math' as math;
 
+import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../l10n/l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
@@ -12,14 +14,14 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/db/outbox_op.dart';
+import '../../data/providers/auth_providers.dart' show firebaseInitErrorProvider, firebaseReadyProvider;
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/sync_coordinator.dart';
-import 'sync_text.dart';
+import '../../core/widgets/sync_text.dart';
 import 'sync_widgets.dart';
 
 /// SCR-SYNC-STATUS — trung tâm đồng bộ: trạng thái, các thay đổi đang chờ, những gì cần xem.
 /// Trạng thái: chờ gửi, đang đồng bộ, đã đồng bộ, ngoại tuyến, lỗi (+ đang tải / không đọc được).
-/// TODO: các dòng "Cần xem" chưa mở được màn chi tiết (SYNC-PENDING/CONFLICT/REJECTED làm ở các PR sau); khối "Thử các trạng thái" của prototype là công cụ demo nên không dựng.
 class SyncStatusPage extends ConsumerWidget {
   const SyncStatusPage({super.key});
 
@@ -28,7 +30,10 @@ class SyncStatusPage extends ConsumerWidget {
     final t = context.tokens;
     final status = ref.watch(syncStatusProvider);
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
-    final now = ref.watch(clockProvider)();
+    final now = watchToday(ref);
+    // Chỉ đọc khi đã có trạng thái: chưa đăng nhập/đang tải thì không mở DB vì con số này.
+    final shared = status.hasValue ? ref.watch(sharedRejectedCountProvider).asData?.value ?? 0 : 0;
+    final sharedConflicts = status.hasValue ? ref.watch(sharedConflictCountProvider).asData?.value ?? 0 : 0;
     final tz = ref.watch(viewerTzProvider);
 
     final Widget body = status.when(
@@ -36,23 +41,32 @@ class SyncStatusPage extends ConsumerWidget {
       loading: () => const KeyedSubtree(key: ValueKey('sync-loading'), child: NotesSkeleton()),
       error: (_, _) => StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-        title: 'Chưa đọc được trạng thái đồng bộ',
-        text: 'Thay đổi của bạn vẫn an toàn trên máy. Hãy thử lại sau ít giây.',
-        actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
+        title: context.l10n.syncStatusLoadFail,
+        text: context.l10n.syncQueueLoadFailBody,
+        actions: [PillButton(label: context.l10n.syncRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(syncStatusProvider))],
       ),
       data: (s) => _Content(
-        status: s,
+        status: s.withShared(rejected: shared, conflicts: sharedConflicts),
+        ownRejected: s.rejected,
         queue: queue,
         now: now,
         tz: tz,
         onSync: ref.read(syncNowActionProvider),
+        block: ref.watch(syncBlockProvider),
+        firebaseReady: ref.watch(firebaseReadyProvider),
+        firebaseInitError: ref.watch(firebaseInitErrorProvider),
+        onEnable: () => ref.read(syncOptInProvider.notifier).enable(),
         onOpenConflict: () async {
           final ids = await ref.read(conflictOpIdsProvider.future);
-          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/conflict/${ids.first}');
+          if (ids.isEmpty) return;
+          await ref.read(syncOpOpenerProvider)(ids.first);
+          if (context.mounted) context.push('/notes/sync/conflict/${ids.first}');
         },
         onOpenRejected: () async {
           final ids = await ref.read(rejectedOpIdsProvider.future);
-          if (ids.isNotEmpty && context.mounted) context.push('/notes/sync/rejected/${ids.first}');
+          if (ids.isEmpty) return;
+          await ref.read(syncOpOpenerProvider)(ids.first);
+          if (context.mounted) context.push('/notes/sync/rejected/${ids.first}');
         },
       ),
     );
@@ -63,18 +77,18 @@ class SyncStatusPage extends ConsumerWidget {
         bottom: false,
         child: Column(children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(4, 4, 8, 4),
+            padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s2, AppTokens.s1),
             child: Row(children: [
               Semantics(
                 button: true,
-                label: 'Quay lại',
+                label: context.l10n.syncBack,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                   child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                 ),
               ),
-              Expanded(child: Text('Trung tâm đồng bộ', style: ts(t.ink, 17, w: FontWeight.w700))),
+              Expanded(child: Text(context.l10n.syncCenterTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700))),
             ]),
           ),
           Expanded(child: SingleChildScrollView(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 640), child: body)))),
@@ -85,7 +99,16 @@ class SyncStatusPage extends ConsumerWidget {
 }
 
 class _Content extends StatelessWidget {
-  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected});
+  const _Content({required this.status, required this.queue, required this.now, required this.tz, required this.onSync, required this.onOpenConflict, required this.onOpenRejected, required this.block, required this.onEnable, required this.firebaseReady, required this.firebaseInitError, required this.ownRejected});
+  final int ownRejected;
+
+  /// Vì sao chưa đồng bộ (khi `status.mode == disabled`) và hành động "Bật đồng bộ".
+  final SyncBlock block;
+  final VoidCallback onEnable;
+
+  /// Firebase đã khởi tạo chưa và lỗi khởi tạo (nếu có): để nói đúng lý do chưa có tài khoản thật.
+  final bool firebaseReady;
+  final String? firebaseInitError;
   final SyncStatus status;
   final List<OutboxOp> queue;
   final DateTime now;
@@ -97,54 +120,93 @@ class _Content extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final mode = status.mode;
-    final head = syncHeadline(status);
+    final head = syncHeadline(context.l10n, status);
     final (modeColor, icon, progress) = switch (mode) {
       SyncMode.pending => (t.warn, 'cloud', .25),
       SyncMode.syncing => (t.info, 'cloud_sync', .5),
       SyncMode.synced => (t.success, 'check', 1.0),
       SyncMode.offline => (t.warn, 'cloud_off', .08),
       SyncMode.error => (t.danger, 'alert', 1.0),
+      SyncMode.disabled => (t.ink3, 'cloud_off', .0),
     };
     final action = switch (mode) {
-      SyncMode.pending => PillButton(label: 'Đồng bộ ngay', leading: 'refresh', onTap: onSync),
-      SyncMode.syncing => const PillButton(label: 'Đang đồng bộ…', kind: BtnKind.outline),
-      SyncMode.synced => PillButton(label: 'Kiểm tra lại', kind: BtnKind.tonal, leading: 'refresh', onTap: onSync),
-      SyncMode.offline => const PillButton(label: 'Chờ có mạng', kind: BtnKind.outline, leading: 'cloud_off'),
-      SyncMode.error => PillButton(label: 'Thử lại', leading: 'refresh', onTap: onSync),
+      SyncMode.pending => PillButton(label: context.l10n.syncSyncNow, leading: 'refresh', onTap: onSync),
+      SyncMode.syncing => PillButton(label: context.l10n.syncSyncingBtn, kind: BtnKind.outline),
+      SyncMode.synced => PillButton(label: context.l10n.syncRecheck, kind: BtnKind.tonal, leading: 'refresh', onTap: onSync),
+      SyncMode.offline => PillButton(label: context.l10n.syncWaitNetwork, kind: BtnKind.outline, leading: 'cloud_off'),
+      SyncMode.error => PillButton(label: context.l10n.syncRetry, leading: 'refresh', onTap: onSync),
+      // Chỉ nút "Bật đồng bộ" khi bật được ngay; cần tài khoản/đồng ý/máy chủ thì không có nút (lý do nằm ở lời giải thích).
+      SyncMode.disabled => block == SyncBlock.disabled ? PillButton(key: const Key('sync-enable'), label: context.l10n.syncEnableBtn, leading: 'cloud', onTap: onEnable) : const SizedBox.shrink(),
     };
+    final headText = mode == SyncMode.disabled
+        ? switch (block) {
+            SyncBlock.notRealAccount => firebaseReady ? context.l10n.syncHeadDisabledAccountText : context.l10n.syncHeadDisabledFirebaseText,
+            SyncBlock.noConsent => context.l10n.syncHeadDisabledConsentText,
+            SyncBlock.noServer => context.l10n.syncHeadDisabledNoServerText,
+            _ => head.text,
+          }
+        : head.text;
+    // Lý do kỹ thuật thật: lỗi gần nhất khi đồng bộ lỗi, hoặc lỗi khởi tạo Firebase khi chưa có tài khoản thật vì Firebase.
+    final detail = mode == SyncMode.error ? status.errorDetail : (mode == SyncMode.disabled && block == SyncBlock.notRealAccount && !firebaseReady ? firebaseInitError : null);
     return Column(children: [
-      const SizedBox(height: 16),
+      const SizedBox(height: AppTokens.s4),
       Semantics(
         liveRegion: true,
         container: true,
         child: Column(children: [
           _Ring(color: modeColor, track: t.surface3, progress: progress, icon: icon, spin: mode == SyncMode.syncing),
-          const SizedBox(height: 16),
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, 22, w: FontWeight.w800, h: 1.25))),
-          Padding(padding: const EdgeInsets.fromLTRB(20, 4, 20, 0), child: Text(head.text, textAlign: TextAlign.center, style: ts(t.ink2, 16, h: 1.45))),
+          const SizedBox(height: AppTokens.s4),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4), child: Text(head.title, textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
+          Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s1, AppTokens.s5, 0), child: Text(headText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.45))),
+          if (detail != null) _ErrorDetail(detail: detail),
         ]),
       ),
-      Padding(padding: const EdgeInsets.all(16), child: action),
-      SyncSectionHeader('Thay đổi đang chờ'),
+      Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
+      SyncSectionHeader(context.l10n.syncWaitingSection),
       SyncGroup(children: [
         if (queue.isEmpty)
-          SyncRow(icon: 'check', tone: NoteTone.ok, title: 'Không có thay đổi nào đang chờ', subtitle: '', trailing: null)
+          SyncRow(icon: 'check', tone: NoteTone.ok, title: context.l10n.syncWaitingNone, subtitle: '', trailing: null)
         else
           for (final op in queue) SyncQueueRow(op: op, mode: mode),
       ]),
-      SyncSectionHeader('Cần xem'),
+      SyncSectionHeader(context.l10n.syncNeedsReviewSection),
       SyncGroup(children: [
-        SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: 'Hàng đợi chưa đồng bộ', subtitle: 'Giữ an toàn trên máy', trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
-        SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: 'Xung đột cần gộp', subtitle: 'Gộp để không mất chữ nào', trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
-        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: 'Thay đổi bị từ chối', subtitle: 'Thường do hết quyền sửa', trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
+        SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: context.l10n.syncUnsyncedQueueRow, subtitle: context.l10n.syncKeptSafeSub, trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),
+        SyncRow(rowKey: 'conflict', icon: 'repeat', tone: NoteTone.info, title: context.l10n.syncConflictsRow, subtitle: context.l10n.syncConflictsRowSub, trailing: SyncCount(status.conflicts, NoteTone.warn), onTap: status.conflicts > 0 ? onOpenConflict : null),
+        SyncRow(rowKey: 'rejected', icon: 'lock', tone: NoteTone.danger, title: context.l10n.syncRejectedTitle, subtitle: status.rejected > ownRejected ? context.l10n.syncRejectedSharedSub : context.l10n.syncRejectedRowSub, trailing: SyncCount(status.rejected, NoteTone.danger), onTap: status.rejected > 0 ? onOpenRejected : null),
       ]),
-      SyncSectionHeader('Dữ liệu trên máy'),
-      const SyncGroup(children: [
-        SyncRow(icon: 'cloud', tone: NoteTone.ok, title: 'Xem được khi ngoại tuyến', subtitle: 'Ghi chú và lịch đã lưu trên máy', trailing: null),
-        SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: 'Thao tác cần mạng', subtitle: 'Biết trước việc nào làm được ngay', trailing: null),
+      SyncSectionHeader(context.l10n.syncOnDeviceSection),
+      SyncGroup(children: [
+        SyncRow(icon: 'cloud', tone: NoteTone.ok, title: context.l10n.syncViewOfflineRow, subtitle: context.l10n.syncViewOfflineSub, trailing: null),
+        SyncRow(icon: 'cloud_off', tone: NoteTone.neutral, title: context.l10n.syncNeedsNetRow, subtitle: context.l10n.syncNeedsNetSub, trailing: null),
       ]),
-      Padding(padding: const EdgeInsets.fromLTRB(20, 8, 20, 32), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(status.lastSyncedAt, now, tz), style: ts(t.ink3, 12)))),
+      Padding(padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s8), child: Align(alignment: Alignment.centerLeft, child: Text(formatLastSynced(context.l10n, status.lastSyncedAt, now, tz), style: ts(t.ink3, AppTokens.tXs)))),
     ]);
+  }
+}
+
+/// Khung chi tiết kỹ thuật (chọn và sao chép được) dưới lời giải thích, để biết nguyên nhân thật chứ không chỉ "Chưa đồng bộ được".
+class _ErrorDetail extends StatelessWidget {
+  const _ErrorDetail({required this.detail});
+  final String detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
+      child: Container(
+        key: const Key('sync-error-detail'),
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppTokens.s3),
+        decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(context.l10n.syncErrorDetailLabel, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
+          const SizedBox(height: AppTokens.s1),
+          SelectableText(detail, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+        ]),
+      ),
+    );
   }
 }
 
@@ -193,8 +255,8 @@ class _RingState extends State<_Ring> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final icon = AppIcon(widget.icon, size: 44, color: widget.color);
     return SizedBox(
-      width: 176,
-      height: 176,
+      width: AppTokens.d176,
+      height: AppTokens.d176,
       child: Stack(alignment: Alignment.center, children: [
         CustomPaint(size: const Size(176, 176), painter: _RingPainter(widget.color, widget.track, widget.progress)),
         widget.spin && !_reduced ? RotationTransition(turns: _c, child: icon) : icon,

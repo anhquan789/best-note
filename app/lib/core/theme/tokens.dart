@@ -18,6 +18,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.primarySoft,
     required this.accent,
     required this.accentSoft,
+    required this.onAccent,
     required this.danger,
     required this.dangerSoft,
     required this.success,
@@ -35,7 +36,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color bg, surface, surface2, surface3;
   final Color ink, ink2, ink3, line;
   final Color primary, primaryInk, primarySoft;
-  final Color accent, accentSoft;
+  /// [onAccent] (--on-accent): chữ trên nền hổ phách, mực tối ở cả hai chế độ vì [accent] sáng ở cả hai.
+  final Color accent, accentSoft, onAccent;
   final Color danger, dangerSoft, success, successSoft, warn, warnSoft, info, infoSoft;
 
   /// Màu bóng đổ (--shadow, --shadow-strong) và chữ/icon trên nền màu (--on-color).
@@ -56,8 +58,9 @@ class AppTokens extends ThemeExtension<AppTokens> {
     primary: Color(0xFF0F766E),
     primaryInk: Color(0xFFFFFFFF),
     primarySoft: Color(0xFFD9F0EC),
-    accent: Color(0xFFF59E0B),
+    accent: Color(0xFFBF7B09),
     accentSoft: Color(0xFFFDEFD0),
+    onAccent: Color(0xFF1B2024),
     danger: Color(0xFFC62828),
     dangerSoft: Color(0xFFFBE3E1),
     success: Color(0xFF2D7A31),
@@ -71,7 +74,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     onColor: Color(0xFFFFFFFF),
     eventColors: [
       Color(0xFF0F766E), Color(0xFF2563EB), Color(0xFF7C3AED), Color(0xFFDB2777),
-      Color(0xFFEA580C), Color(0xFFCA8A04), Color(0xFF16A34A), Color(0xFF475569),
+      Color(0xFFEA580C), Color(0xFFBA7F04), Color(0xFF159E48), Color(0xFF475569),
     ],
   );
 
@@ -89,6 +92,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     primarySoft: Color(0xFF173A36),
     accent: Color(0xFFFBBF24),
     accentSoft: Color(0xFF3A2E10),
+    onAccent: Color(0xFF1B2024),
     danger: Color(0xFFFF8A80),
     dangerSoft: Color(0xFF3E1F1D),
     success: Color(0xFF81C784),
@@ -106,10 +110,42 @@ class AppTokens extends ThemeExtension<AppTokens> {
     ],
   );
 
+  /// Tăng tương phản (Q272): chỉ đổi chữ phụ (≥ 7:1) và đường viền (≥ 3:1); khớp `--hc-*` trong tokens.css.
+  static final lightHighContrast = light.copyWith(ink2: const Color(0xFF333B41), ink3: const Color(0xFF3D454B), line: const Color(0xFF787269));
+  static final darkHighContrast = dark.copyWith(ink2: const Color(0xFFDCE2E6), ink3: const Color(0xFFC6CED4), line: const Color(0xFF858E96));
+
   // Khoảng cách (--s*), bo góc (--r-*), vùng chạm tối thiểu (--touch, NFR-020).
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
   static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24, rPill = 999, rGrab = 2;
   static const double touch = 48;
+  // Nền ô ngày lịch tháng: màu chính đậm thêm 4% mỗi sự kiện, tối đa 16% (prototype `--heat`: min(4 x n, 16)).
+  static const double monthHeatStep = .04, monthHeatMax = .16, notifUnreadFade = .7;
+  // Độ đậm của dải giờ làm việc trên lưới lịch (--work-band-opacity): primarySoft pha nhạt để vạch giờ và sự kiện vẫn nổi.
+  static const double workBandOpacity = 0.45;
+  // Thanh kéo của bảng dưới (--grabber-w/--grabber-h); màu surface3, bo góc rGrab.
+  static const double grabberW = 40, grabberH = 4;
+
+  // Nửa bước và vùng chạm bổ sung (--s-half, --s1h, --s2h, --touch-min, --touch-lg).
+  static const double sHalf = 2, s1h = 6, s2h = 10;
+  static const double touchMin = 44, touchLg = 56;
+
+  /// Bề rộng thanh điều hướng bên (cửa sổ Medium/Expanded).
+  static const double navRail = 96;
+
+
+  // Kích thước lẻ nằm ngoài thang s*/r*/touch, giữ NGUYÊN giá trị đang dùng để không đổi giao diện (tên theo dp: d14 = 14dp).
+  // Dùng cho khoảng cách, bo góc và khung minh hoạ. Gom dần về thang chuẩn khi thiết kế cho phép (CSS: `--d14`).
+  static const double dPx = 1, d1p5 = 1.5, d3 = 3, d4 = 4, d5 = 5, d6 = 6, d7 = 7, d10 = 10, d14 = 14, d15 = 15, d18 = 18, d20 = 20, d22 = 22, d25 = 25, d26 = 26, d28 = 28, d30 = 30, d32 = 32, d34 = 34, d36 = 36, d42 = 42, d46 = 46, d52 = 52, d54 = 54, d56 = 56, d60 = 60, d64 = 64, d72 = 72, d80 = 80, d84 = 84, d96 = 96, d100 = 100, d104 = 104, d110 = 110, d116 = 116, d124 = 124, d132 = 132, d176 = 176, d206 = 206, d300 = 300, d360 = 360;
+
+  // Độ dày viền (--stroke, --stroke-strong).
+  static const double stroke = 1, strokeStrong = 2;
+
+  // Cỡ chữ (--t-*, chưa nhân hệ số cỡ chữ: `ts()` lo việc đó).
+  static const double tNano = 9, tMicro = 11, tXs = 12, tCode = 12.5, tSm = 14, tBody = 16, tH = 17, tLg = 18, tXl = 20, tTitle = 22, tDisplay = 28,
+      tFine = 10, tCaption = 13, tLead = 15, tSubhead = 21, tHeading = 24, tHeadline = 26, tAvatarLg = 34, tStat = 40;
+  // tFine: số tuần/"+N" trong ô lịch tháng; tCaption/tLead: chữ phụ 13 và chữ dẫn 15 (nhãn bước, tiêu đề mục xóa tài khoản); tSubhead/tHeading/tHeadline: tiêu đề màn xóa tài khoản,
+  // hồ sơ, chi tiết sự kiện; tAvatarLg: chữ cái trong avatar hồ sơ; tStat: số lớn của hàng đợi đồng bộ.
+  // tNano: chữ cái đầu trong huy hiệu avatar nhỏ ở dòng ghi chú; tCode: chữ đơn cách (Menlo) của văn bản điều khoản/đồng ý.
 
   /// --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace (mã liên kết, mã mời).
   static const String fontMono = 'Menlo';
@@ -131,7 +167,15 @@ class AppTokens extends ThemeExtension<AppTokens> {
   List<BoxShadow> get elev3 => [BoxShadow(color: shadowStrong, offset: const Offset(0, 16), blurRadius: 48)];
 
   @override
-  AppTokens copyWith() => this;
+  AppTokens copyWith({Color? ink2, Color? ink3, Color? line}) => AppTokens(
+        bg: bg, surface: surface, surface2: surface2, surface3: surface3,
+        ink: ink, ink2: ink2 ?? this.ink2, ink3: ink3 ?? this.ink3, line: line ?? this.line,
+        primary: primary, primaryInk: primaryInk, primarySoft: primarySoft,
+        accent: accent, accentSoft: accentSoft, onAccent: onAccent,
+        danger: danger, dangerSoft: dangerSoft, success: success, successSoft: successSoft,
+        warn: warn, warnSoft: warnSoft, info: info, infoSoft: infoSoft,
+        shadow: shadow, shadowStrong: shadowStrong, onColor: onColor, eventColors: eventColors,
+      );
 
   @override
   AppTokens lerp(ThemeExtension<AppTokens>? other, double t) => t < 0.5 ? this : (other as AppTokens? ?? this);

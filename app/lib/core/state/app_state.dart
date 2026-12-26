@@ -33,7 +33,6 @@ final offlineProvider = NotifierProvider<OfflineNotifier, bool>(OfflineNotifier.
 /// Vai trò của người dùng trong không gian đang mở; điều khiển nút hiển thị (docs/APP-FLOW mục 3.4).
 /// Mặc định ít quyền nhất: nếu M1 quên nối vai trò thật thì không ai thấy nút tạo/sửa.
 /// Debug/test tự nâng quyền bằng provider override (xem main.dart).
-/// TODO(M1): đọc từ members/{uid}.role của không gian hiện tại.
 class CurrentRoleNotifier extends Notifier<WorkspaceRole> {
   @override
   WorkspaceRole build() => WorkspaceRole.viewer;
@@ -55,13 +54,25 @@ extension WorkspaceRolePermissions on WorkspaceRole {
 /// Đồng hồ có thể thay trong test (hạn thùng rác, v.v.).
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// Múi giờ IANA của người xem. TODO(prefs): lấy từ thiết bị (flutter_timezone) và cài đặt vùng; hiện cố định để test ổn định.
-final viewerTzProvider = Provider<String>((ref) => 'Asia/Ho_Chi_Minh');
+/// Múi giờ IANA của người xem: lựa chọn ở Hồ sơ, chưa chọn thì múi giờ của máy, không đọc được thì [defaultViewerTz].
+final viewerTzProvider = Provider<String>((ref) => ref.watch(profileTzProvider) ?? ref.watch(deviceTzProvider) ?? defaultViewerTz);
 
 /// Ngôn ngữ giao diện đang dùng (đã suy ra từ lựa chọn trong Cài đặt › Ngôn ngữ, xem `prefs.dart`).
 final localeProvider = Provider<Locale>((ref) => ref.watch(effectiveLocaleProvider));
 
-/// Ngày đầu tuần theo `DateTime.weekday`. TODO(prefs): theo cài đặt vùng; mặc định Thứ Hai.
-final firstDayProvider = Provider<int>((ref) => DateTime.monday);
+/// Ngày đầu tuần theo `DateTime.weekday`, từ cài đặt vùng: chọn rõ thì theo đó; "theo ngôn ngữ" thì tiếng Việt → Thứ Hai, còn lại → Chủ Nhật.
+final firstDayProvider = Provider<int>((ref) => switch (ref.watch(firstDayChoiceProvider)) {
+      FirstDayChoice.monday => DateTime.monday,
+      FirstDayChoice.sunday => DateTime.sunday,
+      FirstDayChoice.saturday => DateTime.saturday,
+      FirstDayChoice.auto => ref.watch(localeProvider).languageCode == 'vi' ? DateTime.monday : DateTime.sunday,
+    });
 
-final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider)));
+/// Giờ 24 giờ hay 12 giờ.
+final use24HourProvider = Provider<bool>((ref) => switch (ref.watch(timeFormatChoiceProvider)) {
+      TimeFormatChoice.h24 => true,
+      TimeFormatChoice.h12 => false,
+      TimeFormatChoice.auto => ref.watch(localeProvider).languageCode != 'en',
+    });
+
+final calendarLabelsProvider = Provider<CalendarLabels>((ref) => CalendarLabels(ref.watch(localeProvider), use24h: ref.watch(use24HourProvider)));

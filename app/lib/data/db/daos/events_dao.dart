@@ -10,10 +10,16 @@ class EventsDao {
   EventsDao(this._db);
   final AppDatabase _db;
 
+  Expression<bool> _ws($EventRowsTable t) => t.workspaceId.equals(_db.workspaceId);
+
   /// Thêm hoặc ghi đè theo id (idempotent). Ghi rõ mọi cột của dạng còn lại là NULL để không sót dữ liệu cũ khi đổi dạng.
   /// `exdates` lưu dạng chuỗi ISO 8601 UTC ngăn cách bằng dấu phẩy (rỗng/NULL = không có).
-  Future<void> upsert(CalendarEvent e) => _db.into(_db.eventRows).insert(
+  Future<void> upsert(CalendarEvent e) async {
+    final foreign = await (_db.select(_db.eventRows)..where((r) => r.id.equals(e.id) & r.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();
+    if (foreign != null) throw WorkspaceIdCollision('event', e.id);
+    await _db.into(_db.eventRows).insert(
         EventRowsCompanion.insert(
+          workspaceId: _db.workspaceId,
           id: e.id,
           title: e.title,
           colorIndex: Value(e.colorIndex),
@@ -49,15 +55,21 @@ class EventsDao {
               reminders: Value(_encodeReminders(e.reminders)),
             )),
       );
+  }
 
   Future<CalendarEvent?> byId(String id) async {
-    final r = await (_db.select(_db.eventRows)..where((t) => t.id.equals(id))).getSingleOrNull();
+    final r = await (_db.select(_db.eventRows)..where((t) => t.id.equals(id) & _ws(t))).getSingleOrNull();
     return r == null ? null : _toModel(r);
   }
 
-  Future<int> delete(String id) => (_db.delete(_db.eventRows)..where((t) => t.id.equals(id))).go();
+  Future<CalendarEvent?> ofNote(String noteId) async {
+    final r = await (_db.select(_db.eventRows)..where((t) => t.noteId.equals(noteId) & _ws(t))..orderBy(_order)..limit(1)).getSingleOrNull();
+    return r == null ? null : _toModel(r);
+  }
 
-  Future<List<CalendarEvent>> all() async => [for (final r in await (_db.select(_db.eventRows)..orderBy(_order)).get()) _toModel(r)];
+  Future<int> delete(String id) => (_db.delete(_db.eventRows)..where((t) => t.id.equals(id) & _ws(t))).go();
+
+  Future<List<CalendarEvent>> all() async => [for (final r in await (_db.select(_db.eventRows)..where(_ws)..orderBy(_order)).get()) _toModel(r)];
 
   /// Có giờ: giao với [fromUtc, toUtc) (sự kiện độ dài 0 tính tại thời điểm của nó); cả ngày: giao với ngày [fromDay, toDay].
   Future<List<CalendarEvent>> inWindow(CalendarWindow w) async {
@@ -65,7 +77,7 @@ class EventsDao {
       ..where((t) {
         final timed = t.allDay.equals(false) & t.startUtc.isSmallerThanValue(w.toUtc) & (t.endUtc.isBiggerThanValue(w.fromUtc) | (t.endUtc.equalsExp(t.startUtc) & t.startUtc.isBiggerOrEqualValue(w.fromUtc)));
         final days = t.allDay.equals(true) & t.startDate.isSmallerOrEqualValue(w.toDay) & t.endDate.isBiggerOrEqualValue(w.fromDay);
-        return timed | days;
+        return _ws(t) & (timed | days);
       })
       ..orderBy(_order);
     return [for (final r in await q.get()) _toModel(r)];
@@ -79,7 +91,7 @@ class EventsDao {
         final timed = t.allDay.equals(false) & t.startUtc.isSmallerThanValue(w.toUtc) & (t.endUtc.isBiggerThanValue(w.fromUtc) | (t.endUtc.equalsExp(t.startUtc) & t.startUtc.isBiggerOrEqualValue(w.fromUtc)));
         final days = t.allDay.equals(true) & t.startDate.isSmallerOrEqualValue(w.toDay) & t.endDate.isBiggerOrEqualValue(w.fromDay);
         final recurring = t.rrule.isNotNull() & t.rrule.equals('').not() & ((t.allDay.equals(false) & t.startUtc.isSmallerThanValue(w.toUtc)) | (t.allDay.equals(true) & t.startDate.isSmallerOrEqualValue(w.toDay)));
-        return timed | days | recurring;
+        return _ws(t) & (timed | days | recurring);
       })
       ..orderBy(_order);
     return [for (final r in await q.get()) _toModel(r)];

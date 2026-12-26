@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -73,11 +74,20 @@ class AppLogo extends StatelessWidget {
 
 /// `.au-prov` — nút đăng nhập Google / Apple, cao 54, bo 16.
 class ProviderButton extends StatelessWidget {
-  const ProviderButton({super.key, required this.google, required this.onTap});
+  const ProviderButton({super.key, required this.google, required this.onTap, this.reason, this.reasonKey});
   final bool google;
-  final VoidCallback onTap;
+
+  /// null = vô hiệu (đang tải hoặc chưa khả dụng).
+  final VoidCallback? onTap;
+
+  /// Lý do nút chưa dùng được; hiện dưới nhãn và đọc cùng nhãn.
+  final String? reason;
+  final Key? reasonKey;
 
   static Widget mark() => SvgPicture.string(BrandPalette.googleMarkSvg, width: 20, height: 20);
+
+  /// Dấu Apple tô màu [fg] (dùng ở nút và màn phiên hết hạn).
+  static Widget appleMark(Color fg) => SvgPicture.string(_apple('#${(fg.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}'), width: 20, height: 20);
 
   static String _apple(String hex) =>
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="$hex"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.73-1.35-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.1 8.8.73 1.06 1.6 2.25 2.74 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.7.71 2.87.69 1.19-.02 1.94-1.08 2.66-2.15.84-1.23 1.19-2.42 1.2-2.48-.03-.01-2.3-.88-2.28-3.5zM14.2 6.1c.6-.73 1.01-1.75.9-2.76-.87.04-1.92.58-2.54 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.96-.49 2.56-1.23z"/></svg>';
@@ -96,25 +106,37 @@ class ProviderButton extends StatelessWidget {
       bg = BrandPalette.appleBg(dark);
       fg = BrandPalette.appleFg(dark);
     }
-    final label = google ? 'Đăng nhập bằng Google' : 'Đăng nhập bằng Apple';
+    final label = google ? context.l10n.authSignInGoogle : context.l10n.authSignInApple;
     final hex = '#${(fg.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
+    final why = reason;
     return Semantics(
       button: true,
-      label: label,
+      enabled: onTap != null,
+      label: why == null ? label : '$label. $why',
+      excludeSemantics: why != null,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Container(
+        child: Opacity(
+          opacity: onTap == null ? .55 : 1,
+          child: Container(
           constraints: const BoxConstraints(minHeight: 54),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(16), border: border, boxShadow: shadow),
+          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1h),
+          decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: border, boxShadow: shadow),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20),
-              const SizedBox(width: 12),
-              Flexible(child: Text(label, textAlign: TextAlign.center, style: ts(fg, 16, w: FontWeight.w700))),
+              const SizedBox(width: AppTokens.s3),
+              Flexible(
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(label, textAlign: TextAlign.center, style: ts(fg, AppTokens.tBody, w: FontWeight.w700)),
+                  if (why != null) Text(why, key: reasonKey, textAlign: TextAlign.center, style: ts(fg, AppTokens.tXs)),
+                ]),
+              ),
             ],
           ),
+        ),
         ),
       ),
     );

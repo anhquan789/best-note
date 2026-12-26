@@ -2,11 +2,13 @@
 // TODO(M1): mở rộng thành ma trận đầy đủ vai trò (owner/admin/editor/commenter/viewer/không phải thành viên) × thao tác (get/list/create/update/delete)
 // × bộ sưu tập (notes, folders, events, tasks, members, invites), và thêm Storage rules.
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { readFileSync } from 'node:fs';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
 const WID = 'w1';
+/** Ghi chú có Rules CAS (notes-cas.test.mjs): thân hợp lệ khi tạo. */
+const newNote = (uid, over = {}) => ({ title: 'Mới', folderId: '', blocks: [], format: 'blocksV1', revision: 1, lastBumps: 1, opIds: ['o1'], updatedAt: serverTimestamp(), updatedBy: uid, purged: false, ...over });
 let env;
 
 before(async () => {
@@ -64,7 +66,7 @@ describe('workspaces/{wid}/notes/{id}', () => {
   });
 
   test('editor ghi được, viewer và người ngoài không ghi được', async () => {
-    await assertSucceeds(setDoc(doc(dbOf('editor1'), `workspaces/${WID}/notes/n2`), { title: 'Mới' }));
+    await assertSucceeds(setDoc(doc(dbOf('editor1'), `workspaces/${WID}/notes/n2`), newNote('editor1')));
     await assertFails(setDoc(doc(dbOf('viewer1'), `workspaces/${WID}/notes/n3`), { title: 'Không được' }));
     await assertFails(setDoc(doc(dbOf('stranger'), `workspaces/${WID}/notes/n4`), { title: 'Không được' }));
   });

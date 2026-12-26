@@ -2,8 +2,10 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_folders_repository.dart';
+import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/features/folders/folders_page.dart';
 import 'package:best_note/data/providers/folders_providers.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -40,6 +42,7 @@ Future<void> pump(
     overrides: [
       foldersRepositoryProvider.overrideWithValue(FakeFoldersRepository(scenario)),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       currentRoleProvider.overrideWith(() => _Role(role)),
     ],
     child: MaterialApp(
@@ -92,7 +95,9 @@ void main() {
   testWidgets('hiện tổng số ghi chú và các thư mục theo thứ tự', (tester) async {
     await pump(tester);
     expect(find.text('Tất cả ghi chú'), findsOneWidget);
-    expect(find.text('13'), findsOneWidget, reason: '4 + 4 + 3 + 2');
+    final real = (await tester.runAsync(() => FakeNotesStore().loadNotes()))!.notes;
+    expect(tester.widget<Text>(find.byKey(const Key('folders-all-count'))).data, '${real.length}', reason: 'đếm từ ghi chú, không cộng số mẫu (#624)');
+    expect(tester.widget<Text>(find.byKey(const Key('folders-none-count'))).data, '${real.where((n) => n.folderId.isEmpty).length}');
     expect(find.text('Họp hằng tuần'), findsOneWidget);
     expect(find.text('Khách hàng'), findsOneWidget);
   });

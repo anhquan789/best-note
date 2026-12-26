@@ -17,7 +17,7 @@ import '../db/db_helper.dart';
 class _BrokenRecorder extends OutboxRecorder {
   _BrokenRecorder(super.db) : super(now: () => t0, newOpId: () => 'x');
   @override
-  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) async =>
+  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async =>
       throw StateError('không xếp hàng được');
 }
 
@@ -44,8 +44,8 @@ void main() {
     notes = DriftNoteDocumentsRepository(db, now: () => t0, actorId: () => 'u1', newId: () => 'auto', outbox: rec);
     engine = SyncEngine(db: db, gateway: g, now: () => now, jitter: () => 1);
     resolver = ConflictResolver(db, recorder: rec, now: () => now);
-    // Ghi chú n1 đã đồng bộ: local rev 1 = server rev 1.
-    await notes.create(NoteDocument(id: 'n1', title: 'Họp', blocks: [b('a', 'Mục tiêu 10/12'), b('s', 'chung')]));
+    // Ghi chú n1 đã đồng bộ: local rev 1 = server rev 1. Bản gốc của khối a là 9/12: cả Linh (15/12) và tôi (10/12) đều sửa khối này nên là chỗ trùng thật.
+    await notes.create(NoteDocument(id: 'n1', title: 'Họp', blocks: [b('a', 'Mục tiêu 9/12'), b('s', 'chung')]));
     await engine.syncOnce();
     expect(g.revisionOf('note', 'n1'), 1);
   });
@@ -55,9 +55,11 @@ void main() {
     serverEdited([b('a', 'Mục tiêu 15/12 cho 5 khách'), b('s', 'chung')]);
     final cur = await notes.load('n1');
     final v = await notes.save(cur.copyWith(blocks: [b('a', 'Mục tiêu 10/12'), b('s', 'chung'), b('m', 'việc của tôi')], title: 'Họp'));
-    if (twoLocalEdits) await notes.save(v.copyWith(title: 'Họp (sửa lần 2)'));
     await engine.syncOnce();
-    return (await db.outbox.byStatus(OutboxStatus.conflict)).single.opId;
+    final opId = (await db.outbox.byStatus(OutboxStatus.conflict)).single.opId;
+    // Các lần sửa liên tiếp CHƯA gửi nay được gộp thành một (Q155), nên lần sửa thứ hai phải đến SAU khi thao tác đầu đã xung đột mới đứng riêng và bị chặn.
+    if (twoLocalEdits) await notes.save(v.copyWith(title: 'Họp (sửa lần 2)'));
+    return opId;
   }
 
   test('load: dựng bản của tôi và bản máy chủ (kèm revision máy chủ), đếm đúng chỗ trùng', () async {

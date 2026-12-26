@@ -7,14 +7,16 @@ class FakeAppLockService implements AppLockService {
   List<AuthOutcome> results = [];
   bool throwOnAuth = false, delay = false;
   int calls = 0;
+  final List<AuthReason> reasons = [];
   Completer<void>? _gate;
 
   /// Cho phép các lần xác thực đang chờ (khi [delay] bật) hoàn tất.
   void release() => _gate?.complete();
 
   @override
-  Future<AuthOutcome> authenticate(String reason) async {
+  Future<AuthOutcome> authenticate(AuthReason reason) async {
     calls++;
+    reasons.add(reason);
     if (throwOnAuth) throw StateError('lỗi plugin');
     if (delay) {
       _gate ??= Completer<void>();

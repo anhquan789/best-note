@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import '../db/app_database.dart';
+import '../errors/err_code.dart';
+import 'event_note_cleanup.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -8,18 +12,31 @@ import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
 /// Lịch lưu trong Drift. Cửa sổ tải quanh [around] giống bản giả: từ đầu tháng -2 đến cuối tháng +2, tính theo múi giờ người xem [timeZone].
-class DriftCalendarRepository implements CalendarRepository {
+class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource {
   DriftCalendarRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
   final OutboxRecorder? outbox;
+  late final EventNoteCleanup _links = EventNoteCleanup(db, outbox);
 
   @override
   Future<CalendarData> load(DateTime around) async {
     final from = DateTime(around.year, around.month - 2, 1), to = DateTime(around.year, around.month + 3, 0);
     final events = await db.events.forCalendar(CalendarWindow.days(from, to, timeZone()));
-    return CalendarData(events: events, from: from, to: to);
+    return CalendarData(events: events, from: from, to: to, local: true);
   }
+
+  @override
+  Future<List<CalendarEvent>> range(DateTime from, DateTime to) => db.events.forCalendar(CalendarWindow.days(from, to, timeZone()));
+
+  @override
+  Future<List<CalendarEvent>> byIds(Set<String> ids) async => [for (final id in ids) ?await db.events.byId(id)];
+
+  @override
+  Future<List<CalendarEvent>> allEvents() => db.events.all();
+
+  @override
+  Future<CalendarEvent?> ofNote(String noteId) => db.events.ofNote(noteId);
 
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
   @override
@@ -28,7 +45,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur != null) return cur;
         final saved = draft.copyWith(revision: draft.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventPayload(saved), baseRevision: draft.revision);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventSyncPayload(saved), baseRevision: draft.revision);
         return saved;
       });
 
@@ -36,11 +53,11 @@ class DriftCalendarRepository implements CalendarRepository {
   @override
   Future<CalendarEvent> updateEvent(CalendarEvent event) => db.transaction(() async {
         final cur = await db.events.byId(event.id);
-        if (cur == null) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+        if (cur == null) throw CalendarException(ErrCode.eventNotFoundElsewhere.msg);
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventPayload(saved), baseRevision: event.revision);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventSyncPayload(saved), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventSyncPayload(cur)));
         return saved;
       });
 
@@ -51,6 +68,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != revision) throw CalendarException.conflict(cur);
         await db.events.delete(id);
         await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: revision);
+        await _links.dropForEvent(id);
       });
 
   @override
@@ -61,7 +79,7 @@ class DriftCalendarRepository implements CalendarRepository {
         // Kiểm tra TRƯỚC khi ghi; ném lỗi thì giao dịch không ghi gì.
         if (touchesSeries) {
           if (cur == null) {
-            if (change.upserts.any((e) => e.id == sid)) throw const CalendarException('Không tìm thấy sự kiện (có thể đã bị xóa ở nơi khác).');
+            if (change.upserts.any((e) => e.id == sid)) throw CalendarException(ErrCode.eventNotFoundElsewhere.msg);
           } else if (cur.revision != change.seriesBaseRevision) {
             throw CalendarException.conflict(cur);
           }
@@ -71,7 +89,7 @@ class DriftCalendarRepository implements CalendarRepository {
           if (e.id == sid) {
             final s = e.copyWith(revision: cur!.revision + 1);
             await db.events.upsert(s);
-            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventPayload(s), baseRevision: cur.revision);
+            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventSyncPayload(s), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventSyncPayload(cur)));
             saved.add(s);
             continue;
           }
@@ -82,7 +100,7 @@ class DriftCalendarRepository implements CalendarRepository {
           }
           final s = e.copyWith(revision: e.revision + 1);
           await db.events.upsert(s);
-          await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.create, payload: eventPayload(s), baseRevision: e.revision);
+          await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.create, payload: eventSyncPayload(s), baseRevision: e.revision);
           saved.add(s);
         }
         for (final id in change.deletes) {
@@ -90,7 +108,17 @@ class DriftCalendarRepository implements CalendarRepository {
           if (old == null) continue;
           await db.events.delete(id);
           await outbox?.record(entity: 'event', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: old.revision);
+          await _links.dropForEvent(id);
         }
+        await _links.apply(change.linkOps);
+        await _links.restore(change.restoreLinks);
         return saved;
       });
+
+  /// Bản gốc để gộp theo trường khi xung đột: bản ngay trước lần sửa chưa đồng bộ ĐẦU TIÊN (sửa tiếp thì giữ bản gốc đã lưu ở thao tác chờ).
+  Future<Map<String, Object?>?> _baseDoc(String id, Map<String, Object?> before) async {
+    if (outbox == null) return null;
+    final prior = await db.outbox.pendingBaseDoc('event', id);
+    return prior == null ? before : jsonDecode(prior) as Map<String, Object?>;
+  }
 }

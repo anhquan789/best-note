@@ -11,6 +11,8 @@ class FolderRows extends Table {
   @override
   String get tableName => 'folders';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get name => text()();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
@@ -26,12 +28,18 @@ class TagRows extends Table {
   @override
   String get tableName => 'tags';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
-  TextColumn get name => text().unique()();
+  TextColumn get name => text()();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
   IntColumn get position => integer()();
   @override
   Set<Column> get primaryKey => {id};
+
+  /// Tên thẻ duy nhất theo từng không gian.
+  @override
+  List<Set<Column>> get uniqueKeys => [{workspaceId, name}];
 }
 
 @TableIndex(name: 'idx_notes_folder', columns: {#folderId})
@@ -41,11 +49,16 @@ class NoteRows extends Table {
   @override
   String get tableName => 'notes';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get title => text()();
   TextColumn get folderId => text().nullable().references(FolderRows, #id, onDelete: KeyAction.setNull)();
   BoolColumn get pinned => boolean().withDefault(const Constant(false))();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
+
+  /// v10: biểu tượng ghi chú (tên trong AppIcon); rỗng = mặc định.
+  TextColumn get icon => text().withDefault(const Constant(''))();
   TextColumn get authorId => text().withDefault(const Constant(''))();
   IntColumn get revision => integer().withDefault(const Constant(0))();
   DateTimeColumn get updatedAt => dateTime()();
@@ -68,6 +81,12 @@ class NoteBlockRows extends Table {
   IntColumn get kind => integer()();
   TextColumn get body => text().withDefault(const Constant(''))();
   BoolColumn get done => boolean().withDefault(const Constant(false))();
+
+  /// Màu tô sáng cả khối (0 = không). Khối bảng lưu ô dạng JSON ở [body].
+  IntColumn get highlight => integer().withDefault(const Constant(0))();
+
+  /// Định dạng chữ trong dòng (đậm/nghiêng/gạch chân) dạng JSON `[[bắt đầu, kết thúc, cờ], ...]` (xem `encodeSpans`); rỗng = không có.
+  TextColumn get spans => text().withDefault(const Constant(''))();
   @override
   Set<Column> get primaryKey => {noteId, blockId};
 }
@@ -90,6 +109,8 @@ class TemplateRows extends Table {
   @override
   String get tableName => 'templates';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get name => text()();
   TextColumn get description => text().withDefault(const Constant(''))();
@@ -109,6 +130,8 @@ class EventRows extends Table {
   @override
   String get tableName => 'events';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   TextColumn get id => text()();
   TextColumn get title => text()();
   IntColumn get colorIndex => integer().withDefault(const Constant(0))();
@@ -148,6 +171,24 @@ class EventNoteRows extends Table {
   Set<Column> get primaryKey => {eventId, occurrenceMs};
 }
 
+/// Tệp đính kèm của ghi chú (WP-02). Xóa ghi chú thì tệp đi theo. `status`: 0 chờ tải lên, 1 thất bại, 2 đã tải lên (AttachmentStatus.index).
+@TableIndex(name: 'idx_note_attachments_note', columns: {#noteId})
+class NoteAttachmentRows extends Table {
+  @override
+  String get tableName => 'note_attachments';
+
+  TextColumn get id => text()();
+  TextColumn get noteId => text().references(NoteRows, #id, onDelete: KeyAction.cascade)();
+  TextColumn get name => text()();
+  IntColumn get sizeBytes => integer()();
+  TextColumn get localPath => text().withDefault(const Constant(''))();
+  IntColumn get status => integer().withDefault(const Constant(0))();
+  TextColumn get addedBy => text().withDefault(const Constant(''))();
+  DateTimeColumn get addedAt => dateTime()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 @TableIndex(name: 'idx_tasks_due_utc', columns: {#dueUtc})
 @TableIndex(name: 'idx_tasks_due_date', columns: {#dueDate})
 @DataClassName('TaskRow')
@@ -155,10 +196,15 @@ class TaskRows extends Table {
   @override
   String get tableName => 'tasks';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   /// v6: người được giao và liên kết tới khối việc trong ghi chú (rỗng = chưa giao / việc tự do).
   TextColumn get assigneeId => text().withDefault(const Constant(''))();
   TextColumn get noteId => text().withDefault(const Constant(''))();
   TextColumn get blockId => text().withDefault(const Constant(''))();
+
+  /// v10: nhắc trước hạn bao nhiêu phút (null = không nhắc).
+  IntColumn get remindMinutes => integer().nullable()();
 
   TextColumn get id => text()();
   TextColumn get title => text()();
@@ -194,6 +240,8 @@ class OutboxRows extends Table {
   @override
   String get tableName => 'outbox';
 
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
   IntColumn get seq => integer().autoIncrement()();
   TextColumn get opId => text().unique()();
   TextColumn get entity => text()();
@@ -211,4 +259,69 @@ class OutboxRows extends Table {
   DateTimeColumn get nextAttemptAt => dateTime().nullable()();
   TextColumn get lastError => text().nullable()();
   TextColumn get remote => text().nullable()();
+
+  /// Bản gốc chung của ghi chú (JSON như `payload`): bản người dùng đã thấy NGAY TRƯỚC lần sửa chưa đồng bộ đầu tiên. Dùng để gộp ba bên khi xung đột; rỗng ở thao tác cũ hoặc không phải ghi chú.
+  TextColumn get baseDoc => text().nullable()();
+}
+
+/// Con trỏ kéo về theo từng bộ sưu tập (SYNC-DESIGN §3.1): `(updatedAt, docId)` của tài liệu cuối đã áp dụng.
+/// `updatedAt` lưu bằng micro giây kể từ epoch (UTC) để không mất độ chính xác của giờ máy chủ.
+@DataClassName('SyncCursorRow')
+class SyncCursorRows extends Table {
+  @override
+  String get tableName => 'sync_cursors';
+
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
+  TextColumn get entity => text()();
+  IntColumn get updatedAtUs => integer().named('updated_at_us')();
+  TextColumn get docId => text().named('doc_id')();
+  @override
+  Set<Column> get primaryKey => {workspaceId, entity};
+}
+
+/// Tài liệu từ xa bị BỎ QUA khi kéo vì bản cục bộ còn thao tác chờ (SYNC-DESIGN §3.1, Q161): ghi nhớ để thử lại khi thao tác đó không còn,
+/// vì con trỏ kéo về đã đi qua tài liệu này.
+@DataClassName('SyncDeferredRow')
+class SyncDeferredRows extends Table {
+  @override
+  String get tableName => 'sync_deferred';
+
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  TextColumn get workspaceId => text().named('workspace_id')();
+  TextColumn get entity => text()();
+  TextColumn get docId => text().named('doc_id')();
+  @override
+  Set<Column> get primaryKey => {workspaceId, entity, docId};
+}
+
+/// Nhật ký đồng bộ: mỗi lần tự gộp ghi một dòng chỉ có loại, thực thể và mã (KHÔNG có nội dung người dùng). Giữ 200 dòng gần nhất.
+@DataClassName('SyncLogRow')
+class SyncLogRows extends Table {
+  @override
+  String get tableName => 'sync_log';
+
+  IntColumn get id => integer().autoIncrement()();
+  IntColumn get atUs => integer().named('at_us')();
+  TextColumn get kind => text()();
+  TextColumn get entity => text()();
+  TextColumn get entityId => text().named('entity_id')();
+  TextColumn get detail => text().withDefault(const Constant(''))();
+}
+
+
+/// Bình luận đã tải của một ghi chú (v16, Q206): mở lúc mất mạng vẫn đọc được. Chỉ là bản lưu, nguồn thật ở máy chủ.
+@DataClassName('CommentCacheRow')
+class CommentCacheRows extends Table {
+  @override
+  String get tableName => 'comment_cache';
+
+  TextColumn get workspaceId => text().named('workspace_id')();
+  TextColumn get noteId => text().named('note_id')();
+  TextColumn get commentId => text().named('comment_id')();
+
+  /// Tài liệu dạng JSON; giờ lưu chuỗi ISO 8601 UTC.
+  TextColumn get data => text()();
+  @override
+  Set<Column> get primaryKey => {workspaceId, noteId, commentId};
 }

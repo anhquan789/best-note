@@ -15,7 +15,7 @@ import '../db/db_helper.dart';
 class _BrokenRecorder extends OutboxRecorder {
   _BrokenRecorder(super.db) : super(now: () => t0, newOpId: () => 'x');
   @override
-  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision}) async =>
+  Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async =>
       throw StateError('không xếp hàng được');
 }
 
@@ -68,6 +68,15 @@ void main() {
     final opId = await rejected(twoEdits: true);
     final r = (await resolver.load(opId))!;
     expect(r.title, 'Menu tiệc (sửa lần 2)');
+  });
+
+  test('bình luận bị từ chối: đọc và chép lại được đúng lời đã viết', () async {
+    await db.outbox.enqueue(OutboxOp(opId: 'bl', entity: 'comment', entityId: 'c1', kind: OutboxKind.create, payload: '{"noteId":"n1","set":{"body":"Dòng một\\nDòng hai","by":"u1"}}', baseRevision: -1, createdAt: t0));
+    await db.outbox.markRejected('bl', reason: 'note_locked');
+    final r = (await resolver.load('bl'))!;
+    expect(r.lines, ['Dòng một', 'Dòng hai']);
+    expect(r.canKeepAsNote, isFalse);
+    expect(await resolver.copyText('bl'), 'Dòng một\nDòng hai');
   });
 
   test('load trả null khi không tồn tại hoặc không phải bị từ chối', () async {
@@ -170,7 +179,7 @@ void fallbackTests() {
     expect((a.title, a.canKeepAsNote), ('Chỉ còn trong hàng đợi', true));
     expect(a.lines, ['nội dung']);
     final b = (await resolver.load('b'))!;
-    expect((b.title, b.canKeepAsNote), ('Thay đổi', false));
+    expect((b.title, b.canKeepAsNote), ('', false));
     expect((await resolver.load('c'))!.title, 'Họp');
     expect(await resolver.keepAsNewNote('a'), 'moi');
     expect((await db.notes.byId('moi'))!.doc.title, 'Chỉ còn trong hàng đợi');

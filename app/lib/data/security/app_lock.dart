@@ -4,20 +4,22 @@ import 'dart:async';
 enum AuthOutcome { success, failed, cancelled, unavailable }
 
 /// Bọc sau giao diện để thay được trong test (bản thật: `local_auth`).
+/// Lý do hiện trong hộp thoại xác thực của hệ điều hành; chữ lấy từ ARB theo ngôn ngữ (`authReasonText`), không nằm ở tầng dữ liệu.
+enum AuthReason { unlockApp, enableLock, disableLock, openNote }
+
 abstract class AppLockService {
-  Future<AuthOutcome> authenticate(String reason);
+  Future<AuthOutcome> authenticate(AuthReason reason);
 }
 
 /// Sau bao lâu ở nền thì khóa lại.
 enum LockTimeout {
-  immediately(Duration.zero, 'Ngay lập tức'),
-  oneMinute(Duration(minutes: 1), 'Sau 1 phút'),
-  fiveMinutes(Duration(minutes: 5), 'Sau 5 phút'),
-  fifteenMinutes(Duration(minutes: 15), 'Sau 15 phút');
+  immediately(Duration.zero),
+  oneMinute(Duration(minutes: 1)),
+  fiveMinutes(Duration(minutes: 5)),
+  fifteenMinutes(Duration(minutes: 15));
 
-  const LockTimeout(this.duration, this.label);
+  const LockTimeout(this.duration);
   final Duration duration;
-  final String label;
 }
 
 enum UnlockResult { success, failed, cancelled, unavailable, tooManyAttempts }
@@ -69,7 +71,7 @@ class AppLockController {
     if (elapsed.isNegative || elapsed >= timeout.duration) _locked = true;
   }
 
-  Future<UnlockResult> _auth(String reason) async {
+  Future<UnlockResult> _auth(AuthReason reason) async {
     final until = _retryAfter;
     if (until != null && now().isBefore(until)) return UnlockResult.tooManyAttempts;
     AuthOutcome out;
@@ -101,7 +103,7 @@ class AppLockController {
   /// Mở khóa bằng xác thực của hệ điều hành. Hai lần gọi chồng nhau chỉ mở một hộp thoại.
   Future<UnlockResult> unlock() {
     if (!_locked) return Future.value(UnlockResult.success);
-    return _inflight ??= _auth('Mở khóa Ghi chú Team').then((r) {
+    return _inflight ??= _auth(AuthReason.unlockApp).then((r) {
       if (r == UnlockResult.success) _locked = false;
       return r;
     }).whenComplete(() => _inflight = null);
@@ -109,7 +111,7 @@ class AppLockController {
 
   /// Bật khóa: cần xác thực thành công trước (tránh tự khóa mình ngoài ý muốn trên máy không có sinh trắc học/mật mã).
   Future<bool> enable() async {
-    if (await _auth('Bật khóa ứng dụng') != UnlockResult.success) return false;
+    if (await _auth(AuthReason.enableLock) != UnlockResult.success) return false;
     _enabled = true;
     _locked = false;
     return true;
@@ -118,7 +120,7 @@ class AppLockController {
   /// Tắt khóa: cũng cần xác thực thành công (ai cầm máy đang mở cũng không tắt được).
   Future<bool> disable() async {
     if (!_enabled) return true;
-    if (await _auth('Tắt khóa ứng dụng') != UnlockResult.success) return false;
+    if (await _auth(AuthReason.disableLock) != UnlockResult.success) return false;
     _enabled = false;
     _locked = false;
     return true;

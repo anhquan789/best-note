@@ -1,8 +1,11 @@
+import '../../core/utils/inline_spans.dart';
 import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
+import '../models/note_attachment.dart';
 import '../models/note_document.dart';
+import '../db/note_record.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
 
@@ -20,6 +23,7 @@ Map<String, Object?> taskPayload(DayTask t) => {
       'assigneeId': t.assigneeId,
       'noteId': t.noteId,
       'blockId': t.blockId,
+      if (t.remindMinutes != null) 'remindMinutes': t.remindMinutes,
     };
 
 Map<String, Object?> eventPayload(CalendarEvent e) => {
@@ -40,11 +44,35 @@ Map<String, Object?> eventPayload(CalendarEvent e) => {
       'reminders': e.reminders,
     };
 
+/// Bản gửi ĐỒNG BỘ: máy chủ ghi kiểu gộp nên giá trị đã bỏ (lời nhắc, giờ, lặp) phải là `null` tường minh, thiếu khóa thì giá trị cũ còn nguyên.
+Map<String, Object?> taskSyncPayload(DayTask t) => {'dueDate': null, 'dueUtc': null, 'tz': null, 'remindMinutes': null, ...taskPayload(t)};
+
+Map<String, Object?> eventSyncPayload(CalendarEvent e) => {'startDate': null, 'endDate': null, 'startUtc': null, 'endUtc': null, 'tz': null, 'rrule': null, ...eventPayload(e)};
+
+/// Thao tác TẠO cho bản ghi đã có thuộc tính (nhân bản, giữ thành ghi chú mới): nội dung kèm thẻ, màu, biểu tượng khác mặc định.
+Map<String, Object?> noteCreatePayload(NoteRecord r) => {
+      ...documentPayload(r.doc),
+      if (r.tagIds.isNotEmpty) 'tagIds': r.tagIds,
+      if (r.colorIndex != 0) 'colorIndex': r.colorIndex,
+      if (r.icon.isNotEmpty) 'icon': r.icon,
+    };
+
 Map<String, Object?> documentPayload(NoteDocument d) => {
       'id': d.id,
       'title': d.title,
       'folderId': d.folderId,
-      'blocks': [for (final b in d.blocks) {'id': b.id, 'kind': b.kind.name, 'text': b.text, 'done': b.done}],
+      'blocks': [
+        for (final b in d.blocks)
+          {
+            'id': b.id,
+            'kind': b.kind.name,
+            'text': b.text,
+            'done': b.done,
+            if (b.highlight != 0) 'highlight': b.highlight,
+            if (b.spans.isNotEmpty) 'spans': encodeSpans(b.spans),
+            if (b.isTable) ...{'cells': b.cells, 'header': b.headerRow},
+          },
+      ],
     };
 
 Map<String, Object?> folderPayload(Folder f) => {'id': f.id, 'name': f.name, 'colorIndex': f.colorIndex};
@@ -59,7 +87,7 @@ Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
       'icon': t.icon,
       'colorIndex': t.colorIndex,
       'createdBy': t.createdBy,
-      'blocks': [for (final b in t.blocks) {'kind': b.kind.name, 'text': b.text}],
+      'blocks': [for (final b in t.blocks) {'kind': b.kind.name, 'text': b.text, ...b.extras}],
       'index': ?index,
     };
 
@@ -67,3 +95,39 @@ Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
 String eventNoteKey(EventNoteLink l) => '${l.eventId}|${l.occurrenceStartUtc?.toUtc().millisecondsSinceEpoch ?? 'series'}';
 
 Map<String, Object?> eventNotePayload(EventNoteLink l) => {'eventId': l.eventId, 'occurrenceUtc': l.occurrenceStartUtc == null ? null : _utc(l.occurrenceStartUtc!), 'noteId': l.noteId};
+
+Map<String, Object?> attachmentPayload(NoteAttachment a) => {'id': a.id, 'noteId': a.noteId, 'name': a.name, 'sizeBytes': a.sizeBytes, 'addedBy': a.addedBy};
+
+// ---- Ngược lại: dựng mô hình từ JSON của thao tác/bản máy chủ. Dữ liệu sai kiểu không làm sập: dùng giá trị mặc định. ----
+
+String _s(Object? v) => v is String ? v : '';
+/// Ngày thuần `yyyy-MM-dd` là ngày UTC (không phải nửa đêm theo giờ máy: sẽ lệch một ngày ở múi giờ dương); còn lại là ISO 8601 có múi giờ.
+DateTime? _dt(Object? v) {
+  if (v is! String) return null;
+  final d = DateTime.tryParse(v);
+  if (d == null) return null;
+  return v.length == 10 ? DateTime.utc(d.year, d.month, d.day) : d.toUtc();
+}
+
+CalendarEvent eventFromPayload(Map<String, Object?> p, {required int revision}) {
+  final ex = [for (final e in (p['exdates'] as List? ?? const [])) if (_dt(e) != null) _dt(e)!];
+  final att = [for (final e in (p['attendees'] as List? ?? const [])) if (e is String) e];
+  final rem = [for (final e in (p['reminders'] as List? ?? const [])) if (e is int) e];
+  final color = p['colorIndex'] is int ? p['colorIndex']! as int : 0;
+  final start = _dt(p['startDate']);
+  if (p['allDay'] == true && start != null) {
+    return CalendarEvent.allDay(id: _s(p['id']), title: _s(p['title']), startDate: start, endDate: _dt(p['endDate']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: p['rrule'] as String?, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
+  }
+  final su = _dt(p['startUtc']) ?? DateTime.utc(1970);
+  return CalendarEvent.timed(id: _s(p['id']), title: _s(p['title']), startUtc: su, endUtc: _dt(p['endUtc']) ?? su, tz: _s(p['tz']).isEmpty ? 'UTC' : _s(p['tz']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: p['rrule'] as String?, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
+}
+
+DayTask taskFromPayload(Map<String, Object?> p, {required int revision}) {
+  final due = _dt(p['dueUtc']);
+  final remind = p['remindMinutes'] is int ? p['remindMinutes']! as int : null;
+  if (due != null) {
+    return DayTask.timed(id: _s(p['id']), title: _s(p['title']), dueUtc: due, tz: _s(p['tz']).isEmpty ? 'UTC' : _s(p['tz']), done: p['done'] == true, revision: revision, assigneeId: _s(p['assigneeId']), noteId: _s(p['noteId']), blockId: _s(p['blockId']), remindMinutes: remind);
+  }
+  return DayTask.dated(id: _s(p['id']), title: _s(p['title']), dueDate: _dt(p['dueDate']) ?? DateTime.utc(1970), done: p['done'] == true, revision: revision, assigneeId: _s(p['assigneeId']), noteId: _s(p['noteId']), blockId: _s(p['blockId']), remindMinutes: remind);
+}
+

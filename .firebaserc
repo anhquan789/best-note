@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "best-note-cfce7",
+    "dev": "best-note-cfce7",
+    "staging": "best-note-cfce7"
+  }
+}

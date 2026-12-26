@@ -1,10 +1,14 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'widgets/range_need.dart';
+import '../../data/providers/calendar_range_providers.dart';
+import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/state/now.dart';
+import '../../core/state/prefs.dart' show workingHoursProvider;
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/widgets/app_icon.dart';
@@ -18,14 +22,17 @@ import '../../data/repositories/calendar_repository.dart';
 import 'quick_event_sheet.dart';
 import 'widgets/calendar_chrome.dart';
 import 'widgets/hour_grid.dart';
+import 'widgets/week_drag_hint_card.dart';
+import '../../data/providers/scoped_settings_providers.dart';
+import '../../data/settings/setup_flow.dart';
 import '../../core/widgets/swipe_navigator.dart';
 import 'event_change.dart';
 import 'event_paths.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-CAL-WEEK — lịch tuần: 7 cột có tiêu đề ngày, hàng "Cả ngày", lưới giờ, đường "bây giờ".
 /// Chạm tiêu đề ngày để mở lịch ngày của ngày đó. Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, tuần chưa tải về máy.
 /// [scenario] chỉ có tác dụng ở debug (prototype `?state=`).
-/// TODO(M4): kéo để tạo / dời sự kiện, mở chi tiết sự kiện, gợi ý kéo, vuốt ngang đổi tuần.
 class CalendarWeekPage extends StatelessWidget {
   const CalendarWeekPage({super.key, this.scenario = '', this.initialDay});
   final String scenario;
@@ -71,8 +78,6 @@ class _WeekViewState extends ConsumerState<_WeekView> {
     _scroll.dispose();
     super.dispose();
   }
-
-  void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
 
   /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
   DateTime get _today => dayOf(ref.read(nowProvider));
@@ -122,31 +127,40 @@ class _WeekViewState extends ConsumerState<_WeekView> {
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {
-      state = const Padding(padding: EdgeInsets.only(top: 16), child: NotesSkeleton());
+      state = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (data.hasError && !data.hasValue) {
       final e = data.error;
       state = e is CalendarException && e.noAccess
-          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: 'Bạn chưa có quyền xem lịch', text: 'Hãy nhờ chủ sở hữu hoặc quản trị viên của không gian làm việc cấp quyền.')
+          ? StateBlock(art: const ToneArt(icon: 'lock', tone: NoteTone.warn), title: context.l10n.calNoAccessTitle, text: context.l10n.calNoAccessText)
           : StateBlock(
               art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
-              title: 'Chưa tải được lịch',
-              text: e is CalendarException ? e.message : 'Thử lại khi có mạng.',
-              actions: [PillButton(label: 'Thử lại', kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
+              title: context.l10n.calErrorTitle,
+              text: e is CalendarException ? context.l10n.errMsg(e.message) : context.l10n.calErrorFallback,
+              actions: [PillButton(label: context.l10n.calRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(calendarProvider))],
             );
     }
 
     final start = weekStart(_selected, firstDay: firstDay);
     final days = [for (var i = 0; i < 7; i++) addDays(start, i)];
     final sameWeek = sameDay(start, weekStart(_today, firstDay: firstDay));
-    final loaded = calendar?.loaded(days.first) ?? false;
-    final events = [for (final d in days) loaded ? calendar!.on(d, tz: tz) : const <CalendarEvent>[]];
+    needCalendarRange(context, ref, calendar, days.first, days.last);
+    final covered = calendar?.loaded(days.first) ?? false;
+    final loaded = covered || (calendar?.local ?? false);
+    final events = [for (final d in days) covered ? calendar!.on(d, tz: tz) : const <CalendarEvent>[]];
+    final waiting = (calendar?.local ?? false) && events.every((e) => e.isEmpty) && ref.watch(firstPullPendingProvider);
     if (state == null && loaded) _scrollOnce(sameWeek);
+
+    void markHintSeen() {
+      if (ref.read(scopedSettingsProvider).valueOf(defWeekDragHintSeen) != true) ref.read(scopedSettingsProvider.notifier).set(defWeekDragHintSeen, true);
+    }
+
+    final showHint = canEdit && loaded && ref.watch(scopedSettingsProvider).valueOf(defWeekDragHintSeen) != true;
 
     Widget note(String icon, String text) => Container(
           margin: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: 8), Expanded(child: Text(text, style: ts(t.ink2, 14, h: 1.4)))]),
+          child: Row(children: [AppIcon.sm(icon, color: t.ink2), const SizedBox(width: AppTokens.s2), Expanded(child: Text(text, style: ts(t.ink2, AppTokens.tSm, h: 1.4)))]),
         );
 
     return ColoredBox(
@@ -155,12 +169,13 @@ class _WeekViewState extends ConsumerState<_WeekView> {
         bottom: false,
         child: Stack(children: [
           Column(children: [
-            CalendarHeader(canEdit: canEdit, onSearch: () => _toast('Tìm sự kiện sẽ có ở bước sau'), onMore: () => _toast('Màn này sẽ có ở bước sau')),
-            if (offline) CalendarOfflineBanner(onDetails: () => _toast('Màn xem khi ngoại tuyến sẽ có ở bước sau')),
+            CalendarHeader(canEdit: canEdit, onSearch: () => openCalendarSearch(context), onMore: () => showCalendarMore(context)),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 1, onSelect: _onSwitch),
               CalendarTitleRow(
+                onNewEvent: canEdit ? () => showQuickEvent(context, day: _selected) : null,
                 title: labels.weekTitle(days.first, days.last),
                 calm: sameWeek,
                 onPrev: () => setState(() {
@@ -176,7 +191,8 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                   _scrolled = false;
                 }),
               ),
-              if (!loaded) note('cloud_off', 'Tuần này chưa được tải về máy. Cần mạng để xem.') else if (calendar!.events.isEmpty) note('calendar', 'Tuần này chưa có sự kiện — chạm nút + để tạo.'),
+              if (!loaded || waiting) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
+              if (showHint) WeekDragHintCard(onClose: markHintSeen),
               Expanded(
                 child: loaded
                     ? SwipeNavigator(
@@ -185,8 +201,14 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                           _scrolled = false;
                         }),
                         child: HourGrid(
+                        workingHours: ref.watch(workingHoursProvider),
                         onTapEvent: (e) => context.push(eventPathOf(e)),
-                        onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null,
+                        onCreateRange: canEdit
+                            ? (d, s, e) {
+                                markHintSeen();
+                                showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s);
+                              }
+                            : null,
                         onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null,
                         controller: _scroll,
                         days: days,
@@ -210,10 +232,10 @@ class _WeekViewState extends ConsumerState<_WeekView> {
               bottom: AppTokens.s4,
               child: Semantics(
                 button: true,
-                label: 'Tạo sự kiện',
+                label: context.l10n.calCreateEvent,
                 child: GestureDetector(
                   onTap: () => showQuickEvent(context, day: _selected),
-                  child: Container(width: 56, height: 56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
+                  child: Container(width: AppTokens.d56, height: AppTokens.d56, alignment: Alignment.center, decoration: BoxDecoration(color: t.primary, borderRadius: BorderRadius.circular(AppTokens.d18), boxShadow: t.elev2), child: AppIcon('plus', color: t.primaryInk)),
                 ),
               ),
             ),

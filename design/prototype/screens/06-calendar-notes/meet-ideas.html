@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ý tưởng: ghi chú họp trên Lịch</title>
+<meta name="scr-id" content="SCR-MEET-IDEAS">
+<meta name="scr-title" content="Ý tưởng: ghi chú họp trên Lịch">
+<meta name="scr-area" content="06-calendar-notes">
+<meta name="scr-us" content="NS-19">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.idea{min-height:72px;align-items:center;gap:var(--s3)}
+.idea-ico{width:44px;height:44px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.idea-n{display:inline-block;margin-right:6px;font-weight:800;color:var(--primary)}
+.ideas-wrap{max-width:720px;margin:0 auto}
+.ideas-h{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em;margin:var(--s5) 0 var(--s2)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-CAL-AGENDA" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Ý tưởng: ghi chú họp trên Lịch" data-en="Idea: meeting notes on Calendar" data-ja="アイデア：カレンダーの会議ノート">Ý tưởng: ghi chú họp trên Lịch</h1>
+  </header>
+  <div class="banner"><i data-icon="info" data-c="sm"></i><span data-vi="Mục tiêu: tìm lại được ghi chú của cuộc họp ngay từ Lịch. Bản nháp để duyệt, chưa vào PRD." data-en="Goal: find a meeting’s notes straight from the Calendar. Draft for review, not in the PRD yet." data-ja="目標：カレンダーから会議のノートをすぐ探せること。レビュー用ドラフトでPRD未収録。">Mục tiêu: tìm lại được ghi chú của cuộc họp ngay từ Lịch. Bản nháp để duyệt, chưa vào PRD.</span></div>
+  <div class="content pad"><div class="ideas-wrap">
+    <div class="ideas-h" data-vi="Đã thiết kế" data-en="Designed" data-ja="設計済み">Đã thiết kế</div>
+    <div class="list">
+      <button class="list-item idea" data-go="SCR-MEET-MARKS" data-t="push"><span class="idea-ico"><i data-icon="note"></i></span><div class="txt"><div class="t1"><span class="idea-n">C1–C3</span> <span data-vi="Họp và ghi chú trên lịch" data-en="Meetings and notes on the calendar" data-ja="カレンダー上の会議とノート">Họp và ghi chú trên lịch</span></div><div class="t2" data-vi="Dấu hiệu ghi chú, xem trước quyết định, lọc có/chưa có ghi chú." data-en="Note markers, decision preview, filter with/without notes." data-ja="ノートの印、決定事項のプレビュー、ノート有無の絞り込み。">Dấu hiệu ghi chú, xem trước quyết định, lọc có/chưa có ghi chú.</div></div><span class="badge primary" data-vi="Đợt 1" data-en="Wave 1" data-ja="第1弾">Đợt 1</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      <button class="list-item idea" data-go="SCR-MEET-FIND" data-t="push"><span class="idea-ico"><i data-icon="search"></i></span><div class="txt"><div class="t1"><span class="idea-n">C4–C5</span> <span data-vi="Tìm trong ghi chú họp" data-en="Search meeting notes" data-ja="会議ノートを検索">Tìm trong ghi chú họp</span></div><div class="t2" data-vi="Tìm toàn văn, lọc theo ngày, người, thẻ, họp lặp." data-en="Full-text search; filter by date, people, tag, recurrence." data-ja="全文検索。期間、参加者、タグ、定例で絞り込み。">Tìm toàn văn, lọc theo ngày, người, thẻ, họp lặp.</div></div><span class="badge primary" data-vi="Đợt 1" data-en="Wave 1" data-ja="第1弾">Đợt 1</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      <button class="list-item idea" data-go="SCR-MEET-SERIES" data-t="push"><span class="idea-ico"><i data-icon="repeat"></i></span><div class="txt"><div class="t1"><span class="idea-n">C7</span> <span data-vi="Dòng thời gian chuỗi họp" data-en="Meeting series timeline" data-ja="定例会議のタイムライン">Dòng thời gian chuỗi họp</span></div><div class="t2" data-vi="Mọi lần họp của một chuỗi, kèm quyết định và việc mở." data-en="Every session of a series with decisions and open tasks." data-ja="定例の全回を決定事項と未完了タスク付きで表示。">Mọi lần họp của một chuỗi, kèm quyết định và việc mở.</div></div><span class="badge primary" data-vi="Đợt 2" data-en="Wave 2" data-ja="第2弾">Đợt 2</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+      <button class="list-item idea" data-go="SCR-MEET-TODO" data-t="push"><span class="idea-ico"><i data-icon="checklist"></i></span><div class="txt"><div class="t1"><span class="idea-n">C9</span> <span data-vi="Việc từ cuộc họp" data-en="Tasks from meetings" data-ja="会議からのタスク">Việc từ cuộc họp</span></div><div class="t2" data-vi="Gom việc phát sinh từ họp theo cuộc họp hoặc hạn." data-en="Tasks from meetings, grouped by meeting or due date." data-ja="会議由来のタスクを会議別・期限別に集約。">Gom việc phát sinh từ họp theo cuộc họp hoặc hạn.</div></div><span class="badge primary" data-vi="Đợt 2" data-en="Wave 2" data-ja="第2弾">Đợt 2</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>
+    </div>
+    <div class="ideas-h" data-vi="Ý tưởng thêm" data-en="More ideas" data-ja="その他のアイデア">Ý tưởng thêm</div>
+    <div class="list">
+      <div class="list-item idea" style="opacity:.7"><span class="idea-ico" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="clock"></i></span><div class="txt"><div class="t1"><span class="idea-n" style="color:var(--ink-3)">C6</span> <span data-vi="Duyệt theo dự án/thẻ" data-en="Browse by project/tag" data-ja="プロジェクト／タグで閲覧">Duyệt theo dự án/thẻ</span></div></div><span class="badge" data-vi="Chưa thiết kế" data-en="Not designed yet" data-ja="未設計">Chưa thiết kế</span></div>
+      <div class="list-item idea" style="opacity:.7"><span class="idea-ico" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="clock"></i></span><div class="txt"><div class="t1"><span class="idea-n" style="color:var(--ink-3)">C8</span> <span data-vi="Sổ quyết định" data-en="Decision log" data-ja="決定事項ログ">Sổ quyết định</span></div></div><span class="badge" data-vi="Chưa thiết kế" data-en="Not designed yet" data-ja="未設計">Chưa thiết kế</span></div>
+      <div class="list-item idea" style="opacity:.7"><span class="idea-ico" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="clock"></i></span><div class="txt"><div class="t1"><span class="idea-n" style="color:var(--ink-3)">C10</span> <span data-vi="Nhắc ghi chú sau họp" data-en="Post-meeting note reminder" data-ja="会議後のノートリマインダー">Nhắc ghi chú sau họp</span></div></div><span class="badge" data-vi="Chưa thiết kế" data-en="Not designed yet" data-ja="未設計">Chưa thiết kế</span></div>
+      <div class="list-item idea" style="opacity:.7"><span class="idea-ico" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="clock"></i></span><div class="txt"><div class="t1"><span class="idea-n" style="color:var(--ink-3)">C11</span> <span data-vi="Briefing trước họp" data-en="Pre-meeting briefing" data-ja="会議前ブリーフィング">Briefing trước họp</span></div></div><span class="badge" data-vi="Chưa thiết kế" data-en="Not designed yet" data-ja="未設計">Chưa thiết kế</span></div>
+      <div class="list-item idea" style="opacity:.7"><span class="idea-ico" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="clock"></i></span><div class="txt"><div class="t1"><span class="idea-n" style="color:var(--ink-3)">C12</span> <span data-vi="Gửi tóm tắt cho người vắng" data-en="Send summary to absentees" data-ja="欠席者への要約送信">Gửi tóm tắt cho người vắng</span></div></div><span class="badge" data-vi="Chưa thiết kế" data-en="Not designed yet" data-ja="未設計">Chưa thiết kế</span></div>
+      <div class="list-item idea" style="opacity:.7"><span class="idea-ico" style="background:var(--surface-2);color:var(--ink-3)"><i data-icon="clock"></i></span><div class="txt"><div class="t1"><span class="idea-n" style="color:var(--ink-3)">C13</span> <span data-vi="Chiều ngược từ ghi chú" data-en="Jump back from note to calendar" data-ja="ノートからカレンダーへ戻る">Chiều ngược từ ghi chú</span></div></div><span class="badge" data-vi="Chưa thiết kế" data-en="Not designed yet" data-ja="未設計">Chưa thiết kế</span></div>
+    </div>
+  </div></div>
+</div></div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="_mn.js"></script>
+<script>
+/* màn hình tổng hợp: mọi hành vi qua data-go */
+</script>
+</body>
+</html>

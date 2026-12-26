@@ -10,17 +10,307 @@
     "canAdmin": ["owner", "admin"],
     "none": []
   },
+  "personalWorkspace": {
+    "$comment": "Phương án B (docs/SYNC-DESIGN.md §2.3): client tự tạo đúng MỘT không gian cá nhân có mã p_<uid> cùng thành viên owner trong một batch. Rules (firestore.rules) và app (firestore_remote_gateway.dart) cùng theo khối này; test Node (personal-workspace.test.mjs) kiểm Rules theo khối này. Không gian chia sẻ (R3) vẫn chỉ do Functions tạo.",
+    "idPrefix": "p_",
+    "workspaceFields": ["name", "ownerUid", "plan", "kind", "createdAt"],
+    "memberFields": ["role", "joinedAt"],
+    "plan": "free",
+    "kind": "personal",
+    "memberRole": "owner",
+    "nameMaxLength": 80,
+    "nameLengthUnit": "utf16"
+  },
+  "noteSync": {
+    "$comment": "Rules CAS cho ghi chú (SYNC-DESIGN §1.4, Q158): revision mới = revision cũ + lastBumps (1..maxBumps); opIds tối đa maxOpIds; updatedAt do máy chủ; updatedBy là chính người ghi. Bộ test Node (notes-cas.test.mjs) kiểm khớp Rules. Sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú theo docSync; mọi bộ sưu tập đồng bộ chỉ xóa cứng được tombstone nên ô delete của ma trận là none. Xóa cứng ghi chú CHỈ cho tài liệu đã purged (dọn tombstone, canEdit); ô notes.delete của ma trận là none vì ma trận kiểm trên tài liệu còn sống.",
+    "format": "blocksV1",
+    "maxBumps": 100,
+    "maxOpIds": 20,
+    "fields": ["title", "folderId", "blocks", "format", "revision", "lastBumps", "opIds", "updatedAt", "updatedBy", "createdAt", "purged", "trashedAt", "deletedBy", "tagIds", "colorIndex", "icon"],
+    "matrixBodies": {
+      "$comment": "Thân tài liệu hợp lệ cho ma trận vai trò × thao tác (notes không còn nhận {x:1}). \"$ts\" = serverTimestamp, \"$uid\" = uid người ghi.",
+      "seed": { "title": "Gốc", "folderId": "", "blocks": [], "format": "blocksV1", "revision": 3, "lastBumps": 1, "opIds": ["o1"], "updatedAt": "$ts", "updatedBy": "seed", "purged": false, "trashedAt": null },
+      "create": { "title": "Mới", "folderId": "", "blocks": [], "format": "blocksV1", "revision": 1, "lastBumps": 1, "opIds": ["o1"], "updatedAt": "$ts", "updatedBy": "$uid", "purged": false, "trashedAt": null },
+      "update": { "title": "Đổi", "revision": 4, "lastBumps": 1, "opIds": ["o1", "o2"], "updatedAt": "$ts", "updatedBy": "$uid" }
+    }
+  },
+  "docSync": {
+    "$comment": "Rules cho sự kiện, việc (CAS theo revision + lastBumps như ghi chú) và thẻ, mẫu, liên kết sự kiện–ghi chú (không revision, chỉ tem updatedAt/updatedBy). Xóa cứng chỉ cho tombstone. Bộ test Node (docs-rules.test.mjs) kiểm khớp Rules. \"$ts\" = serverTimestamp, \"$uid\" = uid người ghi.",
+    "fields": {
+      "events": [
+        "title",
+        "colorIndex",
+        "noteId",
+        "allDay",
+        "startDate",
+        "endDate",
+        "startUtc",
+        "endUtc",
+        "tz",
+        "rrule",
+        "exdates",
+        "location",
+        "attendees",
+        "reminders",
+        "revision",
+        "lastBumps",
+        "opIds",
+        "updatedAt",
+        "updatedBy",
+        "purged"
+      ],
+      "tasks": [
+        "title",
+        "done",
+        "dueDate",
+        "dueUtc",
+        "tz",
+        "assigneeId",
+        "noteId",
+        "blockId",
+        "remindMinutes",
+        "revision",
+        "lastBumps",
+        "opIds",
+        "updatedAt",
+        "updatedBy",
+        "purged"
+      ],
+      "tags": [
+        "name",
+        "colorIndex",
+        "mergedInto",
+        "updatedAt",
+        "updatedBy",
+        "purged"
+      ],
+      "templates": [
+        "name",
+        "description",
+        "icon",
+        "colorIndex",
+        "createdBy",
+        "blocks",
+        "index",
+        "updatedAt",
+        "updatedBy",
+        "purged"
+      ],
+      "eventNotes": [
+        "eventId",
+        "occurrenceUtc",
+        "noteId",
+        "updatedAt",
+        "updatedBy",
+        "purged"
+      ]
+    },
+    "matrixBodies": {
+      "events": {
+        "seed": {
+          "title": "Gốc",
+          "colorIndex": 0,
+          "noteId": "",
+          "allDay": false,
+          "exdates": [],
+          "attendees": [],
+          "reminders": [],
+          "revision": 3,
+          "lastBumps": 1,
+          "opIds": [
+            "o1"
+          ],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "create": {
+          "title": "Mới",
+          "colorIndex": 0,
+          "noteId": "",
+          "allDay": false,
+          "exdates": [],
+          "attendees": [],
+          "reminders": [],
+          "revision": 1,
+          "lastBumps": 1,
+          "opIds": [
+            "o1"
+          ],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "update": {
+          "title": "Đổi",
+          "revision": 4,
+          "lastBumps": 1,
+          "opIds": [
+            "o1",
+            "o2"
+          ],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid"
+        }
+      },
+      "tasks": {
+        "seed": {
+          "title": "Gốc",
+          "done": false,
+          "revision": 3,
+          "lastBumps": 1,
+          "opIds": [
+            "o1"
+          ],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "create": {
+          "title": "Mới",
+          "done": false,
+          "revision": 1,
+          "lastBumps": 1,
+          "opIds": [
+            "o1"
+          ],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "update": {
+          "title": "Đổi",
+          "revision": 4,
+          "lastBumps": 1,
+          "opIds": [
+            "o1",
+            "o2"
+          ],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid"
+        }
+      },
+      "tags": {
+        "seed": {
+          "name": "gốc",
+          "colorIndex": 0,
+          "updatedAt": "$ts",
+          "updatedBy": "seed",
+          "purged": false
+        },
+        "create": {
+          "name": "mới",
+          "colorIndex": 1,
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "update": {
+          "name": "đổi",
+          "updatedAt": "$ts",
+          "updatedBy": "$uid"
+        }
+      },
+      "templates": {
+        "seed": {
+          "name": "Gốc",
+          "description": "",
+          "icon": "doc",
+          "colorIndex": 0,
+          "createdBy": "seed",
+          "blocks": [],
+          "updatedAt": "$ts",
+          "updatedBy": "seed",
+          "purged": false
+        },
+        "create": {
+          "name": "Mới",
+          "description": "",
+          "icon": "doc",
+          "colorIndex": 0,
+          "createdBy": "x",
+          "blocks": [],
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "update": {
+          "name": "Đổi",
+          "updatedAt": "$ts",
+          "updatedBy": "$uid"
+        }
+      },
+      "eventNotes": {
+        "seed": {
+          "eventId": "e1",
+          "occurrenceUtc": null,
+          "noteId": "n1",
+          "updatedAt": "$ts",
+          "updatedBy": "seed",
+          "purged": false
+        },
+        "create": {
+          "eventId": "e1",
+          "occurrenceUtc": null,
+          "noteId": "n2",
+          "updatedAt": "$ts",
+          "updatedBy": "$uid",
+          "purged": false
+        },
+        "update": {
+          "noteId": "n3",
+          "updatedAt": "$ts",
+          "updatedBy": "$uid"
+        }
+      }
+    }
+  },
+  "accountDelete": {
+    "$comment": "Q163 (docs/SYNC-DESIGN.md §5, hàng Xóa tài khoản; Spark nên không có Functions): xóa ở máy khách theo thứ tự cờ → dữ liệu theo lô → đánh dấu đã dọn → thành viên → không gian → hồ sơ → tài khoản đăng nhập. Rules chỉ cho xóa p_<uid> của chính mình khi users/<uid>.flagField đã đặt. Rules (firestore.rules), app (account_deletion.dart) và test Node (account-delete.test.mjs) cùng đọc khối này.",
+    "flagField": "deletionRequestedAt",
+    "dataClearedField": "deletionDataClearedAt",
+    "collections": ["notes", "events", "tasks", "tags", "templates", "eventNotes", "folders"],
+    "batchSize": 500
+  },
+  "noteChildren": {
+    "$comment": "Q201 (docs/R4-DESIGN.md mục 5): bình luận và phiên bản dưới ghi chú. Rules và app cùng theo; test Node comments-rules.test.mjs kiểm. matrixBodies: thân hợp lệ cho ma trận vai (cập nhật bình luận = đánh dấu đã xử lý trên bình luận gốc, việc mọi người được bình luận đều làm được; cập nhật phiên bản = đặt tên).",
+    "commentBodyMaxUtf16": 4000,
+    "quoteMaxUtf16": 200,
+    "idMax": 128,
+    "versionNameMax": 40,
+    "snapshotKinds": ["auto", "named"],
+    "fields": {
+      "comments": ["threadId", "blockId", "quote", "by", "body", "at", "editedAt", "deleted", "resolvedBy", "resolvedAt"],
+      "snapshots": ["blocks", "title", "by", "at", "name", "kind"]
+    },
+    "matrixBodies": {
+      "comments": {
+        "seed": { "threadId": "d1", "blockId": "b1", "quote": "Gốc", "by": "seed", "body": "Xin chào", "at": "$ts" },
+        "create": { "threadId": "moi", "blockId": "b1", "quote": "Gốc", "by": "$uid", "body": "Mới", "at": "$ts" },
+        "update": { "resolvedBy": "$uid", "resolvedAt": "$ts" }
+      },
+      "snapshots": {
+        "seed": { "blocks": [], "title": "Gốc", "by": "seed", "at": "$ts", "kind": "auto" },
+        "create": { "blocks": [], "title": "Mới", "by": "$uid", "at": "$ts", "kind": "auto" },
+        "update": { "name": "Bản đã duyệt" }
+      }
+    }
+  },
   "collections": {
     "workspace": { "path": "workspaces/{w}", "get": "member", "create": "none", "update": "none", "delete": "none" },
     "members": { "path": "workspaces/{w}/members/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
-    "invites": { "path": "workspaces/{w}/invites/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" },
+    "invites": { "path": "workspaces/{w}/invites/{id}", "get": "canAdmin", "list": "canAdmin", "create": "none", "update": "none", "delete": "none" },
+    "audit": { "path": "workspaces/{w}/audit/{id}", "get": "canAdmin", "list": "canAdmin", "create": "none", "update": "none", "delete": "none" },
     "folders": { "path": "workspaces/{w}/folders/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
-    "notes": { "path": "workspaces/{w}/notes/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
-    "events": { "path": "workspaces/{w}/events/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
-    "tasks": { "path": "workspaces/{w}/tasks/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "canEdit" },
+    "notes": { "path": "workspaces/{w}/notes/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
+    "events": { "path": "workspaces/{w}/events/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
+    "tasks": { "path": "workspaces/{w}/tasks/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
+    "tags": { "path": "workspaces/{w}/tags/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
+    "templates": { "path": "workspaces/{w}/templates/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
+    "eventNotes": { "path": "workspaces/{w}/eventNotes/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
     "comments": { "path": "workspaces/{w}/notes/n1/comments/{id}", "get": "member", "list": "member", "create": "canComment", "update": "canComment", "delete": "none" },
     "updates": { "path": "workspaces/{w}/notes/n1/updates/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "none", "delete": "none" },
-    "snapshots": { "path": "workspaces/{w}/notes/n1/snapshots/{id}", "get": "member", "list": "member", "create": "none", "update": "none", "delete": "none" },
+    "snapshots": { "path": "workspaces/{w}/notes/n1/snapshots/{id}", "get": "member", "list": "member", "create": "canEdit", "update": "canEdit", "delete": "none" },
     "publicLinks": { "path": "publicLinks/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" },
     "unknownCollection": { "path": "workspaces/{w}/secrets/{id}", "get": "none", "list": "none", "create": "none", "update": "none", "delete": "none" }
   }
