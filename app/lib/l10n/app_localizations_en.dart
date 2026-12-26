@@ -3466,6 +3466,30 @@ class AppLocalizationsEn extends AppLocalizations {
       'Used when you quickly create an event without choosing an end time.';
 
   @override
+  String get settingsCalWork => 'Working hours';
+
+  @override
+  String get settingsCalWorkHint => 'Day and week views shade these hours.';
+
+  @override
+  String get settingsCalWorkFrom => 'From';
+
+  @override
+  String get settingsCalWorkTo => 'To';
+
+  @override
+  String get settingsCalWorkStartEarlier => 'Start 30 minutes earlier';
+
+  @override
+  String get settingsCalWorkStartLater => 'Start 30 minutes later';
+
+  @override
+  String get settingsCalWorkEndEarlier => 'End 30 minutes earlier';
+
+  @override
+  String get settingsCalWorkEndLater => 'End 30 minutes later';
+
+  @override
   String get settingsCalDisplay => 'Display';
 
   @override

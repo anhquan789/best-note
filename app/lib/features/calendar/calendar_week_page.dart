@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/state/now.dart';
+import '../../core/state/prefs.dart' show workingHoursProvider;
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/widgets/app_icon.dart';
@@ -195,6 +196,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                           _scrolled = false;
                         }),
                         child: HourGrid(
+                        workingHours: ref.watch(workingHoursProvider),
                         onTapEvent: (e) => context.push(eventPathOf(e)),
                         onCreateRange: canEdit
                             ? (d, s, e) {

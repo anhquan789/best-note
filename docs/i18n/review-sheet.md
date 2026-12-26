@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3737 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3339; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3347; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -420,7 +420,7 @@ Tổng: 3737 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3339)
+## Còn lại (3347)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1344,6 +1344,14 @@ Tổng: 3737 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `settingsCalNewEvents` | settings | (nhóm: settings) | Sự kiện mới | New events | 新しい予定 |  |  |
 | `settingsCalDuration` | settings | (nhóm: settings) | Thời lượng mặc định | Default duration | 既定の長さ |  |  |
 | `settingsCalDurationHint` | settings | (nhóm: settings) | Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc. | Used when you quickly create an event without choosing an end time. | 終了時刻を選ばずに予定をすばやく作成するときに使われます。 |  |  |
+| `settingsCalWork` | settings | (nhóm: settings) | Giờ làm việc | Working hours | 勤務時間 |  |  |
+| `settingsCalWorkHint` | settings | (nhóm: settings) | Lịch Ngày và Tuần tô nền khung giờ này. | Day and week views shade these hours. | 日表示と週表示でこの時間帯に色を付けます。 |  |  |
+| `settingsCalWorkFrom` | settings | (nhóm: settings) | Từ | From | 開始 |  |  |
+| `settingsCalWorkTo` | settings | (nhóm: settings) | Đến | To | 終了 |  |  |
+| `settingsCalWorkStartEarlier` | settings | (nhóm: settings) | Bắt đầu sớm hơn 30 phút | Start 30 minutes earlier | 開始を30分早める |  |  |
+| `settingsCalWorkStartLater` | settings | (nhóm: settings) | Bắt đầu muộn hơn 30 phút | Start 30 minutes later | 開始を30分遅らせる |  |  |
+| `settingsCalWorkEndEarlier` | settings | (nhóm: settings) | Kết thúc sớm hơn 30 phút | End 30 minutes earlier | 終了を30分早める |  |  |
+| `settingsCalWorkEndLater` | settings | (nhóm: settings) | Kết thúc muộn hơn 30 phút | End 30 minutes later | 終了を30分遅らせる |  |  |
 | `settingsCalDisplay` | settings | (nhóm: settings) | Hiển thị | Display | 表示 |  |  |
 | `settingsCalWeekNum` | settings | (nhóm: settings) | Hiện số tuần | Show week numbers | 週番号を表示 |  |  |
 | `settingsCalWeekNumHint` | settings | (nhóm: settings) | Thêm cột số tuần (theo ISO) bên trái lịch tháng. | Adds an ISO week-number column to the left of the month calendar. | 月カレンダーの左にISO週番号の列を追加します。 |  |  |

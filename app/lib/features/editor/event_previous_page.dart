@@ -164,7 +164,7 @@ class _Tab extends StatelessWidget {
           constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
           alignment: Alignment.center,
           decoration: BoxDecoration(color: on ? t.surface2 : t.bg, borderRadius: BorderRadius.circular(AppTokens.rPill), border: Border.all(color: on ? t.accent : t.line, width: on ? AppTokens.strokeStrong : AppTokens.stroke)),
-          child: Text(label, style: ts(on ? t.accent : t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+          child: Text(label, style: ts(on ? t.warn : t.ink2, AppTokens.tSm, w: FontWeight.w700)),
         ),
       ),
     );

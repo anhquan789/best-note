@@ -137,7 +137,7 @@ class _DiffLine extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (diff.spans.isEmpty) Text(context.edVer.emptyBlock, style: base.copyWith(color: t.ink3)) else _Spans(spans: diff.spans, base: base),
-          if (tags.isNotEmpty) Text(tags.join(' · '), style: ts(t.accent, AppTokens.tXs, w: FontWeight.w700)),
+          if (tags.isNotEmpty) Text(tags.join(' · '), style: ts(t.warn, AppTokens.tXs, w: FontWeight.w700)),
         ]),
       ),
     );

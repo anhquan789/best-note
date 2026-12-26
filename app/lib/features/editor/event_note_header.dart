@@ -52,7 +52,7 @@ class EventNoteHeader extends ConsumerWidget {
           Row(children: [
             AppIcon.sm('calendar', color: t.accent),
             const SizedBox(width: AppTokens.s2),
-            Flexible(child: Text(context.edEvn.badge, style: ts(t.accent, AppTokens.tSm, w: FontWeight.w700))),
+            Flexible(child: Text(context.edEvn.badge, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w700))),
           ]),
           const SizedBox(height: AppTokens.s2),
           Semantics(header: true, child: Text(e.title, key: const Key('event-note-title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700, h: 1.25))),
