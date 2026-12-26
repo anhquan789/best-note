@@ -2143,7 +2143,7 @@ Tổng: 3750 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3
 | `foldersEmptyTextSolo` | folders | (nhóm: folders) | Gom ghi chú theo chủ đề hoặc khách hàng để dễ tìm. | Group notes by topic or client so they are easy to find. | トピックや顧客ごとにノートをまとめると、見つけやすくなります。 |  |  |
 | `foldersCreateFirst` | folders | (nhóm: folders) | Tạo thư mục đầu tiên | Create your first folder | 最初のフォルダを作成 |  |  |
 | `foldersEmptyViewOnly` | folders | (nhóm: folders) | Bạn chỉ có quyền xem nên chưa thể tạo thư mục. | You can only view, so you can't create folders yet. | 閲覧のみの権限のため、まだフォルダを作成できません。 |  |  |
-| `foldersReorderHint` | folders | (nhóm: folders) | Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại. | Open ⋮ and choose “Move up” or “Move down” to reorder. | ⋮を開き、「上へ移動」または「下へ移動」を選んで並べ替えます。 |  |  |
+| `foldersReorderHint` | folders | (nhóm: folders) | Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại. | Press and drag the handle at the end of a row to reorder. | 行末のハンドルを押したままドラッグして並べ替えます。 |  |  |
 | `foldersPermNote` | folders | (nhóm: folders) | Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian. | One folder level. Folders have no permissions of their own: access follows your role in the workspace. | フォルダは1階層です。フォルダ独自の権限はなく、ワークスペースでのあなたのロールに従います。 |  |  |
 | `foldersBack` | folders | (nhóm: folders) | Quay lại | Back | 戻る |  |  |
 | `foldersTitle` | folders | (nhóm: folders) | Thư mục | Folders | フォルダ |  |  |

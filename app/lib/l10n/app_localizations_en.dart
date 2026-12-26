@@ -6479,7 +6479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foldersReorderHint =>
-      'Open ⋮ and choose “Move up” or “Move down” to reorder.';
+      'Press and drag the handle at the end of a row to reorder.';
 
   @override
   String get foldersPermNote =>

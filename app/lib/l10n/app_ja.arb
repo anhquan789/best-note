@@ -1920,7 +1920,7 @@
   "foldersEmptyTextSolo": "トピックや顧客ごとにノートをまとめると、見つけやすくなります。",
   "foldersCreateFirst": "最初のフォルダを作成",
   "foldersEmptyViewOnly": "閲覧のみの権限のため、まだフォルダを作成できません。",
-  "foldersReorderHint": "⋮を開き、「上へ移動」または「下へ移動」を選んで並べ替えます。",
+  "foldersReorderHint": "行末のハンドルを押したままドラッグして並べ替えます。",
   "foldersPermNote": "フォルダは1階層です。フォルダ独自の権限はなく、ワークスペースでのあなたのロールに従います。",
   "foldersBack": "戻る",
   "foldersTitle": "フォルダ",
