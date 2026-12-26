@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:best_note/core/utils/note_table.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
+import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/sync/note_merge.dart';
@@ -44,6 +45,14 @@ void main() {
     for (final bad in ['{', '"chữ"', '{"a":1}', '', 'null']) {
       expect(tableCellsFromJson(bad), [['']], reason: bad);
     }
+  });
+
+  test('kho báo dữ liệu không hợp lệ kèm đường dẫn để ghi log', () async {
+    await expectLater(
+      store.commit([DocWrite.set('workspaces/w/notes/x', {'x': [[1]]})]),
+      throwsA(isA<DocInvalid>().having((e) => e.detail, 'detail', 'workspaces/w/notes/x').having((e) => '$e', 'chữ', 'DocInvalid workspaces/w/notes/x')),
+    );
+    expect('${const DocInvalid()}', startsWith('DocInvalid'));
   });
 
   test('dữ liệu máy chủ không nhận (invalid-argument) thì vào mục bị từ chối, không thử lại mãi', () async {
