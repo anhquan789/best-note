@@ -84,7 +84,7 @@ void main() {
     await settle(tester, 2);
     await tester.tap(find.text(l.wsfCreateTitle).last);
     await settle(tester, 10);
-    await tester.tap(find.text('Để sau, vào ghi chú'));
+    await tester.tap(find.text('Mở ghi chú'));
     await settle(tester, 8);
     expect(loc(c), '/notes');
 
