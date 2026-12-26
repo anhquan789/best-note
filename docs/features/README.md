@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 260 thư mục chức năng.
+Tổng: 261 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -93,6 +93,7 @@ Tổng: 260 thư mục chức năng.
 | [haptics-setting-effect](haptics-setting-effect/README.md) | Rung và âm thanh thao tác theo đúng cài đặt (Q257) |  |  |
 | [help-faq](help-faq/README.md) | Trợ giúp (câu hỏi thường gặp) |  |  |
 | [hide-unavailable-entries](hide-unavailable-entries/README.md) | Q262: ẩn lối vào dẫn tới "chưa khả dụng ở bản này" |  |  |
+| [high-contrast](high-contrast/README.md) | Q272: tăng độ tương phản |  |  |
 | [i18n-calendar](i18n-calendar/README.md) | Đa ngôn ngữ cho nhóm Lịch (Q48, phần 2/2) |  |  |
 | [i18n-data-layer-1](i18n-data-layer-1/README.md) | Q61 lát 1: nhật ký cài đặt theo ngôn ngữ (chữ ở tầng `data/`) |  |  |
 | [i18n-data-layer-2](i18n-data-layer-2/README.md) | Q61 lát 2: mẫu ghi chú có sẵn theo ngôn ngữ |  |  |
