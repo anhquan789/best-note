@@ -106,11 +106,12 @@ class RejectedResolver {
       final old = await db.notes.byId(op.entityId);
       final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
       await db.outbox.removeForEntity('note', op.entityId);
-      await db.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
+      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '', tagIds: old?.tagIds ?? const []);
+      await db.notes.insert(record);
       // Chuyển đính kèm TRƯỚC khi gỡ ghi chú cũ: khóa ngoài xóa theo sẽ cuốn mất hàng đính kèm.
       await _moveAttachments(op.entityId, fresh.id);
       await db.notes.purge(op.entityId);
-      await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
+      await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: noteCreatePayload(record), baseRevision: 0);
       return fresh.id;
     });
   }
@@ -137,9 +138,10 @@ class RejectedResolver {
     final old = await db.notes.byId(op.entityId);
     final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
     await home.transaction(() async {
-      await home.notes.insert(NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0));
+      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '');
+      await home.notes.insert(record);
       await home.attachments.moveToNote(op.entityId, fresh.id);
-      await homeRecorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: documentPayload(fresh), baseRevision: 0);
+      await homeRecorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: noteCreatePayload(record), baseRevision: 0);
     });
     await db.transaction(() async {
       await db.outbox.removeForEntity('note', op.entityId);
