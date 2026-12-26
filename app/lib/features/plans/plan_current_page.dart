@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/connectivity_banner.dart';
 import '../../core/widgets/state_block.dart';
@@ -34,25 +33,6 @@ class PlanCurrentPage extends ConsumerWidget {
     final offline = ref.watch(offlineProvider);
     final plan = ref.watch(planProvider);
     final snap = plan.asData?.value;
-
-    Widget row(String id, String icon, String title, {VoidCallback? onTap}) => Semantics(
-          button: true,
-          label: title,
-          excludeSemantics: true,
-          child: GestureDetector(
-            key: Key(id),
-            behavior: HitTestBehavior.opaque,
-            onTap: onTap ?? () => _toast(context, context.l10n.planSoon),
-            child: Container(
-              constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
-              margin: const EdgeInsets.only(bottom: AppTokens.s2),
-              alignment: Alignment.centerLeft,
-              padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-              decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line)),
-              child: Row(children: [AppIcon(icon, color: t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600))), AppIcon.sm('chevron_r', color: t.ink3)]),
-            ),
-          ),
-        );
 
     final List<Widget> body;
     if (plan.isLoading && snap == null) {
@@ -120,8 +100,6 @@ class PlanCurrentPage extends ConsumerWidget {
         if (showUsage && !canManagePlan(role)) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: Key('plan-owner-only'), icon: 'info', text: context.l10n.planOwnerOnly)),
         if (canManagePlan(role) && snap.plan == PlanId.free)
           Padding(padding: const EdgeInsets.only(bottom: AppTokens.s2), child: KeyedSubtree(key: const Key('plan-upgrade'), child: PillButton(label: context.l10n.planUpgrade, leading: 'star', onTap: () => context.push('/settings/plan/upgrade')))),
-        if (canManagePlan(role)) row('plan-manage', 'settings', context.l10n.planManage),
-        row('plan-restore', 'refresh', context.l10n.planRestore),
       ];
     }
     return Scaffold(backgroundColor: t.bg, body: SubpageScaffold(title: context.l10n.planCurrentTitle, backLabel: context.l10n.planBack, children: body));

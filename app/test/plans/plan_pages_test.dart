@@ -114,10 +114,10 @@ void main() {
       expect(find.textContaining('Dữ liệu vẫn nguyên'), findsOneWidget);
       expect(find.descendant(of: find.byKey(const Key('meter-members')), matching: find.text('Đã đạt giới hạn — chặn thêm mới')), findsOneWidget);
     });
-    testWidgets('Chủ sở hữu thấy nút Nâng cấp dẫn tới so sánh gói; Quản lý và Khôi phục báo sẽ có ở bước sau', (tester) async {
+    testWidgets('Chủ sở hữu thấy nút Nâng cấp dẫn tới so sánh gói; Quản lý và Khôi phục chưa có màn nên ẩn', (tester) async {
       await pump(tester, const PlanCurrentPage());
-      await tapKey(tester, 'plan-manage');
-      expect(find.text('Màn này sẽ có ở bước sau'), findsOneWidget);
+      expect(find.byKey(const Key('plan-manage')), findsNothing);
+      expect(find.byKey(const Key('plan-restore')), findsNothing);
       await tapKey(tester, 'plan-upgrade');
       expect(find.text('PLAN-UPGRADE'), findsOneWidget);
     });

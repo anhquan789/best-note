@@ -139,6 +139,5 @@ void main() {
       expect(find.descendant(of: k(key), matching: find.byType(Opacity)), findsNothing, reason: key);
     }
     await tapRow(tester, 'row-export');
-    expect(find.text(vi.wsAdminSoon), findsNothing);
   });
 }

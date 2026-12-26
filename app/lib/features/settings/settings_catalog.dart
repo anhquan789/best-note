@@ -1,7 +1,7 @@
 import '../../core/models/workspace_role.dart';
 
 /// Danh mục cài đặt của SCR-SET-HOME (nguồn: prototype 09-settings-plans/set-home, 9 nhóm chính thức; nhóm "Thêm — sau 1.0" chưa đưa vào).
-/// `route` rỗng nghĩa là màn đó chưa làm: chạm sẽ báo "sẽ có ở bước sau".  Tiêu đề và mô tả nằm trong ARB (`SettingsL10n`).
+/// Mục nào trong danh mục cũng phải có `route` (test `no_soon_test` kiểm); màn chưa làm thì không đưa vào danh mục. Tiêu đề và mô tả nằm trong ARB (`SettingsL10n`).
 class SettingsItem {
   const SettingsItem({this.hasDesc = false, required this.id, required this.icon, this.keywords = '', this.route = '', this.minRole, this.maxRole, this.onlyOwner = false, this.danger = false, this.needsAuth = false});
   final String id, icon, keywords, route;
@@ -46,8 +46,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(hasDesc: true, id: 'security', icon: 'shield', keywords: 'bao mat security khoa ung dung dang nhap may moi mat khau xac minh', route: '/settings/security'),
   ]),
   SettingsGroup(id: 'ws', icon: 'users', colorIndex: 4, needsAuth: true, items: [
-    SettingsItem(hasDesc: true, id: 'ws-settings', icon: 'settings', keywords: 'khong gian workspace cai dat ten mau', route: '/settings/workspace', minRole: WorkspaceRole.admin),
-    SettingsItem(hasDesc: true, id: 'ws-admin', icon: 'shield', keywords: 'quan tri khong gian admin vai tro lien ket cong khai thung rac', minRole: WorkspaceRole.admin),
+    SettingsItem(hasDesc: true, id: 'ws-settings', icon: 'settings', keywords: 'quan tri khong gian workspace cai dat ten mau admin', route: '/settings/workspace', minRole: WorkspaceRole.admin),
     SettingsItem(id: 'members', icon: 'users', keywords: 'thanh vien member moi invite vai tro role', route: '/settings/members'),
     SettingsItem(hasDesc: true, id: 'export', icon: 'download', keywords: 'xuat du lieu export backup tai ve download zip', route: '/settings/export', onlyOwner: true),
     SettingsItem(id: 'ws-leave', icon: 'logout', keywords: 'roi khong gian leave workspace', route: '/settings/workspace/leave', maxRole: WorkspaceRole.admin, danger: true),

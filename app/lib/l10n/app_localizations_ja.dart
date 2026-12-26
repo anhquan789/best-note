@@ -140,10 +140,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get languagePreviewKept => 'あなたが書いた内容はそのままで、翻訳されません';
 
   @override
-  String get languageScope =>
-      '「アプリについて」「ヘルプ」「言語」とカレンダーにすぐ反映されます。他の画面は順次翻訳されます。';
-
-  @override
   String languageFormatLine(String date, String number) {
     return '日付：$date · 数値：$number';
   }
@@ -717,9 +713,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notesSwitchWorkspace => 'ワークスペースを切り替え';
 
   @override
-  String get notesSwitchSoon => 'ワークスペースの切り替えは後のステップで追加されます';
-
-  @override
   String get newNoteSaveIn => '保存先';
 
   @override
@@ -838,9 +831,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notesMenuMembers => 'メンバー';
-
-  @override
-  String get notesSoon => 'この画面は後のステップで追加されます';
 
   @override
   String get notesOffline => 'オフライン';
@@ -2270,9 +2260,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get planBack => '戻る';
 
   @override
-  String get planSoon => 'この画面は次のステップで追加されます';
-
-  @override
   String get planFree => '無料';
 
   @override
@@ -2306,12 +2293,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get planUpgrade => 'アップグレード';
-
-  @override
-  String get planManage => 'サブスクリプションを管理';
-
-  @override
-  String get planRestore => '購入を復元';
 
   @override
   String get planErrorTitle => 'プラン情報を読み込めませんでした';
@@ -2583,9 +2564,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareSend => '送信…';
-
-  @override
-  String get shareSoon => 'OSの共有シートは次のステップで追加されます';
 
   @override
   String get shareNoLinkYet => 'リンクはまだありません — 作成にはネットワーク接続が必要です';
@@ -2996,9 +2974,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsDeleteAccount => 'アカウントを削除';
-
-  @override
-  String get settingsSoon => 'この画面は次のステップで追加されます';
 
   @override
   String get settingsNoResultTitle => '一致する設定がありません';
@@ -3945,12 +3920,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCatItemWsSettingsDesc => '名前、色、オーナー権限の移譲';
-
-  @override
-  String get settingsCatItemWsAdminTitle => 'ワークスペースの管理';
-
-  @override
-  String get settingsCatItemWsAdminDesc => '既定のロール、公開リンク、ゴミ箱';
 
   @override
   String get settingsCatItemMembersTitle => 'メンバー';
@@ -5187,9 +5156,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsAdminBack => '戻る';
-
-  @override
-  String get wsAdminSoon => 'この画面は次のステップで追加されます';
 
   @override
   String get wsAdminNeedNet => 'この操作にはネットワーク接続が必要です';

@@ -43,17 +43,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     super.dispose();
   }
 
-  void _toast(String m) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m)));
-
-  void _go(SettingsItem it) {
-    if (it.route.isNotEmpty) {
-      context.push(it.route);
-    } else {
-      _toast(context.l10n.settingsSoon);
-    }
-  }
+  void _go(SettingsItem it) => context.push(it.route);
 
   String? _value(SettingsItem it) {
     switch (it.id) {
@@ -172,7 +162,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                       text: context.l10n.settingsNoResultText,
                       actions: [
                         PillButton(label: context.l10n.settingsClearSearch, kind: BtnKind.tonal, expand: false, onTap: _search.clear),
-                        PillButton(label: context.l10n.settingsOpenHelp, kind: BtnKind.text, expand: false, onTap: () => _toast(context.l10n.settingsSoon)),
+                        PillButton(label: context.l10n.settingsOpenHelp, kind: BtnKind.text, expand: false, onTap: () => context.push('/settings/help')),
                       ],
                     )
                   else
