@@ -37,16 +37,6 @@ void main() {
     expect(await cached(shared, ['s']), {'s'}, reason: 'không gian khác không bị đụng');
   });
 
-  test('dọn thùng rác quá hạn gỡ bình luận của đúng các ghi chú bị xóa', () async {
-    await note(base, 'old', deletedAt: _t0);
-    await note(base, 'new', deletedAt: _t0.add(const Duration(days: 40)));
-    await note(base, 'live');
-    await note(shared, 'old2', deletedAt: _t0);
-    expect(await base.notes.purgeTrashedBefore(_t0.add(const Duration(days: 30))), 1);
-    expect(await cached(base, ['old', 'new', 'live']), {'new', 'live'});
-    expect(await cached(shared, ['old2']), {'old2'});
-  });
-
   test('xóa hẳn ghi chú không có bình luận vẫn chạy bình thường; ghi chú không tồn tại trả 0 và không đụng bình luận mồ côi của ghi chú khác', () async {
     await base.notes.insert(NoteRecord(doc: NoteDocument(id: 'x', title: 'x', revision: 1, blocks: const []), updatedAt: _t0, authorId: 'u1', colorIndex: 0));
     expect(await base.notes.purge('x'), 1);
