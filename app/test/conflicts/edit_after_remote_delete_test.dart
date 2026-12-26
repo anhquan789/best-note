@@ -20,6 +20,7 @@ import 'package:best_note/features/folders/folders_page.dart';
 import 'package:best_note/features/notes/templates_page.dart';
 import 'package:best_note/features/tags/tags_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -109,6 +110,24 @@ void main() {
     final made = events.singleWhere((e) => e.title == 'Tên tôi vừa gõ');
     expect(made.id, isNot(old.id));
     expect(made.startUtc, old.startUtc);
+    await close(tester);
+  });
+
+  testWidgets('sự kiện: tạo lại cũng kiểm tên như Lưu', (tester) async {
+    final repo = FakeCalendarRepository();
+    final data = await wait(tester, repo.load(_now));
+    final old = data.events.firstWhere((e) => !e.isRecurring && !e.allDay);
+    final c = await boot(tester, CalendarEventEditPage(eventId: old.id), [calendarRepositoryProvider.overrideWithValue(repo)]);
+    await remoteDelete(tester, c, () => repo.deleteEvent(old.id, revision: old.revision));
+    await tester.tap(find.text(l.calSaveEvent));
+    await settle(tester);
+    final before = (await wait(tester, repo.load(_now))).events.length;
+    await tester.enterText(find.byType(TextField).first, '  ');
+    await tester.tap(find.byKey(const Key('event-recreate')));
+    await settle(tester);
+    expect((await wait(tester, repo.load(_now))).events.length, before);
+    expect(find.text(l.errMsg(validateEventTitle('')!)), findsOneWidget, reason: 'báo ngay dưới ô tên');
+    expect(find.text(l.errEventNotFoundDeleted), findsOneWidget, reason: 'vẫn biết vì sao có nút tạo lại');
     await close(tester);
   });
 
