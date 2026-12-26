@@ -6,10 +6,8 @@ import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/fake/fake_members_repository.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/data/fake/fake_trash_repository.dart';
-import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/members_providers.dart';
-import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:best_note/features/auth/login_page.dart';
 import 'package:best_note/features/calendar/calendar_day_page.dart';
@@ -48,13 +46,17 @@ Future<List<String>> _userTexts() async {
   final events = (await FakeCalendarRepository().load(_now)).events;
   final trash = await FakeTrashRepository(FakeTrashScenario.normal, () => _now).load();
   final members = await FakeMembersRepository().load();
+  final invites = await FakeMembersRepository().loadPending();
   return [
     'Studio Hoa Mai',
     for (final n in notes) ...[n.title, n.preview, n.by.name],
     for (final e in events) e.title,
     for (final t in trash) t.title,
     for (final m in members) ...[m.name, m.email ?? ''],
-  ].where((t) => t.length >= 6).toList();
+    for (final i in invites) i.email,
+    // Thư mục và khối "việc" trong ghi chú mẫu.
+    'Ý tưởng sản phẩm', 'Họp hằng tuần', 'Việc cần làm',
+  ].where((t) => t.length >= 4).toList();
 }
 
 void main() {
