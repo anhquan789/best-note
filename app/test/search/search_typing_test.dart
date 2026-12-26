@@ -1,5 +1,4 @@
 import 'package:best_note/core/theme/app_theme.dart';
-import 'package:best_note/core/utils/text_fold.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
