@@ -3827,6 +3827,7 @@
   "findReplaceOne": "Replace",
   "findReplaceAll": "Replace all",
   "findReplaced": "Replaced {n}",
+  "findReplaceMarksHint": "Replace matches accents exactly.",
   "findReplaceFailed": "Couldn't replace. Reopen the note and try again.",
   "trashDeletedAt": "Deleted · {when}"
 }

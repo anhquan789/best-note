@@ -6248,6 +6248,7 @@
       }
     }
   },
+  "findReplaceMarksHint": "Khi thay thế, chữ phải khớp đúng dấu.",
   "findReplaceFailed": "Chưa thay được. Mở lại ghi chú rồi thử lại.",
   "trashDeletedAt": "Đã xóa · {when}",
   "@trashDeletedAt": {

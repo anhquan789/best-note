@@ -169,6 +169,7 @@ void main() {
     expect(find.text('Hoàn tác'), findsWidgets);
     nav.pop();
     await _settle(tester);
+    await _settle(tester);
     expect(find.text('Hoàn tác'), findsNothing);
     await _close(tester);
   });

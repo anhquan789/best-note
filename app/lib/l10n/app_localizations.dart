@@ -22424,6 +22424,12 @@ abstract class AppLocalizations {
   /// **'Đã thay {n} chỗ'**
   String findReplaced(int n);
 
+  /// No description provided for @findReplaceMarksHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi thay thế, chữ phải khớp đúng dấu.'**
+  String get findReplaceMarksHint;
+
   /// No description provided for @findReplaceFailed.
   ///
   /// In vi, this message translates to:

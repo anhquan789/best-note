@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,15 +39,30 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
   var _index = 0;
   final _replacement = TextEditingController();
   var _replacing = false, _busy = false;
+  ScaffoldMessengerState? _undoAt; // nơi đang hiện nút Hoàn tác; null khi không hiện
+  Object? _undoShown;
 
   @override
   void dispose() {
     _query.dispose();
     _replacement.dispose();
+    // Rời màn thì cất nút Hoàn tác: người dùng có thể đã sửa tiếp ở màn soạn, trả lại khối cũ sẽ đè lên.
+    final at = _undoAt;
+    if (at != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (at.mounted) at.hideCurrentSnackBar();
+      });
+    }
     super.dispose();
   }
 
-  List<FindMatch> _matches(NoteDocument doc) => findInNote([for (final b in doc.blocks) FindBlock(b.id, b.text)], _query.text, matchCase: _matchCase);
+  /// Đang mở Thay thế thì phải khớp đúng dấu ("ban" không được đổi luôn "bạn") và không giới hạn số chỗ, để chỗ tô sáng đúng bằng chỗ sẽ thay.
+  List<FindMatch> _matches(NoteDocument doc) {
+    final blocks = [for (final b in doc.blocks) FindBlock(b.id, b.text)];
+    return _replacing
+        ? findInNote(blocks, _query.text, matchCase: _matchCase, keepMarks: true, limit: blocks.fold(1, (n, b) => n + b.text.length))
+        : findInNote(blocks, _query.text, matchCase: _matchCase);
+  }
 
   void _jump(List<FindMatch> matches) {
     if (matches.isEmpty) return;
@@ -105,14 +122,18 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     });
     if (done == null || done.$1.isEmpty || !mounted) return;
     final (before, count) = done;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
+    final messenger = ScaffoldMessenger.of(context)..removeCurrentSnackBar();
+    _undoAt = messenger;
+    final bar = messenger.showSnackBar(SnackBar(
         content: Text(context.l10n.findReplaced(count)),
         action: SnackBarAction(label: context.l10n.trashUndo, onPressed: () {
           if (mounted) _edit((n, _) => n.restoreBlocks(before));
         }),
       ));
+    _undoShown = bar;
+    unawaited(bar.closed.then((_) {
+      if (identical(_undoShown, bar)) _undoAt = null;
+    }));
   }
 
   @override
@@ -216,6 +237,8 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
               ]),
               if (canReplace && _replacing) ...[
                 const SizedBox(height: AppTokens.s2),
+                Text(context.l10n.findReplaceMarksHint, style: ts(t.ink2, AppTokens.tSm)),
+                const SizedBox(height: AppTokens.s2),
                 Container(
                   constraints: const BoxConstraints(minHeight: AppTokens.touch),
                   alignment: Alignment.centerLeft,
@@ -236,7 +259,10 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                   Expanded(child: PillButton(key: const Key('replace-all'), label: context.l10n.findReplaceAll, onTap: matches.isEmpty || _busy ? null : () => _replace(all: true))),
                 ]),
               ],
-              if (canReplace) Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('replace-toggle'), label: context.l10n.findReplaceToggle, kind: BtnKind.text, expand: false, onTap: () => setState(() => _replacing = !_replacing))),
+              if (canReplace) Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('replace-toggle'), label: context.l10n.findReplaceToggle, kind: BtnKind.text, expand: false, onTap: () => setState(() {
+                _replacing = !_replacing;
+                _index = 0;
+              }))),
               Semantics(
                 checked: _matchCase,
                 label: context.edView.matchCase,

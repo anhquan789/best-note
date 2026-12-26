@@ -12072,6 +12072,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get findReplaceMarksHint => '置換では、アクセント記号まで一致した箇所だけが対象です。';
+
+  @override
   String get findReplaceFailed => '置換できませんでした。ノートを開き直してもう一度お試しください。';
 
   @override

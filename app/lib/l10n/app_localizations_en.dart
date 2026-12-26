@@ -13062,6 +13062,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get findReplaceMarksHint => 'Replace matches accents exactly.';
+
+  @override
   String get findReplaceFailed =>
       'Couldn\'t replace. Reopen the note and try again.';
 
