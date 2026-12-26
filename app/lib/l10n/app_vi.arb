@@ -3192,7 +3192,7 @@
   "foldersEmptyTextSolo": "Gom ghi chú theo chủ đề hoặc khách hàng để dễ tìm.",
   "foldersCreateFirst": "Tạo thư mục đầu tiên",
   "foldersEmptyViewOnly": "Bạn chỉ có quyền xem nên chưa thể tạo thư mục.",
-  "foldersReorderHint": "Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.",
+  "foldersReorderHint": "Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.",
   "foldersPermNote": "Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.",
   "foldersBack": "Quay lại",
   "foldersTitle": "Thư mục",
@@ -6319,5 +6319,10 @@
   "settingsCalReminderHint": "Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được.",
   "settingsCalReminderTimed": "Sự kiện có giờ",
   "settingsCalReminderAllDay": "Sự kiện cả ngày (nhắc theo mốc 9:00)",
-  "settingsCalReminderSameDay": "9:00 cùng ngày"
+  "settingsCalReminderSameDay": "9:00 cùng ngày",
+  "wsfAskNewLinkPlain": "Nhắn người mời xin liên kết mới",
+  "wsfAskNewInvitePlain": "Nhắn người mời xin lời mời mới",
+  "wsfAskedPlain": "Đã nhắn người mời",
+  "wsfInviteExpiredTextPlain": "Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới.",
+  "wsfWrongAccountPlain": "Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản."
 }

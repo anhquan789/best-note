@@ -6427,7 +6427,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get foldersReorderHint =>
-      'Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.';
+      'Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.';
 
   @override
   String get foldersPermNote =>
@@ -12766,4 +12766,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCalReminderSameDay => '9:00 cùng ngày';
+
+  @override
+  String get wsfAskNewLinkPlain => 'Nhắn người mời xin liên kết mới';
+
+  @override
+  String get wsfAskNewInvitePlain => 'Nhắn người mời xin lời mời mới';
+
+  @override
+  String get wsfAskedPlain => 'Đã nhắn người mời';
+
+  @override
+  String get wsfInviteExpiredTextPlain =>
+      'Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới.';
+
+  @override
+  String get wsfWrongAccountPlain =>
+      'Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản.';
 }

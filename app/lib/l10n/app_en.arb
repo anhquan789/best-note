@@ -1947,7 +1947,7 @@
   "foldersEmptyTextSolo": "Group notes by topic or client so they are easy to find.",
   "foldersCreateFirst": "Create your first folder",
   "foldersEmptyViewOnly": "You can only view, so you can't create folders yet.",
-  "foldersReorderHint": "Open ⋮ and choose “Move up” or “Move down” to reorder.",
+  "foldersReorderHint": "Press and drag the handle at the end of a row to reorder.",
   "foldersPermNote": "One folder level. Folders have no permissions of their own: access follows your role in the workspace.",
   "foldersBack": "Back",
   "foldersTitle": "Folders",
@@ -3879,5 +3879,10 @@
   "tplSaveDropped": "Attachments, comments and assignees are not included.",
   "tplSaveAction": "Save template",
   "tplSavedFromNote": "Saved as template",
-  "tplSavedView": "View templates"
+  "tplSavedView": "View templates",
+  "wsfAskNewLinkPlain": "Ask the person who invited you for a new link",
+  "wsfAskNewInvitePlain": "Ask the person who invited you for a new invitation",
+  "wsfAskedPlain": "Message sent to the person who invited you",
+  "wsfInviteExpiredTextPlain": "This invite link has expired. Ask the person who invited you for a new one.",
+  "wsfWrongAccountPlain": "This invitation was sent to a different account. Sign in with the right one."
 }

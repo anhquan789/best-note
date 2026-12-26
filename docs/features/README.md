@@ -85,6 +85,7 @@
 | [firebase-project-best-note](firebase-project-best-note/README.md) | App nối project Firebase mới `best-note-cfce7` |  |  |
 | [first-sync-permission](first-sync-permission/README.md) | Lượt đồng bộ đầu tiên bị Rules từ chối (`DocPermissionDenied`) |  |  |
 | [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
+| [folder-drag-order](folder-drag-order/README.md) | Q280: kéo thả đổi thứ tự thư mục |  |  |
 | [folders-real-count](folders-real-count/README.md) | Màn Thư mục đếm ghi chú thật |  |  |
 | [folders-tags-refresh](folders-tags-refresh/README.md) | Thư mục và thẻ tự cập nhật |  |  |
 | [font-size-ts-helper](font-size-ts-helper/README.md) | Q59: cỡ chữ cứng trong `ts(màu, cỡ)` thành token (WP-19 lát 7) |  |  |
@@ -94,6 +95,7 @@
 | [golden-new-screens](golden-new-screens/README.md) | Q91: golden cho các màn đổi giao diện ở Q76–Q89 | WP-19 |  |
 | [haptics-setting-effect](haptics-setting-effect/README.md) | Rung và âm thanh thao tác theo đúng cài đặt (Q257) |  |  |
 | [help-faq](help-faq/README.md) | Trợ giúp (câu hỏi thường gặp) |  |  |
+| [hide-demo-screens](hide-demo-screens/README.md) | Ẩn màn thử và bỏ tên mẫu ở lời mời |  |  |
 | [hide-unavailable-entries](hide-unavailable-entries/README.md) | Q262: ẩn lối vào dẫn tới "chưa khả dụng ở bản này" |  |  |
 | [high-contrast](high-contrast/README.md) | Q272: tăng độ tương phản |  |  |
 | [i18n-calendar](i18n-calendar/README.md) | Đa ngôn ngữ cho nhóm Lịch (Q48, phần 2/2) |  |  |

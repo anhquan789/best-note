@@ -121,6 +121,19 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
     return true;
   }
 
+  /// Kéo thả: đưa [id] tới vị trí [index] (đã tính sau khi nhấc nó ra). Một lần kéo ghi đúng một thứ tự cuối; trả false nếu không đổi.
+  Future<bool> moveTo(String id, int index) async {
+    _requireEdit();
+    final before = _items;
+    final i = before.indexWhere((f) => f.id == id);
+    if (i < 0 || index < 0 || index >= before.length || index == i) return false;
+    final after = [...before];
+    after.insert(index, after.removeAt(i));
+    state = AsyncData(after); // đổi ngay để danh sách không giật trong lúc chờ kho
+    await _guard(before, () => _repo.reorder(after.map((f) => f.id).toList()));
+    return true;
+  }
+
   Future<void> restoreOrder(List<String> ids) async {
     _requireEdit();
     final byId = {for (final f in _items) f.id: f};

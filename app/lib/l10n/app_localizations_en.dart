@@ -6607,7 +6607,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get foldersReorderHint =>
-      'Open ⋮ and choose “Move up” or “Move down” to reorder.';
+      'Press and drag the handle at the end of a row to reorder.';
 
   @override
   String get foldersPermNote =>
@@ -13275,4 +13275,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCalReminderSameDay => '9:00 same day';
+
+  @override
+  String get wsfAskNewLinkPlain =>
+      'Ask the person who invited you for a new link';
+
+  @override
+  String get wsfAskNewInvitePlain =>
+      'Ask the person who invited you for a new invitation';
+
+  @override
+  String get wsfAskedPlain => 'Message sent to the person who invited you';
+
+  @override
+  String get wsfInviteExpiredTextPlain =>
+      'This invite link has expired. Ask the person who invited you for a new one.';
+
+  @override
+  String get wsfWrongAccountPlain =>
+      'This invitation was sent to a different account. Sign in with the right one.';
 }

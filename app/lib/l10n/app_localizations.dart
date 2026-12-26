@@ -11574,7 +11574,7 @@ abstract class AppLocalizations {
   /// No description provided for @foldersReorderHint.
   ///
   /// In vi, this message translates to:
-  /// **'Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.'**
+  /// **'Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.'**
   String get foldersReorderHint;
 
   /// No description provided for @foldersPermNote.
@@ -22741,6 +22741,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'9:00 cùng ngày'**
   String get settingsCalReminderSameDay;
+
+  /// No description provided for @wsfAskNewLinkPlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắn người mời xin liên kết mới'**
+  String get wsfAskNewLinkPlain;
+
+  /// No description provided for @wsfAskNewInvitePlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhắn người mời xin lời mời mới'**
+  String get wsfAskNewInvitePlain;
+
+  /// No description provided for @wsfAskedPlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhắn người mời'**
+  String get wsfAskedPlain;
+
+  /// No description provided for @wsfInviteExpiredTextPlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới.'**
+  String get wsfInviteExpiredTextPlain;
+
+  /// No description provided for @wsfWrongAccountPlain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản.'**
+  String get wsfWrongAccountPlain;
 }
 
 class _AppLocalizationsDelegate
