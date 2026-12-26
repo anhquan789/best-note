@@ -96,4 +96,23 @@ void main() {
     await boot(tester, role: WorkspaceRole.viewer);
     expect(find.byKey(const Key('import-pick')), findsNothing);
   });
+
+  testWidgets('id trong tệp JSON không ghi đè ghi chú có sẵn', (tester) async {
+    final json = jsonEncode({
+      'format': 'best-note-export',
+      'version': 1,
+      'exportedAt': '2026-12-26T00:00:00Z',
+      'notes': [
+        {'id': 'cu', 'title': 'Giả mạo', 'blocks': [{'id': 'b', 'kind': 'paragraph', 'text': 'x'}], 'revision': 99, 'updatedAt': '2026-12-26T00:00:00Z'},
+      ],
+    });
+    final c = await boot(tester, pick: () => (name: 'du-lieu.json', bytes: Uint8List.fromList(utf8.encode(json))));
+    await tester.tap(find.byKey(const Key('import-pick')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('import-confirm')));
+    await settle(tester);
+    expect(await titles(tester, c), ['Có sẵn', 'Giả mạo']);
+    final old = (await tester.runAsync(() => c.read(appDatabaseProvider).notes.byId('cu')))!;
+    expect((old.doc.title, old.doc.blocks.length), ('Có sẵn', 0));
+  });
 }

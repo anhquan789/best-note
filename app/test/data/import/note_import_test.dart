@@ -64,4 +64,28 @@ void main() {
     expect(() => parseNoteImport('a.md', bytes('  \n')), fails(ImportError.empty));
     expect(() => parseNoteImport('a.json', bytes(export([]))), fails(ImportError.empty));
   });
+
+  test('tệp không tin cậy: biểu tượng lạ, màu ngoài dải, tên thẻ rỗng hoặc quá dài được làm sạch', () {
+    final json = export([
+      rec('a', 'Một', color: 99, icon: '../lạ', tags: ['g', 'r']),
+      rec('b', 'Hai', color: -3, icon: 'star'),
+    ], tags: [Tag(id: 'g', name: '  ${'dài' * 20}  ', colorIndex: 42, count: 0), const Tag(id: 'r', name: '   ', colorIndex: 1, count: 0)]);
+    final p = parseNoteImport('du-lieu.json', bytes(json));
+    expect([for (final n in p.notes) (n.colorIndex, n.icon)].toString(), '[(0, ), (0, star)]');
+    final tag = p.notes.first.tags.single;
+    expect((tag.name.length, tag.colorIndex), (24, 0));
+  });
+
+  test('quá số ghi chú mỗi lần: báo rõ, không nhập một phần', () {
+    List<NoteRecord> many(int n) => [for (var i = 0; i < n; i++) rec('n$i', 'G $i')];
+    expect(parseNoteImport('a.json', bytes(export(many(maxImportNotes)))).notes, hasLength(maxImportNotes));
+    expect(() => parseNoteImport('a.json', bytes(export(many(maxImportNotes + 1)))), fails(ImportError.tooMany));
+  });
+
+  test('tệp lớn đọc ở luồng khác: cùng kết quả, lỗi vẫn là ImportException', () async {
+    final big = '# To\n\n${'dòng chữ dài\n\n' * 20000}';
+    expect(bytes(big).length, greaterThan(importIsolateThreshold));
+    expect((await readNoteImport('a.md', bytes(big))).notes.single.title, 'To');
+    await expectLater(readNoteImport('a.json', bytes('{${' ' * importIsolateThreshold}')), fails(ImportError.broken));
+  });
 }
