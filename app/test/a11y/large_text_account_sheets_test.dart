@@ -46,13 +46,13 @@ import 'package:best_note/l10n/app_localizations.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/cut_texts.dart';
 import '../support/test_fonts.dart';
 
 /// Q307: các bảng và hộp thoại tài khoản, không gian, thành viên, đồng bộ, dữ liệu trên máy ở 320 px, chữ 200%, tiếng Việt và Nhật:
@@ -127,22 +127,6 @@ void main() {
 
   Future<void> tapKey(WidgetTester tester, String key) => tapOn(tester, find.byKey(Key(key)));
   Finder keyStarting(String prefix) => find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith(prefix));
-
-  /// Mọi đoạn chữ trong [root] hiện đủ (không quá số dòng, không bị ép thấp hơn chữ), trừ tên do người dùng đặt trong [userText].
-  List<String> cutTexts(WidgetTester tester, Finder root, List<String> userText) {
-    final cut = <String>[];
-    void visit(RenderObject o) {
-      if (o is RenderParagraph) {
-        final text = o.text.toPlainText();
-        final short = o.size.height + .5 < o.getMaxIntrinsicHeight(o.size.width);
-        if ((o.didExceedMaxLines || short) && !userText.any(text.contains)) cut.add(text);
-      }
-      o.visitChildren(visit);
-    }
-
-    visit(tester.renderObject(root));
-    return cut;
-  }
 
   Future<void> run(WidgetTester tester, String lang, {Widget? page, required _Open open, List<Override> overrides = const [], List<String> userText = const [], Future<void> Function(AppDatabase db)? seed, bool wholePage = false}) async {
     tester.view.physicalSize = const Size(320, 640);

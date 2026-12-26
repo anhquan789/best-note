@@ -18,6 +18,25 @@ class WorkspaceSyncReport {
 
   /// Không đọc được danh sách `memberships` (mạng, quyền): lượt này không thêm cũng không xóa gì.
   bool listFailed = false;
+
+  /// Lỗi khi đọc danh sách, khi [listFailed].
+  Object? listError;
+
+  /// Lỗi đáng tự thử lại của lượt này: danh sách hoặc một không gian lỗi tạm. Lỗi quyền thì không (thử lại cũng vậy).
+  Object? get retryableError {
+    for (final e in [?listError, ...failed.values]) {
+      if (e is! DocPermissionDenied) return e;
+    }
+    return null;
+  }
+}
+
+/// Không gian chung chưa tải được vì lỗi tạm: lượt đồng bộ coi là chưa xong để bộ điều phối hẹn thử lại (Q311).
+class SharedSyncFailed implements Exception {
+  const SharedSyncFailed(this.cause);
+  final Object cause;
+  @override
+  String toString() => 'SharedSyncFailed: $cause';
 }
 
 /// Đồng bộ các không gian CHUNG của người dùng (R3-DESIGN lát A2). Danh sách lấy từ chỉ mục `users/{uid}/memberships` (chỉ chính chủ đọc, Functions ghi);
@@ -45,8 +64,9 @@ class WorkspaceSyncHub {
     final List<String> ids;
     try {
       ids = [for (final d in await store.list('users/$uid/memberships', limit: _limit)) d.id];
-    } catch (_) {
+    } catch (e) {
       report.listFailed = true;
+      report.listError = e;
       return report;
     }
     final personal = personalWorkspaceId(uid);
