@@ -66,7 +66,7 @@ class TrashPage extends ConsumerWidget {
       builder: (ctx) => Dialog(
         backgroundColor: t.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
-        child: Padding(
+        child: SingleChildScrollView(child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
@@ -77,7 +77,7 @@ class TrashPage extends ConsumerWidget {
             const SizedBox(height: AppTokens.s2),
             PillButton(label: context.l10n.trashCancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
           ]),
-        ),
+        )),
       ),
     );
     return ok ?? false;

@@ -46,7 +46,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
           return Dialog(
             backgroundColor: t.surface,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
-            child: Padding(
+            child: SingleChildScrollView(child: Padding(
               padding: const EdgeInsets.all(AppTokens.s5),
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Semantics(header: true, child: Text(context.l10n.imagePermTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
@@ -67,7 +67,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
                   ),
                 ]),
               ]),
-            ),
+            )),
           );
         },
       );
