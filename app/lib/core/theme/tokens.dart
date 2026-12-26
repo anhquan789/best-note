@@ -18,6 +18,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     required this.primarySoft,
     required this.accent,
     required this.accentSoft,
+    required this.onAccent,
     required this.danger,
     required this.dangerSoft,
     required this.success,
@@ -35,7 +36,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   final Color bg, surface, surface2, surface3;
   final Color ink, ink2, ink3, line;
   final Color primary, primaryInk, primarySoft;
-  final Color accent, accentSoft;
+  /// [onAccent] (--on-accent): chữ trên nền hổ phách, mực tối ở cả hai chế độ vì [accent] sáng ở cả hai.
+  final Color accent, accentSoft, onAccent;
   final Color danger, dangerSoft, success, successSoft, warn, warnSoft, info, infoSoft;
 
   /// Màu bóng đổ (--shadow, --shadow-strong) và chữ/icon trên nền màu (--on-color).
@@ -58,6 +60,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     primarySoft: Color(0xFFD9F0EC),
     accent: Color(0xFFBF7B09),
     accentSoft: Color(0xFFFDEFD0),
+    onAccent: Color(0xFF1B2024),
     danger: Color(0xFFC62828),
     dangerSoft: Color(0xFFFBE3E1),
     success: Color(0xFF2D7A31),
@@ -89,6 +92,7 @@ class AppTokens extends ThemeExtension<AppTokens> {
     primarySoft: Color(0xFF173A36),
     accent: Color(0xFFFBBF24),
     accentSoft: Color(0xFF3A2E10),
+    onAccent: Color(0xFF1B2024),
     danger: Color(0xFFFF8A80),
     dangerSoft: Color(0xFF3E1F1D),
     success: Color(0xFF81C784),
