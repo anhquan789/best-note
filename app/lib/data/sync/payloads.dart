@@ -73,7 +73,7 @@ Map<String, Object?> templatePayload(NoteTemplate t, {int? index}) => {
       'icon': t.icon,
       'colorIndex': t.colorIndex,
       'createdBy': t.createdBy,
-      'blocks': [for (final b in t.blocks) {'kind': b.kind.name, 'text': b.text}],
+      'blocks': [for (final b in t.blocks) {'kind': b.kind.name, 'text': b.text, ...b.extras}],
       'index': ?index,
     };
 

@@ -13074,6 +13074,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tplSaveTitle => 'Save as template';
+
+  @override
+  String get tplSaveName => 'Template name';
+
+  @override
+  String get tplSaveDropped =>
+      'Attachments, comments and assignees are not included.';
+
+  @override
+  String get tplSaveAction => 'Save template';
+
+  @override
+  String get tplSavedFromNote => 'Saved as template';
+
+  @override
+  String get tplSavedView => 'View templates';
+
+  @override
   String get settingsCalReminder => 'Default reminder';
 
   @override
