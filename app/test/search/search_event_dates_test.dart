@@ -103,6 +103,11 @@ void main() {
     expect(router.state.uri.queryParameters['at'], '${DateTime.utc(2026, 10, 26, 2).millisecondsSinceEpoch}');
   });
 
+  testWidgets('chuỗi đã hết từ lâu: hiện lần CUỐI cùng', (tester) async {
+    await _search(tester, [_timed('hết', DateTime.utc(2023, 1, 2, 2), rrule: 'FREQ=WEEKLY;BYDAY=MO;COUNT=10')]);
+    expect(find.textContaining('6/3/2023 · 09:00'), findsOneWidget);
+  });
+
   testWidgets('cùng điểm khớp: gần hôm nay đứng trước', (tester) async {
     await _search(tester, [
       _timed('a', DateTime.utc(2024, 10, 28, 2)),
