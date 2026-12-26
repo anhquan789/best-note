@@ -94,12 +94,12 @@ void main() {
   });
 
   testWidgets('sự kiện lặp hiện và mở lần gần hôm nay nhất', (tester) async {
-    final router = await _search(tester, [_timed('tuần', DateTime.utc(2024, 1, 1, 2), rrule: 'FREQ=WEEKLY;BYDAY=MO')]);
+    final router = await _search(tester, [_timed('w', DateTime.utc(2024, 1, 1, 2), rrule: 'FREQ=WEEKLY;BYDAY=MO')]);
     expect(find.text('Thứ Hai, 26/10 · 09:00'), findsOneWidget);
-    await tester.tap(find.byKey(const Key('event-hit-tuần')));
+    await tester.tap(find.byKey(const Key('event-hit-w')));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(router.routerDelegate.currentConfiguration.last.matchedLocation, '/calendar/event/tuần');
+    expect(router.routerDelegate.currentConfiguration.last.matchedLocation, '/calendar/event/w');
     expect(router.state.uri.queryParameters['at'], '${DateTime.utc(2026, 10, 26, 2).millisecondsSinceEpoch}');
   });
 
