@@ -6,7 +6,10 @@ import '../models/note_document.dart';
 import '../repositories/notes_repository.dart';
 
 /// Toàn văn để xem trước và tìm kiếm: mỗi khối một đoạn, gộp khoảng trắng.
-String noteBodyText(NoteDocument doc) => doc.blocks.map((b) => b.plainText.replaceAll(RegExp(r'\s+'), ' ').trim()).where((t) => t.isNotEmpty).join(' ');
+String noteBodyText(NoteDocument doc) => doc.blocks.map(_blockText).where((t) => t.isNotEmpty).join(' ');
+
+final _spaces = RegExp(r'\s+');
+String _blockText(DocBlock b) => b.plainText.replaceAll(_spaces, ' ').trim();
 
 /// Danh sách ghi chú đọc từ Drift. Nhãn giờ tính lúc vẽ (`NoteItem.timeAt`).
 class DriftNotesRepository implements NotesRepository {
@@ -38,8 +41,22 @@ class DriftNotesRepository implements NotesRepository {
         hasChecklist: r.doc.taskTotal > 0,
       );
 
+  /// Chỉ ghép đủ khối để biết đoạn xem trước: ghép cả ghi chú rồi mới cắt làm danh sách chậm theo độ dài mọi ghi chú (Q288).
   static String _preview(NoteRecord r) {
-    final text = noteBodyText(r.doc);
+    final buffer = StringBuffer();
+    var length = 0;
+    for (final block in r.doc.blocks) {
+      final part = _blockText(block);
+      if (part.isEmpty) continue;
+      if (length > 0) {
+        buffer.write(' ');
+        length++;
+      }
+      buffer.write(part);
+      length += part.runes.length;
+      if (length > _previewMax) break;
+    }
+    final text = buffer.toString();
     final runes = text.runes.toList();
     return runes.length <= _previewMax ? text : '${String.fromCharCodes(runes.take(_previewMax))}…';
   }
