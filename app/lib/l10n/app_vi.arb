@@ -2129,7 +2129,7 @@
   "@importDone": {"placeholders": {"count": {"type": "int"}}},
   "importUndo": "Hoàn tác",
   "importUndone": "Đã chuyển các ghi chú vừa nhập vào thùng rác.",
-  "importErrTooLarge": "Tệp lớn hơn 5 MB nên không nhập được.",
+  "importErrTooLarge": "Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).",
   "importErrTooMany": "Tệp có hơn {max} ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp.",
   "@importErrTooMany": {"placeholders": {"max": {"type": "int"}}},
   "importErrType": "Chỉ nhập được tệp .zip, .md, .markdown hoặc .json.",

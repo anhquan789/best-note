@@ -100,12 +100,21 @@ String _text(Uint8List bytes) {
 
 final _markdownName = RegExp(r'\.(md|markdown)$', caseSensitive: false);
 
+/// Tệp phụ do hệ điều hành thêm khi nén (macOS: `__MACOSX/`, `._x`), không phải ghi chú.
+bool _osJunk(String name) => name.startsWith('__MACOSX/') || name.split('/').last.startsWith('.');
+
+/// Thư mục do chính app tạo trong gói xuất: không phải thư mục bọc ngoài.
+const _archiveDirs = {'doc-ghi-chu', 'thung-rac'};
+
 /// Gói zip: có `du-lieu.json` thì đọc nó (đủ màu, biểu tượng, thẻ), không thì đọc các tệp Markdown; `thung-rac/` không nhập.
 ImportPreview _fromZip(Uint8List bytes) {
   final entries = [
     for (final e in readZipEntries(bytes, maxEntries: maxImportZipEntries, onTooMany: () => throw const ImportException(ImportError.tooMany)))
-      if (isSafeZipPath(e.name)) e,
+      if (isSafeZipPath(e.name) && !_osJunk(e.name)) e,
   ];
+  // Người dùng nén lại cả thư mục: mọi mục nằm trong một thư mục bọc ngoài, bỏ nó đi để vẫn nhận ra `du-lieu.json` và `thung-rac/`.
+  final roots = {for (final e in entries) e.name.split('/').first};
+  final wrapper = roots.length == 1 && !_archiveDirs.contains(roots.single) && entries.every((e) => e.name.contains('/')) ? '${roots.single}/' : '';
   var budget = maxImportUnzippedBytes;
   String read(ZipEntry e) {
     if (e.encrypted) throw const ImportException(ImportError.encrypted);
@@ -114,14 +123,14 @@ ImportPreview _fromZip(Uint8List bytes) {
     return _text(data);
   }
 
-  final json = entries.where((e) => e.name == 'du-lieu.json').firstOrNull;
+  final json = entries.where((e) => e.name == '${wrapper}du-lieu.json').firstOrNull;
   if (json != null) return _fromJson(read(json));
 
   final notes = <ImportNote>[];
   var trashed = 0, locked = 0, tooLarge = 0, images = 0;
   for (final e in entries) {
     if (!_markdownName.hasMatch(e.name)) continue;
-    if (e.name.startsWith('thung-rac/')) {
+    if (e.name.startsWith('${wrapper}thung-rac/')) {
       trashed++;
       continue;
     }

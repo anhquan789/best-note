@@ -4186,7 +4186,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importUndone => 'Đã chuyển các ghi chú vừa nhập vào thùng rác.';
 
   @override
-  String get importErrTooLarge => 'Tệp lớn hơn 5 MB nên không nhập được.';
+  String get importErrTooLarge =>
+      'Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).';
 
   @override
   String importErrTooMany(int max) {

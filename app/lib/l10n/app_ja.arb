@@ -1279,7 +1279,7 @@
   "importDone": "{count}件のノートを読み込みました",
   "importUndo": "元に戻す",
   "importUndone": "読み込んだノートをゴミ箱に移動しました。",
-  "importErrTooLarge": "ファイルが5MBを超えるため読み込めません。",
+  "importErrTooLarge": "ファイルが大きすぎるため読み込めません（最大5MB、zipは解凍後20MBまで）。",
   "importErrTooMany": "ファイルのノートが{max}件を超えるため読み込めません。ファイルを分割してください。",
   "importErrType": "読み込めるのは .zip、.md、.markdown、.json ファイルのみです。",
   "importErrBroken": "このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。",

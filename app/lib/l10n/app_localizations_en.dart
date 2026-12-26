@@ -4274,7 +4274,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importErrTooLarge =>
-      'The file is larger than 5 MB, so it cannot be imported.';
+      'The file is too large to import (up to 5 MB, or 20 MB once a zip is unpacked).';
 
   @override
   String importErrTooMany(int max) {

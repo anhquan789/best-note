@@ -4040,7 +4040,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importUndone => '読み込んだノートをゴミ箱に移動しました。';
 
   @override
-  String get importErrTooLarge => 'ファイルが5MBを超えるため読み込めません。';
+  String get importErrTooLarge => 'ファイルが大きすぎるため読み込めません（最大5MB、zipは解凍後20MBまで）。';
 
   @override
   String importErrTooMany(int max) {

@@ -1279,7 +1279,7 @@
   "importDone": "{count, plural, one{Imported 1 note} other{Imported {count} notes}}",
   "importUndo": "Undo",
   "importUndone": "The imported notes were moved to the trash.",
-  "importErrTooLarge": "The file is larger than 5 MB, so it cannot be imported.",
+  "importErrTooLarge": "The file is too large to import (up to 5 MB, or 20 MB once a zip is unpacked).",
   "importErrTooMany": "The file has more than {max} notes, so nothing was imported. Split it into smaller files.",
   "importErrType": "Only .zip, .md, .markdown or .json files can be imported.",
   "importErrBroken": "This file could not be read (damaged, or not exported by this app). Nothing was created.",
