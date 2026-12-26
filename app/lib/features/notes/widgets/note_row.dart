@@ -164,7 +164,7 @@ class _Meta extends StatelessWidget {
           height: AppTokens.d22,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
-          child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh)),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh))),
         ),
         const SizedBox(width: AppTokens.s1h),
         Text(context.l10n.noteAuthorName(note.by), style: style),

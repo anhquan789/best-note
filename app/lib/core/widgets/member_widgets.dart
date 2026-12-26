@@ -108,7 +108,7 @@ class MemberAvatar extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: BoxDecoration(color: palette[member.colorIndex % palette.length], shape: BoxShape.circle),
-          child: Text(member.initial, style: ts(t.onColor, size * .42, w: FontWeight.w800, h: 1)),
+          child: FittedBox(fit: BoxFit.scaleDown, child: Text(member.initial, style: ts(t.onColor, size * .42, w: FontWeight.w800, h: 1))),
         ),
         if (member.online) Positioned(right: -1, bottom: -1, child: Container(width: AppTokens.s3, height: AppTokens.s3, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle, border: Border.all(color: t.surface, width: 2)))),
       ]),
@@ -132,7 +132,7 @@ class RoleChip extends StatelessWidget {
       decoration: BoxDecoration(color: c.bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (role == WorkspaceRole.owner) ...[AppIcon.sm('crown', color: c.fg), const SizedBox(width: AppTokens.s1)],
-        Flexible(child: Text(context.l10n.roleName(role), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(c.fg, AppTokens.tSm, w: FontWeight.w700))),
+        Flexible(child: Text(context.l10n.roleName(role), style: ts(c.fg, AppTokens.tSm, w: FontWeight.w700))),
         if (onTap != null) ...[const SizedBox(width: AppTokens.s1), AppIcon.sm('chevron_d', color: c.fg)],
       ]),
     );
@@ -140,6 +140,9 @@ class RoleChip extends StatelessWidget {
     return Semantics(button: true, label: semanticLabel ?? context.l10n.roleName(role), child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: chip));
   }
 }
+
+/// Chữ phóng to (hơn 130%) thì huy hiệu vai trò không còn đứng cạnh tên được.
+bool _chipBelow(BuildContext context) => MediaQuery.textScalerOf(context).scale(10) > 13;
 
 class MemberRow extends StatelessWidget {
   const MemberRow({super.key, required this.member, required this.isMe, required this.canChange, required this.onChange, this.onOpen});
@@ -153,6 +156,8 @@ class MemberRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final below = _chipBelow(context);
+    final chip = RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.withMember(member.name, context.l10n.membersPageChangeRoleOf));
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onOpen,
@@ -174,10 +179,10 @@ class MemberRow extends StatelessWidget {
               ),
             ]),
             if (member.email != null) Text(member.email!, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+            if (below) ...[const SizedBox(height: AppTokens.s2), chip],
           ]),
         ),
-        const SizedBox(width: AppTokens.s2),
-        RoleChip(role: member.role, onTap: canChange ? onChange : null, semanticLabel: context.l10n.withMember(member.name, context.l10n.membersPageChangeRoleOf)),
+        if (!below) ...[const SizedBox(width: AppTokens.s2), chip],
       ]),),
     );
   }
@@ -209,10 +214,10 @@ class PendingList extends StatelessWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(items[i].email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
                     Text(context.l10n.membersPageSentText(now.difference(items[i].sentAt)), style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+                    if (_chipBelow(context)) ...[const SizedBox(height: AppTokens.s2), RoleChip(role: items[i].role)],
                   ]),
                 ),
-                const SizedBox(width: AppTokens.s2),
-                RoleChip(role: items[i].role),
+                if (!_chipBelow(context)) ...[const SizedBox(width: AppTokens.s2), RoleChip(role: items[i].role)],
               ]),
             ),
           ],

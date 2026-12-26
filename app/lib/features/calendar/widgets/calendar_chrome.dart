@@ -65,7 +65,7 @@ class CalendarHeader extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(AppTokens.s1h, AppTokens.s1h, AppTokens.s3, AppTokens.s1h),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: palette[(ws?.colorIndex ?? 0) % palette.length], borderRadius: BorderRadius.circular(AppTokens.d10)), child: Text(ws?.initial ?? initialOf(wsName), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1))),
+                Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: palette[(ws?.colorIndex ?? 0) % palette.length], borderRadius: BorderRadius.circular(AppTokens.d10)), child: FittedBox(fit: BoxFit.scaleDown, child: Text(ws?.initial ?? initialOf(wsName), style: ts(t.onColor, AppTokens.tSm, w: FontWeight.w800, h: 1)))),
                 const SizedBox(width: AppTokens.s2),
                 Flexible(
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [

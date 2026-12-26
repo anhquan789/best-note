@@ -229,7 +229,7 @@ class _Strip extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(labels.dowShort(d.weekday), style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
                       const SizedBox(height: AppTokens.sHalf),
-                      Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
+                      Container(width: AppTokens.s8, height: AppTokens.s8, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: FittedBox(fit: BoxFit.scaleDown, child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1)))),
                     ]),
                   ),
                 ),

@@ -191,8 +191,16 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                   _scrolled = false;
                 }),
               ),
-              if (!loaded || waiting) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
-              if (showHint) WeekDragHintCard(onClose: markHintSeen),
+              // Chữ lớn làm dải thông báo cao: giới hạn lại và cho cuộn để lưới giờ còn chỗ, không tràn (Q310).
+              ConstrainedBox(
+                constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .25),
+                child: SingleChildScrollView(
+                  child: Column(children: [
+                    if (!loaded || waiting) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
+                    if (showHint) WeekDragHintCard(onClose: markHintSeen),
+                  ]),
+                ),
+              ),
               Expanded(
                 child: loaded
                     ? SwipeNavigator(
