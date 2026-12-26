@@ -128,6 +128,7 @@
 | [i18n-settings-rest](i18n-settings-rest/README.md) | Đa ngôn ngữ cho Cài đặt, đợt 2a: danh mục và ba màn (Q49, phần 2b) |  |  |
 | [i18n-settings-share](i18n-settings-share/README.md) | Đa ngôn ngữ cho Gói, Thông báo và Chia sẻ (Q49, lát 1/2) |  |  |
 | [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
+| [import-notes](import-notes/README.md) | Q283: nhập ghi chú |  |  |
 | [intro-honest-copy](intro-honest-copy/README.md) | Trang giới thiệu nói đúng điều app làm được |  |  |
 | [invite-deep-link](invite-deep-link/README.md) | Liên kết mời dạng scheme riêng của app (Q194, phần còn lại của A4) |  |  |
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |

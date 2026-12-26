@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3346; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3771 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3362; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (346)
+## Chuỗi có tham số hoặc số nhiều (356)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -188,6 +188,16 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3
 | `settingsMoreMonths` | settings | (nhóm: settings) | {n} tháng | {n, plural, =1{1 month} other{{n} months}} | {n}か月 | {n} |  |
 | `settingsMoreNavChoice` | settings | (nhóm: settings) | {n} mục | {n} items | {n}項目 | {n} |  |
 | `settingsMoreScopeWorkspaceNamed` | settings | (nhóm: settings) | Không gian: {name} | Workspace: {name} | ワークスペース: {name} | {name} |  |
+| `importCount` | import | (nhóm: import) | {count} ghi chú sẽ được nhập | {count, plural, one{1 note will be imported} other{{count} notes will be imported}} | {count}件のノートを読み込みます | {count} |  |
+| `importMore` | import | (nhóm: import) | … và {count} ghi chú nữa | … and {count} more | ほか{count}件 | {count} |  |
+| `importSkipTrashed` | import | (nhóm: import) | {count} ghi chú trong thùng rác | {count} notes in the trash | ゴミ箱のノート {count}件 | {count} |  |
+| `importSkipLocked` | import | (nhóm: import) | {count} ghi chú đã khóa (tệp không chứa nội dung) | {count} locked notes (the file has no content for them) | ロックされたノート {count}件（内容は含まれていません） | {count} |  |
+| `importSkipTooLarge` | import | (nhóm: import) | {count} ghi chú quá lớn (hơn 900 KB) | {count} notes that are too large (over 900 KB) | 大きすぎるノート {count}件（900KB超） | {count} |  |
+| `importSkipBlocks` | import | (nhóm: import) | {count} khối nội dung không đọc được | {count} content blocks that could not be read | 読み取れないブロック {count}件 | {count} |  |
+| `importSkipImages` | import | (nhóm: import) | {count} hình ảnh | {count} images | 画像 {count}件 | {count} |  |
+| `importSkipOther` | import | (nhóm: import) | {events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú) | {events} events, {tasks} tasks, {templates} templates (only notes are imported) | 予定{events}件、タスク{tasks}件、テンプレート{templates}件（読み込むのはノートのみ） | {events}, {tasks}, {templates} |  |
+| `importConfirm` | import | (nhóm: import) | Nhập {count} ghi chú | {count, plural, one{Import 1 note} other{Import {count} notes}} | {count}件を読み込む | {count} |  |
+| `importDone` | import | (nhóm: import) | Đã nhập {count} ghi chú | {count, plural, one{Imported 1 note} other{Imported {count} notes}} | {count}件のノートを読み込みました | {count} |  |
 | `settingsM2SetupStepOf` | settings | (nhóm: settings) | Bước {i}/{n} | Step {i}/{n} | ステップ {i}/{n} | {i}, {n} |  |
 | `settingsM2AccentName` | settings | (nhóm: settings) | Màu {n} | Color {n} | 色{n} | {n} |  |
 | `settingsSecSignOutLabel` | settings | (nhóm: settings) | Đăng xuất {name} | Sign out {name} | {name}をサインアウト | {name} |  |
@@ -421,7 +431,7 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3346)
+## Còn lại (3362)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1533,6 +1543,22 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3
 | `settingsCatItemWsSettingsTitle` | settings | (nhóm: settings) | Cài đặt của không gian | Workspace settings | ワークスペースの設定 |  |  |
 | `settingsCatItemWsSettingsDesc` | settings | (nhóm: settings) | Tên, màu, chuyển quyền | Name, color, transfer ownership | 名前、色、オーナー権限の移譲 |  |  |
 | `settingsCatItemMembersTitle` | settings | (nhóm: settings) | Thành viên | Members | メンバー |  |  |
+| `settingsCatItemImportTitle` | settings | (nhóm: settings) | Nhập ghi chú | Import notes | ノートを読み込む |  |  |
+| `settingsCatItemImportDesc` | settings | (nhóm: settings) | Từ tệp Markdown hoặc JSON đã xuất | From a Markdown file or an exported JSON | Markdownまたは書き出したJSONから |  |  |
+| `importTitle` | import | (nhóm: import) | Nhập ghi chú | Import notes | ノートを読み込む |  |  |
+| `importLead` | import | (nhóm: import) | Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có. | Choose a Markdown (.md) file or the du-lieu.json from an export (unzip it first). Imported notes are new notes; existing notes are not overwritten. | Markdown（.md）ファイル、または書き出しに含まれるdu-lieu.json（先に解凍）を選んでください。読み込んだノートは新規作成され、既存のノートは上書きされません。 |  |  |
+| `importPick` | import | (nhóm: import) | Chọn tệp | Choose a file | ファイルを選ぶ |  |  |
+| `importViewOnly` | import | (nhóm: import) | Bạn chỉ có quyền xem nên không nhập được ghi chú. | You can only view, so you cannot import notes. | 閲覧のみの権限のため、ノートを読み込めません。 |  |  |
+| `importSkipHead` | import | (nhóm: import) | KHÔNG ĐƯỢC NHẬP | NOT IMPORTED | 読み込まれないもの |  |  |
+| `importSkipFolders` | import | (nhóm: import) | Thư mục: ghi chú nhập vào không nằm trong thư mục nào | Folders: imported notes are not placed in any folder | フォルダー：読み込んだノートはどのフォルダーにも入りません |  |  |
+| `importCancel` | import | (nhóm: import) | Hủy | Cancel | キャンセル |  |  |
+| `importUndo` | import | (nhóm: import) | Hoàn tác | Undo | 元に戻す |  |  |
+| `importUndone` | import | (nhóm: import) | Đã chuyển các ghi chú vừa nhập vào thùng rác. | The imported notes were moved to the trash. | 読み込んだノートをゴミ箱に移動しました。 |  |  |
+| `importErrTooLarge` | import | (nhóm: import) | Tệp lớn hơn 5 MB nên không nhập được. | The file is larger than 5 MB, so it cannot be imported. | ファイルが5MBを超えるため読み込めません。 |  |  |
+| `importErrType` | import | (nhóm: import) | Chỉ nhập được tệp .md, .markdown hoặc .json. | Only .md, .markdown or .json files can be imported. | 読み込めるのは .md、.markdown、.json ファイルのみです。 |  |  |
+| `importErrBroken` | import | (nhóm: import) | Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo. | This file could not be read (damaged, or not exported by this app). Nothing was created. | このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。 |  |  |
+| `importErrEmpty` | import | (nhóm: import) | Tệp không có ghi chú nào để nhập. | The file has no notes to import. | 読み込めるノートがありません。 |  |  |
+| `importErrFailed` | import | (nhóm: import) | Chưa nhập được. Chưa có gì được tạo; hãy thử lại. | The import failed. Nothing was created; please try again. | 読み込めませんでした。何も作成されていません。もう一度お試しください。 |  |  |
 | `settingsCatItemExportTitle` | settings | (nhóm: settings) | Xuất dữ liệu | Export data | データをエクスポート |  |  |
 | `settingsCatItemExportDesc` | settings | (nhóm: settings) | Chỉ Chủ sở hữu | Owner only | オーナーのみ |  |  |
 | `settingsCatItemWsLeaveTitle` | settings | (nhóm: settings) | Rời không gian | Leave workspace | ワークスペースから退出 |  |  |
