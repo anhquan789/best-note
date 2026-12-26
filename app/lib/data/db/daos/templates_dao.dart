@@ -21,7 +21,7 @@ class TemplatesDao {
       icon: Value(t.icon),
       colorIndex: Value(t.colorIndex),
       createdBy: Value(t.createdBy),
-      blocksJson: jsonEncode([for (final b in t.blocks) {'k': b.kind.index, 't': b.text}]),
+      blocksJson: jsonEncode([for (final b in t.blocks) {'k': b.kind.index, 't': b.text, ...b.extras}]),
       position: (max ?? -1) + 1,
     ));
   }
@@ -38,7 +38,7 @@ class TemplatesDao {
           colorIndex: r.colorIndex,
           createdBy: r.createdBy,
           custom: true,
-          blocks: [for (final b in (jsonDecode(r.blocksJson) as List).cast<Map<String, dynamic>>()) TemplateBlock(TemplateBlockKind.values[b['k'] as int], b['t'] as String)],
+          blocks: [for (final b in (jsonDecode(r.blocksJson) as List).cast<Map<String, dynamic>>()) TemplateBlock.fromWire({...b, 'text': b['t']}, kind: TemplateBlockKind.values[b['k'] as int])],
         ),
     ];
   }
@@ -49,7 +49,7 @@ class TemplatesDao {
   /// trừ khi [position] được cho.
   Future<void> upsert(NoteTemplate t, {int? position}) async {
     final exists = await (_db.select(_db.templateRows)..where((r) => r.id.equals(t.id) & _ws(r))).getSingleOrNull() != null;
-    final blocks = jsonEncode([for (final b in t.blocks) {'k': b.kind.index, 't': b.text}]);
+    final blocks = jsonEncode([for (final b in t.blocks) {'k': b.kind.index, 't': b.text, ...b.extras}]);
     if (exists) {
       await (_db.update(_db.templateRows)..where((r) => r.id.equals(t.id) & _ws(r))).write(TemplateRowsCompanion(
         name: Value(t.name),

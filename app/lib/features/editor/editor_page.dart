@@ -41,6 +41,7 @@ import 'presence_bar.dart';
 import 'event_note_strings.dart';
 import '../../data/notes/editor_failure.dart';
 import 'note_versions_strings.dart';
+import 'save_template_sheet.dart';
 import 'meeting_mode_strings.dart';
 import 'note_checkdue_strings.dart';
 import 'note_export_strings.dart';
@@ -862,6 +863,8 @@ class _AttachChips extends ConsumerWidget {
       (const Key('chip-lock'), 'lock', locked ? context.edLock.chipOn : context.edLock.chip, '/notes/edit/$noteId/lock'),
       (const Key('chip-find'), 'search', context.edView.findChip, '/notes/edit/$noteId/find'),
       (const Key('chip-toevent'), 'calendar', context.edMeet.toEventTitle, '/notes/edit/$noteId/toevent'),
+      // Không phải một màn: rỗng nghĩa là mở bảng "Lưu thành mẫu" (Q270). Từ Người chỉnh sửa, ghi chú không khóa.
+      if (ref.watch(currentRoleProvider).canEdit && !locked) (const Key('chip-savetpl'), 'star', context.l10n.tplSaveTitle, ''),
       (const Key('chip-collapse'), 'chevron_d', context.edView.collapseChip, '/notes/edit/$noteId/collapse'),
     ];
     return Padding(
@@ -921,14 +924,14 @@ class _AttachChips extends ConsumerWidget {
                         excludeSemantics: true,
                         onTap: () {
                           Navigator.of(sheet).pop();
-                          context.push(route);
+                          route.isEmpty ? showSaveTemplateSheet(context, noteId: noteId) : context.push(route);
                         },
                         child: GestureDetector(
                           key: k,
                           behavior: HitTestBehavior.opaque,
                           onTap: () {
                             Navigator.of(sheet).pop();
-                            context.push(route);
+                            route.isEmpty ? showSaveTemplateSheet(context, noteId: noteId) : context.push(route);
                           },
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(minHeight: AppTokens.touch),
