@@ -104,6 +104,7 @@ class SyncCoordinator {
   final Duration pullEvery;
   DateTime? _lastPull;
   bool _prepared = false, _forcePull = false;
+  var _pullFailures = 0; // lượt kéo lỗi tạm liên tiếp: giãn dần thời gian tự thử lại
   var _elsewhere = 0, _sharedAttempts = 0; // thao tác chờ ở không gian khác (lần đọc gần nhất) và số lần hẹn thử lại liên tiếp
 
   bool _online, _disposed = false, _again = false;
@@ -250,6 +251,7 @@ class SyncCoordinator {
     var failed = false;
     var stuck = false; // có bản ghi bị hoãn vì lỗi bất ngờ: vẫn tải về nhưng trạng thái là lỗi
     String? errorCode, errorDetail;
+    var retryPull = false; // lượt này không kéo được vì lỗi tạm: phải tự hẹn, không chờ người dùng (Q308)
     void fail(Object e, StackTrace st) {
       failed = true;
       errorDetail = describeSyncError(e);
@@ -263,6 +265,7 @@ class SyncCoordinator {
         _prepared = true;
       } catch (e, st) {
         fail(e, st);
+        retryPull = pull != null && e is! DocPermissionDenied;
       }
     }
     do {
@@ -296,8 +299,13 @@ class SyncCoordinator {
         try {
           await pull!();
           _lastPull = now();
+          _pullFailures = 0;
         } catch (e, st) {
           fail(e, st);
+          if (e is! DocPermissionDenied) {
+            _forcePull = true; // lượt kế tiếp chắc chắn kéo
+            retryPull = true;
+          }
         }
       }
     } while (_again && _online && !_disposed && !failed);
@@ -313,19 +321,31 @@ class SyncCoordinator {
             : (c.total == 0 ? SyncMode.synced : SyncMode.pending);
     _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt, errorCode: mode == SyncMode.error ? errorCode : null, errorDetail: mode == SyncMode.error ? errorDetail : null));
     final next = await db.outbox.nextRetryAt();
-    if (next != null && _online && !_disposed) {
-      final wait = next.difference(now());
-      _retry = scheduler.schedule(wait.isNegative ? Duration.zero : wait, () => unawaited(_run()));
-    } else if (_elsewhere > 0 && _online && !_disposed && _eligible()) {
+    if (_disposed || !_online) return report;
+    // Chỉ MỘT hẹn giờ: lấy việc tới sớm nhất trong hàng đợi gửi, không gian chung và lượt kéo lỗi.
+    Duration? wait;
+    void atMost(Duration d) {
+      final v = d.isNegative ? Duration.zero : d;
+      if (wait == null || v < wait!) wait = v;
+    }
+
+    var shared = false;
+    if (next != null) {
+      atMost(next.difference(now()));
+    } else if (_elsewhere > 0 && _eligible()) {
       // Hub nuốt lỗi từng không gian và `nextRetryAt` chỉ đọc DB gốc: còn thao tác chờ ở không gian chung thì tự thử lại (30 giây, gấp đôi mỗi lần, tối đa 10 phút).
-      final secs = (30 << _sharedAttempts.clamp(0, 5)).clamp(30, 600);
+      atMost(Duration(seconds: (30 << _sharedAttempts.clamp(0, 5)).clamp(30, 600)));
       _sharedAttempts++;
-      _retry = scheduler.schedule(Duration(seconds: secs), () {
-        _forcePull = true;
-        unawaited(_run());
-      });
+      shared = true;
     } else if (_elsewhere == 0) {
       _sharedAttempts = 0;
+    }
+    if (retryPull && _eligible() && _allowed) atMost(backoffDelay(++_pullFailures, jitter: engine.jitter()));
+    if (wait != null) {
+      _retry = scheduler.schedule(wait!, () {
+        if (shared) _forcePull = true;
+        unawaited(_run());
+      });
     }
     return report;
   }
