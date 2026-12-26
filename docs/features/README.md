@@ -8,6 +8,7 @@
 | [a11y-reading-order](a11y-reading-order/README.md) | Q75: thứ tự đọc của trình đọc màn hình ở 8 màn chính | WP-19 |  |
 | [a11y-reading-order-new-screens](a11y-reading-order-new-screens/README.md) | Q93: thứ tự đọc của trình đọc màn hình cho các màn đổi ở Q76–Q90 | WP-19 |  |
 | [a11y-semantics](a11y-semantics/README.md) | Trợ năng: kiểm toán Semantics, công tắc giảm chuyển động và chữ đậm |  |  |
+| [accent-text-contrast](accent-text-contrast/README.md) | Q278: chữ màu hổ phách đủ tương phản |  |  |
 | [account-delete-client](account-delete-client/README.md) | Xóa tài khoản ở máy khách (gói Spark, không Functions) |  |  |
 | [account-page](account-page/README.md) | Tài khoản và đăng nhập |  |  |
 | [analytics-allowlist-guard](analytics-allowlist-guard/README.md) | Q98: test quét mã giữ cho đo lường không bị lạm dụng | WP-15 |  |

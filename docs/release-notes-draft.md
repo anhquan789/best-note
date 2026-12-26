@@ -154,6 +154,7 @@
 
 ## Khác
 
+- Chữ nhỏ dùng accent trên nền sáng không đạt 4,5:1. _(nguồn: docs/features/accent-text-contrast)_
 - Xóa tài khoản ở máy khách (gói Spark, không Functions). _(nguồn: docs/features/account-delete-client)_
 - Người dùng xem mình đang đăng nhập bằng tài khoản nào (tên, email, Google hay Apple) và biết tài khoản không có mật khẩu riêng. _(nguồn: docs/features/account-page)_
 - Nội dung theo không gian, phần 2. _(nguồn: docs/features/app-content-by-workspace-2)_
