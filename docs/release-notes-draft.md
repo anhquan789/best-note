@@ -170,6 +170,7 @@
 - Máy chủ ghi kiểu gộp, còn payload bỏ hẳn khóa khi giá trị rỗng, nên máy khác vẫn giữ: lời nhắc đã bỏ của việc, giờ đã bỏ của việc, lặp đã tắt của sự kiện. _(nguồn: docs/features/cleared-fields-sync)_
 - Ghi chú nhiều bình luận tốn ít lượt đọc hơn; người bị gỡ quyền thấy đúng lý do thay vì "Thử lại". _(nguồn: docs/features/comments-paging)_
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
+- Ghi chú ngày và chế độ họp khi ghi chú vào thùng rác. _(nguồn: docs/features/daily-note-trashed)_
 - Người xem và người bình luận không còn thấy lệnh bấm không được. _(nguồn: docs/features/date-page-viewer-commands)_
 - Hai người dùng đăng nhập lần lượt trên cùng một máy **không bao giờ thấy dữ liệu của nhau**. _(nguồn: docs/features/db-per-user)_
 - Cài đặt › Lịch › Sự kiện mới có "Lời nhắc mặc định", chọn riêng cho sự kiện có giờ và cả ngày (cả ngày tính từ mốc 9:00). _(nguồn: docs/features/default-reminder)_
