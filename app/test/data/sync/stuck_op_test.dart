@@ -84,6 +84,20 @@ void main() {
     expect((await db.outbox.byStatus(OutboxStatus.pending)).single.opId, 'a2');
   });
 
+  test('bình luận đợi ghi chú của nó lên máy chủ trước (hoãn hay rớt mạng), bình luận của ghi chú khác vẫn gửi', () async {
+    OutboxOp comment(String id, String noteId) => OutboxOp(opId: id, entity: 'comment', entityId: 'c-$id', kind: OutboxKind.create, payload: '{"noteId":"$noteId","set":{}}', baseRevision: -1, createdAt: t0);
+    await db.outbox.enqueue(OutboxOp(opId: 'n', entity: 'note', entityId: 'bad', kind: OutboxKind.create, payload: '{}', baseRevision: 0, createdAt: t0));
+    await db.outbox.enqueue(comment('x', 'bad'));
+    await db.outbox.enqueue(comment('y', 'khac'));
+    await engine().syncOnce();
+    expect(g.applied.map((o) => o.opId), ['y']);
+    g.broken.clear();
+    await engine().syncOnce();
+    expect(g.applied.map((o) => o.opId), ['y'], reason: 'ghi chú chưa tới giờ hẹn thì bình luận vẫn đợi');
+    await nextPass();
+    expect(g.applied.map((o) => o.opId), ['y', 'n', 'x']);
+  });
+
   test('còn thao tác lỗi vẫn tải về, và Trung tâm đồng bộ vẫn nêu lỗi', () async {
     await db.outbox.enqueue(op('a', 'bad'));
     var pulls = 0;
