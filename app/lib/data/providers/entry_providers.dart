@@ -25,6 +25,6 @@ final entryAvailableProvider = Provider.family<bool, Entry>((ref, e) => switch (
       Entry.noteShare => ref.watch(shareAvailableProvider) && ref.watch(shareRepositoryProvider) is! UnavailableShareRepository,
       Entry.eventShare => ref.watch(shareLinkGatewayProvider) != null,
       Entry.inviteLink => ref.watch(inviteLinkGatewayProvider) != null,
-      // Hai màn thử nghiệm (gõ, gộp ngoại tuyến) chỉ dành cho bản phát triển.
+      // Ba màn thử (gõ, gộp ngoại tuyến, hoàn thành việc) dùng dữ liệu bịa: chỉ dành cho bản phát triển; router cũng chặn đường dẫn.
       Entry.labs => !ref.watch(releaseModeProvider),
     });

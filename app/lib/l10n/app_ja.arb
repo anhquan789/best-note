@@ -3852,5 +3852,10 @@
   "tplSaveDropped": "添付ファイル、コメント、担当者は含まれません。",
   "tplSaveAction": "テンプレートを保存",
   "tplSavedFromNote": "テンプレートとして保存しました",
-  "tplSavedView": "テンプレートを表示"
+  "tplSavedView": "テンプレートを表示",
+  "wsfAskNewLinkPlain": "招待した人に新しいリンクを依頼する",
+  "wsfAskNewInvitePlain": "招待した人に新しい招待を依頼する",
+  "wsfAskedPlain": "招待した人に連絡しました",
+  "wsfInviteExpiredTextPlain": "この招待リンクは期限切れです。招待した人に新しいリンクを依頼してください。",
+  "wsfWrongAccountPlain": "この招待は別のアカウント宛てです。正しいアカウントでログインしてください。"
 }

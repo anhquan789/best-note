@@ -201,10 +201,13 @@ class _JoinViewState extends State<JoinView> {
     return JoinShell(offline: widget.offline && inv.status == InviteStatus.valid, onClose: widget.onClose, body: _body(context));
   }
 
+  /// Câu có tên người mời; không biết tên thì câu trung tính.
+  String _named(String Function(String name) withName, String plain) => inv.inviterName.isEmpty ? plain : withName(inv.inviterName);
+
   Widget _toList() => PillButton(label: context.l10n.wsfBackToMyList, kind: BtnKind.text, onTap: widget.onClose);
 
   Widget _askButton(String label) => PillButton(
-        label: _asked ? context.l10n.wsfAskedName(inv.inviterName) : label,
+        label: _asked ? _named(context.l10n.wsfAskedName, context.l10n.wsfAskedPlain) : label,
         leading: _asking ? null : (_asked ? 'check' : 'mail'),
         onTap: _asked || _asking ? null : _ask,
       );
@@ -224,15 +227,15 @@ class _JoinViewState extends State<JoinView> {
         return StateBlock(
           art: const ToneArt(icon: 'clock', tone: NoteTone.warn),
           title: context.l10n.wsfInviteExpired,
-          text: context.l10n.wsfInviteExpiredText(inv.inviterName),
-          actions: [_askButton(context.l10n.wsfAskNewLink(inv.inviterName)), _toList()],
+          text: _named(context.l10n.wsfInviteExpiredText, context.l10n.wsfInviteExpiredTextPlain),
+          actions: [_askButton(_named(context.l10n.wsfAskNewLink, context.l10n.wsfAskNewLinkPlain)), _toList()],
         );
       case InviteStatus.revoked:
         return StateBlock(
           art: const ToneArt(icon: 'lock', tone: NoteTone.danger),
           title: context.l10n.wsfInviteRevoked,
           text: context.l10n.wsfInviteRevokedText,
-          actions: [_askButton(context.l10n.wsfAskNewInvite(inv.inviterName)), _toList()],
+          actions: [_askButton(_named(context.l10n.wsfAskNewInvite, context.l10n.wsfAskNewInvitePlain)), _toList()],
         );
       case InviteStatus.alreadyMember:
         return StateBlock(
@@ -245,7 +248,7 @@ class _JoinViewState extends State<JoinView> {
         return StateBlock(
           art: const ToneArt(icon: 'user', tone: NoteTone.warn),
           title: context.l10n.wsfWrongAccount,
-          text: context.l10n.wsfWrongAccountText(inv.sentTo, inv.currentEmail),
+          text: inv.sentTo.isEmpty || inv.currentEmail.isEmpty ? context.l10n.wsfWrongAccountPlain : context.l10n.wsfWrongAccountText(inv.sentTo, inv.currentEmail),
           actions: [PillButton(label: context.l10n.wsfSwitchAccount, leading: 'login', onTap: widget.onLogin), _toList()],
         );
       case InviteStatus.valid:
