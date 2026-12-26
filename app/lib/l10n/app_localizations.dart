@@ -2938,6 +2938,18 @@ abstract class AppLocalizations {
   /// **'Sửa việc'**
   String get dayEditTaskTitle;
 
+  /// No description provided for @dayTaskBlockGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dòng tạo ra việc này không còn trong ghi chú.'**
+  String get dayTaskBlockGone;
+
+  /// No description provided for @dayTaskNoteGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú của việc này không còn trên máy này.'**
+  String get dayTaskNoteGone;
+
   /// No description provided for @dayRemoveTime.
   ///
   /// In vi, this message translates to:

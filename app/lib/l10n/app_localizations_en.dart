@@ -1569,6 +1569,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dayEditTaskTitle => 'Edit task';
 
   @override
+  String get dayTaskBlockGone =>
+      'The line that created this task is no longer in the note.';
+
+  @override
+  String get dayTaskNoteGone =>
+      'The note for this task is no longer on this device.';
+
+  @override
   String get dayRemoveTime => 'Remove time (keep only the due date)';
 
   @override

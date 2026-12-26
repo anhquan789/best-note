@@ -790,6 +790,8 @@
   "dayTaskDate": "Ngày",
   "dayTaskName": "Tên việc",
   "dayEditTaskTitle": "Sửa việc",
+  "dayTaskBlockGone": "Dòng tạo ra việc này không còn trong ghi chú.",
+  "dayTaskNoteGone": "Ghi chú của việc này không còn trên máy này.",
   "dayRemoveTime": "Bỏ giờ (chỉ giữ ngày hạn)",
   "dayAddTaskTitle": "Thêm việc có hạn",
   "dayTaskHint": "Ví dụ: Gửi báo giá",

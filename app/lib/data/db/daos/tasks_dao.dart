@@ -44,7 +44,17 @@ class TasksDao {
     final q = _db.select(_db.taskRows)
       ..where((t) => _ws(t) & ((t.dueUtc.isBiggerOrEqualValue(w.fromUtc) & t.dueUtc.isSmallerThanValue(w.toUtc)) | (t.dueDate.isBiggerOrEqualValue(w.fromDay) & t.dueDate.isSmallerOrEqualValue(w.toDay))))
       ..orderBy(_order);
-    return [for (final r in await q.get()) _toModel(r)];
+    return _unhidden([for (final r in await q.get()) _toModel(r)]);
+  }
+
+  /// Mọi việc đang được hiện và nhắc: bỏ việc của ghi chú đang ở thùng rác (Q296; dữ liệu vẫn giữ, khôi phục thì hiện lại).
+  /// Ghi chú không có trong máy (đã xóa hẳn hay chưa kéo về, ví dụ ghi chú khóa) thì việc vẫn hiện.
+  Future<List<DayTask>> visible() async => _unhidden(await all());
+
+  Future<List<DayTask>> _unhidden(List<DayTask> tasks) async {
+    final rows = await (_db.select(_db.noteRows)..where((n) => n.deletedAt.isNotNull() & n.workspaceId.equals(_db.workspaceId))).get();
+    final trashed = {for (final n in rows) n.id};
+    return [for (final t in tasks) if (!trashed.contains(t.noteId)) t];
   }
 
   List<OrderClauseGenerator<$TaskRowsTable>> get _order => [(t) => OrderingTerm.asc(coalesce([t.dueUtc, t.dueDate])), (t) => OrderingTerm.asc(t.id)];

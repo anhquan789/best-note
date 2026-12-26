@@ -61,7 +61,7 @@ Future<({List<CalendarEvent> events, List<DayTask> tasks, Map<String, String> ow
   for (final wid in await base.knownWorkspaceIds()) {
     if (wid == active) continue;
     final db = wid == base.workspaceId ? base : AppDatabase.view(base, wid);
-    final es = await db.events.all(), ts = await db.tasks.all();
+    final es = await db.events.all(), ts = await db.tasks.visible();
     events.addAll(es);
     tasks.addAll(ts);
     for (final e in es) {

@@ -1520,6 +1520,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dayEditTaskTitle => 'タスクを編集';
 
   @override
+  String get dayTaskBlockGone => 'このタスクを作った行はノートにありません。';
+
+  @override
+  String get dayTaskNoteGone => 'このタスクのノートはこの端末にありません。';
+
+  @override
   String get dayRemoveTime => '時刻を外す（期限日のみ残す）';
 
   @override
