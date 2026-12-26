@@ -52,7 +52,8 @@ void main() {
     await _created(tester, overrides: [inviteLinkGatewayProvider.overrideWithValue(null)]);
     expect(find.text('Mời thành viên'), findsNothing);
     expect(find.text('Mời người đầu tiên'), findsNothing);
-    await tester.tap(find.textContaining('vào ghi chú'));
+    expect(find.text('Để sau, vào ghi chú'), findsNothing, reason: 'không có gì để làm sau');
+    await tester.tap(find.text('Mở ghi chú'));
     await _settle(tester);
     expect(find.text('NOTES'), findsOneWidget);
   });
