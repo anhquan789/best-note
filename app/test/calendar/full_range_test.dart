@@ -177,7 +177,7 @@ void main() {
     c.read(localWriteTickProvider.notifier).bump();
     await settle(tester);
     expect(c.read(calendarProvider).requireValue.eventById('moi'), isNotNull);
-    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: CalendarDatePage(day: day)))));
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: InheritedGoRouter(goRouter: router, child: Scaffold(body: CalendarDatePage(day: day))))));
     await settle(tester);
     expect(find.text('Vừa tạo'), findsWidgets);
     await close(tester);
