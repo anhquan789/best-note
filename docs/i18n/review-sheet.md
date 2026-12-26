@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3789 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3379; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3791 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3381; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -195,7 +195,7 @@ Tổng: 3789 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `importSkipTooLarge` | import | (nhóm: import) | {count} ghi chú quá lớn (hơn 900 KB) | {count} notes that are too large (over 900 KB) | 大きすぎるノート {count}件（900KB超） | {count} |  |
 | `importSkipBlocks` | import | (nhóm: import) | {count} khối nội dung không đọc được | {count} content blocks that could not be read | 読み取れないブロック {count}件 | {count} |  |
 | `importSkipImages` | import | (nhóm: import) | {count} hình ảnh | {count} images | 画像 {count}件 | {count} |  |
-| `importSkipOther` | import | (nhóm: import) | {events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú) | {events} events, {tasks} tasks, {templates} templates (only notes are imported) | 予定{events}件、タスク{tasks}件、テンプレート{templates}件（読み込むのはノートのみ） | {events}, {tasks}, {templates} |  |
+| `importAlso` | import | (nhóm: import) | {events} sự kiện, {tasks} việc, {templates} mẫu sẽ được nhập | Also importing: {events} events, {tasks} tasks, {templates} templates | 予定{events}件、タスク{tasks}件、テンプレート{templates}件も読み込みます | {events}, {tasks}, {templates} |  |
 | `importNewFolders` | import | (nhóm: import) | {count} thư mục mới sẽ được tạo | {count, plural, =1{1 new folder will be created} other{{count} new folders will be created}} | 新しいフォルダーを{count}件作成します | {count} |  |
 | `importConfirm` | import | (nhóm: import) | Nhập {count} ghi chú | {count, plural, one{Import 1 note} other{Import {count} notes}} | {count}件を読み込む | {count} |  |
 | `importDone` | import | (nhóm: import) | Đã nhập {count} ghi chú | {count, plural, one{Imported 1 note} other{Imported {count} notes}} | {count}件のノートを読み込みました | {count} |  |
@@ -432,7 +432,7 @@ Tổng: 3789 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3379)
+## Còn lại (3381)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1552,9 +1552,11 @@ Tổng: 3789 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `importPick` | import | (nhóm: import) | Chọn tệp | Choose a file | ファイルを選ぶ |  |  |
 | `importViewOnly` | import | (nhóm: import) | Bạn chỉ có quyền xem nên không nhập được ghi chú. | You can only view, so you cannot import notes. | 閲覧のみの権限のため、ノートを読み込めません。 |  |  |
 | `importSkipHead` | import | (nhóm: import) | KHÔNG ĐƯỢC NHẬP | NOT IMPORTED | 読み込まれないもの |  |  |
+| `importConfirmItems` | import | (nhóm: import) | Nhập | Import | 読み込む |  |  |
+| `importErrTooManyItems` | import | (nhóm: import) | Tệp có quá nhiều sự kiện, việc hoặc mẫu nên chưa nhập được. | This file has too many events, tasks or templates to import. | 予定、タスク、テンプレートが多すぎるため読み込めません。 |  |  |
 | `importCancel` | import | (nhóm: import) | Hủy | Cancel | キャンセル |  |  |
 | `importUndo` | import | (nhóm: import) | Hoàn tác | Undo | 元に戻す |  |  |
-| `importUndone` | import | (nhóm: import) | Đã chuyển các ghi chú vừa nhập vào thùng rác. | The imported notes were moved to the trash. | 読み込んだノートをゴミ箱に移動しました。 |  |  |
+| `importUndone` | import | (nhóm: import) | Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa. | Import undone: notes moved to the trash; the events, tasks and templates it created were deleted. | 読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。 |  |  |
 | `importErrTooLarge` | import | (nhóm: import) | Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén). | The file is too large to import (up to 5 MB, or 20 MB once a zip is unpacked). | ファイルが大きすぎるため読み込めません（最大5MB、zipは解凍後20MBまで）。 |  |  |
 | `importErrType` | import | (nhóm: import) | Chỉ nhập được tệp .zip, .md, .markdown hoặc .json. | Only .zip, .md, .markdown or .json files can be imported. | 読み込めるのは .zip、.md、.markdown、.json ファイルのみです。 |  |  |
 | `importErrBroken` | import | (nhóm: import) | Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo. | This file could not be read (damaged, or not exported by this app). Nothing was created. | このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。 |  |  |
