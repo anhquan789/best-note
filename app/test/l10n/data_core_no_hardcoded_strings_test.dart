@@ -25,7 +25,6 @@ const _allowed = <String, String>{
   'data/meeting/meeting_notes.dart': 'tiêu đề khối LƯU trong ghi chú họp; đa ngôn ngữ hóa ở Q62',
   'data/meeting/text_to_event.dart': 'từ khóa phân tích câu thành sự kiện (vi/ja); đa ngôn ngữ hóa ở Q62',
   'data/models/calendar_event.dart': 'thông báo assert cho lập trình viên',
-  'data/models/invite.dart': 'dữ liệu mẫu của lời mời giả',
   'data/models/share_link.dart': 'ArgumentError cho lập trình viên',
   'data/privacy/crash_report.dart': 'dấu "[ẩn]" trong báo cáo lỗi gửi đi, không hiện cho người dùng',
   'data/providers/export_providers.dart': 'tên không gian dự phòng trong tên tệp xuất',

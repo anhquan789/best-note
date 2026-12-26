@@ -15,7 +15,7 @@ Widget host(Widget child, {bool dark = false, double scale = 1}) => MaterialApp(
     );
 
 JoinView view(InviteStatus s, {bool offline = false, WorkspaceRole role = WorkspaceRole.editor, Future<void> Function()? onJoin}) => JoinView(
-      invite: Invite(status: s, role: role),
+      invite: Invite(status: s, role: role, workspaceName: 'Studio Hoa Mai', inviterName: 'Linh Trần', memberCount: 6, sentTo: 'yamada@example.com', currentEmail: 'quan@example.com'),
       offline: offline,
       onClose: () {},
       onLogin: () {},

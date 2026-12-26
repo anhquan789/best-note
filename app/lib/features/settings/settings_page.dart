@@ -19,7 +19,7 @@ import 'settings_l10n.dart';
 import '../../data/providers/entry_providers.dart';
 
 /// Mục danh mục cần một cổng phía sau (Q262).
-const _entryOf = {'plan': Entry.plan, 'gcal': Entry.gcal, 'devices': Entry.devices, 'ime-lab': Entry.labs, 'merge-lab': Entry.labs};
+const _entryOf = {'plan': Entry.plan, 'gcal': Entry.gcal, 'devices': Entry.devices, 'ime-lab': Entry.labs, 'merge-lab': Entry.labs, 'day-done': Entry.labs};
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
 /// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa dùng được thì ẩn (Q262).
