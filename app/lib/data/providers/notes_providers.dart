@@ -44,7 +44,7 @@ final noteBodiesProvider = FutureProvider.autoDispose<NoteBodies>(
     ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
     if (!ref.watch(useLocalDataProvider)) return NoteBodies(const {});
     final records = await ref.watch(appDatabaseProvider).notes.listActive();
-    return NoteBodies({for (final r in records) r.id: noteBodyText(r.doc)});
+    return loadNoteBodies({for (final r in records) r.id: noteBodyText(r.doc)});
   },
   retry: (_, _) => null,
 );
