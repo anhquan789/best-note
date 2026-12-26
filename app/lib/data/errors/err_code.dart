@@ -16,6 +16,7 @@ enum ErrCode {
   pickDue,
   noPermMeetingNote,
   eventNotFoundDeleted,
+  itemDeletedElsewhere,
   occurrenceHasNote,
   noteSaveRetryOnline,
   noteLinkFailed,

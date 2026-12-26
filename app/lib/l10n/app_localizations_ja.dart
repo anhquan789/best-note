@@ -1038,6 +1038,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calNoTitle => '（名前なし）';
 
   @override
+  String get calRecreateEvent => '新しい予定として作り直す';
+
+  @override
   String get calSaveEvent => '予定を保存';
 
   @override
@@ -10999,6 +11002,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get errNoPermMeetingNote => 'ミーティングのノートを作成する権限がありません';
+
+  @override
+  String get errItemDeletedElsewhere => 'この項目は別の端末で削除されました。何も保存されていません。';
 
   @override
   String get errEventNotFoundDeleted => '予定が見つかりません（削除された可能性があります）。';

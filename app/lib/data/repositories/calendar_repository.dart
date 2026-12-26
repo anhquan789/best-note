@@ -38,6 +38,9 @@ class CalendarException implements Exception {
   final CalendarEvent? remote;
 
   bool get isConflict => remote != null;
+
+  /// Sự kiện đang sửa không còn (đã bị xóa ở nơi khác).
+  bool get isGone => message == ErrCode.eventNotFoundElsewhere.msg || message == ErrCode.eventNotFoundDeleted.msg;
   @override
   String toString() => message;
 }

@@ -67,6 +67,7 @@ extension ErrorL10n on AppLocalizations {
         ErrCode.pickDue => errPickDue,
         ErrCode.noPermMeetingNote => errNoPermMeetingNote,
         ErrCode.eventNotFoundDeleted => errEventNotFoundDeleted,
+        ErrCode.itemDeletedElsewhere => errItemDeletedElsewhere,
         ErrCode.occurrenceHasNote => errOccurrenceHasNote,
         ErrCode.noteSaveRetryOnline => errNoteSaveRetryOnline,
         ErrCode.noteLinkFailed => errNoteLinkFailed,

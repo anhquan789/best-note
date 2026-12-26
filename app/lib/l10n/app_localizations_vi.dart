@@ -1073,6 +1073,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get calNoTitle => '(Chưa đặt tên)';
 
   @override
+  String get calRecreateEvent => 'Tạo lại thành sự kiện mới';
+
+  @override
   String get calSaveEvent => 'Lưu sự kiện';
 
   @override
@@ -11425,6 +11428,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errNoPermMeetingNote =>
       'Bạn không có quyền tạo ghi chú cho cuộc họp';
+
+  @override
+  String get errItemDeletedElsewhere =>
+      'Mục này đã bị xóa ở máy khác. Chưa lưu gì.';
 
   @override
   String get errEventNotFoundDeleted =>
