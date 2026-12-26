@@ -12055,6 +12055,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareSendFailed => '送信できませんでした。コピーは引き続き使えます。';
 
   @override
+  String get findReplaceToggle => '置換';
+
+  @override
+  String get findReplaceHint => '置換後の文字…';
+
+  @override
+  String get findReplaceOne => '置換';
+
+  @override
+  String get findReplaceAll => 'すべて置換';
+
+  @override
+  String findReplaced(int n) {
+    return '$n件置換しました';
+  }
+
+  @override
+  String get findReplaceMarksHint => '置換では、アクセント記号まで一致した箇所だけが対象です。';
+
+  @override
+  String get findReplaceFailed => '置換できませんでした。ノートを開き直してもう一度お試しください。';
+
+  @override
   String trashDeletedAt(String when) {
     return '削除済み · $when';
   }

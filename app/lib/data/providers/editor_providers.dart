@@ -1,4 +1,6 @@
 import '../../core/utils/inline_spans.dart';
+import '../../core/utils/note_find.dart' show FindMatch;
+import '../../core/utils/note_replace.dart';
 import 'dart:async';
 
 import '../errors/err_code.dart';
@@ -165,6 +167,30 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
 
   /// Đổi kiểu khối chữ. Bảng chỉ tạo bằng [insertTable] và không đổi sang kiểu khác (sẽ mất ô), nên bỏ qua.
   void setKind(String blockId, DocBlockKind k) => _editBlock(blockId, (b) => b.isTable || k == DocBlockKind.table ? b : b.copyWith(kind: k, done: k == DocBlockKind.task ? b.done : false));
+
+  /// Thay [matches] bằng [replacement] trong MỘT lần sửa (SCR-EDIT-FIND). Trả các khối trước khi thay để hoàn tác; rỗng nếu không đổi gì.
+  List<DocBlock> replaceMatches(List<FindMatch> matches, String replacement) {
+    _requireEdit();
+    final before = <DocBlock>[];
+    final blocks = [
+      for (final b in _s.doc.blocks)
+        () {
+          final ranges = [for (final m in matches) if (m.blockId == b.id && m.end <= b.text.length) (m.start, m.end)];
+          if (b.isTable || ranges.isEmpty) return b;
+          before.add(b);
+          final r = replaceRanges(b.text, b.spans, ranges, replacement);
+          return b.copyWith(text: r.text, spans: r.spans);
+        }(),
+    ];
+    if (before.isNotEmpty) _change(_s.doc.copyWith(blocks: blocks));
+    return before;
+  }
+
+  /// Trả lại các khối như trước lần thay (một bước hoàn tác).
+  void restoreBlocks(List<DocBlock> before) {
+    final old = {for (final b in before) b.id: b};
+    _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) old[b.id] ?? b]));
+  }
 
   void toggleDone(String blockId) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId && b.kind == DocBlockKind.task ? b.copyWith(done: !b.done) : b]));
 

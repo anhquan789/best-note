@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 257 thư mục chức năng.
+Tổng: 258 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -71,6 +71,7 @@ Tổng: 257 thư mục chức năng.
 | [editor-inline-format](editor-inline-format/README.md) | Định dạng chữ trong dòng: in đậm, nghiêng, gạch chân | WP-19 | `SCR-EDIT-NOTE` |
 | [editor-open-last](editor-open-last/README.md) | Q90: mở lại ghi chú đang sửa dở khi mở app | WP-15/WP-02 | `SCR-SET-NOTES` |
 | [editor-reads-notes-prefs](editor-reads-notes-prefs/README.md) | Q88: trình soạn thảo đọc cài đặt Ghi chú | WP-15/WP-02 | `SCR-SET-NOTES`, `SCR-EDITOR` |
+| [empty-trash-function](empty-trash-function/README.md) | Q265: máy chủ dọn thùng rác quá 30 ngày ở không gian chung |  |  |
 | [event-meeting-mode](event-meeting-mode/README.md) | Chế độ họp và Chữ thành sự kiện |  |  |
 | [event-note-series](event-note-series/README.md) | Chuỗi họp, so với lần trước, ghi chú của sự kiện đã xóa (lát 2) | WP-09 | `SCR-EVN-SERIES`, `SCR-EVN-PREVIOUS`, `SCR-EVN-DELETED`, `SCR-MEET-SERIES` |
 | [event-note-sheet](event-note-sheet/README.md) | Ghi chú gắn với sự kiện (lát 1) | WP-09 | `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-OFFLINE` |
@@ -146,6 +147,7 @@ Tổng: 257 thư mục chức năng.
 | [note-attach-image](note-attach-image/README.md) | Tệp đính kèm và ảnh trong ghi chú (lát 1: lưu cục bộ) | WP-02 | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` |
 | [note-export-lock](note-export-lock/README.md) | Xuất ghi chú và khóa từng ghi chú |  |  |
 | [note-find-collapse](note-find-collapse/README.md) | Tìm trong ghi chú và gập/mở mục | WP-03 | `SCR-NOTE-FIND`, `SCR-NOTE-COLLAPSE` |
+| [note-find-replace](note-find-replace/README.md) | Q268: thay thế trong một ghi chú (SCR-EDIT-FIND) |  |  |
 | [note-long-doc](note-long-doc/README.md) | Ghi chú dài (5000+ khối) |  |  |
 | [note-readonly-outline](note-readonly-outline/README.md) | Ghi chú chỉ đọc theo vai trò và mục lục | WP-03 | `SCR-EDIT-READONLY`, `SCR-NOTE-OUTLINE` |
 | [note-style-checkdue-backlink](note-style-checkdue-backlink/README.md) | Màu/biểu tượng ghi chú, Checklist có hạn và nhắc, Liên kết giữa ghi chú |  |  |
@@ -202,7 +204,6 @@ Tổng: 257 thư mục chức năng.
 | [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
-| [save-note-as-template](save-note-as-template/README.md) | Q270: lưu ghi chú đang mở thành mẫu |  |  |
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
 | [search-filter-chips](search-filter-chips/README.md) | Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch" | WP-19 | `SCR-SRCH-HOME` |

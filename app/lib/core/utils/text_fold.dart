@@ -48,13 +48,16 @@ String _foldRuneRaw(int rune) {
   return b.toString();
 }
 
-Folded foldText(String s) {
+/// Chỉ hạ chữ và đổi toàn chiều → bán chiều, GIỮ dấu: dùng khi thay thế, để "ban" không khớp "bạn".
+String _lowerRune(int rune) => String.fromCharCode(rune >= 0xFF01 && rune <= 0xFF5E ? rune - 0xFEE0 : (rune == 0x3000 ? 0x20 : rune)).toLowerCase();
+
+Folded foldText(String s, {bool keepMarks = false}) {
   final out = StringBuffer();
   final starts = <int>[], ends = <int>[];
   var pos = 0;
   for (final rune in s.runes) {
     final len = rune > 0xFFFF ? 2 : 1;
-    final c = _foldRune(rune);
+    final c = keepMarks ? _lowerRune(rune) : _foldRune(rune);
     out.write(c);
     for (var j = 0; j < c.length; j++) {
       starts.add(pos);

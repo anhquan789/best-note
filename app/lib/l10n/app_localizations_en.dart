@@ -13045,6 +13045,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareSendFailed => 'Couldn\'t send. You can still copy it.';
 
   @override
+  String get findReplaceToggle => 'Replace';
+
+  @override
+  String get findReplaceHint => 'Replace with…';
+
+  @override
+  String get findReplaceOne => 'Replace';
+
+  @override
+  String get findReplaceAll => 'Replace all';
+
+  @override
+  String findReplaced(int n) {
+    return 'Replaced $n';
+  }
+
+  @override
+  String get findReplaceMarksHint => 'Replace matches accents exactly.';
+
+  @override
+  String get findReplaceFailed =>
+      'Couldn\'t replace. Reopen the note and try again.';
+
+  @override
   String trashDeletedAt(String when) {
     return 'Deleted · $when';
   }
