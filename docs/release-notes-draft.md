@@ -246,6 +246,7 @@
 - Tên người xóa ở Thùng rác và nút mời sau khi tạo không gian. _(nguồn: docs/features/trash-name-and-invite-cta)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
+- Cài đặt → Lịch → "Giờ làm việc": chọn giờ bắt đầu và kết thúc, chỉnh từng 30 phút bằng nút (có nhãn cho trình đọc màn hình). _(nguồn: docs/features/working-hours)_
 - Chủ sở hữu và quản trị viên đổi được tên, màu không gian chung; đổi tên hồ sơ thì thành viên khác thấy tên mới. _(nguồn: docs/features/workspace-info-real)_
 
 ## Nội bộ (không đưa vào Có gì mới)

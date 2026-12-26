@@ -332,6 +332,52 @@ class ShowWeekNumbersNotifier extends Notifier<bool> {
 
 final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(ShowWeekNumbersNotifier.new);
 
+const _workHoursKey = 'pref.cal.workHours';
+
+/// Bước chỉnh giờ làm việc (phút).
+const workingHoursStep = 30;
+
+/// Giờ làm việc trong ngày, tính bằng phút đồng hồ của múi giờ đang xem (0 ≤ [start] < [end] ≤ 24:00, bội 30).
+class WorkingHours {
+  const WorkingHours(this.start, this.end);
+  final int start, end;
+
+  static const standard = WorkingHours(9 * 60, 18 * 60);
+
+  bool get isValid => start >= 0 && end <= 24 * 60 && start < end && start % workingHoursStep == 0 && end % workingHoursStep == 0;
+
+  @override
+  bool operator ==(Object other) => other is WorkingHours && other.start == start && other.end == end;
+
+  @override
+  int get hashCode => Object.hash(start, end);
+}
+
+/// Lưu trên máy dạng "đầu-cuối"; dữ liệu hỏng về 9:00–18:00. Giá trị không hợp lệ khi đặt thì bỏ qua.
+class WorkingHoursNotifier extends Notifier<WorkingHours> {
+  @override
+  WorkingHours build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_workHoursKey);
+    } catch (_) {}
+    final m = raw is String ? RegExp(r'^(\d{1,4})-(\d{1,4})$').firstMatch(raw) : null;
+    final v = m == null ? null : WorkingHours(int.parse(m[1]!), int.parse(m[2]!));
+    return v != null && v.isValid ? v : WorkingHours.standard;
+  }
+
+  void setStart(int minutes) => _set(WorkingHours(minutes, state.end));
+  void setEnd(int minutes) => _set(WorkingHours(state.start, minutes));
+
+  void _set(WorkingHours v) {
+    if (!v.isValid) return;
+    state = v;
+    _save(ref.read(sharedPreferencesProvider), _workHoursKey, '${v.start}-${v.end}');
+  }
+}
+
+final workingHoursProvider = NotifierProvider<WorkingHoursNotifier, WorkingHours>(WorkingHoursNotifier.new);
+
 const _reduceMotionKey = 'pref.reduceMotion';
 const _boldTextKey = 'pref.boldText';
 const _highContrastKey = 'pref.highContrast';
