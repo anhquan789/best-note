@@ -5,13 +5,13 @@ enum InviteStatus { valid, needLogin, expired, revoked, alreadyMember, wrongAcco
 class Invite {
   const Invite({
     required this.status,
-    this.workspaceName = 'Studio Hoa Mai',
+    this.workspaceName = '',
     this.colorIndex = 0,
-    this.inviterName = 'Linh Trần',
+    this.inviterName = '',
     this.role = WorkspaceRole.editor,
-    this.memberCount = 6,
-    this.sentTo = 'yamada@example.com',
-    this.currentEmail = 'quan@example.com',
+    this.memberCount = 0,
+    this.sentTo = '',
+    this.currentEmail = '',
   });
   final InviteStatus status;
   final String workspaceName, inviterName, sentTo, currentEmail;

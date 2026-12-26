@@ -12153,4 +12153,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsCalReminderSameDay => '当日9:00';
+
+  @override
+  String get wsfAskNewLinkPlain => '招待した人に新しいリンクを依頼する';
+
+  @override
+  String get wsfAskNewInvitePlain => '招待した人に新しい招待を依頼する';
+
+  @override
+  String get wsfAskedPlain => '招待した人に連絡しました';
+
+  @override
+  String get wsfInviteExpiredTextPlain =>
+      'この招待リンクは期限切れです。招待した人に新しいリンクを依頼してください。';
+
+  @override
+  String get wsfWrongAccountPlain => 'この招待は別のアカウント宛てです。正しいアカウントでログインしてください。';
 }

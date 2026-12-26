@@ -37,6 +37,7 @@ import '../../features/calendar/event_paths.dart';
 import '../../features/folders/folders_page.dart';
 import '../../data/models/calendar_event.dart';
 import '../../data/providers/note_lock_providers.dart';
+import '../../data/providers/entry_providers.dart';
 import '../../features/calendar/task_done_page.dart';
 import '../../features/editor/editor_page.dart';
 import '../../features/attachments/attachments_page.dart';
@@ -142,6 +143,9 @@ import 'app_page.dart';
 import 'guards.dart';
 
 /// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
+/// Màn thử dùng dữ liệu bịa: bản phát hành mở thẳng đường dẫn thì về [safe] (Q282).
+String? _labsOnly(Ref ref, String safe) => ref.read(entryAvailableProvider(Entry.labs)) ? null : safe;
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
@@ -283,7 +287,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   appRoute(path: 'tasks', builder: (_, _) => const MeetingTasksPage()),
                   appRoute(path: 'series/:eventId', builder: (_, state) => MeetingSeriesPage(eventId: state.pathParameters['eventId'] ?? '')),
                 ]),
-                appRoute(path: 'day-done', builder: (_, _) => const TaskDonePage()),
+                appRoute(path: 'day-done', redirect: (_, _) => _labsOnly(ref, '/calendar'), builder: (_, _) => const TaskDonePage()),
                 appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
@@ -318,8 +322,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'setup', builder: (_, _) => const SetupPage()),
                 appRoute(path: 'studio', builder: (_, _) => const StudioPage()),
                 appRoute(path: 'reach', builder: (_, _) => const ReachPage()),
-                appRoute(path: 'ime', builder: (_, _) => const ImeLabPage()),
-                appRoute(path: 'merge-lab', builder: (_, _) => const MergeLabPage()),
+                appRoute(path: 'ime', redirect: (_, _) => _labsOnly(ref, '/settings'), builder: (_, _) => const ImeLabPage()),
+                appRoute(path: 'merge-lab', redirect: (_, _) => _labsOnly(ref, '/settings'), builder: (_, _) => const MergeLabPage()),
                 appRoute(path: 'security', builder: (_, _) => const SecurityPage()),
                 appRoute(path: 'report', builder: (_, st) => ReportPage(kind: ReportKind.values.firstWhere((k) => k.name == st.uri.queryParameters['kind'], orElse: () => ReportKind.note), contentId: st.uri.queryParameters['id'] ?? '', workspaceId: st.uri.queryParameters['ws'])),
                 appRoute(path: 'storage', builder: (_, _) => const StoragePage()),
