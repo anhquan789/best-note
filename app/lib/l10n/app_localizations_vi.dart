@@ -730,8 +730,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get newNoteViewOnlyTitle => 'Bạn chỉ có quyền xem';
 
   @override
-  String get newNoteViewOnlyText =>
-      'Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.';
+  String newNoteViewOnlyText(String name) {
+    return 'Vai trò hiện tại của bạn ở $name chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.';
+  }
 
   @override
   String get notesSwitchWorkspace => 'Chuyển không gian làm việc';
@@ -11722,13 +11723,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tplMeetTime => 'Thời gian';
 
   @override
-  String get tplMeetTimeBody => '[Ngày] · [Giờ] · Phòng Sen';
+  String get tplMeetTimeBody => '[Ngày] · [Giờ] · [Phòng]';
 
   @override
   String get tplMeetAttendees => 'Người tham dự';
 
   @override
-  String get tplMeetAttendeesBody => '@Quân  @Linh  @田中';
+  String get tplMeetAttendeesBody => '[@người tham dự]';
 
   @override
   String get tplMeetAgenda => 'Chương trình';
@@ -11819,7 +11820,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tplMinWho => '出席者 · Người dự';
 
   @override
-  String get tplMinWhoBody => '田中 · 佐藤 · Quân · Linh';
+  String get tplMinWhoBody => '[Tên những người có mặt]';
 
   @override
   String get tplMinTopics => '議題 · Nội dung';

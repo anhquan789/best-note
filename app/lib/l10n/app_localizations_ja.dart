@@ -706,8 +706,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get newNoteViewOnlyTitle => '閲覧のみの権限です';
 
   @override
-  String get newNoteViewOnlyText =>
-      'Studio Hoa Maiでの現在の役割ではノートを作成できません。管理者に権限の変更を依頼するか、別のワークスペースに切り替えてください。';
+  String newNoteViewOnlyText(String name) {
+    return '$nameでの現在の役割ではノートを作成できません。管理者に権限の変更を依頼するか、別のワークスペースに切り替えてください。';
+  }
 
   @override
   String get notesSwitchWorkspace => 'ワークスペースを切り替え';
@@ -11271,13 +11272,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tplMeetTime => '日時';
 
   @override
-  String get tplMeetTimeBody => '[日付]・[時刻]・蓮の間';
+  String get tplMeetTimeBody => '[日付]・[時刻]・[会議室]';
 
   @override
   String get tplMeetAttendees => '参加者';
 
   @override
-  String get tplMeetAttendeesBody => '@Quan  @Linh  @田中';
+  String get tplMeetAttendeesBody => '[@参加者]';
 
   @override
   String get tplMeetAgenda => '議題';
@@ -11367,7 +11368,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tplMinWho => '出席者';
 
   @override
-  String get tplMinWhoBody => '田中 · 佐藤 · Quan · Linh';
+  String get tplMinWhoBody => '[出席者の名前]';
 
   @override
   String get tplMinTopics => '議題';

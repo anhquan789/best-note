@@ -11,6 +11,7 @@ import '../../core/widgets/workspace_switcher_sheet.dart';
 import '../../data/models/folder.dart';
 import '../../data/models/note_template.dart';
 import '../../data/providers/analytics_providers.dart';
+import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceProvider;
 import '../../data/providers/folders_providers.dart';
 import '../../data/providers/scoped_settings_providers.dart';
 import '../../data/providers/templates_providers.dart';
@@ -80,7 +81,7 @@ class _NewNotePageState extends ConsumerState<NewNotePage> {
       body = StateBlock(
         art: const ToneArt(icon: 'lock', tone: NoteTone.neutral),
         title: context.l10n.newNoteViewOnlyTitle,
-        text: context.l10n.newNoteViewOnlyText,
+        text: context.l10n.newNoteViewOnlyText(ref.watch(currentWorkspaceProvider)?.name ?? context.l10n.wsDefaultName),
         actions: [
           PillButton(label: context.l10n.notesSwitchWorkspace, kind: BtnKind.tonal, leading: 'users', expand: false, onTap: () => showWorkspaceSwitcher(context)),
           PillButton(label: context.l10n.quickBackToList, kind: BtnKind.text, expand: false, onTap: _close),

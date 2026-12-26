@@ -15,6 +15,7 @@ const _allowed = <String, String>{
   'settingsTextPreviewBody': 'đoạn xem trước cỡ chữ',
   'settingsTextPreviewTask': 'đoạn xem trước cỡ chữ',
   'notifFlowPreviewTaskTitle': 'thông báo minh họa ở màn xin quyền',
+  'authDemoRoom': 'thẻ lịch minh họa ở màn chào',
   'taskDoneAssignee': 'màn thử "Hoàn thành việc đến hạn", toàn dữ liệu minh họa',
   'editSimImeInsert': 'màn thử bộ gõ (khu thử nghiệm)',
   'editSimImeInsertText': 'màn thử bộ gõ (khu thử nghiệm)',
