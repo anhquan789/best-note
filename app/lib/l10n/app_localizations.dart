@@ -7569,6 +7569,12 @@ abstract class AppLocalizations {
   /// **'Tệp lớn hơn 5 MB nên không nhập được.'**
   String get importErrTooLarge;
 
+  /// No description provided for @importErrTooMany.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp có hơn {max} ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp.'**
+  String importErrTooMany(int max);
+
   /// No description provided for @importErrType.
   ///
   /// In vi, this message translates to:

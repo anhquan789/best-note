@@ -4277,6 +4277,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The file is larger than 5 MB, so it cannot be imported.';
 
   @override
+  String importErrTooMany(int max) {
+    return 'The file has more than $max notes, so nothing was imported. Split it into smaller files.';
+  }
+
+  @override
   String get importErrType =>
       'Only .md, .markdown or .json files can be imported.';
 

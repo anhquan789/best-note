@@ -4043,6 +4043,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importErrTooLarge => 'ファイルが5MBを超えるため読み込めません。';
 
   @override
+  String importErrTooMany(int max) {
+    return 'ファイルのノートが$max件を超えるため読み込めません。ファイルを分割してください。';
+  }
+
+  @override
   String get importErrType => '読み込めるのは .md、.markdown、.json ファイルのみです。';
 
   @override

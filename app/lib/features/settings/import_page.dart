@@ -39,6 +39,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       if (mounted) {
         setState(() => _error = switch (e.error) {
               ImportError.tooLarge => context.l10n.importErrTooLarge,
+              ImportError.tooMany => context.l10n.importErrTooMany(maxImportNotes),
               ImportError.wrongType => context.l10n.importErrType,
               ImportError.broken => context.l10n.importErrBroken,
               ImportError.empty => context.l10n.importErrEmpty,
@@ -59,8 +60,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           _result = null;
           _undone = false;
         });
-        final preview = parseNoteImport(file.name, file.bytes);
-        setState(() => _preview = preview);
+        final preview = await readNoteImport(file.name, file.bytes);
+        if (mounted) setState(() => _preview = preview);
       });
 
   Future<void> _confirm() => _guard(() async {

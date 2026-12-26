@@ -5,7 +5,9 @@ Cài đặt → Dữ liệu → "Nhập ghi chú" (người chỉnh sửa trở 
 - Nhận `.md`/`.markdown` (một ghi chú) và `du-lieu.json` trong gói xuất của app (giải nén trước; app chưa đọc thẳng tệp zip).
 - Luôn tạo ghi chú mới, không ghi đè. Màu, biểu tượng, thẻ đi theo (thẻ trùng tên thì dùng thẻ đang có). Tệp JSON xuất từ nay có thêm biểu tượng.
 - Xem trước nêu phần không nhập: thùng rác, ghi chú khóa, ghi chú hơn 900 KB, khối hỏng, hình ảnh, sự kiện/việc/mẫu, thư mục.
-- Tệp hỏng, sai loại hoặc hơn 5 MB: báo rõ, không tạo gì.
+- Tệp hỏng, sai loại, hơn 5 MB hoặc hơn 500 ghi chú: báo rõ, không tạo gì.
+- Nội dung tệp không được tin: id trong tệp bị bỏ (không ghi đè ghi chú có sẵn), biểu tượng và màu lạ về mặc định, tên thẻ cắt còn 24 ký tự.
+- Tệp hơn 200 KB được đọc ở luồng khác.
 - Hoàn tác đưa đúng những ghi chú vừa nhập vào thùng rác và gỡ thẻ do lượt đó tạo.
 
 Chuỗi mới chờ chủ dự án duyệt: `import*`, `settingsCatItemImport*` (vi/en/ja). Chọn tệp chưa thử trên máy thật.

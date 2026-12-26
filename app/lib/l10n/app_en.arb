@@ -1280,6 +1280,7 @@
   "importUndo": "Undo",
   "importUndone": "The imported notes were moved to the trash.",
   "importErrTooLarge": "The file is larger than 5 MB, so it cannot be imported.",
+  "importErrTooMany": "The file has more than {max} notes, so nothing was imported. Split it into smaller files.",
   "importErrType": "Only .md, .markdown or .json files can be imported.",
   "importErrBroken": "This file could not be read (damaged, or not exported by this app). Nothing was created.",
   "importErrEmpty": "The file has no notes to import.",

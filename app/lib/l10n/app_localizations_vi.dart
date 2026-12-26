@@ -4189,6 +4189,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importErrTooLarge => 'Tệp lớn hơn 5 MB nên không nhập được.';
 
   @override
+  String importErrTooMany(int max) {
+    return 'Tệp có hơn $max ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp.';
+  }
+
+  @override
   String get importErrType => 'Chỉ nhập được tệp .md, .markdown hoặc .json.';
 
   @override
