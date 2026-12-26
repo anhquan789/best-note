@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3804 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3392; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3805 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3393; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -434,7 +434,7 @@ Tổng: 3804 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3392)
+## Còn lại (3393)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1014,6 +1014,7 @@ Tổng: 3804 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `calColor7` | cal | (nhóm: cal) | Xám | Gray | グレー |  |  |
 | `dayCheckedOn` | day | (nhóm: day) | Bỏ đánh dấu hoàn thành | Unmark as done | 完了を解除 |  |  |
 | `dayCheckedOff` | day | (nhóm: day) | Đánh dấu hoàn thành | Mark as done | 完了にする |  |  |
+| `calOfflineAll` | cal | (nhóm: cal) | Mọi sự kiện đã lưu trên máy này đều xem được khi ngoại tuyến. | All events saved on this device can be viewed offline. | この端末に保存されたすべての予定はオフラインで表示できます。 |  |  |
 | `calOfflineKindCreate` | cal | (nhóm: cal) | Tạo mới | Created | 作成 |  |  |
 | `calOfflineKindUpdate` | cal | (nhóm: cal) | Đã sửa | Edited | 編集 |  |  |
 | `calOfflineKindDelete` | cal | (nhóm: cal) | Đã xóa | Deleted | 削除 |  |  |
@@ -2125,7 +2126,7 @@ Tổng: 3804 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `searchTitle` | search | (nhóm: search) | Tìm kiếm | Search | 検索 |  |  |
 | `searchHint` | search | (nhóm: search) | Tìm ghi chú và sự kiện… | Search notes and events… | ノートと予定を検索… |  |  |
 | `searchClearQuery` | search | (nhóm: search) | Xóa từ khóa | Clear search text | 検索語を消去 |  |  |
-| `searchOffline` | search | (nhóm: search) | Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng) | Offline — searching only notes and events loaded on this device (events about ±2 months) | オフライン — 端末に読み込み済みのノートと予定のみ検索します（予定は前後約2か月） |  |  |
+| `searchOffline` | search | (nhóm: search) | Ngoại tuyến — tìm trong ghi chú và sự kiện đã lưu trên máy này | Offline — searching the notes and events saved on this device | オフライン — この端末に保存されたノートと予定を検索しています |  |  |
 | `searchTabNotes` | search | (nhóm: search) | Ghi chú | Notes | ノート |  |  |
 | `searchTabEvents` | search | (nhóm: search) | Sự kiện | Events | 予定 |  |  |
 | `searchFilterAll` | search | (nhóm: search) | Tất cả | All | すべて |  |  |
