@@ -3834,5 +3834,11 @@
   "findReplaced": "Replaced {n}",
   "findReplaceMarksHint": "Replace matches accents exactly.",
   "findReplaceFailed": "Couldn't replace. Reopen the note and try again.",
-  "trashDeletedAt": "Deleted · {when}"
+  "trashDeletedAt": "Deleted · {when}",
+  "tplSaveTitle": "Save as template",
+  "tplSaveName": "Template name",
+  "tplSaveDropped": "Attachments, comments and assignees are not included.",
+  "tplSaveAction": "Save template",
+  "tplSavedFromNote": "Saved as template",
+  "tplSavedView": "View templates"
 }

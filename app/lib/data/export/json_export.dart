@@ -184,7 +184,7 @@ WorkspaceExport importJson(String json) {
           createdBy: m['createdBy'] is String ? m['createdBy'] as String : '',
           blocks: [
             for (final b in (m['blocks'] as List? ?? const []))
-              TemplateBlock(TemplateBlockKind.values.where((k) => k.name == (b as Map)['kind']).firstOrNull ?? TemplateBlockKind.paragraph, b['text'] is String ? b['text'] as String : ''),
+              TemplateBlock.fromWire(b as Map),
           ],
         )),
   );

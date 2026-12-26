@@ -6258,6 +6258,12 @@
       }
     }
   },
+  "tplSaveTitle": "Lưu thành mẫu",
+  "tplSaveName": "Tên mẫu",
+  "tplSaveDropped": "Không kèm tệp đính kèm, bình luận và người được giao.",
+  "tplSaveAction": "Lưu mẫu",
+  "tplSavedFromNote": "Đã lưu thành mẫu",
+  "tplSavedView": "Xem mẫu",
   "settingsCalReminder": "Lời nhắc mặc định",
   "settingsCalReminderHint": "Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được.",
   "settingsCalReminderTimed": "Sự kiện có giờ",

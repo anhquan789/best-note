@@ -110,7 +110,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
           if (b.kind == TemplateBlockKind.title) {
             title = b.text;
           } else {
-            fromTemplate.add(DocBlock(id: _newId(), kind: switch (b.kind) { TemplateBlockKind.heading => DocBlockKind.heading, TemplateBlockKind.task => DocBlockKind.task, _ => DocBlockKind.paragraph }, text: b.text));
+            fromTemplate.add(b.toDocBlock(_newId()));
           }
         }
         if (fromTemplate.isNotEmpty) blocks = fromTemplate;
