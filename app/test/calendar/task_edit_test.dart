@@ -6,6 +6,7 @@ import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
 import 'package:best_note/data/reminders/task_reminders.dart';
 import 'package:best_note/features/calendar/widgets/day_tasks.dart';
+import 'package:best_note/features/calendar/widgets/task_edit_sheet.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -150,8 +151,9 @@ void main() {
   });
 
   testWidgets('việc cũ trước năm 2000 (nhập từ tệp): bộ chọn ngày vẫn mở được', (tester) async {
-    await boot(tester, extra: [DayTask.dated(id: 'xua', title: 'Việc xưa', dueDate: DateTime.utc(1985, 3, 2))]);
-    await open(tester, 'xua');
+    await boot(tester);
+    showTaskEditSheet(tester.element(find.byType(ListView)), DayTask.dated(id: 'xua', title: 'Việc xưa', dueDate: DateTime.utc(1985, 3, 2)));
+    await settle(tester);
     await tester.tap(find.byKey(const Key('task-date')));
     await settle(tester);
     expect(tester.takeException(), isNull);

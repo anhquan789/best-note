@@ -103,6 +103,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(
           content: Text(l10n.dayTaskDeleted),
+          persist: false, // có nút thì Flutter mặc định giữ mãi
           action: SnackBarAction(
             label: l10n.noteActUndo,
             onPressed: () async {
@@ -119,10 +120,13 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
 
   /// Việc đã bị xóa ở nơi khác: người dùng chủ động tạo lại từ nội dung trên bảng.
   Future<void> _recreate() => _run(() async {
-        final t = widget.task;
-        final title = _fromNote ? t.title : _ctrl.text.trim();
-        final draft = await ref.read(tasksProvider.notifier).create(title, _day, timeMinutes: _time);
-        if (_remind != null) await ref.read(tasksProvider.notifier).edit(draft.id, remind: (minutes: _remind));
+        await ref.read(tasksProvider.notifier).recreate(
+              widget.task,
+              title: _fromNote ? null : _ctrl.text,
+              day: _day == _openedDay ? null : _day,
+              time: _time == _openedTime ? null : (minutes: _time),
+              remind: (minutes: _remind),
+            );
       });
 
   @override
@@ -206,7 +210,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
                 label: labels.dayLabel(_day),
                 kind: BtnKind.tonal,
                 onTap: () async {
-                  final picked = await showDatePicker(context: context, initialDate: _day, firstDate: DateTime(2000), lastDate: DateTime(2100));
+                  final picked = await showDatePicker(context: context, initialDate: _day, firstDate: pickerFirstDate, lastDate: pickerLastDate);
                   if (picked != null && mounted) setState(() => _day = dayOf(picked));
                 },
               ),

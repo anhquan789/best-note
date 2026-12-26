@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/models/member.dart';
 import '../theme/tokens.dart';
+import '../utils/calendar_dates.dart';
 import '../utils/calendar_labels.dart';
 import 'app_icon.dart';
 import 'app_widgets.dart';
@@ -63,7 +64,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
   DateTime _plus(int days) => DateTime(widget.today.year, widget.today.month, widget.today.day + days);
 
   Future<void> _pickDate() async {
-    final p = await showDatePicker(context: context, initialDate: _due, firstDate: DateTime(2000), lastDate: DateTime(2100));
+    final p = await showDatePicker(context: context, initialDate: _due, firstDate: pickerFirstDate, lastDate: pickerLastDate);
     if (p != null) setState(() => _due = DateTime(p.year, p.month, p.day));
   }
 
