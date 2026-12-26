@@ -12,7 +12,7 @@ import '../../l10n/l10n.dart';
 
 /// SCR-SET-STORAGE — dung lượng DB trên máy và số bản ghi theo loại.
 /// Chưa có ảnh, tệp đính kèm, bộ nhớ đệm nên chưa có nút xóa hay tự dọn.
-/// TODO: theo không gian làm việc, xóa bộ nhớ đệm, tự dọn (khi có ảnh/tệp/bộ nhớ đệm thật).
+/// TODO(chờ chủ dự án): theo không gian làm việc, xóa bộ nhớ đệm, tự dọn (khi có ảnh/tệp/bộ nhớ đệm thật).
 class StoragePage extends ConsumerWidget {
   const StoragePage({super.key});
 

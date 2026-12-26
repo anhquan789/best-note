@@ -85,5 +85,5 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
 
 final shareProvider = AsyncNotifierProvider.autoDispose.family<ShareNotifier, ShareState, String>(ShareNotifier.new, retry: (_, _) => null);
 
-/// Tên không gian đang mở. TODO(M1): lấy từ không gian hiện tại (workspaces/{wid}.name) khi có Firebase.
+/// Tên không gian đang mở.
 final currentWorkspaceNameProvider = Provider<String>((ref) => ref.watch(currentWorkspaceProvider)?.name ?? '');

@@ -22,7 +22,7 @@ import 'sheet_parts.dart';
 /// SCR-SHARE-NOTE — sheet chia sẻ ghi chú: liên kết thành viên (mở theo vai trò của từng người, không cấp thêm quyền)
 /// hoặc liên kết công khai (chỉ chủ/quản trị viên bật, có xác nhận). Sao chép liên kết; "Gửi…" chờ bảng chia sẻ của hệ điều hành.
 /// Trạng thái: default, ngoại tuyến (có/chưa có liên kết), thùng rác, không có quyền xem, loading, error.
-/// "Gửi" đi qua [sharePortProvider]. TODO(M4): trang xem công khai.
+/// "Gửi" đi qua [sharePortProvider]. TODO(chờ chủ dự án): trang xem công khai.
 Future<void> showShareNoteSheet(BuildContext context, {required String noteId, required String title}) {
   final container = ProviderScope.containerOf(context);
   return showModalBottomSheet<void>(

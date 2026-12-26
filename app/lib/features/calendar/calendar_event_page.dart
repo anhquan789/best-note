@@ -35,7 +35,6 @@ import '../../data/providers/entry_providers.dart';
 
 /// SCR-CAL-EVENT — chi tiết sự kiện: tiêu đề + màu, đếm ngược trong ngày, ngày giờ (kèm múi giờ gốc nếu khác), dải ngày, ghi chú,
 /// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
-/// TODO(M4): lặp (RRULE) và phạm vi sửa/xóa, người tham gia, địa điểm/liên kết họp, ghi chú sự kiện, chia sẻ, nhân bản, lời nhắc.
 class CalendarEventPage extends ConsumerWidget {
   const CalendarEventPage({super.key, required this.eventId, this.occurrenceStart});
   final String eventId;

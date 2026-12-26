@@ -8,7 +8,7 @@ import 'note_lock_providers.dart';
 import 'notification_prefs_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Release chưa có cổng thật (TODO M1: FCM + Firestore) nên null → giao diện báo "chưa khả dụng".
+/// Release chưa có cổng thật (TODO(chờ chủ dự án): nối máy chủ) nên null → giao diện báo "chưa khả dụng".
 final inboxRepositoryProvider = Provider<NotificationInboxRepository?>((ref) => ref.watch(releaseModeProvider) ? null : FakeNotificationInboxRepository());
 
 /// Hộp thông báo: chỉ giữ loại người dùng đang bật; đánh dấu đã đọc cập nhật lạc quan, lỗi thì hoàn lại.

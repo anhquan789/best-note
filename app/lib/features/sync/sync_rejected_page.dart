@@ -21,7 +21,7 @@ enum _Done { none, kept, discarded }
 
 /// SCR-SYNC-REJECTED — thay đổi bị máy chủ từ chối (mất quyền, ghi chú đã bị xóa...). Không bao giờ tự xóa chữ đã gõ:
 /// giữ thành ghi chú mới (từ Người chỉnh sửa), sao chép, hoặc bỏ (có xác nhận).
-/// TODO: chọn không gian đích khi tạo ghi chú mới (hiện một không gian) và tab "Trên máy chủ" (máy chủ chưa trả nội dung bị từ chối).
+/// TODO(chờ chủ dự án): chọn không gian đích khi tạo ghi chú mới (hiện một không gian) và tab "Trên máy chủ" (máy chủ chưa trả nội dung bị từ chối).
 class SyncRejectedPage extends ConsumerStatefulWidget {
   const SyncRejectedPage({super.key, required this.opId});
   final String opId;

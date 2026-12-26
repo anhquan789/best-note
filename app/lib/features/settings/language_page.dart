@@ -11,7 +11,6 @@ import '../../l10n/l10n.dart';
 import 'subpage_scaffold.dart';
 
 /// SCR-SET-LANG — chọn ngôn ngữ giao diện; đổi ngay. Nội dung người dùng viết không bị dịch.
-/// TODO(i18n): chuỗi còn lại của app đổi theo ngôn ngữ ở bước ARB.
 class LanguagePage extends ConsumerWidget {
   const LanguagePage({super.key});
 

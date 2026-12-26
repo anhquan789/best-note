@@ -41,7 +41,6 @@ import '../../core/widgets/sync_text.dart';
 import '../../data/providers/sync_providers.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
-/// TODO(M4): múi giờ của sự kiện, lặp (và hộp thoại phạm vi), người tham gia, địa điểm, lời nhắc, tạo ghi chú sự kiện.
 class CalendarEventEditPage extends ConsumerWidget {
   const CalendarEventEditPage({super.key, required this.eventId, this.occurrenceStart}) : draft = null;
 

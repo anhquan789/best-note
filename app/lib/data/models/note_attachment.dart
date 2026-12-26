@@ -1,5 +1,5 @@
 /// Trạng thái tệp đính kèm: [local] = đã lưu trên máy, chờ tải lên khi có mạng; [failed] = tải lên thất bại (giữ lại, có thể thử lại);
-/// [uploaded] = đã lên máy chủ. TODO(M2): chuyển trạng thái theo kết quả tải lên Storage thật; hiện chỉ có [local] và [failed].
+/// [uploaded] = đã lên máy chủ. TODO(chờ chủ dự án): chuyển trạng thái theo kết quả tải lên Storage thật; hiện chỉ có [local] và [failed].
 enum AttachmentStatus { local, failed, uploaded }
 
 /// Một tệp đính kèm của ghi chú (WP-02). [localPath] rỗng nếu chưa có tệp thật trên máy (bản giả/debug).

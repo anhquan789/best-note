@@ -15,7 +15,7 @@ class DriftTemplatesRepository implements TemplatesRepository {
   static String _anon() => '';
   final AppDatabase db;
 
-  /// Tên người tạo ghi vào mẫu mới. TODO(M1): lấy từ hồ sơ Firebase Auth.
+  /// Tên người tạo ghi vào mẫu mới. TODO(chờ chủ dự án): lấy từ hồ sơ tài khoản.
   final String Function() actorName;
 
   /// Chữ lưu theo ngôn ngữ lúc tạo mẫu (mặc định tiếng Việt).

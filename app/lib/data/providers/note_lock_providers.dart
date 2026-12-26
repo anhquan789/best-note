@@ -11,7 +11,7 @@ import 'database_providers.dart';
 
 const _key = 'pref.noteLocks';
 
-/// Cấu hình khóa từng ghi chú, lưu cục bộ trên máy này (TODO(sync): theo tài khoản).
+/// Cấu hình khóa từng ghi chú, lưu cục bộ trên máy này (TODO(chờ chủ dự án): đồng bộ theo tài khoản).
 class NoteLockSettingsNotifier extends Notifier<Map<String, NoteLockSettings>> {
   @override
   Map<String, NoteLockSettings> build() => decodeNoteLocks(ref.read(sharedPreferencesProvider)?.getString(_key));

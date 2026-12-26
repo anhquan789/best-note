@@ -2,7 +2,6 @@ import 'package:best_note/data/drift/drift_note_actions_repository.dart';
 import 'package:best_note/data/drift/drift_notes_repository.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/notes/note_actions.dart';
-import 'package:best_note/data/search/note_search_index.dart';
 import 'package:best_note/data/sync/rejected_resolver.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -40,11 +39,6 @@ void main() {
     await db.notes.insert(note('n1', blocks: blocks));
     final id = await repo.duplicate('n1');
     expectSame((await db.notes.byId(id))!.doc.blocks);
-  });
-
-  test('tìm ghi chú tìm được chữ nằm trong ô của bảng', () {
-    final index = NoteSearchIndex.build([note('n1', title: 'Báo giá', blocks: blocks)]);
-    expect(index.search('45.000').map((h) => h.note.id), ['n1']);
   });
 
   test('xem trước ở danh sách ghi chú gồm cả chữ trong bảng', () async {

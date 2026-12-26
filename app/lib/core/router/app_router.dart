@@ -142,7 +142,6 @@ import 'app_page.dart';
 import 'guards.dart';
 
 /// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
-/// TODO(M1): bỏ qua onboarding khi đã có phiên đăng nhập (redirect theo trạng thái Auth).
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
@@ -204,7 +203,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(
                   path: 'editor',
                   // Chặn cả liên kết sâu: người không có quyền sửa không vào được trình soạn thảo "ghi chú mới".
-                  // TODO(M2-C): trình soạn thảo thật phải tự kiểm quyền và Security Rules vẫn là kiểm soát thật.
                   redirect: (context, state) => ref.read(currentRoleProvider).canEdit ? null : '/notes',
                   builder: (_, state) => EditorRoute(
                     start: state.uri.queryParameters['start'] ?? 'blank',

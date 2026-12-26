@@ -17,7 +17,7 @@ import 'note_links_strings.dart';
 
 /// SCR-NOTE-BACKLINK (Gói WP-04, lát 2) — liên kết giữa ghi chú: các liên kết `[[Tên ghi chú]]` trong ghi chú này (liên kết tới ghi chú đã xóa/đổi tên
 /// hiện "không còn", không mở được) và mục "Được nhắc ở" liệt kê ghi chú nhắc tới ghi chú này kèm đoạn trích tô sáng. Thêm liên kết bằng cách chọn ghi chú (chèn `[[…]]` vào cuối).
-/// Người xem/bình luận đọc được nhưng không thêm được. TODO: chip liên kết ngay trong thân văn bản (hiện hiển thị dạng chữ `[[…]]`).
+/// Người xem/bình luận đọc được nhưng không thêm được. TODO(chờ chủ dự án): chip liên kết ngay trong thân văn bản (hiện hiển thị dạng chữ `[[…]]`).
 /// Trạng thái: default, rỗng từng mục, đang tải, lỗi.
 class NoteLinksPage extends ConsumerStatefulWidget {
   const NoteLinksPage({super.key, required this.noteId});

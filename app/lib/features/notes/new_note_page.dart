@@ -20,7 +20,6 @@ import '../../data/providers/sync_providers.dart';
 
 /// SCR-NOTE-NEW — chọn nơi lưu và cách bắt đầu: ghi chú trống, checklist, ghi chú nhanh hoặc từ mẫu.
 /// Trạng thái: default, không có quyền (chỉ xem), ngoại tuyến (lưu trên máy), mẫu đang tải / lỗi / rỗng.
-/// TODO: nối trình soạn thảo thật (hiện mở trang giữ chỗ `/notes/editor`) và màn Ghi chú nhanh.
 class NewNotePage extends ConsumerStatefulWidget {
   const NewNotePage({super.key});
 

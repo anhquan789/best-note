@@ -40,7 +40,7 @@ MembersRepository _ownMembersRepository(Ref ref) {
   return FakeMembersRepository();
 }
 
-/// Id của người đang dùng app. Phiên cục bộ dùng id người dùng cục bộ; TODO(M1): lấy từ Firebase Auth uid.
+/// Id của người đang dùng app. Phiên cục bộ dùng id người dùng cục bộ.
 final meIdProvider = Provider<String>((ref) => ref.watch(soleUserModeProvider) ? ref.watch(currentUserIdProvider) : FakeMembersRepository.meId);
 
 /// Vai trò [actor] được phép gán cho [target] đang giữ [from]? Chủ sở hữu không đổi được qua đây (dùng "Chuyển quyền chủ sở hữu").
