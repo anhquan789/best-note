@@ -85,8 +85,8 @@ void main() {
   testWidgets('mọi sự kiện chưa có ghi chú, gần hôm nay xếp trước', (tester) async {
     await open(tester);
     expect(find.byKey(const Key('picker-co-ghi-chu')), findsNothing);
-    expect(top(tester, 'gan') < top(tester, 'cu'), isTrue);
-    expect(top(tester, 'cu') < top(tester, 'xa'), isTrue);
+    expect(top(tester, 'gan') < top(tester, 'xa'), isTrue);
+    expect(top(tester, 'xa') < top(tester, 'cu'), isTrue);
     await close(tester);
   });
 
