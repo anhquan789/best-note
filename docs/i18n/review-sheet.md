@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3791 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3381; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3793 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3381; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3791 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (357)
+## Chuỗi có tham số hoặc số nhiều (359)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -198,6 +198,8 @@ Tổng: 3791 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `importAlso` | import | (nhóm: import) | {events} sự kiện, {tasks} việc, {templates} mẫu sẽ được nhập | Also importing: {events} events, {tasks} tasks, {templates} templates | 予定{events}件、タスク{tasks}件、テンプレート{templates}件も読み込みます | {events}, {tasks}, {templates} |  |
 | `importNewFolders` | import | (nhóm: import) | {count} thư mục mới sẽ được tạo | {count, plural, =1{1 new folder will be created} other{{count} new folders will be created}} | 新しいフォルダーを{count}件作成します | {count} |  |
 | `importConfirm` | import | (nhóm: import) | Nhập {count} ghi chú | {count, plural, one{Import 1 note} other{Import {count} notes}} | {count}件を読み込む | {count} |  |
+| `importSkipItems` | import | (nhóm: import) | {count} sự kiện, việc hoặc mẫu không dùng được | {count, plural, one{1 event, task or template that can't be used} other{{count} events, tasks or templates that can't be used}} | 使用できない予定・タスク・テンプレート {count}件 | {count} |  |
+| `importDoneItems` | import | (nhóm: import) | Đã nhập {notes} ghi chú, {events} sự kiện, {tasks} việc, {templates} mẫu | Imported: {notes} notes, {events} events, {tasks} tasks, {templates} templates | ノート{notes}件、予定{events}件、タスク{tasks}件、テンプレート{templates}件を読み込みました | {notes}, {events}, {tasks}, {templates} |  |
 | `importDone` | import | (nhóm: import) | Đã nhập {count} ghi chú | {count, plural, one{Imported 1 note} other{Imported {count} notes}} | {count}件のノートを読み込みました | {count} |  |
 | `importErrTooMany` | import | (nhóm: import) | Tệp có hơn {max} ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp. | The file has more than {max} notes, so nothing was imported. Split it into smaller files. | ファイルのノートが{max}件を超えるため読み込めません。ファイルを分割してください。 | {max} |  |
 | `settingsM2SetupStepOf` | settings | (nhóm: settings) | Bước {i}/{n} | Step {i}/{n} | ステップ {i}/{n} | {i}, {n} |  |
