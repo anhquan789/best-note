@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3802 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3390; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3804 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3392; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -434,7 +434,7 @@ Tổng: 3802 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3390)
+## Còn lại (3392)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -867,6 +867,8 @@ Tổng: 3802 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `dayTaskDate` | day | (nhóm: day) | Ngày | Date | 日付 |  |  |
 | `dayTaskName` | day | (nhóm: day) | Tên việc | Task name | タスク名 |  |  |
 | `dayEditTaskTitle` | day | (nhóm: day) | Sửa việc | Edit task | タスクを編集 |  |  |
+| `dayTaskBlockGone` | day | (nhóm: day) | Dòng tạo ra việc này không còn trong ghi chú. | The line that created this task is no longer in the note. | このタスクを作った行はノートにありません。 |  |  |
+| `dayTaskNoteGone` | day | (nhóm: day) | Ghi chú của việc này không còn trên máy này. | The note for this task is no longer on this device. | このタスクのノートはこの端末にありません。 |  |  |
 | `dayRemoveTime` | day | (nhóm: day) | Bỏ giờ (chỉ giữ ngày hạn) | Remove time (keep only the due date) | 時刻を外す（期限日のみ残す） |  |  |
 | `dayAddTaskTitle` | day | (nhóm: day) | Thêm việc có hạn | Add task with due date | 期限付きタスクを追加 |  |  |
 | `dayTaskHint` | day | (nhóm: day) | Ví dụ: Gửi báo giá | For example: Send the quote | 例：見積書を送る |  |  |
