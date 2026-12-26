@@ -125,6 +125,16 @@ void main() {
     expect((await _launch()).read(currentWorkspaceIdProvider), localWorkspaceId);
   });
 
+  test('rời không gian cuối cùng (mã rỗng): không nhớ mã rỗng, mở lại về cá nhân', () async {
+    await _useShared();
+    final c = await _launch();
+    c.read(currentWorkspaceIdProvider.notifier).set('');
+    c.dispose();
+    final again = await _launch();
+    expect(again.read(currentWorkspaceIdProvider), localWorkspaceId);
+    expect(again.read(currentRoleProvider), WorkspaceRole.owner);
+  });
+
   test('chỉ vắng khỏi danh sách mà máy chủ vẫn ghi là thành viên: không kết luận bị gỡ', () async {
     await _useShared();
     await store.commit([DocWrite.delete('users/$uid/memberships/b')]);
