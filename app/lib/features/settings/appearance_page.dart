@@ -19,12 +19,13 @@ class AppearancePage extends ConsumerWidget {
     final t = context.tokens;
     final mode = ref.watch(themeModeProvider);
     final offline = ref.watch(offlineProvider);
+    final contrast = ref.watch(highContrastProvider) || MediaQuery.highContrastOf(context);
     final platformDark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
 
     Widget card(ThemeMode m, String label, String icon, Brightness? preview) {
       final on = mode == m;
       final pb = preview ?? (platformDark ? Brightness.dark : Brightness.light);
-      final pt = buildTheme(pb).extension<AppTokens>()!;
+      final pt = buildTheme(pb, highContrast: contrast).extension<AppTokens>()!;
       return Semantics(
         button: true,
         selected: on,

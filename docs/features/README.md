@@ -95,6 +95,7 @@ Tổng: 264 thư mục chức năng.
 | [haptics-setting-effect](haptics-setting-effect/README.md) | Rung và âm thanh thao tác theo đúng cài đặt (Q257) |  |  |
 | [help-faq](help-faq/README.md) | Trợ giúp (câu hỏi thường gặp) |  |  |
 | [hide-unavailable-entries](hide-unavailable-entries/README.md) | Q262: ẩn lối vào dẫn tới "chưa khả dụng ở bản này" |  |  |
+| [high-contrast](high-contrast/README.md) | Q272: tăng độ tương phản |  |  |
 | [i18n-calendar](i18n-calendar/README.md) | Đa ngôn ngữ cho nhóm Lịch (Q48, phần 2/2) |  |  |
 | [i18n-data-layer-1](i18n-data-layer-1/README.md) | Q61 lát 1: nhật ký cài đặt theo ngôn ngữ (chữ ở tầng `data/`) |  |  |
 | [i18n-data-layer-2](i18n-data-layer-2/README.md) | Q61 lát 2: mẫu ghi chú có sẵn theo ngôn ngữ |  |  |

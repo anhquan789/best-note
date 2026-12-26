@@ -1684,6 +1684,8 @@
   "settingsA11yHead": "Trợ năng",
   "settingsA11yMotion": "Giảm chuyển động",
   "settingsA11yMotionHint": "Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.",
+  "settingsA11yContrast": "Tăng độ tương phản",
+  "settingsA11yContrastHint": "Chữ phụ và đường viền rõ hơn. Cộng với cài đặt của máy.",
   "settingsA11yBold": "Chữ đậm",
   "settingsA11yBoldHint": "Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy.",
   "settingsTextTitle": "Cỡ chữ và trợ năng",
