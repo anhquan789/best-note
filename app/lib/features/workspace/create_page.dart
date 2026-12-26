@@ -281,9 +281,11 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           const SizedBox(height: AppTokens.s4),
           PillButton(label: context.l10n.wsfInviteMembers, leading: 'user_plus', onTap: _invite),
           const SizedBox(height: AppTokens.s2),
-        ] else
+          PillButton(label: context.l10n.wsfSkipToNotes, kind: BtnKind.text, onTap: _enterApp),
+        ] else ...[
           const SizedBox(height: AppTokens.s4),
-        PillButton(label: context.l10n.wsfSkipToNotes, kind: BtnKind.text, onTap: _enterApp),
+          PillButton(label: context.l10n.wsfOpenNotes, onTap: _enterApp),
+        ],
       ]);
 }
 
