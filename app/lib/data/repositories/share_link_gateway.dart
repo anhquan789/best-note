@@ -24,6 +24,7 @@ abstract class ShareLinkGateway {
 
 /// Cổng gửi ra ngoài app (bảng chia sẻ của hệ điều hành: Zalo, LINE…).
 abstract class SharePort {
-  /// [origin]: vị trí nút bấm (iPad neo popover). Người dùng đóng bảng chia sẻ không phải lỗi; lỗi nền tảng thì ném.
-  Future<void> shareText(String text, {Rect? origin});
+  /// [origin]: vị trí nút bấm (iPad neo popover). Trả true chỉ khi người dùng đã chọn nơi nhận; đóng bảng chia sẻ (hay nền tảng không cho biết)
+  /// trả false và không phải lỗi; lỗi nền tảng thì ném.
+  Future<bool> shareText(String text, {Rect? origin});
 }

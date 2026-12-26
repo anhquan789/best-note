@@ -38,8 +38,9 @@ class FakeSharePort implements SharePort {
   final sent = <String>[];
   final origins = <Rect?>[];
   @override
-  Future<void> shareText(String text, {Rect? origin}) async {
+  Future<bool> shareText(String text, {Rect? origin}) async {
     sent.add(text);
     origins.add(origin);
+    return true;
   }
 }

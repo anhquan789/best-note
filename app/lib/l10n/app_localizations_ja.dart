@@ -9263,11 +9263,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsfInviteLoading => '招待を読み込み中';
 
   @override
-  String wsfAskedName(String name) {
-    return '$nameにメッセージを送りました';
-  }
-
-  @override
   String get wsfInviteNotFound => '招待が見つかりません';
 
   @override
@@ -12269,12 +12264,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get wsfAskNewInvitePlain => '招待した人に新しい招待を依頼する';
 
   @override
-  String get wsfAskedPlain => '招待した人に連絡しました';
-
-  @override
   String get wsfInviteExpiredTextPlain =>
       'この招待リンクは期限切れです。招待した人に新しいリンクを依頼してください。';
 
   @override
   String get wsfWrongAccountPlain => 'この招待は別のアカウント宛てです。正しいアカウントでログインしてください。';
+
+  @override
+  String get wsfAskShared => 'メッセージを共有しました';
+
+  @override
+  String get wsfAskShareText => 'いただいた招待が使えなくなりました。新しい招待を送っていただけますか。';
 }

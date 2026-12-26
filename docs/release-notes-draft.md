@@ -194,6 +194,7 @@
 - Cài đặt → Dữ liệu → "Nhập ghi chú" (người chỉnh sửa trở lên): chọn tệp → xem trước → nhập → có thể Hoàn tác. _(nguồn: docs/features/import-notes)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" nhận thêm tệp.zip do app xuất. _(nguồn: docs/features/import-zip)_
 - Người mới không bị hứa đồng sửa thời gian thực, thứ app chưa có. _(nguồn: docs/features/intro-honest-copy)_
+- App không báo "đã nhắn" khi chưa gửi gì. _(nguồn: docs/features/invite-ask-honest)_
 - Liên kết mời dạng scheme riêng của app. _(nguồn: docs/features/invite-deep-link)_
 - Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
