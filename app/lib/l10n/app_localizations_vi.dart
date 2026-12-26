@@ -12554,4 +12554,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareSendFailed => 'Chưa gửi được. Bạn vẫn sao chép được.';
+
+  @override
+  String get settingsCalReminder => 'Lời nhắc mặc định';
+
+  @override
+  String get settingsCalReminderHint =>
+      'Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được.';
+
+  @override
+  String get settingsCalReminderTimed => 'Sự kiện có giờ';
+
+  @override
+  String get settingsCalReminderAllDay =>
+      'Sự kiện cả ngày (nhắc theo mốc 9:00)';
+
+  @override
+  String get settingsCalReminderSameDay => '9:00 cùng ngày';
 }

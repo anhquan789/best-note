@@ -3821,5 +3821,10 @@
   "settingsMoreOfflineLeadLocal": "Your notes, events and tasks are stored on this device, so you can read and edit them offline.",
   "connectivityResultNowLocal": "Works right away. The change is saved on this device.",
   "settingsSyncRuleNoneLocal": "Keep on this device.",
-  "shareSendFailed": "Couldn't send. You can still copy it."
+  "shareSendFailed": "Couldn't send. You can still copy it.",
+  "settingsCalReminder": "Default reminder",
+  "settingsCalReminderHint": "Only for new events. You can still change each event.",
+  "settingsCalReminderTimed": "Timed events",
+  "settingsCalReminderAllDay": "All-day events (counted from 9:00)",
+  "settingsCalReminderSameDay": "9:00 same day"
 }

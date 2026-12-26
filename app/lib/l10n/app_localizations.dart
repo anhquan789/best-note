@@ -22393,6 +22393,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa gửi được. Bạn vẫn sao chép được.'**
   String get shareSendFailed;
+
+  /// No description provided for @settingsCalReminder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời nhắc mặc định'**
+  String get settingsCalReminder;
+
+  /// No description provided for @settingsCalReminderHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được.'**
+  String get settingsCalReminderHint;
+
+  /// No description provided for @settingsCalReminderTimed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện có giờ'**
+  String get settingsCalReminderTimed;
+
+  /// No description provided for @settingsCalReminderAllDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sự kiện cả ngày (nhắc theo mốc 9:00)'**
+  String get settingsCalReminderAllDay;
+
+  /// No description provided for @settingsCalReminderSameDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'9:00 cùng ngày'**
+  String get settingsCalReminderSameDay;
 }
 
 class _AppLocalizationsDelegate
