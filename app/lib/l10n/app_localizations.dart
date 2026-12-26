@@ -1405,8 +1405,8 @@ abstract class AppLocalizations {
   /// No description provided for @newNoteViewOnlyText.
   ///
   /// In vi, this message translates to:
-  /// **'Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.'**
-  String get newNoteViewOnlyText;
+  /// **'Vai trò hiện tại của bạn ở {name} chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.'**
+  String newNoteViewOnlyText(String name);
 
   /// No description provided for @notesSwitchWorkspace.
   ///
@@ -21011,7 +21011,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplMeetTimeBody.
   ///
   /// In vi, this message translates to:
-  /// **'[Ngày] · [Giờ] · Phòng Sen'**
+  /// **'[Ngày] · [Giờ] · [Phòng]'**
   String get tplMeetTimeBody;
 
   /// No description provided for @tplMeetAttendees.
@@ -21023,7 +21023,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplMeetAttendeesBody.
   ///
   /// In vi, this message translates to:
-  /// **'@Quân  @Linh  @田中'**
+  /// **'[@người tham dự]'**
   String get tplMeetAttendeesBody;
 
   /// No description provided for @tplMeetAgenda.
@@ -21203,7 +21203,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplMinWhoBody.
   ///
   /// In vi, this message translates to:
-  /// **'田中 · 佐藤 · Quân · Linh'**
+  /// **'[Tên những người có mặt]'**
   String get tplMinWhoBody;
 
   /// No description provided for @tplMinTopics.

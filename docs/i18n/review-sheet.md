@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3347; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 346; còn lại 3346; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (345)
+## Chuỗi có tham số hoặc số nhiều (346)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -95,6 +95,7 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `noteViewsSortedBy` | note | (nhóm: note) | Sắp theo: {name} | Sorted by: {name} | 並べ替え：{name} | {name} |  |
 | `noteViewsRuleEditedWithin` | note | (nhóm: note) | Sửa trong {days} ngày | Edited in the last {days} days | 過去{days}日以内に編集 | {days} |  |
 | `noteViewsRuleEditedBetween` | note | (nhóm: note) | Sửa từ {from} đến {to} | Edited {from} to {to} | {from}〜{to}に編集 | {from}, {to} |  |
+| `newNoteViewOnlyText` | new | (nhóm: new) | Vai trò hiện tại của bạn ở {name} chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác. | Your current role in {name} can’t create notes. Ask an admin to raise your access, or switch to another workspace. | {name}での現在の役割ではノートを作成できません。管理者に権限の変更を依頼するか、別のワークスペースに切り替えてください。 | {name} |  |
 | `tplSaveNote` | tpl | (nhóm: tpl) | Mẫu mới lấy nội dung của mẫu “{name}” và dùng chung cho cả không gian làm việc. | The new template copies “{name}” and is shared with the whole workspace. | 新しいテンプレートは「{name}」の内容を引き継ぎ、ワークスペース全体で共有されます。 | {name} |  |
 | `tplSaved` | tpl | (nhóm: tpl) | Đã lưu mẫu “{name}” | Template “{name}” saved | テンプレート「{name}」を保存しました | {name} |  |
 | `tplDeleted` | tpl | (nhóm: tpl) | Đã xóa mẫu “{name}” | Template “{name}” deleted | テンプレート「{name}」を削除しました | {name} |  |
@@ -420,7 +421,7 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3347)
+## Còn lại (3346)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -620,7 +621,6 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `notesTitle` | notes | (nhóm: notes) | Ghi chú | Notes | ノート |  |  |
 | `newNoteTitle` | new | (nhóm: new) | Ghi chú mới | New note | 新しいノート |  |  |
 | `newNoteViewOnlyTitle` | new | (nhóm: new) | Bạn chỉ có quyền xem | You have view-only access | 閲覧のみの権限です |  |  |
-| `newNoteViewOnlyText` | new | (nhóm: new) | Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác. | Your current role in Studio Hoa Mai can’t create notes. Ask an admin to raise your access, or switch to another workspace. | Studio Hoa Maiでの現在の役割ではノートを作成できません。管理者に権限の変更を依頼するか、別のワークスペースに切り替えてください。 |  |  |
 | `notesSwitchWorkspace` | notes | (nhóm: notes) | Chuyển không gian làm việc | Switch workspace | ワークスペースを切り替え |  |  |
 | `newNoteSaveIn` | new | (nhóm: new) | Lưu vào | Save to | 保存先 |  |  |
 | `newNoteStartFrom` | new | (nhóm: new) | Bắt đầu từ | Start from | 開始方法 |  |  |
@@ -3532,9 +3532,9 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `tplMeetDesc` | tpl | (nhóm: tpl) | Thời gian, người dự, chương trình, quyết định và công việc. | Time, attendees, agenda, decisions and tasks. | 日時、参加者、議題、決定事項、タスク。 |  |  |
 | `tplMeetTitle` | tpl | (nhóm: tpl) | Họp: [Chủ đề] | Meeting: [Topic] | 会議：[議題] |  |  |
 | `tplMeetTime` | tpl | (nhóm: tpl) | Thời gian | Time | 日時 |  |  |
-| `tplMeetTimeBody` | tpl | (nhóm: tpl) | [Ngày] · [Giờ] · Phòng Sen | [Date] · [Time] · Lotus Room | [日付]・[時刻]・蓮の間 |  |  |
+| `tplMeetTimeBody` | tpl | (nhóm: tpl) | [Ngày] · [Giờ] · [Phòng] | [Date] · [Time] · [Room] | [日付]・[時刻]・[会議室] |  |  |
 | `tplMeetAttendees` | tpl | (nhóm: tpl) | Người tham dự | Attendees | 参加者 |  |  |
-| `tplMeetAttendeesBody` | tpl | (nhóm: tpl) | @Quân  @Linh  @田中 | @Quan  @Linh  @田中 | @Quan  @Linh  @田中 |  |  |
+| `tplMeetAttendeesBody` | tpl | (nhóm: tpl) | [@người tham dự] | [@attendees] | [@参加者] |  |  |
 | `tplMeetAgenda` | tpl | (nhóm: tpl) | Chương trình | Agenda | 議題 |  |  |
 | `tplMeetAgenda1` | tpl | (nhóm: tpl) | 1. Cập nhật tiến độ | 1. Progress update | 1. 進捗報告 |  |  |
 | `tplMeetAgenda2` | tpl | (nhóm: tpl) | 2. Vấn đề cần quyết | 2. Issues to decide | 2. 決定すべき事項 |  |  |
@@ -3564,7 +3564,7 @@ Tổng: 3745 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `tplMinWhen` | tpl | (nhóm: tpl) | 日時 · Thời gian | 日時 · Date and time | 日時 |  |  |
 | `tplMinDateBody` | tpl | (nhóm: tpl) | [2026/__/__] [__:__] | [2026/__/__] [__:__] | [2026/__/__] [__:__] |  |  |
 | `tplMinWho` | tpl | (nhóm: tpl) | 出席者 · Người dự | 出席者 · Attendees | 出席者 |  |  |
-| `tplMinWhoBody` | tpl | (nhóm: tpl) | 田中 · 佐藤 · Quân · Linh | 田中 · 佐藤 · Quan · Linh | 田中 · 佐藤 · Quan · Linh |  |  |
+| `tplMinWhoBody` | tpl | (nhóm: tpl) | [Tên những người có mặt] | [Names of people present] | [出席者の名前] |  |  |
 | `tplMinTopics` | tpl | (nhóm: tpl) | 議題 · Nội dung | 議題 · Topics | 議題 |  |  |
 | `tplMinNum` | tpl | (nhóm: tpl) | 1.  | 1.  | 1.  |  |  |
 | `tplMinDecisions` | tpl | (nhóm: tpl) | 決定事項 · Quyết định | 決定事項 · Decisions | 決定事項 |  |  |

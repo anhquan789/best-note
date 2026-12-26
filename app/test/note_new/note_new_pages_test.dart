@@ -6,6 +6,8 @@ import 'package:best_note/features/notes/new_note_page.dart';
 import 'package:best_note/features/notes/templates_page.dart';
 import 'package:best_note/data/providers/templates_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/providers/workspace_admin_providers.dart';
+import 'package:best_note/data/workspace/workspace_policy.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +41,7 @@ Future<GoRouter> pump(
   WorkspaceRole role = WorkspaceRole.owner,
   bool dark = false,
   double scale = 1,
+  String? workspace,
 }) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -60,6 +63,7 @@ Future<GoRouter> pump(
       offlineProvider.overrideWith(() => _Offline(offline)),
       syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       currentRoleProvider.overrideWith(() => _Role(role)),
+      if (workspace != null) currentWorkspaceProvider.overrideWithValue(WorkspaceSummary(id: 'w9', name: workspace, initial: 'P', colorIndex: 0, role: role)),
     ],
     child: MaterialApp.router(
       debugShowCheckedModeBanner: false,
@@ -84,6 +88,12 @@ void main() {
   setUpAll(() async {
     await loadTestFonts();
     useTolerantGoldenComparator();
+  });
+
+  testWidgets('màn chỉ có quyền xem gọi đúng tên không gian đang mở (Q242)', (tester) async {
+    await pump(tester, Which.newNote, role: WorkspaceRole.viewer, workspace: 'Phòng Thiết Kế');
+    expect(find.textContaining('ở Phòng Thiết Kế chưa cho tạo ghi chú'), findsOneWidget);
+    expect(find.textContaining('Hoa Mai'), findsNothing);
   });
 
   const cases = <String, ({Which w, FakeTemplatesScenario s, bool offline, WorkspaceRole role})>{

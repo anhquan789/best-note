@@ -222,6 +222,7 @@
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
 - Trước đây mở lại app luôn về không gian cá nhân. _(nguồn: docs/features/remember-workspace)_
 - Backlog: phần cuối. _(nguồn: docs/features/reminder-other-workspace)_
+- Người dùng không còn thấy tên của bản thiết kế (Studio Hoa Mai, Quân, Linh, 田中, Phòng Sen) như thể là dữ liệu của mình. _(nguồn: docs/features/sample-names-in-copy)_
 - Trình soạn thảo › Thêm › "Lưu thành mẫu": đặt tên (gợi ý sẵn tiêu đề ghi chú) rồi lưu vào mẫu của không gian đang mở. _(nguồn: docs/features/save-note-as-template)_
 - **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_
 - Mất phiên ngoài ý muốn → màn "Phiên hết hạn". _(nguồn: docs/features/session-expired-route)_
