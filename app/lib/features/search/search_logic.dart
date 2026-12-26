@@ -118,13 +118,14 @@ DateTime _startOf(CalendarEvent e) => e.startUtc ?? e.startDate!;
 
 /// Tìm trong tiêu đề, địa điểm và tiêu đề ghi chú liên kết ([noteTitles] theo `noteId`) của sự kiện. Mọi từ khóa phải khớp; bỏ dấu, không phân biệt
 /// hoa thường (như [searchNotes]). Điểm: tiêu đề x3, địa điểm x1, ghi chú liên kết +1. Truy vấn rỗng trả danh sách rỗng (màn hiện "gõ để tìm").
-/// Cùng điểm thì sự kiện bắt đầu sớm hơn đứng trước, rồi theo thứ tự gốc (sắp ổn định).
-List<EventHit> searchEvents(List<CalendarEvent> events, String query, {Map<String, String> noteTitles = const {}}) {
+/// Cùng điểm thì sự kiện gần hôm nay hơn đứng trước ([daysAway], nếu có), rồi sự kiện bắt đầu sớm hơn, rồi theo thứ tự gốc (sắp ổn định).
+List<EventHit> searchEvents(List<CalendarEvent> events, String query, {Map<String, String> noteTitles = const {}, int Function(CalendarEvent)? daysAway}) {
   final terms = queryTerms(query);
   if (terms.isEmpty) return const [];
   final folded = terms.map((t) => foldText(t).text).toList();
   final hits = <EventHit>[];
   final order = <EventHit, int>{};
+  final away = <EventHit, int>{}; // tính sẵn: đổi múi giờ trong hàm so sánh sẽ lặp lại hàng chục nghìn lần mỗi phím gõ
   for (final e in events) {
     final (nt, nl) = _foldedEvent(e);
     final noteTitle = e.noteId.isEmpty ? '' : foldText(noteTitles[e.noteId] ?? '').text;
@@ -146,11 +147,14 @@ List<EventHit> searchEvents(List<CalendarEvent> events, String query, {Map<Strin
     if (!ok) continue;
     final hit = EventHit(event: e, score: score, titleRanges: mergeRanges(tr), locationRanges: mergeRanges(lr), foldedMatch: fold && RegExp('[a-zA-Z]').hasMatch(query));
     order[hit] = hits.length;
+    away[hit] = daysAway?.call(e) ?? 0;
     hits.add(hit);
   }
   hits.sort((a, b) {
     final c = b.score.compareTo(a.score);
     if (c != 0) return c;
+    final near = away[a]!.compareTo(away[b]!);
+    if (near != 0) return near;
     final d = _startOf(a.event).compareTo(_startOf(b.event));
     return d != 0 ? d : order[a]!.compareTo(order[b]!);
   });
