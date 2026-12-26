@@ -63,17 +63,32 @@ class DriftTrashRepository implements TrashRepository {
   /// Chỉ xóa ghi chú đang ở thùng rác, không bao giờ xóa nhầm ghi chú còn dùng.
   /// Liên kết sự kiện ⇄ ghi chú trỏ tới nó được gỡ trong CÙNG giao dịch (lỗi ở đâu thì không ghi gì).
   @override
-  Future<void> purge(String id) async {
+  Future<void> purge(String id) => _purgeWhere(id, (_) async => true);
+
+  /// Như [purge] nhưng chỉ khi ghi chú đã quá hạn và không còn gì chờ xử lý (Q264). Kiểm lại TRONG giao dịch xóa nên ghi chú vừa
+  /// khôi phục (hoặc xóa lại) không bị đụng. [keepPending]: giữ cả ghi chú còn thao tác đang chờ gửi; xung đột/bị từ chối thì luôn giữ.
+  Future<bool> purgeExpired(String id, DateTime now, {required bool keepPending}) => _purgeWhere(id, (cur) async {
+        if (now.isBefore(_toTrashed(cur).expiresAt)) return false; // không dùng isExpired: nó làm tròn mất phút cuối
+        for (final status in [OutboxStatus.conflict, OutboxStatus.rejected, if (keepPending) OutboxStatus.pending]) {
+          if ((await db.outbox.byStatus(status)).any((o) => o.entity == 'note' && o.entityId == id)) return false;
+        }
+        return true;
+      });
+
+  Future<bool> _purgeWhere(String id, Future<bool> Function(NoteRecord) allow) async {
+    var done = false;
     final paths = await db.transaction(() async {
       final cur = await db.notes.byId(id);
-      if (cur == null || !cur.isTrashed) return const <String>[];
+      if (cur == null || !cur.isTrashed || !await allow(cur)) return const <String>[];
       // Đính kèm đi TRƯỚC khi xóa ghi chú (khóa ngoài sẽ xóa hàng đính kèm mà chưa xử lý outbox); cùng giao dịch nên lỗi thì không ghi gì.
       final files = await AttachmentCleanup(db, outbox).dropForNote(id);
       await db.notes.purge(id);
       await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
       await EventNoteCleanup(db, outbox).dropForNote(id);
+      done = true;
       return files;
     });
     await AttachmentCleanup.removeAfterCommit(removeFiles, paths);
+    return done;
   }
 }

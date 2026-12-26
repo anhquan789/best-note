@@ -239,7 +239,7 @@ Tổng: 254 thư mục chức năng.
 | [time-labels-past-midnight](time-labels-past-midnight/README.md) | Nhãn giờ tự đổi khi qua nửa đêm (Q248) |  |  |
 | [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
 | [transfer-show-target](transfer-show-target/README.md) | Màn xác nhận chuyển quyền cho thấy người nhận |  |  |
-| [trash-name-and-invite-cta](trash-name-and-invite-cta/README.md) | Q266: tên người xóa ở Thùng rác và nút mời sau khi tạo không gian |  |  |
+| [trash-auto-purge](trash-auto-purge/README.md) | Q264: tự xóa hẳn ghi chú cá nhân quá 30 ngày trong thùng rác |  |  |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |
