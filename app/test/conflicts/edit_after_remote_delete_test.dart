@@ -112,6 +112,22 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('sự kiện: xóa xong mà danh sách chưa kịp đọc lại thì kho báo, vẫn cho tạo lại', (tester) async {
+    final repo = FakeCalendarRepository();
+    final old = (await wait(tester, repo.load(_now))).events.firstWhere((e) => !e.isRecurring && !e.allDay);
+    await boot(tester, CalendarEventEditPage(eventId: old.id), [calendarRepositoryProvider.overrideWithValue(repo)]);
+    await tester.enterText(find.byType(TextField).first, 'Tên tôi vừa gõ');
+    final gone = repo.deleteEvent(old.id, revision: old.revision);
+    await settle(tester);
+    await gone;
+    await tester.tap(find.text(l.calSaveEvent));
+    await settle(tester);
+    expect(find.text(l.errEventNotFoundElsewhere), findsOneWidget);
+    expect(find.byKey(const Key('event-recreate')), findsOneWidget);
+    expect(find.text('Tên tôi vừa gõ'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('thư mục: Lưu báo đã bị xóa, giữ chữ, không báo đã lưu', (tester) async {
     final repo = FakeFoldersRepository();
     final c = await boot(tester, const FoldersPage(), [foldersRepositoryProvider.overrideWithValue(repo)]);
