@@ -316,9 +316,9 @@ class _ListViewState extends ConsumerState<_ListView> {
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
                       decoration: BoxDecoration(color: t.accent, borderRadius: BorderRadius.circular(AppTokens.rPill), boxShadow: t.elev2),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        RotatedBox(quarterTurns: _todayAbove ? 0 : 2, child: AppIcon.sm('arrow_up', color: t.ink)),
+                        RotatedBox(quarterTurns: _todayAbove ? 0 : 2, child: AppIcon.sm('arrow_up', color: t.onAccent)),
                         const SizedBox(width: AppTokens.s2),
-                        Text(labels.relativeDay(0), style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+                        Text(labels.relativeDay(0), style: ts(t.onAccent, AppTokens.tSm, w: FontWeight.w700)),
                       ]),
                     ),
                   ),
@@ -370,7 +370,7 @@ class _Group extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
               color: isToday ? t.accentSoft : t.surface2,
               child: Row(children: [
-                Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1))),
+                Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(isToday ? t.onAccent : t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1))),
                 const SizedBox(width: AppTokens.s3),
                 Expanded(child: Text(labels.agendaDay(day), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(isToday ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
                 if (rel.isNotEmpty)

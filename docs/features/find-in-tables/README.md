@@ -6,6 +6,7 @@ Trước đây màn Tìm trong ghi chú bỏ qua ô bảng nên báo "Không có
 - Bảng hiện đúng hàng cột, chỗ khớp được tô; nút Trước/Sau cuộn tới đúng ô. Bảng rộng cuộn ngang.
 - "Thay" và "Thay tất cả" đổi được chữ trong ô; một lần "Hoàn tác" trả lại cả khối chữ và bảng.
 - Khi thay vẫn phải khớp đúng dấu.
+- Chỗ đang chọn dùng chữ tối trên nền hổ phách (token `onAccent`), đọc được ở cả hai chế độ; ô "hôm nay" ở danh sách lịch cũng dùng token này.
 
 Không thêm chuỗi mới.
 

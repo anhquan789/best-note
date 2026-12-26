@@ -357,7 +357,7 @@ List<InlineSpan> _highlight(AppTokens t, String text, List<(FindMatch, bool)> ma
   var pos = 0;
   for (final (m, cur) in matches) {
     if (m.start > pos) spans.add(TextSpan(text: text.substring(pos, m.start)));
-    spans.add(TextSpan(text: text.substring(m.start, m.end), style: TextStyle(backgroundColor: cur ? t.accent : t.accentSoft, color: t.ink, fontWeight: cur ? FontWeight.w800 : null)));
+    spans.add(TextSpan(text: text.substring(m.start, m.end), style: TextStyle(backgroundColor: cur ? t.accent : t.accentSoft, color: cur ? t.onAccent : t.ink, fontWeight: cur ? FontWeight.w800 : null)));
     pos = m.end;
   }
   if (pos < text.length) spans.add(TextSpan(text: text.substring(pos)));
