@@ -7,6 +7,7 @@ import '../repositories/calendar_repository.dart' show CalendarException;
 import '../drift/drift_event_notes_repository.dart';
 import '../fake/fake_event_notes_repository.dart';
 import 'database_providers.dart';
+import 'silent_reload.dart';
 import '../meeting/meeting_notes.dart';
 import '../repositories/event_notes_repository.dart';
 
@@ -18,8 +19,24 @@ final eventNotesRepositoryProvider = Provider<EventNotesRepository>((ref) {
 
 /// Liên kết sự kiện ⇄ ghi chú (tờ họp). Lạc quan, hoàn lại khi lỗi, kiểm quyền (editor+) như `CalendarNotifier`.
 class EventNotesNotifier extends AsyncNotifier<List<EventNoteLink>> {
+  late SilentReload<List<EventNoteLink>> _reload;
+
   @override
-  Future<List<EventNoteLink>> build() => ref.watch(eventNotesRepositoryProvider).load();
+  Future<List<EventNoteLink>> build() {
+    // Liên kết kéo về từ máy khác tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q245).
+    _reload = SilentReload(
+      load: () async {
+        await future;
+        return ref.read(eventNotesRepositoryProvider).load();
+      },
+      apply: (d) {
+        if (state.hasValue) state = AsyncData(d);
+      },
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    return ref.watch(eventNotesRepositoryProvider).load();
+  }
 
   Future<void> link(EventNoteLink link) async {
     _needEdit(ErrCode.noPermAttachNote);
@@ -43,15 +60,15 @@ class EventNotesNotifier extends AsyncNotifier<List<EventNoteLink>> {
     if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(denied.msg);
   }
 
-  Future<void> _apply(List<EventNoteLink> before, List<EventNoteLink> after, Future<void> Function() write) async {
-    state = AsyncData(after);
-    try {
-      await write();
-    } catch (e) {
-      state = AsyncData(before);
-      throw CalendarException(e is CalendarException ? e.message : ErrCode.noteLinkSaveFailed.msg);
-    }
-  }
+  Future<void> _apply(List<EventNoteLink> before, List<EventNoteLink> after, Future<void> Function() write) => _reload.track(() async {
+        state = AsyncData(after);
+        try {
+          await write();
+        } catch (e) {
+          state = AsyncData(before);
+          throw CalendarException(e is CalendarException ? e.message : ErrCode.noteLinkSaveFailed.msg);
+        }
+      });
 }
 
 final eventNotesProvider = AsyncNotifierProvider.autoDispose<EventNotesNotifier, List<EventNoteLink>>(EventNotesNotifier.new, retry: (_, _) => null, dependencies: [eventNotesRepositoryProvider]);

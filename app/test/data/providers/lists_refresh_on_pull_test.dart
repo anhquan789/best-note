@@ -8,7 +8,9 @@ import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/note_template.dart';
+import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/data/providers/event_notes_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
 import 'package:best_note/data/providers/templates_providers.dart';
@@ -125,6 +127,18 @@ void main() {
     gate.complete();
     await settle();
     expect(c.read(tasksProvider).value!.tasks.map((t) => t.id), ['k1']);
+  });
+
+  test('liên kết sự kiện ⇄ ghi chú kéo về tự hiện, không nháy khung xương (Q245)', () async {
+    c = make();
+    final seen = track(eventNotesProvider);
+    await c.read(eventNotesProvider.future);
+    seen.clear();
+    await db.eventNotes.upsert(const EventNoteLink(eventId: 'e1', occurrenceStartUtc: null, noteId: 'n1'));
+    pulled();
+    await settle();
+    expect(c.read(eventNotesProvider).value!.map((k) => k.noteId), ['n1']);
+    expect(seen.where((x) => x.isLoading), isEmpty);
   });
 
   test('việc: tạo mới trong lúc danh sách tải lại không hiện hai bản', () async {
