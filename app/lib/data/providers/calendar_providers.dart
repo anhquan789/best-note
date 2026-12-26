@@ -17,6 +17,7 @@ import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/calendar_event.dart';
 import '../reminders/event_reminders.dart';
 import '../repositories/calendar_repository.dart';
+import '../../core/state/prefs.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final calendarRepositoryProvider = Provider<CalendarRepository>((ref) {
@@ -61,12 +62,12 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
   /// Tạo sự kiện có giờ. [startUtc]/[endUtc] đã đổi từ giờ tường của người xem; [tz] là múi giờ của sự kiện.
   /// [id] là mã thật của sự kiện (UUID máy khách). Màn hình giữ một id cho mỗi lần soạn và truyền lại khi thử lại để việc lưu idempotent;
   /// không truyền thì sinh mới.
-  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int> reminders = const [], String? rrule}) async {
+  Future<CalendarEvent> createTimed({String? id, required String title, required DateTime startUtc, required DateTime endUtc, required String tz, int colorIndex = 0, List<int>? reminders, String? rrule}) async {
     if (!endUtc.isAfter(startUtc)) {
       _requireEdit(ErrCode.noPermCreateEvent);
       throw CalendarException(ErrCode.endAfterStart.msg);
     }
-    return create(CalendarEvent.timed(id: id ?? newUuid(), title: title, startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: reminders, rrule: rrule));
+    return create(CalendarEvent.timed(id: id ?? newUuid(), title: title, startUtc: startUtc, endUtc: endUtc, tz: tz, colorIndex: colorIndex, reminders: reminders ?? defaultReminders(ref, allDay: false), rrule: rrule));
   }
 
   /// Tạo sự kiện từ bản nháp đầy đủ [event] (giữ mã của nó nên thử lại không tạo trùng). Kiểm quyền, tên và giờ; cập nhật lạc quan.

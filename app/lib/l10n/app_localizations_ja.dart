@@ -12099,4 +12099,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tplSavedView => 'テンプレートを表示';
+
+  @override
+  String get settingsCalReminder => '既定のリマインダー';
+
+  @override
+  String get settingsCalReminderHint => '新しい予定にのみ適用されます。予定ごとに変更できます。';
+
+  @override
+  String get settingsCalReminderTimed => '時刻のある予定';
+
+  @override
+  String get settingsCalReminderAllDay => '終日の予定（9:00を基準）';
+
+  @override
+  String get settingsCalReminderSameDay => '当日9:00';
 }

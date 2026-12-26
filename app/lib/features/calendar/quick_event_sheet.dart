@@ -150,7 +150,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   void _moreDetails() {
     final viewer = ref.read(viewerTzProvider);
     final p = _parsed, startUtc = _startUtc(viewer);
-    final draft = CalendarEvent.timed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: _eventTz ?? viewer, rrule: p.rrule);
+    final draft = CalendarEvent.timed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: _eventTz ?? viewer, rrule: p.rrule, reminders: [?ref.read(defaultTimedReminderProvider)]);
     final router = GoRouter.of(context);
     Navigator.of(context).pop();
     router.push('/calendar/new', extra: draft);

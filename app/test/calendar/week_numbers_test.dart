@@ -85,6 +85,8 @@ void main() {
       await tester.pump();
       expect(find.byKey(const Key('cal-weeknum-switch')), findsOneWidget);
       expect(tester.widget<Switch>(find.byKey(const Key('cal-weeknum-switch'))).value, isFalse);
+      await tester.ensureVisible(find.byKey(const Key('cal-weeknum-switch'))); // Q269 thêm mục phía trên nên hàng này nằm dưới màn
+      await tester.pump();
       await tester.tap(find.byKey(const Key('cal-weeknum-switch')));
       await tester.pump();
       expect(c.read(showWeekNumbersProvider), isTrue);
