@@ -47,6 +47,8 @@ class PluginDocStore implements LiveDocStore, PagedDocStore {
         case 'permission-denied':
         case 'unauthenticated':
           throw DocPermissionDenied(op: op, path: path);
+        case 'invalid-argument':
+          throw DocInvalid(path);
       }
       rethrow;
     }
