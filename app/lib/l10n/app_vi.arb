@@ -3154,7 +3154,7 @@
   "foldersEmptyTextSolo": "Gom ghi chú theo chủ đề hoặc khách hàng để dễ tìm.",
   "foldersCreateFirst": "Tạo thư mục đầu tiên",
   "foldersEmptyViewOnly": "Bạn chỉ có quyền xem nên chưa thể tạo thư mục.",
-  "foldersReorderHint": "Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.",
+  "foldersReorderHint": "Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.",
   "foldersPermNote": "Một cấp thư mục. Thư mục không có quyền riêng: quyền theo vai trò của bạn trong không gian.",
   "foldersBack": "Quay lại",
   "foldersTitle": "Thư mục",

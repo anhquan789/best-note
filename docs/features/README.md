@@ -85,6 +85,7 @@
 | [firebase-project-best-note](firebase-project-best-note/README.md) | App nối project Firebase mới `best-note-cfce7` |  |  |
 | [first-sync-permission](first-sync-permission/README.md) | Lượt đồng bộ đầu tiên bị Rules từ chối (`DocPermissionDenied`) |  |  |
 | [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
+| [folder-drag-order](folder-drag-order/README.md) | Q280: kéo thả đổi thứ tự thư mục |  |  |
 | [folders-real-count](folders-real-count/README.md) | Màn Thư mục đếm ghi chú thật |  |  |
 | [folders-tags-refresh](folders-tags-refresh/README.md) | Thư mục và thẻ tự cập nhật |  |  |
 | [font-size-ts-helper](font-size-ts-helper/README.md) | Q59: cỡ chữ cứng trong `ts(màu, cỡ)` thành token (WP-19 lát 7) |  |  |

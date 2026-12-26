@@ -11412,7 +11412,7 @@ abstract class AppLocalizations {
   /// No description provided for @foldersReorderHint.
   ///
   /// In vi, this message translates to:
-  /// **'Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.'**
+  /// **'Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.'**
   String get foldersReorderHint;
 
   /// No description provided for @foldersPermNote.

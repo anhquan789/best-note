@@ -6084,7 +6084,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get foldersEmptyViewOnly => '閲覧のみの権限のため、まだフォルダを作成できません。';
 
   @override
-  String get foldersReorderHint => '⋮を開き、「上へ移動」または「下へ移動」を選んで並べ替えます。';
+  String get foldersReorderHint => '行末のハンドルを押したままドラッグして並べ替えます。';
 
   @override
   String get foldersPermNote =>
