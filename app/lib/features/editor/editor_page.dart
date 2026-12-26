@@ -42,6 +42,7 @@ import 'event_note_strings.dart';
 import '../../data/notes/editor_failure.dart';
 import 'note_versions_strings.dart';
 import 'save_template_sheet.dart';
+import '../../core/widgets/gone_banner.dart';
 import 'meeting_mode_strings.dart';
 import 'note_checkdue_strings.dart';
 import 'note_export_strings.dart';
@@ -601,9 +602,9 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           bottom: false,
           child: Column(children: [
             _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted && commentsOn ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted && commentsOn ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(entryAvailableProvider(Entry.noteShare)) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
-            if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.edPageOfflineBanner), warn: true),
-            if (state != null && state.fate != NoteFate.active) _GoneBanner(purged: state.fate == NoteFate.purged, unsaved: state.save == SaveStatus.failed || state.save == SaveStatus.saving, canEdit: canEdit, onRestore: notifier.restore, onKeep: _keepAsNew, onClose: _close),
-            if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
+            if (offline) EditorBanner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.edPageOfflineBanner), warn: true),
+            if (state != null && state.fate != NoteFate.active) GoneBanner(purged: state.fate == NoteFate.purged, unsaved: state.save == SaveStatus.failed || state.save == SaveStatus.saving, canEdit: canEdit, onRestore: notifier.restore, onKeep: _keepAsNew, onClose: _close),
+            if (doc != null && !canEdit) EditorBanner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
               child: CallbackShortcuts(
                 // Ctrl/⌘ + B / I / U khi đang gõ trong một khối (phím tắt toàn app không chạy lúc đang gõ).
@@ -1070,77 +1071,6 @@ class _SavePill extends StatelessWidget {
   }
 }
 
-/// Ghi chú vừa vào thùng rác hay bị xóa hẳn ở nơi khác: nói rõ chữ chưa được lưu và cho cách cứu (Q287).
-class _GoneBanner extends StatefulWidget {
-  const _GoneBanner({required this.purged, required this.unsaved, required this.canEdit, required this.onRestore, required this.onKeep, required this.onClose});
-  final bool purged, unsaved, canEdit;
-  final Future<void> Function() onRestore, onKeep;
-  final VoidCallback onClose;
-
-  @override
-  State<_GoneBanner> createState() => _GoneBannerState();
-}
-
-class _GoneBannerState extends State<_GoneBanner> {
-  bool _busy = false, _failed = false;
-
-  Future<void> _run(Future<void> Function() action) async {
-    if (_busy) return;
-    setState(() {
-      _busy = true;
-      _failed = false;
-    });
-    try {
-      await action();
-    } catch (_) {
-      _failed = true;
-    }
-    if (mounted) setState(() => _busy = false);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final text = widget.purged ? (widget.canEdit ? l.edGonePurged : l.edGonePurgedView) : (widget.canEdit ? (widget.unsaved ? l.edGoneTrashed : l.edGoneTrashedClean) : l.edGoneTrashedView);
-    return Semantics(
-      liveRegion: true,
-      container: true,
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        _Banner(icon: 'trash', text: _failed ? l.edGoneFailed : text, warn: true),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
-          child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, children: [
-            if (widget.canEdit && !widget.purged) PillButton(key: const Key('gone-restore'), label: l.edGoneRestore, leading: 'undo', expand: false, onTap: _busy ? null : () => _run(widget.onRestore)),
-            if (widget.canEdit && widget.purged) PillButton(key: const Key('gone-keep'), label: l.edGoneKeep, leading: 'note', expand: false, onTap: _busy ? null : () => _run(widget.onKeep)),
-            PillButton(key: const Key('gone-close'), label: l.edGoneClose, kind: BtnKind.text, expand: false, onTap: widget.onClose),
-          ]),
-        ),
-      ]),
-    );
-  }
-}
-
-class _Banner extends StatelessWidget {
-  const _Banner({required this.icon, required this.text, this.warn = false});
-  final String icon, text;
-  final bool warn;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = context.tokens;
-    final bg = warn ? t.warnSoft : t.surface2, fg = warn ? t.warn : t.ink2;
-    return Container(
-      margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
-      padding: const EdgeInsets.all(AppTokens.s3),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        AppIcon.sm(icon, color: fg),
-        const SizedBox(width: AppTokens.s2),
-        Expanded(child: Text(text, style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1.4))),
-      ]),
-    );
-  }
-}
 
 class _Progress extends StatelessWidget {
   const _Progress({required this.done, required this.total});

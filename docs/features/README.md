@@ -55,6 +55,7 @@
 | [core-widgets-spacing-burndown-2](core-widgets-spacing-burndown-2/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` (đợt 2) | WP-19 |  |
 | [core-widgets-spacing-burndown-3](core-widgets-spacing-burndown-3/README.md) | Giảm số cứng khoảng cách/bo góc ở `core/widgets` và `app_shell` (đợt 3, xong Q110) | WP-19 |  |
 | [daily-note](daily-note/README.md) | Ghi chú hằng ngày (SCR-DAY-DAILY) |  |  |
+| [daily-note-trashed](daily-note-trashed/README.md) | Q291: ghi chú ngày và chế độ họp khi ghi chú vào thùng rác |  |  |
 | [date-page-viewer-commands](date-page-viewer-commands/README.md) | Trang ngày cho người chỉ đọc |  |  |
 | [day-done-sync](day-done-sync/README.md) | Hoàn thành công việc ở Lịch và Ghi chú |  |  |
 | [db-per-user](db-per-user/README.md) | DB cục bộ tách theo người dùng |  |  |
