@@ -183,6 +183,7 @@
 - Trước đây, máy khác đưa ghi chú vào thùng rác trong lúc bạn đang soạn thì trình soạn vẫn lưu tiếp vào bản ở thùng rác, không báo gì; hết hạn là mất chữ. _(nguồn: docs/features/editor-note-trashed)_
 - Máy chủ dọn thùng rác quá 30 ngày ở không gian chung. _(nguồn: docs/features/empty-trash-function)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
+- Từ Tìm kiếm thấy sự kiện của mọi năm, nên mỗi dòng kết quả phải cho biết đúng ngày. _(nguồn: docs/features/event-search-dates)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
 - Trước đây màn Tìm trong ghi chú bỏ qua ô bảng nên báo "Không có" dù chữ nằm trong bảng. _(nguồn: docs/features/find-replace-tables)_
 - Máy mới cài hoặc máy thứ hai: trong lúc kéo toàn bộ dữ liệu về, Trung tâm đồng bộ và màn hàng đợi ghi "Đang tải dữ liệu lần đầu" thay vì "đang gửi" hay "đã đồng bộ hết". _(nguồn: docs/features/first-download-status)_
