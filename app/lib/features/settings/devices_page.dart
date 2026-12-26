@@ -22,6 +22,7 @@ class DevicesPage extends ConsumerWidget {
     final r = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        scrollable: true,
         title: Text(title),
         content: Text(text),
         actions: [
