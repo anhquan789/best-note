@@ -119,10 +119,13 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
   @override
   void initState() {
     super.initState();
-    _repo.findNote(_id).then((d) {
+    _repo.findNote(_id).then((found) async {
+      // Có trong kho nhưng provider nói không có: đang ở thùng rác. Không mở ô soạn, chữ gõ vào sẽ lặng lẽ vào thùng rác.
+      final d = found == null || !mounted || await ref.read(dailyNoteProvider(_key).future) == null ? null : found;
       if (!mounted) return;
       setState(() {
         _doc = d;
+        _gone = found != null && d == null;
         _loaded = true;
         if (d != null) _ctl.text = dailyNoteText(d);
       });
