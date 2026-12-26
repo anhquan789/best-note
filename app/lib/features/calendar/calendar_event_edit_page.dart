@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
-import '../../data/errors/err_code.dart';
 import '../../core/utils/ids.dart';
 import '../../core/state/prefs.dart';
 import '../../core/state/haptics.dart';
@@ -331,7 +330,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
       if (!mounted) return;
       setState(() {
         _busy = false;
-        _gone = !widget.isNew && (e.message == ErrCode.eventNotFoundElsewhere.msg || e.message == ErrCode.eventNotFoundDeleted.msg);
+        _gone = !widget.isNew && e.isGone;
         _failure = e.isConflict ? null : context.l10n.errMsg(e.message);
       });
       if (e.isConflict) await _resolveConflict(e.remote!);
