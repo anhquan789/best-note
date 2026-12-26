@@ -3822,7 +3822,6 @@
   "connectivityResultNowLocal": "Works right away. The change is saved on this device.",
   "settingsSyncRuleNoneLocal": "Keep on this device.",
   "shareSendFailed": "Couldn't send. You can still copy it.",
-  "trashDeletedAt": "Deleted · {when}",
   "settingsCalReminder": "Default reminder",
   "settingsCalReminderHint": "Only for new events. You can still change each event.",
   "settingsCalReminderTimed": "Timed events",

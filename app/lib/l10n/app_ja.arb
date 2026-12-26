@@ -3822,7 +3822,6 @@
   "connectivityResultNowLocal": "すぐにできます。変更はこの端末に保存されます。",
   "settingsSyncRuleNoneLocal": "この端末に保持します。",
   "shareSendFailed": "送信できませんでした。コピーは引き続き使えます。",
-  "trashDeletedAt": "削除済み · {when}",
   "settingsCalReminder": "既定のリマインダー",
   "settingsCalReminderHint": "新しい予定にのみ適用されます。予定ごとに変更できます。",
   "settingsCalReminderTimed": "時刻のある予定",
