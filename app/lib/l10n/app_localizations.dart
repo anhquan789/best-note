@@ -2950,6 +2950,12 @@ abstract class AppLocalizations {
   /// **'Ghi chú của việc này không còn trên máy này.'**
   String get dayTaskNoteGone;
 
+  /// No description provided for @dayOtherTime.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ khác'**
+  String get dayOtherTime;
+
   /// No description provided for @dayRemoveTime.
   ///
   /// In vi, this message translates to:

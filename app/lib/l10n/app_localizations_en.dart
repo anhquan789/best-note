@@ -1577,6 +1577,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'The note for this task is no longer on this device.';
 
   @override
+  String get dayOtherTime => 'Other time';
+
+  @override
   String get dayRemoveTime => 'Remove time (keep only the due date)';
 
   @override

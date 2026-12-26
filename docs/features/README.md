@@ -256,6 +256,7 @@
 | [sync-status-real](sync-status-real/README.md) | Đồng bộ lên tài khoản: nối vào app (mặc định tắt) |  |  |
 | [sync-three-way](sync-three-way/README.md) | Gộp ba bên khi đồng bộ (Q55, WP-07 lát 4) |  |  |
 | [table-sync](table-sync/README.md) | Đồng bộ ghi chú có bảng (Q273) |  |  |
+| [task-any-time](task-any-time/README.md) | Q300: đặt giờ bất kỳ cho việc |  |  |
 | [task-edit](task-edit/README.md) | Q295: sửa, dời ngày và xóa việc |  |  |
 | [task-orphan](task-orphan/README.md) | Q296: việc sinh từ khối khi khối hay ghi chú không còn |  |  |
 | [team-copy-personal](team-copy-personal/README.md) | Câu "cả team" chỉ ở không gian chung đang đồng bộ (Q249) |  |  |

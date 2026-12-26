@@ -1571,6 +1571,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dayTaskNoteGone => 'Ghi chú của việc này không còn trên máy này.';
 
   @override
+  String get dayOtherTime => 'Giờ khác';
+
+  @override
   String get dayRemoveTime => 'Bỏ giờ (chỉ giữ ngày hạn)';
 
   @override

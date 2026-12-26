@@ -1526,6 +1526,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dayTaskNoteGone => 'このタスクのノートはこの端末にありません。';
 
   @override
+  String get dayOtherTime => 'その他の時刻';
+
+  @override
   String get dayRemoveTime => '時刻を外す（期限日のみ残す）';
 
   @override

@@ -14,6 +14,7 @@ import '../../../data/repositories/tasks_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../calendar_l10n.dart';
 import '../../../core/widgets/sheet_parts.dart';
+import '../time_sheet.dart';
 import 'task_edit_sheet.dart';
 import 'time_slots.dart';
 
@@ -139,6 +140,12 @@ class _TimeSheet extends ConsumerWidget {
   final DayTask task;
   final ScaffoldMessengerState messenger;
 
+  Future<void> _other(BuildContext context, WidgetRef ref, int? current) async {
+    final tz = ref.read(viewerTzProvider);
+    final m = await showClockSheet(context, initial: current ?? 9 * 60, day: task.dayIn(tz), zone: tz);
+    if (m != null && context.mounted) await _pick(context, ref, m);
+  }
+
   Future<void> _pick(BuildContext context, WidgetRef ref, int? minutes) async {
     Navigator.of(context).pop();
     final l10n = context.l10n;
@@ -165,7 +172,7 @@ class _TimeSheet extends ConsumerWidget {
         const SizedBox(height: AppTokens.s1),
         Text(task.title, style: ts(t.ink3, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
-        TimeSlots(current: cur, labels: labels, onPick: (m) => _pick(context, ref, m)),
+        TimeSlots(current: cur, labels: labels, onPick: (m) => _pick(context, ref, m), onOther: () => _other(context, ref, cur)),
         const SizedBox(height: AppTokens.s3),
         PillButton(label: context.l10n.dayRemoveTime, kind: BtnKind.text, onTap: () => _pick(context, ref, null)),
       ]),
@@ -199,6 +206,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
   late final String _id = ref.read(taskIdProvider)();
   bool _busy = false;
   String? _error;
+  int? _time;
 
   @override
   void initState() {
@@ -223,7 +231,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       _error = null;
     });
     try {
-      await ref.read(tasksProvider.notifier).create(_ctrl.text, widget.day, id: _id);
+      await ref.read(tasksProvider.notifier).create(_ctrl.text, widget.day, id: _id, timeMinutes: _time);
       ref.read(hapticsProvider).success();
       if (mounted) Navigator.of(context).pop();
     } on TaskException catch (e) {
@@ -266,6 +274,22 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
             ),
           ),
           if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, AppTokens.tXs))),
+          const SizedBox(height: AppTokens.s2),
+          Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            PillButton(
+              label: _time == null ? context.l10n.dayOtherTime : labels.hm(DateTime(2000, 1, 1, _time! ~/ 60, _time! % 60)),
+              kind: BtnKind.tonal,
+              leading: 'clock',
+              expand: false,
+              onTap: _busy
+                  ? null
+                  : () async {
+                      final m = await showClockSheet(context, initial: _time ?? 9 * 60, day: widget.day, zone: ref.read(viewerTzProvider));
+                      if (m != null && mounted) setState(() => _time = m);
+                    },
+            ),
+            if (_time != null) PillButton(label: context.l10n.dayRemoveTime, kind: BtnKind.text, expand: false, onTap: () => setState(() => _time = null)),
+          ]),
           const SizedBox(height: AppTokens.s4),
           PillButton(label: _busy ? '…' : context.l10n.dayAdd, leading: _busy ? null : 'plus', onTap: _busy ? null : _submit),
         ]),
