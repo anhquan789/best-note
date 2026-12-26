@@ -89,13 +89,14 @@ void main() {
     await db.outbox.enqueue(OutboxOp(opId: 'n', entity: 'note', entityId: 'bad', kind: OutboxKind.create, payload: '{}', baseRevision: 0, createdAt: t0));
     await db.outbox.enqueue(comment('x', 'bad'));
     await db.outbox.enqueue(comment('y', 'khac'));
+    await db.outbox.enqueue(OutboxOp(opId: 'z', entity: 'comment', entityId: 'c-z', kind: OutboxKind.create, payload: '{hỏng', baseRevision: -1, createdAt: t0)); // không được làm sập hàng đợi
     await engine().syncOnce();
-    expect(g.applied.map((o) => o.opId), ['y']);
+    expect(g.applied.map((o) => o.opId), ['y', 'z']);
     g.broken.clear();
     await engine().syncOnce();
-    expect(g.applied.map((o) => o.opId), ['y'], reason: 'ghi chú chưa tới giờ hẹn thì bình luận vẫn đợi');
+    expect(g.applied.map((o) => o.opId), ['y', 'z'], reason: 'ghi chú chưa tới giờ hẹn thì bình luận vẫn đợi');
     await nextPass();
-    expect(g.applied.map((o) => o.opId), ['y', 'n', 'x']);
+    expect(g.applied.map((o) => o.opId), ['y', 'z', 'n', 'x']);
   });
 
   test('còn thao tác lỗi vẫn tải về, và Trung tâm đồng bộ vẫn nêu lỗi', () async {
