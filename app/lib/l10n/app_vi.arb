@@ -6243,5 +6243,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "tplSaveTitle": "Lưu thành mẫu",
+  "tplSaveName": "Tên mẫu",
+  "tplSaveDropped": "Không kèm tệp đính kèm, bình luận và người được giao.",
+  "tplSaveAction": "Lưu mẫu",
+  "tplSavedFromNote": "Đã lưu thành mẫu",
+  "tplSavedView": "Xem mẫu"
 }

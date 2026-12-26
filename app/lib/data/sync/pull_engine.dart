@@ -219,7 +219,7 @@ class PullEngine {
     String str(String k) => data[k] is String ? data[k]! as String : '';
     final blocks = [
       for (final b in (data['blocks'] as List? ?? const []))
-        if (b is Map) TemplateBlock(TemplateBlockKind.values.byName('${b['kind']}'), b['text'] is String ? b['text'] as String : ''),
+        if (b is Map) TemplateBlock.fromWire(b),
     ];
     final t = NoteTemplate(id: id, name: name, description: str('description'), icon: str('icon'), colorIndex: data['colorIndex'] is int ? data['colorIndex']! as int : 0, blocks: blocks, custom: true, createdBy: str('createdBy'));
     final index = data['index'] is int ? data['index']! as int : null;
@@ -228,7 +228,7 @@ class PullEngine {
     return _Outcome.applied;
   }
 
-  static bool _sameBlocks(List<TemplateBlock> a, List<TemplateBlock> b) => a.length == b.length && [for (var i = 0; i < a.length; i++) a[i].kind == b[i].kind && a[i].text == b[i].text].every((x) => x);
+  static bool _sameBlocks(List<TemplateBlock> a, List<TemplateBlock> b) => a.length == b.length && [for (var i = 0; i < a.length; i++) a[i].sameAs(b[i])].every((x) => x);
 
   Future<_Outcome> _event(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;

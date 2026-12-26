@@ -8,6 +8,7 @@ import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/note_template.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/note_lock_providers.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/data/providers/templates_providers.dart';
 import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/data/repositories/templates_repository.dart';

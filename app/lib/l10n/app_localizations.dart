@@ -22399,6 +22399,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã xóa · {when}'**
   String trashDeletedAt(String when);
+
+  /// No description provided for @tplSaveTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu thành mẫu'**
+  String get tplSaveTitle;
+
+  /// No description provided for @tplSaveName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên mẫu'**
+  String get tplSaveName;
+
+  /// No description provided for @tplSaveDropped.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không kèm tệp đính kèm, bình luận và người được giao.'**
+  String get tplSaveDropped;
+
+  /// No description provided for @tplSaveAction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu mẫu'**
+  String get tplSaveAction;
+
+  /// No description provided for @tplSavedFromNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu thành mẫu'**
+  String get tplSavedFromNote;
+
+  /// No description provided for @tplSavedView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem mẫu'**
+  String get tplSavedView;
 }
 
 class _AppLocalizationsDelegate

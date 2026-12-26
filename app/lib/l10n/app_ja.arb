@@ -3822,5 +3822,11 @@
   "connectivityResultNowLocal": "すぐにできます。変更はこの端末に保存されます。",
   "settingsSyncRuleNoneLocal": "この端末に保持します。",
   "shareSendFailed": "送信できませんでした。コピーは引き続き使えます。",
-  "trashDeletedAt": "削除済み · {when}"
+  "trashDeletedAt": "削除済み · {when}",
+  "tplSaveTitle": "テンプレートとして保存",
+  "tplSaveName": "テンプレート名",
+  "tplSaveDropped": "添付ファイル、コメント、担当者は含まれません。",
+  "tplSaveAction": "テンプレートを保存",
+  "tplSavedFromNote": "テンプレートとして保存しました",
+  "tplSavedView": "テンプレートを表示"
 }

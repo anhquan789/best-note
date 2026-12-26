@@ -12559,4 +12559,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String trashDeletedAt(String when) {
     return 'Đã xóa · $when';
   }
+
+  @override
+  String get tplSaveTitle => 'Lưu thành mẫu';
+
+  @override
+  String get tplSaveName => 'Tên mẫu';
+
+  @override
+  String get tplSaveDropped =>
+      'Không kèm tệp đính kèm, bình luận và người được giao.';
+
+  @override
+  String get tplSaveAction => 'Lưu mẫu';
+
+  @override
+  String get tplSavedFromNote => 'Đã lưu thành mẫu';
+
+  @override
+  String get tplSavedView => 'Xem mẫu';
 }

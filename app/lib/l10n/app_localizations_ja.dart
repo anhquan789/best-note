@@ -12058,4 +12058,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String trashDeletedAt(String when) {
     return '削除済み · $when';
   }
+
+  @override
+  String get tplSaveTitle => 'テンプレートとして保存';
+
+  @override
+  String get tplSaveName => 'テンプレート名';
+
+  @override
+  String get tplSaveDropped => '添付ファイル、コメント、担当者は含まれません。';
+
+  @override
+  String get tplSaveAction => 'テンプレートを保存';
+
+  @override
+  String get tplSavedFromNote => 'テンプレートとして保存しました';
+
+  @override
+  String get tplSavedView => 'テンプレートを表示';
 }

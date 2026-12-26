@@ -3822,5 +3822,11 @@
   "connectivityResultNowLocal": "Works right away. The change is saved on this device.",
   "settingsSyncRuleNoneLocal": "Keep on this device.",
   "shareSendFailed": "Couldn't send. You can still copy it.",
-  "trashDeletedAt": "Deleted · {when}"
+  "trashDeletedAt": "Deleted · {when}",
+  "tplSaveTitle": "Save as template",
+  "tplSaveName": "Template name",
+  "tplSaveDropped": "Attachments, comments and assignees are not included.",
+  "tplSaveAction": "Save template",
+  "tplSavedFromNote": "Saved as template",
+  "tplSavedView": "View templates"
 }
