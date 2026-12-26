@@ -197,6 +197,8 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   Future<String?> keepAsNew() async {
     _requireEdit();
     if (_s.fate != NoteFate.purged) return null;
+    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi, như lúc lưu.
+    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw DocumentException(ErrCode.noPermEditNote.msg);
     final copy = await _repo.create(_s.doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
     _savedVersion = _version;
     state = AsyncData(_s.copyWith(save: SaveStatus.saved));
