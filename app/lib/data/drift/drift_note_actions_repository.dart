@@ -77,7 +77,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         final n = await _active(id);
         final copy = duplicateNote(n, newId: newId, now: now(), actorId: actorId(), texts: texts());
         await db.notes.insert(copy);
-        await outbox?.record(entity: 'note', entityId: copy.doc.id, kind: OutboxKind.create, payload: documentPayload(copy.doc), baseRevision: 0);
+        await outbox?.record(entity: 'note', entityId: copy.doc.id, kind: OutboxKind.create, payload: noteCreatePayload(copy), baseRevision: 0);
         return copy.doc.id;
       });
 
