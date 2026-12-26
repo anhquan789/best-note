@@ -5,6 +5,7 @@ import '../models/day_task.dart';
 import '../models/folder.dart';
 import '../models/note_attachment.dart';
 import '../models/note_document.dart';
+import '../db/note_record.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
 
@@ -47,6 +48,14 @@ Map<String, Object?> eventPayload(CalendarEvent e) => {
 Map<String, Object?> taskSyncPayload(DayTask t) => {'dueDate': null, 'dueUtc': null, 'tz': null, 'remindMinutes': null, ...taskPayload(t)};
 
 Map<String, Object?> eventSyncPayload(CalendarEvent e) => {'startDate': null, 'endDate': null, 'startUtc': null, 'endUtc': null, 'tz': null, 'rrule': null, ...eventPayload(e)};
+
+/// Thao tác TẠO cho bản ghi đã có thuộc tính (nhân bản, giữ thành ghi chú mới): nội dung kèm thẻ, màu, biểu tượng khác mặc định.
+Map<String, Object?> noteCreatePayload(NoteRecord r) => {
+      ...documentPayload(r.doc),
+      if (r.tagIds.isNotEmpty) 'tagIds': r.tagIds,
+      if (r.colorIndex != 0) 'colorIndex': r.colorIndex,
+      if (r.icon.isNotEmpty) 'icon': r.icon,
+    };
 
 Map<String, Object?> documentPayload(NoteDocument d) => {
       'id': d.id,
