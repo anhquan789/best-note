@@ -133,4 +133,24 @@ void main() {
     expect(await b.db.templates.all(), isEmpty);
     expect(await b.db.eventNotes.all(), isEmpty);
   }, skip: emulatorSkipReason);
+
+  test('xóa việc ở máy A thì máy B cũng mất (Q295)', () async {
+    final u = 'del${DateTime.now().microsecondsSinceEpoch}';
+    final store = EmulatorDocStore(asUid: u);
+    await FirestoreRemoteGateway(store: store, uid: u).ensurePersonalWorkspace('Nhà');
+    final a = Device('A', store, uid: u), b = Device('B', store, uid: u);
+    final repo = DriftTasksRepository(a.db, outbox: a.rec, timeZone: () => 'UTC');
+    Future<void> send() async {
+      final r = await a.sync();
+      expect((r.rejected, r.failed, r.stoppedOffline), (0, 0, false), reason: '${r.error}');
+      await b.pull.pull();
+    }
+
+    await repo.create(DayTask.dated(id: 'v$u', title: 'Xóa tôi', dueDate: DateTime.utc(2026, 12, 26)));
+    await send();
+    expect((await b.db.tasks.all()).single.title, 'Xóa tôi');
+    await repo.remove('v$u');
+    await send();
+    expect(await b.db.tasks.all(), isEmpty);
+  }, skip: emulatorSkipReason);
 }

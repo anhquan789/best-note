@@ -6,7 +6,7 @@ import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Dữ liệu mẫu theo prototype (sinh tương đối quanh "hôm nay"), chỉ dùng cho debug và test.
-class FakeTasksRepository implements TasksRepository {
+class FakeTasksRepository implements TasksRepository, TaskRemover {
   FakeTasksRepository({this.failSave = false, this.empty = false});
 
   /// Không sinh dữ liệu mẫu (lịch/ngày trống).
@@ -63,6 +63,13 @@ class FakeTasksRepository implements TasksRepository {
     final saved = task.copyWith(revision: cur.revision + 1);
     _items[task.id] = saved;
     return saved;
+  }
+
+  @override
+  Future<void> remove(String id) async {
+    await Future<void>.delayed(const Duration(milliseconds: 200));
+    if (failSave) throw TaskException(ErrCode.taskSaveFailed.msg);
+    _items.remove(id);
   }
 
   /// Mô phỏng người khác vừa đổi trạng thái hoàn thành của việc [id] (tăng revision).
