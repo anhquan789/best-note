@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3722 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3324; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3728 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3330; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -420,7 +420,7 @@ Tổng: 3722 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3324)
+## Còn lại (3330)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3748,3 +3748,9 @@ Tổng: 3722 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `findReplaceAll` | find | (nhóm: find) | Thay tất cả | Replace all | すべて置換 |  |  |
 | `findReplaceMarksHint` | find | (nhóm: find) | Khi thay thế, chữ phải khớp đúng dấu. | Replace matches accents exactly. | 置換では、アクセント記号まで一致した箇所だけが対象です。 |  |  |
 | `findReplaceFailed` | find | (nhóm: find) | Chưa thay được. Mở lại ghi chú rồi thử lại. | Couldn't replace. Reopen the note and try again. | 置換できませんでした。ノートを開き直してもう一度お試しください。 |  |  |
+| `tplSaveTitle` | tpl | (nhóm: tpl) | Lưu thành mẫu | Save as template | テンプレートとして保存 |  |  |
+| `tplSaveName` | tpl | (nhóm: tpl) | Tên mẫu | Template name | テンプレート名 |  |  |
+| `tplSaveDropped` | tpl | (nhóm: tpl) | Không kèm tệp đính kèm, bình luận và người được giao. | Attachments, comments and assignees are not included. | 添付ファイル、コメント、担当者は含まれません。 |  |  |
+| `tplSaveAction` | tpl | (nhóm: tpl) | Lưu mẫu | Save template | テンプレートを保存 |  |  |
+| `tplSavedFromNote` | tpl | (nhóm: tpl) | Đã lưu thành mẫu | Saved as template | テンプレートとして保存しました |  |  |
+| `tplSavedView` | tpl | (nhóm: tpl) | Xem mẫu | View templates | テンプレートを表示 |  |  |
