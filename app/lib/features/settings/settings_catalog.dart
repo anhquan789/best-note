@@ -1,9 +1,9 @@
 import '../../core/models/workspace_role.dart';
 
 /// Danh mục cài đặt của SCR-SET-HOME (nguồn: prototype 09-settings-plans/set-home, 9 nhóm chính thức; nhóm "Thêm — sau 1.0" chưa đưa vào).
-/// Mục nào cũng phải có `route`; màn chưa làm thì không đưa vào danh mục. Tiêu đề và mô tả nằm trong ARB (`SettingsL10n`).
+/// Mục nào trong danh mục cũng phải có `route` (test `no_soon_test` kiểm); màn chưa làm thì không đưa vào danh mục. Tiêu đề và mô tả nằm trong ARB (`SettingsL10n`).
 class SettingsItem {
-  const SettingsItem({this.hasDesc = false, required this.id, required this.icon, this.keywords = '', required this.route, this.minRole, this.maxRole, this.onlyOwner = false, this.danger = false, this.needsAuth = false});
+  const SettingsItem({this.hasDesc = false, required this.id, required this.icon, this.keywords = '', this.route = '', this.minRole, this.maxRole, this.onlyOwner = false, this.danger = false, this.needsAuth = false});
   final String id, icon, keywords, route;
 
   /// Mục có dòng mô tả (chữ nằm trong ARB, tra bằng `SettingsL10n.settingsItemDesc`).
