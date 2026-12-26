@@ -12582,4 +12582,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSyncRuleNoneLocal => 'Giữ lại trên máy này.';
+
+  @override
+  String get shareSendFailed => 'Chưa gửi được. Bạn vẫn sao chép được.';
 }

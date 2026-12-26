@@ -1,3 +1,5 @@
+import 'dart:ui' show Rect;
+
 import '../../core/models/workspace_role.dart';
 import '../share/share_links.dart';
 
@@ -22,5 +24,6 @@ abstract class ShareLinkGateway {
 
 /// Cổng gửi ra ngoài app (bảng chia sẻ của hệ điều hành: Zalo, LINE…).
 abstract class SharePort {
-  Future<void> shareText(String text);
+  /// [origin]: vị trí nút bấm (iPad neo popover). Người dùng đóng bảng chia sẻ không phải lỗi; lỗi nền tảng thì ném.
+  Future<void> shareText(String text, {Rect? origin});
 }

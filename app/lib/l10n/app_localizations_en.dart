@@ -13070,4 +13070,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSyncRuleNoneLocal => 'Keep on this device.';
+
+  @override
+  String get shareSendFailed => 'Couldn\'t send. You can still copy it.';
 }

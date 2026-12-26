@@ -6244,5 +6244,6 @@
   "savedLocalOnly": "Đã lưu trên máy này.",
   "settingsMoreOfflineLeadLocal": "Ghi chú, sự kiện và việc của bạn nằm trên máy này nên đọc và sửa được khi không có mạng.",
   "connectivityResultNowLocal": "Làm được ngay. Thay đổi lưu trên máy này.",
-  "settingsSyncRuleNoneLocal": "Giữ lại trên máy này."
+  "settingsSyncRuleNoneLocal": "Giữ lại trên máy này.",
+  "shareSendFailed": "Chưa gửi được. Bạn vẫn sao chép được."
 }

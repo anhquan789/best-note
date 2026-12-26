@@ -1,3 +1,4 @@
+import 'dart:ui' show Rect;
 import '../../core/models/workspace_role.dart';
 import '../repositories/share_link_gateway.dart';
 import '../share/share_links.dart';
@@ -35,6 +36,10 @@ class FakeShareLinkGateway implements ShareLinkGateway {
 /// Cổng gửi giả: ghi lại nội dung đã gửi.
 class FakeSharePort implements SharePort {
   final sent = <String>[];
+  final origins = <Rect?>[];
   @override
-  Future<void> shareText(String text) async => sent.add(text);
+  Future<void> shareText(String text, {Rect? origin}) async {
+    sent.add(text);
+    origins.add(origin);
+  }
 }

@@ -1,4 +1,3 @@
-import 'dart:ui' show Rect;
 
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/models/workspace_role.dart';
