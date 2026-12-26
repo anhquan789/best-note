@@ -3819,5 +3819,6 @@
   "savedLocalOnly": "この端末に保存しました。",
   "settingsMoreOfflineLeadLocal": "ノート、予定、タスクはこの端末に保存されているため、オフラインでも閲覧・編集できます。",
   "connectivityResultNowLocal": "すぐにできます。変更はこの端末に保存されます。",
-  "settingsSyncRuleNoneLocal": "この端末に保持します。"
+  "settingsSyncRuleNoneLocal": "この端末に保持します。",
+  "shareSendFailed": "送信できませんでした。コピーは引き続き使えます。"
 }

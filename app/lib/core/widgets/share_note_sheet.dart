@@ -16,6 +16,7 @@ import '../../data/providers/share_link_providers.dart' show sharePortProvider;
 import '../../data/providers/share_providers.dart';
 import '../../data/repositories/share_repository.dart';
 import '../../l10n/l10n.dart';
+import 'send_button.dart';
 import 'sheet_parts.dart';
 
 /// SCR-SHARE-NOTE — sheet chia sẻ ghi chú: liên kết thành viên (mở theo vai trò của từng người, không cấp thêm quyền)
@@ -67,13 +68,6 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
-  }
-
-  Future<void> _send(ShareLink link) async {
-    final host = ref.read(shareHostProvider);
-    final port = ref.read(sharePortProvider);
-    if (host == null || port == null) return;
-    await port.shareText(link.url(host));
   }
 
   Future<void> _copy(ShareLink link) async {
@@ -213,7 +207,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
           // Chưa có bảng chia sẻ của hệ điều hành ở bản phát hành thì ẩn "Gửi" (vẫn còn "Sao chép").
           if (ref.watch(sharePortProvider) != null) ...[
             const SizedBox(height: AppTokens.s2),
-            PillButton(label: context.l10n.shareSend, leading: 'share_ios', onTap: noLink || active == null ? null : () => _send(active)),
+            SendButton(label: context.l10n.shareSend, leading: 'share_ios', enabled: !noLink && active != null && ref.watch(shareHostProvider) != null, text: () => active!.url(ref.read(shareHostProvider)!)),
           ],
         ]);
       }

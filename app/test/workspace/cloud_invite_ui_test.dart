@@ -103,6 +103,8 @@ void main() {
       expect(tester.widget<Text>(find.byKey(const Key('invite-url'))).data, token);
       expect(find.textContaining('https://'), findsNothing);
       expect(find.text(vi.inviteCodeShownOnce), findsOneWidget);
+      expect(find.byKey(const Key('invite-send')), findsOneWidget); // Q261: bản phát hành đã có cổng chia sẻ
+      expect(find.byKey(const Key('invite-send-link')), findsOneWidget);
       expect(find.text(vi.inviteCodeTitle), findsOneWidget);
       await tester.scrollUntilVisible(find.text(vi.inviteCodeManage.toUpperCase()), 200, scrollable: find.byType(Scrollable).first);
       expect(find.text(vi.inviteCodeManage.toUpperCase()), findsOneWidget);
