@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -44,7 +45,7 @@ class _RepeatSheetState extends State<RepeatSheet> {
   }
 
   Future<void> _pickEndDate() async {
-    final picked = await showDatePicker(context: context, initialDate: _d.endDate, firstDate: _d.startDay, lastDate: DateTime(2100));
+    final picked = await showDatePicker(context: context, initialDate: _d.endDate, firstDate: _d.startDay, lastDate: pickerLastDate);
     if (picked != null) _set(_d.withEndDate(picked));
   }
 

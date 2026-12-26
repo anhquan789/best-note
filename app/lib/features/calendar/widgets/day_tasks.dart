@@ -78,17 +78,22 @@ class TaskLine extends ConsumerWidget {
           ),
         ),
         Expanded(
-          child: GestureDetector(
-            key: canEdit ? Key('task-open-${task.id}') : null,
-            behavior: HitTestBehavior.opaque,
-            onTap: canEdit && !saving ? () => showTaskEditSheet(context, task) : null,
-            child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(task.title, style: ts(task.done ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
-              if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, AppTokens.tXs)),
-            ]),
-          ),
+          child: Semantics(
+            button: canEdit,
+            child: GestureDetector(
+              key: canEdit ? Key('task-open-${task.id}') : null,
+              behavior: HitTestBehavior.opaque,
+              onTap: canEdit && !saving ? () => showTaskEditSheet(context, task) : null,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
+                alignment: Alignment.centerLeft,
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(task.title, style: ts(task.done ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
+                  if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, AppTokens.tXs)),
+                ]),
+              ),
+            ),
           ),
         ),
         // Chỉ đọc: giờ đã đặt vẫn hiện (không màu nút); chưa có giờ thì không mời đặt.

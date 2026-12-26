@@ -217,24 +217,26 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   /// Sửa việc [id]; chỉ tham số khác null được đổi. Tên của việc sinh từ khối ghi chú lấy từ khối nên không đổi ở đây,
   /// trừ khi [detached] (khối hay ghi chú không còn).
   Future<DayTask> edit(String id, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind, bool detached = false}) async {
-    if (title != null) {
-      final err = validateTaskTitle(title);
-      if (err != null) throw TaskException(err);
-    }
+    _checkTitle(title);
+    return _edit(id, (t) => _changed(t, title: title, day: day, time: time, remind: remind, detached: detached));
+  }
+
+  void _checkTitle(String? title) {
+    final err = title == null ? null : validateTaskTitle(title);
+    if (err != null) throw TaskException(err);
+  }
+
+  DayTask _changed(DayTask t, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind, bool detached = false}) {
     final tz = ref.read(viewerTzProvider);
-    return _edit(id, (t) {
-      final name = title == null || (t.blockId.isNotEmpty && !detached) ? t.title : title.trim();
-      final alarm = remind == null ? t.remindMinutes : remind.minutes;
-      // Không đổi ngày giờ thì giữ nguyên thời điểm và múi giờ gốc.
-      var next = t.copyWith(title: name, remindMinutes: alarm, clearRemind: alarm == null);
-      if (day == null && time == null) return next;
-      final d = day ?? t.dayIn(tz);
-      final m = time == null ? t.minutesIn(tz) : time.minutes;
-      next = m == null
-          ? DayTask.dated(id: t.id, title: name, dueDate: d, done: t.done, revision: t.revision, assigneeId: t.assigneeId, noteId: t.noteId, blockId: t.blockId, remindMinutes: alarm)
-          : DayTask.timed(id: t.id, title: name, dueUtc: utcFromWall(DateTime(d.year, d.month, d.day, m ~/ 60, m % 60), tz), tz: tz, done: t.done, revision: t.revision, assigneeId: t.assigneeId, noteId: t.noteId, blockId: t.blockId, remindMinutes: alarm);
-      return next;
-    });
+    final name = title == null || (t.blockId.isNotEmpty && !detached) ? t.title : title.trim();
+    final alarm = remind == null ? t.remindMinutes : remind.minutes;
+    // Không đổi ngày giờ thì giữ nguyên thời điểm và múi giờ gốc.
+    if (day == null && time == null) return t.copyWith(title: name, remindMinutes: alarm, clearRemind: alarm == null);
+    final d = day ?? t.dayIn(tz);
+    final m = time == null ? t.minutesIn(tz) : time.minutes;
+    return m == null
+        ? DayTask.dated(id: t.id, title: name, dueDate: d, done: t.done, revision: t.revision, assigneeId: t.assigneeId, noteId: t.noteId, blockId: t.blockId, remindMinutes: alarm)
+        : DayTask.timed(id: t.id, title: name, dueUtc: utcFromWall(DateTime(d.year, d.month, d.day, m ~/ 60, m % 60), tz), tz: tz, done: t.done, revision: t.revision, assigneeId: t.assigneeId, noteId: t.noteId, blockId: t.blockId, remindMinutes: alarm);
   }
 
   /// Xóa việc [id], trả về việc đã xóa để hoàn tác. Khối trong ghi chú (nếu có) giữ nguyên.
@@ -257,9 +259,12 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     }
   }
 
-  /// Hoàn tác xóa. Mã MỚI: máy chủ không cho ghi đè bản ghi đã xóa.
-  Future<DayTask> recreate(DayTask removed) {
+  /// Tạo lại việc đã xóa (Hoàn tác, hoặc bị xóa ở nơi khác khi đang sửa), kèm các thay đổi nếu có, bằng MỘT lần ghi.
+  /// Mã MỚI: máy chủ không cho ghi đè bản ghi đã xóa.
+  Future<DayTask> recreate(DayTask original, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind, bool detached = false}) async {
     _requireEdit();
+    _checkTitle(title);
+    final removed = _changed(original, title: title, day: day, time: time, remind: remind, detached: detached);
     final id = ref.read(taskIdProvider)();
     return _createDraft(removed.hasTime
         ? DayTask.timed(id: id, title: removed.title, dueUtc: removed.dueUtc!, tz: removed.tz!, done: removed.done, assigneeId: removed.assigneeId, noteId: removed.noteId, blockId: removed.blockId, remindMinutes: removed.remindMinutes)
