@@ -12093,6 +12093,18 @@ abstract class AppLocalizations {
   /// **'Chọn sự kiện'**
   String get seriesPickTitle;
 
+  /// No description provided for @seriesPickNoMatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có sự kiện khớp tên này.'**
+  String get seriesPickNoMatch;
+
+  /// No description provided for @seriesPickSearch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm theo tên sự kiện'**
+  String get seriesPickSearch;
+
   /// No description provided for @seriesPickEmpty.
   ///
   /// In vi, this message translates to:

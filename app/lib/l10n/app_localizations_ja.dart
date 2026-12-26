@@ -6468,6 +6468,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get seriesPickTitle => '予定を選択';
 
   @override
+  String get seriesPickNoMatch => '一致する予定はありません。';
+
+  @override
+  String get seriesPickSearch => '予定名で検索';
+
+  @override
   String get seriesPickEmpty => 'ノートのない予定はありません。';
 
   @override

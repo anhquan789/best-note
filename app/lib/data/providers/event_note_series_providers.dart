@@ -93,7 +93,7 @@ typedef AttachNoteToEvent = Future<void> Function(String noteId, String eventId)
 final attachNoteToEventProvider = Provider<AttachNoteToEvent>(
   (ref) => (noteId, eventId) async {
     if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermAttachNote.msg);
-    final base = ref.read(calendarProvider).asData?.value.eventById(eventId);
+    final base = await ref.read(calendarProvider.notifier).require(eventId);
     if (base == null) throw CalendarException(ErrCode.eventNotFound.msg);
     final links = ref.read(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final taken = base.isRecurring ? seriesNoteFor(links, eventId) != null : base.noteId.isNotEmpty;

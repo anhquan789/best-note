@@ -2034,6 +2034,8 @@
   "seriesKeep": "Keep as a standalone note",
   "seriesDeletedViewOnly": "You can only view, so you can't reattach or change the note yet.",
   "seriesPickTitle": "Choose an event",
+  "seriesPickNoMatch": "No event matches that name.",
+  "seriesPickSearch": "Search by event name",
   "seriesPickEmpty": "There are no events without a note.",
   "seriesKept": "Turned into a standalone note",
   "seriesAttached": "Note attached to the event",

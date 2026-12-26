@@ -4,6 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/utils/text_fold.dart';
+import '../../core/utils/zoned_time.dart';
+import '../../core/utils/calendar_dates.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
@@ -81,30 +84,88 @@ class EventDeletedCard extends ConsumerWidget {
   }
 }
 
-/// Các sự kiện chưa có ghi chú (sự kiện lặp: chưa có tờ cả chuỗi) để gắn lại.
-class _EventPicker extends ConsumerWidget {
+/// Các sự kiện chưa có ghi chú (sự kiện lặp: chưa có tờ cả chuỗi) để gắn lại: mọi sự kiện trong máy, gần hôm nay trước, tìm theo tên (Q302).
+class _EventPicker extends ConsumerStatefulWidget {
   const _EventPicker();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_EventPicker> createState() => _EventPickerState();
+}
+
+class _EventPickerState extends ConsumerState<_EventPicker> {
+  final _q = TextEditingController();
+
+  @override
+  void dispose() {
+    _q.dispose();
+    super.dispose();
+  }
+
+  /// Ngày (theo múi giờ người xem) của lần xảy ra gần hôm nay nhất; sự kiện không lặp: ngày bắt đầu.
+  DateTime _nearestDay(CalendarEvent e, DateTime today, String tz) {
+    DateTime dayOfEvent(CalendarEvent o) => o.allDay ? dayOf(o.startDate!) : dayOf(wallTime(o.startUtc!, tz));
+    if (!e.isRecurring) return dayOfEvent(e);
+    final near = e.occurrencesBetween(addDays(today, -366), addDays(today, 366), viewerTz: tz);
+    if (near.isEmpty) return dayOfEvent(e);
+    return near.map(dayOfEvent).reduce((a, b) => a.difference(today).abs() <= b.difference(today).abs() ? a : b);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = context.tokens;
-    final events = ref.watch(calendarProvider).asData?.value.events ?? const <CalendarEvent>[];
+    final events = ref.watch(searchableEventsProvider).asData?.value;
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final labels = ref.watch(calendarLabelsProvider);
-    final free = [for (final e in events) if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) e];
+    final tz = ref.watch(viewerTzProvider);
+    final today = dayOf(ref.watch(clockProvider)());
+    final free = [for (final e in events ?? const <CalendarEvent>[]) if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) e];
+    final query = _q.text.trim();
+    // Mọi từ gõ vào phải có trong tên, không phân biệt dấu và hoa thường.
+    final words = foldText(query).text.split(' ').where((w) => w.isNotEmpty).toList();
+    final matched = [for (final e in free) if (words.every(foldText(e.title).text.contains)) e];
+    final rows = [for (final e in matched) (event: e, day: _nearestDay(e, today, tz))]
+      ..sort((a, b) {
+        final c = a.day.difference(today).abs().compareTo(b.day.difference(today).abs());
+        return c != 0 ? c : a.event.title.compareTo(b.event.title);
+      });
+    String when(DateTime d) => d.year == today.year ? labels.dayLabel(d) : '${labels.dayLabel(d)} · ${d.year}';
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(AppTokens.s4),
+        padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Semantics(header: true, child: Text(context.l10n.seriesPickTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
           const SizedBox(height: AppTokens.s3),
-          if (free.isEmpty) Text(context.l10n.seriesPickEmpty, key: const Key('picker-empty'), style: ts(t.ink3, AppTokens.tSm)),
+          Container(
+            constraints: const BoxConstraints(minHeight: AppTokens.touch),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            alignment: Alignment.centerLeft,
+            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+            child: Semantics(
+              label: context.l10n.seriesPickSearch,
+              child: TextField(
+                key: const Key('picker-search'),
+                controller: _q,
+                onChanged: (_) => setState(() {}),
+                style: ts(t.ink, AppTokens.tBody),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.seriesPickSearch, hintStyle: ts(t.ink3, AppTokens.tBody)),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppTokens.s2),
+          if (events != null && rows.isEmpty)
+            free.isEmpty
+                ? Text(context.l10n.seriesPickEmpty, key: const Key('picker-empty'), style: ts(t.ink3, AppTokens.tSm))
+                : Text(context.l10n.seriesPickNoMatch, style: ts(t.ink3, AppTokens.tSm)),
           Flexible(
-            child: ListView(shrinkWrap: true, children: [
-              for (final e in free)
-                Semantics(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: rows.length,
+              itemBuilder: (context, i) {
+                final (event: e, day: d) = rows[i];
+                return Semantics(
                   button: true,
-                  label: e.title,
+                  label: '${e.title}, ${when(d)}',
+                  onTap: () => Navigator.of(context).pop(e.id),
                   excludeSemantics: true,
                   child: GestureDetector(
                     key: Key('picker-${e.id}'),
@@ -116,13 +177,14 @@ class _EventPicker extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
-                          Text(labels.dayLabel(e.allDay ? e.startDate! : e.startUtc!.toLocal()), style: ts(t.ink3, AppTokens.tSm)),
+                          Text(when(d), style: ts(t.ink3, AppTokens.tSm)),
                         ]),
                       ),
                     ),
                   ),
-                ),
-            ]),
+                );
+              },
+            ),
           ),
         ]),
       ),

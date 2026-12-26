@@ -6926,6 +6926,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seriesPickTitle => 'Choose an event';
 
   @override
+  String get seriesPickNoMatch => 'No event matches that name.';
+
+  @override
+  String get seriesPickSearch => 'Search by event name';
+
+  @override
   String get seriesPickEmpty => 'There are no events without a note.';
 
   @override
