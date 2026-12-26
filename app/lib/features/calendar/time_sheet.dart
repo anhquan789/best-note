@@ -27,8 +27,16 @@ Future<DayRange?> showTimeSheet(
 }) =>
     showEventSheet<DayRange>(context, (_) => TimeSheet(range: range, editEnd: editEnd, canEdit: canEdit, day: day, zone: zone));
 
+/// Chọn MỘT giờ (hạn của việc): cùng bảng, không có giờ kết thúc và độ dài. Trả phút từ 00:00; null khi hủy.
+Future<int?> showClockSheet(BuildContext context, {required int initial, required DateTime day, required String zone}) async {
+  final start = initial.clamp(0, 1440 - timeStepMinutes);
+  final r = await showEventSheet<DayRange>(context, (_) => TimeSheet(range: DayRange(start, start + timeStepMinutes), editEnd: false, canEdit: true, day: day, zone: zone, single: true));
+  return r?.start;
+}
+
 class TimeSheet extends StatefulWidget {
-  const TimeSheet({super.key, required this.range, required this.editEnd, required this.canEdit, required this.day, required this.zone});
+  const TimeSheet({super.key, required this.range, required this.editEnd, required this.canEdit, required this.day, required this.zone, this.single = false});
+  final bool single;
   final DayRange range;
   final bool editEnd, canEdit;
   final DateTime day;
@@ -56,7 +64,7 @@ class _TimeSheetState extends State<TimeSheet> {
     // Giờ rơi vào khoảng nhảy của giờ mùa hè được đẩy tới ngay sau khoảng nhảy (snapOutOfGap); "Xong" trả về giờ đã đẩy.
     final eff = DayRange(snapOutOfGap(widget.day, _r.start, widget.zone), snapOutOfGap(widget.day, _r.end, widget.zone));
     String? dst;
-    for (final (picked, actual) in [(_r.start, eff.start), (_r.end, eff.end)]) {
+    for (final (picked, actual) in [(_r.start, eff.start), if (!widget.single) (_r.end, eff.end)]) {
       if (actual != picked) {
         dst = context.l10n.timeSheetDstGap(_hm(context.l10n.localeName, picked), _hm(context.l10n.localeName, actual));
         break;
@@ -64,7 +72,7 @@ class _TimeSheetState extends State<TimeSheet> {
     }
     // Ngày đồng hồ lùi: giờ xảy ra hai lần. Không đổi giờ trả về; chỉ nói rõ lần nào được lưu (resolveWall chọn lần ĐẦU).
     if (dst == null) {
-      for (final picked in [_r.start, _r.end]) {
+      for (final picked in [_r.start, if (!widget.single) _r.end]) {
         final res = resolveWall(DateTime(widget.day.year, widget.day.month, widget.day.day, picked ~/ 60, picked % 60), widget.zone);
         if (res.kind == WallKind.ambiguous) {
           dst = context.l10n.timeSheetAmbiguous(_hm(context.l10n.localeName, picked), utcOffsetLabel(widget.zone, res.utc));
@@ -79,7 +87,7 @@ class _TimeSheetState extends State<TimeSheet> {
           padding: const EdgeInsets.only(bottom: AppTokens.s3),
           child: Row(children: [AppIcon.sm('clock', color: t.ink3), const SizedBox(width: AppTokens.s2), Text(context.l10n.timeSheetStep, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700))]),
         ),
-        Row(children: [
+        if (!widget.single) Row(children: [
           Expanded(child: _Which(k: 'time-which-start', label: context.l10n.calStarts, value: _hm(context.l10n.localeName, _r.start), on: !_end, onTap: () => setState(() => _end = false))),
           const SizedBox(width: AppTokens.s2),
           Expanded(child: _Which(k: 'time-which-end', label: context.l10n.calEnds, value: _hm(context.l10n.localeName, _r.end), on: _end, onTap: () => setState(() => _end = true))),
@@ -104,7 +112,7 @@ class _TimeSheetState extends State<TimeSheet> {
           ]),
         ],
         const SizedBox(height: AppTokens.s3),
-        Semantics(
+        if (!widget.single) Semantics(
           liveRegion: true,
           child: Text(
             _r.valid ? context.l10n.timeSummary(_hm(context.l10n.localeName, _r.start), _hm(context.l10n.localeName, _r.end), _r.duration) : context.l10n.calEndAfterStart,
@@ -113,7 +121,7 @@ class _TimeSheetState extends State<TimeSheet> {
         ),
         if (dst != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Semantics(liveRegion: true, child: Text(dst, style: ts(t.warn, AppTokens.tXs, h: 1.45)))),
       ]),
-      actions: SheetActions(prefix: 'time', canEdit: widget.canEdit, doneEnabled: _r.valid && eff.valid, onDone: () => Navigator.of(context).pop(eff)),
+      actions: SheetActions(prefix: 'time', canEdit: widget.canEdit, doneEnabled: widget.single || (_r.valid && eff.valid), onDone: () => Navigator.of(context).pop(eff)),
     );
   }
 }

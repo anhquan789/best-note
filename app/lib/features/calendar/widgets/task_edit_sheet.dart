@@ -14,6 +14,7 @@ import '../../../data/repositories/tasks_repository.dart';
 import '../../../l10n/error_l10n.dart';
 import '../../../l10n/l10n.dart';
 import '../../../core/utils/calendar_dates.dart';
+import '../time_sheet.dart';
 import 'time_slots.dart';
 
 /// Sửa một việc (Q295): tên, ngày, giờ, nhắc; xóa có Hoàn tác. Việc sinh từ khối trong ghi chú thì tên sửa ở ghi chú.
@@ -230,7 +231,16 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
             arrow('task-date-next', 'chevron_r', l.dayNextDay, 1),
           ]),
           label(l.daySetTime),
-          TimeSlots(current: _time, labels: labels, keyPrefix: 'task-time', onPick: (m) => setState(() => _time = m)),
+          TimeSlots(
+            current: _time,
+            labels: labels,
+            keyPrefix: 'task-time',
+            onPick: (m) => setState(() => _time = m),
+            onOther: () async {
+              final m = await showClockSheet(context, initial: _time ?? 9 * 60, day: _day, zone: _tz);
+              if (m != null && mounted) setState(() => _time = m);
+            },
+          ),
           if (_time != null) PillButton(key: const Key('task-time-none'), label: l.dayRemoveTime, kind: BtnKind.text, expand: false, onTap: () => setState(() => _time = null)),
           if (ref.watch(remindersAvailableProvider)) ...[
             label(l.sheetRemindTitle),
