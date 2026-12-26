@@ -138,7 +138,7 @@ class _HourGridState extends State<HourGrid> {
             final d = days[i];
             final isToday = sameDay(d, today), isSel = selected != null && sameDay(d, selected!);
             final bg = isToday ? t.accent : (isSel ? t.primary : null);
-            final fg = isToday ? t.ink : (isSel ? t.primaryInk : t.ink);
+            final fg = isToday ? t.onAccent : (isSel ? t.primaryInk : t.ink);
             return Semantics(
               button: true,
               selected: isSel,
@@ -208,7 +208,7 @@ class _HourGridState extends State<HourGrid> {
               child: Stack(children: [
                 if (widget.workingHours case final work?)
                   for (var i = 0; i < n; i++)
-                    Positioned(key: Key('work-band-$i'), left: gw + colW * i, width: colW, top: work.start / 60 * hh, height: (work.end - work.start) / 60 * hh, child: ColoredBox(color: t.primarySoft)),
+                    Positioned(key: Key('work-band-$i'), left: gw + colW * i, width: colW, top: work.start / 60 * hh, height: (work.end - work.start) / 60 * hh, child: ColoredBox(color: t.primarySoft.withValues(alpha: AppTokens.workBandOpacity))),
                 if (todayCol >= 0) Positioned(left: gw + colW * todayCol, width: colW, top: 0, bottom: 0, child: ColoredBox(color: t.accent.withValues(alpha: .08))),
                 for (var h = 0; h < 24; h++) ...[
                   Positioned(left: gw, right: 0, top: h * hh, child: Container(height: AppTokens.dPx, color: t.line)),

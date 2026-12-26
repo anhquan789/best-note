@@ -15,6 +15,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
@@ -170,7 +171,7 @@ void main() {
   for (final (name, page) in <(String, Widget Function())>[
     ('lịch Ngày', () => const CalendarDayPage()),
     ('lịch Tuần', () => const CalendarWeekPage()),
-    ('trang một ngày', () => CalendarDatePage(day: DateTime(2026, 10, 26))),
+    ('trang một ngày', () => InheritedGoRouter(goRouter: GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())]), child: CalendarDatePage(day: DateTime(2026, 10, 26)))),
   ]) {
     testWidgets('$name, chế độ tối: số ngày hôm nay dùng onAccent', (tester) async {
       await boot(tester, page(), brightness: Brightness.dark);

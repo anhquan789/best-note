@@ -195,7 +195,8 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                           _selected = addDays(_selected, 7 * n);
                           _scrolled = false;
                         }),
-                        child: HourGrid(workingHours: ref.watch(workingHoursProvider), 
+                        child: HourGrid(
+                        workingHours: ref.watch(workingHoursProvider),
                         onTapEvent: (e) => context.push(eventPathOf(e)),
                         onCreateRange: canEdit
                             ? (d, s, e) {

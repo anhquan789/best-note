@@ -209,7 +209,7 @@ class _Strip extends StatelessWidget {
             final d = addDays(start, i);
             final isToday = sameDay(d, today), isSel = sameDay(d, selected);
             final bg = isToday ? t.accent : (isSel ? t.primary : null);
-            final fg = isToday ? t.ink : (isSel ? t.primaryInk : t.ink);
+            final fg = isToday ? t.onAccent : (isSel ? t.primaryInk : t.ink);
             return Expanded(
               child: Semantics(
                 button: true,
