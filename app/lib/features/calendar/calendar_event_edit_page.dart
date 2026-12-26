@@ -184,7 +184,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   }
 
   Future<void> _pickDate() async {
-    final picked = await showDatePicker(context: context, initialDate: _date, firstDate: DateTime(2000), lastDate: DateTime(2100));
+    final picked = await showDatePicker(context: context, initialDate: _date, firstDate: pickerFirstDate, lastDate: pickerLastDate);
     if (picked != null) setState(() => _date = dayOf(picked));
   }
 

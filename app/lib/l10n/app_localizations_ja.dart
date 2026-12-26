@@ -1493,6 +1493,39 @@ class AppLocalizationsJa extends AppLocalizations {
   String get daySetTimeTitle => 'タスクの時刻を設定';
 
   @override
+  String get dayRecreateTask => '新しいタスクとして作り直す';
+
+  @override
+  String get dayOpenNote => 'ノートを開く';
+
+  @override
+  String get dayTaskFromNote => 'タスク名はノートから取得しています。';
+
+  @override
+  String get dayTaskDeleted => 'タスクを削除しました';
+
+  @override
+  String get dayDeleteTask => 'タスクを削除';
+
+  @override
+  String get daySaveTask => '保存';
+
+  @override
+  String get dayTaskDate => '日付';
+
+  @override
+  String get dayTaskName => 'タスク名';
+
+  @override
+  String get dayEditTaskTitle => 'タスクを編集';
+
+  @override
+  String get dayTaskBlockGone => 'このタスクを作った行はノートにありません。';
+
+  @override
+  String get dayTaskNoteGone => 'このタスクのノートはこの端末にありません。';
+
+  @override
   String get dayRemoveTime => '時刻を外す（期限日のみ残す）';
 
   @override

@@ -2884,6 +2884,72 @@ abstract class AppLocalizations {
   /// **'Đặt giờ cho công việc'**
   String get daySetTimeTitle;
 
+  /// No description provided for @dayRecreateTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo lại thành việc mới'**
+  String get dayRecreateTask;
+
+  /// No description provided for @dayOpenNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở ghi chú'**
+  String get dayOpenNote;
+
+  /// No description provided for @dayTaskFromNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên việc lấy từ ghi chú.'**
+  String get dayTaskFromNote;
+
+  /// No description provided for @dayTaskDeleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa việc'**
+  String get dayTaskDeleted;
+
+  /// No description provided for @dayDeleteTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa việc'**
+  String get dayDeleteTask;
+
+  /// No description provided for @daySaveTask.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu việc'**
+  String get daySaveTask;
+
+  /// No description provided for @dayTaskDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày'**
+  String get dayTaskDate;
+
+  /// No description provided for @dayTaskName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên việc'**
+  String get dayTaskName;
+
+  /// No description provided for @dayEditTaskTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa việc'**
+  String get dayEditTaskTitle;
+
+  /// No description provided for @dayTaskBlockGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dòng tạo ra việc này không còn trong ghi chú.'**
+  String get dayTaskBlockGone;
+
+  /// No description provided for @dayTaskNoteGone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú của việc này không còn trên máy này.'**
+  String get dayTaskNoteGone;
+
   /// No description provided for @dayRemoveTime.
   ///
   /// In vi, this message translates to:

@@ -45,3 +45,6 @@ int isoWeekNumber(DateTime d) {
   final days = DateTime.utc(thursday.year, thursday.month, thursday.day).difference(DateTime.utc(thursday.year, 1, 1)).inDays;
   return days ~/ 7 + 1;
 }
+
+/// Khoảng ngày của mọi bộ chọn ngày. Rộng hơn khoảng nhập được từ tệp (1970 đến 2200), nếu không mở bộ chọn với mục cũ sẽ lỗi.
+final pickerFirstDate = DateTime(1969), pickerLastDate = DateTime(2201);

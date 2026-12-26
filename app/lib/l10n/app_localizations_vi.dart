@@ -1537,6 +1537,40 @@ class AppLocalizationsVi extends AppLocalizations {
   String get daySetTimeTitle => 'Đặt giờ cho công việc';
 
   @override
+  String get dayRecreateTask => 'Tạo lại thành việc mới';
+
+  @override
+  String get dayOpenNote => 'Mở ghi chú';
+
+  @override
+  String get dayTaskFromNote => 'Tên việc lấy từ ghi chú.';
+
+  @override
+  String get dayTaskDeleted => 'Đã xóa việc';
+
+  @override
+  String get dayDeleteTask => 'Xóa việc';
+
+  @override
+  String get daySaveTask => 'Lưu việc';
+
+  @override
+  String get dayTaskDate => 'Ngày';
+
+  @override
+  String get dayTaskName => 'Tên việc';
+
+  @override
+  String get dayEditTaskTitle => 'Sửa việc';
+
+  @override
+  String get dayTaskBlockGone =>
+      'Dòng tạo ra việc này không còn trong ghi chú.';
+
+  @override
+  String get dayTaskNoteGone => 'Ghi chú của việc này không còn trên máy này.';
+
+  @override
   String get dayRemoveTime => 'Bỏ giờ (chỉ giữ ngày hạn)';
 
   @override
