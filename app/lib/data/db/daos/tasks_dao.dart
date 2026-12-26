@@ -52,8 +52,14 @@ class TasksDao {
   Future<List<DayTask>> visible() async => _unhidden(await all());
 
   Future<List<DayTask>> _unhidden(List<DayTask> tasks) async {
-    final rows = await (_db.select(_db.noteRows)..where((n) => n.deletedAt.isNotNull() & n.workspaceId.equals(_db.workspaceId))).get();
-    final trashed = {for (final n in rows) n.id};
+    if (tasks.every((t) => t.noteId.isEmpty)) return tasks;
+    // Chỉ đọc mã: nội dung ghi chú trong thùng rác có thể rất lớn mà hàm này chạy mỗi lần lịch đọc lại.
+    final id = _db.noteRows.id;
+    final rows = await (_db.selectOnly(_db.noteRows)
+          ..addColumns([id])
+          ..where(_db.noteRows.deletedAt.isNotNull() & _db.noteRows.workspaceId.equals(_db.workspaceId)))
+        .get();
+    final trashed = {for (final r in rows) r.read(id)!};
     return [for (final t in tasks) if (!trashed.contains(t.noteId)) t];
   }
 
