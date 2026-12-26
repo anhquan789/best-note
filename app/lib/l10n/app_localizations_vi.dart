@@ -12556,6 +12556,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareSendFailed => 'Chưa gửi được. Bạn vẫn sao chép được.';
 
   @override
+  String trashDeletedAt(String when) {
+    return 'Đã xóa · $when';
+  }
+
+  @override
   String get settingsCalReminder => 'Lời nhắc mặc định';
 
   @override

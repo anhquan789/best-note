@@ -6236,6 +6236,14 @@
   "connectivityResultNowLocal": "Làm được ngay. Thay đổi lưu trên máy này.",
   "settingsSyncRuleNoneLocal": "Giữ lại trên máy này.",
   "shareSendFailed": "Chưa gửi được. Bạn vẫn sao chép được.",
+  "trashDeletedAt": "Đã xóa · {when}",
+  "@trashDeletedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "settingsCalReminder": "Lời nhắc mặc định",
   "settingsCalReminderHint": "Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được.",
   "settingsCalReminderTimed": "Sự kiện có giờ",

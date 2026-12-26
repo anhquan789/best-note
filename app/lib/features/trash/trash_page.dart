@@ -20,6 +20,9 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/state/haptics.dart';
 import '../../l10n/l10n.dart';
+import '../../data/trash/trash_deleter.dart';
+import '../../data/providers/members_providers.dart';
+import '../../data/models/member.dart';
 
 /// SCR-NOTE-TRASH — thùng rác giữ 30 ngày. Khôi phục: từ Người chỉnh sửa; xóa vĩnh viễn: từ Quản trị viên và cần mạng.
 /// Trạng thái: default, empty, loading, error, ngoại tuyến, chỉ xem.
@@ -88,6 +91,8 @@ class TrashPage extends ConsumerWidget {
     final trashActions = availableNoteActions(role, trashed: true);
     final folderNames = {for (final f in ref.watch(foldersProvider).asData?.value ?? const <Folder>[]) f.id: f.name};
     final now = watchToday(ref);
+    final meId = ref.watch(meIdProvider);
+    final members = ref.watch(membersProvider).asData?.value ?? const <Member>[];
     // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
     final items = (trash.asData?.value ?? const <TrashedNote>[]).where((n) => !n.isExpired(now)).toList();
     final notifier = ref.read(trashProvider.notifier);
@@ -149,6 +154,7 @@ class TrashPage extends ConsumerWidget {
               final n = list[i];
               return _TrashCard(
                 note: n,
+                deleter: deleterName(n.deletedBy, meId: meId, members: members, you: context.l10n.commentsMe),
                 folderName: folderNames[n.folderId] ?? '',
                 folderGone: folderGone(n.folderId, folderNames),
                 now: now,
@@ -264,13 +270,16 @@ class _Banner extends StatelessWidget {
 }
 
 class _TrashCard extends StatelessWidget {
-  const _TrashCard({required this.note, required this.folderName, required this.folderGone, required this.now, required this.canRestore, required this.canPurge, required this.offline, required this.onRestore, required this.onPurge});
+  const _TrashCard({required this.note, required this.deleter, required this.folderName, required this.folderGone, required this.now, required this.canRestore, required this.canPurge, required this.offline, required this.onRestore, required this.onPurge});
   final TrashedNote note;
+  final String? deleter;
   final String folderName;
   final bool folderGone;
   final DateTime now;
   final bool canRestore, canPurge, offline;
   final VoidCallback onRestore, onPurge;
+
+  String _when(BuildContext context) => note.daysAgo(now) == 0 ? context.l10n.trashToday : context.l10n.trashDaysAgo(note.daysAgo(now));
 
   @override
   Widget build(BuildContext context) {
@@ -300,7 +309,7 @@ class _TrashCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(note.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                 const SizedBox(height: AppTokens.sHalf),
-                Text(context.l10n.trashDeletedBy(note.deletedBy, note.daysAgo(now) == 0 ? context.l10n.trashToday : context.l10n.trashDaysAgo(note.daysAgo(now))), style: ts(t.ink3, AppTokens.tXs)),
+                Text(deleter == null ? context.l10n.trashDeletedAt(_when(context)) : context.l10n.trashDeletedBy(deleter!, _when(context)), style: ts(t.ink3, AppTokens.tXs)),
                 Text('$remain${folderGone ? context.l10n.trashFolderGone : (folderName.isNotEmpty ? ' · $folderName' : '')}', style: ts(metaColor, AppTokens.tXs, w: soon ? FontWeight.w700 : FontWeight.w400)),
               ]),
             ),

@@ -120,7 +120,7 @@ void main() {
     await settle(tester, 10);
     expect(find.text('Cá nhân'), findsWidgets);
     expect(problems(tester), isEmpty);
-    await tester.tap(find.text('Để sau, vào ghi chú'));
+    await tester.tap(find.text('Mở ghi chú'));
     await settle(tester);
     expect(loc(c), '/notes');
 

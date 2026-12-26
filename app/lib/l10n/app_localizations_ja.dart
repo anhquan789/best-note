@@ -12055,6 +12055,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareSendFailed => '送信できませんでした。コピーは引き続き使えます。';
 
   @override
+  String trashDeletedAt(String when) {
+    return '削除済み · $when';
+  }
+
+  @override
   String get settingsCalReminder => '既定のリマインダー';
 
   @override

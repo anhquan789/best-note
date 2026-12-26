@@ -8,8 +8,11 @@ import '../local/local_workspace_store.dart';
 import '../workspace/workspace_policy.dart';
 import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
-import 'sync_providers.dart' show syncCoordinatorProvider;
+import 'sync_providers.dart' show syncCoordinatorProvider, docStoreProvider;
 import 'workspace_admin_providers.dart';
+import '../workspace/last_workspace.dart';
+import '../firebase/doc_store.dart' show DocPermissionDenied;
+import '../../core/state/prefs.dart' show sharedPreferencesProvider;
 
 /// Thông báo "bạn không còn ở không gian vừa mở" chờ hiện một lần: null = không có; rỗng = không rõ tên; còn lại = tên không gian.
 class WorkspaceNoticeNotifier extends Notifier<String?> {
@@ -73,6 +76,23 @@ final workspaceLostHandlerProvider = Provider<Future<void> Function(Set<String>)
   };
 });
 
+/// Đồng bộ tắt (mặc định) thì hub không xác nhận được, nên hỏi thẳng máy chủ: chỉ kết luận bị gỡ khi đọc được và không còn
+/// `members/{uid}` (cùng điều kiện hub dùng). Lỗi mạng thì giữ nguyên. Không xóa dữ liệu máy; việc đó vẫn của hub.
+Future<void> _confirmGone(Ref ref, String id) async {
+  if (!ref.mounted) return;
+  final uid = ref.read(cloudAdminUidProvider), store = ref.read(docStoreProvider);
+  if (uid == null || store == null || ref.read(currentWorkspaceIdProvider) != id) return;
+  try {
+    if (await store.get('workspaces/$id/members/$uid') != null) return;
+  } on DocPermissionDenied {
+    // bị gỡ: quy tắc không cho đọc nữa
+  } catch (_) {
+    return;
+  }
+  if (!ref.mounted || ref.read(currentWorkspaceIdProvider) != id) return;
+  _fallBackToPersonal(ref, id, LastWorkspace.read(ref.read(sharedPreferencesProvider), uid)?.name ?? '');
+}
+
 /// Danh sách không gian đổi: đang mở nơi đã bị gỡ rõ ràng thì về cá nhân có thông báo; vắng khỏi danh sách thì chỉ xin đồng bộ (xem [workspaceAbsentCheckProvider]).
 final workspaceGuardProvider = Provider<void>((ref) {
   ref.listen(workspacesProvider, (prev, next) {
@@ -83,10 +103,10 @@ final workspaceGuardProvider = Provider<void>((ref) {
     if (_isPersonalId(id)) return;
     final cur = all.where((w) => w.id == id).firstOrNull;
     if (cur == null) {
-      unawaited(ref.read(workspaceAbsentCheckProvider)().catchError((Object _) {}));
+      unawaited(ref.read(workspaceAbsentCheckProvider)().catchError((Object _) {}).then((_) => _confirmGone(ref, id)));
       return;
     }
-    if (!cur.removed) return;
+    if (!cur.removed) return rememberWorkspace(ref, cur);
     _fallBackToPersonal(ref, id, cur.name);
   });
 });

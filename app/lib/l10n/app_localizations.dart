@@ -22394,6 +22394,12 @@ abstract class AppLocalizations {
   /// **'Chưa gửi được. Bạn vẫn sao chép được.'**
   String get shareSendFailed;
 
+  /// No description provided for @trashDeletedAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa · {when}'**
+  String trashDeletedAt(String when);
+
   /// No description provided for @settingsCalReminder.
   ///
   /// In vi, this message translates to:
