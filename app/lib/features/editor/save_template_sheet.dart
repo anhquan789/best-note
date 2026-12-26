@@ -67,16 +67,15 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
       await ref.read(templatesProvider.notifier).create(_name.text, templateBlocksOf(doc));
       if (mounted) Navigator.of(context).pop(true);
     } on TemplateException catch (e) {
-      _fail(e.message);
+      if (mounted) _fail(context.l10n.errMsg(e.message));
     } catch (_) {
-      _fail(ErrCode.actionFailed.msg);
+      if (mounted) _fail(context.l10n.errMsg(ErrCode.actionFailed.msg));
     }
   }
 
   void _fail(String message) {
-    if (!mounted) return;
     setState(() {
-      _error = context.l10n.errMsg(message);
+      _error = message;
       _busy = false;
     });
   }
