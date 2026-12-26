@@ -1274,7 +1274,7 @@
   "importSkipBlocks": "{count} content blocks that could not be read",
   "importSkipImages": "{count} images",
   "importSkipOther": "{events} events, {tasks} tasks, {templates} templates (only notes are imported)",
-  "importSkipFolders": "Folders: imported notes are not placed in any folder",
+  "importNewFolders": "{count, plural, =1{1 new folder will be created} other{{count} new folders will be created}}",
   "importCancel": "Cancel",
   "importConfirm": "{count, plural, one{Import 1 note} other{Import {count} notes}}",
   "importDone": "{count, plural, one{Imported 1 note} other{Imported {count} notes}}",

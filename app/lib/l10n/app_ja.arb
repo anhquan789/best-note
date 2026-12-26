@@ -1274,7 +1274,7 @@
   "importSkipBlocks": "読み取れないブロック {count}件",
   "importSkipImages": "画像 {count}件",
   "importSkipOther": "予定{events}件、タスク{tasks}件、テンプレート{templates}件（読み込むのはノートのみ）",
-  "importSkipFolders": "フォルダー：読み込んだノートはどのフォルダーにも入りません",
+  "importNewFolders": "新しいフォルダーを{count}件作成します",
   "importCancel": "キャンセル",
   "importConfirm": "{count}件を読み込む",
   "importDone": "{count}件のノートを読み込みました",

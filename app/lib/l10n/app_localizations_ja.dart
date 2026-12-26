@@ -4021,7 +4021,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get importSkipFolders => 'フォルダー：読み込んだノートはどのフォルダーにも入りません';
+  String importNewFolders(int count) {
+    return '新しいフォルダーを$count件作成します';
+  }
 
   @override
   String get importCancel => 'キャンセル';
