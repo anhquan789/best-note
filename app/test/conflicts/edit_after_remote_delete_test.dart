@@ -13,7 +13,7 @@ import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/providers/tags_providers.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
 import 'package:best_note/data/providers/templates_providers.dart';
-import 'package:best_note/data/repositories/tasks_repository.dart';
+import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/features/calendar/calendar_event_edit_page.dart';
 import 'package:best_note/features/calendar/widgets/day_tasks.dart';
 import 'package:best_note/features/folders/folders_page.dart';
@@ -153,7 +153,7 @@ void main() {
     final made = await wait(tester, repo.create('Mẫu của tôi', list.first.blocks));
     c.read(localWriteTickProvider.notifier).bump();
     await settle(tester);
-    final index = (await wait(tester, repo.load())).indexWhere((t) => t.id == made.id);
+    final index = c.read(templatesProvider).requireValue.indexWhere((t) => t.id == made.id);
     for (var i = 0; i < index; i++) {
       await tester.tap(find.bySemanticsLabel(l.tplNext));
       await settle(tester);
