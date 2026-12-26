@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 257 thư mục chức năng.
+Tổng: 258 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -147,6 +147,7 @@ Tổng: 257 thư mục chức năng.
 | [note-attach-image](note-attach-image/README.md) | Tệp đính kèm và ảnh trong ghi chú (lát 1: lưu cục bộ) | WP-02 | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGE` |
 | [note-export-lock](note-export-lock/README.md) | Xuất ghi chú và khóa từng ghi chú |  |  |
 | [note-find-collapse](note-find-collapse/README.md) | Tìm trong ghi chú và gập/mở mục | WP-03 | `SCR-NOTE-FIND`, `SCR-NOTE-COLLAPSE` |
+| [note-find-replace](note-find-replace/README.md) | Q268: thay thế trong một ghi chú (SCR-EDIT-FIND) |  |  |
 | [note-long-doc](note-long-doc/README.md) | Ghi chú dài (5000+ khối) |  |  |
 | [note-readonly-outline](note-readonly-outline/README.md) | Ghi chú chỉ đọc theo vai trò và mục lục | WP-03 | `SCR-EDIT-READONLY`, `SCR-NOTE-OUTLINE` |
 | [note-style-checkdue-backlink](note-style-checkdue-backlink/README.md) | Màu/biểu tượng ghi chú, Checklist có hạn và nhắc, Liên kết giữa ghi chú |  |  |
