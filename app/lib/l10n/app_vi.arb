@@ -2086,8 +2086,6 @@
   "settingsCatGroupWsDesc": "Quản trị, thành viên, vai trò, xuất dữ liệu",
   "settingsCatItemWsSettingsTitle": "Cài đặt của không gian",
   "settingsCatItemWsSettingsDesc": "Tên, màu, chuyển quyền",
-  "settingsCatItemWsAdminTitle": "Quản trị không gian",
-  "settingsCatItemWsAdminDesc": "Vai trò mặc định, liên kết công khai, thùng rác",
   "settingsCatItemMembersTitle": "Thành viên",
   "settingsCatItemExportTitle": "Xuất dữ liệu",
   "settingsCatItemExportDesc": "Chỉ Chủ sở hữu",

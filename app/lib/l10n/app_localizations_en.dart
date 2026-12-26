@@ -4134,12 +4134,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatItemWsSettingsDesc => 'Name, color, transfer ownership';
 
   @override
-  String get settingsCatItemWsAdminTitle => 'Workspace administration';
-
-  @override
-  String get settingsCatItemWsAdminDesc => 'Default role, public links, trash';
-
-  @override
   String get settingsCatItemMembersTitle => 'Members';
 
   @override

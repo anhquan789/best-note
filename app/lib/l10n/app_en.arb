@@ -1247,8 +1247,6 @@
   "settingsCatGroupWsDesc": "Administration, members, roles, data export",
   "settingsCatItemWsSettingsTitle": "Workspace settings",
   "settingsCatItemWsSettingsDesc": "Name, color, transfer ownership",
-  "settingsCatItemWsAdminTitle": "Workspace administration",
-  "settingsCatItemWsAdminDesc": "Default role, public links, trash",
   "settingsCatItemMembersTitle": "Members",
   "settingsCatItemExportTitle": "Export data",
   "settingsCatItemExportDesc": "Owner only",

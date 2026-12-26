@@ -4065,13 +4065,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatItemWsSettingsDesc => 'Tên, màu, chuyển quyền';
 
   @override
-  String get settingsCatItemWsAdminTitle => 'Quản trị không gian';
-
-  @override
-  String get settingsCatItemWsAdminDesc =>
-      'Vai trò mặc định, liên kết công khai, thùng rác';
-
-  @override
   String get settingsCatItemMembersTitle => 'Thành viên';
 
   @override

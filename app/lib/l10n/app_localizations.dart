@@ -7371,18 +7371,6 @@ abstract class AppLocalizations {
   /// **'Tên, màu, chuyển quyền'**
   String get settingsCatItemWsSettingsDesc;
 
-  /// No description provided for @settingsCatItemWsAdminTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quản trị không gian'**
-  String get settingsCatItemWsAdminTitle;
-
-  /// No description provided for @settingsCatItemWsAdminDesc.
-  ///
-  /// In vi, this message translates to:
-  /// **'Vai trò mặc định, liên kết công khai, thùng rác'**
-  String get settingsCatItemWsAdminDesc;
-
   /// No description provided for @settingsCatItemMembersTitle.
   ///
   /// In vi, this message translates to:

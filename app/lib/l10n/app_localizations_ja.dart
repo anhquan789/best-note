@@ -3922,12 +3922,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatItemWsSettingsDesc => '名前、色、オーナー権限の移譲';
 
   @override
-  String get settingsCatItemWsAdminTitle => 'ワークスペースの管理';
-
-  @override
-  String get settingsCatItemWsAdminDesc => '既定のロール、公開リンク、ゴミ箱';
-
-  @override
   String get settingsCatItemMembersTitle => 'メンバー';
 
   @override

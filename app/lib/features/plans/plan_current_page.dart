@@ -34,7 +34,6 @@ class PlanCurrentPage extends ConsumerWidget {
     final plan = ref.watch(planProvider);
     final snap = plan.asData?.value;
 
-
     final List<Widget> body;
     if (plan.isLoading && snap == null) {
       body = [Semantics(label: context.l10n.planCurrentTitle, container: true, child: const Padding(padding: EdgeInsets.all(AppTokens.s6), child: Center(child: CircularProgressIndicator())))];

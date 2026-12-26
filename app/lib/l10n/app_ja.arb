@@ -1247,8 +1247,6 @@
   "settingsCatGroupWsDesc": "管理、メンバー、ロール、データのエクスポート",
   "settingsCatItemWsSettingsTitle": "ワークスペースの設定",
   "settingsCatItemWsSettingsDesc": "名前、色、オーナー権限の移譲",
-  "settingsCatItemWsAdminTitle": "ワークスペースの管理",
-  "settingsCatItemWsAdminDesc": "既定のロール、公開リンク、ゴミ箱",
   "settingsCatItemMembersTitle": "メンバー",
   "settingsCatItemExportTitle": "データをエクスポート",
   "settingsCatItemExportDesc": "オーナーのみ",

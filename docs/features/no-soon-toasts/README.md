@@ -6,7 +6,7 @@ Quy tắc: chỗ đã có màn đích thì nối tới, chỗ chưa có thì ẩ
 |---|---|---|
 | Ghi chú › menu › Thành viên | thông báo | mở màn Thành viên |
 | Cài đặt › tìm không thấy › Mở Trợ giúp | thông báo | mở màn Trợ giúp |
-| Cài đặt › tìm › Quản trị không gian | thông báo | mở Cài đặt không gian |
+| Cài đặt › Quản trị không gian | thông báo | bỏ hàng này: trùng "Cài đặt của không gian" và mô tả những mục chưa có; tìm "quản trị" ra hàng còn lại |
 | Cài đặt không gian › không có chủ sở hữu › Liên hệ hỗ trợ | thông báo | mở màn Trợ giúp |
 | Tạo ghi chú (chỉ xem) › Chuyển không gian | thông báo | mở bảng chuyển không gian |
 | Chia sẻ ghi chú › Gửi | thông báo | đưa liên kết cho cổng chia sẻ; bản phát hành chưa có cổng nên ẩn |
