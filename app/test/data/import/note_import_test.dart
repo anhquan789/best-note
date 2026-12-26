@@ -45,7 +45,7 @@ void main() {
     final n = p.notes.single;
     expect((n.title, n.colorIndex, n.icon), ('Một', 3, 'star'));
     expect([for (final t in n.tags) (t.name, t.colorIndex)], [('gấp', 4)]);
-    expect((p.trashed, p.locked, p.events, p.tasks, p.templates), (1, 1, 0, 0, 0));
+    expect((p.trashed, p.locked, p.events.length, p.tasks.length, p.templates.length), (1, 1, 0, 0, 0));
   });
 
   test('khối không đọc được và ghi chú quá lớn được báo, không nhập', () {

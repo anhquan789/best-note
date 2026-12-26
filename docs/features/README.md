@@ -133,6 +133,7 @@
 | [i18n-settings-rest](i18n-settings-rest/README.md) | Đa ngôn ngữ cho Cài đặt, đợt 2a: danh mục và ba màn (Q49, phần 2b) |  |  |
 | [i18n-settings-share](i18n-settings-share/README.md) | Đa ngôn ngữ cho Gói, Thông báo và Chia sẻ (Q49, lát 1/2) |  |  |
 | [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
+| [import-calendar](import-calendar/README.md) | Q292: nhập sự kiện, việc và mẫu |  |  |
 | [import-folders](import-folders/README.md) | Q290: nhập giữ thư mục |  |  |
 | [import-notes](import-notes/README.md) | Q283: nhập ghi chú |  |  |
 | [import-zip](import-zip/README.md) | Q286: nhập thẳng gói zip |  |  |

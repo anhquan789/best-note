@@ -4161,9 +4161,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String importSkipOther(int events, int tasks, int templates) {
-    return '$events sự kiện, $tasks việc, $templates mẫu (chỉ nhập ghi chú)';
+  String importAlso(int events, int tasks, int templates) {
+    return '$events sự kiện, $tasks việc, $templates mẫu sẽ được nhập';
   }
+
+  @override
+  String get importConfirmItems => 'Nhập';
+
+  @override
+  String get importErrTooManyItems =>
+      'Tệp có quá nhiều sự kiện, việc hoặc mẫu nên chưa nhập được.';
 
   @override
   String importNewFolders(int count) {
@@ -4179,6 +4186,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String importSkipItems(int count) {
+    return '$count sự kiện, việc hoặc mẫu không dùng được';
+  }
+
+  @override
+  String importDoneItems(int notes, int events, int tasks, int templates) {
+    return 'Đã nhập $notes ghi chú, $events sự kiện, $tasks việc, $templates mẫu';
+  }
+
+  @override
   String importDone(int count) {
     return 'Đã nhập $count ghi chú';
   }
@@ -4187,7 +4204,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importUndo => 'Hoàn tác';
 
   @override
-  String get importUndone => 'Đã chuyển các ghi chú vừa nhập vào thùng rác.';
+  String get importUndone =>
+      'Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa.';
 
   @override
   String get importErrTooLarge =>

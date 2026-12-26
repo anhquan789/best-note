@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import '../db/app_database.dart';
 import '../db/note_record.dart';
+import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
@@ -27,6 +28,7 @@ class WorkspaceExport {
     this.events = const [],
     this.tasks = const [],
     this.templates = const [],
+    this.eventNotes = const [],
   });
   final String workspaceName;
   final DateTime exportedAt;
@@ -36,6 +38,7 @@ class WorkspaceExport {
   final List<CalendarEvent> events;
   final List<DayTask> tasks;
   final List<NoteTemplate> templates;
+  final List<EventNoteLink> eventNotes;
 }
 
 const _format = 'best-note-export';
@@ -69,6 +72,7 @@ String exportJson(WorkspaceExport e) {
     'events': [for (final ev in e.events) {...eventPayload(ev), 'revision': ev.revision}],
     'tasks': [for (final t in e.tasks) {...taskPayload(t), 'revision': t.revision}],
     'templates': [for (final t in e.templates) templatePayload(t)],
+    'eventNotes': [for (final l in e.eventNotes) eventNotePayload(l)],
   };
   return jsonEncode(map);
 }
@@ -165,17 +169,26 @@ WorkspaceExport importJson(String json) {
       final rrule = m['rrule'] is String ? m['rrule'] as String : null;
       final common = (id: _str(m, 'id'), title: _str(m, 'title'), colorIndex: _int(m, 'colorIndex'), noteId: m['noteId'] is String ? m['noteId'] as String : '', revision: _int(m, 'revision'));
       final ex = [for (final x in (m['exdates'] as List? ?? const [])) x as String];
+      final location = m['location'] is String ? m['location'] as String : '';
+      final attendees = [for (final a in (m['attendees'] as List? ?? const [])) a as String];
+      final reminders = [for (final r in (m['reminders'] as List? ?? const [])) r as int];
       if (_bool(m, 'allDay')) {
-        return CalendarEvent.allDay(id: common.id, title: common.title, startDate: _day(_str(m, 'startDate')), endDate: _day(_str(m, 'endDate')), colorIndex: common.colorIndex, noteId: common.noteId, revision: common.revision, rrule: rrule, exdates: [for (final x in ex) _day(x)]);
+        if (_day(_str(m, 'endDate')).isBefore(_day(_str(m, 'startDate')))) throw const FormatException('kết thúc trước lúc bắt đầu');
+        return CalendarEvent.allDay(id: common.id, title: common.title, startDate: _day(_str(m, 'startDate')), endDate: _day(_str(m, 'endDate')), colorIndex: common.colorIndex, noteId: common.noteId, revision: common.revision, rrule: rrule, exdates: [for (final x in ex) _day(x)], location: location, attendees: attendees, reminders: reminders);
       }
-      return CalendarEvent.timed(id: common.id, title: common.title, startUtc: _dt(_str(m, 'startUtc')), endUtc: _dt(_str(m, 'endUtc')), tz: _str(m, 'tz'), colorIndex: common.colorIndex, noteId: common.noteId, revision: common.revision, rrule: rrule, exdates: [for (final x in ex) _dt(x)]);
+      if (_dt(_str(m, 'endUtc')).isBefore(_dt(_str(m, 'startUtc')))) throw const FormatException('kết thúc trước lúc bắt đầu');
+      return CalendarEvent.timed(id: common.id, title: common.title, startUtc: _dt(_str(m, 'startUtc')), endUtc: _dt(_str(m, 'endUtc')), tz: _str(m, 'tz'), colorIndex: common.colorIndex, noteId: common.noteId, revision: common.revision, rrule: rrule, exdates: [for (final x in ex) _dt(x)], location: location, attendees: attendees, reminders: reminders);
     }),
     tasks: parse('tasks', (m) {
       final id = _str(m, 'id'), title = _str(m, 'title');
       final done = _bool(m, 'done'), rev = _int(m, 'revision');
-      if (m['dueUtc'] is String) return DayTask.timed(id: id, title: title, dueUtc: _dt(m['dueUtc'] as String), tz: _str(m, 'tz'), done: done, revision: rev);
-      return DayTask.dated(id: id, title: title, dueDate: _day(_str(m, 'dueDate')), done: done, revision: rev);
+      String text(String key) => m[key] is String ? m[key] as String : '';
+      final assignee = text('assigneeId'), noteId = text('noteId'), blockId = text('blockId');
+      final remind = m['remindMinutes'] is int ? m['remindMinutes'] as int : null;
+      if (m['dueUtc'] is String) return DayTask.timed(id: id, title: title, dueUtc: _dt(m['dueUtc'] as String), tz: _str(m, 'tz'), done: done, revision: rev, assigneeId: assignee, noteId: noteId, blockId: blockId, remindMinutes: remind);
+      return DayTask.dated(id: id, title: title, dueDate: _day(_str(m, 'dueDate')), done: done, revision: rev, assigneeId: assignee, noteId: noteId, blockId: blockId, remindMinutes: remind);
     }),
+    eventNotes: parse('eventNotes', (m) => EventNoteLink(eventId: _str(m, 'eventId'), occurrenceStartUtc: m['occurrenceUtc'] is String ? _dt(m['occurrenceUtc'] as String) : null, noteId: _str(m, 'noteId'))),
     templates: parse('templates', (m) => NoteTemplate(
           id: _str(m, 'id'),
           name: _str(m, 'name'),
@@ -202,4 +215,5 @@ Future<WorkspaceExport> exportWorkspace(AppDatabase db, {required String workspa
       events: await db.events.all(),
       tasks: await db.tasks.all(),
       templates: await db.templates.all(),
+      eventNotes: await db.eventNotes.all(),
     );

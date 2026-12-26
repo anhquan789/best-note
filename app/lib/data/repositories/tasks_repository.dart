@@ -15,6 +15,11 @@ abstract class TasksRepository {
   Future<DayTask> update(DayTask task);
 }
 
+/// Kho xóa được việc (dùng khi hoàn tác lượt nhập). Tách riêng: chưa màn nào khác xóa việc.
+abstract class TaskRemover {
+  Future<void> remove(String id);
+}
+
 class TaskException implements Exception {
   const TaskException(this.message) : remote = null;
 

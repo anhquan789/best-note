@@ -4236,9 +4236,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String importSkipOther(int events, int tasks, int templates) {
-    return '$events events, $tasks tasks, $templates templates (only notes are imported)';
+  String importAlso(int events, int tasks, int templates) {
+    return 'Also importing: $events events, $tasks tasks, $templates templates';
   }
+
+  @override
+  String get importConfirmItems => 'Import';
+
+  @override
+  String get importErrTooManyItems =>
+      'This file has too many events, tasks or templates to import.';
 
   @override
   String importNewFolders(int count) {
@@ -4266,6 +4273,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String importSkipItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events, tasks or templates that can\'t be used',
+      one: '1 event, task or template that can\'t be used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDoneItems(int notes, int events, int tasks, int templates) {
+    return 'Imported: $notes notes, $events events, $tasks tasks, $templates templates';
+  }
+
+  @override
   String importDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -4280,7 +4303,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importUndo => 'Undo';
 
   @override
-  String get importUndone => 'The imported notes were moved to the trash.';
+  String get importUndone =>
+      'Import undone: notes moved to the trash; the events, tasks and templates it created were deleted.';
 
   @override
   String get importErrTooLarge =>
