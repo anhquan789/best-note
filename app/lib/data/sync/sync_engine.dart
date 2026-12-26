@@ -15,6 +15,12 @@ const maxUnexpectedAttempts = 8;
 /// Số lần lỗi bất ngờ được ghi ở đầu `lastError` (không cần đổi lược đồ DB); lỗi mạng ghi đè nên đếm lại từ đầu.
 final _unexpectedMark = RegExp(r'^unexpected:(\d+) ');
 
+/// Số ghi chú KHÁC NHAU gửi cùng lúc. Mỗi ghi chú là một giao dịch đi về máy chủ hai lượt, gửi lần lượt thì 500 ghi chú mất vài phút (Q298).
+const maxParallelNotePushes = 6;
+
+/// Máy chủ phải trả lời ngần này lần trong lượt rồi mới gửi song song: mạng chết thì chỉ một thao tác bị tính là thất bại.
+const _probePushes = 3;
+
 /// Thời gian chờ trước lần thử thứ [attempts] (1 = sau lần thất bại đầu tiên): 5 giây, nhân đôi mỗi lần, tối đa 15 phút.
 /// [jitter] trong [0, 1] co thời gian về [50%, 100%] để nhiều máy không đồng loạt thử lại cùng lúc.
 Duration backoffDelay(int attempts, {required double jitter}) {
@@ -52,6 +58,9 @@ class SyncEngine {
   /// Thử tự gộp một thao tác vừa xung đột (mã thao tác → đã gộp và xếp lại chưa). Không truyền thì mọi xung đột chờ người dùng.
   final Future<bool> Function(String opId)? autoMerge;
 
+  /// Gọi giữa các đợt gửi (còn việc sau đó), để màn đồng bộ cho thấy số chờ giảm dần.
+  Future<void> Function()? onProgress;
+
   Future<SyncReport>? _running;
 
   /// Chạy một lượt cho tới khi hết thao tác sẵn sàng. Gọi lại khi đang chạy thì dùng chung lượt đó (mỗi thao tác chỉ gửi một lần).
@@ -72,33 +81,57 @@ class SyncEngine {
       final ids = [for (final o in ops) o.opId];
       db.outbox.beginPush(ids);
       try {
-        for (final op in ops) {
-          PushResult? result;
-          try {
-            switch (result = await gateway.push(op)) {
-              case PushOk():
-                await db.outbox.markDone(op.opId);
-                pushed++;
-              case PushConflict(:final remotePayload):
-                await db.outbox.markConflict(op.opId, remotePayload: remotePayload);
-                if (await autoMerge?.call(op.opId) == true) {
-                  autoMerged++; // bản gộp đã xếp lại thành thao tác chờ; vòng sau sẽ gửi
-                } else {
-                  conflicts++;
-                }
-              case PushRejected(:final reason):
-                await db.outbox.markRejected(op.opId, reason: reason);
-                rejected++;
+        var i = 0;
+        while (i < ops.length) {
+          if (pushed + conflicts + rejected + autoMerged > 0) await onProgress?.call();
+          // Chỉ ghi chú liền nhau được gửi cùng lúc (mỗi ghi chú tối đa một thao tác trong `ready`). Thư mục, thẻ và mọi loại khác gửi một mình,
+          // đúng thứ tự trong hàng đợi, nên ghi chú không bao giờ tới trước thư mục hay thẻ của nó.
+          var end = i + 1;
+          if (ops[i].entity == 'note' && pushed + conflicts + rejected + autoMerged >= _probePushes) {
+            while (end < ops.length && end - i < maxParallelNotePushes && ops[end].entity == 'note') {
+              end++;
             }
-          } catch (e, st) {
+          }
+          final window = ops.sublist(i, end);
+          i = end;
+          // Chờ cả đợt rồi mới ghi kết quả: cái đã tới máy chủ phải được ghi nhận dù cái khác lỗi mạng.
+          final sent = await Future.wait([for (final op in window) _send(op)]);
+          var offline = false;
+          for (var k = 0; k < window.length; k++) {
+            final op = window[k];
+            var (result, failure, trace) = sent[k];
+            if (result != null) {
+              try {
+                switch (result) {
+                  case PushOk():
+                    await db.outbox.markDone(op.opId);
+                    pushed++;
+                  case PushConflict(:final remotePayload):
+                    await db.outbox.markConflict(op.opId, remotePayload: remotePayload);
+                    if (await autoMerge?.call(op.opId) == true) {
+                      autoMerged++; // bản gộp đã xếp lại thành thao tác chờ; vòng sau sẽ gửi
+                    } else {
+                      conflicts++;
+                    }
+                  case PushRejected(:final reason):
+                    await db.outbox.markRejected(op.opId, reason: reason);
+                    rejected++;
+                }
+              } catch (e, st) {
+                failure = e;
+                trace = st;
+              }
+            }
+            if (failure == null) continue;
             // Không lỗi nào được làm sập bộ đồng bộ: ghi lại rồi hẹn thử lại.
-            error = e;
-            errorStack = st;
+            error = failure;
+            errorStack = trace;
             failed++;
-            // Lỗi mạng (hoặc lỗi khi ghi kết quả đã nhận vào máy): dừng lượt.
-            if (e is RemoteUnavailable || e is DocUnavailable || result != null) {
-              await _retryLater(op, e.toString());
-              return report(stopped: true);
+            // Lỗi mạng (hoặc lỗi khi ghi kết quả đã nhận vào máy): dừng lượt sau khi xử lý xong đợt này.
+            if (failure is RemoteUnavailable || failure is DocUnavailable || result != null) {
+              await _retryLater(op, failure.toString());
+              offline = true;
+              continue;
             }
             skipped.add(op.opId);
             final times = 1 + (int.tryParse(_unexpectedMark.firstMatch(op.lastError ?? '')?.group(1) ?? '') ?? 0);
@@ -106,13 +139,22 @@ class SyncEngine {
               await db.outbox.markRejected(op.opId, reason: 'unexpected_error');
               rejected++;
             } else {
-              await _retryLater(op, 'unexpected:$times $e');
+              await _retryLater(op, 'unexpected:$times $failure');
             }
           }
+          if (offline) return report(stopped: true);
         }
       } finally {
         db.outbox.endPush(ids);
       }
+    }
+  }
+
+  Future<(PushResult?, Object?, StackTrace?)> _send(OutboxOp op) async {
+    try {
+      return (await gateway.push(op), null, null);
+    } catch (e, st) {
+      return (null, e, st);
     }
   }
 
