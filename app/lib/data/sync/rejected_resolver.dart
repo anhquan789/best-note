@@ -106,7 +106,7 @@ class RejectedResolver {
       final old = await db.notes.byId(op.entityId);
       final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
       await db.outbox.removeForEntity('note', op.entityId);
-      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '');
+      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '', tagIds: old?.tagIds ?? const []);
       await db.notes.insert(record);
       // Chuyển đính kèm TRƯỚC khi gỡ ghi chú cũ: khóa ngoài xóa theo sẽ cuốn mất hàng đính kèm.
       await _moveAttachments(op.entityId, fresh.id);

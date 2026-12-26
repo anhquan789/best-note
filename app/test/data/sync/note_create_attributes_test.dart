@@ -35,8 +35,8 @@ void main() {
     expect((y.colorIndex, y.icon, y.tagIds.join(',')), (3, 'star', tag));
   });
 
-  test('"giữ thành ghi chú mới" sau khi bị từ chối: màu và biểu tượng đi theo', () async {
-    final (id, _) = await styled();
+  test('"giữ thành ghi chú mới" sau khi bị từ chối: màu, biểu tượng và thẻ đi theo', () async {
+    final (id, tag) = await styled();
     final doc = (await a.db.notes.byId(id))!.doc;
     await a.notes.save(doc.copyWith(title: 'Sửa bị từ chối'));
     final op = (await a.db.outbox.ready(DateTime.utc(2100))).single;
@@ -45,6 +45,6 @@ void main() {
     await a.sync();
     await b.pull.pull();
     final y = (await b.db.notes.byId(fresh!))!;
-    expect((y.colorIndex, y.icon), (3, 'star'));
+    expect((y.colorIndex, y.icon, y.tagIds.join(',')), (3, 'star', tag));
   });
 }
