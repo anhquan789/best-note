@@ -10,7 +10,7 @@ Giao diện hứa "giữ 30 ngày rồi tự xóa hẳn" nhưng trước đây k
 
 ## Thao tác đang chờ gửi
 
-Xung đột hoặc bị từ chối: luôn giữ. Đang chờ: chỉ giữ khi đồng bộ đang chạy hoặc tạm tắt. Với khách, người chưa đồng ý và bản không có máy chủ, thao tác nằm mãi trong hàng đợi, nên nếu cũng giữ thì ghi chú không bao giờ hết hạn.
+Xung đột hoặc bị từ chối: luôn giữ. Đang chờ: chỉ giữ khi đồng bộ đang chạy. Với khách, người chưa đồng ý, bản không có máy chủ và người để đồng bộ tắt (mặc định), thao tác nằm mãi trong hàng đợi, nên nếu cũng giữ thì ghi chú không bao giờ hết hạn.
 
 ## Chốt đồng hồ máy
 
