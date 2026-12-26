@@ -5376,6 +5376,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get membersPageAloneTitle => 'まだあなただけです';
 
   @override
+  String get membersPageAloneSoloText =>
+      'このスペースはあなた専用です。ほかの人と使うには、共有ワークスペースを利用してください（ログインが必要です）。';
+
+  @override
   String get membersPageAloneText => 'チームメイトを招待して、一緒にノートを閲覧・編集しましょう。';
 
   @override

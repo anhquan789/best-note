@@ -60,7 +60,6 @@ import '../../data/providers/folders_providers.dart';
 import '../../data/providers/members_providers.dart';
 import '../../data/providers/note_lock_providers.dart';
 import '../../data/providers/reminder_providers.dart' show remindersAvailableProvider;
-import '../../data/providers/share_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/tasks_repository.dart';
 import '../../data/tasks/note_tasks.dart';
@@ -69,6 +68,7 @@ import '../../data/repositories/note_documents_repository.dart';
 import '../../core/state/haptics.dart';
 import '../../l10n/l10n.dart';
 import '../../core/widgets/sync_text.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// Điểm vào từ router: làm sạch tham số URL (không đáng tin) rồi mở [EditorPage].
 /// `start` ngoài {blank, checklist, template} thành `blank`; `folder` không tồn tại thì bỏ qua.
@@ -494,6 +494,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     for (final th in threads) {
       if (!th.resolved && !th.isEmpty) (openByBlock[th.blockId] ??= []).add(th);
     }
+    final commentsOn = ref.watch(entryAvailableProvider(Entry.comments));
     void openComments(List<CommentThread> ts) => context.push(ts.length == 1 ? '/notes/edit/${widget.args.noteId}/comments/${ts.first.id}' : '/notes/edit/${widget.args.noteId}/comments');
     Widget rowFor(NoteDocument doc, DocBlock b, {bool compact = false}) {
       if (b.isTable) {
@@ -593,7 +594,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
         child: SafeArea(
           bottom: false,
           child: Column(children: [
-            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(shareAvailableProvider) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
+            _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted && commentsOn ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted && commentsOn ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(entryAvailableProvider(Entry.noteShare)) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
             if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.edPageOfflineBanner), warn: true),
             if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
@@ -854,7 +855,7 @@ class _AttachChips extends ConsumerWidget {
         );
     // Gọn đầu trang (Q122): chỉ giữ nhanh Tệp đính kèm, Ảnh, Bình luận; phần còn lại nằm trong menu "Thêm" (cùng khóa kiểm thử như trước).
     final more = <(Key, String, String, String)>[
-      (const Key('chip-versions'), 'clock', context.edVer.chip, '/notes/edit/$noteId/versions'),
+      if (ref.watch(entryAvailableProvider(Entry.versions))) (const Key('chip-versions'), 'clock', context.edVer.chip, '/notes/edit/$noteId/versions'),
       if (hasTasks) (const Key('chip-checkdue'), 'checklist', context.edDue.chipCount(dueCount), '/notes/edit/$noteId/checkdue'),
       (const Key('chip-links'), 'link', context.edLinks.chip, '/notes/edit/$noteId/links'),
       (const Key('chip-export'), 'download', context.edExp.chip, '/notes/edit/$noteId/export'),
@@ -869,7 +870,7 @@ class _AttachChips extends ConsumerWidget {
       child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
         chip(const Key('chip-attachments'), 'paperclip', context.edEd.attachmentsChip(files), '/notes/edit/$noteId/attachments'),
         chip(const Key('chip-images'), 'image', context.edEd.imagesChip(images), '/notes/edit/$noteId/images'),
-        chip(const Key('chip-comments'), 'note', context.edEd.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
+        if (ref.watch(entryAvailableProvider(Entry.comments))) chip(const Key('chip-comments'), 'note', context.edEd.commentsChip(ref.watch(openCommentCountProvider(noteId))), '/notes/edit/$noteId/comments'),
         Semantics(
           button: true,
           label: context.l10n.edMoreChip,
