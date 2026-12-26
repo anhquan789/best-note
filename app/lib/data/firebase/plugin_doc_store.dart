@@ -43,6 +43,9 @@ class PluginDocStore implements LiveDocStore, PagedDocStore {
         case 'deadline-exceeded':
         case 'network-request-failed':
         case 'aborted':
+        case 'cancelled':
+        case 'internal':
+        case 'resource-exhausted': // hết hạn mức: chờ rồi thử lại, không được thành "bị từ chối"
           throw const DocUnavailable();
         case 'permission-denied':
         case 'unauthenticated':

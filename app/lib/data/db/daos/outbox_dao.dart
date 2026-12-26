@@ -88,14 +88,16 @@ class OutboxDao {
 
   /// Thao tác sẵn sàng gửi lúc [now], theo thứ tự `seq`: chỉ thao tác ĐẦU HÀNG của mỗi (thực thể, id) và chỉ khi nó đang chờ,
   /// đã tới giờ hẹn. Thao tác đầu hàng đang lùi thời gian, xung đột hoặc bị từ chối thì các thao tác sau của cùng bản ghi phải đợi
-  /// (không đổi thứ tự thao tác trên một bản ghi); bản ghi khác không bị chặn.
+  /// (không đổi thứ tự thao tác trên một bản ghi); bản ghi khác không bị chặn, trừ bình luận: phải đợi thao tác tạo ghi chú của nó,
+  /// vì máy chủ từ chối hẳn bình luận của ghi chú chưa có.
   Future<List<OutboxOp>> ready(DateTime now, {int limit = 50}) async {
     final q = _db.select(_t)
       ..where((r) =>
           _ws(r) &
           r.status.equals(OutboxStatus.pending.index) &
           (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc())) &
-          CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.workspace_id = outbox.workspace_id AND o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)'))
+          CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.workspace_id = outbox.workspace_id AND o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)') &
+          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))"))
       ..orderBy([(r) => OrderingTerm.asc(r.seq)])
       ..limit(limit);
     return [for (final r in await q.get()) _toOp(r)];

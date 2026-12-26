@@ -169,6 +169,7 @@ Tổng: 263 thư mục chức năng.
 | [offline-prefs-honest](offline-prefs-honest/README.md) | Màn "Dùng khi không có mạng" chỉ nói điều app làm thật (Q255) |  |  |
 | [one-hand-effect](one-hand-effect/README.md) | "Chế độ một tay" không có tác dụng (Q256) |  |  |
 | [outbox-coalesce](outbox-coalesce/README.md) | Gộp thao tác outbox `update` liên tiếp |  |  |
+| [outbox-stuck-op](outbox-stuck-op/README.md) | Q274: một thay đổi lỗi không giữ cả hàng đợi |  |  |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
 | [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |
 | [parity-audit-3](parity-audit-3/README.md) | Đối chiếu prototype và app, đợt 3 (soạn thảo cộng tác, lịch gắn ghi chú, Google Calendar, cài đặt mở rộng) | WP-19 |  |
