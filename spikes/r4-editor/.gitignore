@@ -1,0 +1,7 @@
+node_modules/
+.dart_tool/
+build/
+*.exe
+js/webview/editor.bundle.js
+embed/assets/yjs_embed.js
+js/webview/editor.bundle.js
