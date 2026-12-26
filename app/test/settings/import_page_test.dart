@@ -107,15 +107,18 @@ void main() {
       CalendarEvent.allDay(id: 'e', title: 'Nghỉ', startDate: DateTime.utc(2027, 1, 1)),
     ], tasks: [
       DayTask.dated(id: 'k', title: 'Việc', dueDate: DateTime.utc(2027, 1, 2)),
+      DayTask.dated(id: 'k2', title: ' ', dueDate: DateTime.utc(2027, 1, 2)),
     ]));
     final c = await boot(tester, pick: () => (name: 'du-lieu.json', bytes: Uint8List.fromList(utf8.encode(json))));
     await tester.tap(find.byKey(const Key('import-pick')));
     await settle(tester);
     expect(find.text('1 sự kiện, 1 việc, 0 mẫu sẽ được nhập'), findsOneWidget);
+    expect(find.text('1 sự kiện, việc hoặc mẫu không dùng được'), findsOneWidget);
     final db = c.read(appDatabaseProvider);
     await tester.tap(find.byKey(const Key('import-confirm')));
     await settle(tester);
     expect((await tester.runAsync(db.events.all))!.map((e) => e.title), contains('Nghỉ'));
+    expect(find.text('Đã nhập 0 ghi chú, 1 sự kiện, 1 việc, 0 mẫu'), findsOneWidget);
     await tester.tap(find.byKey(const Key('import-undo')));
     await settle(tester);
     expect((await tester.runAsync(db.events.all))!, isEmpty);

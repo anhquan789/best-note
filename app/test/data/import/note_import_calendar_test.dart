@@ -137,6 +137,23 @@ void main() {
     expect(c.reminders.every((m) => m >= 0 && m <= 40320), isTrue);
   });
 
+  test('sự kiện kết thúc trước lúc bắt đầu: tệp hỏng, không tạo sự kiện ngược giờ', () {
+    final map = jsonDecode(utf8.decode(export(events: [weekly()]))) as Map<String, Object?>;
+    ((map['events']! as List).single as Map<String, Object?>)['endUtc'] = '2026-12-27T00:00:00.000Z';
+    expect(() => importJson(jsonEncode(map)), throwsA(isA<ExportFormatException>()));
+  });
+
+  test('mẫu vượt mức máy chủ nhận bị bỏ; mục bị bỏ được đếm để báo', () {
+    final huge = NoteTemplate(id: 't2', name: 'Khổng lồ', description: '', icon: 'star', colorIndex: 1, custom: true, blocks: [for (var i = 0; i < 150; i++) TemplateBlock(TemplateBlockKind.paragraph, 'x' * 9000)]);
+    final p = parseNoteImport('du-lieu.json', export(
+      events: [weekly(id: 'b', title: '   '), allDay],
+      tasks: [DayTask.dated(id: 'k', title: ' ', dueDate: _at)],
+      templates: [template, huge],
+    ));
+    expect([for (final t in p.templates) t.name], ['Mẫu cũ']);
+    expect(p.badItems, 3);
+  });
+
   test('quá nhiều sự kiện, việc hoặc mẫu thì không nhập gì', () {
     expect(() => parseNoteImport('du-lieu.json', export(events: [for (var i = 0; i <= maxImportEvents; i++) CalendarEvent.allDay(id: '$i', title: 't', startDate: _at)])), fails(ImportError.tooManyItems));
     expect(() => parseNoteImport('du-lieu.json', export(tasks: [for (var i = 0; i <= maxImportTasks; i++) DayTask.dated(id: '$i', title: 't', dueDate: _at)])), fails(ImportError.tooManyItems));
