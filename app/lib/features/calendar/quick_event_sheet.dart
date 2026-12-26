@@ -2,6 +2,7 @@ import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/state/haptics.dart';
@@ -14,17 +15,21 @@ import '../../core/utils/quick_parse.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../data/calendar/time_steps.dart';
+import '../../data/models/calendar_event.dart';
 import '../../data/providers/calendar_providers.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
+import 'time_sheet.dart';
+import 'timezone_sheet.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../core/widgets/sync_text.dart';
 import '../../data/providers/sync_providers.dart';
 
 /// SCR-CAL-QUICK — sheet tạo sự kiện nhanh: gõ tự nhiên ("Họp 3pm mai"), app hiểu ngày và giờ, chọn thời lượng rồi Lưu.
 /// [day] là ngày đang xem (mặc định khi câu gõ không nói ngày). Người chỉ xem thấy thông báo không có quyền.
-/// TODO(M4): "Thêm chi tiết", chọn giờ và múi giờ chi tiết (SCR-CAL-EDIT/TIME/TZ), nháp giữa các màn.
+/// Chạm giờ/múi giờ mở bảng chọn (SCR-CAL-TIME/TZ); "Thêm chi tiết" mang bản nháp sang SCR-CAL-EDIT.
 Future<void> showQuickEvent(BuildContext context, {required DateTime day, int? startMinutes, int? durationMinutes}) {
   final container = ProviderScope.containerOf(context);
   return showModalBottomSheet<void>(
@@ -63,7 +68,11 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   // Một mã cho mỗi lần soạn: bấm Lưu lại sau lỗi mạng gửi cùng mã nên không tạo trùng (repository.createEvent idempotent).
   final _eventId = newUuid();
   bool _dayOverride = false, _busy = false;
-  String? _error, _note;
+  String? _error;
+
+  /// Giờ chọn ở bảng chọn giờ (thắng giờ trong câu gõ) và múi giờ chọn cho sự kiện (null = múi giờ người xem).
+  DayRange? _time;
+  String? _eventTz;
 
   @override
   void initState() {
@@ -97,11 +106,15 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     return _baseDay;
   }
 
-  int get _start => _parsed.startMinutes ?? _baseStart;
+  int get _start => _time?.start ?? _parsed.startMinutes ?? _baseStart;
   int get _dur {
-    final d = _parsed.durationMinutes ?? _duration;
+    final t = _time;
+    final d = t != null ? t.end - t.start : (_parsed.durationMinutes ?? _duration);
     return (_start + d > 1440) ? 1440 - _start : d;
   }
+
+  /// Thời lượng để tô chip: đã chỉnh giờ ở bảng chọn thì theo khoảng giờ đó.
+  int get _shownDuration => _time == null ? _duration : _dur;
 
   /// Chạm chip ngày: chuyển lần lượt các ngày kế tiếp trong 7 ngày (như prototype), ghi đè ngày trong câu gõ.
   void _cycleDay() {
@@ -114,6 +127,35 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     });
   }
 
+  /// Thời điểm bắt đầu theo giờ tường của người xem.
+  DateTime _startUtc(String viewerTz) {
+    final d = _date;
+    return utcFromWall(DateTime(d.year, d.month, d.day, _start ~/ 60, _start % 60), viewerTz);
+  }
+
+  Future<void> _pickTime() async {
+    final input = DayRange(_start, _start + _dur);
+    final r = await showTimeSheet(context, range: input, editEnd: false, canEdit: true, day: _date, zone: ref.read(viewerTzProvider));
+    if (r != null && mounted) setState(() => _time = r);
+  }
+
+  /// Đổi múi giờ của sự kiện: giữ nguyên thời điểm, như màn sửa sự kiện.
+  Future<void> _pickZone() async {
+    final viewer = ref.read(viewerTzProvider);
+    final v = await showTimeZoneSheet(context, current: _eventTz ?? viewer, viewerTz: viewer, atUtc: _startUtc(viewer), canEdit: true, labels: ref.read(calendarLabelsProvider));
+    if (v != null && mounted) setState(() => _eventTz = v);
+  }
+
+  /// Mang bản đang soạn sang màn sửa đầy đủ; chưa lưu gì cho tới khi bấm Lưu ở đó.
+  void _moreDetails() {
+    final viewer = ref.read(viewerTzProvider);
+    final p = _parsed, startUtc = _startUtc(viewer);
+    final draft = CalendarEvent.timed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: _eventTz ?? viewer, rrule: p.rrule);
+    final router = GoRouter.of(context);
+    Navigator.of(context).pop();
+    router.push('/calendar/new', extra: draft);
+  }
+
   Future<void> _save() async {
     final l10n = context.l10n;
     final p = _parsed;
@@ -123,15 +165,14 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       return;
     }
     final tz = ref.read(viewerTzProvider);
-    final d = _date;
-    final startUtc = utcFromWall(DateTime(d.year, d.month, d.day, _start ~/ 60, _start % 60), tz);
+    final startUtc = _startUtc(tz);
     final offline = ref.read(offlineProvider);
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      final saved = await ref.read(calendarProvider.notifier).createTimed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: tz, rrule: p.rrule);
+      final saved = await ref.read(calendarProvider.notifier).createTimed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: _eventTz ?? tz, rrule: p.rrule);
       ref.read(hapticsProvider).success();
       widget.messenger
         ..hideCurrentSnackBar()
@@ -230,10 +271,9 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
             const SizedBox(height: AppTokens.s1),
             Wrap(spacing: 8, runSpacing: 8, children: [
               chip(p.hasDay && !_dayOverride ? 'sparkle' : 'calendar', '${labels.dayLabel(date)}${rel.isEmpty ? '' : ' · $rel'}', _cycleDay, parsed: p.hasDay && !_dayOverride, label: labels.dayLabel(date)),
-              chip(p.hasTime ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', () => setState(() => _note = context.l10n.calQuickTimeSoon), parsed: p.hasTime),
-              chip('globe', ref.watch(viewerTzProvider), () => setState(() => _note = context.l10n.calQuickTimeSoon)),
+              chip(p.hasTime && _time == null ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', _pickTime, parsed: p.hasTime && _time == null),
+              chip('globe', _eventTz ?? ref.watch(viewerTzProvider), _pickZone),
             ]),
-            if (_note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(_note!, style: ts(t.ink3, AppTokens.tXs))),
             const SizedBox(height: AppTokens.s4),
             Text(context.l10n.calQuickEndsAfter, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s2),
@@ -241,17 +281,22 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               for (final m in _durations)
                 Semantics(
                   button: true,
-                  selected: _duration == m,
+                  selected: _shownDuration == m,
                   label: labels.duration(m),
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => setState(() => _duration = m),
+                    // Chọn thời lượng sau khi đã chỉnh giờ: giữ giờ bắt đầu đã chọn, đổi độ dài.
+                    onTap: () => setState(() {
+                      _duration = m;
+                      final at = _time?.start;
+                      if (at != null) _time = DayRange(at, (at + m).clamp(at, 1440));
+                    }),
                     child: Container(
                       constraints: const BoxConstraints(minHeight: 44, minWidth: 64),
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-                      decoration: BoxDecoration(color: _duration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _duration == m ? Border.all(color: t.primary) : null),
+                      decoration: BoxDecoration(color: _shownDuration == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill), border: _shownDuration == m ? Border.all(color: t.primary) : null),
                       // widthFactor: 1 giữ chip ôm sát chữ (Container có alignment sẽ giãn hết bề ngang trong Wrap).
-                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_duration == m ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
+                      child: Center(widthFactor: 1, child: Text(calendarDurationLabel(m), style: ts(_shownDuration == m ? t.primary : t.ink, AppTokens.tSm, w: FontWeight.w600))),
                     ),
                   ),
                 ),
@@ -259,7 +304,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
           ],
           const SizedBox(height: AppTokens.s5),
           Row(children: [
-            Expanded(child: PillButton(label: context.l10n.calQuickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? () => setState(() => _note = context.l10n.calQuickDetailSoon) : null)),
+            Expanded(child: PillButton(label: context.l10n.calQuickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? _moreDetails : null)),
             if (canEdit) ...[const SizedBox(width: AppTokens.s3), Expanded(child: PillButton(label: _busy ? '…' : context.l10n.calQuickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
           ]),
         ]),
