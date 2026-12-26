@@ -3301,6 +3301,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCalDurationHint => '終了時刻を選ばずに予定をすばやく作成するときに使われます。';
 
   @override
+  String get settingsCalWork => '勤務時間';
+
+  @override
+  String get settingsCalWorkHint => '日表示と週表示でこの時間帯に色を付けます。';
+
+  @override
+  String get settingsCalWorkFrom => '開始';
+
+  @override
+  String get settingsCalWorkTo => '終了';
+
+  @override
+  String get settingsCalWorkStartEarlier => '開始を30分早める';
+
+  @override
+  String get settingsCalWorkStartLater => '開始を30分遅らせる';
+
+  @override
+  String get settingsCalWorkEndEarlier => '終了を30分早める';
+
+  @override
+  String get settingsCalWorkEndLater => '終了を30分遅らせる';
+
+  @override
   String get settingsCalDisplay => '表示';
 
   @override
