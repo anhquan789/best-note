@@ -7437,6 +7437,162 @@ abstract class AppLocalizations {
   /// **'Thành viên'**
   String get settingsCatItemMembersTitle;
 
+  /// No description provided for @settingsCatItemImportTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập ghi chú'**
+  String get settingsCatItemImportTitle;
+
+  /// No description provided for @settingsCatItemImportDesc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ tệp Markdown hoặc JSON đã xuất'**
+  String get settingsCatItemImportDesc;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập ghi chú'**
+  String get importTitle;
+
+  /// No description provided for @importLead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.'**
+  String get importLead;
+
+  /// No description provided for @importPick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp'**
+  String get importPick;
+
+  /// No description provided for @importViewOnly.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn chỉ có quyền xem nên không nhập được ghi chú.'**
+  String get importViewOnly;
+
+  /// No description provided for @importCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú sẽ được nhập'**
+  String importCount(int count);
+
+  /// No description provided for @importMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'… và {count} ghi chú nữa'**
+  String importMore(int count);
+
+  /// No description provided for @importSkipHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'KHÔNG ĐƯỢC NHẬP'**
+  String get importSkipHead;
+
+  /// No description provided for @importSkipTrashed.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú trong thùng rác'**
+  String importSkipTrashed(int count);
+
+  /// No description provided for @importSkipLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú đã khóa (tệp không chứa nội dung)'**
+  String importSkipLocked(int count);
+
+  /// No description provided for @importSkipTooLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú quá lớn (hơn 900 KB)'**
+  String importSkipTooLarge(int count);
+
+  /// No description provided for @importSkipBlocks.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} khối nội dung không đọc được'**
+  String importSkipBlocks(int count);
+
+  /// No description provided for @importSkipImages.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} hình ảnh'**
+  String importSkipImages(int count);
+
+  /// No description provided for @importSkipOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'{events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú)'**
+  String importSkipOther(int events, int tasks, int templates);
+
+  /// No description provided for @importSkipFolders.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thư mục: ghi chú nhập vào không nằm trong thư mục nào'**
+  String get importSkipFolders;
+
+  /// No description provided for @importCancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get importCancel;
+
+  /// No description provided for @importConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập {count} ghi chú'**
+  String importConfirm(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhập {count} ghi chú'**
+  String importDone(int count);
+
+  /// No description provided for @importUndo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get importUndo;
+
+  /// No description provided for @importUndone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chuyển các ghi chú vừa nhập vào thùng rác.'**
+  String get importUndone;
+
+  /// No description provided for @importErrTooLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp lớn hơn 5 MB nên không nhập được.'**
+  String get importErrTooLarge;
+
+  /// No description provided for @importErrType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ nhập được tệp .md, .markdown hoặc .json.'**
+  String get importErrType;
+
+  /// No description provided for @importErrBroken.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo.'**
+  String get importErrBroken;
+
+  /// No description provided for @importErrEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp không có ghi chú nào để nhập.'**
+  String get importErrEmpty;
+
+  /// No description provided for @importErrFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nhập được. Chưa có gì được tạo; hãy thử lại.'**
+  String get importErrFailed;
+
   /// No description provided for @settingsCatItemExportTitle.
   ///
   /// In vi, this message translates to:

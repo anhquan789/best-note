@@ -3956,6 +3956,106 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatItemMembersTitle => 'メンバー';
 
   @override
+  String get settingsCatItemImportTitle => 'ノートを読み込む';
+
+  @override
+  String get settingsCatItemImportDesc => 'Markdownまたは書き出したJSONから';
+
+  @override
+  String get importTitle => 'ノートを読み込む';
+
+  @override
+  String get importLead =>
+      'Markdown（.md）ファイル、または書き出しに含まれるdu-lieu.json（先に解凍）を選んでください。読み込んだノートは新規作成され、既存のノートは上書きされません。';
+
+  @override
+  String get importPick => 'ファイルを選ぶ';
+
+  @override
+  String get importViewOnly => '閲覧のみの権限のため、ノートを読み込めません。';
+
+  @override
+  String importCount(int count) {
+    return '$count件のノートを読み込みます';
+  }
+
+  @override
+  String importMore(int count) {
+    return 'ほか$count件';
+  }
+
+  @override
+  String get importSkipHead => '読み込まれないもの';
+
+  @override
+  String importSkipTrashed(int count) {
+    return 'ゴミ箱のノート $count件';
+  }
+
+  @override
+  String importSkipLocked(int count) {
+    return 'ロックされたノート $count件（内容は含まれていません）';
+  }
+
+  @override
+  String importSkipTooLarge(int count) {
+    return '大きすぎるノート $count件（900KB超）';
+  }
+
+  @override
+  String importSkipBlocks(int count) {
+    return '読み取れないブロック $count件';
+  }
+
+  @override
+  String importSkipImages(int count) {
+    return '画像 $count件';
+  }
+
+  @override
+  String importSkipOther(int events, int tasks, int templates) {
+    return '予定$events件、タスク$tasks件、テンプレート$templates件（読み込むのはノートのみ）';
+  }
+
+  @override
+  String get importSkipFolders => 'フォルダー：読み込んだノートはどのフォルダーにも入りません';
+
+  @override
+  String get importCancel => 'キャンセル';
+
+  @override
+  String importConfirm(int count) {
+    return '$count件を読み込む';
+  }
+
+  @override
+  String importDone(int count) {
+    return '$count件のノートを読み込みました';
+  }
+
+  @override
+  String get importUndo => '元に戻す';
+
+  @override
+  String get importUndone => '読み込んだノートをゴミ箱に移動しました。';
+
+  @override
+  String get importErrTooLarge => 'ファイルが5MBを超えるため読み込めません。';
+
+  @override
+  String get importErrType => '読み込めるのは .md、.markdown、.json ファイルのみです。';
+
+  @override
+  String get importErrBroken =>
+      'このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。';
+
+  @override
+  String get importErrEmpty => '読み込めるノートがありません。';
+
+  @override
+  String get importErrFailed => '読み込めませんでした。何も作成されていません。もう一度お試しください。';
+
+  @override
   String get settingsCatItemExportTitle => 'データをエクスポート';
 
   @override

@@ -80,6 +80,7 @@ import '../../features/settings/ime_lab_page.dart';
 import '../../features/settings/merge_lab_page.dart';
 import '../../features/editor/presence_page.dart';
 import '../../features/settings/export_page.dart';
+import '../../features/settings/import_page.dart';
 import '../../features/settings/gestures_page.dart';
 import '../../features/settings/notes_prefs_page.dart';
 import '../../features/settings/quick_settings_page.dart';
@@ -313,6 +314,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'gestures', builder: (_, _) => const GesturesPage()),
                 appRoute(path: 'shortcuts', builder: (_, _) => const ShortcutsPage()),
                 appRoute(path: 'export', builder: (_, _) => const ExportPage()),
+                appRoute(path: 'import', builder: (_, _) => const ImportPage()),
                 appRoute(path: 'log', builder: (_, _) => const SettingsLogPage()),
                 appRoute(path: 'quick', builder: (_, _) => const QuickSettingsPage()),
                 appRoute(path: 'setup', builder: (_, _) => const SetupPage()),
