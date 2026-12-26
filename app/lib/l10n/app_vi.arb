@@ -1242,6 +1242,7 @@
       }
     }
   },
+  "calOfflineAll": "Mọi sự kiện đã lưu trên máy này đều xem được khi ngoại tuyến.",
   "calOfflineCacheSameYear": "Dữ liệu đã tải trên máy: tháng {m1} – tháng {m2}/{year}. Ngoài khoảng này báo “chưa có dữ liệu”.",
   "@calOfflineCacheSameYear": {
     "placeholders": {
@@ -2989,7 +2990,7 @@
   "searchTitle": "Tìm kiếm",
   "searchHint": "Tìm ghi chú và sự kiện…",
   "searchClearQuery": "Xóa từ khóa",
-  "searchOffline": "Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)",
+  "searchOffline": "Ngoại tuyến — tìm trong ghi chú và sự kiện đã lưu trên máy này",
   "searchTabNotes": "Ghi chú",
   "searchTabEvents": "Sự kiện",
   "searchFilterAll": "Tất cả",

@@ -12,7 +12,7 @@ import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
 /// Lịch lưu trong Drift. Cửa sổ tải quanh [around] giống bản giả: từ đầu tháng -2 đến cuối tháng +2, tính theo múi giờ người xem [timeZone].
-class DriftCalendarRepository implements CalendarRepository {
+class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource {
   DriftCalendarRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
@@ -23,8 +23,20 @@ class DriftCalendarRepository implements CalendarRepository {
   Future<CalendarData> load(DateTime around) async {
     final from = DateTime(around.year, around.month - 2, 1), to = DateTime(around.year, around.month + 3, 0);
     final events = await db.events.forCalendar(CalendarWindow.days(from, to, timeZone()));
-    return CalendarData(events: events, from: from, to: to);
+    return CalendarData(events: events, from: from, to: to, local: true);
   }
+
+  @override
+  Future<List<CalendarEvent>> range(DateTime from, DateTime to) => db.events.forCalendar(CalendarWindow.days(from, to, timeZone()));
+
+  @override
+  Future<List<CalendarEvent>> byIds(Set<String> ids) async => [for (final id in ids) ?await db.events.byId(id)];
+
+  @override
+  Future<List<CalendarEvent>> allEvents() => db.events.all();
+
+  @override
+  Future<CalendarEvent?> ofNote(String noteId) => db.events.ofNote(noteId);
 
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
   @override

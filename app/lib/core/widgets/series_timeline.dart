@@ -63,6 +63,9 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
       );
     }
     if (cal.isLoading && event == null) return const SingleChildScrollView(child: NotesSkeleton());
+    // Chuỗi ngoài khoảng đang nạp: tìm trong máy trước khi nói không có (Q299).
+    final far = event == null && (cal.asData?.value.local ?? false) ? ref.watch(farEventProvider(widget.eventId)) : null;
+    if (far != null && (far.isLoading || far.value == true)) return const SingleChildScrollView(child: NotesSkeleton());
     if (sessions == null || event == null) return StateBlock(art: SizedBox.shrink(), title: context.l10n.seriesEmpty, text: '');
     if (sessions.isEmpty) return StateBlock(art: SizedBox.shrink(), title: context.l10n.seriesEmpty, text: '');
     final canEdit = ref.watch(currentRoleProvider).canEdit;

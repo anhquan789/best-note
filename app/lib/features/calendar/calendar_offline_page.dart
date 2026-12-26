@@ -99,7 +99,7 @@ class CalendarOfflinePage extends ConsumerWidget {
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   AppIcon.sm('info', color: t.ink3),
                   const SizedBox(width: AppTokens.s2),
-                  Expanded(child: Text(context.l10n.offlineCache(calendar.from, calendar.to), style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
+                  Expanded(child: Text(calendar.local ? context.l10n.calOfflineAll : context.l10n.offlineCache(calendar.from, calendar.to), style: ts(t.ink3, AppTokens.tXs, h: 1.45))),
                 ]),
               ],
               const SizedBox(height: AppTokens.s3),

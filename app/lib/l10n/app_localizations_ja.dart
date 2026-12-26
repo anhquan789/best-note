@@ -2133,6 +2133,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get calOfflineAll => 'この端末に保存されたすべての予定はオフラインで表示できます。';
+
+  @override
   String calOfflineCacheSameYear(int m1, int m2, int year) {
     return '端末に読み込み済みのデータ：$year年$m1月〜$m2月。この範囲外は「データなし」と表示されます。';
   }
@@ -5974,7 +5977,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get searchClearQuery => '検索語を消去';
 
   @override
-  String get searchOffline => 'オフライン — 端末に読み込み済みのノートと予定のみ検索します（予定は前後約2か月）';
+  String get searchOffline => 'オフライン — この端末に保存されたノートと予定を検索しています';
 
   @override
   String get searchTabNotes => 'ノート';

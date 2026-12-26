@@ -70,6 +70,9 @@ class CalendarEventPage extends ConsumerWidget {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final event = data.asData?.value.eventById(eventId);
+    // Sự kiện ngoài khoảng đang nạp: tìm trong máy trước khi nói không có (Q299).
+    final far = event == null && (data.asData?.value.local ?? false) ? ref.watch(farEventProvider(eventId)) : null;
+    final searching = far != null && (far.isLoading || far.value == true);
     final at = occurrenceStart;
     // Sự kiện lặp mở từ một lần xảy ra thì hiển thị lần đó (giờ, ngày, đếm ngược), không phải ngày đầu của chuỗi.
     final view = (event != null && event.isRecurring && at != null) ? event.asOccurrence(at) : event;
@@ -89,7 +92,7 @@ class CalendarEventPage extends ConsumerWidget {
         );
 
     Widget body;
-    if (data.isLoading && !data.hasValue) {
+    if ((data.isLoading && !data.hasValue) || searching) {
       body = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (event == null) {
       body = StateBlock(

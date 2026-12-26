@@ -4024,6 +4024,12 @@ abstract class AppLocalizations {
   /// **'Đánh dấu xong việc {task}'**
   String meetTasksTickLabel(String task);
 
+  /// No description provided for @calOfflineAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mọi sự kiện đã lưu trên máy này đều xem được khi ngoại tuyến.'**
+  String get calOfflineAll;
+
   /// No description provided for @calOfflineCacheSameYear.
   ///
   /// In vi, this message translates to:
@@ -11202,7 +11208,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchOffline.
   ///
   /// In vi, this message translates to:
-  /// **'Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)'**
+  /// **'Ngoại tuyến — tìm trong ghi chú và sự kiện đã lưu trên máy này'**
   String get searchOffline;
 
   /// No description provided for @searchTabNotes.

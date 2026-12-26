@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import 'widgets/range_need.dart';
+import '../../data/providers/calendar_providers.dart';
 import '../../core/widgets/sync_text.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/now.dart';
@@ -348,6 +350,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
       if (!next.isLoading && next.hasValue) _remote(next.value);
     });
     _title = '${l.dayDailyNote} · ${labels.dayLabel(widget.day)}';
+    needCalendarRange(context, ref, ref.watch(calendarProvider).asData?.value, widget.day, widget.day);
     final tasks = (ref.watch(tasksProvider).value?.tasks ?? const <DayTask>[]).where((x) => x.noteId == _id).toList();
     final hasNote = _doc != null;
 

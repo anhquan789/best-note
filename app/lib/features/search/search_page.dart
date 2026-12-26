@@ -153,7 +153,9 @@ class _SearchPageState extends ConsumerState<SearchPage> {
             ),
           ];
         }
-        final hits = searchEvents(data.events, q, noteTitles: {for (final n in snap.notes) n.id: n.title});
+        // Tìm trong MỌI sự kiện của máy, không chỉ khoảng lịch đang nạp (Q299).
+        final all = ref.watch(searchableEventsProvider).asData?.value ?? data.events;
+        final hits = searchEvents(all, q, noteTitles: {for (final n in snap.notes) n.id: n.title});
         if (hits.isEmpty) {
           return [
             SliverToBoxAdapter(
