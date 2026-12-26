@@ -7,6 +7,7 @@ import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/event_note_series_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/features/editor/event_deleted_card.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -124,6 +125,22 @@ void main() {
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('picker-search')).hitTestable(), findsOneWidget);
     expect(find.byKey(const Key('picker-gan')).hitTestable(), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('gõ tìm không trải lại các chuỗi lặp; chuỗi lặp hiện ngày của lần gần hôm nay nhất', (tester) async {
+    attachCandidateBuilds = 0;
+    await open(tester);
+    await tester.runAsync(() => db.events.upsert(CalendarEvent.timed(id: 'lap', title: 'Họp hằng năm', startUtc: DateTime.utc(2023, 7, 4, 2), endUtc: DateTime.utc(2023, 7, 4, 3), tz: 'UTC', rrule: 'FREQ=YEARLY', revision: 1)));
+    c.read(localWriteTickProvider.notifier).bump();
+    await settle(tester);
+    expect(find.descendant(of: find.byKey(const Key('picker-lap')), matching: find.textContaining('4/7')), findsOneWidget);
+    final before = attachCandidateBuilds;
+    for (final q in ['h', 'ho', 'hop']) {
+      await tester.enterText(find.byKey(const Key('picker-search')), q);
+      await settle(tester);
+    }
+    expect(attachCandidateBuilds, before);
     await close(tester);
   });
 }
