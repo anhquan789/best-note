@@ -82,6 +82,7 @@ void main() {
       final hc = mode == ThemeMode.light ? AppTokens.lightHighContrast : AppTokens.darkHighContrast;
       final (c, tokens) = await pumpApp(tester);
       c.read(themeModeProvider.notifier).set(mode);
+      await tester.pump(); // MaterialApp chuyển theme có hoạt ảnh: khung đầu bắt đầu, khung sau mới tới đích
       await tester.pump(const Duration(seconds: 1));
       expect(tokens().ink3, base.ink3);
       c.read(highContrastProvider.notifier).set(true);

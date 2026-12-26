@@ -53,7 +53,8 @@ List<Target> readingOrderTargets(WidgetTester tester) {
 
   void walk(SemanticsNode n) {
     final data = n.getSemanticsData();
-    if (data.hasAction(SemanticsAction.tap) && !data.flagsCollection.isHidden && !data.flagsCollection.isTextField) {
+    // Nút con đã gộp vào cha (MergeSemantics, vd công tắc trong SmSwitchRow) không phải nút riêng với trình đọc màn hình.
+    if (!n.isMergedIntoParent && data.hasAction(SemanticsAction.tap) && !data.flagsCollection.isHidden && !data.flagsCollection.isTextField) {
       final label = [data.label, data.value, data.tooltip].map((s) => s.trim()).firstWhere((s) => s.isNotEmpty, orElse: () => '');
       out.add(Target(label.replaceAll('\n', ' '), global(n)));
     }
