@@ -17,9 +17,12 @@ import '../repositories/templates_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final templatesRepositoryProvider = Provider<TemplatesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => lookupAppLocalizations(ref.read(effectiveLocaleProvider)).commentsMe, outbox: ref.watch(outboxRecorderProvider), texts: () => ref.read(storedTextsProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftTemplatesRepository(ref.watch(appDatabaseProvider), actorName: () => _creatorId(ref.read(currentUserIdProvider)), outbox: ref.watch(outboxRecorderProvider), texts: () => ref.read(storedTextsProvider));
   return FakeTemplatesRepository();
 });
+
+/// Người tạo ghi vào mẫu (gửi lên máy chủ) là mã người dùng; phiên cục bộ ('local', chưa đăng nhập) thì để rỗng.
+String _creatorId(String userId) => userId == 'local' ? '' : userId;
 
 const maxTemplateName = 40;
 
