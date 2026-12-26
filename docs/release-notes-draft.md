@@ -234,6 +234,7 @@
 - **Lỗi:** app để mở qua nửa đêm (hoặc mở lại từ nền) thì nhãn theo ngày đứng yên: ghi chú vẫn ghi "08:00" thay vì "Hôm qua". _(nguồn: docs/features/time-labels-past-midnight)_
 - Chuyển quyền chủ không tự lấy lại được, nên trước khi giữ nút phải thấy rõ đang giao cho ai, kể cả khi người đó chưa đặt tên. _(nguồn: docs/features/transfer-show-target)_
 - Giao diện hứa "giữ 30 ngày rồi tự xóa hẳn" nhưng trước đây không nơi nào xóa: ghi chú quá hạn chỉ bị ẩn khỏi Thùng rác, dữ liệu vẫn nằm trên máy. _(nguồn: docs/features/trash-auto-purge)_
+- Tên người xóa ở Thùng rác và nút mời sau khi tạo không gian. _(nguồn: docs/features/trash-name-and-invite-cta)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
 - Chủ sở hữu và quản trị viên đổi được tên, màu không gian chung; đổi tên hồ sơ thì thành viên khác thấy tên mới. _(nguồn: docs/features/workspace-info-real)_

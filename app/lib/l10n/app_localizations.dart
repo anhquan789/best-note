@@ -22393,6 +22393,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa gửi được. Bạn vẫn sao chép được.'**
   String get shareSendFailed;
+
+  /// No description provided for @trashDeletedAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa · {when}'**
+  String trashDeletedAt(String when);
 }
 
 class _AppLocalizationsDelegate

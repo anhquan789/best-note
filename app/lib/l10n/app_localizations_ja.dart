@@ -12053,4 +12053,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareSendFailed => '送信できませんでした。コピーは引き続き使えます。';
+
+  @override
+  String trashDeletedAt(String when) {
+    return '削除済み · $when';
+  }
 }
