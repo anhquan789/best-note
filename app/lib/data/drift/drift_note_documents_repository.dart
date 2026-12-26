@@ -3,6 +3,7 @@ import 'dart:convert';
 import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import 'attachment_cleanup.dart';
+import 'drift_trash_repository.dart';
 import '../db/outbox_op.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
@@ -11,7 +12,7 @@ import '../models/note_document.dart';
 import '../repositories/note_documents_repository.dart';
 
 /// Nội dung ghi chú lưu trong Drift. Giờ qua [now], người thao tác qua [actorId], id mới qua [newId] (không gọi đồng hồ/ngẫu nhiên trực tiếp).
-class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
+class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateSource {
   DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox, this.removeFiles});
   final AppDatabase db;
   final DateTime Function() now;
@@ -29,6 +30,15 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
     return rec.doc;
   }
 
+  @override
+  Future<NoteFate> fate(String id) async {
+    final rec = await db.notes.byId(id);
+    return rec == null ? NoteFate.purged : (rec.isTrashed ? NoteFate.trashed : NoteFate.active);
+  }
+
+  @override
+  Future<void> restore(String id) => DriftTrashRepository(db, now: now, actorId: actorId, outbox: outbox).restore(id);
+
   /// Id rỗng thì cấp id mới. Id đã có thì KHÔNG ghi đè, trả về bản đang lưu (idempotent thật sự: lệnh tạo phát lại không làm mất thay đổi).
   @override
   Future<NoteDocument> create(NoteDocument draft) => db.transaction(() async {
@@ -41,11 +51,12 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository {
         return doc;
       });
 
-  /// So sánh-và-đặt trên revision, nguyên tử; giữ nguyên ghim, màu, thẻ, tác giả và trạng thái thùng rác.
+  /// So sánh-và-đặt trên revision, nguyên tử; giữ nguyên ghim, màu, thẻ, tác giả. Ghi chú đang ở thùng rác thì KHÔNG ghi (chữ sẽ mất khi hết hạn).
   @override
   Future<NoteDocument> save(NoteDocument doc) => db.transaction(() async {
         final cur = await db.notes.byId(doc.id);
         if (cur == null) throw DocumentException(ErrCode.noteNotFoundElsewhere.msg);
+        if (cur.isTrashed) throw DocumentException(ErrCode.noteNotFoundDeleted.msg);
         if (cur.doc.revision != doc.revision) throw DocumentException.conflict(cur.doc);
         final saved = doc.copyWith(revision: cur.doc.revision + 1);
         await db.notes.upsert(cur.copyWith(doc: saved, updatedAt: now().toUtc()));

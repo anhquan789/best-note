@@ -3887,5 +3887,14 @@
   "wsfInviteExpiredTextPlain": "この招待リンクは期限切れです。招待した人に新しいリンクを依頼してください。",
   "wsfWrongAccountPlain": "この招待は別のアカウント宛てです。正しいアカウントでログインしてください。",
   "wsfAskShared": "メッセージを共有しました",
-  "wsfAskShareText": "いただいた招待が使えなくなりました。新しい招待を送っていただけますか。"
+  "wsfAskShareText": "いただいた招待が使えなくなりました。新しい招待を送っていただけますか。",
+  "edGoneTrashed": "このノートはゴミ箱にあります。入力した内容はまだ保存されていません。復元すると編集を続けられます。",
+  "edGoneTrashedClean": "このノートはゴミ箱にあります。復元すると編集を続けられます。",
+  "edGoneTrashedView": "このノートはゴミ箱にあります。",
+  "edGonePurged": "このノートは別の端末で完全に削除されました。内容を失わないように新しいノートとして保存してください。",
+  "edGonePurgedView": "このノートは完全に削除されました。",
+  "edGoneRestore": "復元",
+  "edGoneKeep": "新しいノートとして保存",
+  "edGoneClose": "閉じる",
+  "edGoneFailed": "実行できませんでした。入力内容は画面に残っています。もう一度お試しください。"
 }

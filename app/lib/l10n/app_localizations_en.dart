@@ -13311,4 +13311,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get wsfAskShareText =>
       'The invitation you sent me no longer works. Could you send me a new one?';
+
+  @override
+  String get edGoneTrashed =>
+      'This note is in the trash. What you just typed hasn’t been saved. Restore it to keep editing.';
+
+  @override
+  String get edGoneTrashedClean =>
+      'This note is in the trash. Restore it to keep editing.';
+
+  @override
+  String get edGoneTrashedView => 'This note is in the trash.';
+
+  @override
+  String get edGonePurged =>
+      'This note was permanently deleted elsewhere. Keep the content as a new note so you don’t lose it.';
+
+  @override
+  String get edGonePurgedView => 'This note was permanently deleted.';
+
+  @override
+  String get edGoneRestore => 'Restore';
+
+  @override
+  String get edGoneKeep => 'Keep as a new note';
+
+  @override
+  String get edGoneClose => 'Close';
+
+  @override
+  String get edGoneFailed =>
+      'That didn’t work. Your text is still on screen; please try again.';
 }
