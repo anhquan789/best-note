@@ -27,9 +27,10 @@ class SheetFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final bottom = MediaQuery.paddingOf(context).bottom + MediaQuery.viewInsetsOf(context).bottom;
-    return LayoutBuilder(
-      builder: (context, box) => SingleChildScrollView(
-        child: SafeArea(
+    // Khung cuộn ngoài chỉ có tác dụng khi chỗ quá thấp (máy xoay ngang, bàn phím mở); đủ chỗ thì chỉ nội dung bên trong cuộn.
+    return SingleChildScrollView(
+      primary: false,
+      child: SafeArea(
       top: false,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: math.max(MediaQuery.sizeOf(context).height * .92, AppTokens.minSheetH + bottom)),
@@ -46,7 +47,6 @@ class SheetFrame extends StatelessWidget {
           ]),
         ),
       ),
-    ),
       ),
     );
   }

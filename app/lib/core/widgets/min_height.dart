@@ -13,6 +13,7 @@ class MinHeightPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-        builder: (context, box) => SingleChildScrollView(child: SizedBox(height: math.max(box.maxHeight, minHeight), child: child)),
+        // primary: false để danh sách bên trong vẫn là khung cuộn chính (iOS: chạm thanh trạng thái thì cuộn về đầu).
+        builder: (context, box) => SingleChildScrollView(primary: false, child: SizedBox(height: math.max(box.maxHeight, minHeight), child: child)),
       );
 }
