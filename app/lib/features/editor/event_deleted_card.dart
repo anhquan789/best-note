@@ -105,7 +105,7 @@ class _EventPickerState extends ConsumerState<_EventPicker> {
     // Mọi từ gõ vào phải có trong tên, không phân biệt dấu và hoa thường.
     final words = foldText(_q.text.trim()).text.split(' ').where((w) => w.isNotEmpty).toList();
     final rows = [for (final c in free ?? const <({CalendarEvent event, DateTime day, String folded})>[]) if (words.every(c.folded.contains)) c];
-    String when(DateTime d) => d.year == today.year ? labels.dayLabel(d) : '${labels.dayLabel(d)} · ${d.year}';
+    String when(DateTime d) => labels.dayInYear(d, today.year);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),

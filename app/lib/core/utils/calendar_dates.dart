@@ -48,3 +48,6 @@ int isoWeekNumber(DateTime d) {
 
 /// Khoảng ngày của mọi bộ chọn ngày. Rộng hơn khoảng nhập được từ tệp (1970 đến 2200), nếu không mở bộ chọn với mục cũ sẽ lỗi.
 final pickerFirstDate = DateTime(1969), pickerLastDate = DateTime(2201);
+
+/// Số ngày lịch từ [a] tới [b] (âm nếu [b] trước [a]); không lệch vì đổi giờ mùa hè.
+int daysBetween(DateTime a, DateTime b) => DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;

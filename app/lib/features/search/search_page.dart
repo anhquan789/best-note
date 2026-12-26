@@ -6,7 +6,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
+import '../../core/utils/event_route.dart';
+import '../../data/meeting/nearest_occurrence.dart';
 import '../../core/widgets/card_segment.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -146,6 +149,11 @@ class _SearchPageState extends ConsumerState<SearchPage> {
         ),
       ],
       data: (data) {
+        // Đặt trước nhánh "chưa gõ" để xóa ô tìm không bỏ kết quả đã tính.
+        final all = ref.watch(searchableEventsProvider).asData?.value ?? data.events;
+        final nearest = ref.watch(nearestOccurrencesProvider);
+        final today = dayOf(ref.watch(clockProvider)());
+        CalendarEvent shown(CalendarEvent e) => nearest[e.id] ?? e;
         if (q.trim().isEmpty) {
           return [
             SliverToBoxAdapter(
@@ -154,8 +162,12 @@ class _SearchPageState extends ConsumerState<SearchPage> {
           ];
         }
         // Tìm trong MỌI sự kiện của máy, không chỉ khoảng lịch đang nạp (Q299).
-        final all = ref.watch(searchableEventsProvider).asData?.value ?? data.events;
-        final hits = searchEvents(all, q, noteTitles: {for (final n in snap.notes) n.id: n.title});
+        final hits = searchEvents(
+          all,
+          q,
+          noteTitles: {for (final n in snap.notes) n.id: n.title},
+          daysAway: (e) => daysBetween(today, occurrenceDay(shown(e), tz)).abs(),
+        );
         if (hits.isEmpty) {
           return [
             SliverToBoxAdapter(
@@ -180,8 +192,8 @@ class _SearchPageState extends ConsumerState<SearchPage> {
                 _EventRow(
                   key: Key('event-hit-${hits[i].event.id}'),
                   hit: hits[i],
-                  when: _whenLabel(hits[i].event, labels, tz),
-                  onTap: () => context.push('/calendar/event/${hits[i].event.id}'),
+                  when: _whenLabel(shown(hits[i].event), labels, tz),
+                  onTap: () => context.push(eventPath(hits[i].event.id, at: hits[i].event.isRecurring ? shown(hits[i].event).startUtc ?? shown(hits[i].event).startDate : null)),
                 ),
               ]),
             ),
@@ -192,9 +204,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   }
 
   String _whenLabel(CalendarEvent e, CalendarLabels labels, String tz) {
-    if (e.allDay) return '${labels.dayLabel(e.startDate!)} · ${context.l10n.calAllDayLabel}';
+    final year = ref.watch(clockProvider)().year;
+    if (e.allDay) return '${labels.dayInYear(e.startDate!, year)} · ${context.l10n.calAllDayLabel}';
     final s = e.startIn(tz);
-    return '${labels.dayLabel(s)} · ${labels.hm(s)}';
+    return '${labels.dayInYear(s, year)} · ${labels.hm(s)}';
   }
 
   /// Kết quả dựng lười (5.000 ghi chú vẫn mở nhanh): phần đầu là một ô, danh sách là SliverList.builder.

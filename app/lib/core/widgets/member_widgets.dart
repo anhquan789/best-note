@@ -243,7 +243,7 @@ class MembersSkeleton extends StatelessWidget {
               child: Row(children: [
                 Container(width: AppTokens.s10, height: AppTokens.s10, decoration: BoxDecoration(color: t.surface3, shape: BoxShape.circle)),
                 const SizedBox(width: AppTokens.s3),
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(140, 16), const SizedBox(height: AppTokens.s2), bar(200, 12)]),
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [bar(140, 16), const SizedBox(height: AppTokens.s2), bar(200, 12)])),
               ]),
             ),
         ]),
