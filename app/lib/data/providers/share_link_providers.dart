@@ -1,3 +1,4 @@
+import '../export/share_plus_port.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/models/workspace_role.dart';
@@ -32,8 +33,8 @@ final inviteLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
 /// Mời bằng mã để sao chép (chưa có tên miền cho liên kết).
 final inviteUsesCodeProvider = Provider<bool>((ref) => ref.watch(cloudAdminUidProvider) != null);
 
-/// Cổng gửi ra bảng chia sẻ của hệ điều hành; null thì chỉ có nút Sao chép.
-final sharePortProvider = Provider<SharePort?>((ref) => ref.watch(releaseModeProvider) ? null : FakeSharePort());
+/// Cổng gửi ra bảng chia sẻ của hệ điều hành: bản phát hành dùng `share_plus`, debug/test dùng cổng giả; null thì chỉ có nút Sao chép.
+final sharePortProvider = Provider<SharePort?>((ref) => ref.watch(releaseModeProvider) ? SharePlusPort() : FakeSharePort());
 
 /// Liên kết mời của không gian đang mở: tạo (Chủ sở hữu/Quản trị viên, cần mạng, lời nhắn không nêu tên không gian), thu hồi, liệt kê.
 /// Token gốc chỉ trả về MỘT LẦN lúc tạo; danh sách chỉ có bản ghi (không có token).

@@ -17,6 +17,7 @@ import '../../data/providers/share_link_providers.dart';
 import '../../data/providers/share_providers.dart';
 import '../../data/share/share_links.dart';
 import '../../l10n/l10n.dart';
+import '../../core/widgets/send_button.dart';
 
 /// SCR-SHARE-INVITE — gửi liên kết mời qua Zalo/LINE: vai trò khi vào (không có Quản trị viên), hạn dùng, lời nhắn không nêu tên không gian,
 /// sao chép/gửi, thẻ xem trước chung, quản lý và thu hồi. Chỉ Chủ sở hữu/Quản trị viên; cần mạng. Liên kết chỉ hiện MỘT LẦN lúc tạo.
@@ -140,7 +141,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
           const SizedBox(height: AppTokens.s1),
           Text(code ? context.l10n.inviteCodeShownOnce : context.l10n.linkShareShownOnce, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           const SizedBox(height: AppTokens.s2),
-          Row(children: [
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(
               child: KeyedSubtree(
                 key: const Key('invite-copy'),
@@ -158,7 +159,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
             ),
             if (port != null) ...[
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: KeyedSubtree(key: const Key('invite-send'), child: PillButton(label: code ? context.l10n.inviteCodeSend : context.l10n.linkShareSendLink, leading: 'share', onTap: () => port.shareText(_msg.text.trim().isEmpty ? _url! : '${_msg.text.trim()}\n$_url')))),
+              Expanded(child: KeyedSubtree(key: const Key('invite-send'), child: SendButton(label: code ? context.l10n.inviteCodeSend : context.l10n.linkShareSendLink, text: () => _msg.text.trim().isEmpty ? _url! : '${_msg.text.trim()}\n$_url'))),
             ],
           ]),
         ],
@@ -187,7 +188,7 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
             const SizedBox(height: AppTokens.s2),
             KeyedSubtree(
               key: const Key('invite-send-link'),
-              child: PillButton(label: context.l10n.inviteLinkSend, leading: 'share', onTap: () => port.shareText(_linkShareText(context))),
+              child: SendButton(label: context.l10n.inviteLinkSend, text: () => _linkShareText(context)),
             ),
           ],
         ],

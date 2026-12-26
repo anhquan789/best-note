@@ -206,6 +206,7 @@
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
 - Đang mở màn bình luận thì thấy ngay lời người khác viết; mở app lúc mất mạng vẫn đọc được bình luận đã tải. _(nguồn: docs/features/r4-comments-live)_
 - Hộp đăng xuất, giờ đồng bộ ở Cài đặt và thẻ hồ sơ nói đúng tình trạng thật của tài khoản, không còn dữ liệu mẫu. _(nguồn: docs/features/real-account-status)_
+- Cổng chia sẻ thật ở bản phát hành. _(nguồn: docs/features/real-share-sheet)_
 - Máy chủ đòi "vừa đăng nhập" khi chuyển quyền chủ và hẹn xóa không gian. _(nguồn: docs/features/reauth-in-place)_
 - **Lỗi:** dải "Mở gần đây" ở màn Ghim và Gần đây chỉ lấy 5 ghi chú đầu danh sách, không liên quan tới việc đã mở. _(nguồn: docs/features/recently-opened-real)_
 - Người dùng chọn tuần bắt đầu từ Thứ Hai, Chủ Nhật hoặc Thứ Bảy (hoặc để app theo ngôn ngữ), và mọi màn lịch (tháng, tuần, ngày, theo ngày) đổi theo ngay. _(nguồn: docs/features/region-settings)_

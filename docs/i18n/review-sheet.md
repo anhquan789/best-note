@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3712 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3316; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3713 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3317; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -418,7 +418,7 @@ Tổng: 3712 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3316)
+## Còn lại (3317)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3738,3 +3738,4 @@ Tổng: 3712 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `settingsMoreOfflineLeadLocal` | settings | (nhóm: settings) | Ghi chú, sự kiện và việc của bạn nằm trên máy này nên đọc và sửa được khi không có mạng. | Your notes, events and tasks are stored on this device, so you can read and edit them offline. | ノート、予定、タスクはこの端末に保存されているため、オフラインでも閲覧・編集できます。 |  |  |
 | `connectivityResultNowLocal` | connectivity | (nhóm: connectivity) | Làm được ngay. Thay đổi lưu trên máy này. | Works right away. The change is saved on this device. | すぐにできます。変更はこの端末に保存されます。 |  |  |
 | `settingsSyncRuleNoneLocal` | settings | (nhóm: settings) | Giữ lại trên máy này. | Keep on this device. | この端末に保持します。 |  |  |
+| `shareSendFailed` | share | (nhóm: share) | Chưa gửi được. Bạn vẫn sao chép được. | Couldn't send. You can still copy it. | 送信できませんでした。コピーは引き続き使えます。 |  |  |

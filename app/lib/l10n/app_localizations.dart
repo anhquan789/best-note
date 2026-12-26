@@ -22381,6 +22381,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Giữ lại trên máy này.'**
   String get settingsSyncRuleNoneLocal;
+
+  /// No description provided for @shareSendFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa gửi được. Bạn vẫn sao chép được.'**
+  String get shareSendFailed;
 }
 
 class _AppLocalizationsDelegate

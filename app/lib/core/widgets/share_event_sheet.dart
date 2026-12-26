@@ -11,6 +11,7 @@ import 'app_widgets.dart';
 import 'link_preview.dart';
 import 'sheet_parts.dart';
 import '../../l10n/l10n.dart';
+import 'send_button.dart';
 
 /// SCR-SHARE-EVENT — chia sẻ sự kiện bằng liên kết mở đúng lần họp ([occurrenceUtc] khi là sự kiện lặp). Liên kết chỉ mang mã ngẫu nhiên,
 /// KHÔNG chứa tiêu đề/giờ/địa điểm; người nhận phải đăng nhập và là thành viên. Cần mạng; chưa có cổng (release, chưa có tên miền) thì báo chưa khả dụng.
@@ -78,7 +79,7 @@ class _ShareEventBodyState extends ConsumerState<ShareEventBody> {
           child: Text(_url!, key: const Key('share-url'), style: ts(t.ink, AppTokens.tSm, h: 1.4)),
         ),
         const SizedBox(height: AppTokens.s3),
-        Row(children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
             child: KeyedSubtree(
               key: const Key('share-copy'),
@@ -95,7 +96,7 @@ class _ShareEventBodyState extends ConsumerState<ShareEventBody> {
           ),
           if (port != null) ...[
             const SizedBox(width: AppTokens.s2),
-            Expanded(child: KeyedSubtree(key: const Key('share-send'), child: PillButton(label: context.l10n.linkShareSend, leading: 'share', onTap: () => port.shareText(_url!)))),
+            Expanded(child: KeyedSubtree(key: const Key('share-send'), child: SendButton(label: context.l10n.linkShareSend, text: () => _url!))),
           ],
         ]),
         const SizedBox(height: AppTokens.s3),

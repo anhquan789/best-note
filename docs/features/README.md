@@ -188,6 +188,7 @@ Tổng: 252 thư mục chức năng.
 | [r4-comments-live](r4-comments-live/README.md) | Bình luận tự hiện và đọc được lúc mất mạng |  |  |
 | [real-account-status](real-account-status/README.md) | Đăng xuất, giờ đồng bộ và thẻ hồ sơ dùng dữ liệu thật |  |  |
 | [real-data-in-debug-flavors](real-data-in-debug-flavors/README.md) | Dev/staging dùng dữ liệu thật kể cả ở debug; Trung tâm đồng bộ nêu lý do lỗi thật |  |  |
+| [real-share-sheet](real-share-sheet/README.md) | Q261: cổng chia sẻ thật ở bản phát hành |  |  |
 | [reauth-in-place](reauth-in-place/README.md) | Xác minh lại tại chỗ khi chuyển quyền chủ hoặc xóa không gian |  |  |
 | [recently-opened-real](recently-opened-real/README.md) | "Mở gần đây" theo ghi chú đã mở (Q253) |  |  |
 | [regen-generated](regen-generated/README.md) | Một lệnh sinh lại các tệp sinh ra (`tool/regen_generated.sh`) | WP-19 |  |

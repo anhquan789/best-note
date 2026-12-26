@@ -12046,4 +12046,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsSyncRuleNoneLocal => 'この端末に保持します。';
+
+  @override
+  String get shareSendFailed => '送信できませんでした。コピーは引き続き使えます。';
 }
