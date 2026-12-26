@@ -1,3 +1,4 @@
+import '../../data/errors/err_code.dart';
 import 'dart:async';
 
 import '../../l10n/error_l10n.dart';
@@ -95,8 +96,13 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     // Tự tạo liên kết thành viên khi có mạng và chưa có (prototype: khung xương rồi hiện mã).
     ref.listen(shareProvider(widget.noteId), (_, next) {
       final s = next.asData?.value;
-      if (s != null && s.blocked == null && s.member == null && !ref.read(offlineProvider)) {
-        unawaited(ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink().catchError((Object _) {}));
+      if (host != null && s != null && s.blocked == null && s.member == null && !ref.read(offlineProvider)) {
+        unawaited(ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink().catchError((Object e) {
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(e is ShareException ? context.l10n.errMsg(e.message) : context.l10n.errText(ErrCode.linkCreateNet))));
+        }));
       }
     });
 

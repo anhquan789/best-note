@@ -6353,5 +6353,7 @@
   "edGoneClose": "Đóng",
   "edGoneFailed": "Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại.",
   "syncHeadFirstDownload": "Đang tải dữ liệu lần đầu",
-  "syncHeadFirstDownloadText": "Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường."
+  "syncHeadFirstDownloadText": "Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.",
+  "prefsSaveFailed": "Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ.",
+  "reminderScheduleFailed": "Một số lời nhắc chưa đặt được trên máy này."
 }

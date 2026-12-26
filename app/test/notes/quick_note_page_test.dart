@@ -172,6 +172,21 @@ void main() {
     await unmount(tester);
   });
 
+  testWidgets('đã lưu rồi đóng bằng nút X: không giữ lại nháp trùng với ghi chú vừa tạo (Q312)', (tester) async {
+    final h = tester.ensureSemantics();
+    await pump(tester);
+    await type(tester, 'Ý mới');
+    await wait(tester);
+    await tester.tap(save());
+    await wait(tester, 600);
+    expect(prefs.getString('quick.draft'), isNull, reason: 'vừa lưu xong');
+    await tester.tap(find.bySemanticsLabel('Đóng'));
+    await wait(tester, 100);
+    expect(prefs.getString('quick.draft'), isNull, reason: 'sau khi đóng');
+    h.dispose();
+    await unmount(tester);
+  });
+
   testWidgets('hoàn tác sau khi lưu: bỏ ghi chú vừa tạo và trả lại nội dung', (tester) async {
     final docs = await pump(tester);
     await type(tester, 'Mua sữa');

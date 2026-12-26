@@ -12899,4 +12899,12 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get syncHeadFirstDownloadText =>
       'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.';
+
+  @override
+  String get prefsSaveFailed =>
+      'Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ.';
+
+  @override
+  String get reminderScheduleFailed =>
+      'Một số lời nhắc chưa đặt được trên máy này.';
 }

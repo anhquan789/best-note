@@ -13421,4 +13421,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get syncHeadFirstDownloadText =>
       'Your notes, calendar and tasks are being downloaded to this device. You can keep using the app.';
+
+  @override
+  String get prefsSaveFailed =>
+      'Couldn\'t save this setting on the device. It may revert the next time you open the app.';
+
+  @override
+  String get reminderScheduleFailed =>
+      'Some reminders couldn\'t be set on this device.';
 }
