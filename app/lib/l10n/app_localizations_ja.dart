@@ -3006,6 +3006,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsA11yMotionHint => '画面遷移とエフェクトをオフにします。端末の設定に加えて適用されます。';
 
   @override
+  String get settingsA11yContrast => 'コントラストを上げる';
+
+  @override
+  String get settingsA11yContrastHint => '補助テキストと枠線をはっきりさせます。端末の設定に加えて適用されます。';
+
+  @override
   String get settingsA11yBold => '太字';
 
   @override

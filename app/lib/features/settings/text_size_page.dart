@@ -14,7 +14,7 @@ import '../../l10n/l10n.dart';
 const _presets = [85, 100, 115, 130, 150, 175, 200];
 
 /// SCR-SET-TEXT — thanh trượt cỡ chữ 85–200% (kéo = xem trước, nhả = áp dụng cho cả app), mức chọn nhanh, ghi chú xem trước.
-/// TODO(chờ chủ dự án): công tắc "Tăng tương phản" và phần trình đọc màn hình của prototype chưa làm.
+/// TODO(chờ chủ dự án): phần trình đọc màn hình của prototype chưa làm.
 class TextSizePage extends ConsumerStatefulWidget {
   const TextSizePage({super.key});
 
@@ -173,6 +173,7 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
       SmHead(context.l10n.settingsA11yHead),
       SmCard(children: [
         SmSwitchRow(id: 'a11y-motion', title: context.l10n.settingsA11yMotion, hint: context.l10n.settingsA11yMotionHint, value: ref.watch(reduceMotionProvider), onChanged: ref.read(reduceMotionProvider.notifier).set),
+        SmSwitchRow(id: 'a11y-contrast', title: context.l10n.settingsA11yContrast, hint: context.l10n.settingsA11yContrastHint, value: ref.watch(highContrastProvider), onChanged: ref.read(highContrastProvider.notifier).set),
         SmSwitchRow(id: 'a11y-bold', title: context.l10n.settingsA11yBold, hint: context.l10n.settingsA11yBoldHint, value: ref.watch(boldTextProvider), onChanged: ref.read(boldTextProvider.notifier).set),
       ]),
     ]));
