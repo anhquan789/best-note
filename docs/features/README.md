@@ -71,6 +71,7 @@
 | [editor-comment-underline](editor-comment-underline/README.md) | Trình soạn thảo: đoạn có bình luận được tô nhạt, nút bình luận ở tiêu đề | WP-19 | `SCR-NOTE-EDIT` |
 | [editor-header-compact](editor-header-compact/README.md) | Đầu màn soạn ghi chú gọn: 3 nút nhanh và menu "Thêm" | WP-19 | `SCR-EDIT-NOTE` |
 | [editor-inline-format](editor-inline-format/README.md) | Định dạng chữ trong dòng: in đậm, nghiêng, gạch chân | WP-19 | `SCR-EDIT-NOTE` |
+| [editor-note-trashed](editor-note-trashed/README.md) | Đang soạn mà ghi chú bị đưa vào thùng rác (Q287) |  |  |
 | [editor-open-last](editor-open-last/README.md) | Q90: mở lại ghi chú đang sửa dở khi mở app | WP-15/WP-02 | `SCR-SET-NOTES` |
 | [editor-reads-notes-prefs](editor-reads-notes-prefs/README.md) | Q88: trình soạn thảo đọc cài đặt Ghi chú | WP-15/WP-02 | `SCR-SET-NOTES`, `SCR-EDITOR` |
 | [empty-trash-function](empty-trash-function/README.md) | Q265: máy chủ dọn thùng rác quá 30 ngày ở không gian chung |  |  |

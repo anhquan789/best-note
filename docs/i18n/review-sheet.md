@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3369; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3787 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3378; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -431,7 +431,7 @@ Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3369)
+## Còn lại (3378)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3804,3 +3804,12 @@ Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `wsfWrongAccountPlain` | wsf | (nhóm: wsf) | Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản. | This invitation was sent to a different account. Sign in with the right one. | この招待は別のアカウント宛てです。正しいアカウントでログインしてください。 |  |  |
 | `wsfAskShared` | wsf | (nhóm: wsf) | Đã chia sẻ lời nhắn | Message shared | メッセージを共有しました |  |  |
 | `wsfAskShareText` | wsf | (nhóm: wsf) | Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé. | The invitation you sent me no longer works. Could you send me a new one? | いただいた招待が使えなくなりました。新しい招待を送っていただけますか。 |  |  |
+| `edGoneTrashed` | ed | (nhóm: ed) | Ghi chú này đang ở thùng rác. Chữ bạn vừa gõ chưa được lưu. Khôi phục để soạn tiếp. | This note is in the trash. What you just typed hasn’t been saved. Restore it to keep editing. | このノートはゴミ箱にあります。入力した内容はまだ保存されていません。復元すると編集を続けられます。 |  |  |
+| `edGoneTrashedClean` | ed | (nhóm: ed) | Ghi chú này đang ở thùng rác. Khôi phục để soạn tiếp. | This note is in the trash. Restore it to keep editing. | このノートはゴミ箱にあります。復元すると編集を続けられます。 |  |  |
+| `edGoneTrashedView` | ed | (nhóm: ed) | Ghi chú này đang ở thùng rác. | This note is in the trash. | このノートはゴミ箱にあります。 |  |  |
+| `edGonePurged` | ed | (nhóm: ed) | Ghi chú này đã bị xóa hẳn ở nơi khác. Giữ nội dung thành ghi chú mới để không mất. | This note was permanently deleted elsewhere. Keep the content as a new note so you don’t lose it. | このノートは別の端末で完全に削除されました。内容を失わないように新しいノートとして保存してください。 |  |  |
+| `edGonePurgedView` | ed | (nhóm: ed) | Ghi chú này đã bị xóa hẳn. | This note was permanently deleted. | このノートは完全に削除されました。 |  |  |
+| `edGoneRestore` | ed | (nhóm: ed) | Khôi phục | Restore | 復元 |  |  |
+| `edGoneKeep` | ed | (nhóm: ed) | Giữ thành ghi chú mới | Keep as a new note | 新しいノートとして保存 |  |  |
+| `edGoneClose` | ed | (nhóm: ed) | Đóng | Close | 閉じる |  |  |
+| `edGoneFailed` | ed | (nhóm: ed) | Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại. | That didn’t work. Your text is still on screen; please try again. | 実行できませんでした。入力内容は画面に残っています。もう一度お試しください。 |  |  |

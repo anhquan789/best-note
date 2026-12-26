@@ -176,6 +176,7 @@
 - Bước "chuyển quyền hoặc xóa không gian" trước đây là màn mẫu: không gian bịa, nút không làm gì. _(nguồn: docs/features/delete-account-real-steps)_
 - **Lỗi:** chưa chọn múi giờ thì app luôn dùng giờ Việt Nam, máy ở Nhật thấy và tạo sự kiện lệch 2 giờ. _(nguồn: docs/features/device-time-zone)_
 - Thao tác tạo chỉ gửi nội dung nên máy khác thấy bản nhân bản mất màu, biểu tượng và thẻ; "giữ thành ghi chú mới" mất màu. _(nguồn: docs/features/duplicate-note-attributes)_
+- Trước đây, máy khác đưa ghi chú vào thùng rác trong lúc bạn đang soạn thì trình soạn vẫn lưu tiếp vào bản ở thùng rác, không báo gì; hết hạn là mất chữ. _(nguồn: docs/features/editor-note-trashed)_
 - Máy chủ dọn thùng rác quá 30 ngày ở không gian chung. _(nguồn: docs/features/empty-trash-function)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
