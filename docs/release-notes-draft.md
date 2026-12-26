@@ -254,6 +254,7 @@
 - Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
 - Lần đầu **nối đồng bộ Firestore vào app**, nhưng an toàn theo quyết định của chủ dự án: **mặc định TẮT**, hỏi **một lần**, chỉ chạy khi đủ **ba điều kiện**, ghi chú khóa **không… _(nguồn: docs/features/sync-status-real)_
 - Ô của bảng được gửi lên dạng mảng lồng mảng (cells: [["a","b"]]). _(nguồn: docs/features/table-sync)_
+- Lưới giờ của việc chỉ có 06:00 đến 21:30, bước 30 phút. _(nguồn: docs/features/task-any-time)_
 - Bấm vào tên việc (lịch ngày, tuần, tháng, ghi chú ngày) mở bảng sửa: tên, ngày, giờ, nhắc; nút Xóa ghim ở đáy cùng nút Lưu. _(nguồn: docs/features/task-edit)_
 - Không xóa việc nào của người dùng. _(nguồn: docs/features/task-orphan)_
 - **Lỗi:** màn trống hứa "cả team cùng xem" cả khi đang ở không gian cá nhân hoặc đồng bộ chưa chạy. _(nguồn: docs/features/team-copy-personal)_
