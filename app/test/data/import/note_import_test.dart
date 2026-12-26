@@ -83,7 +83,7 @@ void main() {
   });
 
   test('tệp lớn đọc ở luồng khác: cùng kết quả, lỗi vẫn là ImportException', () async {
-    final big = '# To\n\n${'dòng chữ dài\n\n' * 20000}';
+    final big = '# To\n\n${'${'dòng chữ dài ' * 12}\n\n' * 1500}';
     expect(bytes(big).length, greaterThan(importIsolateThreshold));
     expect((await readNoteImport('a.md', bytes(big))).notes.single.title, 'To');
     await expectLater(readNoteImport('a.json', bytes('{${' ' * importIsolateThreshold}')), fails(ImportError.broken));
