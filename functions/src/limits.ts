@@ -23,3 +23,6 @@ export const AUDIT_RETENTION = { days: 90, batch: 500 } as const;
 
 /** Số màu không gian chọn được (khớp `eventColors` trong `app/lib/core/theme/tokens.dart`); `colorIndex` hợp lệ là 0..(n-1). */
 export const WORKSPACE_COLOR_COUNT = 8;
+
+/** Ghi chú trong thùng rác giữ 30 ngày (khớp `TrashedNote.retentionDays` của app); `batch` là số ghi chú đọc mỗi lô. */
+export const TRASH_RETENTION = { days: 30, batch: 300 } as const;
