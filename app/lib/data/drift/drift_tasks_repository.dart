@@ -29,7 +29,7 @@ class DriftTasksRepository implements TasksRepository {
         if (cur != null) return cur;
         final saved = task.copyWith(revision: task.revision + 1);
         await db.tasks.upsert(saved);
-        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.create, payload: taskPayload(saved), baseRevision: task.revision);
+        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.create, payload: taskSyncPayload(saved), baseRevision: task.revision);
         return saved;
       });
 
@@ -41,7 +41,7 @@ class DriftTasksRepository implements TasksRepository {
         if (cur.revision != task.revision) throw TaskException.conflict(cur);
         final saved = task.copyWith(revision: cur.revision + 1);
         await db.tasks.upsert(saved);
-        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: taskPayload(saved), baseRevision: task.revision, baseDoc: await _baseDoc(saved.id, taskPayload(cur)));
+        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: taskSyncPayload(saved), baseRevision: task.revision, baseDoc: await _baseDoc(saved.id, taskSyncPayload(cur)));
         return saved;
       });
 

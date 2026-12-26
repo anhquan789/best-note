@@ -166,6 +166,7 @@
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
 - **Lỗi:** nút Tìm, "⋯" và "Chi tiết" (băng ngoại tuyến) ở nhiều màn Lịch chỉ báo "sẽ có ở bước sau" dù màn đích đã có. _(nguồn: docs/features/calendar-soon-buttons)_
 - Người dùng bật "Hiện số tuần" để lịch tháng có thêm cột số tuần ISO 8601 bên trái. _(nguồn: docs/features/calendar-week-numbers)_
+- Máy chủ ghi kiểu gộp, còn payload bỏ hẳn khóa khi giá trị rỗng, nên máy khác vẫn giữ: lời nhắc đã bỏ của việc, giờ đã bỏ của việc, lặp đã tắt của sự kiện. _(nguồn: docs/features/cleared-fields-sync)_
 - Ghi chú nhiều bình luận tốn ít lượt đọc hơn; người bị gỡ quyền thấy đúng lý do thay vì "Thử lại". _(nguồn: docs/features/comments-paging)_
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
 - Người xem và người bình luận không còn thấy lệnh bấm không được. _(nguồn: docs/features/date-page-viewer-commands)_

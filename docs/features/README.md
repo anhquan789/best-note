@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 264 thư mục chức năng.
+Tổng: 265 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -39,6 +39,7 @@ Tổng: 264 thư mục chức năng.
 | [calendar-time-color-delete](calendar-time-color-delete/README.md) | Lịch: chọn giờ 15 phút, chọn màu, xóa theo phạm vi, lịch khi ngoại tuyến | WP-08 | `SCR-CAL-TIME`, `SCR-CAL-COLOR`, `SCR-CAL-DELETE`, `SCR-CAL-OFFLINE` |
 | [calendar-tz-dst-wiring](calendar-tz-dst-wiring/README.md) | Đổi múi giờ giữ đúng thời điểm và đẩy giờ khỏi khoảng nhảy giờ mùa hè | WP-08 | `SCR-CAL-TZ`, `SCR-CAL-TIME` |
 | [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
+| [cleared-fields-sync](cleared-fields-sync/README.md) | Bỏ lời nhắc, bỏ giờ, tắt lặp phải đồng bộ (tìm thấy ở Q275) |  |  |
 | [comments-filters-counts](comments-filters-counts/README.md) | Danh sách bình luận: số đếm, bộ lọc và thẻ luồng đầy đủ hơn | WP-19 | `SCR-CMT-LIST` |
 | [comments-paging](comments-paging/README.md) | Tải bình luận theo con trỏ và báo mất quyền |  |  |
 | [comments-ui](comments-ui/README.md) | Bình luận neo đoạn (lát 1) | WP-07 | `SCR-CMT-LIST`, `SCR-CMT-NEW`, `SCR-CMT-THREAD`, `SCR-CMT-ORPHAN` |
