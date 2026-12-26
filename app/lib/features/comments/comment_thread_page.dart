@@ -231,7 +231,7 @@ class _Link extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touchMin, minWidth: AppTokens.touchMin), child: Center(widthFactor: 1, child: Text(label, style: ts(t.accent, AppTokens.tSm, w: FontWeight.w700)))),
+        child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touchMin, minWidth: AppTokens.touchMin), child: Center(widthFactor: 1, child: Text(label, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w700)))),
       ),
     );
   }
