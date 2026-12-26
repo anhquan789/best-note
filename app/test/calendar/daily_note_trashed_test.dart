@@ -130,6 +130,34 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('ghi chú ngày: app xuống nền thì ghi ngay chữ đang chờ, một lần; không có gì mới thì không ghi (Q293)', (tester) async {
+    // Chỉ chờ DB thật, không trôi giờ giả: hẹn giờ 600 ms chưa được chạy.
+    Future<void> send(AppLifecycleState s) async {
+      tester.binding.handleAppLifecycleStateChanged(s);
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump();
+      }
+    }
+
+    await open(tester, DailyNotePage(day: _day), rec(daily, 'cũ'));
+    await send(AppLifecycleState.inactive);
+    expect((await stored(tester, daily))!.doc.revision, 1);
+    await send(AppLifecycleState.resumed);
+    await tester.enterText(field, 'chữ đang gõ');
+    await send(AppLifecycleState.inactive);
+    final r = (await stored(tester, daily))!;
+    expect(text(r), 'chữ đang gõ');
+    await send(AppLifecycleState.hidden);
+    await send(AppLifecycleState.paused);
+    await settle(tester);
+    expect((await stored(tester, daily))!.doc.revision, r.doc.revision, reason: 'không ghi lại');
+    await send(AppLifecycleState.hidden);
+    await send(AppLifecycleState.inactive);
+    await send(AppLifecycleState.resumed);
+    await close(tester);
+  });
+
   testWidgets('ghi chú ngày bị xóa hẳn khi đang gõ: tạo lại được từ chữ đang có', (tester) async {
     await open(tester, DailyNotePage(day: _day), rec(daily, 'cũ'));
     await tester.enterText(field, 'chữ đang gõ');
