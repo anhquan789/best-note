@@ -7,6 +7,8 @@ import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
+import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
+import 'package:best_note/data/providers/workspace_guard_providers.dart' show lostWorkspaceIdsProvider;
 import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/features/editor/editor_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -146,6 +148,19 @@ void main() {
     expect(copy.doc.blocks.single.text, 'cứu lấy');
     expect(await db.notes.byId('n1'), isNull);
     expect(await n.close(), isTrue, reason: 'chữ đã được giữ ở ghi chú mới');
+  });
+
+  test('bị xóa hẳn vì đã mất quyền vào không gian: không tạo ghi chú mồ côi ở không gian đó', () async {
+    await setup();
+    final n = await open();
+    n.setText('b1', 'cứu lấy');
+    await db.notes.purge('n1');
+    pulled();
+    await settle();
+    c.read(lostWorkspaceIdsProvider.notifier).add(c.read(currentWorkspaceIdProvider));
+    await expectLater(n.keepAsNew(), throwsA(isA<DocumentException>()));
+    expect(await db.notes.listActive(), isEmpty);
+    expect(state().doc.blocks.single.text, 'cứu lấy', reason: 'chữ vẫn còn trên màn hình');
   });
 
   test('mở thẳng ghi chú đang ở thùng rác: báo ngay', () async {
