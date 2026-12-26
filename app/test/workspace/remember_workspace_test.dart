@@ -21,13 +21,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../support/fake_functions_gateway.dart';
 
 /// Q267: mở lại app vào đúng không gian đang dùng, theo từng tài khoản, với đúng vai ngay từ đầu.
-class _Store extends InMemoryDocStore {
+class OfflineStore extends InMemoryDocStore {
   bool offline = false;
   @override
   Future<List<DocSnap>> list(String collectionPath, {required int limit}) => offline ? Future.error(Exception('mạng')) : super.list(collectionPath, limit: limit);
 }
 
-late _Store store;
+late OfflineStore store;
 late SharedPreferences prefs;
 late FirebaseAuthRepository auth;
 late String uid;
@@ -44,6 +44,7 @@ Future<ProviderContainer> _launch() async {
     workspaceAbsentCheckProvider.overrideWithValue(() async {}),
   ]);
   addTearDown(c.dispose);
+  if (auth.currentUser != null) c.read(sessionProvider.notifier).signIn(uid: auth.currentUser!.id); // như app thật: phiên đã đăng nhập
   c.listen(workspaceGuardProvider, (_, _) {});
   c.listen(currentRoleProvider, (_, _) {});
   return c;
@@ -69,7 +70,7 @@ void main() {
     auth = FirebaseAuthRepository(FakeFirebaseAuthGateway());
     await auth.signUpWithEmail('lan@example.com', 'mat-khau-dai');
     uid = auth.currentUser!.id;
-    store = _Store();
+    store = OfflineStore();
     await store.commit([
       DocWrite.set('users/$uid/memberships/b', {'wid': 'b', 'role': 'editor'}),
       DocWrite.set('workspaces/b', {'name': 'Gia đình'}),
