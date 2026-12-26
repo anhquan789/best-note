@@ -43,8 +43,8 @@ void main() {
     }
   }
 
-  Future<void> open(WidgetTester tester, {String tz = 'Asia/Ho_Chi_Minh'}) async {
-    await tester.binding.setSurfaceSize(const Size(402, 874));
+  Future<void> open(WidgetTester tester, {String tz = 'Asia/Ho_Chi_Minh', double width = 402}) async {
+    await tester.binding.setSurfaceSize(Size(width, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
     addTearDown(db.close);
@@ -114,6 +114,16 @@ void main() {
     await open(tester, tz: 'Pacific/Kiritimati');
     expect(find.descendant(of: find.byKey(const Key('picker-gan')), matching: find.textContaining('29/12')), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Họp tuần này.*29/12')), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('màn hẹp 320, chữ 200%: không tràn, ô tìm và dòng sự kiện vẫn bấm được', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await open(tester, width: 320);
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('picker-search')).hitTestable(), findsOneWidget);
+    expect(find.byKey(const Key('picker-gan')).hitTestable(), findsOneWidget);
     await close(tester);
   });
 }
