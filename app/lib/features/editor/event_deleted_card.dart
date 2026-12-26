@@ -5,17 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/text_fold.dart';
-import '../../core/utils/zoned_time.dart';
-import '../../core/utils/calendar_dates.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../data/meeting/event_note_series.dart';
-import '../../data/meeting/meeting_notes.dart';
 import '../../data/models/calendar_event.dart';
-import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/event_note_series_providers.dart';
-import '../../data/providers/event_notes_providers.dart';
 import '../../data/repositories/calendar_repository.dart' show CalendarException;
 import '../../l10n/l10n.dart';
 
@@ -101,33 +96,15 @@ class _EventPickerState extends ConsumerState<_EventPicker> {
     super.dispose();
   }
 
-  /// Ngày (theo múi giờ người xem) của lần xảy ra gần hôm nay nhất; sự kiện không lặp: ngày bắt đầu.
-  DateTime _nearestDay(CalendarEvent e, DateTime today, String tz) {
-    DateTime dayOfEvent(CalendarEvent o) => o.allDay ? dayOf(o.startDate!) : dayOf(wallTime(o.startUtc!, tz));
-    if (!e.isRecurring) return dayOfEvent(e);
-    final near = e.occurrencesBetween(addDays(today, -366), addDays(today, 366), viewerTz: tz);
-    if (near.isEmpty) return dayOfEvent(e);
-    return near.map(dayOfEvent).reduce((a, b) => a.difference(today).abs() <= b.difference(today).abs() ? a : b);
-  }
-
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final events = ref.watch(searchableEventsProvider).asData?.value;
-    final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
+    final free = ref.watch(attachCandidatesProvider);
     final labels = ref.watch(calendarLabelsProvider);
-    final tz = ref.watch(viewerTzProvider);
-    final today = dayOf(ref.watch(clockProvider)());
-    final free = [for (final e in events ?? const <CalendarEvent>[]) if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) e];
-    final query = _q.text.trim();
+    final today = ref.watch(clockProvider)();
     // Mọi từ gõ vào phải có trong tên, không phân biệt dấu và hoa thường.
-    final words = foldText(query).text.split(' ').where((w) => w.isNotEmpty).toList();
-    final matched = [for (final e in free) if (words.every(foldText(e.title).text.contains)) e];
-    final rows = [for (final e in matched) (event: e, day: _nearestDay(e, today, tz))]
-      ..sort((a, b) {
-        final c = a.day.difference(today).abs().compareTo(b.day.difference(today).abs());
-        return c != 0 ? c : a.event.title.compareTo(b.event.title);
-      });
+    final words = foldText(_q.text.trim()).text.split(' ').where((w) => w.isNotEmpty).toList();
+    final rows = [for (final c in free ?? const <({CalendarEvent event, DateTime day, String folded})>[]) if (words.every(c.folded.contains)) c];
     String when(DateTime d) => labels.dayInYear(d, today.year);
     return SafeArea(
       child: Padding(
@@ -152,7 +129,7 @@ class _EventPickerState extends ConsumerState<_EventPicker> {
             ),
           ),
           const SizedBox(height: AppTokens.s2),
-          if (events != null && rows.isEmpty)
+          if (free != null && rows.isEmpty)
             free.isEmpty
                 ? Text(context.l10n.seriesPickEmpty, key: const Key('picker-empty'), style: ts(t.ink3, AppTokens.tSm))
                 : Text(context.l10n.seriesPickNoMatch, style: ts(t.ink3, AppTokens.tSm)),
@@ -161,7 +138,7 @@ class _EventPickerState extends ConsumerState<_EventPicker> {
               shrinkWrap: true,
               itemCount: rows.length,
               itemBuilder: (context, i) {
-                final (event: e, day: d) = rows[i];
+                final e = rows[i].event, d = rows[i].day;
                 return Semantics(
                   button: true,
                   label: '${e.title}, ${when(d)}',
