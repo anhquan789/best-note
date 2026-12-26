@@ -47,6 +47,15 @@ class TasksDao {
     return _unhidden([for (final r in await q.get()) _toModel(r)]);
   }
 
+  /// Ứng viên quá hạn (đang được hiện): chưa xong, và hạn trước [dayUtc] (chỉ-có-ngày) hoặc trước [instantUtc] (có giờ).
+  /// Lọc ngay trong SQL vì hàm này chạy lại sau mỗi lần ghi vào DB (Q301).
+  Future<List<DayTask>> openDueBefore({required DateTime instantUtc, required DateTime dayUtc}) async {
+    final q = _db.select(_db.taskRows)
+      ..where((t) => _ws(t) & t.done.equals(false) & (t.dueUtc.isSmallerThanValue(instantUtc) | t.dueDate.isSmallerThanValue(dayUtc)))
+      ..orderBy(_order);
+    return _unhidden([for (final r in await q.get()) _toModel(r)]);
+  }
+
   /// Mọi việc đang được hiện và nhắc: bỏ việc của ghi chú đang ở thùng rác (Q296; dữ liệu vẫn giữ, khôi phục thì hiện lại).
   /// Ghi chú không có trong máy (đã xóa hẳn hay chưa kéo về, ví dụ ghi chú khóa) thì việc vẫn hiện.
   Future<List<DayTask>> visible() async => _unhidden(await all());
