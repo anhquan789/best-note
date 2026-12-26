@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
@@ -20,12 +21,7 @@ Future<void> showSaveTemplateSheet(BuildContext context, {required String noteId
   final l10n = context.l10n;
   final saved = await showEventSheet<bool>(context, (_) => _SaveTemplateBody(noteId: noteId));
   if (saved != true) return;
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(l10n.tplSavedFromNote),
-      action: router == null ? null : SnackBarAction(label: l10n.tplSavedView, onPressed: () => router.push('/notes/templates')),
-    ));
+  showAppSnackBar(messenger..hideCurrentSnackBar(), l10n.tplSavedFromNote, action: router == null ? null : SnackBarAction(label: l10n.tplSavedView, onPressed: () => router.push('/notes/templates')));
 }
 
 class _SaveTemplateBody extends ConsumerStatefulWidget {

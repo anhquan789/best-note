@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/state/app_state.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
+import '../../../core/widgets/app_snack_bar.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/widgets/sheet_parts.dart';
 import '../../../data/models/day_task.dart';
@@ -103,11 +104,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
     final messenger = widget.messenger;
     await _run(() async {
       final removed = await ref.read(tasksProvider.notifier).remove(widget.task.id);
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(
-          content: Text(l10n.dayTaskDeleted),
-          persist: false, // có nút thì Flutter mặc định giữ mãi
+      showAppSnackBar(messenger..hideCurrentSnackBar(), l10n.dayTaskDeleted,
           action: SnackBarAction(
             label: l10n.noteActUndo,
             onPressed: () async {
@@ -117,8 +114,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
                 messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
               }
             },
-          ),
-        ));
+          ));
     });
   }
 

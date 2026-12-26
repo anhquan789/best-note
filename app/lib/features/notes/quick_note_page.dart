@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
@@ -87,9 +88,7 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
     _changed();
   }
 
-  void _toast(String m, {SnackBarAction? action}) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m), action: action));
+  void _toast(String m, {SnackBarAction? action}) => showAppSnackBar(ScaffoldMessenger.of(context)..hideCurrentSnackBar(), m, action: action);
 
   void _leave() {
     final r = GoRouter.maybeOf(context);

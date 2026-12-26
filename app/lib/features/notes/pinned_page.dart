@@ -1,3 +1,4 @@
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -91,9 +92,7 @@ class _Body extends ConsumerWidget {
   Future<void> _toggle(BuildContext context, WidgetRef ref, NoteItem n) async {
     final repo = ref.read(noteActionsRepositoryProvider);
     final messenger = ScaffoldMessenger.of(context);
-    void toast(String m, {SnackBarAction? action}) => messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(m), action: action));
+    void toast(String m, {SnackBarAction? action}) => showAppSnackBar(messenger..hideCurrentSnackBar(), m, action: action);
     final l10n = context.l10n;
     Future<void> apply(bool pin) async {
       await (pin ? repo.pin(n.id) : repo.unpin(n.id));
