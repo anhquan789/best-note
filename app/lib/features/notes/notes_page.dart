@@ -38,6 +38,7 @@ import '../../data/workspace/workspace_policy.dart' show totalUnreadElsewhere;
 import 'widgets/note_row.dart';
 import 'widgets/notes_header.dart';
 import '../../l10n/l10n.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-NOTE-LIST (prototype: screens/03-notes/note-list.html).
 /// Trạng thái: default, loading (khung xương), empty (theo vai trò), error (thử lại), ngoại tuyến.
@@ -206,7 +207,7 @@ class _NotesPageState extends ConsumerState<_NotesView> {
             Column(
               children: [
                 LoadPhaseAnnouncer(phase: phase),
-                NotesAppBar(
+                NotesAppBar(showInbox: ref.watch(entryAvailableProvider(Entry.inbox)), 
                   workspaceName: ws?.name ?? context.l10n.wsDefaultName,
                   workspaceInitial: ws?.initial ?? initialOf(context.l10n.wsDefaultName),
                   workspaceColor: context.tokens.eventColors[(ws?.colorIndex ?? 0) % context.tokens.eventColors.length],

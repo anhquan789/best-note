@@ -11,6 +11,7 @@ import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-SET-SECURITY — một chỗ xem tình trạng bảo vệ: khóa ứng dụng (bật/tắt ở màn Khóa ứng dụng), thời gian khóa lại, thiết bị đã đăng nhập.
 /// "Đăng nhập trên máy mới" luôn bật và không tắt được.
@@ -162,6 +163,7 @@ class SecurityPage extends ConsumerWidget {
           SmHead(context.l10n.settingsSecAccountHead),
           SmCard(
             children: [
+              if (ref.watch(entryAvailableProvider(Entry.devices)))
               _navRow(
                 context,
                 key: const Key('security-devices'),

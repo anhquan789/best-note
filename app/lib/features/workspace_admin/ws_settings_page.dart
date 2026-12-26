@@ -19,6 +19,7 @@ import '../../l10n/l10n.dart';
 import '../../l10n/admin_l10n.dart';
 import '../../l10n/role_l10n.dart';
 import '../../core/models/workspace_role.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-WS-SETTINGS — tên và màu không gian (chỉ Chủ sở hữu/Quản trị viên sửa), lối vào Thành viên / Vai trò và quyền,
 /// khu "Quyền sở hữu" (chuyển quyền, rời, xóa: chỉ Chủ sở hữu, sẽ làm ở bước sau) và trạng thái lỗi "không có chủ sở hữu".
@@ -242,7 +243,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
         header,
         group(context.l10n.wsAdminPeople, [
           row('members', 'users', context.l10n.wsAdminMembers, '${members.length}', onTap: () => context.push('/settings/members')),
-          if (canEdit) row('invite-links', 'link', context.l10n.wsAdminInviteLinks, context.l10n.wsAdminInviteLinksSub, onTap: () => context.push('/settings/members/invite')),
+          if (canEdit && ref.watch(entryAvailableProvider(Entry.inviteLink))) row('invite-links', 'link', context.l10n.wsAdminInviteLinks, context.l10n.wsAdminInviteLinksSub, onTap: () => context.push('/settings/members/invite')),
           row('roles', 'shield', context.l10n.wsAdminRolesRow, context.l10n.wsAdminRolesSub, onTap: () => context.push('/settings/members/roles')),
         ]),
         group(context.l10n.wsAdminData, [row('export', 'download', context.l10n.wsAdminExport, context.l10n.wsAdminExportSub, onTap: () => context.push('/settings/export'))]),

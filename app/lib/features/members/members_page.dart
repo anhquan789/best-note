@@ -19,6 +19,7 @@ import '../../core/widgets/member_widgets.dart';
 import '../../core/widgets/role_sheet.dart';
 import '../../l10n/l10n.dart';
 import '../../l10n/member_name_l10n.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-WS-MEMBERS — thanh tỉ lệ vai trò, lọc theo vai trò, tìm tên/email, lời mời đang chờ (admin+), đổi vai trò (có hoàn tác).
 /// TODO(M5): màn chi tiết thành viên, Vai trò và quyền, Mời (nút hiện báo "sẽ có ở bước sau"); bố cục hai cột trên máy tính bảng.
@@ -144,7 +145,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
             art: const ToneArt(icon: 'users', tone: NoteTone.neutral, size: 88),
             title: context.l10n.membersPageAloneTitle,
             text: context.l10n.membersPageAloneText,
-            actions: [if (role.canAdmin) PillButton(label: context.l10n.membersPageInvite, leading: 'user_plus', expand: false, onTap: () => context.push('/settings/members/invite'))],
+            actions: [if (role.canAdmin && ref.watch(entryAvailableProvider(Entry.inviteLink))) PillButton(label: context.l10n.membersPageInvite, leading: 'user_plus', expand: false, onTap: () => context.push('/settings/members/invite'))],
           ),
         const SizedBox(height: AppTokens.d104),
       ]);
@@ -152,7 +153,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
 
     return Scaffold(
       backgroundColor: t.bg,
-      floatingActionButton: role.canAdmin
+      floatingActionButton: role.canAdmin && ref.watch(entryAvailableProvider(Entry.inviteLink))
           ? Semantics(
               button: true,
               label: context.l10n.membersPageInvite,

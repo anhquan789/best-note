@@ -9,6 +9,7 @@ import '../../l10n/l10n.dart';
 import '../theme/tokens.dart';
 import '../widgets/app_icon.dart';
 import '../widgets/app_widgets.dart' show ts;
+import '../../data/providers/entry_providers.dart';
 
 /// Khung điều hướng theo prototype (`.navbar`): 3 hoặc 4 mục (cài đặt "Bố cục"), thanh ĐÁY khi cửa sổ hẹp (Compact) và thanh BÊN
 /// khi rộng (Medium/Expanded, ví dụ máy bảng hay xoay ngang). Mỗi mục cao ≥ 56, "viên" 64×32 bo 16 đổi màu primary-soft khi chọn.
@@ -40,7 +41,8 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    final ids = navItemIds(ref.watch(navItemCountProvider));
+    final inbox = ref.watch(entryAvailableProvider(Entry.inbox));
+    final ids = [for (final id in navItemIds(ref.watch(navItemCountProvider))) if (id != 'notifications' || inbox) id];
     final side = navAtSide(layoutClassFor(MediaQuery.sizeOf(context).width));
     final current = _branch.entries
         .firstWhere(
