@@ -2,6 +2,7 @@ import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/providers/scoped_settings_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:best_note/features/settings/offline_prefs_page.dart';
 import 'package:best_note/features/settings/scopes_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -24,8 +25,8 @@ Future<ProviderContainer> _open(WidgetTester tester, Widget page, {required Sync
   addTearDown(c.dispose);
   c.listen(scopedSettingsProvider, (_, _) {});
   if (saved) {
-    c.read(scopedSettingsProvider.notifier).setOfflineMonths(12);
-    c.read(scopedSettingsProvider.notifier).toggleOfflineWorkspace('w1', known: {'w1'});
+    c.read(scopedSettingsProvider.notifier).set(defOfflineMonths, 12);
+    c.read(scopedSettingsProvider.notifier).set(defOfflineWorkspaces, ['w1']);
   }
   await tester.pumpWidget(UncontrolledProviderScope(
     container: c,

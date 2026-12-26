@@ -187,7 +187,7 @@ final meetingTasksProvider = Provider.autoDispose<AsyncValue<List<MeetingTask>>>
 );
 
 /// Từ khóa tìm ghi chú họp gần đây, mới nhất trước, tối đa 5. Là dữ liệu cá nhân nên mặc định rỗng và bị xóa khi đăng xuất.
-/// TODO(M2): lưu bền theo tài khoản như tìm kiếm chung.
+/// TODO(chờ chủ dự án): lưu bền theo tài khoản như tìm kiếm chung.
 class MeetingRecentSearchesNotifier extends Notifier<List<String>> {
   @override
   List<String> build() {

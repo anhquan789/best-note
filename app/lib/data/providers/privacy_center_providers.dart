@@ -10,7 +10,7 @@ import '../repositories/privacy_gateways.dart';
 import 'privacy_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Release chưa có cổng thật (TODO M4) nên null: không có cờ từ xa (mọi tính năng bật) và không gửi báo lỗi.
+/// Release chưa có cổng thật (TODO(chờ chủ dự án): nối máy chủ) nên null: không có cờ từ xa (mọi tính năng bật) và không gửi báo lỗi.
 final remoteFlagsGatewayProvider = Provider<RemoteFlagsGateway?>(
   (ref) => ref.watch(releaseModeProvider) ? null : FakeRemoteFlagsGateway(),
 );

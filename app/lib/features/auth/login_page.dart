@@ -18,7 +18,6 @@ class LoginPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     Future<void> signIn(AuthProviderKind kind) async {
-      // TODO(M1): bản release nối Firebase Auth thật (authRepositoryProvider).
       final ok = await ref.read(authControllerProvider.notifier).signInWith(kind);
       if (!context.mounted) return;
       if (ok) {

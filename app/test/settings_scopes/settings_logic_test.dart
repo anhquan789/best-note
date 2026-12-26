@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:best_note/data/settings/layout_class.dart';
-import 'package:best_note/data/settings/offline_prefs.dart';
 import 'package:best_note/data/settings/setting_scopes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -108,39 +107,5 @@ void main() {
     });
   });
 
-  group('tải sẵn để dùng ngoại tuyến', () {
-    test('mặc định: chưa chọn không gian nào, 3 tháng', () {
-      final p = readOfflinePrefs(const ScopedValues());
-      expect(p.workspaceIds, isEmpty);
-      expect(p.months, 3);
-    });
-    test('số tháng chỉ nhận 1, 3, 6, 12; giá trị khác về gần nhất (hòa chọn lớn hơn)', () {
-      expect([for (final m in [-5, 0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 12, 24]) snapMonths(m)], [1, 1, 1, 3, 3, 3, 6, 6, 6, 12, 12, 12, 12]);
-    });
-    test('ghi rồi đọc lại; ghi số tháng lạ thì lưu số hợp lệ', () {
-      final v = writeOfflinePrefs(const ScopedValues(), const OfflinePrefs(workspaceIds: ['w1', 'w2'], months: 5));
-      final p = readOfflinePrefs(v);
-      expect(p.workspaceIds, ['w1', 'w2']);
-      expect(p.months, 6);
-    });
-    test('là cài đặt của MÁY: không phụ thuộc không gian đang mở', () {
-      final v = writeOfflinePrefs(const ScopedValues(), const OfflinePrefs(workspaceIds: ['w1'], months: 12));
-      expect(v.valueOf(defOfflineMonths, workspaceId: 'w2'), 12);
-    });
-    test('bật/tắt không gian: không trùng, giữ thứ tự, bỏ mã lạ', () {
-      const known = {'w1', 'w2', 'w3'};
-      var p = const OfflinePrefs();
-      p = toggleOfflineWorkspacePrefs(p, 'w2', known: known);
-      p = toggleOfflineWorkspacePrefs(p, 'w1', known: known);
-      expect(p.workspaceIds, ['w2', 'w1']);
-      p = toggleOfflineWorkspacePrefs(p, 'w2', known: known);
-      expect(p.workspaceIds, ['w1']);
-      p = toggleOfflineWorkspacePrefs(p, 'lạ', known: known);
-      expect(p.workspaceIds, ['w1']);
-    });
-    test('không gian đã bị gỡ khỏi danh sách biết thì không còn trong lựa chọn đọc ra khi bật/tắt', () {
-      final p = toggleOfflineWorkspacePrefs(const OfflinePrefs(workspaceIds: ['w1', 'cu']), 'w1', known: {'w1'});
-      expect(p.workspaceIds, ['cu'], reason: 'chỉ đổi mục được chạm; dọn mã cũ do màn hình quyết định');
-    });
-  });
+
 }

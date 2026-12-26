@@ -81,7 +81,7 @@ class NotesDao {
       });
 
   /// Xóa hẳn ghi chú trong thùng rác có deletedAt TRƯỚC [cutoff] (nghiêm ngặt: đúng mốc thì còn); bình luận đã lưu của chúng cũng bị gỡ, cùng giao dịch.
-  /// TODO: chưa có nơi gọi; khi nối phải dọn đính kèm từng ghi chú (`AttachmentCleanup`) thay vì xóa hàng loạt thẳng.
+  /// TODO(chờ chủ dự án): màn Thùng rác hứa "tự xóa sau 30 ngày" nhưng chưa nơi nào gọi hàm này; khi nối phải dọn đính kèm từng ghi chú (`AttachmentCleanup`).
   Future<int> purgeTrashedBefore(DateTime cutoff) => _db.transaction(() async {
         final old = (_db.selectOnly(_db.noteRows)..addColumns([_db.noteRows.id])..where(_db.noteRows.deletedAt.isNotNull() & _db.noteRows.deletedAt.isSmallerThanValue(cutoff.toUtc()) & _ws(_db.noteRows)));
         final ids = [for (final r in await old.get()) r.read(_db.noteRows.id)!];

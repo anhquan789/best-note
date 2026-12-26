@@ -22,12 +22,9 @@ Future<void> flush() => Future<void>.delayed(Duration.zero);
 
 /// Lưu cài đặt theo phạm vi (cục bộ).
 void main() {
-  test('chưa lưu gì: mọi thứ mặc định (3 mục, 3 tháng, chưa chọn không gian)', () async {
+  test('chưa lưu gì: mọi thứ mặc định (3 mục)', () async {
     final (c, _) = await boot();
     expect(c.read(navItemCountProvider), 3);
-    final p = c.read(offlinePrefsProvider);
-    expect(p.months, 3);
-    expect(p.workspaceIds, isEmpty);
     expect(c.read(scopedSettingsProvider).changed(), isEmpty);
   });
 
@@ -35,22 +32,16 @@ void main() {
     final (c, prefs) = await boot();
     final n = c.read(scopedSettingsProvider.notifier);
     n.setNavItems(4);
-    n.setOfflineMonths(6);
-    n.toggleOfflineWorkspace('w1', known: {'w1', 'w2'});
     await flush();
     final c2 = _make(prefs);
     expect(c2.read(navItemCountProvider), 4);
-    expect(c2.read(offlinePrefsProvider).months, 6);
-    expect(c2.read(offlinePrefsProvider).workspaceIds, ['w1']);
   });
 
-  test('số mục lạ và số tháng lạ được chuẩn hóa', () async {
+  test('số mục lạ được chuẩn hóa', () async {
     final (c, _) = await boot();
     final n = c.read(scopedSettingsProvider.notifier);
     n.setNavItems(7);
     expect(c.read(navItemCountProvider), 3);
-    n.setOfflineMonths(5);
-    expect(c.read(offlinePrefsProvider).months, 6);
   });
 
   test('cài đặt không gian không rò giữa các không gian, cả sau khi lưu và đọc lại', () async {
@@ -95,16 +86,5 @@ void main() {
     c.listen(scopedSettingsProvider, (_, _) {});
     c.read(scopedSettingsProvider.notifier).setNavItems(4);
     expect(c.read(navItemCountProvider), 4);
-  });
-
-  test('bỏ chọn không gian rồi chọn lại: giữ thứ tự thêm, không trùng', () async {
-    final (c, _) = await boot();
-    final n = c.read(scopedSettingsProvider.notifier);
-    const known = {'w1', 'w2', 'w3'};
-    n.toggleOfflineWorkspace('w3', known: known);
-    n.toggleOfflineWorkspace('w1', known: known);
-    n.toggleOfflineWorkspace('w3', known: known);
-    n.toggleOfflineWorkspace('w3', known: known);
-    expect(c.read(offlinePrefsProvider).workspaceIds, ['w1', 'w3']);
   });
 }

@@ -23,7 +23,7 @@ class DriftMembersRepository implements MembersRepository {
     return db.members.all();
   }
 
-  /// TODO(M1): lời mời chờ nằm ở máy chủ (Firestore), chưa có bảng cục bộ nên trả rỗng.
+  /// Bản cục bộ: lời mời chờ nằm ở máy chủ, không có bảng cục bộ nên trả rỗng.
   @override
   Future<List<PendingInvite>> loadPending() async => const [];
 

@@ -16,7 +16,7 @@ import 'share_providers.dart';
 
 export '../share/share_links.dart' show ShareLinkError, ShareLinkException;
 
-/// Cổng liên kết: null (ẩn chia sẻ) khi flavor không có tên miền (prod chưa có) hoặc release chưa nối bản thật (TODO M4).
+/// Cổng liên kết: null (ẩn chia sẻ) khi flavor không có tên miền (prod chưa có) hoặc release chưa nối bản thật (TODO(chờ chủ dự án): nối máy chủ).
 final shareLinkGatewayProvider = Provider<ShareLinkGateway?>((ref) {
   if (!ref.watch(shareAvailableProvider) || ref.watch(releaseModeProvider)) return null;
   return FakeShareLinkGateway();

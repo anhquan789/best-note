@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 enum Flavor { dev, staging, prod }
 
 /// Cấu hình theo môi trường. Chưa có Firebase: khi chủ dự án gửi `firebase_options`, mỗi flavor sẽ có file riêng và
-/// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(M0)). Không đặt khóa bí mật ở đây.
+/// `AppEnv` chọn `FirebaseOptions` tương ứng (TODO(chờ chủ dự án)). Không đặt khóa bí mật ở đây.
 @immutable
 class AppEnv {
   const AppEnv({required this.flavor, required this.appName, required this.idSuffix, this.shareHost, this.supportEmail});
@@ -18,7 +18,7 @@ class AppEnv {
   final String idSuffix;
 
   /// Tên miền của liên kết chia sẻ theo flavor. null = chưa có tên miền thật nên ẩn chia sẻ liên kết (prod không dùng địa chỉ `.example`).
-  /// TODO(M0): điền tên miền thật cho prod khi chủ dự án cấp (Firebase Hosting/Dynamic Links).
+  /// TODO(chờ chủ dự án): điền tên miền thật cho prod khi được cấp (Firebase Hosting/Dynamic Links).
   final String? shareHost;
 
   static const dev = AppEnv(flavor: Flavor.dev, appName: 'Best Note Dev', idSuffix: '.dev', shareHost: 'dev.teamnotes.example', supportEmail: 'support@teamnotes.example');
@@ -26,7 +26,7 @@ class AppEnv {
   static const prod = AppEnv(flavor: Flavor.prod, appName: 'Best Note', idSuffix: '');
 
   /// Email hỗ trợ theo flavor. null = chưa có địa chỉ thật nên màn Về ứng dụng/Trợ giúp ẩn dòng email.
-  /// TODO(M0): điền địa chỉ thật cho prod khi chủ dự án cấp; không dùng địa chỉ `.example` ở prod.
+  /// TODO(chờ chủ dự án): điền địa chỉ thật cho prod khi được cấp; không dùng địa chỉ `.example` ở prod.
   final String? supportEmail;
 
   bool get isProd => flavor == Flavor.prod;
@@ -63,7 +63,7 @@ class AppInfo {
 }
 
 /// Phiên bản và số bản dựng của app. PHẢI khớp `version:` trong pubspec.yaml (test `app_version_test.dart` canh).
-/// TODO: đọc từ package_info_plus khi thêm phụ thuộc, bỏ hằng này.
+/// TODO(chờ chủ dự án): đọc từ package_info_plus khi thêm phụ thuộc, bỏ hằng này.
 const appVersion = '0.1.0';
 const appBuild = '1';
 

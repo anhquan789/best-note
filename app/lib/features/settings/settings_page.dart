@@ -18,8 +18,8 @@ import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
-/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có màn báo "sẽ có ở bước sau".
-/// TODO(M5): các màn con còn lại, nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng, "Chờ G1" của gói.
+/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa dùng được thì ẩn (Q262).
+/// TODO(chờ chủ dự án): nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng.
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 

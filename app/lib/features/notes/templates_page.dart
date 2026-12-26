@@ -18,7 +18,7 @@ import '../../core/widgets/sheet_parts.dart';
 
 /// SCR-NOTE-TEMPLATES — duyệt mẫu bằng cách vuốt ngang, dùng mẫu, lưu mẫu của team, đổi tên, xóa (có Hoàn tác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (dùng mẫu đã tải), chỉ xem.
-/// TODO: "Lưu thành mẫu" lấy nội dung của mẫu đang xem; khi có trình soạn thảo sẽ lưu thẳng từ ghi chú đang mở.
+/// TODO(chờ chủ dự án): "Lưu thành mẫu" thẳng từ ghi chú đang mở (hiện lấy nội dung của mẫu đang xem).
 class TemplatesPage extends ConsumerStatefulWidget {
   const TemplatesPage({super.key});
 

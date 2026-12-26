@@ -99,7 +99,7 @@ class EditorRoute extends ConsumerWidget {
 
 /// SCR-EDIT-NOTE — trình soạn thảo theo khối (tiêu đề, đoạn, tiêu đề mục, việc cần làm), tự lưu, ngoại tuyến vẫn sửa.
 /// Trạng thái: default, new, loading, error (thử lại), không có quyền xem, chỉ đọc (người xem/bình luận), ngoại tuyến.
-/// TODO(M3): định dạng đậm/nghiêng, cộng tác Yjs, hiện diện, bình luận, phiên bản (docs/ARCHITECTURE.md mục 5);
+/// TODO(chờ chủ dự án): cộng tác thời gian thực (Yjs), xem docs/R4-SPIKE-REPORT.md;
 /// hiện chưa chọn thư viện soạn thảo (flutter_quill hay AppFlowy) nên dùng ô nhập gốc của Flutter, mô hình khối giữ nguyên khi đổi.
 class EditorPage extends ConsumerStatefulWidget {
   const EditorPage({super.key, required this.args});

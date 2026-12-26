@@ -6,7 +6,7 @@ import '../repositories/report_gateway.dart';
 import '../security/abuse_report.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Release chưa có cổng thật (TODO M4) nên null → giao diện báo "chưa khả dụng".
+/// Release chưa có cổng thật (TODO(chờ chủ dự án): nối máy chủ) nên null → giao diện báo "chưa khả dụng".
 final reportGatewayProvider = Provider<ReportGateway?>(
   (ref) => ref.watch(releaseModeProvider) ? null : FakeReportGateway(),
 );

@@ -6,7 +6,7 @@ import '../sync/sync_policy.dart';
 
 const _key = 'pref.syncSettings';
 
-/// Cài đặt đồng bộ của thiết bị (lưu cục bộ). TODO: SyncEngine/SyncCoordinator dùng `decideSync` khi có loại mạng (connectivity_plus) và loại dữ liệu.
+/// Cài đặt đồng bộ của thiết bị (lưu cục bộ).
 class SyncSettingsNotifier extends Notifier<SyncSettings> {
   @override
   SyncSettings build() {

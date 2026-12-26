@@ -1,6 +1,5 @@
 /// Tiện ích tính toán ngày cho lịch (không có chữ hiển thị — nhãn nằm ở `calendar_labels.dart`).
 /// Ngày đầu tuần là tham số `firstDay` theo `DateTime.weekday` (mặc định Thứ Hai, NFR-012).
-/// TODO(prefs): lấy `firstDay` từ cài đặt vùng (`region.firstDay`).
 DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 
 bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;

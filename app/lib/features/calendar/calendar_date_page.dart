@@ -31,7 +31,7 @@ import '../../l10n/l10n.dart';
 /// SCR-DAY-CANVAS — một ngày: dải tuần (chấm sự kiện/việc), tóm tắt, ghi chú hằng ngày, việc đến hạn (quá hạn, đặt giờ, đánh dấu xong)
 /// và sự kiện theo dòng thời gian (việc có giờ xen vào, đường "bây giờ", sự kiện đã qua mờ đi, nhãn "Đang diễn ra").
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem. [scenario] chỉ có tác dụng ở debug.
-/// TODO(M4): kéo thả việc vào dòng thời gian, giao việc (SCR-DAY-ASSIGN), việc có hạn (SCR-DAY-DUE),
+/// TODO(SCR-DAY-ASSIGN): kéo thả việc vào dòng thời gian, giao việc, việc có hạn (SCR-DAY-DUE),
 /// xóa việc, vuốt ngang đổi ngày.
 class CalendarDatePage extends StatelessWidget {
   const CalendarDatePage({super.key, required this.day, this.scenario = ''});

@@ -15,7 +15,7 @@ import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 
 /// SCR-SET-NOTIF — thông báo theo loại, giờ yên lặng, quyền hệ điều hành.
-/// TODO: "Lời nhắc mặc định" và "Gửi thử một thông báo" của prototype chưa làm (cần plugin thông báo thật).
+/// TODO(chờ chủ dự án): "Lời nhắc mặc định" và "Gửi thử một thông báo" của prototype chưa làm.
 class NotificationSettingsPage extends ConsumerWidget {
   const NotificationSettingsPage({super.key});
 

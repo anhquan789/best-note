@@ -19,7 +19,7 @@ import '../../l10n/l10n.dart';
 import 'notes_l10n.dart';
 
 /// SCR-NOTE-SMART (Gói WP-05) — thư mục thông minh: tự gom ghi chú theo điều kiện (thẻ, ghim, có việc, ngày sửa), chỉ để xem.
-/// Tạo/xóa cần quyền sửa. Ghi chú khóa ẩn nội dung không khớp điều kiện suy từ nội dung. TODO: điều kiện "có đính kèm" khi danh sách có số đính kèm.
+/// Tạo/xóa cần quyền sửa. Ghi chú khóa ẩn nội dung không khớp điều kiện suy từ nội dung. TODO(chờ chủ dự án): điều kiện "có đính kèm" khi danh sách có số đính kèm.
 class SmartFoldersPage extends ConsumerWidget {
   const SmartFoldersPage({super.key});
 

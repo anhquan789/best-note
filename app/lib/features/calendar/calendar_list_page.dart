@@ -27,7 +27,6 @@ import '../../l10n/l10n.dart';
 /// SCR-CAL-AGENDA — lịch dạng danh sách: nhóm theo ngày (chỉ ngày có sự kiện, hôm nay luôn hiện), cuộn vô hạn xuống tối đa 150 ngày,
 /// "Tải các ngày trước", nút nhảy về hôm nay, tiêu đề tháng đổi theo nhóm đang ở đầu.
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem.
-/// TODO(M4): tải thêm từ repository (hiện lấy trong khoảng đã tải), mở chi tiết sự kiện, ghi chú sự kiện, người tham dự.
 class CalendarListPage extends StatelessWidget {
   const CalendarListPage({super.key, this.scenario = '', this.initialDay});
   final String scenario;
@@ -139,7 +138,7 @@ class _ListViewState extends ConsumerState<_ListView> {
     }
   }
 
-  /// Dữ liệu đã nằm trên máy nên thêm ngày ngay, không chờ. TODO(M4): khi cần dữ liệu ngoài khoảng đã tải thì gọi
+  /// Dữ liệu đã nằm trên máy nên thêm ngày ngay, không chờ. TODO(chờ chủ dự án): khi cần dữ liệu ngoài khoảng đã tải thì gọi
   /// `CalendarRepository.loadRange` (Future thật, độ trễ mô phỏng đặt trong FakeCalendarRepository, không ở UI).
   void _more() {
     if (!_to.isBefore(addDays(_today, _limitDays))) return;
