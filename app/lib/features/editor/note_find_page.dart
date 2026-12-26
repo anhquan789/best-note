@@ -11,11 +11,16 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/note_view_providers.dart';
+import '../../core/state/app_state.dart';
+import '../../data/providers/editor_providers.dart';
+import '../../data/providers/note_lock_providers.dart';
+import '../../data/repositories/note_documents_repository.dart';
+import '../../l10n/l10n.dart';
 import 'note_view_strings.dart';
 
 /// SCR-NOTE-FIND (Gói WP-03, lát 2) — Tìm trong một ghi chú: tô sáng mọi chỗ khớp, nhảy giữa các kết quả (nút, Enter / Shift+Enter),
-/// tiếng Việt có/không dấu và tiếng Nhật, tùy chọn phân biệt hoa/thường. Chỉ đọc nên dùng được ở mọi vai trò và khi ngoại tuyến.
-/// TODO(SCR-EDIT-FIND): thay thế (Thay / Thay tất cả, editor+) chưa làm.
+/// tiếng Việt có/không dấu và tiếng Nhật, tùy chọn phân biệt hoa/thường. Tìm dùng được ở mọi vai trò và khi ngoại tuyến.
+/// SCR-EDIT-FIND: thay thế (Thay / Thay tất cả, hoàn tác một bước) từ Người chỉnh sửa và khi ghi chú không khóa.
 /// Trạng thái: default (có kết quả), none (không có kết quả), đang tải, lỗi.
 class NoteFindPage extends ConsumerStatefulWidget {
   const NoteFindPage({super.key, required this.noteId});
@@ -30,10 +35,13 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
   final _keys = <String, GlobalKey>{};
   var _matchCase = false;
   var _index = 0;
+  final _replacement = TextEditingController();
+  var _replacing = false, _busy = false;
 
   @override
   void dispose() {
     _query.dispose();
+    _replacement.dispose();
     super.dispose();
   }
 
@@ -60,9 +68,57 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     _jump(_matches(doc));
   }
 
+  /// Sửa qua bộ điều khiển trình soạn thảo (màn soạn bên dưới, nếu có, dùng chung nên không xung đột); lưu ngay rồi đọc lại.
+  Future<T?> _edit<T>(T Function(EditorNotifier n, NoteDocument doc) op) async {
+    final provider = editorProvider(EditorArgs(noteId: widget.noteId));
+    final hold = ref.listenManual(provider, (_, _) {});
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = context.l10n.findReplaceFailed;
+    setState(() => _busy = true);
+    try {
+      final state = await ref.read(provider.future);
+      final n = ref.read(provider.notifier);
+      final result = op(n, state.doc);
+      await n.flush();
+      final save = ref.read(provider).asData?.value.save;
+      if (save == SaveStatus.failed || save == SaveStatus.conflict) throw DocumentException(failed);
+      return result;
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+      return null;
+    } finally {
+      hold.close();
+      if (mounted) {
+        ref.invalidate(noteViewDocProvider(widget.noteId));
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _replace({required bool all}) async {
+    final replacement = _replacement.text, index = _index;
+    final done = await _edit((n, doc) {
+      final matches = _matches(doc);
+      if (matches.isEmpty) return (const <DocBlock>[], 0);
+      final targets = all ? matches : [matches[index.clamp(0, matches.length - 1)]];
+      return (n.replaceMatches(targets, replacement), targets.length);
+    });
+    if (done == null || done.$1.isEmpty || !mounted) return;
+    final (before, count) = done;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(
+        content: Text(context.l10n.findReplaced(count)),
+        action: SnackBarAction(label: context.l10n.trashUndo, onPressed: () {
+          if (mounted) _edit((n, _) => n.restoreBlocks(before));
+        }),
+      ));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    final canReplace = ref.watch(currentRoleProvider).canEdit && !(ref.watch(noteLockSettingsProvider)[widget.noteId]?.enabled ?? false);
     final async = ref.watch(noteViewDocProvider(widget.noteId));
     final doc = async.asData?.value;
     final matches = doc == null ? const <FindMatch>[] : _matches(doc);
@@ -158,6 +214,29 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                 _IconBtn(key: const Key('find-prev'), icon: 'chevron_u', label: context.edView.prev, enabled: matches.isNotEmpty, onTap: () => _step(matches, -1)),
                 _IconBtn(key: const Key('find-next'), icon: 'chevron_d', label: context.edView.next, enabled: matches.isNotEmpty, onTap: () => _step(matches, 1)),
               ]),
+              if (canReplace && _replacing) ...[
+                const SizedBox(height: AppTokens.s2),
+                Container(
+                  constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                  alignment: Alignment.centerLeft,
+                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                  decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+                  child: TextField(
+                    key: const Key('replace-field'),
+                    controller: _replacement,
+                    autocorrect: false,
+                    style: ts(t.ink, AppTokens.tBody),
+                    decoration: InputDecoration.collapsed(hintText: context.l10n.findReplaceHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
+                  ),
+                ),
+                const SizedBox(height: AppTokens.s2),
+                Row(children: [
+                  Expanded(child: PillButton(key: const Key('replace-one'), label: context.l10n.findReplaceOne, kind: BtnKind.outline, onTap: matches.isEmpty || _busy ? null : () => _replace(all: false))),
+                  const SizedBox(width: AppTokens.s2),
+                  Expanded(child: PillButton(key: const Key('replace-all'), label: context.l10n.findReplaceAll, onTap: matches.isEmpty || _busy ? null : () => _replace(all: true))),
+                ]),
+              ],
+              if (canReplace) Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('replace-toggle'), label: context.l10n.findReplaceToggle, kind: BtnKind.text, expand: false, onTap: () => setState(() => _replacing = !_replacing))),
               Semantics(
                 checked: _matchCase,
                 label: context.edView.matchCase,

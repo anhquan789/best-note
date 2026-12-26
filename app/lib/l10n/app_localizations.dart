@@ -22393,6 +22393,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa gửi được. Bạn vẫn sao chép được.'**
   String get shareSendFailed;
+
+  /// No description provided for @findReplaceToggle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay thế'**
+  String get findReplaceToggle;
+
+  /// No description provided for @findReplaceHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay bằng…'**
+  String get findReplaceHint;
+
+  /// No description provided for @findReplaceOne.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay'**
+  String get findReplaceOne;
+
+  /// No description provided for @findReplaceAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thay tất cả'**
+  String get findReplaceAll;
+
+  /// No description provided for @findReplaced.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã thay {n} chỗ'**
+  String findReplaced(int n);
+
+  /// No description provided for @findReplaceFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa thay được. Mở lại ghi chú rồi thử lại.'**
+  String get findReplaceFailed;
 }
 
 class _AppLocalizationsDelegate
