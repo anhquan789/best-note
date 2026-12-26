@@ -174,6 +174,10 @@ void main() {
   testWidgets('dải báo: người sửa được có Khôi phục và Đóng', (tester) async {
     await tester.runAsync(() => setup(trashed: true));
     await showPage(tester);
+    expect(find.text(vi.edGoneTrashedClean), findsOneWidget);
+    expect(find.text(vi.edGoneTrashed), findsNothing, reason: 'chưa gõ gì thì không nói là chữ chưa lưu');
+    c.read(editorProvider(args).notifier).setText('b1', 'gõ thêm');
+    await tester.pump(const Duration(seconds: 1));
     expect(find.text(vi.edGoneTrashed), findsOneWidget);
     expect(find.byKey(const Key('gone-restore')), findsOneWidget);
     expect(find.byKey(const Key('gone-close')), findsOneWidget);
