@@ -8,7 +8,7 @@ import 'reminder_providers.dart';
 const _key = 'pref.notifications';
 
 /// Lựa chọn thông báo của người dùng (lưu cục bộ bằng shared_preferences; dữ liệu hỏng thì về mặc định).
-/// TODO(M3): đồng bộ theo tài khoản (Firestore users/{uid}/prefs) và để bộ gửi thông báo tham chiếu `deliveryFor`.
+/// TODO(chờ chủ dự án): đồng bộ theo tài khoản (Firestore users/{uid}/prefs) và để bộ gửi thông báo tham chiếu `deliveryFor`.
 class NotificationPrefsNotifier extends Notifier<NotificationPrefs> {
   @override
   NotificationPrefs build() {

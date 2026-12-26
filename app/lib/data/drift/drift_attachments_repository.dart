@@ -6,7 +6,7 @@ import '../repositories/attachments_repository.dart';
 import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
 
-// Xóa vĩnh viễn ghi chú gỡ đính kèm qua `AttachmentCleanup` (outbox + tệp cục bộ, cùng giao dịch). TODO(M2): xóa cả tệp trên Storage khi nối tải lên.
+// Xóa vĩnh viễn ghi chú gỡ đính kèm qua `AttachmentCleanup` (outbox + tệp cục bộ, cùng giao dịch). TODO(chờ chủ dự án): xóa cả tệp trên Storage khi nối tải lên.
 /// Tệp đính kèm lưu trong Drift (chỉ metadata + đường dẫn cục bộ; chưa tải lên Storage). Thêm/gỡ đi qua outbox.
 class DriftAttachmentsRepository implements AttachmentsRepository {
   DriftAttachmentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox});

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../state/prefs.dart';
 
 /// Trạng thái phiên cho redirect (docs/APP-FLOW-AND-STRUCTURE.md mục 3).
-/// TODO(M1): thay bằng Firebase Auth + hồ sơ người dùng thật (đồng ý, danh sách không gian).
 class SessionState {
   const SessionState({this.signedIn = false, this.consented = false, this.workspaceChosen = false, this.expired = false});
 

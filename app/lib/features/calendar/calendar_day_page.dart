@@ -28,7 +28,7 @@ import '../../l10n/l10n.dart';
 /// SCR-CAL-DAY — lịch ngày: dải tuần, tóm tắt, lưới giờ có đường "bây giờ", sự kiện cả ngày ở trên cùng.
 /// Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, ngày chưa tải về máy.
 /// [scenario] chỉ có tác dụng ở debug (prototype `?state=`).
-/// TODO(M4): kéo để tạo / dời sự kiện, mở chi tiết sự kiện, panel bên (máy tính bảng), việc đến hạn.
+/// TODO(chờ chủ dự án): panel bên (máy tính bảng), việc đến hạn.
 class CalendarDayPage extends StatelessWidget {
   const CalendarDayPage({super.key, this.scenario = '', this.initialDay});
   final String scenario;

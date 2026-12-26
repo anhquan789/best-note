@@ -269,7 +269,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           ]),
         ),
         const SizedBox(height: AppTokens.s4),
-        // TODO(M1-C): màn mời thành viên (SCR-WS-INVITE) chưa dựng; tạm dẫn vào ghi chú.
+        // TODO(Q266): nút này còn dẫn vào ghi chú dù đã có màn mời (/settings/members/invite).
         PillButton(label: context.l10n.wsfInviteMembers, leading: 'user_plus', onTap: _enterApp),
         const SizedBox(height: AppTokens.s2),
         PillButton(label: context.l10n.wsfSkipToNotes, kind: BtnKind.text, onTap: _enterApp),

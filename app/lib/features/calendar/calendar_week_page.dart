@@ -30,7 +30,6 @@ import '../../l10n/l10n.dart';
 /// SCR-CAL-WEEK — lịch tuần: 7 cột có tiêu đề ngày, hàng "Cả ngày", lưới giờ, đường "bây giờ".
 /// Chạm tiêu đề ngày để mở lịch ngày của ngày đó. Trạng thái: default, empty, loading, error, noaccess, ngoại tuyến, chỉ xem, tuần chưa tải về máy.
 /// [scenario] chỉ có tác dụng ở debug (prototype `?state=`).
-/// TODO(M4): kéo để tạo / dời sự kiện, mở chi tiết sự kiện, gợi ý kéo, vuốt ngang đổi tuần.
 class CalendarWeekPage extends StatelessWidget {
   const CalendarWeekPage({super.key, this.scenario = '', this.initialDay});
   final String scenario;

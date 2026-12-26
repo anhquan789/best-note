@@ -15,7 +15,7 @@ import '../../l10n/l10n.dart';
 import '../../core/widgets/sync_text.dart';
 
 /// SCR-SET-SYNC — khi nào app gửi/nhận: "Chỉ Wi-Fi", "Tiết kiệm dữ liệu", tạm dừng 1 giờ, quy tắc đang áp dụng theo từng loại mạng.
-/// Dù chọn gì, thay đổi luôn được giữ trên máy tới khi gửi được. TODO: nhật ký cài đặt, đặt lại nhóm, mô phỏng mạng của prototype.
+/// Dù chọn gì, thay đổi luôn được giữ trên máy tới khi gửi được. TODO(chờ chủ dự án): nhật ký cài đặt, đặt lại nhóm, mô phỏng mạng của prototype.
 class SyncSettingsPage extends ConsumerStatefulWidget {
   const SyncSettingsPage({super.key});
 

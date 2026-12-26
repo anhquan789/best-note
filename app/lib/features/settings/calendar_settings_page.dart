@@ -12,7 +12,7 @@ import 'settings_l10n.dart';
 /// SCR-SET-CALENDAR — phần "Sự kiện mới": thời lượng mặc định của sự kiện tạo nhanh. Chọn là áp dụng ngay.
 /// Phần "Hiển thị": công tắc hiện số tuần ISO ở lịch tháng.
 /// Phần "Khi mở lịch": kiểu xem mặc định (Tháng/Tuần/Ngày/Danh sách).
-/// TODO: lời nhắc mặc định (chờ nhắc nhở chạy ở release), giờ làm việc của prototype.
+/// TODO(chờ chủ dự án): lời nhắc mặc định, giờ làm việc của prototype.
 class CalendarSettingsPage extends ConsumerWidget {
   const CalendarSettingsPage({super.key});
 

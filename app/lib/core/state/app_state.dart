@@ -33,7 +33,6 @@ final offlineProvider = NotifierProvider<OfflineNotifier, bool>(OfflineNotifier.
 /// Vai trò của người dùng trong không gian đang mở; điều khiển nút hiển thị (docs/APP-FLOW mục 3.4).
 /// Mặc định ít quyền nhất: nếu M1 quên nối vai trò thật thì không ai thấy nút tạo/sửa.
 /// Debug/test tự nâng quyền bằng provider override (xem main.dart).
-/// TODO(M1): đọc từ members/{uid}.role của không gian hiện tại.
 class CurrentRoleNotifier extends Notifier<WorkspaceRole> {
   @override
   WorkspaceRole build() => WorkspaceRole.viewer;

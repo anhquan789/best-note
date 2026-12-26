@@ -7,7 +7,7 @@ import '../versions/version_history.dart';
 import 'members_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 
-/// Bản giả chỉ dùng khi KHÔNG phải release; release chưa có bản thật (TODO nối máy chủ) nên giao diện báo "chưa khả dụng".
+/// Bản giả chỉ dùng khi KHÔNG phải release; release chưa có bản thật (TODO(chờ chủ dự án): nối máy chủ) nên giao diện báo "chưa khả dụng".
 final versionsRepositoryProvider = Provider<VersionsRepository?>((ref) => ref.watch(releaseModeProvider) ? null : FakeVersionsRepository());
 
 /// Lịch sử mới nhất lên đầu.

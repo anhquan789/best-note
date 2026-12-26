@@ -22,7 +22,7 @@ const _draftKey = 'quick.draft';
 
 /// SCR-NOTE-QUICK (Gói WP-01) — ghi nhanh một ý: nháp tự lưu 600 ms và giữ lại khi đóng, chèn nhanh, Lưu tạo ghi chú mới.
 /// Trạng thái: default, no-permission (chỉ xem), đã lưu; ngoại tuyến có biểu ngữ.
-/// TODO(ws): chọn không gian khác khi bị khóa cần danh sách không gian (bước nối Firebase).
+/// TODO(SCR-WS-SWITCHER): chọn không gian khác ngay tại đây khi bị khóa.
 class QuickNotePage extends ConsumerStatefulWidget {
   const QuickNotePage({super.key});
 

@@ -22,7 +22,6 @@ import 'sync_widgets.dart';
 
 /// SCR-SYNC-STATUS — trung tâm đồng bộ: trạng thái, các thay đổi đang chờ, những gì cần xem.
 /// Trạng thái: chờ gửi, đang đồng bộ, đã đồng bộ, ngoại tuyến, lỗi (+ đang tải / không đọc được).
-/// TODO: các dòng "Cần xem" chưa mở được màn chi tiết (SYNC-PENDING/CONFLICT/REJECTED làm ở các PR sau); khối "Thử các trạng thái" của prototype là công cụ demo nên không dựng.
 class SyncStatusPage extends ConsumerWidget {
   const SyncStatusPage({super.key});
 

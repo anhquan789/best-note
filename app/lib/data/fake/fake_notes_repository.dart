@@ -9,7 +9,6 @@ import '../repositories/notes_repository.dart';
 enum FakeNotesScenario { normal, empty, loading, error }
 
 /// Dữ liệu mẫu lấy từ design/prototype/assets/js/data.js, chỉ dùng cho debug và test.
-/// TODO(M2): thay bằng repository đọc từ Drift/Firestore.
 class FakeNotesRepository implements NotesRepository {
   const FakeNotesRepository([this.scenario = FakeNotesScenario.normal]);
   final FakeNotesScenario scenario;

@@ -22,8 +22,8 @@ import '../../data/providers/entry_providers.dart';
 const _entryOf = {'plan': Entry.plan, 'gcal': Entry.gcal, 'devices': Entry.devices, 'ime-lab': Entry.labs, 'merge-lab': Entry.labs};
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
-/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có cổng thật thì ẩn.
-/// TODO(M5): các màn con còn lại, nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng, "Chờ G1" của gói.
+/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa dùng được thì ẩn (Q262).
+/// TODO(chờ chủ dự án): nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng.
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
 

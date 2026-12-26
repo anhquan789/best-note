@@ -23,7 +23,7 @@ import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-TRASH — thùng rác giữ 30 ngày. Khôi phục: từ Người chỉnh sửa; xóa vĩnh viễn: từ Quản trị viên và cần mạng.
 /// Trạng thái: default, empty, loading, error, ngoại tuyến, chỉ xem.
-/// TODO: xem trước nội dung (sheet `pv`) và thanh "tua nhanh thời gian" của prototype chưa dựng.
+/// TODO(chờ chủ dự án): xem trước nội dung (sheet `pv`) và thanh "tua nhanh thời gian" của prototype chưa dựng.
 class TrashPage extends ConsumerWidget {
   const TrashPage({super.key});
 

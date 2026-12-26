@@ -6,7 +6,7 @@ import '../privacy/privacy_state.dart';
 import 'privacy_center_providers.dart';
 import 'privacy_providers.dart';
 
-/// Hệ điều hành có hạn chế theo dõi không (TODO(M0): nối App Tracking Transparency khi có Firebase Analytics). Mặc định không hạn chế.
+/// Hệ điều hành có hạn chế theo dõi không (TODO(chờ chủ dự án): nối App Tracking Transparency khi có Firebase Analytics). Mặc định không hạn chế.
 final osTrackingRestrictedProvider = Provider<bool>((ref) => false);
 
 /// Cổng đo lường. Điều kiện gửi đọc trạng thái mới nhất mỗi lần ghi (không `watch`, để bộ nhớ sự kiện không bị tạo lại). Bản Firebase nối sau.
