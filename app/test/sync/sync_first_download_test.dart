@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:best_note/core/widgets/sync_text.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/fake/fake_remote_gateway.dart';
@@ -46,7 +44,8 @@ void main() {
   test('lần tải đầu: báo đang tải, xong thì thôi, lần sau không báo nữa', () async {
     build();
     await coord.syncNow();
-    expect((duringPull, coord.status.firstDownload), ([true], false));
+    expect(duringPull, [true]);
+    expect(coord.status.firstDownload, isFalse);
     await coord.syncNow();
     expect(duringPull, [true, false]);
   });
