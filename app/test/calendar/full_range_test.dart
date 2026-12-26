@@ -1,3 +1,9 @@
+import 'package:best_note/data/providers/meeting_providers.dart';
+import 'package:best_note/data/providers/event_note_source_providers.dart';
+import 'package:best_note/data/providers/event_note_series_providers.dart';
+import 'package:best_note/data/meeting/meeting_notes.dart';
+import 'package:best_note/data/meeting/event_note_series.dart';
+import 'package:best_note/core/widgets/series_timeline.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -216,6 +222,57 @@ void main() {
   testWidgets('đang bật đồng bộ mà lượt tải đầu chưa xong: ngày trống nói cần mạng', (tester) async {
     await boot(tester, CalendarDayPage(initialDay: DateTime(2029, 3, 5)), overrides: [firstPullPendingProvider.overrideWithValue(true)]);
     expect(find.text(l.calDayNotLoaded), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('xem tháng 7 rồi nhảy về tháng 3: tháng nằm giữa hai khoảng đã nạp vẫn được nạp', (tester) async {
+    await boot(tester, CalendarPage(initialDay: DateTime(2027, 7, 10)), seed: () => db.events.upsert(_timed('giua', 'Họp tháng ba', DateTime(2027, 3, 10))));
+    await tester.pumpWidget(UncontrolledProviderScope(
+      container: c,
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: InheritedGoRouter(goRouter: router, child: Scaffold(body: CalendarPage(key: UniqueKey(), initialDay: DateTime(2027, 3, 10))))),
+    ));
+    await settle(tester);
+    expect(find.textContaining('Họp tháng ba'), findsWidgets);
+    await close(tester);
+  });
+
+  testWidgets('ghi chú của sự kiện ở xa không bị báo là sự kiện đã xóa; xóa thật thì vẫn báo', (tester) async {
+    await boot(tester, const SizedBox(), seed: () async {
+      await db.eventNotes.upsert(EventNoteLink(eventId: 'e1', occurrenceStartUtc: null, noteId: 'n-lien-ket'));
+      await db.eventNotes.upsert(EventNoteLink(eventId: 'da-xoa', occurrenceStartUtc: null, noteId: 'n-mat'));
+      await db.events.upsert(_timed('rieng', 'Họp có tờ riêng', DateTime(2028, 5, 4)).copyWith(noteId: 'n-rieng'));
+    });
+    final seen = <EventNoteLinkState>{};
+    final subs = [
+      c.listen(eventNoteLinkStateProvider('n-lien-ket'), (_, s) => seen.add(s), fireImmediately: true),
+      c.listen(eventNoteLinkStateProvider('n-mat'), (_, _) {}, fireImmediately: true),
+      c.listen(eventNoteSourceProvider('n-lien-ket'), (_, _) {}, fireImmediately: true),
+      c.listen(eventNoteSourceProvider('n-rieng'), (_, _) {}, fireImmediately: true),
+    ];
+    await settle(tester);
+    expect(seen, isNot(contains(EventNoteLinkState.deleted)), reason: 'không nháy thẻ "sự kiện đã xóa"');
+    expect(c.read(eventNoteLinkStateProvider('n-lien-ket')), EventNoteLinkState.linked);
+    expect(c.read(eventNoteSourceProvider('n-lien-ket'))?.event.id, 'e1');
+    expect(c.read(eventNoteSourceProvider('n-rieng'))?.event.id, 'rieng');
+    expect(c.read(eventNoteLinkStateProvider('n-mat')), EventNoteLinkState.deleted);
+    for (final s in subs) {
+      s.close();
+    }
+    await close(tester);
+  });
+
+  testWidgets('tìm ghi chú họp thấy cuộc họp trong 180 ngày trước, không chỉ hai tháng', (tester) async {
+    await boot(tester, const SizedBox(), seed: () => db.events.upsert(_timed('hop-cu', 'Họp cũ', DateTime(2026, 8, 5)).copyWith(noteId: 'n-cu')));
+    final sub = c.listen(meetingNoteEntriesProvider, (_, _) {}, fireImmediately: true);
+    await settle(tester);
+    expect([for (final e in c.read(meetingNoteEntriesProvider).requireValue) e.event.id], ['hop-cu']);
+    sub.close();
+    await close(tester);
+  });
+
+  testWidgets('dòng thời gian của chuỗi bắt đầu ở xa mở được', (tester) async {
+    await boot(tester, SeriesTimelineView(eventId: 'chuoi', onOpenNote: (_) {}), seed: () => db.events.upsert(CalendarEvent.timed(id: 'chuoi', title: 'Chuỗi năm sau nữa', startUtc: DateTime.utc(2027, 7, 5, 2), endUtc: DateTime.utc(2027, 7, 5, 3), tz: _tz, rrule: 'FREQ=WEEKLY;COUNT=3', revision: 1)));
+    expect(find.text('Chuỗi năm sau nữa'), findsOneWidget);
     await close(tester);
   });
 }

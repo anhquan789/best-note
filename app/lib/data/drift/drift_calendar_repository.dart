@@ -35,6 +35,9 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
   @override
   Future<List<CalendarEvent>> allEvents() => db.events.all();
 
+  @override
+  Future<CalendarEvent?> ofNote(String noteId) => db.events.ofNote(noteId);
+
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) => db.transaction(() async {

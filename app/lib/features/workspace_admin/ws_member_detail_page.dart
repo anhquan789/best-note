@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -27,9 +28,7 @@ class WsMemberDetailPage extends ConsumerWidget {
   const WsMemberDetailPage({super.key, required this.memberId});
   final String memberId;
 
-  void _toast(BuildContext c, String m, {SnackBarAction? action}) => ScaffoldMessenger.of(c)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m), action: action));
+  void _toast(BuildContext c, String m, {SnackBarAction? action}) => showAppSnackBar(ScaffoldMessenger.of(c)..hideCurrentSnackBar(), m, action: action);
 
   Future<void> _change(BuildContext context, WidgetRef ref, Member m) async {
     if (ref.read(offlineProvider)) return _toast(context, context.l10n.wsAdminNeedNet);

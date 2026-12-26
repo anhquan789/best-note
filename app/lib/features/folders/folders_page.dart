@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -26,7 +27,7 @@ class FoldersPage extends ConsumerWidget {
   void _toast(BuildContext c, String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(c);
     bar.hideCurrentSnackBar();
-    bar.showSnackBar(SnackBar(content: Text(m), action: action));
+    showAppSnackBar(bar, m, action: action);
   }
 
   Future<bool> _run(BuildContext context, Future<void> Function() op) async {
