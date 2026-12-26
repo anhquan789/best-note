@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3808 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3396; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3810 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3398; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -434,7 +434,7 @@ Tổng: 3808 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3396)
+## Còn lại (3398)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3834,3 +3834,5 @@ Tổng: 3808 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `edGoneKeep` | ed | (nhóm: ed) | Giữ thành ghi chú mới | Keep as a new note | 新しいノートとして保存 |  |  |
 | `edGoneClose` | ed | (nhóm: ed) | Đóng | Close | 閉じる |  |  |
 | `edGoneFailed` | ed | (nhóm: ed) | Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại. | That didn’t work. Your text is still on screen; please try again. | 実行できませんでした。入力内容は画面に残っています。もう一度お試しください。 |  |  |
+| `syncHeadFirstDownload` | sync | (nhóm: sync) | Đang tải dữ liệu lần đầu | Downloading your data | 初回のダウンロード中 |  |  |
+| `syncHeadFirstDownloadText` | sync | (nhóm: sync) | Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường. | Your notes, calendar and tasks are being downloaded to this device. You can keep using the app. | ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。 |  |  |
