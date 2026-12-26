@@ -27,6 +27,8 @@ import 'package:best_note/data/security/note_lock.dart';
 import 'package:best_note/data/models/share_link.dart';
 import 'package:best_note/data/providers/app_lock_providers.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
+import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/data/providers/cloud_workspace_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
@@ -131,6 +133,18 @@ class _BadMembers extends MembersNotifier {
   Future<List<Member>> build() async => throw StateError('chưa tải được');
 }
 
+class _Calendar implements CalendarRepository {
+  @override
+  Future<CalendarData> load(DateTime around) async => CalendarData(
+        events: [CalendarEvent.timed(id: 'e1', title: 'Họp', startUtc: DateTime.utc(2026, 10, 27, 2), endUtc: DateTime.utc(2026, 10, 27, 3), tz: 'Asia/Ho_Chi_Minh', reminders: const [10])],
+        from: DateTime(2026, 8, 1),
+        to: DateTime(2026, 12, 31),
+      );
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError('${invocation.memberName}');
+}
+
 Widget _app(Widget home) => MaterialApp(
       theme: buildTheme(Brightness.light),
       locale: const Locale('vi'),
@@ -193,6 +207,8 @@ void main() {
     final c = await _pump(tester, const WorkspaceNoticeHost(child: Scaffold()), overrides: [
       appDatabaseProvider.overrideWithValue(db),
       baseDatabaseProvider.overrideWithValue(db),
+      clockProvider.overrideWithValue(() => DateTime(2026, 10, 26)), // trước giờ nhắc của sự kiện
+      calendarRepositoryProvider.overrideWithValue(_Calendar()),
       reminderCoordinatorProvider.overrideWithValue(ReminderCoordinator(scheduler: _BadScheduler(), gate: ReminderPermissionGate(FakeReminderPermissionService(ReminderPermission.granted)))),
     ]);
     final sub = c.listen(reminderAutoSyncProvider, (_, _) {});
@@ -229,7 +245,7 @@ void main() {
   });
 
   testWidgets('tích việc trong ghi chú mà việc ở lịch không cập nhật được thì báo', (tester) async {
-    final c = await _pump(tester, const EditorPage(args: EditorArgs(noteId: 'n1')), overrides: [tasksProvider.overrideWith(_BadTasks.new)]);
+    final c = await _pump(tester, const Scaffold(body: EditorPage(args: EditorArgs(noteId: 'n1'))), overrides: [tasksProvider.overrideWith(_BadTasks.new)]);
     final sub = c.listen(tasksProvider, (_, _) {});
     await _settle(tester);
     await tester.enterText(find.byType(TextField).first, 'Đổi tên');
