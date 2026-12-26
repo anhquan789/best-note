@@ -214,6 +214,44 @@ class DefaultEventDurationNotifier extends Notifier<int> {
 
 final defaultEventDurationProvider = NotifierProvider<DefaultEventDurationNotifier, int>(DefaultEventDurationNotifier.new);
 
+/// Lời nhắc mặc định cho sự kiện TẠO MỚI (số phút nhắc trước; null = không nhắc, mặc định). Sự kiện cả ngày tính từ 09:00.
+const timedReminderChoices = [0, 5, 10, 30, 60, 1440];
+const allDayReminderChoices = [0, 1440, 2880, 10080];
+
+class DefaultReminderNotifier extends Notifier<int?> {
+  DefaultReminderNotifier(this._key, this.choices);
+  final String _key;
+  final List<int> choices;
+
+  @override
+  int? build() {
+    Object? raw;
+    try {
+      raw = ref.read(sharedPreferencesProvider)?.get(_key);
+    } catch (_) {}
+    return raw is int && choices.contains(raw) ? raw : null; // dữ liệu hỏng: không nhắc
+  }
+
+  /// null = không nhắc; giá trị ngoài danh sách bị bỏ qua.
+  void set(int? minutes) {
+    if (minutes != null && !choices.contains(minutes)) return;
+    state = minutes;
+    final p = ref.read(sharedPreferencesProvider);
+    if (p == null) return;
+    () async {
+      try {
+        minutes == null ? await p.remove(_key) : await p.setInt(_key, minutes);
+      } catch (_) {}
+    }();
+  }
+}
+
+final defaultTimedReminderProvider = NotifierProvider<DefaultReminderNotifier, int?>(() => DefaultReminderNotifier('pref.cal.reminderTimed', timedReminderChoices));
+final defaultAllDayReminderProvider = NotifierProvider<DefaultReminderNotifier, int?>(() => DefaultReminderNotifier('pref.cal.reminderAllDay', allDayReminderChoices));
+
+/// Danh sách lời nhắc của một sự kiện mới theo loại.
+List<int> defaultReminders(Ref ref, {required bool allDay}) => [?ref.read(allDay ? defaultAllDayReminderProvider : defaultTimedReminderProvider)];
+
 const _calViewKey = 'pref.cal.view';
 
 /// Kiểu xem Lịch (SCR-SET-CALENDAR › Khi mở lịch). Tên là giá trị lưu; [route] là đường dẫn của kiểu đó.

@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/state/prefs.dart';
 import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
 import '../../core/theme/tokens.dart';
@@ -102,6 +104,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
   String? _tzNote, _tzWarn; // kết quả của lần đổi múi giờ gần nhất (giờ mới; luật lặp dời / lần lặp lệch)
   late List<String> _attendees;
   late List<int> _reminders;
+  var _followDefault = false;
+  List<int> _defaults({required bool allDay}) => [?ref.read(allDay ? defaultAllDayReminderProvider : defaultTimedReminderProvider)];
   late final String _snapshot;
   late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
   bool _busy = false;
@@ -120,6 +124,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
     _location = series.location;
     _attendees = series.attendees;
     _reminders = series.reminders;
+    // Sự kiện mới chưa có lời nhắc thì theo mặc định của loại; người dùng đã sửa trong bảng thì không tự đổi nữa (Q269).
+    _followDefault = widget.isNew && (series.reminders.isEmpty || listEquals(series.reminders, _defaults(allDay: series.allDay)));
+    if (_followDefault && series.reminders.isEmpty) _reminders = _defaults(allDay: series.allDay);
     _eventTz = series.tz ?? _tz;
     _eventTzOrigin = _eventTz;
     _allDay = e.allDay;
@@ -192,7 +199,10 @@ class _EditFormState extends ConsumerState<_EditForm> {
     final start = _allDay ? utcFromWall(DateTime(_date.year, _date.month, _date.day, allDayReminderHour), _tz) : _startUtc;
     final v = await showReminderSheet(context, initial: _reminders, canEdit: ref.read(currentRoleProvider).canEdit, startUtc: start, viewerTz: _tz, now: ref.read(nowProvider), labels: ref.read(calendarLabelsProvider));
     if (v == null || !mounted) return;
-    setState(() => _reminders = v);
+    setState(() {
+      _reminders = v;
+      _followDefault = false;
+    });
     // Có lời nhắc mà chưa được phép gửi thông báo: giải thích rồi xin quyền. Từ chối cũng không sao, lời nhắc vẫn được lưu.
     if (v.isNotEmpty) await ensureReminderPermission(context, ref);
   }
@@ -468,7 +478,12 @@ class _EditFormState extends ConsumerState<_EditForm> {
                           label: context.l10n.calAllDayLabel,
                           child: GestureDetector(
                             behavior: HitTestBehavior.opaque,
-                            onTap: canEdit && !_busy ? () => setState(() => _allDay = !_allDay) : null,
+                            onTap: canEdit && !_busy
+                                ? () => setState(() {
+                                      _allDay = !_allDay;
+                                      if (_followDefault) _reminders = _defaults(allDay: _allDay);
+                                    })
+                                : null,
                             child: Container(
                               constraints: const BoxConstraints(minHeight: 56),
                               padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s2, 0),
