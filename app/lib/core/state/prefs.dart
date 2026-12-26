@@ -16,12 +16,31 @@ final sharedPreferencesProvider = Provider<SharedPreferences?>((ref) => null);
 const _themeKey = 'pref.themeMode';
 const _langKey = 'pref.language';
 
-Future<void> _save(SharedPreferences? p, String key, String value) async {
-  try {
-    await p?.setString(key, value);
-  } catch (_) {
-    // Không lưu được thì vẫn dùng trong phiên này; lần sau mở lại về mặc định.
-  }
+/// Số lần không ghi được tùy chọn (đầy bộ nhớ, hệ điều hành từ chối...). Giao diện nghe để báo người dùng (xem `WorkspaceNoticeHost`).
+class PrefsFailureNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void report() => state++;
+}
+
+final prefsFailureProvider = NotifierProvider<PrefsFailureNotifier, int>(PrefsFailureNotifier.new);
+
+/// Ghi một tùy chọn (không chặn người gọi). Ném lỗi hoặc trả false thì báo qua [prefsFailureProvider]: lựa chọn vẫn dùng trong phiên này,
+/// nhưng người dùng phải biết là lần mở sau có thể không còn (Q312).
+void persistPref(Ref ref, Future<bool> Function(SharedPreferences p) op) {
+  final p = ref.read(sharedPreferencesProvider);
+  if (p == null) return;
+  final failures = ref.read(prefsFailureProvider.notifier);
+  () async {
+    var ok = false;
+    try {
+      ok = await op(p);
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok) failures.report();
+  }();
 }
 
 /// Sáng / tối / theo hệ thống (SCR-SET-APPEARANCE).
@@ -34,7 +53,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
 
   void set(ThemeMode m) {
     state = m;
-    _save(ref.read(sharedPreferencesProvider), _themeKey, m.name);
+    persistPref(ref, (p) => p.setString(_themeKey, m.name));
   }
 }
 
@@ -52,7 +71,7 @@ class LanguageChoiceNotifier extends Notifier<LanguageChoice> {
 
   void set(LanguageChoice c) {
     state = c;
-    _save(ref.read(sharedPreferencesProvider), _langKey, c.name);
+    persistPref(ref, (p) => p.setString(_langKey, c.name));
   }
 }
 
@@ -103,23 +122,13 @@ class TextScaleNotifier extends Notifier<int?> {
 
   void set(int percent) {
     state = snapTextScale(percent);
-    _persist((p) => p.setInt(_textScaleKey, state!));
+    persistPref(ref, (p) => p.setInt(_textScaleKey, state!));
   }
 
   /// Bỏ cỡ chữ riêng, trở về theo cỡ chữ của máy.
   void useSystem() {
     state = null;
-    _persist((p) => p.remove(_textScaleKey));
-  }
-
-  void _persist(Future<bool> Function(SharedPreferences) op) {
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await op(p);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.remove(_textScaleKey));
   }
 }
 
@@ -142,13 +151,7 @@ class FirstDayChoiceNotifier extends Notifier<FirstDayChoice> {
 
   void set(FirstDayChoice c) {
     state = c;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_firstDayKey, c.name);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_firstDayKey, c.name));
   }
 }
 
@@ -171,13 +174,7 @@ class TimeFormatChoiceNotifier extends Notifier<TimeFormatChoice> {
 
   void set(TimeFormatChoice c) {
     state = c;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_timeFormatKey, c.name);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_timeFormatKey, c.name));
   }
 }
 
@@ -202,13 +199,7 @@ class DefaultEventDurationNotifier extends Notifier<int> {
   void set(int minutes) {
     if (!calendarDurationChoices.contains(minutes)) return;
     state = minutes;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setInt(_calDurationKey, minutes);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setInt(_calDurationKey, minutes));
   }
 }
 
@@ -236,13 +227,7 @@ class DefaultReminderNotifier extends Notifier<int?> {
   void set(int? minutes) {
     if (minutes != null && !choices.contains(minutes)) return;
     state = minutes;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        minutes == null ? await p.remove(_key) : await p.setInt(_key, minutes);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => minutes == null ? p.remove(_key) : p.setInt(_key, minutes));
   }
 }
 
@@ -278,13 +263,7 @@ class DefaultCalendarViewNotifier extends Notifier<CalendarViewKind> {
 
   void set(CalendarViewKind kind) {
     state = kind;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_calViewKey, kind.name);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_calViewKey, kind.name));
   }
 }
 
@@ -320,13 +299,7 @@ class ShowWeekNumbersNotifier extends Notifier<bool> {
 
   void set(bool v) {
     state = v;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setBool(_weekNumKey, v);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setBool(_weekNumKey, v));
   }
 }
 
@@ -372,7 +345,7 @@ class WorkingHoursNotifier extends Notifier<WorkingHours> {
   void _set(WorkingHours v) {
     if (!v.isValid) return;
     state = v;
-    _save(ref.read(sharedPreferencesProvider), _workHoursKey, '${v.start}-${v.end}');
+    persistPref(ref, (p) => p.setString(_workHoursKey, '${v.start}-${v.end}'));
   }
 }
 
@@ -397,11 +370,7 @@ class _BoolPref extends Notifier<bool> {
 
   void set(bool v) {
     state = v;
-    () async {
-      try {
-        await ref.read(sharedPreferencesProvider)?.setBool(_key, v);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setBool(_key, v));
   }
 }
 
@@ -444,15 +413,13 @@ class ProfileTzNotifier extends Notifier<String?> {
   void set(String tz) {
     if (!profileTimeZones.contains(tz)) return;
     state = tz;
-    _save(ref.read(sharedPreferencesProvider), _viewerTzKey, tz);
+    persistPref(ref, (p) => p.setString(_viewerTzKey, tz));
   }
 
   /// Bỏ lựa chọn: theo múi giờ của máy.
   void followDevice() {
     state = null;
-    try {
-      ref.read(sharedPreferencesProvider)?.remove(_viewerTzKey).catchError((Object _) => false);
-    } catch (_) {}
+    persistPref(ref, (p) => p.remove(_viewerTzKey));
   }
 }
 
