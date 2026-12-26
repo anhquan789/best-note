@@ -12,6 +12,8 @@ import '../../core/widgets/state_block.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/note_view_providers.dart';
 import 'note_view_strings.dart';
+import '../../l10n/l10n.dart';
+import 'note_gone.dart';
 
 /// SCR-NOTE-COLLAPSE (Gói WP-03, lát 2) — Gập/mở từng mục theo tiêu đề, "Mở tất cả" / "Gập tất cả".
 /// Trạng thái gập nhớ riêng trên máy (theo ghi chú), không ảnh hưởng người khác. Mọi vai trò dùng được.
@@ -42,10 +44,10 @@ class NoteCollapsePage extends ConsumerWidget {
 
     final Widget body = async.when(
       loading: () => const NotesSkeleton(),
-      error: (_, _) => StateBlock(
+      error: (e, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
         title: context.edView.loadError,
-        text: '',
+        text: noteGone(e) ? context.l10n.noteStyleNotFoundText : '',
         actions: [PillButton(label: context.edView.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(noteId)))],
       ),
       data: (_) {

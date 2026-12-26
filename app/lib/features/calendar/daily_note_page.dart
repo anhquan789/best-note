@@ -112,6 +112,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
   var _loaded = false;
   var _status = _Status.none;
   var _title = '';
+  var _gone = false; // bị xóa ở máy khác trong lúc đang mở
   Timer? _timer;
   Future<void> _chain = Future<void>.value();
 
@@ -134,6 +135,29 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
     if (widget.canEdit) unawaited(_persist()); // rời màn khi còn chữ chưa lưu thì lưu nốt
     _ctl.dispose();
     super.dispose();
+  }
+
+  /// Bản mới của ghi chú ngày (kéo về từ máy khác). Đang có chữ chưa lưu thì KHÔNG đè: lượt lưu sẽ xử lý xung đột như thường.
+  void _remote(NoteDocument? d) {
+    if (!_loaded || (_timer?.isActive ?? false)) return;
+    final cur = _doc;
+    if (_ctl.text != (cur == null ? '' : dailyNoteText(cur))) return;
+    if (d == null) {
+      if (cur == null) return;
+      setState(() {
+        _doc = null;
+        _gone = true;
+        _ctl.clear();
+      });
+    } else if (cur == null || d.revision > cur.revision) {
+      final at = _ctl.selection;
+      final text = dailyNoteText(d);
+      setState(() {
+        _doc = d;
+        _gone = false;
+        _ctl.value = TextEditingValue(text: text, selection: at.isValid && at.end <= text.length ? at : TextSelection.collapsed(offset: text.length));
+      });
+    }
   }
 
   /// Xếp việc lưu vào hàng đợi để hai lần lưu liên tiếp không chạy chồng (revision phải theo thứ tự).
@@ -212,6 +236,9 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
     final l = context.l10n;
     final labels = ref.watch(calendarLabelsProvider);
     final offline = ref.watch(offlineProvider);
+    ref.listen(dailyNoteProvider(_key), (_, next) {
+      if (!next.isLoading && next.hasValue) _remote(next.value);
+    });
     _title = '${l.dayDailyNote} · ${labels.dayLabel(widget.day)}';
     final tasks = (ref.watch(tasksProvider).value?.tasks ?? const <DayTask>[]).where((x) => x.noteId == _id).toList();
     final hasNote = _doc != null;
@@ -234,6 +261,8 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
       const SizedBox(height: AppTokens.s3),
       if (!_loaded)
         const SizedBox(height: AppTokens.d132)
+      else if (_gone)
+        NoteBox(tone: NoteTone.neutral, icon: 'trash', text: l.noteStyleNotFoundText)
       else if (!hasNote)
         _Ghost(day: widget.day, labels: labels, canEdit: widget.canEdit, onCreate: _create)
       else ...[
@@ -269,7 +298,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
           ),
         ),
       ],
-      if (widget.canEdit && _loaded)
+      if (widget.canEdit && _loaded && !_gone)
         Padding(
           padding: const EdgeInsets.only(top: AppTokens.s2),
           child: Align(alignment: Alignment.centerLeft, child: PillButton(label: l.dailyTemplateBtn, kind: BtnKind.tonal, leading: 'template', expand: false, small: true, height: AppTokens.touch, onTap: () => _insertTemplate(labels))),

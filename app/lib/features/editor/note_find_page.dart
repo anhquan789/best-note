@@ -19,6 +19,7 @@ import '../../data/providers/note_lock_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../l10n/l10n.dart';
 import 'note_view_strings.dart';
+import 'note_gone.dart';
 
 /// SCR-NOTE-FIND (Gói WP-03, lát 2) — Tìm trong một ghi chú: tô sáng mọi chỗ khớp, nhảy giữa các kết quả (nút, Enter / Shift+Enter),
 /// tiếng Việt có/không dấu và tiếng Nhật, tùy chọn phân biệt hoa/thường. Tìm dùng được ở mọi vai trò và khi ngoại tuyến.
@@ -149,10 +150,10 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
 
     final Widget body = async.when(
       loading: () => const NotesSkeleton(),
-      error: (_, _) => StateBlock(
+      error: (e, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
         title: context.edView.loadError,
-        text: '',
+        text: noteGone(e) ? context.l10n.noteStyleNotFoundText : '',
         actions: [PillButton(label: context.edView.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
       ),
       data: (d) => _Doc(doc: d, matches: matches, current: index, keys: _keys),
