@@ -1279,6 +1279,8 @@
   "importNewFolders": "新しいフォルダーを{count}件作成します",
   "importCancel": "キャンセル",
   "importConfirm": "{count}件を読み込む",
+  "importSkipItems": "使用できない予定・タスク・テンプレート {count}件",
+  "importDoneItems": "ノート{notes}件、予定{events}件、タスク{tasks}件、テンプレート{templates}件を読み込みました",
   "importDone": "{count}件のノートを読み込みました",
   "importUndo": "元に戻す",
   "importUndone": "読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。",

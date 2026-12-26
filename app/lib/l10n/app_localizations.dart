@@ -7563,6 +7563,18 @@ abstract class AppLocalizations {
   /// **'Nhập {count} ghi chú'**
   String importConfirm(int count);
 
+  /// No description provided for @importSkipItems.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} sự kiện, việc hoặc mẫu không dùng được'**
+  String importSkipItems(int count);
+
+  /// No description provided for @importDoneItems.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhập {notes} ghi chú, {events} sự kiện, {tasks} việc, {templates} mẫu'**
+  String importDoneItems(int notes, int events, int tasks, int templates);
+
   /// No description provided for @importDone.
   ///
   /// In vi, this message translates to:

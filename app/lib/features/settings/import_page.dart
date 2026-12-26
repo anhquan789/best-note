@@ -114,6 +114,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             if (preview.tooLarge > 0) l.importSkipTooLarge(preview.tooLarge),
             if (preview.badBlocks > 0) l.importSkipBlocks(preview.badBlocks),
             if (preview.images > 0) l.importSkipImages(preview.images),
+            if (preview.badItems > 0) l.importSkipItems(preview.badItems),
           ];
     return Material(
       type: MaterialType.transparency,
@@ -143,7 +144,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             PillButton(label: l.importCancel, kind: BtnKind.text, onTap: _busy ? null : () => setState(() => _preview = null)),
           ] else ...[
             if (result != null) ...[
-              Semantics(liveRegion: true, child: NoteBox(tone: NoteTone.ok, icon: 'check', text: l.importDone(result.noteIds.length))),
+              Semantics(liveRegion: true, child: NoteBox(tone: NoteTone.ok, icon: 'check', text: result.eventIds.isEmpty && result.taskIds.isEmpty && result.templateIds.isEmpty ? l.importDone(result.noteIds.length) : l.importDoneItems(result.noteIds.length, result.eventIds.length, result.taskIds.length, result.templateIds.length))),
               const SizedBox(height: AppTokens.s3),
               PillButton(key: const Key('import-undo'), label: l.importUndo, kind: BtnKind.tonal, onTap: _busy ? null : _undo),
               const SizedBox(height: AppTokens.s2),

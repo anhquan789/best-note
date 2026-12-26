@@ -61,9 +61,12 @@ class ImportNote {
 
 /// Những gì sẽ nhập, và những phần không đọc được / không nhập (hiện ở màn xem trước).
 class ImportPreview {
-  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.events = const [], this.tasks = const [], this.templates = const [], this.links = const []});
+  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.badItems = 0, this.events = const [], this.tasks = const [], this.templates = const [], this.links = const []});
   final List<ImportNote> notes;
   final int trashed, locked, tooLarge, badBlocks, images;
+
+  /// Sự kiện, việc, mẫu không dùng được nên bị bỏ.
+  final int badItems;
 
   /// Mã bên trong là mã CỦA TỆP; lúc nhập được thay hết bằng mã mới.
   final List<CalendarEvent> events;
@@ -215,15 +218,19 @@ ImportPreview _fromJson(String text) {
     }
   }
   if (data.events.length > maxImportEvents || data.tasks.length > maxImportTasks || data.templates.length > maxImportTemplates) throw const ImportException(ImportError.tooManyItems);
+  final events = [for (final e in data.events) ?cleanEvent(e, colors: _colors)];
+  final tasks = [for (final t in data.tasks) ?cleanTask(t)];
+  final templates = [for (final t in data.templates) ?cleanTemplate(t)];
   return ImportPreview(
     notes: notes,
     trashed: trashed,
     locked: locked,
     tooLarge: tooLarge,
     badBlocks: badBlocks,
-    events: [for (final e in data.events) ?cleanEvent(e, colors: _colors)],
-    tasks: [for (final t in data.tasks) ?cleanTask(t)],
-    templates: [for (final t in data.templates) ?cleanTemplate(t)],
+    badItems: data.events.length + data.tasks.length + data.templates.length - events.length - tasks.length - templates.length,
+    events: events,
+    tasks: tasks,
+    templates: templates,
     links: data.eventNotes,
   );
 }

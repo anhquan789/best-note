@@ -4040,6 +4040,16 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String importSkipItems(int count) {
+    return '使用できない予定・タスク・テンプレート $count件';
+  }
+
+  @override
+  String importDoneItems(int notes, int events, int tasks, int templates) {
+    return 'ノート$notes件、予定$events件、タスク$tasks件、テンプレート$templates件を読み込みました';
+  }
+
+  @override
   String importDone(int count) {
     return '$count件のノートを読み込みました';
   }

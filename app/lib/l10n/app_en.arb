@@ -1279,6 +1279,8 @@
   "importNewFolders": "{count, plural, =1{1 new folder will be created} other{{count} new folders will be created}}",
   "importCancel": "Cancel",
   "importConfirm": "{count, plural, one{Import 1 note} other{Import {count} notes}}",
+  "importSkipItems": "{count, plural, one{1 event, task or template that can't be used} other{{count} events, tasks or templates that can't be used}}",
+  "importDoneItems": "Imported: {notes} notes, {events} events, {tasks} tasks, {templates} templates",
   "importDone": "{count, plural, one{Imported 1 note} other{Imported {count} notes}}",
   "importUndo": "Undo",
   "importUndone": "Import undone: notes moved to the trash; the events, tasks and templates it created were deleted.",

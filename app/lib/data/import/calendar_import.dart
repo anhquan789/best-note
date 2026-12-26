@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import '../../core/utils/rrule.dart';
 import '../../core/utils/zoned_time.dart';
 import '../calendar/event_fields.dart';
+import '../firebase/firestore_remote_gateway.dart' show FirestoreRemoteGateway;
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/note_template.dart';
@@ -8,6 +11,7 @@ import '../providers/calendar_providers.dart' show maxEventTitle;
 import '../providers/tasks_providers.dart' show maxTaskTitle;
 import '../providers/templates_providers.dart' show maxTemplateName;
 import '../reminders/event_reminders.dart';
+import '../sync/payloads.dart';
 
 /// Làm sạch sự kiện, việc, mẫu đọc từ tệp (dữ liệu KHÔNG TIN CẬY). Trả null nếu mục không dùng được (tên rỗng, ngày vô lý).
 const _maxRuleLength = 500, _maxExdates = 1000, _maxAttendees = 50, _maxTemplateBlocks = 200, _maxBlockText = 10000, _maxSpanDays = 366;
@@ -65,5 +69,8 @@ NoteTemplate? cleanTemplate(NoteTemplate t) {
     for (final b in t.blocks.take(_maxTemplateBlocks))
       b.text.length <= _maxBlockText ? b : TemplateBlock(b.kind, b.text.substring(0, _maxBlockText), style: b.style, highlight: b.highlight, cells: b.cells, headerRow: b.headerRow),
   ];
-  return name.isEmpty || blocks.isEmpty ? null : NoteTemplate(id: t.id, name: name, description: '', icon: 'star', colorIndex: 3, blocks: blocks, custom: true);
+  if (name.isEmpty || blocks.isEmpty) return null;
+  final clean = NoteTemplate(id: t.id, name: name, description: '', icon: 'star', colorIndex: 3, blocks: blocks, custom: true);
+  // Lớn hơn mức máy chủ nhận thì thao tác gửi sẽ bị từ chối mãi.
+  return utf8.encode(jsonEncode(templatePayload(clean))).length <= FirestoreRemoteGateway.noteMaxBytes ? clean : null;
 }

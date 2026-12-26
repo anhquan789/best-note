@@ -4273,6 +4273,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String importSkipItems(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events, tasks or templates that can\'t be used',
+      one: '1 event, task or template that can\'t be used',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDoneItems(int notes, int events, int tasks, int templates) {
+    return 'Imported: $notes notes, $events events, $tasks tasks, $templates templates';
+  }
+
+  @override
   String importDone(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

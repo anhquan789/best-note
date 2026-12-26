@@ -173,8 +173,10 @@ WorkspaceExport importJson(String json) {
       final attendees = [for (final a in (m['attendees'] as List? ?? const [])) a as String];
       final reminders = [for (final r in (m['reminders'] as List? ?? const [])) r as int];
       if (_bool(m, 'allDay')) {
+        if (_day(_str(m, 'endDate')).isBefore(_day(_str(m, 'startDate')))) throw const FormatException('kết thúc trước lúc bắt đầu');
         return CalendarEvent.allDay(id: common.id, title: common.title, startDate: _day(_str(m, 'startDate')), endDate: _day(_str(m, 'endDate')), colorIndex: common.colorIndex, noteId: common.noteId, revision: common.revision, rrule: rrule, exdates: [for (final x in ex) _day(x)], location: location, attendees: attendees, reminders: reminders);
       }
+      if (_dt(_str(m, 'endUtc')).isBefore(_dt(_str(m, 'startUtc')))) throw const FormatException('kết thúc trước lúc bắt đầu');
       return CalendarEvent.timed(id: common.id, title: common.title, startUtc: _dt(_str(m, 'startUtc')), endUtc: _dt(_str(m, 'endUtc')), tz: _str(m, 'tz'), colorIndex: common.colorIndex, noteId: common.noteId, revision: common.revision, rrule: rrule, exdates: [for (final x in ex) _dt(x)], location: location, attendees: attendees, reminders: reminders);
     }),
     tasks: parse('tasks', (m) {

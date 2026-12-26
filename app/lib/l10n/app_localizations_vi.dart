@@ -4186,6 +4186,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String importSkipItems(int count) {
+    return '$count sự kiện, việc hoặc mẫu không dùng được';
+  }
+
+  @override
+  String importDoneItems(int notes, int events, int tasks, int templates) {
+    return 'Đã nhập $notes ghi chú, $events sự kiện, $tasks việc, $templates mẫu';
+  }
+
+  @override
   String importDone(int count) {
     return 'Đã nhập $count ghi chú';
   }
