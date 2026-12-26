@@ -17259,12 +17259,6 @@ abstract class AppLocalizations {
   /// **'Đang tải lời mời'**
   String get wsfInviteLoading;
 
-  /// No description provided for @wsfAskedName.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã nhắn {name}'**
-  String wsfAskedName(String name);
-
   /// No description provided for @wsfInviteNotFound.
   ///
   /// In vi, this message translates to:
@@ -22754,12 +22748,6 @@ abstract class AppLocalizations {
   /// **'Nhắn người mời xin lời mời mới'**
   String get wsfAskNewInvitePlain;
 
-  /// No description provided for @wsfAskedPlain.
-  ///
-  /// In vi, this message translates to:
-  /// **'Đã nhắn người mời'**
-  String get wsfAskedPlain;
-
   /// No description provided for @wsfInviteExpiredTextPlain.
   ///
   /// In vi, this message translates to:
@@ -22771,6 +22759,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản.'**
   String get wsfWrongAccountPlain;
+
+  /// No description provided for @wsfAskShared.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chia sẻ lời nhắn'**
+  String get wsfAskShared;
+
+  /// No description provided for @wsfAskShareText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé.'**
+  String get wsfAskShareText;
 }
 
 class _AppLocalizationsDelegate

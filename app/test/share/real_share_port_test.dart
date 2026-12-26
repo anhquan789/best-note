@@ -26,7 +26,7 @@ class _Role extends CurrentRoleNotifier {
 
 class _BrokenPort extends FakeSharePort {
   @override
-  Future<void> shareText(String text, {Rect? origin}) async => throw PlatformException(code: 'share');
+  Future<bool> shareText(String text, {Rect? origin}) async => throw PlatformException(code: 'share');
 }
 
 final _vi = lookupAppLocalizations(const Locale('vi'));

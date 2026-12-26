@@ -9971,11 +9971,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wsfInviteLoading => 'Loading the invitation';
 
   @override
-  String wsfAskedName(String name) {
-    return 'Messaged $name';
-  }
-
-  @override
   String get wsfInviteNotFound => 'Invitation not found';
 
   @override
@@ -13285,13 +13280,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Ask the person who invited you for a new invitation';
 
   @override
-  String get wsfAskedPlain => 'Message sent to the person who invited you';
-
-  @override
   String get wsfInviteExpiredTextPlain =>
       'This invite link has expired. Ask the person who invited you for a new one.';
 
   @override
   String get wsfWrongAccountPlain =>
       'This invitation was sent to a different account. Sign in with the right one.';
+
+  @override
+  String get wsfAskShared => 'Message shared';
+
+  @override
+  String get wsfAskShareText =>
+      'The invitation you sent me no longer works. Could you send me a new one?';
 }

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3367; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3368; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (357)
+## Chuỗi có tham số hoặc số nhiều (356)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -325,7 +325,6 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `gcalConnectedSince` | gcal | (nhóm: gcal) | Kết nối từ {d}/{m}/{y} · chỉ đọc | Connected since {d}/{m}/{y} · read-only | {y}/{m}/{d}から接続 · 読み取り専用 | {d}, {m}, {y} |  |
 | `gcalDayLabel` | gcal | (nhóm: gcal) | {wd}, {d}/{m} | {wd}, {d}/{m} | {m}/{d}（{wd}） | {wd}, {d}, {m} | en giống vi |
 | `wsfNameTooLong` | wsf | (nhóm: wsf) | Tên tối đa {max} ký tự, đang dư {over} | Name can be at most {max} characters, {over} over | 名前は最大{max}文字です（{over}文字超過） | {max}, {over} |  |
-| `wsfAskedName` | wsf | (nhóm: wsf) | Đã nhắn {name} | Messaged {name} | {name}にメッセージを送りました | {name} |  |
 | `wsfJoinedPlain` | wsf | (nhóm: wsf) | Bạn vào với vai trò {role}. | You joined as {role}. | {role}として参加しました。 | {role} |  |
 | `wsfInviteExpiredText` | wsf | (nhóm: wsf) | Liên kết mời này hết hạn cách đây 2 ngày. Hãy xin {name} một liên kết mới. | This invite link expired 2 days ago. Ask {name} for a new link. | この招待リンクは2日前に期限切れになりました。{name}に新しいリンクを依頼してください。 | {name} |  |
 | `wsfAskNewLink` | wsf | (nhóm: wsf) | Nhắn {name} xin liên kết mới | Message {name} for a new link | {name}に新しいリンクを依頼 | {name} |  |
@@ -432,7 +431,7 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3367)
+## Còn lại (3368)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3800,6 +3799,7 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `settingsCalReminderSameDay` | settings | (nhóm: settings) | 9:00 cùng ngày | 9:00 same day | 当日9:00 |  |  |
 | `wsfAskNewLinkPlain` | wsf | (nhóm: wsf) | Nhắn người mời xin liên kết mới | Ask the person who invited you for a new link | 招待した人に新しいリンクを依頼する |  |  |
 | `wsfAskNewInvitePlain` | wsf | (nhóm: wsf) | Nhắn người mời xin lời mời mới | Ask the person who invited you for a new invitation | 招待した人に新しい招待を依頼する |  |  |
-| `wsfAskedPlain` | wsf | (nhóm: wsf) | Đã nhắn người mời | Message sent to the person who invited you | 招待した人に連絡しました |  |  |
 | `wsfInviteExpiredTextPlain` | wsf | (nhóm: wsf) | Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới. | This invite link has expired. Ask the person who invited you for a new one. | この招待リンクは期限切れです。招待した人に新しいリンクを依頼してください。 |  |  |
 | `wsfWrongAccountPlain` | wsf | (nhóm: wsf) | Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản. | This invitation was sent to a different account. Sign in with the right one. | この招待は別のアカウント宛てです。正しいアカウントでログインしてください。 |  |  |
+| `wsfAskShared` | wsf | (nhóm: wsf) | Đã chia sẻ lời nhắn | Message shared | メッセージを共有しました |  |  |
+| `wsfAskShareText` | wsf | (nhóm: wsf) | Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé. | The invitation you sent me no longer works. Could you send me a new one? | いただいた招待が使えなくなりました。新しい招待を送っていただけますか。 |  |  |

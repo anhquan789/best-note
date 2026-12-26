@@ -2936,7 +2936,6 @@
   "wsfJoinTitle": "Invitation to join",
   "wsfJoinNeedNet": "You need a network connection to join",
   "wsfInviteLoading": "Loading the invitation",
-  "wsfAskedName": "Messaged {name}",
   "wsfInviteNotFound": "Invitation not found",
   "wsfInviteNotFoundText": "This link is wrong or was deleted. Check with the person who sent it to you.",
   "errInviteInvalid": "This invite code is wrong, has expired or was revoked.",
@@ -3882,7 +3881,8 @@
   "tplSavedView": "View templates",
   "wsfAskNewLinkPlain": "Ask the person who invited you for a new link",
   "wsfAskNewInvitePlain": "Ask the person who invited you for a new invitation",
-  "wsfAskedPlain": "Message sent to the person who invited you",
   "wsfInviteExpiredTextPlain": "This invite link has expired. Ask the person who invited you for a new one.",
-  "wsfWrongAccountPlain": "This invitation was sent to a different account. Sign in with the right one."
+  "wsfWrongAccountPlain": "This invitation was sent to a different account. Sign in with the right one.",
+  "wsfAskShared": "Message shared",
+  "wsfAskShareText": "The invitation you sent me no longer works. Could you send me a new one?"
 }

@@ -21,6 +21,7 @@ JoinView view(InviteStatus s, {bool offline = false, WorkspaceRole role = Worksp
       onLogin: () {},
       onJoin: onJoin ?? () async {},
       onOpenNotes: () {},
+      onAsk: (_, _) async => true,
     );
 
 void main() {
@@ -94,13 +95,13 @@ void main() {
     expect(find.text('Chào mừng đến Studio Hoa Mai!'), findsNothing);
   });
 
-  testWidgets('hết hạn: nút xin liên kết mới chuyển sang đã nhắn', (tester) async {
+  testWidgets('hết hạn: nút xin liên kết mới chuyển sang đã chia sẻ', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(host(view(InviteStatus.expired)));
     await tester.tap(find.text('Nhắn Linh Trần xin liên kết mới'));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('Đã nhắn Linh Trần'), findsOneWidget);
+    expect(find.text('Đã chia sẻ lời nhắn'), findsOneWidget);
   });
 
   testWidgets('vùng chạm các nút ≥ 44dp', (tester) async {
