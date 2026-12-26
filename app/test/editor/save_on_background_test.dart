@@ -1,3 +1,5 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/models/note_document.dart';
@@ -10,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../support/test_fonts.dart';
 
 /// Q293: app xuống nền thì chữ đang chờ được ghi ngay, không đợi hẹn giờ 600 ms (hệ điều hành có thể đóng app trước đó).
 class _Repo implements NoteDocumentsRepository, NoteFateSource {
@@ -43,17 +47,22 @@ class _Repo implements NoteDocumentsRepository, NoteFateSource {
   Future<void> restore(String id) async {}
 }
 
+class _Role extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 const args = EditorArgs(noteId: 'n1');
 
 void main() {
+  setUpAll(loadTestFonts);
   const states = [AppLifecycleState.inactive, AppLifecycleState.hidden, AppLifecycleState.paused];
 
   Future<ProviderContainer> show(WidgetTester tester, Widget page, _Repo repo) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), noteDocumentsRepositoryProvider.overrideWithValue(repo)]);
+    final c = ProviderContainer(overrides: [currentRoleProvider.overrideWith(_Role.new), sharedPreferencesProvider.overrideWithValue(prefs), noteDocumentsRepositoryProvider.overrideWithValue(repo)]);
     addTearDown(c.dispose);
-    addTearDown(() => tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed));
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(UncontrolledProviderScope(
@@ -69,7 +78,23 @@ void main() {
     await tester.pump(); // không trôi giờ: ghi phải xảy ra ngay
   }
 
+  /// Xuống nền lần lượt như hệ điều hành, dừng ở [to].
+  Future<void> background(WidgetTester tester, AppLifecycleState to) async {
+    for (final s in states.take(states.indexOf(to) + 1)) {
+      await send(tester, s);
+    }
+  }
+
+  /// Quay lại phải đi đúng thứ tự của hệ điều hành.
+  Future<void> resume(WidgetTester tester) async {
+    final from = tester.binding.lifecycleState;
+    if (from == AppLifecycleState.paused) await send(tester, AppLifecycleState.hidden);
+    if (from == AppLifecycleState.paused || from == AppLifecycleState.hidden) await send(tester, AppLifecycleState.inactive);
+    await send(tester, AppLifecycleState.resumed);
+  }
+
   Future<void> finish(WidgetTester tester) async {
+    await resume(tester);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 5));
   }
@@ -79,7 +104,7 @@ void main() {
       final repo = _Repo();
       await show(tester, const EditorPage(args: args), repo);
       await tester.enterText(find.text('cũ'), 'mới');
-      await send(tester, s);
+      await background(tester, s);
       expect((repo.saves, repo.text), (1, 'mới'));
       await tester.pump(const Duration(seconds: 5));
       expect(repo.saves, 1, reason: 'hẹn giờ cũ không ghi lại');
@@ -94,7 +119,7 @@ void main() {
       await send(tester, s);
     }
     expect(repo.saves, 0);
-    await send(tester, AppLifecycleState.resumed);
+    await resume(tester);
     await tester.enterText(find.text('cũ'), 'mới');
     for (final s in states) {
       await send(tester, s);
@@ -115,7 +140,6 @@ void main() {
       expect(repo.saves, 1);
       expect(state.save, error is DocumentException ? SaveStatus.conflict : SaveStatus.failed);
       expect(state.doc.blocks.single.text, 'mới');
-      await send(tester, AppLifecycleState.resumed);
       await finish(tester);
     }
   });
@@ -124,7 +148,7 @@ void main() {
     final repo = _Repo()..noteFate = NoteFate.trashed;
     final c = await show(tester, const EditorPage(args: args), repo);
     await tester.enterText(find.text('cũ'), 'mới');
-    await send(tester, AppLifecycleState.paused);
+    await background(tester, AppLifecycleState.paused);
     expect(repo.saves, 0);
     expect(c.read(editorProvider(args)).requireValue.fate, NoteFate.trashed);
     await finish(tester);
@@ -133,11 +157,11 @@ void main() {
   testWidgets('ghi chú mới chưa gõ gì thì không tạo; đã gõ thì tạo ngay', (tester) async {
     final repo = _Repo();
     await show(tester, const EditorPage(args: EditorArgs()), repo);
-    await send(tester, AppLifecycleState.paused);
+    await background(tester, AppLifecycleState.paused);
     expect(repo.creates, 0);
-    await send(tester, AppLifecycleState.resumed);
+    await resume(tester);
     await tester.enterText(find.byType(TextField).first, 'tiêu đề');
-    await send(tester, AppLifecycleState.paused);
+    await background(tester, AppLifecycleState.paused);
     expect(repo.creates, 1);
     await finish(tester);
   });
@@ -161,7 +185,7 @@ void main() {
     await tester.tap(find.byKey(const Key('quick-save')));
     await tester.pump();
     expect(repo.creates, 1);
-    await send(tester, AppLifecycleState.paused);
+    await background(tester, AppLifecycleState.paused);
     expect(draft(c), isNull);
     await finish(tester);
   });
