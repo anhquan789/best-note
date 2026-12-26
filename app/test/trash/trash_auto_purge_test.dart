@@ -97,8 +97,8 @@ void main() {
     expect([for (final id in ['pending', 'conflict', 'rejected', 'clean']) await e.has(id)], [true, true, true, false]);
   });
 
-  test('không bao giờ đồng bộ (khách, chưa đồng ý, không có máy chủ): thao tác chờ không giữ ghi chú lại mãi; đang tạm tắt thì giữ', () async {
-    for (final (block, kept) in [(SyncBlock.notRealAccount, false), (SyncBlock.noConsent, false), (SyncBlock.noServer, false), (SyncBlock.disabled, true)]) {
+  test('không bao giờ đồng bộ (khách, chưa đồng ý, không có máy chủ, đồng bộ đang tắt): thao tác chờ không giữ ghi chú lại mãi', () async {
+    for (final (block, kept) in [(SyncBlock.notRealAccount, false), (SyncBlock.noConsent, false), (SyncBlock.noServer, false), (SyncBlock.disabled, false)]) {
       final e = await _boot(block: block);
       await e.note('n', age: _d30);
       await e.db.outbox.enqueue(OutboxOp(opId: 'x', entity: 'note', entityId: 'n', kind: OutboxKind.update, payload: '{}', baseRevision: 1, createdAt: _now));
