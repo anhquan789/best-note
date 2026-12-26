@@ -3,13 +3,28 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/state/prefs.dart';
 import '../../core/utils/note_collapse.dart';
 import '../models/note_document.dart';
+import '../errors/err_code.dart';
+import '../repositories/note_documents_repository.dart';
+import 'database_providers.dart';
 import 'editor_providers.dart' show noteDocumentsRepositoryProvider;
 
 /// Nội dung một ghi chú để xem/tìm/gập (chỉ đọc, không mở phiên soạn thảo).
 final noteViewDocProvider = FutureProvider.autoDispose.family<NoteDocument, String>(
-  (ref, noteId) => ref.watch(noteDocumentsRepositoryProvider).load(noteId),
+  (ref, noteId) async {
+    // Kéo về từ máy khác hay ghi từ màn khác → đọc lại NGẦM (giữ dữ liệu đang hiện, không nháy khung xương) (Q285).
+    ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+    final repo = ref.watch(noteDocumentsRepositoryProvider);
+    final doc = await repo.load(noteId);
+    // Bị chuyển vào thùng rác ở nơi khác: màn đang xem coi như ghi chú không còn.
+    if (await isTrashedNote(ref, noteId)) throw DocumentException(ErrCode.noteNotFoundDeleted.msg);
+    return doc;
+  },
   retry: (_, _) => null,
 );
+
+/// Ghi chú đang ở trong thùng rác (chỉ biết được khi dữ liệu thật nằm trong DB trên máy).
+Future<bool> isTrashedNote(Ref ref, String noteId) async =>
+    ref.read(useLocalDataProvider) && (await ref.read(appDatabaseProvider).notes.byId(noteId))?.isTrashed == true;
 
 String collapsedPrefKey(String noteId) => 'note.collapsed.$noteId';
 
