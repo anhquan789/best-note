@@ -16,10 +16,15 @@ import '../../data/daily/daily_note.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/daily_providers.dart';
+import '../../data/providers/database_providers.dart';
+import '../../data/providers/workspace_admin_providers.dart';
+import '../../data/providers/workspace_guard_providers.dart';
 import '../../data/providers/editor_providers.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../l10n/l10n.dart';
+import '../editor/discard_dialog.dart';
+import '../editor/gone_banner.dart';
 import 'widgets/day_tasks.dart';
 
 /// SCR-DAY-DAILY — ghi chú hằng ngày (Q168): một ghi chú chung cho cả không gian mỗi ngày (mã cố định theo ngày, xem `data/daily/daily_note.dart`).
@@ -39,7 +44,23 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
   /// Vận tốc vuốt tối thiểu (px/giây) để tính là đổi ngày.
   static const _swipeVelocity = 300.0;
 
-  void _shift(int n) => setState(() => _day = addDays(_day, n));
+  /// Ghi chú đang mở đã vào thùng rác hay mất trong khi còn chữ chưa lưu: rời màn hay đổi ngày phải hỏi lại (Q291).
+  var _blocked = false;
+
+  Future<bool> _mayLeave() async {
+    if (!_blocked) return true;
+    if (!await confirmDiscard(context)) return false;
+    if (mounted) setState(() => _blocked = false);
+    return true;
+  }
+
+  Future<void> _shift(int n) async {
+    if (await _mayLeave() && mounted) setState(() => _day = addDays(_day, n));
+  }
+
+  Future<void> _back() async {
+    if (await _mayLeave() && mounted) context.pop();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +69,12 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
     final today = dayOf(ref.watch(nowProvider));
     final isToday = sameDay(_day, today);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
-    return ColoredBox(
+    return PopScope(
+      canPop: !_blocked,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _back();
+      },
+      child: ColoredBox(
       color: t.bg,
       child: SafeArea(
         bottom: false,
@@ -57,7 +83,7 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
             constraints: const BoxConstraints(minHeight: AppTokens.d56),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
-              if (context.canPop()) _IconBtn(icon: 'arrow_left', label: context.l10n.dayBack, onTap: () => context.pop()),
+              if (context.canPop()) _IconBtn(icon: 'arrow_left', label: context.l10n.dayBack, onTap: _back),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
@@ -78,20 +104,33 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
               },
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s8),
-                child: _DailyBody(key: ValueKey(dateKey(_day)), day: _day, canEdit: canEdit),
+                child: _DailyBody(
+                  key: ValueKey(dateKey(_day)),
+                  day: _day,
+                  canEdit: canEdit,
+                  mayLeave: _mayLeave,
+                  onClose: _back,
+                  onBlocked: (v) {
+                    if (mounted && v != _blocked) setState(() => _blocked = v);
+                  },
+                ),
               ),
             ),
           ),
         ]),
+      ),
       ),
     );
   }
 }
 
 class _DailyBody extends ConsumerStatefulWidget {
-  const _DailyBody({super.key, required this.day, required this.canEdit});
+  const _DailyBody({super.key, required this.day, required this.canEdit, required this.mayLeave, required this.onClose, required this.onBlocked});
   final DateTime day;
   final bool canEdit;
+  final Future<bool> Function() mayLeave;
+  final VoidCallback onClose;
+  final ValueChanged<bool> onBlocked;
 
   @override
   ConsumerState<_DailyBody> createState() => _DailyBodyState();
@@ -113,12 +152,15 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
   var _status = _Status.none;
   var _title = '';
   var _gone = false; // bị xóa ở máy khác trong lúc đang mở
+  var _fate = NoteFate.active; // khác active: còn chữ chưa lưu mà ghi chú đã vào thùng rác hay bị xóa hẳn (Q291)
+  late final String _wid = ref.read(currentWorkspaceIdProvider);
   Timer? _timer;
   Future<void> _chain = Future<void>.value();
 
   @override
   void initState() {
     super.initState();
+    _wid; // chốt không gian lúc mở
     _repo.findNote(_id).then((found) async {
       // Có trong kho nhưng provider nói không có: đang ở thùng rác. Không mở ô soạn, chữ gõ vào sẽ lặng lẽ vào thùng rác.
       final d = found == null || !mounted || await ref.read(dailyNoteProvider(_key).future) == null ? null : found;
@@ -138,6 +180,47 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
     if (widget.canEdit) unawaited(_persist()); // rời màn khi còn chữ chưa lưu thì lưu nốt
     _ctl.dispose();
     super.dispose();
+  }
+
+  bool get _unsaved {
+    final doc = _doc;
+    return doc != null && _ctl.text != dailyNoteText(doc);
+  }
+
+  /// Ghi chú còn dùng được không. Chỉ giữ chỗ khi có chữ chưa lưu; không có thì theo đường cũ (báo không còn).
+  Future<void> _checkFate() async {
+    final repo = _repo;
+    if (repo is! NoteFateSource || _doc == null) return;
+    final fate = await (repo as NoteFateSource).fate(_id);
+    if (!mounted) return;
+    if (fate == NoteFate.active) {
+      if (_fate != NoteFate.active) await _resume();
+    } else if (_fate != NoteFate.active || _unsaved) {
+      _timer?.cancel();
+      setState(() => _fate = fate);
+      widget.onBlocked(_unsaved);
+    }
+  }
+
+  Future<void> _resume() async {
+    if (!mounted) return;
+    setState(() => _fate = NoteFate.active);
+    widget.onBlocked(false);
+    await _persist();
+  }
+
+  Future<void> _restore() async {
+    await (_repo as NoteFateSource).restore(_id);
+    await _resume();
+  }
+
+  /// Ghi chú ngày đã bị xóa hẳn: tạo lại (cùng mã ngày) từ chữ đang có.
+  Future<void> _recreate() async {
+    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi.
+    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw const DocumentException('', noAccess: true);
+    _done(await _repo.create(dailyDocument(id: _id, title: _title, text: _ctl.text, newBlockId: _newBlockId)));
+    setState(() => _fate = NoteFate.active);
+    widget.onBlocked(false);
   }
 
   /// Bản mới của ghi chú ngày (kéo về từ máy khác). Đang có chữ chưa lưu thì KHÔNG đè: lượt lưu sẽ xử lý xung đột như thường.
@@ -165,6 +248,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
 
   /// Xếp việc lưu vào hàng đợi để hai lần lưu liên tiếp không chạy chồng (revision phải theo thứ tự).
   Future<void> _persist() {
+    if (_fate != NoteFate.active) return _chain;
     final text = _ctl.text;
     return _chain = _chain.then((_) => _save(text)).catchError((Object _) {});
   }
@@ -192,6 +276,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
       }
     } catch (_) {
       if (mounted) setState(() => _status = _Status.failed);
+      if (mounted) await _checkFate();
     }
   }
 
@@ -203,6 +288,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
   }
 
   void _onChanged(String _) {
+    if (_fate != NoteFate.active) return widget.onBlocked(_unsaved);
     _timer?.cancel();
     _timer = Timer(_debounce, _persist);
   }
@@ -239,6 +325,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
     final l = context.l10n;
     final labels = ref.watch(calendarLabelsProvider);
     final offline = ref.watch(offlineProvider);
+    ref.listen(localWriteTickProvider, (_, _) => unawaited(_checkFate()));
     ref.listen(dailyNoteProvider(_key), (_, next) {
       if (!next.isLoading && next.hasValue) _remote(next.value);
     });
@@ -262,6 +349,10 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
         ]),
       ),
       const SizedBox(height: AppTokens.s3),
+      if (_fate != NoteFate.active) ...[
+        GoneBanner(purged: _fate == NoteFate.purged, unsaved: _unsaved, canEdit: widget.canEdit, onRestore: _restore, onKeep: _recreate, onClose: widget.onClose, inset: false),
+        const SizedBox(height: AppTokens.s3),
+      ],
       if (!_loaded)
         const SizedBox(height: AppTokens.d132)
       else if (_gone)
@@ -320,7 +411,9 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
         for (final x in tasks) TaskLine(key: ValueKey('daily-task-${x.id}'), task: x, labels: labels, canEdit: widget.canEdit),
       Padding(
         padding: const EdgeInsets.only(top: AppTokens.s4),
-        child: Center(child: PillButton(label: l.dailyToCalendar, kind: BtnKind.tonal, leading: 'calendar', expand: false, onTap: () => context.go('/calendar/date/$_key'))),
+        child: Center(child: PillButton(label: l.dailyToCalendar, kind: BtnKind.tonal, leading: 'calendar', expand: false, onTap: () async {
+          if (await widget.mayLeave() && context.mounted) context.go('/calendar/date/$_key');
+        })),
       ),
     ]);
   }

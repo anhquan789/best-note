@@ -19,8 +19,14 @@ import '../../data/meeting/meeting_timer.dart';
 import '../../data/models/member.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/database_providers.dart';
 import '../../data/providers/meeting_mode_providers.dart';
+import '../../data/providers/workspace_admin_providers.dart';
+import '../../data/providers/workspace_guard_providers.dart';
+import '../../data/repositories/note_documents_repository.dart';
 import '../../data/providers/members_providers.dart';
+import 'discard_dialog.dart';
+import 'gone_banner.dart';
 import 'meeting_mode_sheets.dart';
 import 'meeting_mode_strings.dart';
 
@@ -40,10 +46,16 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   Timer? _tick;
   bool _failed = false, _allowPop = false, _saved = false;
   int _decisions = 0, _tasks = 0;
+  var _fate = NoteFate.active;
+  /// Thay đổi chưa ghi được vì ghi chú đã vào thùng rác hay mất: giữ lại để ghi sau khi khôi phục (Q291).
+  final _pending = <({NoteDocument Function(NoteDocument) edit, VoidCallback onSaved})>[];
+  late final NoteDocumentsRepository _repo = ref.read(noteDocumentsRepositoryProvider);
+  late final String _wid = ref.read(currentWorkspaceIdProvider);
 
   @override
   void initState() {
     super.initState();
+    _wid; // chốt không gian lúc mở
     _load();
   }
 
@@ -58,7 +70,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   Future<void> _load() async {
     setState(() => _failed = false);
     try {
-      final d = await ref.read(noteDocumentsRepositoryProvider).load(widget.noteId);
+      final d = await _repo.load(widget.noteId);
       if (!mounted) return;
       setState(() {
         _doc = d;
@@ -78,24 +90,68 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(s)));
 
-  Future<bool> _apply(NoteDocument Function(NoteDocument) f) async {
+  /// Ghi [f] vào ghi chú rồi gọi [onSaved]. Ghi chú không còn dùng được thì giữ [f] lại và hiện dải báo.
+  Future<void> _apply(NoteDocument Function(NoteDocument) f, VoidCallback onSaved) async {
+    await _checkFate();
+    if (!mounted) return;
+    final item = (edit: f, onSaved: onSaved);
+    if (_fate != NoteFate.active) return setState(() => _pending.add(item));
     try {
       final saved = await ref.read(meetingNoteEditProvider)(widget.noteId, f);
-      if (mounted) setState(() => _doc = saved);
-      return true;
+      if (!mounted) return;
+      setState(() => _doc = saved);
+      onSaved();
     } on MeetingModeException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
-      return false;
+      await _checkFate();
+      if (!mounted) return;
+      if (_fate != NoteFate.active) return setState(() => _pending.add(item));
+      _toast(context.l10n.errMsg(e.message));
     }
+  }
+
+  Future<void> _checkFate() async {
+    final repo = _repo;
+    if (repo is! NoteFateSource || _doc == null) return;
+    final fate = await (repo as NoteFateSource).fate(widget.noteId);
+    if (!mounted || fate == _fate) return;
+    setState(() => _fate = fate);
+    if (fate == NoteFate.active) await _flush();
+  }
+
+  Future<void> _flush() async {
+    while (_pending.isNotEmpty && mounted && _fate == NoteFate.active) {
+      final item = _pending.removeAt(0);
+      await _apply(item.edit, item.onSaved);
+    }
+  }
+
+  Future<void> _restore() async {
+    await (_repo as NoteFateSource).restore(widget.noteId);
+    await _checkFate();
+  }
+
+  /// Ghi chú đã bị xóa hẳn: giữ nội dung (kèm phần chưa ghi được) thành ghi chú mới.
+  Future<void> _keepAsNew() async {
+    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi.
+    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw const DocumentException('', noAccess: true);
+    var doc = _doc!;
+    for (final p in _pending) {
+      doc = p.edit(doc);
+    }
+    final copy = await _repo.create(doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
+    if (!mounted) return;
+    _pending.clear();
+    setState(() => _allowPop = true);
+    context.go('/notes/edit/${copy.id}');
   }
 
   Future<void> _decision() async {
     final text = await showMeetingDecisionSheet(context);
     if (text == null || !mounted) return;
-    if (await _apply((d) => addDecision(d, text, newId: newUuid)) && mounted) {
+    await _apply((d) => addDecision(d, text, newId: newUuid), () {
       setState(() => _decisions++);
       _toast(context.edMeet.decisionSaved);
-    }
+    });
   }
 
   Future<void> _task() async {
@@ -109,10 +165,10 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
     if (!mounted) return;
     final input = await showMeetingTaskSheet(context, members: members, today: DateTime(now.year, now.month, now.day));
     if (input == null || !mounted) return;
-    if (await _apply((d) => addMeetingTask(d, input.text, assignee: input.assignee, due: input.due, newId: newUuid)) && mounted) {
+    await _apply((d) => addMeetingTask(d, input.text, assignee: input.assignee, due: input.due, newId: newUuid), () {
       setState(() => _tasks++);
       _toast(context.edMeet.taskSaved);
-    }
+    });
   }
 
   String _summary() {
@@ -121,6 +177,13 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   }
 
   Future<void> _confirmExit() async {
+    if (_pending.isNotEmpty) {
+      if (await confirmDiscard(context) && mounted) {
+        _pending.clear();
+        _leave();
+      }
+      return;
+    }
     if (_timer == null || _finished) return _leave();
     final ok = await showDialog<bool>(
       context: context,
@@ -147,8 +210,9 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
+    ref.listen(localWriteTickProvider, (_, _) => unawaited(_checkFate()));
     return PopScope(
-      canPop: _allowPop || _finished,
+      canPop: _allowPop || (_finished && _pending.isEmpty),
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _confirmExit();
       },
@@ -162,6 +226,8 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
               if (_timer != null && !_finished)
                 Padding(padding: const EdgeInsets.only(right: AppTokens.s3), child: KeyedSubtree(key: const Key('meeting-finish'), child: PillButton(label: context.edMeet.finish, kind: BtnKind.tonal, expand: false, small: true, onTap: () => setState(() => _timer = _timer!.finish(_now()))))),
             ]),
+            if (_fate != NoteFate.active)
+              GoneBanner(purged: _fate == NoteFate.purged, unsaved: _pending.isNotEmpty, canEdit: ref.watch(currentRoleProvider).canEdit, onRestore: _restore, onKeep: _keepAsNew, onClose: _confirmExit),
             Expanded(child: _body(t)),
           ]),
         ),
@@ -306,10 +372,10 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
                     ? null
                     : () async {
                         final text = _summary();
-                        if (await _apply((d) => appendSummary(d, text, newId: newUuid)) && mounted) {
+                        await _apply((d) => appendSummary(d, text, newId: newUuid), () {
                           setState(() => _saved = true);
                           _toast(context.edMeet.savedToNote);
-                        }
+                        });
                       },
               ),
             ),
@@ -317,7 +383,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
         ],
       ]),
       const SizedBox(height: AppTokens.s2),
-      KeyedSubtree(key: const Key('meeting-done'), child: PillButton(label: context.edMeet.done, kind: BtnKind.text, onTap: _leave)),
+      KeyedSubtree(key: const Key('meeting-done'), child: PillButton(label: context.edMeet.done, kind: BtnKind.text, onTap: _confirmExit)),
     ];
   }
 }
