@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 256 thư mục chức năng.
+Tổng: 257 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -202,6 +202,7 @@ Tổng: 256 thư mục chức năng.
 | [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
+| [save-note-as-template](save-note-as-template/README.md) | Q270: lưu ghi chú đang mở thành mẫu |  |  |
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
 | [search-filter-chips](search-filter-chips/README.md) | Tìm kiếm: chip lọc "Tất cả" và "Chỉ lịch" | WP-19 | `SCR-SRCH-HOME` |

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3715 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3318; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3721 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3324; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -419,7 +419,7 @@ Tổng: 3715 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3318)
+## Còn lại (3324)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3741,3 +3741,9 @@ Tổng: 3715 chuỗi; pháp lý 53; có tham số/số nhiều 344; còn lại 3
 | `connectivityResultNowLocal` | connectivity | (nhóm: connectivity) | Làm được ngay. Thay đổi lưu trên máy này. | Works right away. The change is saved on this device. | すぐにできます。変更はこの端末に保存されます。 |  |  |
 | `settingsSyncRuleNoneLocal` | settings | (nhóm: settings) | Giữ lại trên máy này. | Keep on this device. | この端末に保持します。 |  |  |
 | `shareSendFailed` | share | (nhóm: share) | Chưa gửi được. Bạn vẫn sao chép được. | Couldn't send. You can still copy it. | 送信できませんでした。コピーは引き続き使えます。 |  |  |
+| `tplSaveTitle` | tpl | (nhóm: tpl) | Lưu thành mẫu | Save as template | テンプレートとして保存 |  |  |
+| `tplSaveName` | tpl | (nhóm: tpl) | Tên mẫu | Template name | テンプレート名 |  |  |
+| `tplSaveDropped` | tpl | (nhóm: tpl) | Không kèm tệp đính kèm, bình luận và người được giao. | Attachments, comments and assignees are not included. | 添付ファイル、コメント、担当者は含まれません。 |  |  |
+| `tplSaveAction` | tpl | (nhóm: tpl) | Lưu mẫu | Save template | テンプレートを保存 |  |  |
+| `tplSavedFromNote` | tpl | (nhóm: tpl) | Đã lưu thành mẫu | Saved as template | テンプレートとして保存しました |  |  |
+| `tplSavedView` | tpl | (nhóm: tpl) | Xem mẫu | View templates | テンプレートを表示 |  |  |
