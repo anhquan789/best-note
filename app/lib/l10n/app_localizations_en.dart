@@ -13072,4 +13072,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String trashDeletedAt(String when) {
     return 'Deleted · $when';
   }
+
+  @override
+  String get settingsCalReminder => 'Default reminder';
+
+  @override
+  String get settingsCalReminderHint =>
+      'Only for new events. You can still change each event.';
+
+  @override
+  String get settingsCalReminderTimed => 'Timed events';
+
+  @override
+  String get settingsCalReminderAllDay => 'All-day events (counted from 9:00)';
+
+  @override
+  String get settingsCalReminderSameDay => '9:00 same day';
 }
