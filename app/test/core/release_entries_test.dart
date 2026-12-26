@@ -124,7 +124,7 @@ void main() {
   });
 
   testWidgets('Thành viên khi mới có mình bạn: không rủ mời nếu chưa mời được', (tester) async {
-    await _go(tester, '/settings/members', extra: [membersRepositoryProvider.overrideWithValue(FakeMembersRepository(FakeMembersScenario.empty))]);
+    await _go(tester, '/settings/members', extra: [meIdProvider.overrideWithValue(FakeMembersRepository.meId), membersRepositoryProvider.overrideWithValue(FakeMembersRepository(FakeMembersScenario.empty))]);
     expect(find.text(vi.membersPageAloneTitle), findsOneWidget);
     expect(find.text(vi.membersPageAloneText), findsNothing);
     expect(find.text(vi.membersPageAloneSoloText), findsOneWidget);
