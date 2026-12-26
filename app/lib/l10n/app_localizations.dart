@@ -5650,6 +5650,18 @@ abstract class AppLocalizations {
   /// **'Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.'**
   String get settingsA11yMotionHint;
 
+  /// No description provided for @settingsA11yContrast.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tăng độ tương phản'**
+  String get settingsA11yContrast;
+
+  /// No description provided for @settingsA11yContrastHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ phụ và đường viền rõ hơn. Cộng với cài đặt của máy.'**
+  String get settingsA11yContrastHint;
+
   /// No description provided for @settingsA11yBold.
   ///
   /// In vi, this message translates to:

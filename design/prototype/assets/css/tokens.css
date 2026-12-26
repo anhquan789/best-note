@@ -52,6 +52,7 @@
   --ink-2:#4A545C;
   --ink-3:#5F676D;         /* chữ phụ (tương phản ≥ 4.5 trên mọi nền: bg, surface, surface-2, surface-3) */
   --line:#E3DED5;
+  --hc-ink-2:#333B41; --hc-ink-3:#3D454B; --hc-line:#787269;   /* tăng tương phản: chữ phụ >= 7:1, viền >= 3:1 */
   --primary:#0F766E;       /* teal mực */
   --primary-ink:#FFFFFF;
   --primary-soft:#D9F0EC;
@@ -120,6 +121,7 @@
 :root[data-theme="dark"]{
   --bg:#121518; --surface:#1B1F23; --surface-2:#242A2F; --surface-3:#2E353B;
   --ink:#ECEFF1; --ink-2:#B4BDC4; --ink-3:#959FA6; --line:#2E353B;
+  --hc-ink-2:#DCE2E6; --hc-ink-3:#C6CED4; --hc-line:#858E96;
   --primary:#3FC1B3; --primary-ink:#06201D; --primary-soft:#173A36;
   --accent:#FBBF24; --accent-soft:#3A2E10;
   --danger:#FF8A80; --danger-soft:#3E1F1D; --success:#81C784; --success-soft:#1D3320;
@@ -135,4 +137,6 @@
   --c1:#3FC1B3; --c2:#7AA7FF; --c3:#B79BFF; --c4:#FF8CC1; --c5:#FF9B66; --c6:#E6C14D; --c7:#6FD98C; --c8:#A5B4C4;
   color-scheme: dark;
 }
+:root:root[data-contrast="high"]{--ink-2:var(--hc-ink-2); --ink-3:var(--hc-ink-3); --line:var(--hc-line);}
+@media (prefers-contrast: more){ :root:root{--ink-2:var(--hc-ink-2); --ink-3:var(--hc-ink-3); --line:var(--hc-line);} }
 :root[data-motion="reduce"]{ --dur-1:0ms; --dur-2:0ms; --dur-3:0ms; }

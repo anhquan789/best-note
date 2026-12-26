@@ -3151,6 +3151,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turns off screen transitions and effects. Added to the device setting.';
 
   @override
+  String get settingsA11yContrast => 'Increase contrast';
+
+  @override
+  String get settingsA11yContrastHint =>
+      'Clearer secondary text and borders. Added to the device setting.';
+
+  @override
   String get settingsA11yBold => 'Bold text';
 
   @override
