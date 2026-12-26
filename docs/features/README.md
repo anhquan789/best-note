@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 255 thư mục chức năng.
+Tổng: 256 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -199,6 +199,7 @@ Tổng: 255 thư mục chức năng.
 | [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
 | [release-readiness-check](release-readiness-check/README.md) | Q102: `tool/release_readiness.py` liệt kê blocker của PR release | WP-19 |  |
 | [release-safe-providers](release-safe-providers/README.md) | Bản release mở được và dùng được ngoại tuyến: ba provider không còn ném |  |  |
+| [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |

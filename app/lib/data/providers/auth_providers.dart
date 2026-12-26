@@ -13,6 +13,7 @@ import '../firebase/firebase_auth_repository.dart';
 import '../firebase/plugin_firebase_auth_gateway.dart';
 import '../repositories/auth_repository.dart';
 import 'cloud_workspace_providers.dart' show cloudAdminUidProvider, pendingProfileNamesProvider;
+import '../workspace/last_workspace.dart';
 
 /// Firebase đã khởi tạo thành công và flavor có project (dev/staging); `bootstrap` ghi đè bằng kết quả `initFirebase`. Prod và khi khởi tạo lỗi: false.
 final firebaseReadyProvider = Provider<bool>((_) => false);
@@ -58,7 +59,10 @@ final localAuthModeProvider = Provider<bool>((ref) => ref.watch(authRepositoryPr
 class LocalModeRoleNotifier extends CurrentRoleNotifier {
   @override
   WorkspaceRole build() {
-    ref.watch(cloudAdminUidProvider); // đổi tài khoản/đăng xuất: bỏ vai của không gian chung, cùng lúc mã không gian về mặc định
+    final uid = ref.watch(cloudAdminUidProvider); // đổi tài khoản/đăng xuất: bỏ vai của không gian chung, cùng lúc mã không gian đổi theo
+    // Mở lại vào không gian chung: dùng vai đã nhớ; chưa biết thì chỉ xem, không bao giờ tự nhận quyền chủ sở hữu (Q267).
+    final last = uid == null ? null : LastWorkspace.read(ref.read(sharedPreferencesProvider), uid);
+    if (last != null) return last.role ?? WorkspaceRole.viewer;
     return ref.watch(soleUserModeProvider) ? WorkspaceRole.owner : WorkspaceRole.viewer;
   }
 }
