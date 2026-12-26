@@ -9,6 +9,7 @@ import '../export/markdown.dart';
 import '../export/workspace_archive.dart' show lockedNoteTitle;
 import '../firebase/firestore_remote_gateway.dart' show FirestoreRemoteGateway;
 import '../models/note_document.dart';
+import '../providers/folders_providers.dart' show maxFolderName;
 import '../providers/tags_providers.dart' show maxTagName;
 import '../sync/payloads.dart';
 import 'zip_entries.dart';
@@ -39,18 +40,19 @@ class ImportException implements Exception {
 }
 
 class ImportNote {
-  const ImportNote({required this.title, required this.blocks, this.colorIndex = 0, this.icon = '', this.tags = const []});
+  const ImportNote({required this.title, required this.blocks, this.colorIndex = 0, this.icon = '', this.tags = const [], this.folder});
   final String title, icon;
   final List<DocBlock> blocks;
   final int colorIndex;
   final List<({String name, int colorIndex})> tags;
+  final ({String name, int colorIndex})? folder;
 }
 
 /// Những gì sẽ nhập, và những phần không đọc được / không nhập (hiện ở màn xem trước).
 class ImportPreview {
-  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.events = 0, this.tasks = 0, this.templates = 0, this.folders = 0});
+  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.events = 0, this.tasks = 0, this.templates = 0});
   final List<ImportNote> notes;
-  final int trashed, locked, tooLarge, badBlocks, images, events, tasks, templates, folders;
+  final int trashed, locked, tooLarge, badBlocks, images, events, tasks, templates;
 }
 
 final _image = RegExp(r'!\[[^\]]*\]\([^)]*\)');
@@ -61,12 +63,17 @@ Future<ImportPreview> readNoteImport(String fileName, Uint8List bytes) async =>
 
 ImportPreview _parse((String, Uint8List) file) => parseNoteImport(file.$1, file.$2);
 
+/// Tên lấy từ tệp: cắt khoảng trắng và giới hạn [max] ký tự như app vẫn làm; rỗng thì null.
+({String name, int colorIndex})? _named(String raw, int colorIndex, int max) {
+  final name = String.fromCharCodes(raw.trim().runes.take(max)).trim();
+  return name.isEmpty ? null : (name: name, colorIndex: _color(colorIndex));
+}
+
 // Nội dung tệp là dữ liệu KHÔNG TIN CẬY: màu và biểu tượng lạ về mặc định (biểu tượng lạ làm `AppIcon` sập), tên thẻ được cắt gọn.
 int _color(int i) => i >= 0 && i < _colors ? i : 0;
 String _icon(String s) => noteIcons.contains(s) ? s : '';
 List<({String name, int colorIndex})> _tags(Iterable<({String name, int colorIndex})> raw) => [
-      for (final t in raw)
-        if (t.name.trim().isNotEmpty) (name: String.fromCharCodes(t.name.trim().runes.take(maxTagName)).trim(), colorIndex: _color(t.colorIndex)),
+      for (final t in raw) ?_named(t.name, t.colorIndex, maxTagName),
     ];
 
 /// Đọc tệp Markdown, tệp JSON hoặc gói zip do chính app xuất. Lỗi ném [ImportException]; không ghi gì.
@@ -169,6 +176,7 @@ ImportPreview _fromJson(String text) {
   final raw = jsonDecode(text) as Map<String, Object?>;
   final rawBlocks = <Object?, int>{for (final m in (raw['notes'] as List? ?? const [])) (m as Map)['id']: (m['blocks'] as List? ?? const []).length};
   final tags = {for (final t in data.tags) t.id: (name: t.name, colorIndex: t.colorIndex)};
+  final folders = {for (final f in data.folders) f.id: _named(f.name, f.colorIndex, maxFolderName)};
   var trashed = 0, locked = 0, tooLarge = 0, badBlocks = 0;
   final notes = <ImportNote>[];
   for (final n in data.notes) {
@@ -177,7 +185,7 @@ ImportPreview _fromJson(String text) {
     } else if (n.doc.title == lockedNoteTitle && n.doc.blocks.isEmpty) {
       locked++;
     } else {
-      final note = ImportNote(title: n.doc.title, blocks: n.doc.blocks, colorIndex: _color(n.colorIndex), icon: _icon(n.icon), tags: _tags([for (final id in n.tagIds) if (tags[id] != null) tags[id]!]));
+      final note = ImportNote(title: n.doc.title, blocks: n.doc.blocks, colorIndex: _color(n.colorIndex), icon: _icon(n.icon), tags: _tags([for (final id in n.tagIds) if (tags[id] != null) tags[id]!]), folder: folders[n.doc.folderId]);
       if (!_fits(note)) {
         tooLarge++;
         continue;
@@ -187,5 +195,5 @@ ImportPreview _fromJson(String text) {
       if (notes.length > maxImportNotes) throw const ImportException(ImportError.tooMany);
     }
   }
-  return ImportPreview(notes: notes, trashed: trashed, locked: locked, tooLarge: tooLarge, badBlocks: badBlocks, events: data.events.length, tasks: data.tasks.length, templates: data.templates.length, folders: data.folders.length);
+  return ImportPreview(notes: notes, trashed: trashed, locked: locked, tooLarge: tooLarge, badBlocks: badBlocks, events: data.events.length, tasks: data.tasks.length, templates: data.templates.length);
 }

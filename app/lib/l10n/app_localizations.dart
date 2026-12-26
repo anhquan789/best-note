@@ -7533,11 +7533,11 @@ abstract class AppLocalizations {
   /// **'{events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú)'**
   String importSkipOther(int events, int tasks, int templates);
 
-  /// No description provided for @importSkipFolders.
+  /// No description provided for @importNewFolders.
   ///
   /// In vi, this message translates to:
-  /// **'Thư mục: ghi chú nhập vào không nằm trong thư mục nào'**
-  String get importSkipFolders;
+  /// **'{count} thư mục mới sẽ được tạo'**
+  String importNewFolders(int count);
 
   /// No description provided for @importCancel.
   ///

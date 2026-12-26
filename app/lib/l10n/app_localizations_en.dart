@@ -4241,8 +4241,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importSkipFolders =>
-      'Folders: imported notes are not placed in any folder';
+  String importNewFolders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count new folders will be created',
+      one: '1 new folder will be created',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get importCancel => 'Cancel';

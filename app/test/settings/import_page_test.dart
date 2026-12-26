@@ -4,6 +4,9 @@ import 'dart:typed_data';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/export/json_export.dart';
+import 'package:best_note/data/models/folder.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
@@ -77,6 +80,24 @@ void main() {
     final left = (await tester.runAsync(() => c.read(appDatabaseProvider).notes.listActive()))!;
     expect([for (final n in left) n.id], ['cu']);
     expect((await tester.runAsync(() => c.read(appDatabaseProvider).tags.all()))!, isEmpty, reason: 'thẻ do lượt nhập tạo cũng gỡ');
+  });
+
+  testWidgets('JSON có thư mục: xem trước nói sẽ tạo mấy thư mục, nhập xong ghi chú nằm đúng thư mục (Q290)', (tester) async {
+    final json = exportJson(WorkspaceExport(workspaceName: 'Cũ', exportedAt: DateTime.utc(2026, 12, 26), folders: const [
+      Folder(id: 'a', name: 'Khách hàng', count: 0, colorIndex: 4),
+    ], notes: [
+      NoteRecord(doc: const NoteDocument(id: 'x', title: 'Từ tệp', folderId: 'a', blocks: []), updatedAt: DateTime.utc(2026, 12, 26)),
+    ]));
+    final c = await boot(tester, pick: () => (name: 'du-lieu.json', bytes: Uint8List.fromList(utf8.encode(json))));
+    await tester.tap(find.byKey(const Key('import-pick')));
+    await settle(tester);
+    expect(find.text('1 thư mục mới sẽ được tạo'), findsOneWidget);
+    expect(find.textContaining('không nằm trong thư mục'), findsNothing);
+    await tester.tap(find.byKey(const Key('import-confirm')));
+    await settle(tester);
+    final db = c.read(appDatabaseProvider);
+    final made = (await tester.runAsync(db.folders.all))!.single;
+    expect((await tester.runAsync(db.notes.listActive))!.firstWhere((n) => n.doc.title == 'Từ tệp').doc.folderId, made.id);
   });
 
   testWidgets('tệp hỏng: báo rõ, không tạo gì; hủy chọn thì không đổi gì', (tester) async {

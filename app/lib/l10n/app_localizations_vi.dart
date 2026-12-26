@@ -4166,8 +4166,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get importSkipFolders =>
-      'Thư mục: ghi chú nhập vào không nằm trong thư mục nào';
+  String importNewFolders(int count) {
+    return '$count thư mục mới sẽ được tạo';
+  }
 
   @override
   String get importCancel => 'Hủy';
