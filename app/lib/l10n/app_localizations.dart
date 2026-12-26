@@ -1405,8 +1405,8 @@ abstract class AppLocalizations {
   /// No description provided for @newNoteViewOnlyText.
   ///
   /// In vi, this message translates to:
-  /// **'Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.'**
-  String get newNoteViewOnlyText;
+  /// **'Vai trò hiện tại của bạn ở {name} chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.'**
+  String newNoteViewOnlyText(String name);
 
   /// No description provided for @notesSwitchWorkspace.
   ///
@@ -6219,6 +6219,54 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.'**
   String get settingsCalDurationHint;
+
+  /// No description provided for @settingsCalWork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ làm việc'**
+  String get settingsCalWork;
+
+  /// No description provided for @settingsCalWorkHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch Ngày và Tuần tô nền khung giờ này.'**
+  String get settingsCalWorkHint;
+
+  /// No description provided for @settingsCalWorkFrom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ'**
+  String get settingsCalWorkFrom;
+
+  /// No description provided for @settingsCalWorkTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến'**
+  String get settingsCalWorkTo;
+
+  /// No description provided for @settingsCalWorkStartEarlier.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu sớm hơn 30 phút'**
+  String get settingsCalWorkStartEarlier;
+
+  /// No description provided for @settingsCalWorkStartLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu muộn hơn 30 phút'**
+  String get settingsCalWorkStartLater;
+
+  /// No description provided for @settingsCalWorkEndEarlier.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc sớm hơn 30 phút'**
+  String get settingsCalWorkEndEarlier;
+
+  /// No description provided for @settingsCalWorkEndLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc muộn hơn 30 phút'**
+  String get settingsCalWorkEndLater;
 
   /// No description provided for @settingsCalDisplay.
   ///
@@ -20963,7 +21011,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplMeetTimeBody.
   ///
   /// In vi, this message translates to:
-  /// **'[Ngày] · [Giờ] · Phòng Sen'**
+  /// **'[Ngày] · [Giờ] · [Phòng]'**
   String get tplMeetTimeBody;
 
   /// No description provided for @tplMeetAttendees.
@@ -20975,7 +21023,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplMeetAttendeesBody.
   ///
   /// In vi, this message translates to:
-  /// **'@Quân  @Linh  @田中'**
+  /// **'[@người tham dự]'**
   String get tplMeetAttendeesBody;
 
   /// No description provided for @tplMeetAgenda.
@@ -21155,7 +21203,7 @@ abstract class AppLocalizations {
   /// No description provided for @tplMinWhoBody.
   ///
   /// In vi, this message translates to:
-  /// **'田中 · 佐藤 · Quân · Linh'**
+  /// **'[Tên những người có mặt]'**
   String get tplMinWhoBody;
 
   /// No description provided for @tplMinTopics.

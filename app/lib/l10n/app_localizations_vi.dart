@@ -730,8 +730,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get newNoteViewOnlyTitle => 'Bạn chỉ có quyền xem';
 
   @override
-  String get newNoteViewOnlyText =>
-      'Vai trò hiện tại của bạn ở Studio Hoa Mai chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.';
+  String newNoteViewOnlyText(String name) {
+    return 'Vai trò hiện tại của bạn ở $name chưa cho tạo ghi chú. Nhờ Quản trị viên nâng quyền, hoặc chuyển sang không gian làm việc khác.';
+  }
 
   @override
   String get notesSwitchWorkspace => 'Chuyển không gian làm việc';
@@ -3415,6 +3416,30 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsCalDurationHint =>
       'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.';
+
+  @override
+  String get settingsCalWork => 'Giờ làm việc';
+
+  @override
+  String get settingsCalWorkHint => 'Lịch Ngày và Tuần tô nền khung giờ này.';
+
+  @override
+  String get settingsCalWorkFrom => 'Từ';
+
+  @override
+  String get settingsCalWorkTo => 'Đến';
+
+  @override
+  String get settingsCalWorkStartEarlier => 'Bắt đầu sớm hơn 30 phút';
+
+  @override
+  String get settingsCalWorkStartLater => 'Bắt đầu muộn hơn 30 phút';
+
+  @override
+  String get settingsCalWorkEndEarlier => 'Kết thúc sớm hơn 30 phút';
+
+  @override
+  String get settingsCalWorkEndLater => 'Kết thúc muộn hơn 30 phút';
 
   @override
   String get settingsCalDisplay => 'Hiển thị';
@@ -11722,13 +11747,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tplMeetTime => 'Thời gian';
 
   @override
-  String get tplMeetTimeBody => '[Ngày] · [Giờ] · Phòng Sen';
+  String get tplMeetTimeBody => '[Ngày] · [Giờ] · [Phòng]';
 
   @override
   String get tplMeetAttendees => 'Người tham dự';
 
   @override
-  String get tplMeetAttendeesBody => '@Quân  @Linh  @田中';
+  String get tplMeetAttendeesBody => '[@người tham dự]';
 
   @override
   String get tplMeetAgenda => 'Chương trình';
@@ -11819,7 +11844,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tplMinWho => '出席者 · Người dự';
 
   @override
-  String get tplMinWhoBody => '田中 · 佐藤 · Quân · Linh';
+  String get tplMinWhoBody => '[Tên những người có mặt]';
 
   @override
   String get tplMinTopics => '議題 · Nội dung';

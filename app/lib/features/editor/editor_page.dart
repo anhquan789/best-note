@@ -1213,7 +1213,7 @@ class _BlockRow extends StatelessWidget {
                   constraints: const BoxConstraints(minWidth: AppTokens.touch, minHeight: AppTokens.touch),
                   child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
                     AppIcon.sm('comment', color: t.accent),
-                    if (openComments > 1) Padding(padding: const EdgeInsetsDirectional.only(start: AppTokens.s1), child: Text('$openComments', style: ts(t.accent, AppTokens.tXs, w: FontWeight.w800))),
+                    if (openComments > 1) Padding(padding: const EdgeInsetsDirectional.only(start: AppTokens.s1), child: Text('$openComments', style: ts(t.warn, AppTokens.tXs, w: FontWeight.w800))),
                   ]),
                 ),
               ),

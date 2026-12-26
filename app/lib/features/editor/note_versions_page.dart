@@ -264,7 +264,7 @@ class _Row extends StatelessWidget {
                                 ]),
                                 if (versionNameChip(context, version, key: Key('ver-name-$id')) case final chip?) Padding(padding: const EdgeInsets.only(top: AppTokens.sHalf), child: chip),
                                 Text(author, style: ts(t.ink2, AppTokens.tSm)),
-                                if (restoredFrom != null) Text(context.edVer.restoredFrom(restoredFrom!), style: ts(t.accent, AppTokens.tSm, w: FontWeight.w600)),
+                                if (restoredFrom != null) Text(context.edVer.restoredFrom(restoredFrom!), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600)),
                                 Text(summary, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
                               ]),
                             ),

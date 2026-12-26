@@ -8,6 +8,7 @@
 | [a11y-reading-order](a11y-reading-order/README.md) | Q75: thứ tự đọc của trình đọc màn hình ở 8 màn chính | WP-19 |  |
 | [a11y-reading-order-new-screens](a11y-reading-order-new-screens/README.md) | Q93: thứ tự đọc của trình đọc màn hình cho các màn đổi ở Q76–Q90 | WP-19 |  |
 | [a11y-semantics](a11y-semantics/README.md) | Trợ năng: kiểm toán Semantics, công tắc giảm chuyển động và chữ đậm |  |  |
+| [accent-text-contrast](accent-text-contrast/README.md) | Q278: chữ màu hổ phách đủ tương phản |  |  |
 | [account-delete-client](account-delete-client/README.md) | Xóa tài khoản ở máy khách (gói Spark, không Functions) |  |  |
 | [account-page](account-page/README.md) | Tài khoản và đăng nhập |  |  |
 | [analytics-allowlist-guard](analytics-allowlist-guard/README.md) | Q98: test quét mã giữ cho đo lường không bị lạm dụng | WP-15 |  |
@@ -208,6 +209,7 @@
 | [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
+| [sample-names-in-copy](sample-names-in-copy/README.md) | Bỏ tên mẫu khỏi câu người dùng thấy |  |  |
 | [save-note-as-template](save-note-as-template/README.md) | Q270: lưu ghi chú đang mở thành mẫu |  |  |
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
 | [search-events-tab](search-events-tab/README.md) | Tab "Sự kiện" của tìm kiếm tìm thật trong lịch | WP-19 | `SCR-SRCH-HOME` |
@@ -266,6 +268,7 @@
 | [wire-swipe-setting](wire-swipe-setting/README.md) | Q77: vuốt dòng ghi chú theo cài đặt cử chỉ | WP-15 | `SCR-NOTE-LIST`, `SCR-SET-GESTURES` |
 | [wire-tasks-by-assignee](wire-tasks-by-assignee/README.md) | Q79: lọc việc từ cuộc họp theo người được giao | WP-10 | `SCR-MEET-TODO` |
 | [wire-unread-badges](wire-unread-badges/README.md) | Q76: huy hiệu số chưa đọc trên chuông và nút chuyển không gian | WP-11/WP-13 | `SCR-NOTIF-LIST`, `SCR-WS-SWITCHER` |
+| [working-hours](working-hours/README.md) | Q276: giờ làm việc |  |  |
 | [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
 | [workspace-info-real](workspace-info-real/README.md) | Đổi tên, màu không gian chung và đồng bộ tên hiển thị |  |  |
 | [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |

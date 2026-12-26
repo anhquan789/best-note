@@ -730,8 +730,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newNoteViewOnlyTitle => 'You have view-only access';
 
   @override
-  String get newNoteViewOnlyText =>
-      'Your current role in Studio Hoa Mai can’t create notes. Ask an admin to raise your access, or switch to another workspace.';
+  String newNoteViewOnlyText(String name) {
+    return 'Your current role in $name can’t create notes. Ask an admin to raise your access, or switch to another workspace.';
+  }
 
   @override
   String get notesSwitchWorkspace => 'Switch workspace';
@@ -3464,6 +3465,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsCalDurationHint =>
       'Used when you quickly create an event without choosing an end time.';
+
+  @override
+  String get settingsCalWork => 'Working hours';
+
+  @override
+  String get settingsCalWorkHint => 'Day and week views shade these hours.';
+
+  @override
+  String get settingsCalWorkFrom => 'From';
+
+  @override
+  String get settingsCalWorkTo => 'To';
+
+  @override
+  String get settingsCalWorkStartEarlier => 'Start 30 minutes earlier';
+
+  @override
+  String get settingsCalWorkStartLater => 'Start 30 minutes later';
+
+  @override
+  String get settingsCalWorkEndEarlier => 'End 30 minutes earlier';
+
+  @override
+  String get settingsCalWorkEndLater => 'End 30 minutes later';
 
   @override
   String get settingsCalDisplay => 'Display';
@@ -12126,13 +12151,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tplMeetTime => 'Time';
 
   @override
-  String get tplMeetTimeBody => '[Date] · [Time] · Lotus Room';
+  String get tplMeetTimeBody => '[Date] · [Time] · [Room]';
 
   @override
   String get tplMeetAttendees => 'Attendees';
 
   @override
-  String get tplMeetAttendeesBody => '@Quan  @Linh  @田中';
+  String get tplMeetAttendeesBody => '[@attendees]';
 
   @override
   String get tplMeetAgenda => 'Agenda';
@@ -12223,7 +12248,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tplMinWho => '出席者 · Attendees';
 
   @override
-  String get tplMinWhoBody => '田中 · 佐藤 · Quan · Linh';
+  String get tplMinWhoBody => '[Names of people present]';
 
   @override
   String get tplMinTopics => '議題 · Topics';

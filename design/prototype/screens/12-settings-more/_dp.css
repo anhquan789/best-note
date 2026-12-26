@@ -34,7 +34,7 @@ body:not([data-offline="1"]) .dp-ofl{display:none!important}
 .dp-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);margin-top:calc(var(--s2) * -1)}
 .dp-scope{min-height:44px;display:inline-flex;align-items:center;padding:0 2px;border-radius:var(--r-pill)}
 .dp-scope .scope-badge{pointer-events:none}
-.dp-chg{display:none;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:700;color:var(--accent)}
+.dp-chg{display:none;align-items:center;gap:6px;font-size:var(--t-xs);font-weight:700;color:var(--warn)}
 .dp-chg i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block}
 .dp-reset{display:none;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);font-size:var(--t-xs);font-weight:700;color:var(--primary);border-radius:var(--r-pill)}
 .dp-reset .ic{width:16px;height:16px}
