@@ -6,15 +6,15 @@ import 'package:best_note/data/daily/daily_note.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/models/note_document.dart';
-import 'package:best_note/data/providers/daily_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/features/calendar/daily_note_page.dart';
-import 'package:best_note/features/editor/note_collapse_page.dart';
+import 'package:best_note/features/editor/note_find_page.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../support/test_fonts.dart';
 
@@ -57,9 +57,8 @@ void main() {
       appDatabaseProvider.overrideWithValue(db),
       clockProvider.overrideWithValue(() => _day),
     ]);
-    addTearDown(c.dispose);
     await tester.runAsync(() => db.notes.upsert(start));
-    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: page))));
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: InheritedGoRouter(goRouter: GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())]), child: Scaffold(body: page)))));
     await settle(tester);
   }
 
@@ -74,12 +73,15 @@ void main() {
 
   Future<void> close(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(const Duration(seconds: 5));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    c.dispose(); // đồng hồ "bây giờ" của app sống theo container, không theo màn
+    for (var i = 0; i < 3; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(seconds: 5));
+    }
   }
 
   testWidgets('màn xem ghi chú: bản mới tự hiện; bị xóa ở máy khác thì báo không còn', (tester) async {
-    await open(tester, const NoteCollapsePage(noteId: 'n1'), rec('n1', 'bản cũ', 1));
+    await open(tester, const NoteFindPage(noteId: 'n1'), rec('n1', 'bản cũ', 1));
     expect(find.textContaining('bản cũ'), findsOneWidget);
     await pulled(tester, rec('n1', 'bản từ máy khác', 2));
     expect(find.textContaining('bản từ máy khác'), findsOneWidget);

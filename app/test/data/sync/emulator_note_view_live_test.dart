@@ -1,8 +1,6 @@
 @Tags(['emulator'])
 library;
 
-import 'dart:async';
-
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/note_view_providers.dart';
