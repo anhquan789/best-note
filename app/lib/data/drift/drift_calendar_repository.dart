@@ -33,7 +33,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur != null) return cur;
         final saved = draft.copyWith(revision: draft.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventPayload(saved), baseRevision: draft.revision);
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventSyncPayload(saved), baseRevision: draft.revision);
         return saved;
       });
 
@@ -45,7 +45,7 @@ class DriftCalendarRepository implements CalendarRepository {
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventPayload(saved), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventPayload(cur)));
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventSyncPayload(saved), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventSyncPayload(cur)));
         return saved;
       });
 
@@ -77,7 +77,7 @@ class DriftCalendarRepository implements CalendarRepository {
           if (e.id == sid) {
             final s = e.copyWith(revision: cur!.revision + 1);
             await db.events.upsert(s);
-            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventPayload(s), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventPayload(cur)));
+            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventSyncPayload(s), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventSyncPayload(cur)));
             saved.add(s);
             continue;
           }
@@ -88,7 +88,7 @@ class DriftCalendarRepository implements CalendarRepository {
           }
           final s = e.copyWith(revision: e.revision + 1);
           await db.events.upsert(s);
-          await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.create, payload: eventPayload(s), baseRevision: e.revision);
+          await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.create, payload: eventSyncPayload(s), baseRevision: e.revision);
           saved.add(s);
         }
         for (final id in change.deletes) {
