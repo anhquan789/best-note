@@ -119,7 +119,7 @@ void main() {
     final c = await boot(tester);
     final first = (await ids(tester, c)).first;
     expect(tester.getSize(handle(first)).shortestSide, greaterThanOrEqualTo(44));
-    expect(find.text('Giữ và kéo biểu tượng ≡ để sắp xếp lại.'), findsOneWidget);
+    expect(find.text('Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Thao tác thư mục Một'));
     await tester.pumpAndSettle();
     expect(find.text('Đưa lên'), findsOneWidget);
