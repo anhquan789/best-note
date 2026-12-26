@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3369; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3371; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -431,7 +431,7 @@ Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3369)
+## Còn lại (3371)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -730,6 +730,7 @@ Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `calColor` | cal | (nhóm: cal) | Màu | Color | 色 |  |  |
 | `calDeleteKeepsNote` | cal | (nhóm: cal) | Ghi chú của sự kiện vẫn được giữ lại. | The event’s note is kept. | 予定のノートは残ります。 |  |  |
 | `calNoTitle` | cal | (nhóm: cal) | (Chưa đặt tên) | (Untitled) | （名前なし） |  |  |
+| `calRecreateEvent` | cal | (nhóm: cal) | Tạo lại thành sự kiện mới | Create again as a new event | 新しい予定として作り直す |  |  |
 | `calSaveEvent` | cal | (nhóm: cal) | Lưu sự kiện | Save event | 予定を保存 |  |  |
 | `calSavedChanges` | cal | (nhóm: cal) | Đã lưu thay đổi | Changes saved | 変更を保存しました |  |  |
 | `calEditLocked` | cal | (nhóm: cal) | Bạn chỉ có quyền xem lịch nên các ô bên dưới bị khóa. | You have view-only access, so the fields below are locked. | 閲覧のみの権限のため、以下の項目はロックされています。 |  |  |
@@ -3442,6 +3443,7 @@ Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `errDueNeedsTz` | err | (nhóm: err) | Hạn có giờ cần múi giờ. | A due time needs a time zone. | 時刻付きの期限にはタイムゾーンが必要です。 |  |  |
 | `errPickDue` | err | (nhóm: err) | Hãy chọn hạn cho việc. | Choose a due date for the task. | タスクの期限を選んでください。 |  |  |
 | `errNoPermMeetingNote` | err | (nhóm: err) | Bạn không có quyền tạo ghi chú cho cuộc họp | You don't have permission to create a note for the meeting | ミーティングのノートを作成する権限がありません |  |  |
+| `errItemDeletedElsewhere` | err | (nhóm: err) | Mục này đã bị xóa ở máy khác. Chưa lưu gì. | This item was deleted on another device. Nothing was saved. | この項目は別の端末で削除されました。何も保存されていません。 |  |  |
 | `errEventNotFoundDeleted` | err | (nhóm: err) | Không tìm thấy sự kiện (có thể đã bị xóa). | Couldn't find the event (it may have been deleted). | 予定が見つかりません（削除された可能性があります）。 |  |  |
 | `errOccurrenceHasNote` | err | (nhóm: err) | Lần họp này đã có ghi chú. | This meeting already has a note. | このミーティングにはすでにノートがあります。 |  |  |
 | `errNoteSaveRetryOnline` | err | (nhóm: err) | Không lưu được ghi chú. Thử lại khi có mạng. | Couldn't save the note. Try again when you're online. | ノートを保存できませんでした。オンラインになってからもう一度お試しください。 |  |  |

@@ -66,6 +66,7 @@
 | [delete-account-real-steps](delete-account-real-steps/README.md) | Xóa tài khoản: xử lý không gian bằng dữ liệu thật |  |  |
 | [device-time-zone](device-time-zone/README.md) | Múi giờ theo máy khi chưa chọn ở Hồ sơ (Q254) |  |  |
 | [duplicate-note-attributes](duplicate-note-attributes/README.md) | Bản sao ghi chú giữ màu, biểu tượng, thẻ ở máy khác (tìm thấy ở Q279) |  |  |
+| [edit-after-remote-delete](edit-after-remote-delete/README.md) | Q289: mục đang sửa bị máy khác xóa |  |  |
 | [edit-ime-offline](edit-ime-offline/README.md) | Gõ tiếng Việt/Nhật (IME) và sửa ngoại tuyến rồi gộp |  |  |
 | [edit-presence](edit-presence/README.md) | Ai đang xem ghi chú (hiện diện) |  |  |
 | [editor-comment-underline](editor-comment-underline/README.md) | Trình soạn thảo: đoạn có bình luận được tô nhạt, nút bình luận ở tiêu đề | WP-19 | `SCR-NOTE-EDIT` |
