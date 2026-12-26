@@ -7,6 +7,7 @@ import '../../core/widgets/app_widgets.dart';
 import '../../data/import/note_import.dart';
 import '../../data/import/note_importer.dart';
 import '../../data/providers/import_providers.dart';
+import '../../data/providers/members_providers.dart';
 import '../../l10n/l10n.dart';
 import 'subpage_scaffold.dart';
 
@@ -41,6 +42,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         setState(() => _error = switch (e.error) {
               ImportError.tooLarge => context.l10n.importErrTooLarge,
               ImportError.tooMany => context.l10n.importErrTooMany(maxImportNotes),
+              ImportError.tooManyItems => context.l10n.importErrTooManyItems,
               ImportError.wrongType => context.l10n.importErrType,
               ImportError.broken => context.l10n.importErrBroken,
               ImportError.empty => context.l10n.importErrEmpty,
@@ -73,7 +75,13 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       });
 
   Future<void> _confirm() => _guard(() async {
-        final result = await ref.read(noteImporterProvider).run(_preview!);
+        var members = const <String>{};
+        try {
+          members = {for (final m in await ref.read(membersProvider.future)) m.id};
+        } catch (_) {
+          // chưa nạp được danh sách thành viên: nhập không kèm người tham gia
+        }
+        final result = await ref.read(noteImporterProvider).run(_preview!, members: members);
         if (mounted) {
           setState(() {
             _result = result;
@@ -106,7 +114,6 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             if (preview.tooLarge > 0) l.importSkipTooLarge(preview.tooLarge),
             if (preview.badBlocks > 0) l.importSkipBlocks(preview.badBlocks),
             if (preview.images > 0) l.importSkipImages(preview.images),
-            if (preview.events + preview.tasks + preview.templates > 0) l.importSkipOther(preview.events, preview.tasks, preview.templates),
           ];
     return Material(
       type: MaterialType.transparency,
@@ -122,6 +129,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             const SizedBox(height: AppTokens.s2),
             for (final n in preview.notes.take(_previewTitles)) Text('• ${n.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, h: 1.6)),
             if (preview.notes.length > _previewTitles) Text(l.importMore(preview.notes.length - _previewTitles), style: ts(t.ink3, AppTokens.tSm)),
+            if (preview.events.length + preview.tasks.length + preview.templates.length > 0)
+              Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(l.importAlso(preview.events.length, preview.tasks.length, preview.templates.length), style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
             if (_newFolders > 0) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(l.importNewFolders(_newFolders), style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
             if (skipped.isNotEmpty) ...[
               const SizedBox(height: AppTokens.s4),
@@ -129,7 +138,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
               for (final line in skipped) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(line, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
             ],
             const SizedBox(height: AppTokens.s4),
-            PillButton(key: const Key('import-confirm'), label: l.importConfirm(preview.notes.length), onTap: _busy ? null : _confirm),
+            PillButton(key: const Key('import-confirm'), label: preview.events.isEmpty && preview.tasks.isEmpty && preview.templates.isEmpty ? l.importConfirm(preview.notes.length) : l.importConfirmItems, onTap: _busy ? null : _confirm),
             const SizedBox(height: AppTokens.s2),
             PillButton(label: l.importCancel, kind: BtnKind.text, onTap: _busy ? null : () => setState(() => _preview = null)),
           ] else ...[

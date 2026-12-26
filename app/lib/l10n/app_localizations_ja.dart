@@ -4016,9 +4016,15 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String importSkipOther(int events, int tasks, int templates) {
-    return '予定$events件、タスク$tasks件、テンプレート$templates件（読み込むのはノートのみ）';
+  String importAlso(int events, int tasks, int templates) {
+    return '予定$events件、タスク$tasks件、テンプレート$templates件も読み込みます';
   }
+
+  @override
+  String get importConfirmItems => '読み込む';
+
+  @override
+  String get importErrTooManyItems => '予定、タスク、テンプレートが多すぎるため読み込めません。';
 
   @override
   String importNewFolders(int count) {
@@ -4042,7 +4048,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importUndo => '元に戻す';
 
   @override
-  String get importUndone => '読み込んだノートをゴミ箱に移動しました。';
+  String get importUndone =>
+      '読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。';
 
   @override
   String get importErrTooLarge => 'ファイルが大きすぎるため読み込めません（最大5MB、zipは解凍後20MBまで）。';

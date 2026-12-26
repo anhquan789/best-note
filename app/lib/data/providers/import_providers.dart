@@ -8,10 +8,14 @@ import '../import/note_importer.dart';
 import '../../core/utils/ids.dart';
 import 'attachments_providers.dart';
 import 'database_providers.dart';
+import 'calendar_providers.dart';
 import 'editor_providers.dart';
+import 'event_notes_providers.dart';
 import 'folders_providers.dart';
 import 'notes_providers.dart';
 import 'tags_providers.dart';
+import 'tasks_providers.dart';
+import 'templates_providers.dart';
 
 /// Tệp người dùng vừa chọn để nhập.
 typedef PickedImport = ({String name, Uint8List bytes});
@@ -38,5 +42,9 @@ final noteImporterProvider = Provider<NoteImporter>((ref) => NoteImporter(
       actions: ref.watch(noteActionsRepositoryProvider),
       tags: ref.watch(tagsRepositoryProvider),
       folders: ref.watch(foldersRepositoryProvider),
+      calendar: ref.watch(calendarRepositoryProvider),
+      tasks: ref.watch(tasksRepositoryProvider),
+      templates: ref.watch(templatesRepositoryProvider),
+      eventNotes: ref.watch(eventNotesRepositoryProvider),
       newId: newUuid,
     ));

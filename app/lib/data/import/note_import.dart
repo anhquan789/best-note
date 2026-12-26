@@ -8,10 +8,15 @@ import '../export/json_export.dart';
 import '../export/markdown.dart';
 import '../export/workspace_archive.dart' show lockedNoteTitle;
 import '../firebase/firestore_remote_gateway.dart' show FirestoreRemoteGateway;
+import '../meeting/meeting_notes.dart';
+import '../models/calendar_event.dart';
+import '../models/day_task.dart';
+import '../models/note_template.dart';
 import '../models/note_document.dart';
 import '../providers/folders_providers.dart' show maxFolderName;
 import '../providers/tags_providers.dart' show maxTagName;
 import '../sync/payloads.dart';
+import 'calendar_import.dart';
 import 'zip_entries.dart';
 
 /// Tệp nhập lớn hơn mức này không được đọc.
@@ -27,10 +32,13 @@ const importIsolateThreshold = 200 * 1024;
 const maxImportUnzippedBytes = 20 * 1024 * 1024;
 const maxImportZipEntries = 2000;
 
+/// Số mục lịch và mẫu tối đa mỗi lần nhập.
+const maxImportEvents = 2000, maxImportTasks = 2000, maxImportTemplates = 100;
+
 /// Số màu chọn được (bảng `eventColors`).
 const _colors = 8;
 
-enum ImportError { tooLarge, tooMany, wrongType, broken, empty, encrypted }
+enum ImportError { tooLarge, tooMany, tooManyItems, wrongType, broken, empty, encrypted }
 
 class ImportException implements Exception {
   const ImportException(this.error);
@@ -40,19 +48,30 @@ class ImportException implements Exception {
 }
 
 class ImportNote {
-  const ImportNote({required this.title, required this.blocks, this.colorIndex = 0, this.icon = '', this.tags = const [], this.folder});
+  const ImportNote({required this.title, required this.blocks, this.colorIndex = 0, this.icon = '', this.tags = const [], this.folder, this.sourceId = ''});
   final String title, icon;
   final List<DocBlock> blocks;
   final int colorIndex;
   final List<({String name, int colorIndex})> tags;
   final ({String name, int colorIndex})? folder;
+
+  /// Mã trong tệp, chỉ để nối liên kết (không bao giờ dùng làm mã ghi chú mới).
+  final String sourceId;
 }
 
 /// Những gì sẽ nhập, và những phần không đọc được / không nhập (hiện ở màn xem trước).
 class ImportPreview {
-  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.events = 0, this.tasks = 0, this.templates = 0});
+  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.events = const [], this.tasks = const [], this.templates = const [], this.links = const []});
   final List<ImportNote> notes;
-  final int trashed, locked, tooLarge, badBlocks, images, events, tasks, templates;
+  final int trashed, locked, tooLarge, badBlocks, images;
+
+  /// Mã bên trong là mã CỦA TỆP; lúc nhập được thay hết bằng mã mới.
+  final List<CalendarEvent> events;
+  final List<DayTask> tasks;
+  final List<NoteTemplate> templates;
+  final List<EventNoteLink> links;
+
+  bool get isEmpty => notes.isEmpty && events.isEmpty && tasks.isEmpty && templates.isEmpty;
 }
 
 final _image = RegExp(r'!\[[^\]]*\]\([^)]*\)');
@@ -88,7 +107,7 @@ ImportPreview parseNoteImport(String fileName, Uint8List bytes) {
       'json' => _fromJson(_text(bytes)),
       _ => _fromMarkdown(_text(bytes), dot < 0 ? fileName : fileName.substring(0, dot)),
     };
-    if (preview.notes.isEmpty) throw const ImportException(ImportError.empty);
+    if (preview.isEmpty) throw const ImportException(ImportError.empty);
     return preview;
   } on ImportException {
     rethrow;
@@ -185,7 +204,7 @@ ImportPreview _fromJson(String text) {
     } else if (n.doc.title == lockedNoteTitle && n.doc.blocks.isEmpty) {
       locked++;
     } else {
-      final note = ImportNote(title: n.doc.title, blocks: n.doc.blocks, colorIndex: _color(n.colorIndex), icon: _icon(n.icon), tags: _tags([for (final id in n.tagIds) if (tags[id] != null) tags[id]!]), folder: folders[n.doc.folderId]);
+      final note = ImportNote(title: n.doc.title, blocks: n.doc.blocks, colorIndex: _color(n.colorIndex), icon: _icon(n.icon), tags: _tags([for (final id in n.tagIds) if (tags[id] != null) tags[id]!]), folder: folders[n.doc.folderId], sourceId: n.id);
       if (!_fits(note)) {
         tooLarge++;
         continue;
@@ -195,5 +214,16 @@ ImportPreview _fromJson(String text) {
       if (notes.length > maxImportNotes) throw const ImportException(ImportError.tooMany);
     }
   }
-  return ImportPreview(notes: notes, trashed: trashed, locked: locked, tooLarge: tooLarge, badBlocks: badBlocks, events: data.events.length, tasks: data.tasks.length, templates: data.templates.length);
+  if (data.events.length > maxImportEvents || data.tasks.length > maxImportTasks || data.templates.length > maxImportTemplates) throw const ImportException(ImportError.tooManyItems);
+  return ImportPreview(
+    notes: notes,
+    trashed: trashed,
+    locked: locked,
+    tooLarge: tooLarge,
+    badBlocks: badBlocks,
+    events: [for (final e in data.events) ?cleanEvent(e, colors: _colors)],
+    tasks: [for (final t in data.tasks) ?cleanTask(t)],
+    templates: [for (final t in data.templates) ?cleanTemplate(t)],
+    links: data.eventNotes,
+  );
 }

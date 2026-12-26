@@ -7527,11 +7527,23 @@ abstract class AppLocalizations {
   /// **'{count} hình ảnh'**
   String importSkipImages(int count);
 
-  /// No description provided for @importSkipOther.
+  /// No description provided for @importAlso.
   ///
   /// In vi, this message translates to:
-  /// **'{events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú)'**
-  String importSkipOther(int events, int tasks, int templates);
+  /// **'{events} sự kiện, {tasks} việc, {templates} mẫu sẽ được nhập'**
+  String importAlso(int events, int tasks, int templates);
+
+  /// No description provided for @importConfirmItems.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập'**
+  String get importConfirmItems;
+
+  /// No description provided for @importErrTooManyItems.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp có quá nhiều sự kiện, việc hoặc mẫu nên chưa nhập được.'**
+  String get importErrTooManyItems;
 
   /// No description provided for @importNewFolders.
   ///
@@ -7566,7 +7578,7 @@ abstract class AppLocalizations {
   /// No description provided for @importUndone.
   ///
   /// In vi, this message translates to:
-  /// **'Đã chuyển các ghi chú vừa nhập vào thùng rác.'**
+  /// **'Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa.'**
   String get importUndone;
 
   /// No description provided for @importErrTooLarge.

@@ -66,7 +66,10 @@ List<ArchiveFile> buildArchive(WorkspaceExport e, {required ExportInclude includ
     if (include.events && events.isNotEmpty) files.add(_text('lich/su-kien.ics', eventsToIcs(events, now: e.exportedAt)));
   }
   if (wantJson) {
-    files.add(_text('du-lieu.json', exportJson(WorkspaceExport(workspaceName: e.workspaceName, exportedAt: e.exportedAt, folders: e.folders, tags: include.notes ? e.tags : const [], notes: notes, events: events, tasks: e.tasks, templates: e.templates))));
+    files.add(_text('du-lieu.json', exportJson(WorkspaceExport(workspaceName: e.workspaceName, exportedAt: e.exportedAt, folders: e.folders, tags: include.notes ? e.tags : const [], notes: notes, events: events, tasks: e.tasks, templates: e.templates, eventNotes: [
+      for (final l in e.eventNotes)
+        if (events.any((v) => v.id == l.eventId) && notes.any((n) => n.doc.id == l.noteId)) l,
+    ]))));
   }
   files.add(_text('DOC-TOI-DAY.txt', _readme(e, include: include, format: format, noteCount: notes.length, hiddenCount: hiddenCount)));
   return files;
