@@ -75,6 +75,7 @@ const settingsGroups = <SettingsGroup>[
     SettingsItem(hasDesc: true, id: 'gcal', icon: 'calendar', keywords: 'google calendar lich ket noi connect', route: '/settings/gcal'),
   ]),
   SettingsGroup(id: 'data', icon: 'cloud', colorIndex: 1, needsAuth: true, items: [
+    SettingsItem(hasDesc: true, id: 'import', icon: 'file', keywords: 'nhap ghi chu import tep file markdown json khoi phuc', route: '/settings/import', minRole: WorkspaceRole.editor),
     SettingsItem(hasDesc: true, id: 'storage', icon: 'folder', keywords: 'dung luong storage bo nho cache xoa bo nho dem tep file anh', route: '/settings/storage'),
     SettingsItem(hasDesc: true, id: 'offline', icon: 'cloud', keywords: 'ngoai tuyen offline tai truoc download preload', route: '/settings/offline'),
     SettingsItem(hasDesc: true, id: 'sync', icon: 'cloud_sync', keywords: 'dong bo sync wifi tiet kiem du lieu low data', route: '/settings/sync'),
