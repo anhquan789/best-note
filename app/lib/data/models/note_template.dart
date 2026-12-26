@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import '../../core/utils/inline_spans.dart';
+import '../../core/utils/note_table.dart';
 import 'note_document.dart';
 
 /// Loại khối trong nội dung mẫu: tiêu đề ghi chú, tiêu đề mục, đoạn văn, công việc (ô tích).
@@ -31,17 +32,20 @@ class TemplateBlock {
   /// Đọc từ dạng gửi `{kind, text, ...extras}`. Loại lạ thì coi là đoạn văn; trường phụ hỏng thì bỏ.
   factory TemplateBlock.fromWire(Map<Object?, Object?> m, {TemplateBlockKind? kind}) {
     final text = m['text'] is String ? m['text']! as String : '';
-    var cells = const <List<String>>[];
+    Object? raw;
     if (m['cells'] is String) {
       try {
-        cells = [for (final row in jsonDecode(m['cells']! as String) as List) [for (final c in row as List) '$c']];
+        raw = jsonDecode(m['cells']! as String);
       } catch (_) {}
     }
+    // Ô hỏng hoặc rỗng thì bỏ bảng, giữ chữ; hàng lệch cột được bù cho đều.
+    final cells = raw is List && raw.any((r) => r is List && r.isNotEmpty) ? tableCellsFromJson(raw) : const <List<String>>[];
+    final style = DocBlockKind.values.asNameMap()[m['style']];
     final highlight = m['highlight'];
     return TemplateBlock(
       kind ?? TemplateBlockKind.values.asNameMap()[m['kind']] ?? TemplateBlockKind.paragraph,
       text,
-      style: DocBlockKind.values.asNameMap()[m['style']],
+      style: style == DocBlockKind.table && cells.isEmpty ? null : style,
       spans: m['spans'] is String ? decodeSpans(m['spans']! as String, text.length) : const [],
       highlight: highlight is int ? highlight.clamp(0, highlightColors) : 0,
       cells: cells,

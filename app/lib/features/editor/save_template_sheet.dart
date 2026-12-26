@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
+import '../../data/errors/err_code.dart';
 import '../../data/models/note_template.dart';
 import '../../data/providers/editor_providers.dart';
 import '../../data/providers/templates_providers.dart';
@@ -66,8 +67,18 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
       await ref.read(templatesProvider.notifier).create(_name.text, templateBlocksOf(doc));
       if (mounted) Navigator.of(context).pop(true);
     } on TemplateException catch (e) {
-      if (mounted) setState(() => (_error = context.l10n.errMsg(e.message), _busy = false));
+      _fail(e.message);
+    } catch (_) {
+      _fail(ErrCode.actionFailed.msg);
     }
+  }
+
+  void _fail(String message) {
+    if (!mounted) return;
+    setState(() {
+      _error = context.l10n.errMsg(message);
+      _busy = false;
+    });
   }
 
   @override
