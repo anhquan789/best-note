@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 258 thư mục chức năng.
+Tổng: 259 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -236,6 +236,7 @@ Tổng: 258 thư mục chức năng.
 | [sync-status](sync-status/README.md) | Trạng thái đồng bộ (lối vào từ Cài đặt) |  |  |
 | [sync-status-real](sync-status-real/README.md) | Đồng bộ lên tài khoản: nối vào app (mặc định tắt) |  |  |
 | [sync-three-way](sync-three-way/README.md) | Gộp ba bên khi đồng bộ (Q55, WP-07 lát 4) |  |  |
+| [table-sync](table-sync/README.md) | Đồng bộ ghi chú có bảng (Q273) |  |  |
 | [team-copy-personal](team-copy-personal/README.md) | Câu "cả team" chỉ ở không gian chung đang đồng bộ (Q249) |  |  |
 | [test-only-code-triage](test-only-code-triage/README.md) | Q71: rà 44 mục "chỉ test dùng" của dead_code_allow | WP-19 |  |
 | [time-format](time-format/README.md) | Định dạng giờ 12/24 |  |  |
