@@ -52,7 +52,7 @@ class CurrentWorkspaceIdNotifier extends Notifier<String> {
     final uid = ref.read(cloudAdminUidProvider);
     if (uid == null) return;
     final p = ref.read(sharedPreferencesProvider);
-    if (isPersonalWorkspaceId(id)) {
+    if (id.isEmpty || isPersonalWorkspaceId(id)) {
       LastWorkspace.write(p, uid, null);
     } else if (LastWorkspace.read(p, uid)?.id != id) {
       LastWorkspace.write(p, uid, LastWorkspace(id: id)); // vai và tên điền khi danh sách xác nhận ([rememberWorkspace])
