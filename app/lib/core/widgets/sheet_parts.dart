@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
@@ -25,10 +27,12 @@ class SheetFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final bottom = MediaQuery.paddingOf(context).bottom + MediaQuery.viewInsetsOf(context).bottom;
-    return SafeArea(
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
+        child: SafeArea(
       top: false,
       child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .92),
+        constraints: BoxConstraints(maxHeight: math.max(MediaQuery.sizeOf(context).height * .92, AppTokens.minSheetH + bottom)),
         child: Padding(
           padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + (bottom - MediaQuery.paddingOf(context).bottom)),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -41,6 +45,8 @@ class SheetFrame extends StatelessWidget {
             actions,
           ]),
         ),
+      ),
+    ),
       ),
     );
   }

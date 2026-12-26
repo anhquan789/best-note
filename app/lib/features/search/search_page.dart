@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -101,13 +102,13 @@ class _SearchPageState extends ConsumerState<SearchPage> {
       color: t.bg,
       child: SafeArea(
         bottom: false,
-        child: Column(children: [
+        child: MinHeightPage(child: Column(children: [
           _Header(onBack: _back),
           _SearchField(controller: _ctrl, onSubmit: (v) => ref.read(recentSearchesProvider.notifier).add(v)),
           if (offline) const _OfflineHint(),
           if (tabsVisible) _Tabs(events: _events, onChanged: (v) => setState(() => _events = v)),
           Expanded(child: CustomScrollView(slivers: [...body, const SliverToBoxAdapter(child: SizedBox(height: AppTokens.s8))])),
-        ]),
+        ])),
       ),
     );
   }

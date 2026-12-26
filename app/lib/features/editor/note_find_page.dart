@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -161,7 +162,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     return ColoredBox(
       color: t.bg,
       child: SafeArea(
-        child: Column(children: [
+        child: MinHeightPage(child: Column(children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
@@ -295,7 +296,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
               ),
             ]),
           ),
-        ]),
+        ])),
       ),
     );
   }
