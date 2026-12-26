@@ -2,7 +2,7 @@
 
 Cài đặt → Dữ liệu → "Nhập ghi chú" (người chỉnh sửa trở lên): chọn tệp → xem trước → nhập → có thể Hoàn tác.
 
-- Nhận `.md`/`.markdown` (một ghi chú) và `du-lieu.json` trong gói xuất của app (giải nén trước; app chưa đọc thẳng tệp zip).
+- Nhận `.md`/`.markdown` (một ghi chú) và `du-lieu.json` hoặc cả gói zip app xuất (Q286, xem `docs/features/import-zip`).
 - Luôn tạo ghi chú mới, không ghi đè. Màu, biểu tượng, thẻ đi theo (thẻ trùng tên thì dùng thẻ đang có). Tệp JSON xuất từ nay có thêm biểu tượng.
 - Xem trước nêu phần không nhập: thùng rác, ghi chú khóa, ghi chú hơn 900 KB, khối hỏng, hình ảnh, sự kiện/việc/mẫu, thư mục.
 - Tệp hỏng, sai loại, hơn 5 MB hoặc hơn 500 ghi chú: báo rõ, không tạo gì.

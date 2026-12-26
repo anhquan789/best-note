@@ -4110,7 +4110,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importLead =>
-      'Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.';
+      'Chọn gói zip xuất từ ứng dụng, một tệp Markdown (.md) hoặc tệp du-lieu.json. Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.';
 
   @override
   String get importPick => 'Chọn tệp';
@@ -4186,7 +4186,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importUndone => 'Đã chuyển các ghi chú vừa nhập vào thùng rác.';
 
   @override
-  String get importErrTooLarge => 'Tệp lớn hơn 5 MB nên không nhập được.';
+  String get importErrTooLarge =>
+      'Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).';
 
   @override
   String importErrTooMany(int max) {
@@ -4194,11 +4195,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get importErrType => 'Chỉ nhập được tệp .md, .markdown hoặc .json.';
+  String get importErrType =>
+      'Chỉ nhập được tệp .zip, .md, .markdown hoặc .json.';
 
   @override
   String get importErrBroken =>
       'Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo.';
+
+  @override
+  String get importErrEncrypted =>
+      'Gói zip có mật khẩu nên không đọc được. Chưa có gì được tạo.';
 
   @override
   String get importErrEmpty => 'Tệp không có ghi chú nào để nhập.';

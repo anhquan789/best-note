@@ -7458,7 +7458,7 @@ abstract class AppLocalizations {
   /// No description provided for @importLead.
   ///
   /// In vi, this message translates to:
-  /// **'Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.'**
+  /// **'Chọn gói zip xuất từ ứng dụng, một tệp Markdown (.md) hoặc tệp du-lieu.json. Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.'**
   String get importLead;
 
   /// No description provided for @importPick.
@@ -7566,7 +7566,7 @@ abstract class AppLocalizations {
   /// No description provided for @importErrTooLarge.
   ///
   /// In vi, this message translates to:
-  /// **'Tệp lớn hơn 5 MB nên không nhập được.'**
+  /// **'Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).'**
   String get importErrTooLarge;
 
   /// No description provided for @importErrTooMany.
@@ -7578,7 +7578,7 @@ abstract class AppLocalizations {
   /// No description provided for @importErrType.
   ///
   /// In vi, this message translates to:
-  /// **'Chỉ nhập được tệp .md, .markdown hoặc .json.'**
+  /// **'Chỉ nhập được tệp .zip, .md, .markdown hoặc .json.'**
   String get importErrType;
 
   /// No description provided for @importErrBroken.
@@ -7586,6 +7586,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo.'**
   String get importErrBroken;
+
+  /// No description provided for @importErrEncrypted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói zip có mật khẩu nên không đọc được. Chưa có gì được tạo.'**
+  String get importErrEncrypted;
 
   /// No description provided for @importErrEmpty.
   ///

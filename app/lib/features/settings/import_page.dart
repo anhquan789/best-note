@@ -43,6 +43,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
               ImportError.wrongType => context.l10n.importErrType,
               ImportError.broken => context.l10n.importErrBroken,
               ImportError.empty => context.l10n.importErrEmpty,
+              ImportError.encrypted => context.l10n.importErrEncrypted,
             });
       }
     } catch (_) {
