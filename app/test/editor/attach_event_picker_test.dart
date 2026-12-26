@@ -62,7 +62,7 @@ void main() {
       await db.eventNotes.upsert(const EventNoteLink(eventId: 'da-xoa', occurrenceStartUtc: null, noteId: 'n'));
       await db.events.upsert(_event('xa', 'Tổng kết năm', DateTime.utc(2029, 3, 5, 20)));
       await db.events.upsert(_event('gan', 'Họp tuần này', DateTime.utc(2026, 12, 28, 20)));
-      await db.events.upsert(_event('cu', 'Khởi động dự án', DateTime.utc(2024, 2, 1, 2)));
+      await db.events.upsert(_event('cu', 'Khởi động dự án', DateTime.utc(2020, 2, 1, 2)));
       await db.events.upsert(_event('co-ghi-chu', 'Đã có ghi chú', DateTime.utc(2026, 12, 27, 2), noteId: 'khac'));
     });
     await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: EventDeletedCard(noteId: 'n')))));
