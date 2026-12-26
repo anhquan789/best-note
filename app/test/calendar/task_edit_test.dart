@@ -23,6 +23,12 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => r;
 }
 
+/// Xóa luôn lỗi (đĩa hỏng, kho đóng).
+class _BrokenRemove extends FakeTasksRepository {
+  @override
+  Future<void> remove(String id) async => throw StateError('hỏng');
+}
+
 final l = lookupAppLocalizations(const Locale('vi'));
 final _now = DateTime(2026, 12, 26, 9);
 
@@ -40,10 +46,10 @@ void main() {
   List<DayTask> tasks() => c.read(tasksProvider).requireValue.tasks;
   DayTask byId(String id) => tasks().firstWhere((t) => t.id == id);
 
-  Future<void> boot(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner, List<DayTask> extra = const []}) async {
+  Future<void> boot(WidgetTester tester, {WorkspaceRole role = WorkspaceRole.owner, List<DayTask> extra = const [], FakeTasksRepository? store}) async {
     await tester.binding.setSurfaceSize(const Size(402, 1400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    repo = FakeTasksRepository();
+    repo = store ?? FakeTasksRepository();
     final router = GoRouter(routes: [
       GoRoute(
         path: '/',
@@ -190,6 +196,51 @@ void main() {
     await settle(tester);
     final t = tasks().singleWhere((t) => t.title == 'Từ ghi chú');
     expect((t.id == 'kb', t.done, t.assigneeId, t.noteId, t.blockId, t.dueDate, t.remindMinutes), (false, true, 'u5', 'n9', 'b1', DateTime.utc(2026, 12, 27), 60));
+    await close(tester);
+  });
+
+  testWidgets('chỉ đổi giờ của việc có giờ: giữ ngày; xóa rồi Hoàn tác giữ nguyên giờ, múi giờ và nhắc', (tester) async {
+    await boot(tester, extra: [DayTask.timed(id: 'g', title: 'Gọi khách', dueUtc: DateTime.utc(2026, 12, 26, 3), tz: 'Asia/Tokyo', remindMinutes: 15)]);
+    final tz = c.read(viewerTzProvider);
+    final day = byId('g').dayIn(tz);
+    await open(tester, 'g');
+    await tester.tap(find.byKey(const Key('task-time-900')));
+    await tester.tap(find.byKey(const Key('task-save')));
+    await settle(tester);
+    final edited = byId('g');
+    expect((edited.dayIn(tz), edited.minutesIn(tz), edited.remindMinutes), (day, 900, 15));
+    await open(tester, 'g');
+    await tester.tap(find.byKey(const Key('task-delete')));
+    await settle(tester);
+    await tester.tap(find.text(l.noteActUndo));
+    await settle(tester);
+    final back = tasks().singleWhere((t) => t.title == 'Gọi khách');
+    expect((back.dueUtc, back.tz, back.remindMinutes), (edited.dueUtc, edited.tz, 15));
+    await close(tester);
+  });
+
+  testWidgets('xóa bị lỗi: báo rõ, việc hiện lại, bảng còn mở', (tester) async {
+    await boot(tester, store: _BrokenRemove());
+    await open(tester, 't2');
+    await tester.tap(find.byKey(const Key('task-delete')));
+    await settle(tester);
+    expect(find.text(l.errTaskSaveFailed), findsOneWidget);
+    expect(find.text(l.noteActUndo), findsNothing);
+    expect(byId('t2').title, 'Gửi báo giá cho Kuma');
+    await close(tester);
+  });
+
+  testWidgets('bấm Xóa khi việc đã bị xóa ở nơi khác: báo không còn', (tester) async {
+    await boot(tester);
+    await open(tester, 't2');
+    final gone = repo.remove('t2');
+    await settle(tester);
+    await gone;
+    c.invalidate(tasksProvider);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('task-delete')));
+    await settle(tester);
+    expect(find.text(l.errTaskNotFoundDeleted), findsOneWidget);
     await close(tester);
   });
 
