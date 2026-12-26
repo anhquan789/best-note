@@ -50,7 +50,7 @@ void main() {
 
   test('khối không đọc được và ghi chú quá lớn được báo, không nhập', () {
     final root = jsonDecode(export([rec('a', 'Một'), rec('b', 'To', blocks: [DocBlock(id: 'b', kind: DocBlockKind.paragraph, text: 'x' * (900 * 1024))])])) as Map<String, Object?>;
-    ((root['notes']! as List).first['blocks'] as List).add({'id': 'z', 'kind': 'hologram', 'text': 'lạ'});
+    ((root['notes']! as List).first['blocks'] as List).add({'kind': 'paragraph', 'text': 'khối hỏng: thiếu mã'});
     final p = parseNoteImport('x.json', bytes(jsonEncode(root)));
     expect((p.notes.length, p.badBlocks, p.tooLarge), (1, 1, 1));
   });
