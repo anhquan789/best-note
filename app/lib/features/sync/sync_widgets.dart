@@ -107,15 +107,11 @@ class SyncRow extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
                     style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600),
                   ),
                   if (subtitle.isNotEmpty)
                     Text(
                       subtitle,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
                       style: ts(t.ink3, AppTokens.tSm),
                     ),
                 ],

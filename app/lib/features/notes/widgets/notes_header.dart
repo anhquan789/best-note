@@ -61,7 +61,7 @@ class NotesAppBar extends StatelessWidget {
                       height: AppTokens.s8,
                       alignment: Alignment.center,
                       decoration: BoxDecoration(color: workspaceColor, borderRadius: BorderRadius.circular(AppTokens.d10)),
-                      child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: AppTokens.tSm, fontWeight: FontWeight.w800, height: _lh)),
+                      child: FittedBox(fit: BoxFit.scaleDown, child: Text(workspaceInitial, style: TextStyle(color: t.onColor, fontSize: AppTokens.tSm, fontWeight: FontWeight.w800, height: _lh))),
                     ),
                     const SizedBox(width: AppTokens.s2),
                     Flexible(

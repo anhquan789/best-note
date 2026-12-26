@@ -431,7 +431,7 @@ class _Drawer extends ConsumerWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s2, 0),
           child: Row(children: [
-            Expanded(child: Padding(padding: const EdgeInsetsDirectional.only(end: AppTokens.s2), child: Text('${labels.dayLabel(day)} · $count', key: const Key('drawer-title'), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)))),
+            Expanded(child: Padding(padding: const EdgeInsetsDirectional.only(end: AppTokens.s2), child: Text('${labels.dayLabel(day)} · $count', key: const Key('drawer-title'), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)))),
             Semantics(
               button: true,
               label: context.l10n.calOpenDay,
