@@ -21,7 +21,8 @@ void main() {
         final tap = args['onTap'];
         if (tap == null) {
           noTap.add(at);
-        } else if (RegExp(r'\bnull\b').hasMatch(tap) && !args.containsKey('enabled')) {
+        } else if (!tap.startsWith('()') && RegExp(r'\bnull\b').hasMatch(tap) && !args.containsKey('enabled')) {
+          // Closure `() => ...` luôn bấm được, dù bên trong có `null`; chỉ xét biểu thức mà bản thân onTap có thể là null.
           noEnabled.add(at);
         }
       }
