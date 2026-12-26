@@ -184,20 +184,22 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   }
 
   /// Kéo trạng thái xong và tiêu đề từ ghi chú [doc] về các việc gắn với nó (không ghi nếu không có gì đổi; việc mồ côi giữ nguyên); trả số việc đã cập nhật.
-  /// Người không sửa được thì không làm gì (0). Lỗi lưu một việc không chặn các việc khác.
+  /// Người không sửa được thì không làm gì (0). Lỗi lưu một việc không chặn các việc khác; xong hết mới ném lỗi đầu tiên để nơi gọi báo người dùng (Q312).
   Future<int> syncFromNote(NoteDocument doc) async {
     if (!ref.read(currentRoleProvider).canEdit || _data == null) return 0;
     var changed = 0;
+    TaskException? failed;
     for (final t in tasksOfNote(_items, doc.id)) {
       final s = syncTaskFromDocument(t, doc);
       if (s.orphaned || identical(s.task, t)) continue;
       try {
         await _edit(t.id, (_) => s.task);
         changed++;
-      } on TaskException {
-        continue;
+      } on TaskException catch (e) {
+        failed ??= e;
       }
     }
+    if (failed != null) throw failed;
     return changed;
   }
 

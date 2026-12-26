@@ -34,7 +34,7 @@ class QuickNotePage extends ConsumerStatefulWidget {
 class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindingObserver {
   late final TextEditingController _ctl;
   Timer? _debounce;
-  bool _saved = true, _done = false, _busy = false;
+  bool _saved = true, _done = false, _busy = false, _closing = false;
   String _first = '', _lastText = '', _lastId = '';
 
   @override
@@ -107,8 +107,13 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
 
   Future<void> _close() async {
     _debounce?.cancel();
+    if (_done) return _leave(); // đã thành ghi chú: giữ nháp nữa là lần sau hiện lại chữ cũ
+    if (_closing) return; // bấm đúp trong lúc đang ghi nháp: chỉ rời màn một lần
+    _closing = true;
     // Không giữ được nháp thì ở lại: rời màn là mất chữ đang gõ.
-    if (!await _keep() || !mounted) return;
+    final kept = await _keep();
+    _closing = false;
+    if (!kept || !mounted) return;
     _toast(context.l10n.quickCloseKept);
     _leave();
   }
