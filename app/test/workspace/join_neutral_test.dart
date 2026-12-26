@@ -1,4 +1,5 @@
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/data/fake/fake_workspace_repository.dart';
 import 'package:best_note/features/workspace/join_page.dart';
 import 'package:best_note/features/workspace/providers.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -39,5 +40,17 @@ void main() {
   testWidgets('sai tài khoản: không có email thì không nhắc email', (tester) async {
     await _show(tester, InviteStatus.wrongAccount);
     expect(find.text(vi.wsfWrongAccountPlain), findsOneWidget);
+  });
+
+  testWidgets('kho giả (bản gỡ lỗi) vẫn đưa dữ liệu mẫu cho mọi trạng thái', (tester) async {
+    final repo = FakeWorkspaceRepository();
+    for (final token in ['invalid', 'expired', 'revoked', 'member', 'wrong', 'viewer', 'commenter', 'ok']) {
+      final f = repo.loadInvite(token, signedIn: true);
+      await tester.pump(const Duration(seconds: 1));
+      expect((await f).inviterName, isNotEmpty, reason: token);
+    }
+    final f = repo.loadInvite('ok', signedIn: false);
+    await tester.pump(const Duration(seconds: 1));
+    expect((await f).status, InviteStatus.needLogin);
   });
 }
