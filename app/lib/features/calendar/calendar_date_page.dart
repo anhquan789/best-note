@@ -247,7 +247,7 @@ class _Week extends StatelessWidget {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(isSel ? t.primary : t.ink3, AppTokens.tXs, w: FontWeight.w700)),
                       const SizedBox(height: AppTokens.sHalf),
-                      Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : (isSel ? t.primary : null), shape: BoxShape.circle), child: Text('${d.day}', style: ts(isToday ? t.ink : (isSel ? t.primaryInk : t.ink), AppTokens.tBody, w: FontWeight.w800, h: 1))),
+                      Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : (isSel ? t.primary : null), shape: BoxShape.circle), child: Text('${d.day}', style: ts(isToday ? t.onAccent : (isSel ? t.primaryInk : t.ink), AppTokens.tBody, w: FontWeight.w800, h: 1))),
                       const SizedBox(height: AppTokens.sHalf),
                       SizedBox(
                         height: AppTokens.s1h,

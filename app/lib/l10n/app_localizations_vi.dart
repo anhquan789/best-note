@@ -3418,6 +3418,30 @@ class AppLocalizationsVi extends AppLocalizations {
       'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.';
 
   @override
+  String get settingsCalWork => 'Giờ làm việc';
+
+  @override
+  String get settingsCalWorkHint => 'Lịch Ngày và Tuần tô nền khung giờ này.';
+
+  @override
+  String get settingsCalWorkFrom => 'Từ';
+
+  @override
+  String get settingsCalWorkTo => 'Đến';
+
+  @override
+  String get settingsCalWorkStartEarlier => 'Bắt đầu sớm hơn 30 phút';
+
+  @override
+  String get settingsCalWorkStartLater => 'Bắt đầu muộn hơn 30 phút';
+
+  @override
+  String get settingsCalWorkEndEarlier => 'Kết thúc sớm hơn 30 phút';
+
+  @override
+  String get settingsCalWorkEndLater => 'Kết thúc muộn hơn 30 phút';
+
+  @override
   String get settingsCalDisplay => 'Hiển thị';
 
   @override

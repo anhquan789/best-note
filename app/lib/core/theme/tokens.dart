@@ -120,6 +120,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const double touch = 48;
   // Nền ô ngày lịch tháng: màu chính đậm thêm 4% mỗi sự kiện, tối đa 16% (prototype `--heat`: min(4 x n, 16)).
   static const double monthHeatStep = .04, monthHeatMax = .16, notifUnreadFade = .7;
+  // Độ đậm của dải giờ làm việc trên lưới lịch (--work-band-opacity): primarySoft pha nhạt để vạch giờ và sự kiện vẫn nổi.
+  static const double workBandOpacity = 0.45;
   // Thanh kéo của bảng dưới (--grabber-w/--grabber-h); màu surface3, bo góc rGrab.
   static const double grabberW = 40, grabberH = 4;
 
