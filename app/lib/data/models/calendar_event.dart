@@ -145,6 +145,18 @@ class CalendarData {
     return ranges.any((r) => !d.isBefore(r.$1) && !d.isAfter(r.$2));
   }
 
+  /// MỌI ngày trong [first]..[last] đều đã nạp (hai đầu đã nạp chưa đủ: giữa khoảng nền và khoảng đang xem có thể còn hở).
+  bool covers(DateTime first, DateTime last) {
+    var d = _dayOf(first);
+    final end = _dayOf(last);
+    while (!d.isAfter(end)) {
+      final hit = ranges.where((r) => !d.isBefore(r.$1) && !d.isAfter(r.$2)).firstOrNull;
+      if (hit == null) return false;
+      d = DateTime(hit.$2.year, hit.$2.month, hit.$2.day + 1);
+    }
+    return true;
+  }
+
   /// Sự kiện của ngày [day] theo múi giờ người xem [tz]: cả ngày trước, rồi theo giờ bắt đầu.
   List<CalendarEvent> on(DateTime day, {required String tz}) {
     final list = [for (final e in events) ...e.occurrencesBetween(day, day, viewerTz: tz)].where((e) => e.occursOn(day, tz: tz)).toList()

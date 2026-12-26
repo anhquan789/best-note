@@ -62,6 +62,11 @@ class EventsDao {
     return r == null ? null : _toModel(r);
   }
 
+  Future<CalendarEvent?> ofNote(String noteId) async {
+    final r = await (_db.select(_db.eventRows)..where((t) => t.noteId.equals(noteId) & _ws(t))..orderBy(_order)..limit(1)).getSingleOrNull();
+    return r == null ? null : _toModel(r);
+  }
+
   Future<int> delete(String id) => (_db.delete(_db.eventRows)..where((t) => t.id.equals(id) & _ws(t))).go();
 
   Future<List<CalendarEvent>> all() async => [for (final r in await (_db.select(_db.eventRows)..where(_ws)..orderBy(_order)).get()) _toModel(r)];

@@ -9,6 +9,7 @@ Sau:
 - Sự kiện vừa tạo, vừa sửa hoặc mở thẳng bằng đường dẫn được giữ trong danh sách.
 - Việc chưa xong quá hạn lâu vẫn nằm trong nhóm quá hạn.
 - Tìm kiếm tìm trong mọi sự kiện của máy.
+- Ghi chú của sự kiện ở xa không còn bị báo "sự kiện đã xóa"; dòng thời gian của chuỗi ở xa mở được; tìm ghi chú họp đủ 180 ngày trước.
 - "Cần mạng" chỉ còn khi đang bật đồng bộ mà chưa đồng bộ xong lần nào và ngày đó đang trống.
 - Kho giả (debug, test) giữ hành vi cũ.
 

@@ -271,7 +271,7 @@ void main() {
   });
 
   testWidgets('dòng thời gian của chuỗi bắt đầu ở xa mở được', (tester) async {
-    await boot(tester, SeriesTimelineView(eventId: 'chuoi', onOpenNote: (_) {}), seed: () => db.events.upsert(CalendarEvent.timed(id: 'chuoi', title: 'Chuỗi năm sau nữa', startUtc: DateTime.utc(2028, 5, 1, 2), endUtc: DateTime.utc(2028, 5, 1, 3), tz: _tz, rrule: 'FREQ=WEEKLY;COUNT=3', revision: 1)));
+    await boot(tester, SeriesTimelineView(eventId: 'chuoi', onOpenNote: (_) {}), seed: () => db.events.upsert(CalendarEvent.timed(id: 'chuoi', title: 'Chuỗi năm sau nữa', startUtc: DateTime.utc(2027, 7, 5, 2), endUtc: DateTime.utc(2027, 7, 5, 3), tz: _tz, rrule: 'FREQ=WEEKLY;COUNT=3', revision: 1)));
     expect(find.text('Chuỗi năm sau nữa'), findsOneWidget);
     await close(tester);
   });

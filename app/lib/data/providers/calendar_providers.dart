@@ -387,7 +387,7 @@ final searchableEventsProvider = FutureProvider.autoDispose<List<CalendarEvent>>
   final repo = ref.watch(calendarRepositoryProvider);
   if (repo is CalendarRangeSource) return (repo as CalendarRangeSource).allEvents();
   return (await ref.watch(calendarProvider.future)).events;
-});
+}, dependencies: [calendarRepositoryProvider, calendarProvider]);
 
 /// Tìm sự kiện mở thẳng theo mã mà danh sách chưa nạp: có trong máy thì ghim vào danh sách và trả true.
 final farEventProvider = FutureProvider.autoDispose.family<bool, String>((ref, id) async {
@@ -397,4 +397,17 @@ final farEventProvider = FutureProvider.autoDispose.family<bool, String>((ref, i
   if ((await (repo as CalendarRangeSource).byIds({id})).isEmpty) return false;
   ref.read(calendarPinsProvider.notifier).add(id);
   return true;
-});
+}, dependencies: [calendarRepositoryProvider]);
+
+/// Như [farEventProvider] nhưng tìm sự kiện mà ghi chú [noteId] thuộc về (liên kết, hoặc tờ riêng của sự kiện): có trong máy thì ghim và trả true.
+final farNoteEventProvider = FutureProvider.autoDispose.family<bool, String>((ref, noteId) async {
+  ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+  final repo = ref.watch(calendarRepositoryProvider);
+  if (repo is! CalendarRangeSource) return false;
+  final source = repo as CalendarRangeSource;
+  final eventId = (await ref.watch(eventNotesProvider.future)).where((l) => l.noteId == noteId).firstOrNull?.eventId;
+  final event = eventId == null ? await source.ofNote(noteId) : (await source.byIds({eventId})).firstOrNull;
+  if (event == null) return false;
+  ref.read(calendarPinsProvider.notifier).add(event.id);
+  return true;
+}, dependencies: [calendarRepositoryProvider, eventNotesProvider]);

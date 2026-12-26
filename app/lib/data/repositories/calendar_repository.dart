@@ -33,6 +33,9 @@ abstract class CalendarRangeSource {
   Future<List<CalendarEvent>> range(DateTime from, DateTime to);
   Future<List<CalendarEvent>> byIds(Set<String> ids);
   Future<List<CalendarEvent>> allEvents();
+
+  /// Sự kiện có tờ ghi chú riêng [noteId]; null nếu không có.
+  Future<CalendarEvent?> ofNote(String noteId);
 }
 
 class CalendarException implements Exception {
