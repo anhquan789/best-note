@@ -45,6 +45,9 @@ class CalendarLabels {
   /// Thứ kèm ngày đủ năm, ghi một lần: "Thứ Hai, 26/10/2026" / "Monday, 10/26/2026" / "2026年10月26日 月曜日".
   String dayFullLabel(DateTime d) => _code == 'ja' ? '${fullDate(d)} ${dowLong(d.weekday)}' : '${dowLong(d.weekday)}, ${fullDate(d)}';
 
+  /// Ngày trong một danh sách trộn nhiều năm: cùng [thisYear] thì [dayLabel], khác năm thì [dayFullLabel].
+  String dayInYear(DateTime d, int thisYear) => d.year == thisYear ? dayLabel(d) : dayFullLabel(d);
+
   /// "26/10 – 1/11/2026" / "Oct 26 – Nov 1, 2026" / "2026年10月26日〜11月1日" cho tuần từ [a] đến [b].
   String weekTitle(DateTime a, DateTime b) => switch (_code) {
         'en' => '${_enShort[a.month - 1]} ${a.day} – ${_enShort[b.month - 1]} ${b.day}, ${b.year}',

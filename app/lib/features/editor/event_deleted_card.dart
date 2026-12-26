@@ -128,7 +128,7 @@ class _EventPickerState extends ConsumerState<_EventPicker> {
         final c = a.day.difference(today).abs().compareTo(b.day.difference(today).abs());
         return c != 0 ? c : a.event.title.compareTo(b.event.title);
       });
-    String when(DateTime d) => d.year == today.year ? labels.dayLabel(d) : '${labels.dayLabel(d)} · ${d.year}';
+    String when(DateTime d) => labels.dayInYear(d, today.year);
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),

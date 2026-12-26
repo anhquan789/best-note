@@ -192,9 +192,10 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   }
 
   String _whenLabel(CalendarEvent e, CalendarLabels labels, String tz) {
-    if (e.allDay) return '${labels.dayLabel(e.startDate!)} · ${context.l10n.calAllDayLabel}';
+    final year = ref.watch(clockProvider)().year;
+    if (e.allDay) return '${labels.dayInYear(e.startDate!, year)} · ${context.l10n.calAllDayLabel}';
     final s = e.startIn(tz);
-    return '${labels.dayLabel(s)} · ${labels.hm(s)}';
+    return '${labels.dayInYear(s, year)} · ${labels.hm(s)}';
   }
 
   /// Kết quả dựng lười (5.000 ghi chú vẫn mở nhanh): phần đầu là một ô, danh sách là SliverList.builder.
