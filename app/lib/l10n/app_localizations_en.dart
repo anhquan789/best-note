@@ -13043,4 +13043,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareSendFailed => 'Couldn\'t send. You can still copy it.';
+
+  @override
+  String trashDeletedAt(String when) {
+    return 'Deleted · $when';
+  }
 }

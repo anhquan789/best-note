@@ -14,6 +14,7 @@ import 'providers.dart';
 import 'widgets.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/state/haptics.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-WS-CREATE — tạo không gian làm việc: xem trước, tên, màu, biểu tượng; xong thì mời người đầu tiên.
 /// Trạng thái: mặc định, lỗi tên (rỗng / quá 40 ký tự), `limit` (đủ số lượng của gói), ngoại tuyến, đang tạo, lỗi mạng, hoàn tất.
@@ -96,6 +97,13 @@ class _CreatePageState extends ConsumerState<CreatePage> {
   }
 
   void _toast(String m) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(m)));
+
+  /// Vào app rồi mở màn mời đè lên: "Quay lại" về Ghi chú.
+  void _invite() {
+    final router = GoRouter.of(context);
+    _enterApp();
+    router.push('/settings/members/invite');
+  }
 
   /// Chỉ ghi nhận "đã có không gian" khi rời màn hoàn tất: đổi trạng thái sớm sẽ làm guard đẩy người dùng đi ngay, bỏ lỡ màn mời người đầu tiên.
   void _enterApp() {
@@ -253,25 +261,28 @@ class _CreatePageState extends ConsumerState<CreatePage> {
             Text(context.l10n.wsfReadyText, textAlign: TextAlign.center, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
           ]),
         ),
-        const SizedBox(height: AppTokens.s4),
-        Container(
-          padding: const EdgeInsets.all(AppTokens.s4),
-          decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
-          child: Row(children: [
-            AppIcon('user_plus', color: t.primary),
-            const SizedBox(width: AppTokens.s3),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.l10n.wsfInviteFirst, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-                Text(context.l10n.wsfInviteFirstText, style: ts(t.ink2, AppTokens.tSm)),
-              ]),
-            ),
-          ]),
-        ),
-        const SizedBox(height: AppTokens.s4),
-        // TODO(M1-C): màn mời thành viên (SCR-WS-INVITE) chưa dựng; tạm dẫn vào ghi chú.
-        PillButton(label: context.l10n.wsfInviteMembers, leading: 'user_plus', onTap: _enterApp),
-        const SizedBox(height: AppTokens.s2),
+        // Chưa mời được (không gian cục bộ, chưa có máy chủ) thì không rủ mời (Q266).
+        if (ref.watch(entryAvailableProvider(Entry.inviteLink))) ...[
+          const SizedBox(height: AppTokens.s4),
+          Container(
+            padding: const EdgeInsets.all(AppTokens.s4),
+            decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
+            child: Row(children: [
+              AppIcon('user_plus', color: t.primary),
+              const SizedBox(width: AppTokens.s3),
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(context.l10n.wsfInviteFirst, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                  Text(context.l10n.wsfInviteFirstText, style: ts(t.ink2, AppTokens.tSm)),
+                ]),
+              ),
+            ]),
+          ),
+          const SizedBox(height: AppTokens.s4),
+          PillButton(label: context.l10n.wsfInviteMembers, leading: 'user_plus', onTap: _invite),
+          const SizedBox(height: AppTokens.s2),
+        ] else
+          const SizedBox(height: AppTokens.s4),
         PillButton(label: context.l10n.wsfSkipToNotes, kind: BtnKind.text, onTap: _enterApp),
       ]);
 }
