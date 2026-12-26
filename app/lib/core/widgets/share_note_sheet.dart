@@ -101,7 +101,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
           if (!context.mounted) return;
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e is ShareException ? e.message : ErrCode.linkCreateNet.msg))));
+            ..showSnackBar(SnackBar(content: Text(e is ShareException ? context.l10n.errMsg(e.message) : context.l10n.errText(ErrCode.linkCreateNet))));
         }));
       }
     });

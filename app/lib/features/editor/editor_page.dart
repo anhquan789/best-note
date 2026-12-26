@@ -461,7 +461,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
         if (!context.mounted) return;
         ScaffoldMessenger.of(context)
           ..hideCurrentSnackBar()
-          ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e is TaskException ? e.message : ErrCode.taskSaveFailed.msg))));
+          ..showSnackBar(SnackBar(content: Text(e is TaskException ? context.l10n.errMsg(e.message) : context.l10n.errText(ErrCode.taskSaveFailed))));
       }));
     });
 

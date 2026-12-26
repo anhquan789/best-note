@@ -1,3 +1,4 @@
+import 'reminder_failure_provider.dart';
 import 'dart:async';
 
 import '../security/note_lock.dart' show NoteLockSettings;
@@ -23,6 +24,8 @@ import '../db/app_database.dart';
 import 'calendar_providers.dart';
 import 'database_providers.dart' show appDatabaseProvider, baseDatabaseProvider, useLocalDataProvider;
 import 'tasks_providers.dart';
+
+export 'reminder_failure_provider.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
 /// (thông báo sẽ không bao giờ hiện); release dùng bản thật qua `flutter_local_notifications`.
@@ -73,16 +76,6 @@ Future<({List<CalendarEvent> events, List<DayTask> tasks, Map<String, String> ow
   }
   return (events: events, tasks: tasks, owner: owner);
 }
-
-/// Lần đặt lịch nhắc gần nhất có lời nhắc không đặt được. Chỉ báo khi chuyển từ ổn sang hỏng nên không nhắc lại mỗi lần lịch đổi.
-class ReminderFailureNotifier extends Notifier<bool> {
-  @override
-  bool build() => false;
-
-  void set(bool failed) => state = failed;
-}
-
-final reminderFailureProvider = NotifierProvider<ReminderFailureNotifier, bool>(ReminderFailureNotifier.new);
 
 /// Nghe lịch và đồng bộ lịch nhắc mỗi khi sự kiện đổi (không làm gì khi lời nhắc chưa khả dụng).
 final reminderAutoSyncProvider = Provider<void>((ref) {

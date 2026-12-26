@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/prefs.dart';
-import '../../data/providers/reminder_providers.dart' show reminderFailureProvider;
+import '../../data/providers/reminder_failure_provider.dart';
 import '../../data/providers/reminder_tap_providers.dart' show ReminderTapNotice, reminderTapNoticeProvider;
 import '../../data/providers/workspace_guard_providers.dart';
 import '../../l10n/app_localizations.dart';
