@@ -43,6 +43,11 @@ Map<String, Object?> eventPayload(CalendarEvent e) => {
       'reminders': e.reminders,
     };
 
+/// Bản gửi ĐỒNG BỘ: máy chủ ghi kiểu gộp nên giá trị đã bỏ (lời nhắc, giờ, lặp) phải là `null` tường minh, thiếu khóa thì giá trị cũ còn nguyên.
+Map<String, Object?> taskSyncPayload(DayTask t) => {'dueDate': null, 'dueUtc': null, 'tz': null, 'remindMinutes': null, ...taskPayload(t)};
+
+Map<String, Object?> eventSyncPayload(CalendarEvent e) => {'startDate': null, 'endDate': null, 'startUtc': null, 'endUtc': null, 'tz': null, 'rrule': null, ...eventPayload(e)};
+
 Map<String, Object?> documentPayload(NoteDocument d) => {
       'id': d.id,
       'title': d.title,

@@ -513,7 +513,7 @@ class LocalDataMigrator {
       if (e == null) return;
       final mine = e.copyWith(revision: 1, attendees: [for (final a in e.attendees) _who(a)]);
       await target.events.upsert(mine);
-      await outbox.record(entity: 'event', entityId: id, kind: OutboxKind.create, payload: eventPayload(mine), baseRevision: 0);
+      await outbox.record(entity: 'event', entityId: id, kind: OutboxKind.create, payload: eventSyncPayload(mine), baseRevision: 0);
       _made('event', id);
       r.events++;
     });
@@ -551,7 +551,7 @@ class LocalDataMigrator {
       if (t == null) return;
       final mine = t.copyWith(revision: 1, assigneeId: _who(t.assigneeId));
       await target.tasks.upsert(mine);
-      await outbox.record(entity: 'task', entityId: id, kind: OutboxKind.create, payload: taskPayload(mine), baseRevision: 0);
+      await outbox.record(entity: 'task', entityId: id, kind: OutboxKind.create, payload: taskSyncPayload(mine), baseRevision: 0);
       _made('task', id);
       r.tasks++;
     });
