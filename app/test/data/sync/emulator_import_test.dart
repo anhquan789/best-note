@@ -5,11 +5,13 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/drift/drift_folders_repository.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
 import 'package:best_note/data/export/json_export.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/import/note_import.dart';
 import 'package:best_note/data/import/note_importer.dart';
+import 'package:best_note/data/models/folder.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/tag.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
@@ -27,11 +29,13 @@ void main() {
     final store = EmulatorDocStore(asUid: u);
     await FirestoreRemoteGateway(store: store, uid: u).ensurePersonalWorkspace('Nhà');
     final a = Device('A', store, uid: u), b = Device('B', store, uid: u);
-    final json = exportJson(WorkspaceExport(workspaceName: 'Cũ', exportedAt: DateTime.utc(2026, 12, 26), tags: const [
+    final json = exportJson(WorkspaceExport(workspaceName: 'Cũ', exportedAt: DateTime.utc(2026, 12, 26), folders: const [
+      Folder(id: 'cu-f', name: 'Khách hàng', count: 0, colorIndex: 4),
+    ], tags: const [
       Tag(id: 'old', name: 'gấp', colorIndex: 4, count: 0),
     ], notes: [
       NoteRecord(
-        doc: const NoteDocument(id: 'x', title: 'Từ tệp 日本', blocks: [
+        doc: const NoteDocument(id: 'x', title: 'Từ tệp 日本', folderId: 'cu-f', blocks: [
           DocBlock(id: 'p', kind: DocBlockKind.paragraph, text: 'Chữ', highlight: 2),
           DocBlock(id: 't', kind: DocBlockKind.table, cells: [['a', 'b'], ['c', 'd']]),
         ]),
@@ -42,7 +46,7 @@ void main() {
       ),
     ]));
     var n = 0;
-    final importer = NoteImporter(db: a.db, documents: a.notes, actions: a.actions, tags: DriftTagsRepository(a.db, outbox: a.rec), newId: () => 'b${n++}');
+    final importer = NoteImporter(db: a.db, documents: a.notes, actions: a.actions, tags: DriftTagsRepository(a.db, outbox: a.rec), folders: DriftFoldersRepository(a.db, now: () => DateTime.utc(2026, 12, 26), actorId: () => u, outbox: a.rec), newId: () => 'b${n++}');
     final result = await importer.run(parseNoteImport('du-lieu.json', Uint8List.fromList(utf8.encode(json))));
 
     Future<void> send() async {
@@ -59,9 +63,13 @@ void main() {
     final tag = (await b.db.tags.all()).single;
     expect((tag.name, tag.colorIndex, y.tagIds.single), ('gấp', 4, tag.id));
 
+    final folder = (await b.db.folders.all()).single;
+    expect((folder.name, folder.colorIndex, y.doc.folderId), ('Khách hàng', 4, folder.id));
+
     await importer.undo(result);
     await send();
     expect((await b.db.notes.byId(result.noteIds.single))!.isTrashed, isTrue);
     expect(await b.db.tags.all(), isEmpty);
+    expect(await b.db.folders.all(), isEmpty);
   }, skip: emulatorSkipReason);
 }
