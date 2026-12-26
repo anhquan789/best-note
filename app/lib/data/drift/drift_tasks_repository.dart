@@ -28,7 +28,10 @@ class DriftTasksRepository implements TasksRepository, TaskRemover, TaskRangeSou
   @override
   Future<List<DayTask>> openBefore(DateTime day) async {
     final tz = timeZone();
-    return [for (final t in await db.tasks.visible()) if (!t.done && t.dayIn(tz).isBefore(day)) t];
+    // SQL lọc rộng hơn một chút (đổi giờ mùa hè có thể làm "nửa đêm" lệch vài giờ); điều kiện đúng vẫn là ngày theo người xem.
+    final w = CalendarWindow.days(day, day, tz);
+    final candidates = await db.tasks.openDueBefore(instantUtc: w.fromUtc.add(const Duration(hours: 3)), dayUtc: w.fromDay);
+    return [for (final t in candidates) if (t.dayIn(tz).isBefore(day)) t];
   }
 
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
