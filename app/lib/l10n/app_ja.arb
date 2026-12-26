@@ -2034,6 +2034,8 @@
   "seriesKeep": "単独のノートとして残す",
   "seriesDeletedViewOnly": "閲覧のみの権限のため、まだ紐づけ直しやノートの変更はできません。",
   "seriesPickTitle": "予定を選択",
+  "seriesPickNoMatch": "一致する予定はありません。",
+  "seriesPickSearch": "予定名で検索",
   "seriesPickEmpty": "ノートのない予定はありません。",
   "seriesKept": "単独のノートにしました",
   "seriesAttached": "ノートを予定に紐づけました",

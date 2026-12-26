@@ -2251,6 +2251,8 @@ Tổng: 3808 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `seriesKeep` | series | (nhóm: series) | Giữ làm ghi chú độc lập | Keep as a standalone note | 単独のノートとして残す |  |  |
 | `seriesDeletedViewOnly` | series | (nhóm: series) | Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú. | You can only view, so you can't reattach or change the note yet. | 閲覧のみの権限のため、まだ紐づけ直しやノートの変更はできません。 |  |  |
 | `seriesPickTitle` | series | (nhóm: series) | Chọn sự kiện | Choose an event | 予定を選択 |  |  |
+| `seriesPickNoMatch` | series | (nhóm: series) | Không có sự kiện khớp tên này. | No event matches that name. | 一致する予定はありません。 |  |  |
+| `seriesPickSearch` | series | (nhóm: series) | Tìm theo tên sự kiện | Search by event name | 予定名で検索 |  |  |
 | `seriesPickEmpty` | series | (nhóm: series) | Không có sự kiện nào chưa có ghi chú. | There are no events without a note. | ノートのない予定はありません。 |  |  |
 | `seriesKept` | series | (nhóm: series) | Đã chuyển thành ghi chú độc lập | Turned into a standalone note | 単独のノートにしました |  |  |
 | `seriesAttached` | series | (nhóm: series) | Đã gắn ghi chú vào sự kiện | Note attached to the event | ノートを予定に紐づけました |  |  |

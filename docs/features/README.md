@@ -24,6 +24,7 @@
 | [app-workspace-account-cleanup](app-workspace-account-cleanup/README.md) | Xóa tài khoản khi có không gian chung, và đồng bộ bị từ chối (lát A3, phần 2) |  |  |
 | [app-workspace-id-schema](app-workspace-id-schema/README.md) | Lược đồ DB: cột `workspace_id` (Drift v15), chỉ nội bộ |  |  |
 | [app-workspace-real-admin](app-workspace-real-admin/README.md) | Quản trị không gian chung thật (lát A3 của R3-DESIGN, phần 1) |  |  |
+| [attach-event-picker](attach-event-picker/README.md) | Q302: bảng chọn sự kiện để gắn lại ghi chú |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
 | [auth-apple](auth-apple/README.md) | Đăng nhập Apple thật (iOS) — lát 3: sign_in_with_apple có nonce, entitlements theo flavor |  |  |
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |

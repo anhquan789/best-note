@@ -6720,6 +6720,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get seriesPickTitle => 'Chọn sự kiện';
 
   @override
+  String get seriesPickNoMatch => 'Không có sự kiện khớp tên này.';
+
+  @override
+  String get seriesPickSearch => 'Tìm theo tên sự kiện';
+
+  @override
   String get seriesPickEmpty => 'Không có sự kiện nào chưa có ghi chú.';
 
   @override

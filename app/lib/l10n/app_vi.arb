@@ -3317,6 +3317,8 @@
   "seriesKeep": "Giữ làm ghi chú độc lập",
   "seriesDeletedViewOnly": "Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú.",
   "seriesPickTitle": "Chọn sự kiện",
+  "seriesPickNoMatch": "Không có sự kiện khớp tên này.",
+  "seriesPickSearch": "Tìm theo tên sự kiện",
   "seriesPickEmpty": "Không có sự kiện nào chưa có ghi chú.",
   "seriesKept": "Đã chuyển thành ghi chú độc lập",
   "seriesAttached": "Đã gắn ghi chú vào sự kiện",
