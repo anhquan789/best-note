@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3367; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3778 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3368; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -432,7 +432,7 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3367)
+## Còn lại (3368)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1547,7 +1547,7 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `settingsCatItemImportTitle` | settings | (nhóm: settings) | Nhập ghi chú | Import notes | ノートを読み込む |  |  |
 | `settingsCatItemImportDesc` | settings | (nhóm: settings) | Từ tệp Markdown hoặc JSON đã xuất | From a Markdown file or an exported JSON | Markdownまたは書き出したJSONから |  |  |
 | `importTitle` | import | (nhóm: import) | Nhập ghi chú | Import notes | ノートを読み込む |  |  |
-| `importLead` | import | (nhóm: import) | Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có. | Choose a Markdown (.md) file or the du-lieu.json from an export (unzip it first). Imported notes are new notes; existing notes are not overwritten. | Markdown（.md）ファイル、または書き出しに含まれるdu-lieu.json（先に解凍）を選んでください。読み込んだノートは新規作成され、既存のノートは上書きされません。 |  |  |
+| `importLead` | import | (nhóm: import) | Chọn gói zip xuất từ ứng dụng, một tệp Markdown (.md) hoặc tệp du-lieu.json. Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có. | Choose a zip exported by the app, a Markdown (.md) file, or du-lieu.json. Imported notes are new notes; existing notes are not overwritten. | アプリが書き出したzip、Markdown（.md）ファイル、またはdu-lieu.jsonを選んでください。読み込んだノートは新規作成され、既存のノートは上書きされません。 |  |  |
 | `importPick` | import | (nhóm: import) | Chọn tệp | Choose a file | ファイルを選ぶ |  |  |
 | `importViewOnly` | import | (nhóm: import) | Bạn chỉ có quyền xem nên không nhập được ghi chú. | You can only view, so you cannot import notes. | 閲覧のみの権限のため、ノートを読み込めません。 |  |  |
 | `importSkipHead` | import | (nhóm: import) | KHÔNG ĐƯỢC NHẬP | NOT IMPORTED | 読み込まれないもの |  |  |
@@ -1556,8 +1556,9 @@ Tổng: 3777 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3
 | `importUndo` | import | (nhóm: import) | Hoàn tác | Undo | 元に戻す |  |  |
 | `importUndone` | import | (nhóm: import) | Đã chuyển các ghi chú vừa nhập vào thùng rác. | The imported notes were moved to the trash. | 読み込んだノートをゴミ箱に移動しました。 |  |  |
 | `importErrTooLarge` | import | (nhóm: import) | Tệp lớn hơn 5 MB nên không nhập được. | The file is larger than 5 MB, so it cannot be imported. | ファイルが5MBを超えるため読み込めません。 |  |  |
-| `importErrType` | import | (nhóm: import) | Chỉ nhập được tệp .md, .markdown hoặc .json. | Only .md, .markdown or .json files can be imported. | 読み込めるのは .md、.markdown、.json ファイルのみです。 |  |  |
+| `importErrType` | import | (nhóm: import) | Chỉ nhập được tệp .zip, .md, .markdown hoặc .json. | Only .zip, .md, .markdown or .json files can be imported. | 読み込めるのは .zip、.md、.markdown、.json ファイルのみです。 |  |  |
 | `importErrBroken` | import | (nhóm: import) | Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo. | This file could not be read (damaged, or not exported by this app). Nothing was created. | このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。 |  |  |
+| `importErrEncrypted` | import | (nhóm: import) | Gói zip có mật khẩu nên không đọc được. Chưa có gì được tạo. | This zip is password protected, so it cannot be read. Nothing was created. | パスワード付きのzipは読み取れません。何も作成されていません。 |  |  |
 | `importErrEmpty` | import | (nhóm: import) | Tệp không có ghi chú nào để nhập. | The file has no notes to import. | 読み込めるノートがありません。 |  |  |
 | `importErrFailed` | import | (nhóm: import) | Chưa nhập được. Chưa có gì được tạo; hãy thử lại. | The import failed. Nothing was created; please try again. | 読み込めませんでした。何も作成されていません。もう一度お試しください。 |  |  |
 | `settingsCatItemExportTitle` | settings | (nhóm: settings) | Xuất dữ liệu | Export data | データをエクスポート |  |  |
