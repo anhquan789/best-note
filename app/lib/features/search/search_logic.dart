@@ -118,8 +118,8 @@ DateTime _startOf(CalendarEvent e) => e.startUtc ?? e.startDate!;
 
 /// Tìm trong tiêu đề, địa điểm và tiêu đề ghi chú liên kết ([noteTitles] theo `noteId`) của sự kiện. Mọi từ khóa phải khớp; bỏ dấu, không phân biệt
 /// hoa thường (như [searchNotes]). Điểm: tiêu đề x3, địa điểm x1, ghi chú liên kết +1. Truy vấn rỗng trả danh sách rỗng (màn hiện "gõ để tìm").
-/// Cùng điểm thì sự kiện bắt đầu sớm hơn đứng trước, rồi theo thứ tự gốc (sắp ổn định).
-List<EventHit> searchEvents(List<CalendarEvent> events, String query, {Map<String, String> noteTitles = const {}}) {
+/// Cùng điểm thì sự kiện gần hôm nay hơn đứng trước ([daysAway], nếu có), rồi sự kiện bắt đầu sớm hơn, rồi theo thứ tự gốc (sắp ổn định).
+List<EventHit> searchEvents(List<CalendarEvent> events, String query, {Map<String, String> noteTitles = const {}, int Function(CalendarEvent)? daysAway}) {
   final terms = queryTerms(query);
   if (terms.isEmpty) return const [];
   final folded = terms.map((t) => foldText(t).text).toList();
@@ -151,6 +151,8 @@ List<EventHit> searchEvents(List<CalendarEvent> events, String query, {Map<Strin
   hits.sort((a, b) {
     final c = b.score.compareTo(a.score);
     if (c != 0) return c;
+    final near = daysAway == null ? 0 : daysAway(a.event).compareTo(daysAway(b.event));
+    if (near != 0) return near;
     final d = _startOf(a.event).compareTo(_startOf(b.event));
     return d != 0 ? d : order[a]!.compareTo(order[b]!);
   });

@@ -7,6 +7,7 @@ import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/text_fold.dart';
 import '../../core/utils/zoned_time.dart';
+import '../meeting/nearest_occurrence.dart';
 import '../meeting/event_note_series.dart';
 import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
@@ -107,7 +108,7 @@ final attachCandidatesProvider = Provider.autoDispose<List<({CalendarEvent event
     final today = dayOf(ref.watch(clockProvider)());
     return [
       for (final e in events)
-        if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) (event: e, day: _nearestDay(e, today, tz), folded: foldText(e.title).text),
+        if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) (event: e, day: occurrenceDay(nearestOccurrence(e, today, tz), tz), folded: foldText(e.title).text),
     ]..sort((a, b) {
         final c = a.day.difference(today).abs().compareTo(b.day.difference(today).abs());
         return c != 0 ? c : a.event.title.compareTo(b.event.title);
@@ -115,18 +116,6 @@ final attachCandidatesProvider = Provider.autoDispose<List<({CalendarEvent event
   },
   dependencies: [searchableEventsProvider, eventNotesProvider, viewerTzProvider],
 );
-
-/// Ngày (theo múi giờ người xem) của lần xảy ra gần hôm nay nhất; sự kiện không lặp: ngày bắt đầu.
-DateTime _nearestDay(CalendarEvent e, DateTime today, String tz) {
-  DateTime dayOfEvent(CalendarEvent o) => o.allDay ? dayOf(o.startDate!) : dayOf(wallTime(o.startUtc!, tz));
-  if (!e.isRecurring) return dayOfEvent(e);
-  // Đa số chuỗi có lần trong một tháng quanh hôm nay: tìm hẹp trước, không có mới trải cả năm.
-  for (final reach in const [31, 366]) {
-    final near = e.occurrencesBetween(addDays(today, -reach), addDays(today, reach), viewerTz: tz);
-    if (near.isNotEmpty) return near.map(dayOfEvent).reduce((a, b) => a.difference(today).abs() <= b.difference(today).abs() ? a : b);
-  }
-  return dayOfEvent(e);
-}
 
 /// Gắn ghi chú của sự kiện đã xóa vào [eventId] khác: sự kiện lặp → tờ của cả chuỗi; không lặp → tờ đơn của sự kiện. Mỗi sự kiện/chuỗi chỉ một tờ nên bị từ chối nếu đã có.
 typedef AttachNoteToEvent = Future<void> Function(String noteId, String eventId);
