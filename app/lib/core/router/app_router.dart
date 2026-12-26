@@ -142,10 +142,10 @@ import '../state/app_state.dart';
 import 'app_page.dart';
 import 'guards.dart';
 
-/// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
 /// Màn thử dùng dữ liệu bịa: bản phát hành mở thẳng đường dẫn thì về [safe] (Q282).
 String? _labsOnly(Ref ref, String safe) => ref.read(entryAvailableProvider(Entry.labs)) ? null : safe;
 
+/// Luồng mở đầu: /welcome → /login → /intro → /choose → /notes.
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => refresh.value++);
