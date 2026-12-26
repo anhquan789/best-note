@@ -5,9 +5,13 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/theme/tokens.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/features/calendar/calendar_date_page.dart';
 import 'package:best_note/features/calendar/calendar_day_page.dart';
 import 'package:best_note/features/calendar/calendar_week_page.dart';
 import 'package:best_note/features/settings/calendar_settings_page.dart';
+import 'dart:io';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -21,7 +25,16 @@ class _Owner extends CurrentRoleNotifier {
   WorkspaceRole build() => WorkspaceRole.owner;
 }
 
-Future<ProviderContainer> boot(WidgetTester tester, Widget home, {Map<String, Object> saved = const {}, DateTime? now, String? tz}) async {
+double _lum(Color c) {
+  double f(double v) => v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
+  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+}
+
+double contrast(Color a, Color b) => (math.max(_lum(a), _lum(b)) + 0.05) / (math.min(_lum(a), _lum(b)) + 0.05);
+
+Color bandColor(AppTokens t) => t.primarySoft.withValues(alpha: AppTokens.workBandOpacity);
+
+Future<ProviderContainer> boot(WidgetTester tester, Widget home, {Map<String, Object> saved = const {}, DateTime? now, String? tz, Brightness brightness = Brightness.light}) async {
   await tester.binding.setSurfaceSize(const Size(402, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   SharedPreferences.setMockInitialValues(saved);
@@ -35,7 +48,7 @@ Future<ProviderContainer> boot(WidgetTester tester, Widget home, {Map<String, Ob
       currentRoleProvider.overrideWith(_Owner.new),
       if (tz != null) viewerTzProvider.overrideWithValue(tz),
     ],
-    child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: home)),
+    child: MaterialApp(theme: buildTheme(brightness), home: Scaffold(body: home)),
   ));
   await tester.pump(const Duration(milliseconds: 500));
   await tester.pump(const Duration(milliseconds: 500));
@@ -119,7 +132,7 @@ void main() {
     for (var i = 0; i < columns; i++) {
       final band = tester.widget<Positioned>(bands.at(i));
       expect((band.top, band.height), (start * hourHeight, hours * hourHeight));
-      expect((band.child as ColoredBox).color, AppTokens.light.primarySoft);
+      expect((band.child as ColoredBox).color, bandColor(AppTokens.light));
     }
   }
 
@@ -142,4 +155,31 @@ void main() {
       await close(tester);
     }
   });
+
+  test('dải giờ làm việc nhạt: khác nền ngoài dải, chữ phụ trên dải vẫn đạt 4,5:1 (sáng và tối, cả tương phản cao)', () {
+    for (final t in [AppTokens.light, AppTokens.dark, AppTokens.lightHighContrast, AppTokens.darkHighContrast]) {
+      final inside = Color.alphaBlend(bandColor(t), t.bg);
+      expect(contrast(inside, t.bg), greaterThan(1.03), reason: 'còn thấy ranh giới');
+      expect(contrast(inside, t.bg), lessThan(contrast(t.primarySoft, t.bg)), reason: 'nhạt hơn primarySoft đặc');
+      expect(contrast(t.ink3, inside), greaterThanOrEqualTo(4.5));
+    }
+    expect(File('../design/prototype/assets/css/tokens.css').readAsStringSync(), contains('--work-band-opacity: ${AppTokens.workBandOpacity};'));
+  });
+
+  // Nền hổ phách sáng ở cả hai chế độ: chữ trên đó phải là mực tối (onAccent), không phải ink (gần trắng ở chế độ tối).
+  for (final (name, page) in <(String, Widget Function())>[
+    ('lịch Ngày', () => const CalendarDayPage()),
+    ('lịch Tuần', () => const CalendarWeekPage()),
+    ('trang một ngày', () => CalendarDatePage(day: DateTime(2026, 10, 26))),
+  ]) {
+    testWidgets('$name, chế độ tối: số ngày hôm nay dùng onAccent', (tester) async {
+      await boot(tester, page(), brightness: Brightness.dark);
+      final circle = find.byWidgetPredicate((w) => w is Container && w.decoration is BoxDecoration && (w.decoration! as BoxDecoration).color == AppTokens.dark.accent && (w.decoration! as BoxDecoration).shape == BoxShape.circle);
+      final number = find.descendant(of: circle, matching: find.text('26'));
+      expect(number, findsOneWidget);
+      expect(tester.widget<Text>(number).style!.color, AppTokens.dark.onAccent);
+      await close(tester);
+    });
+  }
+
 }
