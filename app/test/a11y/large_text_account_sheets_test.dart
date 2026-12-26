@@ -14,6 +14,12 @@ import 'package:best_note/core/widgets/role_sheet.dart';
 import 'package:best_note/core/widgets/workspace_switcher_sheet.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
+import 'package:best_note/data/import/note_import.dart';
+import 'package:best_note/data/providers/import_providers.dart';
+import 'package:best_note/data/sync/rejected_resolver.dart';
+import 'package:best_note/features/settings/app_lock_page.dart';
+import 'package:best_note/features/settings/import_page.dart';
+import 'package:best_note/features/sync/sync_rejected_page.dart';
 import 'package:best_note/data/fake/fake_file_picker.dart';
 import 'package:best_note/data/migration/local_data_migrator.dart';
 import 'package:best_note/data/models/member.dart';
@@ -138,7 +144,7 @@ void main() {
     return cut;
   }
 
-  Future<void> run(WidgetTester tester, String lang, {Widget? page, required _Open open, List<Override> overrides = const [], List<String> userText = const [], Future<void> Function(AppDatabase db)? seed}) async {
+  Future<void> run(WidgetTester tester, String lang, {Widget? page, required _Open open, List<Override> overrides = const [], List<String> userText = const [], Future<void> Function(AppDatabase db)? seed, bool wholePage = false}) async {
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -179,13 +185,13 @@ void main() {
     ));
     await settle(tester);
     expect((MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(10)), (320, 20));
-    tester.takeException(); // chỉ xét bảng/hộp thoại; màn nền có bộ kiểm riêng
+    if (!wholePage) tester.takeException(); // chỉ xét bảng/hộp thoại; màn nền có bộ kiểm riêng
     await open(tester, context, ref, lookupAppLocalizations(Locale(lang)));
     await settle(tester);
     final sheet = find.byType(BottomSheet), dialog = find.byType(Dialog);
-    expect(sheet.evaluate().length + dialog.evaluate().length, greaterThan(0), reason: 'bảng hoặc hộp thoại phải mở được');
+    if (!wholePage) expect(sheet.evaluate().length + dialog.evaluate().length, greaterThan(0), reason: 'bảng hoặc hộp thoại phải mở được');
     expect(tester.takeException(), isNull);
-    final overlay = sheet.evaluate().isNotEmpty ? sheet.last : dialog.last;
+    final overlay = wholePage ? find.byType(Scaffold).first : (sheet.evaluate().isNotEmpty ? sheet.last : dialog.last);
     expect(cutTexts(tester, overlay, userText), isEmpty, reason: 'chữ bị cắt');
     // Nút cuối cuộn tới được và bấm được.
     final buttons = find.descendant(of: overlay, matching: find.byWidgetPredicate((w) => w is PillButton || w is TextButton));
@@ -209,9 +215,9 @@ void main() {
     }
   }
 
-  void sheetCase(String name, {Widget? page, required _Open open, List<Override> Function()? overrides, List<String> userText = const [], Future<void> Function(AppDatabase db)? seed}) {
+  void sheetCase(String name, {Widget? page, required _Open open, List<Override> Function()? overrides, List<String> userText = const [], Future<void> Function(AppDatabase db)? seed, bool wholePage = false}) {
     for (final lang in ['vi', 'ja']) {
-      testWidgets('$lang: $name', (tester) async => run(tester, lang, page: page, open: open, overrides: overrides?.call() ?? const [], userText: userText, seed: seed));
+      testWidgets('$lang: $name', (tester) async => run(tester, lang, page: page, open: open, overrides: overrides?.call() ?? const [], userText: userText, seed: seed, wholePage: wholePage));
     }
   }
 
@@ -269,6 +275,16 @@ void main() {
     await tapKey(t, 'local-mig-do');
   });
   sheetCase('hoàn tác việc đưa dữ liệu', page: const LocalDataPage(), overrides: () => [localMigratorProvider.overrideWith((ref) async => _Migrator())], open: (t, c, r, l) async => tapKey(t, 'local-data-undo'));
+
+  sheetCase('bỏ thay đổi bị từ chối', page: const SyncRejectedPage(opId: 'op1'), userText: ['Biên bản'], overrides: () => [
+        rejectedChangeProvider.overrideWith((ref, id) async => const RejectedChange(opId: 'op1', title: 'Biên bản', reason: 'permission-denied', lines: ['Dòng đã gõ'], canKeepAsNote: true)),
+      ], open: (t, c, r, l) async => tapOn(t, find.bySemanticsLabel(l.syncDiscard)));
+  // Khóa app và nhập dữ liệu không có bảng riêng: xét cả màn, gồm trạng thái báo lỗi.
+  sheetCase('màn khóa app', page: const AppLockPage(), wholePage: true, open: (t, c, r, l) async {});
+  sheetCase('nhập dữ liệu báo tệp hỏng', page: const ImportPage(), wholePage: true, overrides: () => [importPickerProvider.overrideWithValue(() async => throw const ImportException(ImportError.broken))], open: (t, c, r, l) async {
+    await tapKey(t, 'import-pick');
+    expect(find.byKey(const Key('import-error'), skipOffstage: false), findsOneWidget);
+  });
 
   // Thiết bị, thùng rác, thông báo, quyền riêng tư, ảnh, lịch Google, bố cục.
   sheetCase('đăng xuất một máy', page: const DevicesPage(), open: (t, c, r, l) async => tapOn(t, keyStarting('device-signout-')));
