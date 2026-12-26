@@ -68,7 +68,9 @@ class SyncCoordinator {
       : _online = online,
         _gate = gate ?? (() => SyncGate.allow),
         _eligible = eligible ?? (() => true),
-        _status = SyncStatus(mode: SyncMode.synced, lastSyncedAt: lastSyncedAt);
+        _status = SyncStatus(mode: SyncMode.synced, lastSyncedAt: lastSyncedAt) {
+    engine.onProgress = _progress;
+  }
   final SyncEngine engine;
 
   /// Tính cả thao tác đang chờ ở các KHÔNG GIAN KHÁC trong cùng DB (không gian chung đồng bộ nền qua hub): cộng vào số đếm và chặn báo "đã đồng bộ" khi còn chờ.
@@ -129,6 +131,14 @@ class SyncCoordinator {
     final c = await db.outbox.countsWithElsewhere();
     _elsewhere = c.pendingElsewhere;
     return c.pendingElsewhere == 0 ? c.own : OutboxCounts(pending: c.own.pending + c.pendingElsewhere, conflict: c.own.conflict, rejected: c.own.rejected);
+  }
+
+  /// Giữa lượt đẩy: số chờ giảm dần trên màn đồng bộ. Đọc số lỗi thì bỏ qua, không được làm hỏng lượt đẩy.
+  Future<void> _progress() async {
+    try {
+      final c = await _counts();
+      if (!_disposed && _online) _set(_with(SyncMode.syncing, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
+    } catch (_) {}
   }
 
   /// Đọc lại số đếm từ hàng đợi và đặt trạng thái nghỉ (ngoại tuyến / chờ xử lý / đã đồng bộ).
