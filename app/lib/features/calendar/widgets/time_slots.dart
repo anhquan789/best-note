@@ -24,6 +24,7 @@ class TimeSlots extends StatelessWidget {
           selected: on,
           label: text,
           excludeSemantics: true,
+          onTap: onTap, // excludeSemantics bỏ luôn thao tác bấm của GestureDetector
           child: GestureDetector(
             key: key,
             behavior: HitTestBehavior.opaque,

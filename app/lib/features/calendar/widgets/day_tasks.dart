@@ -275,7 +275,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
           ),
           if (_error != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(_error!, style: ts(t.danger, AppTokens.tXs))),
           const SizedBox(height: AppTokens.s2),
-          Row(children: [
+          Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, crossAxisAlignment: WrapCrossAlignment.center, children: [
             PillButton(
               label: _time == null ? context.l10n.dayOtherTime : labels.hm(DateTime(2000, 1, 1, _time! ~/ 60, _time! % 60)),
               kind: BtnKind.tonal,
