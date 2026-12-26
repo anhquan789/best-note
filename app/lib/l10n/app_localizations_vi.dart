@@ -4110,7 +4110,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importLead =>
-      'Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.';
+      'Chọn gói zip xuất từ ứng dụng, một tệp Markdown (.md) hoặc tệp du-lieu.json. Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.';
 
   @override
   String get importPick => 'Chọn tệp';
@@ -4194,11 +4194,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get importErrType => 'Chỉ nhập được tệp .md, .markdown hoặc .json.';
+  String get importErrType =>
+      'Chỉ nhập được tệp .zip, .md, .markdown hoặc .json.';
 
   @override
   String get importErrBroken =>
       'Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo.';
+
+  @override
+  String get importErrEncrypted =>
+      'Gói zip có mật khẩu nên không đọc được. Chưa có gì được tạo.';
 
   @override
   String get importErrEmpty => 'Tệp không có ghi chú nào để nhập.';

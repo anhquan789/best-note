@@ -11,6 +11,7 @@ import '../firebase/firestore_remote_gateway.dart' show FirestoreRemoteGateway;
 import '../models/note_document.dart';
 import '../providers/tags_providers.dart' show maxTagName;
 import '../sync/payloads.dart';
+import 'zip_entries.dart';
 
 /// Tệp nhập lớn hơn mức này không được đọc.
 const maxImportBytes = 5 * 1024 * 1024;
@@ -21,10 +22,14 @@ const maxImportNotes = 500;
 /// Tệp lớn hơn mức này được đọc ở isolate khác để giao diện không khựng.
 const importIsolateThreshold = 200 * 1024;
 
+/// Gói zip: tổng dung lượng SAU giải nén và số mục tối đa (chặn zip bom).
+const maxImportUnzippedBytes = 20 * 1024 * 1024;
+const maxImportZipEntries = 2000;
+
 /// Số màu chọn được (bảng `eventColors`).
 const _colors = 8;
 
-enum ImportError { tooLarge, tooMany, wrongType, broken, empty }
+enum ImportError { tooLarge, tooMany, wrongType, broken, empty, encrypted }
 
 class ImportException implements Exception {
   const ImportException(this.error);
@@ -64,24 +69,76 @@ List<({String name, int colorIndex})> _tags(Iterable<({String name, int colorInd
         if (t.name.trim().isNotEmpty) (name: String.fromCharCodes(t.name.trim().runes.take(maxTagName)).trim(), colorIndex: _color(t.colorIndex)),
     ];
 
-/// Đọc tệp Markdown hoặc tệp JSON do chính app xuất. Lỗi ném [ImportException]; không ghi gì.
+/// Đọc tệp Markdown, tệp JSON hoặc gói zip do chính app xuất. Lỗi ném [ImportException]; không ghi gì.
 ImportPreview parseNoteImport(String fileName, Uint8List bytes) {
   if (bytes.length > maxImportBytes) throw const ImportException(ImportError.tooLarge);
   final dot = fileName.lastIndexOf('.');
   final ext = dot < 0 ? '' : fileName.substring(dot + 1).toLowerCase();
-  if (ext != 'md' && ext != 'markdown' && ext != 'json') throw const ImportException(ImportError.wrongType);
+  if (ext != 'md' && ext != 'markdown' && ext != 'json' && ext != 'zip') throw const ImportException(ImportError.wrongType);
   try {
-    var text = utf8.decode(bytes);
-    if (text.startsWith('\uFEFF')) text = text.substring(1);
-    final preview = ext == 'json' ? _fromJson(text) : _fromMarkdown(text, dot < 0 ? fileName : fileName.substring(0, dot));
+    final preview = switch (ext) {
+      'zip' => _fromZip(bytes),
+      'json' => _fromJson(_text(bytes)),
+      _ => _fromMarkdown(_text(bytes), dot < 0 ? fileName : fileName.substring(0, dot)),
+    };
     if (preview.notes.isEmpty) throw const ImportException(ImportError.empty);
     return preview;
   } on ImportException {
     rethrow;
+  } on ZipTooBig {
+    throw const ImportException(ImportError.tooLarge);
   } catch (_) {
     // Tệp của người dùng: mọi lỗi đọc (UTF-8, JSON, sai kiểu) đều là "tệp hỏng", không làm sập.
     throw const ImportException(ImportError.broken);
   }
+}
+
+String _text(Uint8List bytes) {
+  final text = utf8.decode(bytes);
+  return text.startsWith('\uFEFF') ? text.substring(1) : text;
+}
+
+final _markdownName = RegExp(r'\.(md|markdown)$', caseSensitive: false);
+
+/// Gói zip: có `du-lieu.json` thì đọc nó (đủ màu, biểu tượng, thẻ), không thì đọc các tệp Markdown; `thung-rac/` không nhập.
+ImportPreview _fromZip(Uint8List bytes) {
+  final entries = [
+    for (final e in readZipEntries(bytes, maxEntries: maxImportZipEntries, onTooMany: () => throw const ImportException(ImportError.tooMany)))
+      if (isSafeZipPath(e.name)) e,
+  ];
+  var budget = maxImportUnzippedBytes;
+  String read(ZipEntry e) {
+    if (e.encrypted) throw const ImportException(ImportError.encrypted);
+    final data = e.read(budget);
+    budget -= data.length;
+    return _text(data);
+  }
+
+  final json = entries.where((e) => e.name == 'du-lieu.json').firstOrNull;
+  if (json != null) return _fromJson(read(json));
+
+  final notes = <ImportNote>[];
+  var trashed = 0, locked = 0, tooLarge = 0, images = 0;
+  for (final e in entries) {
+    if (!_markdownName.hasMatch(e.name)) continue;
+    if (e.name.startsWith('thung-rac/')) {
+      trashed++;
+      continue;
+    }
+    final file = e.name.split('/').last.replaceFirst(_markdownName, '');
+    final one = _fromMarkdown(read(e), file);
+    images += one.images;
+    tooLarge += one.tooLarge;
+    for (final n in one.notes) {
+      if (n.title == lockedNoteTitle && n.blocks.isEmpty) {
+        locked++;
+      } else {
+        notes.add(n);
+      }
+    }
+    if (notes.length > maxImportNotes) throw const ImportException(ImportError.tooMany);
+  }
+  return ImportPreview(notes: notes, trashed: trashed, locked: locked, tooLarge: tooLarge, images: images);
 }
 
 bool _fits(ImportNote n) => utf8.encode(jsonEncode(documentPayload(NoteDocument(id: '', title: n.title, blocks: n.blocks)))).length <= FirestoreRemoteGateway.noteMaxBytes;

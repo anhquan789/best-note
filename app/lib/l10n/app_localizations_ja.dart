@@ -3966,7 +3966,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get importLead =>
-      'Markdown（.md）ファイル、または書き出しに含まれるdu-lieu.json（先に解凍）を選んでください。読み込んだノートは新規作成され、既存のノートは上書きされません。';
+      'アプリが書き出したzip、Markdown（.md）ファイル、またはdu-lieu.jsonを選んでください。読み込んだノートは新規作成され、既存のノートは上書きされません。';
 
   @override
   String get importPick => 'ファイルを選ぶ';
@@ -4048,11 +4048,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get importErrType => '読み込めるのは .md、.markdown、.json ファイルのみです。';
+  String get importErrType => '読み込めるのは .zip、.md、.markdown、.json ファイルのみです。';
 
   @override
   String get importErrBroken =>
       'このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。';
+
+  @override
+  String get importErrEncrypted => 'パスワード付きのzipは読み取れません。何も作成されていません。';
 
   @override
   String get importErrEmpty => '読み込めるノートがありません。';

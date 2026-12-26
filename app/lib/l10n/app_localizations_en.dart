@@ -4180,7 +4180,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importLead =>
-      'Choose a Markdown (.md) file or the du-lieu.json from an export (unzip it first). Imported notes are new notes; existing notes are not overwritten.';
+      'Choose a zip exported by the app, a Markdown (.md) file, or du-lieu.json. Imported notes are new notes; existing notes are not overwritten.';
 
   @override
   String get importPick => 'Choose a file';
@@ -4283,11 +4283,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importErrType =>
-      'Only .md, .markdown or .json files can be imported.';
+      'Only .zip, .md, .markdown or .json files can be imported.';
 
   @override
   String get importErrBroken =>
       'This file could not be read (damaged, or not exported by this app). Nothing was created.';
+
+  @override
+  String get importErrEncrypted =>
+      'This zip is password protected, so it cannot be read. Nothing was created.';
 
   @override
   String get importErrEmpty => 'The file has no notes to import.';
