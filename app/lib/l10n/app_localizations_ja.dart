@@ -12374,4 +12374,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get edGoneFailed => '実行できませんでした。入力内容は画面に残っています。もう一度お試しください。';
+
+  @override
+  String get syncHeadFirstDownload => '初回のダウンロード中';
+
+  @override
+  String get syncHeadFirstDownloadText =>
+      'ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。';
 }
