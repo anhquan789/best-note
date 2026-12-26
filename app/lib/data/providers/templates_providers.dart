@@ -107,6 +107,7 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
 
   Future<void> rename(String id, String name) async {
     _requireEdit();
+    if (!_items.any((t) => t.id == id)) throw TemplateException(ErrCode.itemDeletedElsewhere.msg);
     _custom(id);
     final err = validateTemplateName(name, _items, exceptId: id);
     if (err != null) throw TemplateException(err);

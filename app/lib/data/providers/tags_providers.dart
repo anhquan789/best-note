@@ -89,6 +89,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
 
   Future<void> edit(String id, String rawName, int colorIndex) async {
     _requireEdit();
+    if (!_items.any((t) => t.id == id)) throw TagException(ErrCode.itemDeletedElsewhere.msg);
     final err = validateTagName(rawName, _items, exceptId: id);
     if (err != null) throw TagException(err);
     final before = _items;

@@ -62,7 +62,14 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       useRootNavigator: true,
       backgroundColor: t.surface,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-      builder: (_) => _NameSheet(title: title, hint: hint, existing: all, editing: editing, note: note),
+      builder: (_) => _NameSheet(
+        title: title,
+        hint: hint,
+        existing: all,
+        editing: editing,
+        note: note,
+        stillExists: () => editing == null || (ref.read(templatesProvider).asData?.value.any((x) => x.id == editing.id) ?? false),
+      ),
     );
   }
 
@@ -356,7 +363,8 @@ class _MenuSheet extends StatelessWidget {
 
 /// Sheet nhập tên mẫu (lưu mới hoặc đổi tên), kiểm tên ngay khi gõ.
 class _NameSheet extends StatefulWidget {
-  const _NameSheet({required this.title, required this.hint, required this.existing, this.editing, this.note});
+  const _NameSheet({required this.title, required this.hint, required this.existing, required this.stillExists, this.editing, this.note});
+  final bool Function() stillExists;
   final String title, hint;
   final List<NoteTemplate> existing;
   final NoteTemplate? editing;
@@ -368,7 +376,7 @@ class _NameSheet extends StatefulWidget {
 
 class _NameSheetState extends State<_NameSheet> {
   late final _ctrl = TextEditingController(text: widget.editing?.name ?? '');
-  bool _submitted = false;
+  bool _submitted = false, _gone = false;
 
   @override
   void dispose() {
@@ -383,6 +391,11 @@ class _NameSheetState extends State<_NameSheet> {
 
   void _save() {
     setState(() => _submitted = true);
+    // Máy khác đã xóa mẫu đang đổi tên: giữ bảng và chữ đã gõ, báo rõ (Q289).
+    if (!widget.stillExists()) {
+      setState(() => _gone = true);
+      return;
+    }
     if (validateTemplateName(_ctrl.text, widget.existing, exceptId: widget.editing?.id) == null) Navigator.of(context).pop(_ctrl.text.trim());
   }
 
@@ -410,6 +423,7 @@ class _NameSheetState extends State<_NameSheet> {
               child: TextField(controller: _ctrl, autofocus: true, onChanged: (_) => setState(() {}), onSubmitted: (_) => _save(), style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: widget.hint, hintStyle: ts(t.ink3, AppTokens.tBody))),
             ),
             if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
+            if (_gone) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errItemDeletedElsewhere, style: ts(t.danger, AppTokens.tXs))),
             if (widget.note != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s3), child: Text(widget.note!, style: ts(t.ink3, AppTokens.tSm, h: 1.5))),
             const SizedBox(height: AppTokens.s5),
             Row(children: [
