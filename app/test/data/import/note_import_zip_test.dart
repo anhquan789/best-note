@@ -95,4 +95,13 @@ void main() {
     expect(() => parseNoteImport('a.zip', zipStore([file('anh.png', 'x')])), fails(ImportError.empty));
     expect(() => parseNoteImport('a.zip', zipStore([file('du-lieu.json', '{'), file('a.md', '# A')])), fails(ImportError.broken));
   });
+
+  test('thư mục nén lại trên máy Mac: bỏ thư mục bọc ngoài và tệp phụ của hệ điều hành', () {
+    final appleDouble = Uint8List.fromList([0, 5, 0x16, 7, 0xff, 0xfe]);
+    final readable = [for (final f in buildArchive(workspace(), include: const ExportInclude(), format: ExportFormat.readable)) ('nha/${f.path}', f.bytes)];
+    final p = parseNoteImport('nha.zip', zip([('nha/', Uint8List(0)), ...readable, ('__MACOSX/nha/doc-ghi-chu/._mot.md', appleDouble), ('nha/._x.md', appleDouble)]));
+    expect(([for (final n in p.notes) n.title].join(), p.trashed), ('Một', 1));
+    final both = [for (final f in buildArchive(workspace(), include: const ExportInclude(), format: ExportFormat.both)) ('nha/${f.path}', f.bytes)];
+    expect(parseNoteImport('nha.zip', zip(both)).notes.single.icon, 'star', reason: 'vẫn tìm thấy du-lieu.json');
+  });
 }
