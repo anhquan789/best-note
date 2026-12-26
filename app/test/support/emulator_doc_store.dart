@@ -45,6 +45,7 @@ class EmulatorDocStore implements LiveDocStore, PagedDocStore {
     final text = await utf8.decodeStream(res);
     if (res.statusCode == 403) throw DocPermissionDenied(op: req.method, path: req.uri.path);
     if (res.statusCode >= 500) throw const DocUnavailable();
+    if (res.statusCode == 400 && text.contains('INVALID_ARGUMENT')) throw DocInvalid(text); // như SDK: `invalid-argument`
     if (res.statusCode != 200) throw StateError('Emulator ${res.statusCode}: $text');
     final v = jsonDecode(text);
     return {'_': v};

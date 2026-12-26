@@ -40,6 +40,20 @@ void noteGatewayContract(String name, Future<DocStore> Function() fresh, {Object
         gw.push(op('note', id, OutboxKind.update, payload, base: base, bumps: bumps, opId: opId ?? 'u-$id-$base-${payload.keys.join()}-${DateTime.now().microsecondsSinceEpoch}'));
     int rev(PushResult r) => (r as PushOk).revision;
 
+    test('ghi chú có bảng: tạo và sửa đều đẩy được', () async {
+      Map<String, Object?> table(String v) => {
+            'id': 'tb',
+            'title': 'Bảng',
+            'folderId': '',
+            'blocks': [
+              {'id': 't', 'kind': 'table', 'text': '', 'done': false, 'cells': [['a', v]], 'header': true},
+            ],
+          };
+      expect(rev(await create('tb', payload: table('b'))), 1);
+      expect(rev(await update('tb', table('c'), base: 1)), 2);
+      expect(((await doc('tb'))!['blocks'] as List).single['cells'], '[["a","c"]]');
+    });
+
     test('tạo ghi chú: revision = base + bumps, có định dạng, người ghi, giờ máy chủ, mã thao tác', () async {
       final r = await create('n1', opId: 'c1');
       expect(rev(r), 1);
