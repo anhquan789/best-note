@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3337; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3737 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3339; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -420,7 +420,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3337)
+## Còn lại (3339)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1250,6 +1250,8 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `settingsA11yHead` | settings | (nhóm: settings) | Trợ năng | Accessibility | アクセシビリティ |  |  |
 | `settingsA11yMotion` | settings | (nhóm: settings) | Giảm chuyển động | Reduce motion | モーションを減らす |  |  |
 | `settingsA11yMotionHint` | settings | (nhóm: settings) | Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy. | Turns off screen transitions and effects. Added to the device setting. | 画面遷移とエフェクトをオフにします。端末の設定に加えて適用されます。 |  |  |
+| `settingsA11yContrast` | settings | (nhóm: settings) | Tăng độ tương phản | Increase contrast | コントラストを上げる |  |  |
+| `settingsA11yContrastHint` | settings | (nhóm: settings) | Chữ phụ và đường viền rõ hơn. Cộng với cài đặt của máy. | Clearer secondary text and borders. Added to the device setting. | 補助テキストと枠線をはっきりさせます。端末の設定に加えて適用されます。 |  |  |
 | `settingsA11yBold` | settings | (nhóm: settings) | Chữ đậm | Bold text | 太字 |  |  |
 | `settingsA11yBoldHint` | settings | (nhóm: settings) | Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy. | Makes text bolder for easier reading. Added to the device setting. | 文字を太くして読みやすくします。端末の設定に加えて適用されます。 |  |  |
 | `settingsTextTitle` | settings | (nhóm: settings) | Cỡ chữ và trợ năng | Text size and accessibility | 文字サイズとアクセシビリティ |  |  |

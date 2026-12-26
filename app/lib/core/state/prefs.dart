@@ -334,6 +334,7 @@ final showWeekNumbersProvider = NotifierProvider<ShowWeekNumbersNotifier, bool>(
 
 const _reduceMotionKey = 'pref.reduceMotion';
 const _boldTextKey = 'pref.boldText';
+const _highContrastKey = 'pref.highContrast';
 
 /// Công tắc bool lưu cục bộ cho trợ năng (mặc định tắt). Hỏng/không đọc được thì tắt.
 class _BoolPref extends Notifier<bool> {
@@ -368,6 +369,12 @@ class BoldTextNotifier extends _BoolPref {
   BoldTextNotifier() : super(_boldTextKey);
 }
 
+/// "Tăng độ tương phản" trong app: cộng với cài đặt của hệ thống.
+class HighContrastNotifier extends _BoolPref {
+  HighContrastNotifier() : super(_highContrastKey);
+}
+
+final highContrastProvider = NotifierProvider<HighContrastNotifier, bool>(HighContrastNotifier.new);
 final reduceMotionProvider = NotifierProvider<ReduceMotionNotifier, bool>(ReduceMotionNotifier.new);
 final boldTextProvider = NotifierProvider<BoldTextNotifier, bool>(BoldTextNotifier.new);
 

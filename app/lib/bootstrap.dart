@@ -126,11 +126,15 @@ class BestNoteApp extends ConsumerWidget {
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(recentNotesCleanupProvider); // đăng xuất thì xóa danh sách "Mở gần đây"
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
+    final highContrast = ref.watch(highContrastProvider);
     return MaterialApp.router(
       title: env.appName,
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(Brightness.light),
-      darkTheme: buildTheme(Brightness.dark),
+      theme: buildTheme(Brightness.light, highContrast: highContrast),
+      darkTheme: buildTheme(Brightness.dark, highContrast: highContrast),
+      // Hệ điều hành bật "tăng tương phản" thì dùng hai bộ này dù công tắc trong app tắt.
+      highContrastTheme: buildTheme(Brightness.light, highContrast: true),
+      highContrastDarkTheme: buildTheme(Brightness.dark, highContrast: true),
       themeMode: ref.watch(themeModeProvider),
       // Chuỗi của app nằm trong ARB (lib/l10n); các nhóm chưa di chuyển vẫn là tiếng Việt cho tới các lát i18n sau.
       locale: ref.watch(effectiveLocaleProvider),

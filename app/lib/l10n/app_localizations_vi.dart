@@ -3105,6 +3105,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy.';
 
   @override
+  String get settingsA11yContrast => 'Tăng độ tương phản';
+
+  @override
+  String get settingsA11yContrastHint =>
+      'Chữ phụ và đường viền rõ hơn. Cộng với cài đặt của máy.';
+
+  @override
   String get settingsA11yBold => 'Chữ đậm';
 
   @override

@@ -110,6 +110,10 @@ class AppTokens extends ThemeExtension<AppTokens> {
     ],
   );
 
+  /// Tăng tương phản (Q272): chỉ đổi chữ phụ (≥ 7:1) và đường viền (≥ 3:1); khớp `--hc-*` trong tokens.css.
+  static final lightHighContrast = light.copyWith(ink2: const Color(0xFF333B41), ink3: const Color(0xFF3D454B), line: const Color(0xFF787269));
+  static final darkHighContrast = dark.copyWith(ink2: const Color(0xFFDCE2E6), ink3: const Color(0xFFC6CED4), line: const Color(0xFF858E96));
+
   // Khoảng cách (--s*), bo góc (--r-*), vùng chạm tối thiểu (--touch, NFR-020).
   static const double s1 = 4, s2 = 8, s3 = 12, s4 = 16, s5 = 20, s6 = 24, s8 = 32, s10 = 40;
   static const double rSm = 8, rMd = 12, rLg = 16, rXl = 24, rPill = 999, rGrab = 2;
@@ -161,7 +165,15 @@ class AppTokens extends ThemeExtension<AppTokens> {
   List<BoxShadow> get elev3 => [BoxShadow(color: shadowStrong, offset: const Offset(0, 16), blurRadius: 48)];
 
   @override
-  AppTokens copyWith() => this;
+  AppTokens copyWith({Color? ink2, Color? ink3, Color? line}) => AppTokens(
+        bg: bg, surface: surface, surface2: surface2, surface3: surface3,
+        ink: ink, ink2: ink2 ?? this.ink2, ink3: ink3 ?? this.ink3, line: line ?? this.line,
+        primary: primary, primaryInk: primaryInk, primarySoft: primarySoft,
+        accent: accent, accentSoft: accentSoft, onAccent: onAccent,
+        danger: danger, dangerSoft: dangerSoft, success: success, successSoft: successSoft,
+        warn: warn, warnSoft: warnSoft, info: info, infoSoft: infoSoft,
+        shadow: shadow, shadowStrong: shadowStrong, onColor: onColor, eventColors: eventColors,
+      );
 
   @override
   AppTokens lerp(ThemeExtension<AppTokens>? other, double t) => t < 0.5 ? this : (other as AppTokens? ?? this);
