@@ -54,7 +54,7 @@ void main() {
       ),
     ]));
     var n = 0;
-    final importer = NoteImporter(db: a.db, documents: a.notes, actions: a.actions, tags: DriftTagsRepository(a.db, outbox: a.rec), folders: DriftFoldersRepository(a.db, now: () => DateTime.utc(2026, 12, 26), actorId: () => u, outbox: a.rec), newId: () => 'b${n++}');
+    final importer = NoteImporter(db: a.db, documents: a.notes, actions: a.actions, tags: DriftTagsRepository(a.db, outbox: a.rec), folders: DriftFoldersRepository(a.db, now: () => DateTime.utc(2026, 12, 26), actorId: () => u, outbox: a.rec), calendar: DriftCalendarRepository(a.db, outbox: a.rec, timeZone: () => 'UTC'), tasks: DriftTasksRepository(a.db, outbox: a.rec, timeZone: () => 'UTC'), templates: DriftTemplatesRepository(a.db, outbox: a.rec), eventNotes: DriftEventNotesRepository(a.db, outbox: a.rec), newId: () => 'b${n++}');
     final result = await importer.run(parseNoteImport('du-lieu.json', Uint8List.fromList(utf8.encode(json))));
 
     Future<void> send() async {
