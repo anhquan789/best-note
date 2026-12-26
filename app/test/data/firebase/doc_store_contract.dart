@@ -13,6 +13,13 @@ void docStoreContract(String name, Future<DocStore> Function() fresh, {Object? s
       root = 'workspaces/w${DateTime.now().microsecondsSinceEpoch}_${n++}';
     });
 
+    test('mảng lồng trực tiếp trong mảng bị từ chối (DocInvalid) như Firestore; mảng trong bản đồ trong mảng thì được', () async {
+      await expectLater(s.commit([DocWrite.set('$root/folders/n', {'x': [[1]]})]), throwsA(isA<DocInvalid>()));
+      expect(await s.get('$root/folders/n'), isNull);
+      await s.commit([DocWrite.set('$root/folders/ok', {'x': [{'y': [1]}]})]);
+      expect(await s.get('$root/folders/ok'), isNotNull);
+    });
+
     test('get tài liệu chưa có: null', () async {
       expect(await s.get('$root/folders/nope'), isNull);
     });

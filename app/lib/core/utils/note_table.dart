@@ -57,12 +57,20 @@ TableCells setCell(TableCells cells, int row, int col, String value) {
 /// Mã hóa để lưu (JSON `{"h": hàng tiêu đề, "c": ô}`). [decodeTable] đọc lại.
 String encodeTable(TableCells cells, {bool header = true}) => jsonEncode({'h': header, 'c': cells});
 
-/// Chuẩn hóa ô đọc từ JSON bất kỳ (payload đồng bộ, DB): sai kiểu/thiếu/rỗng về bảng 1 × 1 trống, hàng ngắn được bù ô trống,
+/// Chuẩn hóa ô đọc từ JSON bất kỳ (payload đồng bộ, DB; mảng hoặc chuỗi JSON của mảng): sai kiểu/thiếu/rỗng về bảng 1 × 1 trống, hàng ngắn được bù ô trống,
 /// giá trị không phải chuỗi thành chuỗi rỗng, vượt giới hạn bị cắt. Luôn trả bảng hình chữ nhật ít nhất 1 × 1.
 TableCells tableCellsFromJson(Object? raw) {
   TableCells empty() => [
         ['']
       ];
+  if (raw is String) {
+    // Máy chủ lưu ô thành chuỗi JSON (Firestore không nhận mảng lồng).
+    try {
+      raw = jsonDecode(raw);
+    } catch (_) {
+      return empty();
+    }
+  }
   if (raw is! List) return empty();
   final rows = <List<String>>[];
   for (final r in raw.take(tableMaxRows)) {
