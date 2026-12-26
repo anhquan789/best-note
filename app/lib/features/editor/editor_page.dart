@@ -196,6 +196,11 @@ class _EditorPageState extends ConsumerState<EditorPage> {
     return f;
   }
 
+  Future<void> _keepAsNew() async {
+    final id = await ref.read(editorProvider(widget.args).notifier).keepAsNew();
+    if (id != null && mounted) context.pushReplacement('/notes/edit/$id');
+  }
+
   FocusNode _nodeFor(String id) => _nodes.putIfAbsent(id, () => FocusNode()..addListener(() => _onFocus(id)));
 
   void _onFocus(String id) {
@@ -597,6 +602,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
           child: Column(children: [
             _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted && commentsOn ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted && commentsOn ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(entryAvailableProvider(Entry.noteShare)) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
             if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.edPageOfflineBanner), warn: true),
+            if (state != null && state.fate != NoteFate.active) _GoneBanner(purged: state.fate == NoteFate.purged, unsaved: state.save == SaveStatus.failed || state.save == SaveStatus.saving, canEdit: canEdit, onRestore: notifier.restore, onKeep: _keepAsNew, onClose: _close),
             if (doc != null && !canEdit) _Banner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(
               child: CallbackShortcuts(
@@ -1060,6 +1066,56 @@ class _SavePill extends StatelessWidget {
         onTap: status == SaveStatus.failed ? onRetry : onConflict,
         child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch), child: Center(child: pill)),
       ),
+    );
+  }
+}
+
+/// Ghi chú vừa vào thùng rác hay bị xóa hẳn ở nơi khác: nói rõ chữ chưa được lưu và cho cách cứu (Q287).
+class _GoneBanner extends StatefulWidget {
+  const _GoneBanner({required this.purged, required this.unsaved, required this.canEdit, required this.onRestore, required this.onKeep, required this.onClose});
+  final bool purged, unsaved, canEdit;
+  final Future<void> Function() onRestore, onKeep;
+  final VoidCallback onClose;
+
+  @override
+  State<_GoneBanner> createState() => _GoneBannerState();
+}
+
+class _GoneBannerState extends State<_GoneBanner> {
+  bool _busy = false, _failed = false;
+
+  Future<void> _run(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _failed = false;
+    });
+    try {
+      await action();
+    } catch (_) {
+      _failed = true;
+    }
+    if (mounted) setState(() => _busy = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final text = widget.purged ? (widget.canEdit ? l.edGonePurged : l.edGonePurgedView) : (widget.canEdit ? (widget.unsaved ? l.edGoneTrashed : l.edGoneTrashedClean) : l.edGoneTrashedView);
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        _Banner(icon: 'trash', text: _failed ? l.edGoneFailed : text, warn: true),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, 0),
+          child: Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, children: [
+            if (widget.canEdit && !widget.purged) PillButton(key: const Key('gone-restore'), label: l.edGoneRestore, leading: 'undo', expand: false, onTap: _busy ? null : () => _run(widget.onRestore)),
+            if (widget.canEdit && widget.purged) PillButton(key: const Key('gone-keep'), label: l.edGoneKeep, leading: 'note', expand: false, onTap: _busy ? null : () => _run(widget.onKeep)),
+            PillButton(key: const Key('gone-close'), label: l.edGoneClose, kind: BtnKind.text, expand: false, onTap: widget.onClose),
+          ]),
+        ),
+      ]),
     );
   }
 }
