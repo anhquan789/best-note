@@ -4100,6 +4100,114 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatItemMembersTitle => 'Thành viên';
 
   @override
+  String get settingsCatItemImportTitle => 'Nhập ghi chú';
+
+  @override
+  String get settingsCatItemImportDesc => 'Từ tệp Markdown hoặc JSON đã xuất';
+
+  @override
+  String get importTitle => 'Nhập ghi chú';
+
+  @override
+  String get importLead =>
+      'Chọn một tệp Markdown (.md) hoặc tệp du-lieu.json lấy từ gói xuất (giải nén trước). Ghi chú nhập vào là ghi chú mới, không ghi đè ghi chú đang có.';
+
+  @override
+  String get importPick => 'Chọn tệp';
+
+  @override
+  String get importViewOnly =>
+      'Bạn chỉ có quyền xem nên không nhập được ghi chú.';
+
+  @override
+  String importCount(int count) {
+    return '$count ghi chú sẽ được nhập';
+  }
+
+  @override
+  String importMore(int count) {
+    return '… và $count ghi chú nữa';
+  }
+
+  @override
+  String get importSkipHead => 'KHÔNG ĐƯỢC NHẬP';
+
+  @override
+  String importSkipTrashed(int count) {
+    return '$count ghi chú trong thùng rác';
+  }
+
+  @override
+  String importSkipLocked(int count) {
+    return '$count ghi chú đã khóa (tệp không chứa nội dung)';
+  }
+
+  @override
+  String importSkipTooLarge(int count) {
+    return '$count ghi chú quá lớn (hơn 900 KB)';
+  }
+
+  @override
+  String importSkipBlocks(int count) {
+    return '$count khối nội dung không đọc được';
+  }
+
+  @override
+  String importSkipImages(int count) {
+    return '$count hình ảnh';
+  }
+
+  @override
+  String importSkipOther(int events, int tasks, int templates) {
+    return '$events sự kiện, $tasks việc, $templates mẫu (chỉ nhập ghi chú)';
+  }
+
+  @override
+  String get importSkipFolders =>
+      'Thư mục: ghi chú nhập vào không nằm trong thư mục nào';
+
+  @override
+  String get importCancel => 'Hủy';
+
+  @override
+  String importConfirm(int count) {
+    return 'Nhập $count ghi chú';
+  }
+
+  @override
+  String importDone(int count) {
+    return 'Đã nhập $count ghi chú';
+  }
+
+  @override
+  String get importUndo => 'Hoàn tác';
+
+  @override
+  String get importUndone => 'Đã chuyển các ghi chú vừa nhập vào thùng rác.';
+
+  @override
+  String get importErrTooLarge => 'Tệp lớn hơn 5 MB nên không nhập được.';
+
+  @override
+  String importErrTooMany(int max) {
+    return 'Tệp có hơn $max ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp.';
+  }
+
+  @override
+  String get importErrType => 'Chỉ nhập được tệp .md, .markdown hoặc .json.';
+
+  @override
+  String get importErrBroken =>
+      'Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo.';
+
+  @override
+  String get importErrEmpty => 'Tệp không có ghi chú nào để nhập.';
+
+  @override
+  String get importErrFailed =>
+      'Chưa nhập được. Chưa có gì được tạo; hãy thử lại.';
+
+  @override
   String get settingsCatItemExportTitle => 'Xuất dữ liệu';
 
   @override

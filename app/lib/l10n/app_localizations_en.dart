@@ -4169,6 +4169,134 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatItemMembersTitle => 'Members';
 
   @override
+  String get settingsCatItemImportTitle => 'Import notes';
+
+  @override
+  String get settingsCatItemImportDesc =>
+      'From a Markdown file or an exported JSON';
+
+  @override
+  String get importTitle => 'Import notes';
+
+  @override
+  String get importLead =>
+      'Choose a Markdown (.md) file or the du-lieu.json from an export (unzip it first). Imported notes are new notes; existing notes are not overwritten.';
+
+  @override
+  String get importPick => 'Choose a file';
+
+  @override
+  String get importViewOnly => 'You can only view, so you cannot import notes.';
+
+  @override
+  String importCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes will be imported',
+      one: '1 note will be imported',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importMore(int count) {
+    return '… and $count more';
+  }
+
+  @override
+  String get importSkipHead => 'NOT IMPORTED';
+
+  @override
+  String importSkipTrashed(int count) {
+    return '$count notes in the trash';
+  }
+
+  @override
+  String importSkipLocked(int count) {
+    return '$count locked notes (the file has no content for them)';
+  }
+
+  @override
+  String importSkipTooLarge(int count) {
+    return '$count notes that are too large (over 900 KB)';
+  }
+
+  @override
+  String importSkipBlocks(int count) {
+    return '$count content blocks that could not be read';
+  }
+
+  @override
+  String importSkipImages(int count) {
+    return '$count images';
+  }
+
+  @override
+  String importSkipOther(int events, int tasks, int templates) {
+    return '$events events, $tasks tasks, $templates templates (only notes are imported)';
+  }
+
+  @override
+  String get importSkipFolders =>
+      'Folders: imported notes are not placed in any folder';
+
+  @override
+  String get importCancel => 'Cancel';
+
+  @override
+  String importConfirm(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count notes',
+      one: 'Import 1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importDone(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count notes',
+      one: 'Imported 1 note',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importUndo => 'Undo';
+
+  @override
+  String get importUndone => 'The imported notes were moved to the trash.';
+
+  @override
+  String get importErrTooLarge =>
+      'The file is larger than 5 MB, so it cannot be imported.';
+
+  @override
+  String importErrTooMany(int max) {
+    return 'The file has more than $max notes, so nothing was imported. Split it into smaller files.';
+  }
+
+  @override
+  String get importErrType =>
+      'Only .md, .markdown or .json files can be imported.';
+
+  @override
+  String get importErrBroken =>
+      'This file could not be read (damaged, or not exported by this app). Nothing was created.';
+
+  @override
+  String get importErrEmpty => 'The file has no notes to import.';
+
+  @override
+  String get importErrFailed =>
+      'The import failed. Nothing was created; please try again.';
+
+  @override
   String get settingsCatItemExportTitle => 'Export data';
 
   @override

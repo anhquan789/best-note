@@ -3,8 +3,6 @@
 FakeConnectivityService  # WP-12 SCR-SYNC-OFFLINE: lớp giả cho test/debug; giữ tới khi có máy thật/CI cần giả mạng khác
 FakeRemoteGateway  # WP-07 (đồng bộ): cổng giả cho test/debug; mở khóa: khi có cổng Firebase thật thì test chuyển sang hợp đồng chung
 icsToEvents  # WP-15 SCR-SET-EXPORT: đọc .iCalendar; mở khóa: màn Nhập lịch
-importJson  # WP-15 SCR-SET-EXPORT: đọc gói JSON; mở khóa: màn Nhập gói xuất
-markdownToNote  # WP-15 SCR-NOTE-EXPORT: đọc Markdown; mở khóa: nhập ghi chú từ Markdown
 parseShareLink  # WP-14 SCR-LINK-OPEN: phân tích liên kết https; mở khóa: khi có domain chia sẻ thật và màn mở liên kết
 gcalRequestedScopes  # WP-17 SCR-GCAL-CONNECT: phạm vi OAuth chỉ đọc; mở khóa: cổng Google Calendar thật
 canModifyExternal  # WP-17 SCR-GCAL-OVERLAY: quy tắc chỉ-đọc cho sự kiện Google; mở khóa: cổng Google Calendar thật

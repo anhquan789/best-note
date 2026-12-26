@@ -1,0 +1,67 @@
+@Tags(['emulator'])
+library;
+
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/drift/drift_tags_repository.dart';
+import 'package:best_note/data/export/json_export.dart';
+import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
+import 'package:best_note/data/import/note_import.dart';
+import 'package:best_note/data/import/note_importer.dart';
+import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/models/tag.dart';
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../../support/emulator_doc_store.dart';
+import 'pull_engine_test.dart' show Device;
+
+/// Q283: ghi chú nhập từ tệp do app xuất sang máy thứ hai đủ nội dung, màu, biểu tượng, thẻ (Emulator, Rules thật).
+void main() {
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+
+  test('nhập ở máy A, máy B thấy đúng; hoàn tác thì máy B thấy trong thùng rác', () async {
+    final u = 'imp${DateTime.now().microsecondsSinceEpoch}';
+    final store = EmulatorDocStore(asUid: u);
+    await FirestoreRemoteGateway(store: store, uid: u).ensurePersonalWorkspace('Nhà');
+    final a = Device('A', store, uid: u), b = Device('B', store, uid: u);
+    final json = exportJson(WorkspaceExport(workspaceName: 'Cũ', exportedAt: DateTime.utc(2026, 12, 26), tags: const [
+      Tag(id: 'old', name: 'gấp', colorIndex: 4, count: 0),
+    ], notes: [
+      NoteRecord(
+        doc: const NoteDocument(id: 'x', title: 'Từ tệp 日本', blocks: [
+          DocBlock(id: 'p', kind: DocBlockKind.paragraph, text: 'Chữ', highlight: 2),
+          DocBlock(id: 't', kind: DocBlockKind.table, cells: [['a', 'b'], ['c', 'd']]),
+        ]),
+        updatedAt: DateTime.utc(2026, 12, 26),
+        colorIndex: 3,
+        icon: 'star',
+        tagIds: const ['old'],
+      ),
+    ]));
+    var n = 0;
+    final importer = NoteImporter(db: a.db, documents: a.notes, actions: a.actions, tags: DriftTagsRepository(a.db, outbox: a.rec), newId: () => 'b${n++}');
+    final result = await importer.run(parseNoteImport('du-lieu.json', Uint8List.fromList(utf8.encode(json))));
+
+    Future<void> send() async {
+      final r = await a.sync();
+      expect((r.rejected, r.failed, r.stoppedOffline), (0, 0, false), reason: '${r.error}');
+      await b.pull.pull();
+    }
+
+    await send();
+    final y = (await b.db.notes.byId(result.noteIds.single))!;
+    expect((y.doc.title, y.colorIndex, y.icon), ('Từ tệp 日本', 3, 'star'));
+    expect(y.doc.blocks[0].highlight, 2);
+    expect(y.doc.blocks[1].cells.toString(), '[[a, b], [c, d]]');
+    final tag = (await b.db.tags.all()).single;
+    expect((tag.name, tag.colorIndex, y.tagIds.single), ('gấp', 4, tag.id));
+
+    await importer.undo(result);
+    await send();
+    expect((await b.db.notes.byId(result.noteIds.single))!.isTrashed, isTrue);
+    expect(await b.db.tags.all(), isEmpty);
+  }, skip: emulatorSkipReason);
+}
