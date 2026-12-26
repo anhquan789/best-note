@@ -3917,5 +3917,7 @@
   "edGoneClose": "閉じる",
   "edGoneFailed": "実行できませんでした。入力内容は画面に残っています。もう一度お試しください。",
   "syncHeadFirstDownload": "初回のダウンロード中",
-  "syncHeadFirstDownloadText": "ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。"
+  "syncHeadFirstDownloadText": "ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。",
+  "prefsSaveFailed": "この端末に設定を保存できませんでした。次にアプリを開くと元に戻る可能性があります。",
+  "reminderScheduleFailed": "この端末で一部のリマインダーを設定できませんでした。"
 }

@@ -31,13 +31,7 @@ class ScopedSettingsNotifier extends Notifier<ScopedValues> {
   void _commit(ScopedValues v) {
     ref.read(settingsLogProvider.notifier).add(diffScoped(state, v, ref.read(clockProvider)().toUtc()));
     state = v;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_scopedKey, jsonEncode(v.toJson()));
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_scopedKey, jsonEncode(v.toJson())));
   }
 
   void set(SettingDef d, Object value, {String? workspaceId}) => _commit(state.set(d, value, workspaceId: workspaceId));

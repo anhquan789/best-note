@@ -24,13 +24,7 @@ class NotificationPrefsNotifier extends Notifier<NotificationPrefs> {
 
   void _set(NotificationPrefs p) {
     state = p;
-    final prefs = ref.read(sharedPreferencesProvider);
-    if (prefs == null) return;
-    () async {
-      try {
-        await prefs.setString(_key, p.toJsonString());
-      } catch (_) {}
-    }();
+    persistPref(ref, (store) => store.setString(_key, p.toJsonString()));
   }
 }
 

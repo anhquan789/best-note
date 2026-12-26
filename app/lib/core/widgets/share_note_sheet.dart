@@ -1,3 +1,4 @@
+import '../../data/errors/err_code.dart';
 import 'dart:async';
 
 import '../../l10n/error_l10n.dart';
@@ -96,7 +97,12 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     ref.listen(shareProvider(widget.noteId), (_, next) {
       final s = next.asData?.value;
       if (s != null && s.blocked == null && s.member == null && !ref.read(offlineProvider)) {
-        unawaited(ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink().catchError((Object _) {}));
+        unawaited(ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink().catchError((Object e) {
+          if (!context.mounted) return;
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e is ShareException ? e.message : ErrCode.linkCreateNet.msg))));
+        }));
       }
     });
 

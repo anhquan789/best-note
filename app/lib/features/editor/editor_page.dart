@@ -1,3 +1,4 @@
+import '../../data/errors/err_code.dart';
 import 'dart:async';
 
 import '../../l10n/error_l10n.dart';
@@ -456,7 +457,12 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     ref.listen(editorProvider(widget.args), (prev, next) {
       final d = next.asData?.value.doc;
       if (d == null || d.id.isEmpty || identical(prev?.asData?.value.doc, d) || !ref.read(tasksProvider).hasValue) return;
-      unawaited(ref.read(tasksProvider.notifier).syncFromNote(d).then<void>((_) {}, onError: (Object _) {}));
+      unawaited(ref.read(tasksProvider.notifier).syncFromNote(d).then<void>((_) {}, onError: (Object e) {
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context)
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e is TaskException ? e.message : ErrCode.taskSaveFailed.msg))));
+      }));
     });
 
     // Tích/bỏ tích việc ở LỊCH thì khối tương ứng trong ghi chú đang mở theo (chỉ trạng thái xong; chiều ngược lại ở trên). Không dội lại: đã khớp thì không đổi.

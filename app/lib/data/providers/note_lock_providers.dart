@@ -33,14 +33,7 @@ class NoteLockSettingsNotifier extends Notifier<Map<String, NoteLockSettings>> {
     if (s.enabled && ref.exists(baseDatabaseProvider)) {
       unawaited(ref.read(baseDatabaseProvider).comments.deleteNoteEverywhere(noteId));
     }
-    final p = ref.read(sharedPreferencesProvider);
-    if (p != null) {
-      try {
-        p.setString(_key, encodeNoteLocks(next));
-      } catch (_) {
-        // Không lưu được thì vẫn dùng trong phiên này.
-      }
-    }
+    persistPref(ref, (p) => p.setString(_key, encodeNoteLocks(next)));
   }
 }
 

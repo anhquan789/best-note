@@ -1,3 +1,4 @@
+import '../../l10n/admin_l10n.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,12 +69,17 @@ class JoinPage extends ConsumerWidget {
         // Đổi trạng thái sớm sẽ làm guard đẩy đi ngay và bỏ lỡ màn chào mừng, nên chỉ ghi nhận khi vào app.
         onOpenNotes: () async {
           final joined = ref.read(joinedWorkspaceProvider);
+          final messenger = ScaffoldMessenger.maybeOf(context);
+          final l10n = context.l10n;
           if (joined != null) {
             ref.read(joinedWorkspaceProvider.notifier).set(null);
             // Chuyển sang không gian vừa tham gia; không tải được (mất mạng) thì giữ nguyên nơi đang mở.
             try {
               await ref.read(workspacesProvider.notifier).switchTo(joined);
-            } on WorkspaceAdminException {/* giữ nguyên */}
+            } on WorkspaceAdminException catch (e) {
+              // Vẫn ở không gian cũ: nói rõ để người dùng không tưởng đây là không gian vừa tham gia.
+              messenger?.showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
+            }
           }
           if (!context.mounted) return;
           session.chooseWorkspace();

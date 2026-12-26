@@ -3917,5 +3917,7 @@
   "edGoneClose": "Close",
   "edGoneFailed": "That didn’t work. Your text is still on screen; please try again.",
   "syncHeadFirstDownload": "Downloading your data",
-  "syncHeadFirstDownloadText": "Your notes, calendar and tasks are being downloaded to this device. You can keep using the app."
+  "syncHeadFirstDownloadText": "Your notes, calendar and tasks are being downloaded to this device. You can keep using the app.",
+  "prefsSaveFailed": "Couldn't save this setting on the device. It may revert the next time you open the app.",
+  "reminderScheduleFailed": "Some reminders couldn't be set on this device."
 }

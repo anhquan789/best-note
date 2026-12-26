@@ -57,30 +57,36 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed || state == AppLifecycleState.detached || !(_debounce?.isActive ?? false)) return;
     _debounce!.cancel();
-    _store(_ctl.text);
-    setState(() => _saved = true);
+    _keep();
   }
 
-  Future<void> _store(String? v) async {
+  /// false = không ghi được nháp (chữ vẫn còn trên màn nhưng chưa an toàn).
+  Future<bool> _store(String? v) async {
     try {
       final p = ref.read(sharedPreferencesProvider);
-      if (v == null || v.trim().isEmpty) {
-        await p?.remove(_draftKey);
-      } else {
-        await p?.setString(_draftKey, v);
-      }
+      if (p == null) return true;
+      return v == null || v.trim().isEmpty ? await p.remove(_draftKey) : await p.setString(_draftKey, v);
     } catch (_) {
-      // Không ghi được nháp thì vẫn giữ trong phiên này.
+      return false;
     }
+  }
+
+  /// Giữ nháp; chỉ báo "đã giữ" khi ghi được thật.
+  Future<bool> _keep() async {
+    final ok = await _store(_ctl.text);
+    if (!mounted) return ok;
+    if (ok) {
+      setState(() => _saved = true);
+    } else {
+      _toast(context.l10n.quickSaveFailed);
+    }
+    return ok;
   }
 
   void _changed() {
     setState(() => _saved = false);
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 600), () {
-      _store(_ctl.text);
-      if (mounted) setState(() => _saved = true);
-    });
+    _debounce = Timer(const Duration(milliseconds: 600), _keep);
   }
 
   void _setText(String v) {
@@ -99,9 +105,10 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
     }
   }
 
-  void _close() {
+  Future<void> _close() async {
     _debounce?.cancel();
-    _store(_ctl.text);
+    // Không giữ được nháp thì ở lại: rời màn là mất chữ đang gõ.
+    if (!await _keep() || !mounted) return;
     _toast(context.l10n.quickCloseKept);
     _leave();
   }

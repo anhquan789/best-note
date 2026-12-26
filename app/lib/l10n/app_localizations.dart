@@ -22969,6 +22969,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.'**
   String get syncHeadFirstDownloadText;
+
+  /// No description provided for @prefsSaveFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ.'**
+  String get prefsSaveFailed;
+
+  /// No description provided for @reminderScheduleFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Một số lời nhắc chưa đặt được trên máy này.'**
+  String get reminderScheduleFailed;
 }
 
 class _AppLocalizationsDelegate

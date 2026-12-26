@@ -12381,4 +12381,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get syncHeadFirstDownloadText =>
       'ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。';
+
+  @override
+  String get prefsSaveFailed => 'この端末に設定を保存できませんでした。次にアプリを開くと元に戻る可能性があります。';
+
+  @override
+  String get reminderScheduleFailed => 'この端末で一部のリマインダーを設定できませんでした。';
 }

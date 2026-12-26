@@ -79,7 +79,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         try {
           members = {for (final m in await ref.read(membersProvider.future)) m.id};
         } catch (_) {
-          // chưa nạp được danh sách thành viên: nhập không kèm người tham gia
+          // Tệp có người tham gia mà chưa tải được thành viên thì dừng (nhập tiếp là mất người tham gia mà không ai biết).
+          if (_preview!.events.any((e) => e.attendees.isNotEmpty)) rethrow;
         }
         final result = await ref.read(noteImporterProvider).run(_preview!, members: members);
         if (mounted) {

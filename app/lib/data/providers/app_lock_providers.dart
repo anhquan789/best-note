@@ -69,13 +69,7 @@ class AppLockNotifier extends Notifier<AppLockState> {
   AppLockState _snapshot() => AppLockState(enabled: _c.enabled, locked: _c.locked, obscure: _c.shouldObscureSnapshot, available: _available, timeout: _c.timeout, retryAfter: _c.retryAfter);
 
   void _persist() {
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_key, jsonEncode({'enabled': _c.enabled, 'timeout': _c.timeout.name}));
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_key, jsonEncode({'enabled': _c.enabled, 'timeout': _c.timeout.name})));
   }
 
   Future<bool> enable() async {

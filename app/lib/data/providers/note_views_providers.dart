@@ -81,16 +81,7 @@ class SmartFoldersNotifier extends Notifier<List<SmartFolder>> {
 
   void _commit(List<SmartFolder> next) {
     state = next;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(
-          _foldersKey,
-          jsonEncode([for (final f in next) smartFolderToJson(f)]),
-        );
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_foldersKey, jsonEncode([for (final f in next) smartFolderToJson(f)])));
   }
 
   /// Tạo thư mục; trả thư mục mới. Ném [SmartFolderException] khi không hợp lệ hoặc không có quyền.
@@ -169,13 +160,7 @@ class GallerySortNotifier extends Notifier<GallerySort> {
 
   void set(GallerySort s) {
     state = s;
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_sortKey, s.name);
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_sortKey, s.name));
   }
 }
 

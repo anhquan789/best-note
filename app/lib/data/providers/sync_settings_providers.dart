@@ -24,13 +24,7 @@ class SyncSettingsNotifier extends Notifier<SyncSettings> {
 
   void _set(SyncSettings s) {
     state = s;
-    final prefs = ref.read(sharedPreferencesProvider);
-    if (prefs == null) return;
-    () async {
-      try {
-        await prefs.setString(_key, s.toJsonString());
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_key, s.toJsonString()));
   }
 }
 
