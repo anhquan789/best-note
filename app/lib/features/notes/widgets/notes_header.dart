@@ -83,8 +83,10 @@ class NotesAppBar extends StatelessWidget {
           const SizedBox(width: AppTokens.s2),
           _IconBtn('search', context.l10n.notesSearch, t.ink, width: iconWidth, onTap: () => context.push('/notes/search')),
           SizedBox(width: iconGap),
-          if (showInbox) _IconBtn('bell', unread > 0 ? '${context.l10n.notesNotifications}, ${context.l10n.unreadBadgeLabel(unread)}' : context.l10n.notesNotifications, t.ink, width: iconWidth, key: const Key('bell'), badge: unread > 0 ? UnreadBadge(key: const Key('bell-badge'), count: unread) : null, onTap: () => context.push('/notifications')),
-          SizedBox(width: iconGap),
+          if (showInbox) ...[
+            _IconBtn('bell', unread > 0 ? '${context.l10n.notesNotifications}, ${context.l10n.unreadBadgeLabel(unread)}' : context.l10n.notesNotifications, t.ink, width: iconWidth, key: const Key('bell'), badge: unread > 0 ? UnreadBadge(key: const Key('bell-badge'), count: unread) : null, onTap: () => context.push('/notifications')),
+            SizedBox(width: iconGap),
+          ],
           _IconBtn('more_v', context.l10n.notesMore, t.ink, width: iconWidth, onTap: () => _openMore(context)),
         ],
       ),

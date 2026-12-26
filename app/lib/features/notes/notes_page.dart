@@ -207,7 +207,8 @@ class _NotesPageState extends ConsumerState<_NotesView> {
             Column(
               children: [
                 LoadPhaseAnnouncer(phase: phase),
-                NotesAppBar(showInbox: ref.watch(entryAvailableProvider(Entry.inbox)), 
+                NotesAppBar(
+                  showInbox: ref.watch(entryAvailableProvider(Entry.inbox)),
                   workspaceName: ws?.name ?? context.l10n.wsDefaultName,
                   workspaceInitial: ws?.initial ?? initialOf(context.l10n.wsDefaultName),
                   workspaceColor: context.tokens.eventColors[(ws?.colorIndex ?? 0) % context.tokens.eventColors.length],

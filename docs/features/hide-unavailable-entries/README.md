@@ -27,3 +27,7 @@ Mọi lối vào đọc `entryAvailableProvider` (`app/lib/data/providers/entry_
 | Trình soạn, menu Thêm | ![](screenshots/trinh-soan-sang.png) | ![](screenshots/trinh-soan-toi.png) |
 | Sự kiện (Lịch) | ![](screenshots/su-kien-sang.png) | ![](screenshots/su-kien-toi.png) |
 | Ghi chú | ![](screenshots/ghi-chu-sang.png) | ![](screenshots/ghi-chu-toi.png) |
+
+## Màn Thành viên khi chưa mời được
+
+Không gian chỉ có mình bạn hiện câu `membersPageAloneSoloText` (chờ chủ dự án duyệt chữ) thay cho câu rủ mời.

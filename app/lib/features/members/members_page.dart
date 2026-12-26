@@ -144,7 +144,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
           StateBlock(
             art: const ToneArt(icon: 'users', tone: NoteTone.neutral, size: 88),
             title: context.l10n.membersPageAloneTitle,
-            text: context.l10n.membersPageAloneText,
+            text: ref.watch(entryAvailableProvider(Entry.inviteLink)) ? context.l10n.membersPageAloneText : context.l10n.membersPageAloneSoloText,
             actions: [if (role.canAdmin && ref.watch(entryAvailableProvider(Entry.inviteLink))) PillButton(label: context.l10n.membersPageInvite, leading: 'user_plus', expand: false, onTap: () => context.push('/settings/members/invite'))],
           ),
         const SizedBox(height: AppTokens.d104),

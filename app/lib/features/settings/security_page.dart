@@ -164,14 +164,14 @@ class SecurityPage extends ConsumerWidget {
           SmCard(
             children: [
               if (ref.watch(entryAvailableProvider(Entry.devices)))
-              _navRow(
-                context,
-                key: const Key('security-devices'),
-                icon: 'user',
-                title: context.l10n.settingsSecDevicesRow,
-                sub: context.l10n.settingsSecDevicesRowSub,
-                route: '/settings/devices',
-              ),
+                _navRow(
+                  context,
+                  key: const Key('security-devices'),
+                  icon: 'user',
+                  title: context.l10n.settingsSecDevicesRow,
+                  sub: context.l10n.settingsSecDevicesRowSub,
+                  route: '/settings/devices',
+                ),
               Container(
                 key: const Key('security-newdevice'),
                 padding: const EdgeInsets.all(AppTokens.s4),

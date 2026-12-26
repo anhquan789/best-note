@@ -112,8 +112,10 @@ class SettingsProfileCard extends ConsumerWidget {
           ),
         ),
         divider,
-        if (ref.watch(entryAvailableProvider(Entry.plan))) row(key: const Key('prof-plan'), icon: 'star', iconBg: t.accentSoft, iconFg: t.accent, caption: l.settingsProfilePlan, value: plan == PlanId.team ? l.planTeam : l.planFree, onTap: () => context.push('/settings/plan')),
-        divider,
+        if (ref.watch(entryAvailableProvider(Entry.plan))) ...[
+          row(key: const Key('prof-plan'), icon: 'star', iconBg: t.accentSoft, iconFg: t.accent, caption: l.settingsProfilePlan, value: plan == PlanId.team ? l.planTeam : l.planFree, onTap: () => context.push('/settings/plan')),
+          divider,
+        ],
         row(key: const Key('prof-sync'), icon: offline ? 'cloud_off' : 'cloud_sync', iconBg: offline ? t.warnSoft : t.infoSoft, iconFg: offline ? t.warn : t.info, caption: l.settingsSyncTitle, value: sync, onTap: () => context.push('/notes/sync')),
       ]),
     );
