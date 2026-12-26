@@ -3109,7 +3109,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsA11yContrastHint =>
-      'Chữ phụ và đường viền đậm hơn. Cộng với cài đặt của máy.';
+      'Chữ phụ và đường viền rõ hơn. Cộng với cài đặt của máy.';
 
   @override
   String get settingsA11yBold => 'Chữ đậm';

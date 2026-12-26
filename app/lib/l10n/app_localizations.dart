@@ -5659,7 +5659,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsA11yContrastHint.
   ///
   /// In vi, this message translates to:
-  /// **'Chữ phụ và đường viền đậm hơn. Cộng với cài đặt của máy.'**
+  /// **'Chữ phụ và đường viền rõ hơn. Cộng với cài đặt của máy.'**
   String get settingsA11yContrastHint;
 
   /// No description provided for @settingsA11yBold.

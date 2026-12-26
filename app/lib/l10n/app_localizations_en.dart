@@ -3155,7 +3155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsA11yContrastHint =>
-      'Darker secondary text and borders. Added to the device setting.';
+      'Clearer secondary text and borders. Added to the device setting.';
 
   @override
   String get settingsA11yBold => 'Bold text';

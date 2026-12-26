@@ -961,7 +961,7 @@
   "settingsA11yMotion": "Reduce motion",
   "settingsA11yMotionHint": "Turns off screen transitions and effects. Added to the device setting.",
   "settingsA11yContrast": "Increase contrast",
-  "settingsA11yContrastHint": "Darker secondary text and borders. Added to the device setting.",
+  "settingsA11yContrastHint": "Clearer secondary text and borders. Added to the device setting.",
   "settingsA11yBold": "Bold text",
   "settingsA11yBoldHint": "Makes text bolder for easier reading. Added to the device setting.",
   "settingsTextTitle": "Text size and accessibility",
