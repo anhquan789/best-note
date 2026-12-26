@@ -95,7 +95,8 @@ void main() {
   test('lỗi quyền: không tự thử lại', () async {
     pullError = const DocPermissionDenied();
     await coord.syncNow();
-    expect((coord.status.mode, sched.active), (SyncMode.error, isEmpty));
+    expect(coord.status.mode, SyncMode.error);
+    expect(sched.active, isEmpty);
   });
 
   test('ngoại tuyến, đăng xuất, chỉ Wi-Fi hay bị hủy thì bỏ hẹn', () async {
