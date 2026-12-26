@@ -26,6 +26,7 @@ import '../../data/reminders/task_reminders.dart';
 import '../../data/repositories/tasks_repository.dart';
 import '../../data/tasks/note_tasks.dart';
 import 'note_checkdue_strings.dart';
+import 'note_gone.dart';
 
 /// SCR-NOTE-CHECKDUE (Gói WP-04, lát 2) — các việc cần làm của một ghi chú kèm hạn và nhắc: chip hạn tô theo trạng thái (hôm nay, quá hạn, chưa đặt),
 /// chạm một việc để đặt hạn/giờ/người nhận/mức nhắc (cùng sheet giao việc của trình soạn thảo). Việc có hạn tự hiện ở Việc đến hạn của Lịch.
@@ -91,10 +92,10 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
     final role = ref.watch(currentRoleProvider);
     final Widget body = docAsync.when(
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
-      error: (_, _) => StateBlock(
+      error: (e, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
         title: context.edDue.loadError,
-        text: '',
+        text: noteGone(e) ? context.l10n.noteStyleNotFoundText : '',
         actions: [PillButton(label: context.edDue.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
       ),
       data: (doc) {

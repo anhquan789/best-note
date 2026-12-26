@@ -161,6 +161,7 @@
 | [note-textstyle-table](note-textstyle-table/README.md) | Kiểu chữ, tô sáng và bảng trong ghi chú | WP-04 | `SCR-NOTE-TEXTSTYLE`, `SCR-NOTE-TABLE` |
 | [note-versions-more](note-versions-more/README.md) | Lịch sử phiên bản: so sánh, đặt tên, dòng thời gian (lát 2) | WP-06 | `SCR-VER-COMPARE`, `SCR-VER-NAME`, `SCR-VER-SCRUB` |
 | [note-versions-ui](note-versions-ui/README.md) | Lịch sử, xem và khôi phục phiên bản ghi chú |  |  |
+| [note-view-live](note-view-live/README.md) | Q285: màn xem ghi chú tự cập nhật |  |  |
 | [notes-fab-hold-hint](notes-fab-hold-hint/README.md) | Danh sách ghi chú: giữ nút "+" để chọn mẫu, kèm chú thích lần đầu | WP-19 | `SCR-NOTE-LIST` |
 | [notes-loading-status](notes-loading-status/README.md) | Màn Ghi chú không báo "Đã đồng bộ" khi chưa tải được |  |  |
 | [notes-sync-pill-truth](notes-sync-pill-truth/README.md) | Viên đồng bộ nói đúng trạng thái |  |  |

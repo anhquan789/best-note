@@ -22,6 +22,7 @@ import '../../data/providers/note_view_providers.dart';
 import '../../data/providers/notes_providers.dart';
 import '../../data/providers/tags_providers.dart';
 import 'note_export_strings.dart';
+import 'note_gone.dart';
 
 /// SCR-NOTE-EXPORT (Gói WP-05, lát 1) — xuất một ghi chú ra tệp Markdown hoặc Văn bản ngay trên máy (dùng được khi ngoại tuyến); PDF cần bộ tạo PDF chưa có ở bản này nên báo "chưa khả dụng".
 /// Sau khi tạo: tên tệp, dung lượng, xem trước vài dòng, nút Chia sẻ (chưa khả dụng ở bản release cho tới khi nối `share_plus`). Bình luận/tệp đính kèm chưa đưa vào tệp.
@@ -100,10 +101,10 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
 
     final Widget body = async.when(
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
-      error: (_, _) => StateBlock(
+      error: (e, _) => StateBlock(
         art: AppIcon('alert', size: AppTokens.s10, color: t.danger),
         title: context.edExp.loadError,
-        text: '',
+        text: noteGone(e) ? context.l10n.noteStyleNotFoundText : '',
         actions: [PillButton(label: context.edExp.retry, kind: BtnKind.tonal, expand: false, onTap: () => ref.invalidate(noteViewDocProvider(widget.noteId)))],
       ),
       data: (doc) {
