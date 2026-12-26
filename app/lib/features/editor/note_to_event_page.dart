@@ -1,3 +1,4 @@
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/utils/quick_parse.dart' show QuickLang;
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -62,9 +63,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     final l10n = context.l10n;
     try {
       final e = await ref.read(eventFromHitProvider)(title: input.title, hit: hit, minute: input.minute, length: input.length, colorIndex: input.colorIndex);
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), strings.savedOffline, saved: true) : strings.createdEvent(e.title)), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id)))));
+      showAppSnackBar(messenger..hideCurrentSnackBar(), offline ? offlineCopy(l10n, ref.read(syncBlockProvider), strings.savedOffline, saved: true) : strings.createdEvent(e.title), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id))));
     } on CalendarException catch (e) {
       messenger
         ..hideCurrentSnackBar()

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,7 +40,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
   void _toast(String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(context);
     bar.hideCurrentSnackBar();
-    bar.showSnackBar(SnackBar(content: Text(m), action: action));
+    showAppSnackBar(bar, m, action: action);
   }
 
   Future<bool> _run(Future<void> Function() op) async {
