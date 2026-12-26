@@ -176,6 +176,7 @@
 - Máy chủ dọn thùng rác quá 30 ngày ở không gian chung. _(nguồn: docs/features/empty-trash-function)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
+- Trước đây màn Tìm trong ghi chú bỏ qua ô bảng nên báo "Không có" dù chữ nằm trong bảng. _(nguồn: docs/features/find-replace-tables)_
 - "Không thư mục" và "Tất cả ghi chú" là số thật, không phải số mẫu 4 của prototype. _(nguồn: docs/features/folders-real-count)_
 - Số ghi chú của từng thư mục đổi theo khi ghi chú được thêm, chuyển, xóa; thư mục và thẻ kéo từ máy chủ về tự hiện. _(nguồn: docs/features/folders-tags-refresh)_
 - **Lỗi:** tắt "Rung phản hồi" không có tác dụng; "Âm thanh thao tác" được lưu nhưng không nơi nào phát tiếng. _(nguồn: docs/features/haptics-setting-effect)_
@@ -235,6 +236,7 @@
 - Lý do từ chối đồng bộ bằng câu dễ hiểu. _(nguồn: docs/features/sync-reject-reasons)_
 - Từ Cài đặt, người dùng mở được "Trung tâm đồng bộ" (hàng đợi chưa gửi, xung đột, thay đổi bị từ chối) thay vì gặp thông báo "Màn này sẽ có ở bước sau". _(nguồn: docs/features/sync-status)_
 - Lần đầu **nối đồng bộ Firestore vào app**, nhưng an toàn theo quyết định của chủ dự án: **mặc định TẮT**, hỏi **một lần**, chỉ chạy khi đủ **ba điều kiện**, ghi chú khóa **không… _(nguồn: docs/features/sync-status-real)_
+- Ô của bảng được gửi lên dạng mảng lồng mảng (cells: [["a","b"]]). _(nguồn: docs/features/table-sync)_
 - **Lỗi:** màn trống hứa "cả team cùng xem" cả khi đang ở không gian cá nhân hoặc đồng bộ chưa chạy. _(nguồn: docs/features/team-copy-personal)_
 - **Lỗi:** app để mở qua nửa đêm (hoặc mở lại từ nền) thì nhãn theo ngày đứng yên: ghi chú vẫn ghi "08:00" thay vì "Hôm qua". _(nguồn: docs/features/time-labels-past-midnight)_
 - Chuyển quyền chủ không tự lấy lại được, nên trước khi giữ nút phải thấy rõ đang giao cho ai, kể cả khi người đó chưa đặt tên. _(nguồn: docs/features/transfer-show-target)_

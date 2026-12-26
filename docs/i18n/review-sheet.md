@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3337; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3734 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3336; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -420,7 +420,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3337)
+## Còn lại (3336)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1250,8 +1250,6 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `settingsA11yHead` | settings | (nhóm: settings) | Trợ năng | Accessibility | アクセシビリティ |  |  |
 | `settingsA11yMotion` | settings | (nhóm: settings) | Giảm chuyển động | Reduce motion | モーションを減らす |  |  |
 | `settingsA11yMotionHint` | settings | (nhóm: settings) | Tắt hoạt ảnh chuyển màn hình và hiệu ứng. Cộng với cài đặt của máy. | Turns off screen transitions and effects. Added to the device setting. | 画面遷移とエフェクトをオフにします。端末の設定に加えて適用されます。 |  |  |
-| `settingsA11yContrast` | settings | (nhóm: settings) | Tăng độ tương phản | Increase contrast | コントラストを上げる |  |  |
-| `settingsA11yContrastHint` | settings | (nhóm: settings) | Chữ phụ và đường viền đậm hơn. Cộng với cài đặt của máy. | Darker secondary text and borders. Added to the device setting. | 補助テキストと枠線をはっきりさせます。端末の設定に加えて適用されます。 |  |  |
 | `settingsA11yBold` | settings | (nhóm: settings) | Chữ đậm | Bold text | 太字 |  |  |
 | `settingsA11yBoldHint` | settings | (nhóm: settings) | Làm đậm chữ cho dễ đọc. Cộng với cài đặt của máy. | Makes text bolder for easier reading. Added to the device setting. | 文字を太くして読みやすくします。端末の設定に加えて適用されます。 |  |  |
 | `settingsTextTitle` | settings | (nhóm: settings) | Cỡ chữ và trợ năng | Text size and accessibility | 文字サイズとアクセシビリティ |  |  |
@@ -2723,6 +2721,7 @@ Tổng: 3735 chuỗi; pháp lý 53; có tham số/số nhiều 345; còn lại 3
 | `syncRejReasonPurged` | sync | (nhóm: sync) | Mục này đã bị xóa vĩnh viễn ở nơi khác. Giữ lại nội dung bạn cần rồi bỏ thay đổi. | This item was permanently deleted elsewhere. Keep what you need, then discard the change. | この項目は別の場所で完全に削除されました。必要な内容を残してから破棄してください。 |  |  |
 | `syncRejReasonTooLarge` | sync | (nhóm: sync) | Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn. | The content is too large to sync (about 900 KB at most). Split it into several shorter notes. | 内容が大きすぎて同期できません（上限は約900KB）。短いノートに分けてください。 |  |  |
 | `syncRejReasonApp` | sync | (nhóm: sync) | Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy. | The app could not send this change. Update the app; your content is still on this device. | アプリがこの変更を送信できませんでした。アプリを更新してください。内容は端末に残っています。 |  |  |
+| `syncRejReasonInvalidData` | sync | (nhóm: sync) | Máy chủ không nhận dữ liệu của thay đổi này nên nó chưa được đồng bộ. Nội dung vẫn còn trên máy; chép lại nếu cần, hoặc cập nhật ứng dụng rồi sửa lại. | The server could not accept the data in this change, so it was not synced. Your content is still on this device; copy it if needed, or update the app and edit again. | サーバーがこの変更のデータを受け付けられないため、同期されませんでした。内容は端末に残っています。必要ならコピーするか、アプリを更新してもう一度編集してください。 |  |  |
 | `syncRejReasonUnknown` | sync | (nhóm: sync) | Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại. | The server did not accept this change. Your content is still on this device; copy it if needed and try editing again. | サーバーがこの変更を受け付けませんでした。内容は端末に残っています。必要ならコピーして、もう一度編集してください。 |  |  |
 | `syncRejDefaultReason` | sync | (nhóm: sync) | Máy chủ không nhận thay đổi này. | The server didn't accept this change. | サーバーがこの変更を受け付けませんでした。 |  |  |
 | `syncRejOthersOk` | sync | (nhóm: sync) | Các thay đổi khác của bạn vẫn đồng bộ bình thường. | Your other changes are still syncing normally. | ほかの変更は通常どおり同期されます。 |  |  |

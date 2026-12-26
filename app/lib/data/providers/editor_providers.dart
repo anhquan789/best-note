@@ -175,10 +175,19 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     final blocks = [
       for (final b in _s.doc.blocks)
         () {
-          final ranges = [for (final m in matches) if (m.blockId == b.id && m.end <= b.text.length) (m.start, m.end)];
-          if (b.isTable || ranges.isEmpty) return b;
+          final mine = [for (final m in matches) if (m.blockId == b.id && m.inCell == b.isTable) m];
+          if (mine.isEmpty) return b;
           before.add(b);
-          final r = replaceRanges(b.text, b.spans, ranges, replacement);
+          if (b.isTable) {
+            return b.copyWith(cells: [
+              for (var r = 0; r < b.cells.length; r++)
+                [
+                  for (var c = 0; c < b.cells[r].length; c++)
+                    replaceRanges(b.cells[r][c], const [], [for (final m in mine) if (m.row == r && m.col == c && m.end <= b.cells[r][c].length) (m.start, m.end)], replacement).text,
+                ],
+            ]);
+          }
+          final r = replaceRanges(b.text, b.spans, [for (final m in mine) if (m.end <= b.text.length) (m.start, m.end)], replacement);
           return b.copyWith(text: r.text, spans: r.spans);
         }(),
     ];

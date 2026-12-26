@@ -8293,6 +8293,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'アプリがこの変更を送信できませんでした。アプリを更新してください。内容は端末に残っています。';
 
   @override
+  String get syncRejReasonInvalidData =>
+      'サーバーがこの変更のデータを受け付けられないため、同期されませんでした。内容は端末に残っています。必要ならコピーするか、アプリを更新してもう一度編集してください。';
+
+  @override
   String get syncRejReasonUnknown =>
       'サーバーがこの変更を受け付けませんでした。内容は端末に残っています。必要ならコピーして、もう一度編集してください。';
 

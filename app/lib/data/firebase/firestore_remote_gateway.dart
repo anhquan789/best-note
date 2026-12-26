@@ -101,6 +101,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
       return const PushRejected('permission_denied');
     } on _BadPayload catch (e) {
       return PushRejected('bad_payload:${e.why}');
+    } on DocInvalid {
+      return const PushRejected('invalid_data'); // gửi lại cũng bị từ chối: đưa vào mục bị từ chối, không chặn thao tác khác
     }
   }
 
@@ -317,7 +319,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
 
     if (p.containsKey('title')) out['title'] = typed<String>('title');
     if (p.containsKey('folderId')) out['folderId'] = typed<String>('folderId');
-    if (p.containsKey('blocks')) out['blocks'] = typed<List>('blocks');
+    if (p.containsKey('blocks')) out['blocks'] = _storableBlocks(typed<List>('blocks')!);
     if (p.containsKey('tagIds')) {
       final t = typed<List>('tagIds')!;
       if (t.any((e) => e is! String)) throw const _BadPayload('tagIds');
@@ -339,6 +341,10 @@ class FirestoreRemoteGateway implements RemoteGateway {
     }
     return out;
   }
+
+  /// Firestore không nhận mảng lồng trực tiếp: ô của bảng (`cells`) lưu thành chuỗi JSON (`tableCellsFromJson` đọc được cả hai dạng).
+  /// Đổi ở ranh giới này để thao tác đã xếp trong outbox trước đó (ô còn là mảng) cũng đẩy được.
+  List<Object?> _storableBlocks(List<Object?> blocks) => [for (final b in blocks) b is Map && b['cells'] is List ? {...b, 'cells': jsonEncode(b['cells'])} : b];
 
   /// Bản máy chủ dạng JSON cho người dùng gộp (BẮT BUỘC có `revision`); chỉ gồm trường nội dung/thuộc tính, không lộ trường nội bộ.
   String _remoteJson(_Kind k, String id, Map<String, Object?> d) {

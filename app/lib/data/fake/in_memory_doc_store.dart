@@ -55,6 +55,12 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
   /// Khác null: người nghe mới nhận lỗi này thay vì dữ liệu.
   Object? failOnListen;
 
+  static bool _nested(Object? v, [bool inList = false]) {
+    if (v is List) return inList || v.any((e) => _nested(e, true));
+    if (v is Map) return v.values.any(_nested);
+    return false;
+  }
+
   Object? _copy(Object? v) {
     if (v is List) return [for (final e in v) _copy(e)];
     if (v is Map) return {for (final e in v.entries) '${e.key}': _copy(e.value)};
@@ -110,6 +116,9 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
 
   @override
   Future<void> commit(List<DocWrite> writes) async {
+    for (final w in writes) {
+      if (!w.isDelete && _nested(w.data)) throw DocInvalid(w.path); // như Firestore: cả lô không được ghi
+    }
     final stamp = _now();
     for (final w in writes) {
       if (w.isDelete) {

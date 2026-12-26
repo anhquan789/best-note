@@ -1,4 +1,5 @@
 import '../../core/utils/inline_spans.dart';
+import '../../core/utils/note_find.dart' show FindBlock;
 import '../../core/utils/note_table.dart';
 
 /// Loại khối trong nội dung ghi chú. Trùng với mô hình khối của mẫu ghi chú (tiêu đề ghi chú là trường riêng).
@@ -103,3 +104,13 @@ class NoteDocument {
   int get taskTotal => blocks.where((b) => b.kind == DocBlockKind.task && b.text.trim().isNotEmpty).length;
   int get taskDone => blocks.where((b) => b.kind == DocBlockKind.task && b.done && b.text.trim().isNotEmpty).length;
 }
+
+/// Chữ để tìm trong ghi chú theo thứ tự đọc: khối chữ, rồi các ô bảng theo hàng và cột (SCR-NOTE-FIND).
+List<FindBlock> findBlocksOf(NoteDocument doc) => [
+      for (final b in doc.blocks)
+        if (b.isTable)
+          for (var r = 0; r < b.cells.length; r++)
+            for (var c = 0; c < b.cells[r].length; c++) FindBlock(b.id, b.cells[r][c], row: r, col: c)
+        else
+          FindBlock(b.id, b.text),
+    ];

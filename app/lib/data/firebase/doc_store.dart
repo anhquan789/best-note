@@ -93,6 +93,14 @@ class DocUnavailable implements Exception {
   String toString() => 'DocUnavailable';
 }
 
+/// Máy chủ không nhận DỮ LIỆU (invalid-argument, ví dụ mảng lồng trong mảng): gửi lại cũng vậy nên không thử lại.
+class DocInvalid implements Exception {
+  const DocInvalid([this.detail = '']);
+  final String detail;
+  @override
+  String toString() => 'DocInvalid $detail';
+}
+
 /// Rules từ chối (không đủ quyền): không thử lại.
 class DocPermissionDenied implements Exception {
   const DocPermissionDenied({this.op, this.path});
