@@ -2,10 +2,12 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/skeleton.dart';
+import 'package:best_note/core/utils/calendar_dates.dart';
 import 'package:best_note/data/daily/daily_note.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/providers/daily_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/features/calendar/daily_note_page.dart';
 import 'package:best_note/features/editor/note_find_page.dart';
@@ -45,7 +47,7 @@ void main() {
     }
   }
 
-  Future<void> open(WidgetTester tester, Widget page, NoteRecord start) async {
+  Future<void> open(WidgetTester tester, Widget page, NoteRecord start, {Future<void> Function()? before}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
@@ -58,6 +60,7 @@ void main() {
       clockProvider.overrideWithValue(() => _day),
     ]);
     await tester.runAsync(() => db.notes.upsert(start));
+    if (before != null) await tester.runAsync(before);
     await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: InheritedGoRouter(goRouter: GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => const SizedBox())]), child: Scaffold(body: page)))));
     await settle(tester);
   }
@@ -107,6 +110,17 @@ void main() {
   testWidgets('ghi chú ngày bị xóa ở máy khác: hiện thông báo, không còn ô soạn hay nút tạo', (tester) async {
     await open(tester, DailyNotePage(day: _day), rec(daily(), 'nội dung', 1));
     await pulled(tester, rec(daily(), 'nội dung', 2, deletedAt: _day));
+    expect(find.byKey(const Key('daily-editor')), findsNothing);
+    expect(find.text('Ghi chú có thể đã bị xóa hoặc chuyển vào thùng rác.'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('mở từ lịch ngày khi ghi chú ngày đang ở thùng rác: không hiện ô soạn (gõ vào sẽ mất chữ)', (tester) async {
+    // Lịch ngày đang theo dõi provider nên giá trị null đã có sẵn trước khi mở màn.
+    await open(tester, DailyNotePage(day: _day), rec(daily(), 'nội dung', 1, deletedAt: _day), before: () async {
+      c.listen(dailyNoteProvider(dateKey(_day)), (_, _) {});
+      await c.read(dailyNoteProvider(dateKey(_day)).future);
+    });
     expect(find.byKey(const Key('daily-editor')), findsNothing);
     expect(find.text('Ghi chú có thể đã bị xóa hoặc chuyển vào thùng rác.'), findsOneWidget);
     await close(tester);
