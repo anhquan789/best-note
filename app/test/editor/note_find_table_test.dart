@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../a11y/token_contrast_test.dart' show contrast;
+
 /// Q271: tìm và thay thế trong ô bảng.
 class _Owner extends CurrentRoleNotifier {
   @override
@@ -50,13 +52,13 @@ Future<void> _settle(WidgetTester tester) async {
   }
 }
 
-Future<_Repo> _pump(WidgetTester tester) async {
+Future<_Repo> _pump(WidgetTester tester, {Brightness brightness = Brightness.light}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final repo = _Repo();
   await tester.pumpWidget(ProviderScope(
     overrides: [currentRoleProvider.overrideWith(_Owner.new), noteDocumentsRepositoryProvider.overrideWithValue(repo)],
-    child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: NoteFindPage(noteId: 'x'))),
+    child: MaterialApp(theme: buildTheme(brightness), home: const Scaffold(body: NoteFindPage(noteId: 'x'))),
   ));
   await _settle(tester);
   return repo;
@@ -101,6 +103,21 @@ void main() {
     await tester.enterText(find.byKey(const Key('find-field')), 'Minh');
     await _settle(tester);
     expect(_currentCell(tester), '2-0');
+    await _close(tester);
+  });
+
+  testWidgets('chỗ đang chọn dùng chữ tối trên nền hổ phách (đọc được ở chế độ tối)', (tester) async {
+    await _pump(tester, brightness: Brightness.dark);
+    await tester.enterText(find.byKey(const Key('find-field')), 'Anh');
+    await _settle(tester);
+    final text = tester.widget<Text>(find.descendant(of: find.byKey(const Key('cell-t-1-1')), matching: find.byType(Text)));
+    TextStyle? cur;
+    text.textSpan!.visitChildren((s) {
+      if (s is TextSpan && s.style?.backgroundColor == AppTokens.dark.accent) cur = s.style;
+      return true;
+    });
+    expect(cur?.color, AppTokens.dark.onAccent);
+    expect(contrast(AppTokens.dark.onAccent, AppTokens.dark.accent), greaterThan(4.5));
     await _close(tester);
   });
 

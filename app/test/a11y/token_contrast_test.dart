@@ -32,6 +32,8 @@ final pairs = <Pair>[
   ('primary / surface2', (t) => t.primary, (t) => t.surface2),
   ('primary / primarySoft', (t) => t.primary, (t) => t.primarySoft),
   ('primaryInk / primary', (t) => t.primaryInk, (t) => t.primary),
+  ('onAccent / accent', (t) => t.onAccent, (t) => t.accent),
+  ('ink / accentSoft', (t) => t.ink, (t) => t.accentSoft),
   ('danger / surface', (t) => t.danger, (t) => t.surface),
   ('danger / bg', (t) => t.danger, (t) => t.bg),
   ('danger / dangerSoft', (t) => t.danger, (t) => t.dangerSoft),
