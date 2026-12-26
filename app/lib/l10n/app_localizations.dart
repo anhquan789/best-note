@@ -6220,6 +6220,54 @@ abstract class AppLocalizations {
   /// **'Dùng khi tạo nhanh một sự kiện mà bạn chưa chọn giờ kết thúc.'**
   String get settingsCalDurationHint;
 
+  /// No description provided for @settingsCalWork.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ làm việc'**
+  String get settingsCalWork;
+
+  /// No description provided for @settingsCalWorkHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch Ngày và Tuần tô nền khung giờ này.'**
+  String get settingsCalWorkHint;
+
+  /// No description provided for @settingsCalWorkFrom.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ'**
+  String get settingsCalWorkFrom;
+
+  /// No description provided for @settingsCalWorkTo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đến'**
+  String get settingsCalWorkTo;
+
+  /// No description provided for @settingsCalWorkStartEarlier.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu sớm hơn 30 phút'**
+  String get settingsCalWorkStartEarlier;
+
+  /// No description provided for @settingsCalWorkStartLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu muộn hơn 30 phút'**
+  String get settingsCalWorkStartLater;
+
+  /// No description provided for @settingsCalWorkEndEarlier.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc sớm hơn 30 phút'**
+  String get settingsCalWorkEndEarlier;
+
+  /// No description provided for @settingsCalWorkEndLater.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết thúc muộn hơn 30 phút'**
+  String get settingsCalWorkEndLater;
+
   /// No description provided for @settingsCalDisplay.
   ///
   /// In vi, this message translates to:

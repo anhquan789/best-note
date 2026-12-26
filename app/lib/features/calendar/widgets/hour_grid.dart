@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/state/prefs.dart' show WorkingHours;
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../../../core/utils/calendar_dates.dart';
@@ -29,7 +30,11 @@ class HourGrid extends StatefulWidget {
     this.onTapEvent,
     this.onCreateRange,
     this.onChangeEvent,
+    this.workingHours,
   });
+
+  /// Khung giờ làm việc được tô nền ở mọi cột (giờ đồng hồ của múi giờ đang xem); null = không tô.
+  final WorkingHours? workingHours;
 
   final ScrollController controller;
   final List<DateTime> days;
@@ -201,6 +206,9 @@ class _HourGridState extends State<HourGrid> {
             return SizedBox(
               height: AppTokens.s6 * hh + AppTokens.s4,
               child: Stack(children: [
+                if (widget.workingHours case final work?)
+                  for (var i = 0; i < n; i++)
+                    Positioned(key: Key('work-band-$i'), left: gw + colW * i, width: colW, top: work.start / 60 * hh, height: (work.end - work.start) / 60 * hh, child: ColoredBox(color: t.primarySoft)),
                 if (todayCol >= 0) Positioned(left: gw + colW * todayCol, width: colW, top: 0, bottom: 0, child: ColoredBox(color: t.accent.withValues(alpha: .08))),
                 for (var h = 0; h < 24; h++) ...[
                   Positioned(left: gw, right: 0, top: h * hh, child: Container(height: AppTokens.dPx, color: t.line)),

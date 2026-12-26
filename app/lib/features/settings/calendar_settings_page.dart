@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/state/app_state.dart' show calendarLabelsProvider;
 import '../../core/state/prefs.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -15,7 +16,7 @@ import 'settings_l10n.dart';
 /// Phần "Hiển thị": công tắc hiện số tuần ISO ở lịch tháng.
 /// Phần "Khi mở lịch": kiểu xem mặc định (Tháng/Tuần/Ngày/Danh sách).
 /// Lời nhắc mặc định cho sự kiện tạo mới, riêng có giờ và cả ngày (Q269).
-/// TODO(chờ chủ dự án): giờ làm việc của prototype.
+/// Giờ làm việc (Q276): lịch Ngày và Tuần tô nền khung giờ này.
 class CalendarSettingsPage extends ConsumerWidget {
   const CalendarSettingsPage({super.key});
 
@@ -128,6 +129,7 @@ class CalendarSettingsPage extends ConsumerWidget {
             ),
           ),
         ),
+        const _WorkingHoursSection(),
       ]),
     );
   }
@@ -177,5 +179,61 @@ class _ReminderChoices extends ConsumerWidget {
         ]),
       ]),
     );
+  }
+}
+
+/// Giờ bắt đầu và kết thúc, chỉnh từng 30 phút bằng nút (dùng được với trình đọc màn hình).
+class _WorkingHoursSection extends ConsumerWidget {
+  const _WorkingHoursSection();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = context.tokens;
+    final l = context.l10n;
+    final work = ref.watch(workingHoursProvider);
+    final labels = ref.watch(calendarLabelsProvider);
+    final notifier = ref.read(workingHoursProvider.notifier);
+    String time(int m) => m == 24 * 60 && labels.use24h ? '24:00' : labels.hm(DateTime(2000, 1, 1, m ~/ 60 % 24, m % 60));
+
+    Widget row(String id, String title, int value, void Function(int) set, String earlier, String later) {
+      Widget button(String suffix, String icon, String label, int next) {
+        final ok = WorkingHours(id == 'start' ? next : work.start, id == 'end' ? next : work.end).isValid;
+        return Semantics(
+          button: true,
+          enabled: ok,
+          label: label,
+          excludeSemantics: true,
+          onTap: ok ? () => set(next) : null,
+          child: GestureDetector(
+            key: Key('cal-work-$id-$suffix'),
+            behavior: HitTestBehavior.opaque,
+            onTap: ok ? () => set(next) : null,
+            child: Container(
+              width: AppTokens.touch,
+              height: AppTokens.touch,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: t.surface2, shape: BoxShape.circle),
+              child: AppIcon(icon, color: ok ? t.ink : t.ink3.withValues(alpha: .4)),
+            ),
+          ),
+        );
+      }
+
+      return Row(children: [
+        Expanded(child: Text(title, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700))),
+        button('earlier', 'minus', earlier, value - workingHoursStep),
+        ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.d80), child: Semantics(liveRegion: true, child: Text(time(value), textAlign: TextAlign.center, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)))),
+        button('later', 'plus', later, value + workingHoursStep),
+      ]);
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(padding: const EdgeInsets.only(top: AppTokens.s6, bottom: AppTokens.s2), child: Semantics(header: true, child: Text(l.settingsCalWork, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)))),
+      Text(l.settingsCalWorkHint, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
+      const SizedBox(height: AppTokens.s3),
+      row('start', l.settingsCalWorkFrom, work.start, notifier.setStart, l.settingsCalWorkStartEarlier, l.settingsCalWorkStartLater),
+      const SizedBox(height: AppTokens.s2),
+      row('end', l.settingsCalWorkTo, work.end, notifier.setEnd, l.settingsCalWorkEndEarlier, l.settingsCalWorkEndLater),
+    ]);
   }
 }
