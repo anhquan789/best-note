@@ -235,6 +235,7 @@ class SyncCoordinator {
     _retry?.cancel();
     SyncReport? report;
     var failed = false;
+    var stuck = false; // có bản ghi bị hoãn vì lỗi bất ngờ: vẫn tải về nhưng trạng thái là lỗi
     String? errorCode, errorDetail;
     void fail(Object e, StackTrace st) {
       failed = true;
@@ -258,6 +259,12 @@ class SyncCoordinator {
       _set(_with(SyncMode.syncing, pending: c.pending, conflicts: c.conflict, rejected: c.rejected));
       try {
         report = await engine.syncOnce();
+        stuck = false;
+        if (!report.stoppedOffline && report.error != null) {
+          stuck = true;
+          errorDetail = describeSyncError(report.error!);
+          onError?.call(report.error!, report.errorStack ?? StackTrace.current);
+        }
         if (report.stoppedOffline) {
           if (report.error != null) {
             fail(report.error!, report.errorStack ?? StackTrace.current);
@@ -279,13 +286,13 @@ class SyncCoordinator {
       }
     } while (_again && _online && !_disposed && !failed);
     if (_disposed) return report;
-    if (_online) onFinished?.call(!failed);
+    if (_online) onFinished?.call(!failed && !stuck);
     final c = await _counts();
     final mode = !_eligible()
         ? SyncMode.disabled
         : !_online
         ? SyncMode.offline
-        : failed
+        : failed || stuck
             ? SyncMode.error
             : (c.total == 0 ? SyncMode.synced : SyncMode.pending);
     _set(SyncStatus(mode: mode, pending: c.pending, conflicts: c.conflict, rejected: c.rejected, lastSyncedAt: mode == SyncMode.synced ? now() : _status.lastSyncedAt, errorCode: mode == SyncMode.error ? errorCode : null, errorDetail: mode == SyncMode.error ? errorDetail : null));

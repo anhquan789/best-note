@@ -8291,6 +8291,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'サーバーがこの変更のデータを受け付けられないため、同期されませんでした。内容は端末に残っています。必要ならコピーするか、アプリを更新してもう一度編集してください。';
 
   @override
+  String get syncRejReasonUnexpected =>
+      'この変更の送信中にエラーが繰り返し発生したため、いったん保留にしました。内容は端末に残っています。アプリを更新してから、もう一度送信してください。';
+
+  @override
   String get syncRejReasonUnknown =>
       'サーバーがこの変更を受け付けませんでした。内容は端末に残っています。必要ならコピーして、もう一度編集してください。';
 

@@ -8626,6 +8626,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Máy chủ không nhận dữ liệu của thay đổi này nên nó chưa được đồng bộ. Nội dung vẫn còn trên máy; chép lại nếu cần, hoặc cập nhật ứng dụng rồi sửa lại.';
 
   @override
+  String get syncRejReasonUnexpected =>
+      'Ứng dụng gặp lỗi khi gửi thay đổi này nhiều lần liên tiếp nên đã tạm để riêng. Nội dung vẫn còn trên máy; cập nhật ứng dụng rồi thử gửi lại.';
+
+  @override
   String get syncRejReasonUnknown =>
       'Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại.';
 
