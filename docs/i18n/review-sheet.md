@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3714 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3318; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3719 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3323; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -418,7 +418,7 @@ Tổng: 3714 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3318)
+## Còn lại (3323)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3740,3 +3740,8 @@ Tổng: 3714 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `connectivityResultNowLocal` | connectivity | (nhóm: connectivity) | Làm được ngay. Thay đổi lưu trên máy này. | Works right away. The change is saved on this device. | すぐにできます。変更はこの端末に保存されます。 |  |  |
 | `settingsSyncRuleNoneLocal` | settings | (nhóm: settings) | Giữ lại trên máy này. | Keep on this device. | この端末に保持します。 |  |  |
 | `shareSendFailed` | share | (nhóm: share) | Chưa gửi được. Bạn vẫn sao chép được. | Couldn't send. You can still copy it. | 送信できませんでした。コピーは引き続き使えます。 |  |  |
+| `settingsCalReminder` | settings | (nhóm: settings) | Lời nhắc mặc định | Default reminder | 既定のリマインダー |  |  |
+| `settingsCalReminderHint` | settings | (nhóm: settings) | Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được. | Only for new events. You can still change each event. | 新しい予定にのみ適用されます。予定ごとに変更できます。 |  |  |
+| `settingsCalReminderTimed` | settings | (nhóm: settings) | Sự kiện có giờ | Timed events | 時刻のある予定 |  |  |
+| `settingsCalReminderAllDay` | settings | (nhóm: settings) | Sự kiện cả ngày (nhắc theo mốc 9:00) | All-day events (counted from 9:00) | 終日の予定（9:00を基準） |  |  |
+| `settingsCalReminderSameDay` | settings | (nhóm: settings) | 9:00 cùng ngày | 9:00 same day | 当日9:00 |  |  |
