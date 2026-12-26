@@ -1288,7 +1288,7 @@ class _Toolbar extends StatelessWidget {
                         height: AppTokens.touch,
                         alignment: Alignment.center,
                         decoration: on & flag != 0 ? BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rSm)) : null,
-                        child: Text(glyph, style: gs.copyWith(color: on & flag != 0 ? t.primary : t.ink)),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text(glyph, style: gs.copyWith(color: on & flag != 0 ? t.primary : t.ink))),
                       ),
                     ),
                   );
@@ -1393,7 +1393,7 @@ class _TaskChip extends StatelessWidget {
       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (who != null) ...[
-          Container(width: AppTokens.d20, height: AppTokens.d20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: Text(who.initial, style: ts(t.onColor, AppTokens.tMicro, w: FontWeight.w800, h: 1))),
+          Container(width: AppTokens.d20, height: AppTokens.d20, alignment: Alignment.center, decoration: BoxDecoration(color: palette[who.colorIndex % palette.length], shape: BoxShape.circle), child: FittedBox(fit: BoxFit.scaleDown, child: Text(who.initial, style: ts(t.onColor, AppTokens.tMicro, w: FontWeight.w800, h: 1)))),
           const SizedBox(width: AppTokens.s1h),
         ],
         Text(labels.dayMonth(task.dayIn(tz)), style: ts(t.primary, AppTokens.tXs, w: FontWeight.w700, h: 1.2)),

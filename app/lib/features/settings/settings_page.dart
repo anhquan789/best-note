@@ -270,7 +270,7 @@ class _GroupCard extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(context.l10n.settingsGroupTitle(group), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
-                      Text(context.l10n.settingsGroupDesc(group), maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+                      Text(context.l10n.settingsGroupDesc(group), style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
                     ]),
                   ),
                   const SizedBox(width: AppTokens.s2),
@@ -319,7 +319,7 @@ class _ItemRow extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 if (path != null) Text(path!, style: ts(t.ink3, AppTokens.tXs, h: 1.2)),
                 Text(name, style: ts(fg, AppTokens.tBody, w: FontWeight.w600, h: 1.3)),
-                if (desc != null && path == null) Text(desc, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
+                if (desc != null && path == null) Text(desc, style: ts(t.ink3, AppTokens.tXs, h: 1.3)),
               ]),
             ),
             if (value != null) Padding(padding: const EdgeInsets.only(left: AppTokens.s2), child: Text(value!, style: ts(t.ink2, AppTokens.tSm))),
