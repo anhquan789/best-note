@@ -13064,4 +13064,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get findReplaceFailed =>
       'Couldn\'t replace. Reopen the note and try again.';
+
+  @override
+  String trashDeletedAt(String when) {
+    return 'Deleted · $when';
+  }
 }

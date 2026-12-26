@@ -12574,4 +12574,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get findReplaceFailed => 'Chưa thay được. Mở lại ghi chú rồi thử lại.';
+
+  @override
+  String trashDeletedAt(String when) {
+    return 'Đã xóa · $when';
+  }
 }

@@ -6248,5 +6248,13 @@
       }
     }
   },
-  "findReplaceFailed": "Chưa thay được. Mở lại ghi chú rồi thử lại."
+  "findReplaceFailed": "Chưa thay được. Mở lại ghi chú rồi thử lại.",
+  "trashDeletedAt": "Đã xóa · {when}",
+  "@trashDeletedAt": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  }
 }

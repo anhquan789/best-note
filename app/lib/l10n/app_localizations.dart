@@ -22429,6 +22429,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa thay được. Mở lại ghi chú rồi thử lại.'**
   String get findReplaceFailed;
+
+  /// No description provided for @trashDeletedAt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xóa · {when}'**
+  String trashDeletedAt(String when);
 }
 
 class _AppLocalizationsDelegate

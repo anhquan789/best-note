@@ -12073,4 +12073,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get findReplaceFailed => '置換できませんでした。ノートを開き直してもう一度お試しください。';
+
+  @override
+  String trashDeletedAt(String when) {
+    return '削除済み · $when';
+  }
 }

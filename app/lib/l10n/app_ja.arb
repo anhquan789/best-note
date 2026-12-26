@@ -3827,5 +3827,6 @@
   "findReplaceOne": "置換",
   "findReplaceAll": "すべて置換",
   "findReplaced": "{n}件置換しました",
-  "findReplaceFailed": "置換できませんでした。ノートを開き直してもう一度お試しください。"
+  "findReplaceFailed": "置換できませんでした。ノートを開き直してもう一度お試しください。",
+  "trashDeletedAt": "削除済み · {when}"
 }
