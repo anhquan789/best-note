@@ -4,15 +4,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/utils/text_fold.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/sheet_parts.dart';
 import '../../data/meeting/event_note_series.dart';
-import '../../data/meeting/meeting_notes.dart';
 import '../../data/models/calendar_event.dart';
-import '../../data/providers/calendar_providers.dart';
 import '../../data/providers/event_note_series_providers.dart';
-import '../../data/providers/event_notes_providers.dart';
 import '../../data/repositories/calendar_repository.dart' show CalendarException;
 import '../../l10n/l10n.dart';
 
@@ -81,30 +79,70 @@ class EventDeletedCard extends ConsumerWidget {
   }
 }
 
-/// Các sự kiện chưa có ghi chú (sự kiện lặp: chưa có tờ cả chuỗi) để gắn lại.
-class _EventPicker extends ConsumerWidget {
+/// Các sự kiện chưa có ghi chú (sự kiện lặp: chưa có tờ cả chuỗi) để gắn lại: mọi sự kiện trong máy, gần hôm nay trước, tìm theo tên (Q302).
+class _EventPicker extends ConsumerStatefulWidget {
   const _EventPicker();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_EventPicker> createState() => _EventPickerState();
+}
+
+class _EventPickerState extends ConsumerState<_EventPicker> {
+  final _q = TextEditingController();
+
+  @override
+  void dispose() {
+    _q.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final t = context.tokens;
-    final events = ref.watch(calendarProvider).asData?.value.events ?? const <CalendarEvent>[];
-    final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
+    final free = ref.watch(attachCandidatesProvider);
     final labels = ref.watch(calendarLabelsProvider);
-    final free = [for (final e in events) if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) e];
+    final today = ref.watch(clockProvider)();
+    // Mọi từ gõ vào phải có trong tên, không phân biệt dấu và hoa thường.
+    final words = foldText(_q.text.trim()).text.split(' ').where((w) => w.isNotEmpty).toList();
+    final rows = [for (final c in free ?? const <({CalendarEvent event, DateTime day, String folded})>[]) if (words.every(c.folded.contains)) c];
+    String when(DateTime d) => d.year == today.year ? labels.dayLabel(d) : '${labels.dayLabel(d)} · ${d.year}';
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(AppTokens.s4),
+        padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Semantics(header: true, child: Text(context.l10n.seriesPickTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
           const SizedBox(height: AppTokens.s3),
-          if (free.isEmpty) Text(context.l10n.seriesPickEmpty, key: const Key('picker-empty'), style: ts(t.ink3, AppTokens.tSm)),
+          Container(
+            constraints: const BoxConstraints(minHeight: AppTokens.touch),
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            alignment: Alignment.centerLeft,
+            decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
+            child: Semantics(
+              label: context.l10n.seriesPickSearch,
+              child: TextField(
+                key: const Key('picker-search'),
+                controller: _q,
+                onChanged: (_) => setState(() {}),
+                style: ts(t.ink, AppTokens.tBody),
+                decoration: InputDecoration.collapsed(hintText: context.l10n.seriesPickSearch, hintStyle: ts(t.ink3, AppTokens.tBody)),
+              ),
+            ),
+          ),
+          const SizedBox(height: AppTokens.s2),
+          if (free != null && rows.isEmpty)
+            free.isEmpty
+                ? Text(context.l10n.seriesPickEmpty, key: const Key('picker-empty'), style: ts(t.ink3, AppTokens.tSm))
+                : Text(context.l10n.seriesPickNoMatch, style: ts(t.ink3, AppTokens.tSm)),
           Flexible(
-            child: ListView(shrinkWrap: true, children: [
-              for (final e in free)
-                Semantics(
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: rows.length,
+              itemBuilder: (context, i) {
+                final e = rows[i].event, d = rows[i].day;
+                return Semantics(
                   button: true,
-                  label: e.title,
+                  label: '${e.title}, ${when(d)}',
+                  onTap: () => Navigator.of(context).pop(e.id),
                   excludeSemantics: true,
                   child: GestureDetector(
                     key: Key('picker-${e.id}'),
@@ -116,13 +154,14 @@ class _EventPicker extends ConsumerWidget {
                         padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(e.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
-                          Text(labels.dayLabel(e.allDay ? e.startDate! : e.startUtc!.toLocal()), style: ts(t.ink3, AppTokens.tSm)),
+                          Text(when(d), style: ts(t.ink3, AppTokens.tSm)),
                         ]),
                       ),
                     ),
                   ),
-                ),
-            ]),
+                );
+              },
+            ),
           ),
         ]),
       ),

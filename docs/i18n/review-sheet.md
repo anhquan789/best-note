@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3806 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3394; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3808 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3396; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -434,7 +434,7 @@ Tổng: 3806 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3394)
+## Còn lại (3396)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2251,6 +2251,8 @@ Tổng: 3806 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `seriesKeep` | series | (nhóm: series) | Giữ làm ghi chú độc lập | Keep as a standalone note | 単独のノートとして残す |  |  |
 | `seriesDeletedViewOnly` | series | (nhóm: series) | Bạn chỉ có quyền xem nên chưa thể gắn lại hay đổi ghi chú. | You can only view, so you can't reattach or change the note yet. | 閲覧のみの権限のため、まだ紐づけ直しやノートの変更はできません。 |  |  |
 | `seriesPickTitle` | series | (nhóm: series) | Chọn sự kiện | Choose an event | 予定を選択 |  |  |
+| `seriesPickNoMatch` | series | (nhóm: series) | Không có sự kiện khớp tên này. | No event matches that name. | 一致する予定はありません。 |  |  |
+| `seriesPickSearch` | series | (nhóm: series) | Tìm theo tên sự kiện | Search by event name | 予定名で検索 |  |  |
 | `seriesPickEmpty` | series | (nhóm: series) | Không có sự kiện nào chưa có ghi chú. | There are no events without a note. | ノートのない予定はありません。 |  |  |
 | `seriesKept` | series | (nhóm: series) | Đã chuyển thành ghi chú độc lập | Turned into a standalone note | 単独のノートにしました |  |  |
 | `seriesAttached` | series | (nhóm: series) | Đã gắn ghi chú vào sự kiện | Note attached to the event | ノートを予定に紐づけました |  |  |

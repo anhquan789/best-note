@@ -93,6 +93,19 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     return base.copyWith(events: events.values.toList(), more: more);
   }
 
+  /// Sự kiện [id] trong danh sách; nằm ngoài khoảng đang nạp thì lấy từ máy rồi thêm vào (và ghim) để sửa được.
+  Future<CalendarEvent?> require(String id) async {
+    final data = await future;
+    final here = state.requireValue.eventById(id) ?? data.eventById(id);
+    final repo = ref.read(calendarRepositoryProvider);
+    if (here != null || repo is! CalendarRangeSource) return here;
+    final found = (await (repo as CalendarRangeSource).byIds({id})).firstOrNull;
+    if (found == null) return null;
+    state = AsyncData(state.requireValue.copyWith(events: [..._events, found]));
+    _pin(id);
+    return found;
+  }
+
   void _pin(String id) => ref.read(calendarPinsProvider.notifier).add(id);
 
   List<CalendarEvent> get _events => state.asData?.value.events ?? const [];

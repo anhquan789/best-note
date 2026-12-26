@@ -164,6 +164,7 @@
 - Đồng bộ nhiều không gian chung (lát A2 của R3-DESIGN, không đổi giao diện). _(nguồn: docs/features/app-multi-workspace-sync)_
 - Xóa tài khoản không để lại hồ sơ trong không gian chung; thay đổi bị máy chủ từ chối ở không gian chung không bị giấu. _(nguồn: docs/features/app-workspace-account-cleanup)_
 - Người đã đăng nhập thật tạo được không gian chung, thấy các không gian mình thuộc và quản trị thành viên qua Cloud Functions. _(nguồn: docs/features/app-workspace-real-admin)_
+- Ghi chú của sự kiện đã xóa → "Gắn vào sự kiện khác". _(nguồn: docs/features/attach-event-picker)_
 - Trước: chỉ đọc từ tháng -2 đến tháng +2, ngoài đó báo "chưa được tải về máy, cần mạng" dù dữ liệu nằm trong DB máy; sự kiện tạo cho sáu tháng sau không xem lại được; việc quá hạ… _(nguồn: docs/features/calendar-full-range)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
 - **Lỗi:** nút Tìm, "⋯" và "Chi tiết" (băng ngoại tuyến) ở nhiều màn Lịch chỉ báo "sẽ có ở bước sau" dù màn đích đã có. _(nguồn: docs/features/calendar-soon-buttons)_
