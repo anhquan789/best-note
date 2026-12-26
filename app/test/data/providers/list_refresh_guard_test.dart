@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 /// Provider đọc DB cục bộ nhưng KHÔNG cần theo dõi, kèm lý do. Mục không còn khớp phải bỏ khỏi đây.
 const _allowed = <String, String>{
   'noteDocumentProvider': 'một ghi chú, không phải danh sách',
-  'editorProvider': 'trình soạn: đọc lại lúc đang gõ sẽ đè chữ; xung đột đi theo đường đồng bộ',
   'noteLinkIndexProvider': 'dựng từ notesProvider (đã theo dõi)',
   'meetingNotesProvider': 'dựng từ lịch, ghi chú, liên kết (đều đã theo dõi)',
   'attachmentsProvider': 'tệp đính kèm chỉ nằm trên máy, chưa đồng bộ',

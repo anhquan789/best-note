@@ -4021,7 +4021,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get importSkipFolders => 'フォルダー：読み込んだノートはどのフォルダーにも入りません';
+  String importNewFolders(int count) {
+    return '新しいフォルダーを$count件作成します';
+  }
 
   @override
   String get importCancel => 'キャンセル';
@@ -12281,4 +12283,33 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get wsfAskShareText => 'いただいた招待が使えなくなりました。新しい招待を送っていただけますか。';
+
+  @override
+  String get edGoneTrashed =>
+      'このノートはゴミ箱にあります。入力した内容はまだ保存されていません。復元すると編集を続けられます。';
+
+  @override
+  String get edGoneTrashedClean => 'このノートはゴミ箱にあります。復元すると編集を続けられます。';
+
+  @override
+  String get edGoneTrashedView => 'このノートはゴミ箱にあります。';
+
+  @override
+  String get edGonePurged =>
+      'このノートは別の端末で完全に削除されました。内容を失わないように新しいノートとして保存してください。';
+
+  @override
+  String get edGonePurgedView => 'このノートは完全に削除されました。';
+
+  @override
+  String get edGoneRestore => '復元';
+
+  @override
+  String get edGoneKeep => '新しいノートとして保存';
+
+  @override
+  String get edGoneClose => '閉じる';
+
+  @override
+  String get edGoneFailed => '実行できませんでした。入力内容は画面に残っています。もう一度お試しください。';
 }

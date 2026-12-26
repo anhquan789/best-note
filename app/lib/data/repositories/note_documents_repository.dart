@@ -18,6 +18,15 @@ abstract class NoteDocumentsRepository {
   Future<void> discard(String id);
 }
 
+/// Ghi chú còn dùng được, đang ở thùng rác, hay đã bị xóa hẳn (Q287).
+enum NoteFate { active, trashed, purged }
+
+/// Kho biết được số phận của ghi chú đang mở và đưa nó khỏi thùng rác. Tách riêng: kho không có thùng rác (dữ liệu thử) không cần cài.
+abstract class NoteFateSource {
+  Future<NoteFate> fate(String id);
+  Future<void> restore(String id);
+}
+
 class DocumentException implements Exception {
   const DocumentException(this.message, {this.noAccess = false, this.remote});
 

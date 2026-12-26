@@ -9,6 +9,7 @@ import '../../core/utils/ids.dart';
 import 'attachments_providers.dart';
 import 'database_providers.dart';
 import 'editor_providers.dart';
+import 'folders_providers.dart';
 import 'notes_providers.dart';
 import 'tags_providers.dart';
 
@@ -36,5 +37,6 @@ final noteImporterProvider = Provider<NoteImporter>((ref) => NoteImporter(
       documents: ref.watch(noteDocumentsRepositoryProvider),
       actions: ref.watch(noteActionsRepositoryProvider),
       tags: ref.watch(tagsRepositoryProvider),
+      folders: ref.watch(foldersRepositoryProvider),
       newId: newUuid,
     ));

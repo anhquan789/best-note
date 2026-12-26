@@ -177,6 +177,7 @@
 - **Lỗi:** chưa chọn múi giờ thì app luôn dùng giờ Việt Nam, máy ở Nhật thấy và tạo sự kiện lệch 2 giờ. _(nguồn: docs/features/device-time-zone)_
 - Thao tác tạo chỉ gửi nội dung nên máy khác thấy bản nhân bản mất màu, biểu tượng và thẻ; "giữ thành ghi chú mới" mất màu. _(nguồn: docs/features/duplicate-note-attributes)_
 - Không tự tạo lại mục nào: người dùng phải bấm nút. _(nguồn: docs/features/edit-after-remote-delete)_
+- Trước đây, máy khác đưa ghi chú vào thùng rác trong lúc bạn đang soạn thì trình soạn vẫn lưu tiếp vào bản ở thùng rác, không báo gì; hết hạn là mất chữ. _(nguồn: docs/features/editor-note-trashed)_
 - Máy chủ dọn thùng rác quá 30 ngày ở không gian chung. _(nguồn: docs/features/empty-trash-function)_
 - Chế độ họp và Chữ thành sự kiện. _(nguồn: docs/features/event-meeting-mode)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
@@ -192,6 +193,7 @@
 - Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
 - Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
+- Nhập giữ thư mục. _(nguồn: docs/features/import-folders)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" (người chỉnh sửa trở lên): chọn tệp → xem trước → nhập → có thể Hoàn tác. _(nguồn: docs/features/import-notes)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" nhận thêm tệp.zip do app xuất. _(nguồn: docs/features/import-zip)_
 - Người mới không bị hứa đồng sửa thời gian thực, thứ app chưa có. _(nguồn: docs/features/intro-honest-copy)_

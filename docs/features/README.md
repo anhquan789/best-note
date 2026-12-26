@@ -72,6 +72,7 @@
 | [editor-comment-underline](editor-comment-underline/README.md) | Trình soạn thảo: đoạn có bình luận được tô nhạt, nút bình luận ở tiêu đề | WP-19 | `SCR-NOTE-EDIT` |
 | [editor-header-compact](editor-header-compact/README.md) | Đầu màn soạn ghi chú gọn: 3 nút nhanh và menu "Thêm" | WP-19 | `SCR-EDIT-NOTE` |
 | [editor-inline-format](editor-inline-format/README.md) | Định dạng chữ trong dòng: in đậm, nghiêng, gạch chân | WP-19 | `SCR-EDIT-NOTE` |
+| [editor-note-trashed](editor-note-trashed/README.md) | Đang soạn mà ghi chú bị đưa vào thùng rác (Q287) |  |  |
 | [editor-open-last](editor-open-last/README.md) | Q90: mở lại ghi chú đang sửa dở khi mở app | WP-15/WP-02 | `SCR-SET-NOTES` |
 | [editor-reads-notes-prefs](editor-reads-notes-prefs/README.md) | Q88: trình soạn thảo đọc cài đặt Ghi chú | WP-15/WP-02 | `SCR-SET-NOTES`, `SCR-EDITOR` |
 | [empty-trash-function](empty-trash-function/README.md) | Q265: máy chủ dọn thùng rác quá 30 ngày ở không gian chung |  |  |
@@ -131,6 +132,7 @@
 | [i18n-settings-rest](i18n-settings-rest/README.md) | Đa ngôn ngữ cho Cài đặt, đợt 2a: danh mục và ba màn (Q49, phần 2b) |  |  |
 | [i18n-settings-share](i18n-settings-share/README.md) | Đa ngôn ngữ cho Gói, Thông báo và Chia sẻ (Q49, lát 1/2) |  |  |
 | [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
+| [import-folders](import-folders/README.md) | Q290: nhập giữ thư mục |  |  |
 | [import-notes](import-notes/README.md) | Q283: nhập ghi chú |  |  |
 | [import-zip](import-zip/README.md) | Q286: nhập thẳng gói zip |  |  |
 | [intro-honest-copy](intro-honest-copy/README.md) | Trang giới thiệu nói đúng điều app làm được |  |  |

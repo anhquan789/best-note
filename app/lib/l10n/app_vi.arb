@@ -2122,7 +2122,8 @@
   "@importSkipImages": {"placeholders": {"count": {"type": "int"}}},
   "importSkipOther": "{events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú)",
   "@importSkipOther": {"placeholders": {"events": {"type": "int"}, "tasks": {"type": "int"}, "templates": {"type": "int"}}},
-  "importSkipFolders": "Thư mục: ghi chú nhập vào không nằm trong thư mục nào",
+  "importNewFolders": "{count} thư mục mới sẽ được tạo",
+  "@importNewFolders": {"placeholders": {"count": {"type": "int"}}},
   "importCancel": "Hủy",
   "importConfirm": "Nhập {count} ghi chú",
   "@importConfirm": {"placeholders": {"count": {"type": "int"}}},
@@ -6320,5 +6321,14 @@
   "wsfInviteExpiredTextPlain": "Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới.",
   "wsfWrongAccountPlain": "Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản.",
   "wsfAskShared": "Đã chia sẻ lời nhắn",
-  "wsfAskShareText": "Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé."
+  "wsfAskShareText": "Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé.",
+  "edGoneTrashed": "Ghi chú này đang ở thùng rác. Chữ bạn vừa gõ chưa được lưu. Khôi phục để soạn tiếp.",
+  "edGoneTrashedClean": "Ghi chú này đang ở thùng rác. Khôi phục để soạn tiếp.",
+  "edGoneTrashedView": "Ghi chú này đang ở thùng rác.",
+  "edGonePurged": "Ghi chú này đã bị xóa hẳn ở nơi khác. Giữ nội dung thành ghi chú mới để không mất.",
+  "edGonePurgedView": "Ghi chú này đã bị xóa hẳn.",
+  "edGoneRestore": "Khôi phục",
+  "edGoneKeep": "Giữ thành ghi chú mới",
+  "edGoneClose": "Đóng",
+  "edGoneFailed": "Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại."
 }

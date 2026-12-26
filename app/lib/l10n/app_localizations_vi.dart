@@ -4166,8 +4166,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get importSkipFolders =>
-      'Thư mục: ghi chú nhập vào không nằm trong thư mục nào';
+  String importNewFolders(int count) {
+    return '$count thư mục mới sẽ được tạo';
+  }
 
   @override
   String get importCancel => 'Hủy';
@@ -12795,4 +12796,35 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get wsfAskShareText =>
       'Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé.';
+
+  @override
+  String get edGoneTrashed =>
+      'Ghi chú này đang ở thùng rác. Chữ bạn vừa gõ chưa được lưu. Khôi phục để soạn tiếp.';
+
+  @override
+  String get edGoneTrashedClean =>
+      'Ghi chú này đang ở thùng rác. Khôi phục để soạn tiếp.';
+
+  @override
+  String get edGoneTrashedView => 'Ghi chú này đang ở thùng rác.';
+
+  @override
+  String get edGonePurged =>
+      'Ghi chú này đã bị xóa hẳn ở nơi khác. Giữ nội dung thành ghi chú mới để không mất.';
+
+  @override
+  String get edGonePurgedView => 'Ghi chú này đã bị xóa hẳn.';
+
+  @override
+  String get edGoneRestore => 'Khôi phục';
+
+  @override
+  String get edGoneKeep => 'Giữ thành ghi chú mới';
+
+  @override
+  String get edGoneClose => 'Đóng';
+
+  @override
+  String get edGoneFailed =>
+      'Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại.';
 }

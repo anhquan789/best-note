@@ -7533,11 +7533,11 @@ abstract class AppLocalizations {
   /// **'{events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú)'**
   String importSkipOther(int events, int tasks, int templates);
 
-  /// No description provided for @importSkipFolders.
+  /// No description provided for @importNewFolders.
   ///
   /// In vi, this message translates to:
-  /// **'Thư mục: ghi chú nhập vào không nằm trong thư mục nào'**
-  String get importSkipFolders;
+  /// **'{count} thư mục mới sẽ được tạo'**
+  String importNewFolders(int count);
 
   /// No description provided for @importCancel.
   ///
@@ -22789,6 +22789,60 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé.'**
   String get wsfAskShareText;
+
+  /// No description provided for @edGoneTrashed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này đang ở thùng rác. Chữ bạn vừa gõ chưa được lưu. Khôi phục để soạn tiếp.'**
+  String get edGoneTrashed;
+
+  /// No description provided for @edGoneTrashedClean.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này đang ở thùng rác. Khôi phục để soạn tiếp.'**
+  String get edGoneTrashedClean;
+
+  /// No description provided for @edGoneTrashedView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này đang ở thùng rác.'**
+  String get edGoneTrashedView;
+
+  /// No description provided for @edGonePurged.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này đã bị xóa hẳn ở nơi khác. Giữ nội dung thành ghi chú mới để không mất.'**
+  String get edGonePurged;
+
+  /// No description provided for @edGonePurgedView.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú này đã bị xóa hẳn.'**
+  String get edGonePurgedView;
+
+  /// No description provided for @edGoneRestore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục'**
+  String get edGoneRestore;
+
+  /// No description provided for @edGoneKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ thành ghi chú mới'**
+  String get edGoneKeep;
+
+  /// No description provided for @edGoneClose.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get edGoneClose;
+
+  /// No description provided for @edGoneFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại.'**
+  String get edGoneFailed;
 }
 
 class _AppLocalizationsDelegate

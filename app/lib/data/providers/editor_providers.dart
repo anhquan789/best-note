@@ -2,6 +2,7 @@ import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_find.dart' show FindMatch;
 import '../../core/utils/note_replace.dart';
 import 'dart:async';
+import 'dart:convert';
 
 import '../errors/err_code.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +21,8 @@ import '../models/day_task.dart';
 import '../models/note_document.dart';
 import '../models/note_template.dart';
 import '../repositories/note_documents_repository.dart';
+import '../sync/payloads.dart';
+import 'silent_reload.dart';
 import 'templates_providers.dart';
 import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'workspace_guard_providers.dart' show lostWorkspaceIdsProvider;
@@ -53,15 +56,18 @@ class EditorArgs {
 enum SaveStatus { saved, saving, pending, failed, conflict }
 
 class EditorState {
-  const EditorState({required this.doc, this.save = SaveStatus.saved, this.persisted = true});
+  const EditorState({required this.doc, this.save = SaveStatus.saved, this.persisted = true, this.fate = NoteFate.active});
   final NoteDocument doc;
+
+  /// Khác `active`: ghi chú vừa bị đưa vào thùng rác hay xóa hẳn ở nơi khác; không tự lưu, giao diện hiện dải báo (Q287).
+  final NoteFate fate;
   final SaveStatus save;
 
   /// false với bản nháp mới chưa được repository nhận. Bản nháp có sẵn id (UUID máy khách) ngay từ đầu nên tạo lại sau lỗi là idempotent.
   final bool persisted;
 
   bool get isNew => !persisted;
-  EditorState copyWith({NoteDocument? doc, SaveStatus? save, bool? persisted}) => EditorState(doc: doc ?? this.doc, save: save ?? this.save, persisted: persisted ?? this.persisted);
+  EditorState copyWith({NoteDocument? doc, SaveStatus? save, bool? persisted, NoteFate? fate}) => EditorState(doc: doc ?? this.doc, save: save ?? this.save, persisted: persisted ?? this.persisted, fate: fate ?? this.fate);
 }
 
 const autosaveDelay = Duration(milliseconds: 600);
@@ -85,10 +91,32 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   late final NoteDocumentsRepository _repo = ref.read(noteDocumentsRepositoryProvider);
   late final String _wid = ref.read(currentWorkspaceIdProvider);
 
+  late SilentReload<NoteFate> _reload;
+
+  /// Nội dung đã biết là đang nằm trong kho (lần tải hay lưu gần nhất), để khi khôi phục biết người khác có sửa không.
+  NoteDocument? _base;
+
+  NoteFateSource? get _fates => _repo is NoteFateSource ? _repo as NoteFateSource : null;
+
   @override
   Future<EditorState> build() async {
     ref.onDispose(() => _timer?.cancel());
-    if (!args.isNew) return EditorState(doc: await _repo.load(args.noteId));
+    // Chỉ theo dõi số phận ghi chú, không đọc lại chữ: đọc lại lúc đang gõ sẽ đè chữ.
+    _reload = SilentReload(
+      load: () async {
+        await future;
+        final source = _fates;
+        if (source == null || !state.hasValue || !_s.persisted) return NoteFate.active;
+        return source.fate(_s.doc.id);
+      },
+      apply: _onFate,
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    if (!args.isNew) {
+      final doc = _base = await _repo.load(args.noteId);
+      return EditorState(doc: doc, fate: await _fates?.fate(args.noteId) ?? NoteFate.active);
+    }
     _repo; // chốt ngay cả khi là ghi chú mới
     _wid;
     return EditorState(doc: await _draft(), persisted: false);
@@ -120,6 +148,62 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   }
 
   EditorState get _s => state.requireValue;
+
+  void _onFate(NoteFate fate) {
+    if (!state.hasValue || !_s.persisted || fate == _s.fate) return;
+    if (fate == NoteFate.active) {
+      unawaited(_resume());
+      return;
+    }
+    _timer?.cancel();
+    state = AsyncData(_s.copyWith(fate: fate, save: _version == _savedVersion ? _s.save : SaveStatus.failed));
+  }
+
+  Future<void>? _resuming;
+
+  /// Ghi chú trở lại dùng được (khôi phục ở đây hay ở máy khác). Không có chữ chờ lưu thì lấy bản trong kho; có chữ chờ mà bản trong kho
+  /// không ai sửa thì lưu tiếp; người khác đã sửa thì báo xung đột để người dùng chọn, không đè.
+  Future<void> _resume() => _resuming ??= _doResume().whenComplete(() => _resuming = null);
+
+  Future<void> _doResume() async {
+    final stored = await _repo.load(_s.doc.id);
+    if (_version == _savedVersion) {
+      _base = stored;
+      state = AsyncData(EditorState(doc: stored));
+      return;
+    }
+    final base = _base;
+    if (base != null && _sameContent(base, stored)) {
+      state = AsyncData(_s.copyWith(doc: _s.doc.copyWith(revision: stored.revision), fate: NoteFate.active, save: SaveStatus.saving));
+      await _saveNow();
+    } else {
+      _remote = stored;
+      state = AsyncData(_s.copyWith(fate: NoteFate.active, save: SaveStatus.conflict));
+    }
+  }
+
+  static bool _sameContent(NoteDocument a, NoteDocument b) => jsonEncode(documentPayload(a.copyWith(revision: 0))) == jsonEncode(documentPayload(b.copyWith(revision: 0)));
+
+  /// Đưa ghi chú khỏi thùng rác rồi soạn tiếp.
+  Future<void> restore() async {
+    _requireEdit();
+    final source = _fates;
+    if (source == null || _s.fate != NoteFate.trashed) return;
+    await source.restore(_s.doc.id);
+    await _resume();
+  }
+
+  /// Ghi chú đã bị xóa hẳn: giữ chữ đang có thành ghi chú mới; trả mã ghi chú đó (null khi không áp dụng).
+  Future<String?> keepAsNew() async {
+    _requireEdit();
+    if (_s.fate != NoteFate.purged) return null;
+    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi, như lúc lưu.
+    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw DocumentException(ErrCode.noPermEditNote.msg);
+    final copy = await _repo.create(_s.doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
+    _savedVersion = _version;
+    state = AsyncData(_s.copyWith(save: SaveStatus.saved));
+    return copy.id;
+  }
 
   void _requireEdit() {
     if (!ref.read(currentRoleProvider).canEdit) throw DocumentException(ErrCode.noPermEditNote.msg);
@@ -331,6 +415,10 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
       state = AsyncData(_s.copyWith(save: SaveStatus.failed));
       return;
     }
+    if (_s.fate != NoteFate.active) {
+      state = AsyncData(_s.copyWith(save: SaveStatus.failed));
+      return;
+    }
     state = AsyncData(_s.copyWith(save: SaveStatus.saving));
     try {
       final NoteDocument result;
@@ -343,11 +431,14 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
       // Giữ nội dung người dùng vừa gõ trong lúc chờ; chỉ lấy id/revision mới.
       state = AsyncData(_s.copyWith(doc: _s.doc.copyWith(id: result.id, revision: result.revision), persisted: true));
       _savedVersion = startVersion;
+      _base = result;
       _remote = null;
       state = AsyncData(_s.copyWith(save: _version == startVersion ? (ref.read(offlineProvider) ? SaveStatus.pending : SaveStatus.saved) : SaveStatus.saving));
     } on DocumentException catch (e) {
       if (e.isConflict) _remote = e.remote;
-      state = AsyncData(_s.copyWith(save: e.isConflict ? SaveStatus.conflict : SaveStatus.failed));
+      // Bị đưa vào thùng rác đúng lúc đang lưu: báo ngay, không đợi lượt đọc lại.
+      final fate = !e.isConflict && _s.persisted ? await _fates?.fate(_s.doc.id) : null;
+      state = AsyncData(_s.copyWith(save: e.isConflict ? SaveStatus.conflict : SaveStatus.failed, fate: fate));
     } catch (_) {
       state = AsyncData(_s.copyWith(save: SaveStatus.failed));
     }
@@ -364,6 +455,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
       _remote = null;
       await _saveNow();
     } else {
+      _base = remote;
       state = AsyncData(EditorState(doc: remote));
       _savedVersion = _version;
       _remote = null;

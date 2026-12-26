@@ -25,6 +25,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   ImportPreview? _preview;
   ImportResult? _result;
   String? _error;
+  int _newFolders = 0;
   bool _busy = false, _undone = false;
 
   Future<void> _guard(Future<void> Function() op) async {
@@ -62,7 +63,13 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           _undone = false;
         });
         final preview = await readNoteImport(file.name, file.bytes);
-        if (mounted) setState(() => _preview = preview);
+        final folders = await ref.read(noteImporterProvider).newFolderCount(preview);
+        if (mounted) {
+          setState(() {
+            _preview = preview;
+            _newFolders = folders;
+          });
+        }
       });
 
   Future<void> _confirm() => _guard(() async {
@@ -100,7 +107,6 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             if (preview.badBlocks > 0) l.importSkipBlocks(preview.badBlocks),
             if (preview.images > 0) l.importSkipImages(preview.images),
             if (preview.events + preview.tasks + preview.templates > 0) l.importSkipOther(preview.events, preview.tasks, preview.templates),
-            if (preview.folders > 0) l.importSkipFolders,
           ];
     return Material(
       type: MaterialType.transparency,
@@ -116,6 +122,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             const SizedBox(height: AppTokens.s2),
             for (final n in preview.notes.take(_previewTitles)) Text('• ${n.title}', maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, h: 1.6)),
             if (preview.notes.length > _previewTitles) Text(l.importMore(preview.notes.length - _previewTitles), style: ts(t.ink3, AppTokens.tSm)),
+            if (_newFolders > 0) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(l.importNewFolders(_newFolders), style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
             if (skipped.isNotEmpty) ...[
               const SizedBox(height: AppTokens.s4),
               Text(l.importSkipHead, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w800)),

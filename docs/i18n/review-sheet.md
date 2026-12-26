@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3371; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3789 chuỗi; pháp lý 53; có tham số/số nhiều 357; còn lại 3379; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (356)
+## Chuỗi có tham số hoặc số nhiều (357)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -196,6 +196,7 @@ Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `importSkipBlocks` | import | (nhóm: import) | {count} khối nội dung không đọc được | {count} content blocks that could not be read | 読み取れないブロック {count}件 | {count} |  |
 | `importSkipImages` | import | (nhóm: import) | {count} hình ảnh | {count} images | 画像 {count}件 | {count} |  |
 | `importSkipOther` | import | (nhóm: import) | {events} sự kiện, {tasks} việc, {templates} mẫu (chỉ nhập ghi chú) | {events} events, {tasks} tasks, {templates} templates (only notes are imported) | 予定{events}件、タスク{tasks}件、テンプレート{templates}件（読み込むのはノートのみ） | {events}, {tasks}, {templates} |  |
+| `importNewFolders` | import | (nhóm: import) | {count} thư mục mới sẽ được tạo | {count, plural, =1{1 new folder will be created} other{{count} new folders will be created}} | 新しいフォルダーを{count}件作成します | {count} |  |
 | `importConfirm` | import | (nhóm: import) | Nhập {count} ghi chú | {count, plural, one{Import 1 note} other{Import {count} notes}} | {count}件を読み込む | {count} |  |
 | `importDone` | import | (nhóm: import) | Đã nhập {count} ghi chú | {count, plural, one{Imported 1 note} other{Imported {count} notes}} | {count}件のノートを読み込みました | {count} |  |
 | `importErrTooMany` | import | (nhóm: import) | Tệp có hơn {max} ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp. | The file has more than {max} notes, so nothing was imported. Split it into smaller files. | ファイルのノートが{max}件を超えるため読み込めません。ファイルを分割してください。 | {max} |  |
@@ -431,7 +432,7 @@ Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3371)
+## Còn lại (3379)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1551,7 +1552,6 @@ Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `importPick` | import | (nhóm: import) | Chọn tệp | Choose a file | ファイルを選ぶ |  |  |
 | `importViewOnly` | import | (nhóm: import) | Bạn chỉ có quyền xem nên không nhập được ghi chú. | You can only view, so you cannot import notes. | 閲覧のみの権限のため、ノートを読み込めません。 |  |  |
 | `importSkipHead` | import | (nhóm: import) | KHÔNG ĐƯỢC NHẬP | NOT IMPORTED | 読み込まれないもの |  |  |
-| `importSkipFolders` | import | (nhóm: import) | Thư mục: ghi chú nhập vào không nằm trong thư mục nào | Folders: imported notes are not placed in any folder | フォルダー：読み込んだノートはどのフォルダーにも入りません |  |  |
 | `importCancel` | import | (nhóm: import) | Hủy | Cancel | キャンセル |  |  |
 | `importUndo` | import | (nhóm: import) | Hoàn tác | Undo | 元に戻す |  |  |
 | `importUndone` | import | (nhóm: import) | Đã chuyển các ghi chú vừa nhập vào thùng rác. | The imported notes were moved to the trash. | 読み込んだノートをゴミ箱に移動しました。 |  |  |
@@ -3806,3 +3806,12 @@ Tổng: 3780 chuỗi; pháp lý 53; có tham số/số nhiều 356; còn lại 3
 | `wsfWrongAccountPlain` | wsf | (nhóm: wsf) | Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản. | This invitation was sent to a different account. Sign in with the right one. | この招待は別のアカウント宛てです。正しいアカウントでログインしてください。 |  |  |
 | `wsfAskShared` | wsf | (nhóm: wsf) | Đã chia sẻ lời nhắn | Message shared | メッセージを共有しました |  |  |
 | `wsfAskShareText` | wsf | (nhóm: wsf) | Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé. | The invitation you sent me no longer works. Could you send me a new one? | いただいた招待が使えなくなりました。新しい招待を送っていただけますか。 |  |  |
+| `edGoneTrashed` | ed | (nhóm: ed) | Ghi chú này đang ở thùng rác. Chữ bạn vừa gõ chưa được lưu. Khôi phục để soạn tiếp. | This note is in the trash. What you just typed hasn’t been saved. Restore it to keep editing. | このノートはゴミ箱にあります。入力した内容はまだ保存されていません。復元すると編集を続けられます。 |  |  |
+| `edGoneTrashedClean` | ed | (nhóm: ed) | Ghi chú này đang ở thùng rác. Khôi phục để soạn tiếp. | This note is in the trash. Restore it to keep editing. | このノートはゴミ箱にあります。復元すると編集を続けられます。 |  |  |
+| `edGoneTrashedView` | ed | (nhóm: ed) | Ghi chú này đang ở thùng rác. | This note is in the trash. | このノートはゴミ箱にあります。 |  |  |
+| `edGonePurged` | ed | (nhóm: ed) | Ghi chú này đã bị xóa hẳn ở nơi khác. Giữ nội dung thành ghi chú mới để không mất. | This note was permanently deleted elsewhere. Keep the content as a new note so you don’t lose it. | このノートは別の端末で完全に削除されました。内容を失わないように新しいノートとして保存してください。 |  |  |
+| `edGonePurgedView` | ed | (nhóm: ed) | Ghi chú này đã bị xóa hẳn. | This note was permanently deleted. | このノートは完全に削除されました。 |  |  |
+| `edGoneRestore` | ed | (nhóm: ed) | Khôi phục | Restore | 復元 |  |  |
+| `edGoneKeep` | ed | (nhóm: ed) | Giữ thành ghi chú mới | Keep as a new note | 新しいノートとして保存 |  |  |
+| `edGoneClose` | ed | (nhóm: ed) | Đóng | Close | 閉じる |  |  |
+| `edGoneFailed` | ed | (nhóm: ed) | Chưa làm được. Chữ vẫn còn trên màn hình, hãy thử lại. | That didn’t work. Your text is still on screen; please try again. | 実行できませんでした。入力内容は画面に残っています。もう一度お試しください。 |  |  |
