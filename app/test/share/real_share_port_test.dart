@@ -1,4 +1,3 @@
-
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
@@ -114,6 +113,7 @@ void main() {
       await tester.tap(send.first);
       await _settle(tester);
       expect(find.text(_vi.shareSendFailed), findsOneWidget);
+      expect(find.ancestor(of: find.byKey(const Key('send-error')), matching: find.byWidgetPredicate((w) => w is Semantics && w.properties.liveRegion == true)), findsOneWidget, reason: 'trình đọc màn hình phải đọc lỗi');
       expect(find.textContaining('Sao chép'), findsWidgets);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
