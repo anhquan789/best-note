@@ -276,13 +276,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
 
   EditScope? _scope; // phạm vi đã chọn cho lần lưu này (giữ lại khi giải quyết xung đột để không hỏi lại)
 
-  Future<void> _save() async {
+  /// Tên và giờ trên form lưu được không; tên sai thì báo dưới ô tên (giờ sai đã có câu báo sẵn trên form).
+  bool _valid() {
     final err = validateEventTitle(_title.text);
-    if (err != null) {
-      setState(() => _titleError = context.l10n.errMsg(err));
-      return;
-    }
-    if (_rangeBad) return;
+    if (err != null) setState(() => _titleError = context.l10n.errMsg(err));
+    return err == null && !_rangeBad;
+  }
+
+  Future<void> _save() async {
+    if (!_valid()) return;
     await _dropNonMembers();
     if (!mounted) return;
     if (!widget.isNew && ref.read(calendarProvider).asData?.value.eventById(widget.event.id) == null) {
@@ -339,6 +341,9 @@ class _EditFormState extends ConsumerState<_EditForm> {
 
   /// Sự kiện đang sửa đã bị xóa: người dùng chủ động tạo lại từ nội dung trên form (id mới, không kèm các lần đã bỏ).
   Future<void> _recreate() async {
+    if (!_valid()) return;
+    await _dropNonMembers();
+    if (!mounted) return;
     final l10n = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
