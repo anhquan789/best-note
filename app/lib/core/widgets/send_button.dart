@@ -39,7 +39,7 @@ class _SendButtonState extends ConsumerState<SendButton> {
         Builder(builder: (button) => PillButton(label: widget.label, leading: widget.leading, onTap: widget.enabled ? () => _send(button) : null)),
         if (_failed) ...[
           const SizedBox(height: AppTokens.s2),
-          NoteBox(key: const Key('send-error'), tone: NoteTone.warn, icon: 'alert', text: context.l10n.shareSendFailed),
+          Semantics(liveRegion: true, child: NoteBox(key: const Key('send-error'), tone: NoteTone.warn, icon: 'alert', text: context.l10n.shareSendFailed)),
         ],
       ]);
 }
