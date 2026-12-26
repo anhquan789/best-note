@@ -1,7 +1,11 @@
+import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/router/guards.dart';
+import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/data/fake/fake_plan_gateway.dart';
+import 'package:best_note/data/fake/fake_members_repository.dart';
+import 'package:best_note/data/providers/members_providers.dart';
 import 'package:best_note/data/providers/plan_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart' show releaseModeProvider;
 import 'package:best_note/l10n/app_localizations.dart';
@@ -17,6 +21,12 @@ import '../support/test_fonts.dart';
 class _SignedIn extends SessionNotifier {
   @override
   SessionState build() => const SessionState(signedIn: true, consented: true, workspaceChosen: true);
+}
+
+/// Chủ sở hữu: người xem vốn không thấy nút mời nên không chứng minh được gì.
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
 }
 
 final vi = lookupAppLocalizations(const Locale('vi'));
@@ -35,7 +45,7 @@ Future<void> _go(WidgetTester tester, String route, {List<Object> extra = const 
   final p = await SharedPreferences.getInstance();
   await tester.pumpWidget(ProviderScope(
     key: UniqueKey(),
-    overrides: [sharedPreferencesProvider.overrideWithValue(p), sessionProvider.overrideWith(_SignedIn.new), releaseModeProvider.overrideWithValue(true), ...extra.cast()],
+    overrides: [sharedPreferencesProvider.overrideWithValue(p), sessionProvider.overrideWith(_SignedIn.new), currentRoleProvider.overrideWith(_Owner.new), releaseModeProvider.overrideWithValue(true), ...extra.cast()],
     child: const BestNoteApp(),
   ));
   await tester.pump(const Duration(seconds: 1));
@@ -57,6 +67,10 @@ void main() {
     await _go(tester, '/settings');
     expect(_k('quick-plan'), findsNothing);
     expect(_k('prof-plan'), findsNothing);
+    final card = tester.widget<Column>(find.ancestor(of: _k('prof-sync'), matching: find.byType(Column)).first).children;
+    for (var i = 1; i < card.length; i++) {
+      expect(identical(card[i], card[i - 1]), isFalse, reason: 'hai đường kẻ dính nhau');
+    }
     for (final title in [vi.settingsCatItemPlanTitle, vi.settingsCatItemGcalTitle, vi.settingsCatItemDevicesTitle, vi.settingsCatItemImeLabTitle, vi.settingsCatItemMergeLabTitle]) {
       expect(find.text(title), findsNothing, reason: title);
     }
@@ -100,11 +114,20 @@ void main() {
     await _close(tester);
 
     await _go(tester, '/settings/members');
+    expect(find.bySemanticsLabel(vi.membersPageInvite), findsNothing);
     expect(find.text(vi.membersPageInvite), findsNothing);
     await _close(tester);
 
     await _go(tester, '/settings/workspace');
     expect(_k('row-invite-links'), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('Thành viên khi mới có mình bạn: không rủ mời nếu chưa mời được', (tester) async {
+    await _go(tester, '/settings/members', extra: [membersRepositoryProvider.overrideWithValue(FakeMembersRepository(FakeMembersScenario.empty))]);
+    expect(find.text(vi.membersPageAloneTitle), findsOneWidget);
+    expect(find.text(vi.membersPageAloneText), findsNothing);
+    expect(find.text(vi.membersPageAloneSoloText), findsOneWidget);
     await _close(tester);
   });
 

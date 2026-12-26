@@ -2619,6 +2619,7 @@
   "membersPageNoResultTitle": "Không tìm thấy ai",
   "membersPageNoResultText": "Thử tên khác hoặc bỏ lọc vai trò.",
   "membersPageAloneTitle": "Mới có mình bạn",
+  "membersPageAloneSoloText": "Không gian này chỉ dành cho bạn. Để làm việc cùng người khác, hãy dùng không gian chung (cần đăng nhập).",
   "membersPageAloneText": "Mời đồng đội để cùng xem và sửa ghi chú.",
   "membersPageErrorTitle": "Chưa tải được thành viên",
   "membersPageRetry": "Thử lại",
