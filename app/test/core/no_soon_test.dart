@@ -106,7 +106,7 @@ void main() {
     await _close(tester);
   });
 
-  testWidgets('tìm trong Cài đặt: "Mở trợ giúp" và "Quản trị không gian" mở màn thật', (tester) async {
+  testWidgets('tìm trong Cài đặt: "Mở trợ giúp" và cài đặt không gian mở màn thật; không hai hàng cùng một màn', (tester) async {
     await _open(tester, const SettingsPage(), role: WorkspaceRole.admin);
     await tester.enterText(find.byType(TextField), 'qwxzqwxz');
     await _settle(tester);
@@ -117,10 +117,16 @@ void main() {
     await _open(tester, const SettingsPage(), role: WorkspaceRole.admin, overrides: [sessionProvider.overrideWith(_SignedIn.new)]);
     await tester.enterText(find.byType(TextField), 'quan tri khong gian');
     await _settle(tester);
-    await tester.tap(find.text(vi.settingsItemTitle(settingsGroups.expand((g) => g.items).firstWhere((i) => i.id == 'ws-admin'))).last);
+    await tester.tap(find.text(vi.settingsItemTitle(settingsGroups.expand((g) => g.items).firstWhere((i) => i.id == 'ws-settings'))).last);
     await _settle(tester);
     expect(find.text('MÀN /settings/workspace'), findsOneWidget);
     await _close(tester);
+  });
+
+  test('mọi hàng cài đặt đều có màn đích, không hai hàng cùng một màn', () {
+    final routes = [for (final g in settingsGroups) for (final i in g.items) i.route];
+    expect(routes.where((r) => r.isEmpty), isEmpty);
+    expect(routes.toSet().length, routes.length, reason: '$routes');
   });
 
   testWidgets('tạo ghi chú khi chỉ xem: "Chuyển không gian" mở bảng chuyển; không có nút chưa dùng được', (tester) async {
