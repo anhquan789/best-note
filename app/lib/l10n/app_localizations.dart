@@ -352,12 +352,6 @@ abstract class AppLocalizations {
   /// **'Nội dung bạn viết giữ nguyên, không bị dịch'**
   String get languagePreviewKept;
 
-  /// No description provided for @languageScope.
-  ///
-  /// In vi, this message translates to:
-  /// **'Áp dụng ngay cho Giới thiệu, Trợ giúp, Ngôn ngữ và lịch; các màn khác sẽ được dịch dần ở các bước sau.'**
-  String get languageScope;
-
   /// No description provided for @languageFormatLine.
   ///
   /// In vi, this message translates to:
@@ -1420,12 +1414,6 @@ abstract class AppLocalizations {
   /// **'Chuyển không gian làm việc'**
   String get notesSwitchWorkspace;
 
-  /// No description provided for @notesSwitchSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn chuyển không gian sẽ có ở bước sau'**
-  String get notesSwitchSoon;
-
   /// No description provided for @newNoteSaveIn.
   ///
   /// In vi, this message translates to:
@@ -1665,12 +1653,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thành viên'**
   String get notesMenuMembers;
-
-  /// No description provided for @notesSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn này sẽ có ở bước sau'**
-  String get notesSoon;
 
   /// No description provided for @notesOffline.
   ///
@@ -4252,12 +4234,6 @@ abstract class AppLocalizations {
   /// **'Quay lại'**
   String get planBack;
 
-  /// No description provided for @planSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn này sẽ có ở bước sau'**
-  String get planSoon;
-
   /// No description provided for @planFree.
   ///
   /// In vi, this message translates to:
@@ -4323,18 +4299,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Nâng cấp'**
   String get planUpgrade;
-
-  /// No description provided for @planManage.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quản lý đăng ký'**
-  String get planManage;
-
-  /// No description provided for @planRestore.
-  ///
-  /// In vi, this message translates to:
-  /// **'Khôi phục giao dịch mua'**
-  String get planRestore;
 
   /// No description provided for @planErrorTitle.
   ///
@@ -4869,12 +4833,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Gửi…'**
   String get shareSend;
-
-  /// No description provided for @shareSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bảng chia sẻ của hệ điều hành sẽ có ở bước sau'**
-  String get shareSoon;
 
   /// No description provided for @shareNoLinkYet.
   ///
@@ -5631,12 +5589,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xóa tài khoản'**
   String get settingsDeleteAccount;
-
-  /// No description provided for @settingsSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn này sẽ có ở bước sau'**
-  String get settingsSoon;
 
   /// No description provided for @settingsNoResultTitle.
   ///
@@ -7418,18 +7370,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tên, màu, chuyển quyền'**
   String get settingsCatItemWsSettingsDesc;
-
-  /// No description provided for @settingsCatItemWsAdminTitle.
-  ///
-  /// In vi, this message translates to:
-  /// **'Quản trị không gian'**
-  String get settingsCatItemWsAdminTitle;
-
-  /// No description provided for @settingsCatItemWsAdminDesc.
-  ///
-  /// In vi, this message translates to:
-  /// **'Vai trò mặc định, liên kết công khai, thùng rác'**
-  String get settingsCatItemWsAdminDesc;
 
   /// No description provided for @settingsCatItemMembersTitle.
   ///
@@ -9800,12 +9740,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Quay lại'**
   String get wsAdminBack;
-
-  /// No description provided for @wsAdminSoon.
-  ///
-  /// In vi, this message translates to:
-  /// **'Màn này sẽ có ở bước sau'**
-  String get wsAdminSoon;
 
   /// No description provided for @wsAdminNeedNet.
   ///

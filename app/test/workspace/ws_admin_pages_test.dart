@@ -75,6 +75,7 @@ Future<ProviderContainer> pump(
   final router = GoRouter(initialLocation: start, routes: [
     GoRoute(path: '/settings', builder: (_, _) => const Scaffold(body: Text('SETTINGS'))),
     GoRoute(path: '/settings/members', builder: (_, _) => const Scaffold(body: Text('MEMBERS'))),
+    GoRoute(path: '/settings/help', builder: (_, _) => const Scaffold(body: Text('HELP'))),
     GoRoute(path: '/settings/members/roles', builder: (_, _) => const Scaffold(body: WsRolesPage())),
     GoRoute(path: '/settings/members/:id', builder: (_, st) => Scaffold(body: WsMemberDetailPage(memberId: st.pathParameters['id']!))),
     GoRoute(path: '/settings/workspace', builder: (_, _) => const Scaffold(body: WsSettingsPage())),
@@ -188,6 +189,10 @@ void main() {
       expect(find.byKey(const Key('no-owner')), findsOneWidget);
       expect(find.text(vi.wsAdminNoOwnerTitle), findsOneWidget);
       expect(find.byKey(const Key('row-transfer')), findsNothing);
+      await tester.ensureVisible(find.text(vi.wsAdminContactSupport));
+      await tester.tap(find.text(vi.wsAdminContactSupport));
+      await settle(tester);
+      expect(find.text('HELP'), findsOneWidget); // Q260: nút liên hệ mở màn Trợ giúp
     });
     testWidgets('có chủ sở hữu thì không hiện lỗi', (tester) async {
       await pump(tester, start: '/settings/workspace');
@@ -388,13 +393,12 @@ void main() {
       await settle(tester);
       expect(find.text(vi.wsAdminUnavailable), findsOneWidget);
     });
-    testWidgets('Tạo mới và Có lời mời báo "sẽ có ở bước sau"', (tester) async {
+    testWidgets('chưa tạo được và chưa có mã mời thật: ẩn hai nút, không báo "sẽ có"', (tester) async {
       await pump(tester, start: '/switcher');
       await tester.tap(find.text('mở'));
       await settle(tester);
-      await tester.tap(find.text(vi.wsAdminCreate));
-      await tester.pump();
-      expect(find.text(vi.wsAdminSoon), findsOneWidget);
+      expect(find.byKey(const Key('switcher-create')), findsNothing);
+      expect(find.byKey(const Key('switcher-invite')), findsNothing);
     });
   });
 

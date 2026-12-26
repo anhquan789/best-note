@@ -36,8 +36,6 @@ class LanguagePage extends ConsumerWidget {
       if (offline) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: l.languageOffline)),
       Text(l.languageLead, style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
       const SizedBox(height: AppTokens.s3),
-      NoteBox(tone: NoteTone.info, icon: 'info', text: l.languageScope),
-      const SizedBox(height: AppTokens.s4),
       Container(
         decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
         child: Column(children: [

@@ -89,8 +89,7 @@ class NotesAppBar extends StatelessWidget {
   }
 }
 
-/// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Thùng rác, Thành viên.
-/// TODO: Thành viên chưa có màn hình; hiện chỉ báo "sắp có".
+/// Menu "Thêm" (`#mMore`): Thư mục, Thẻ, Sổ thông minh, Thùng rác, Thành viên.
 Future<void> _openMore(BuildContext context) async {
   final box = context.findRenderObject() as RenderBox?;
   final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
@@ -110,11 +109,7 @@ Future<void> _openMore(BuildContext context) async {
     ],
   );
   if (!context.mounted || choice == null) return;
-  if (choice == 'trash' || choice == 'folders' || choice == 'tags' || choice == 'smart') {
-    context.push('/notes/$choice');
-  } else {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.notesSoon)));
-  }
+  context.push(choice == 'members' ? '/settings/members' : '/notes/$choice');
 }
 
 class _IconBtn extends StatelessWidget {
