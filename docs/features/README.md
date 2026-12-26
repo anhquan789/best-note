@@ -265,6 +265,7 @@
 | [wire-swipe-setting](wire-swipe-setting/README.md) | Q77: vuốt dòng ghi chú theo cài đặt cử chỉ | WP-15 | `SCR-NOTE-LIST`, `SCR-SET-GESTURES` |
 | [wire-tasks-by-assignee](wire-tasks-by-assignee/README.md) | Q79: lọc việc từ cuộc họp theo người được giao | WP-10 | `SCR-MEET-TODO` |
 | [wire-unread-badges](wire-unread-badges/README.md) | Q76: huy hiệu số chưa đọc trên chuông và nút chuyển không gian | WP-11/WP-13 | `SCR-NOTIF-LIST`, `SCR-WS-SWITCHER` |
+| [working-hours](working-hours/README.md) | Q276: giờ làm việc |  |  |
 | [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
 | [workspace-info-real](workspace-info-real/README.md) | Đổi tên, màu không gian chung và đồng bộ tên hiển thị |  |  |
 | [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |
