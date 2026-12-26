@@ -15501,6 +15501,12 @@ abstract class AppLocalizations {
   /// **'Máy chủ không nhận dữ liệu của thay đổi này nên nó chưa được đồng bộ. Nội dung vẫn còn trên máy; chép lại nếu cần, hoặc cập nhật ứng dụng rồi sửa lại.'**
   String get syncRejReasonInvalidData;
 
+  /// No description provided for @syncRejReasonUnexpected.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ứng dụng gặp lỗi khi gửi thay đổi này nhiều lần liên tiếp nên đã tạm để riêng. Nội dung vẫn còn trên máy; cập nhật ứng dụng rồi thử gửi lại.'**
+  String get syncRejReasonUnexpected;
+
   /// No description provided for @syncRejReasonUnknown.
   ///
   /// In vi, this message translates to:

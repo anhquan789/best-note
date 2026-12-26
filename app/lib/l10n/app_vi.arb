@@ -4146,6 +4146,7 @@
   "syncRejReasonTooLarge": "Nội dung quá lớn để đồng bộ (tối đa khoảng 900 KB). Hãy tách thành nhiều ghi chú ngắn hơn.",
   "syncRejReasonApp": "Ứng dụng không gửi được thay đổi này. Hãy cập nhật ứng dụng; nội dung vẫn còn trên máy.",
   "syncRejReasonInvalidData": "Máy chủ không nhận dữ liệu của thay đổi này nên nó chưa được đồng bộ. Nội dung vẫn còn trên máy; chép lại nếu cần, hoặc cập nhật ứng dụng rồi sửa lại.",
+  "syncRejReasonUnexpected": "Ứng dụng gặp lỗi khi gửi thay đổi này nhiều lần liên tiếp nên đã tạm để riêng. Nội dung vẫn còn trên máy; cập nhật ứng dụng rồi thử gửi lại.",
   "syncRejReasonUnknown": "Máy chủ không nhận thay đổi này. Nội dung vẫn còn trên máy; chép lại nếu cần rồi thử sửa lại.",
   "syncRejTechDetail": "Chi tiết kỹ thuật: {code}",
   "@syncRejTechDetail": {

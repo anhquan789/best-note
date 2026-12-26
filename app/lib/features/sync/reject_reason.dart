@@ -13,6 +13,7 @@ String rejectReasonText(AppLocalizations l, String reason) {
     'permission_denied' => l.syncRejReasonPermission,
     'note_locked' => l.syncRejReasonLocked,
     'invalid_data' => l.syncRejReasonInvalidData,
+    'unexpected_error' => l.syncRejReasonUnexpected,
     'bad_payload' || 'unsupported_entity' => l.syncRejReasonApp,
     _ when kind.endsWith('_not_found') => l.syncRejReasonGone,
     _ when kind.endsWith('_purged') => l.syncRejReasonPurged,

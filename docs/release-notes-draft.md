@@ -205,6 +205,7 @@
 - **Lỗi:** màn cho chọn không gian giữ sẵn và số tháng lịch, nhưng không nơi nào dùng lựa chọn đó. _(nguồn: docs/features/offline-prefs-honest)_
 - **Kiểm trước:** thanh công cụ soạn thảo vốn đã ở đáy màn; lựa chọn "một tay" chỉ màn Vùng với tới đọc, không đổi gì ở trình soạn. _(nguồn: docs/features/one-hand-effect)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
+- Trước đây mọi lỗi khi gửi đều dừng cả lượt đồng bộ, nên một thay đổi luôn lỗi làm mọi thay đổi khác không lên được và không tải về được. _(nguồn: docs/features/outbox-stuck-op)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - **Lỗi:** chạm giờ, múi giờ, "Thêm chi tiết" ở tạo nhanh và "Nhân bản" sự kiện chỉ báo "sẽ có ở bước sau". _(nguồn: docs/features/quick-event-details)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
