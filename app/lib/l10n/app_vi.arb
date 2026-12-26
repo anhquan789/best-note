@@ -4634,14 +4634,6 @@
   "wsfJoinTitle": "Lời mời tham gia",
   "wsfJoinNeedNet": "Cần có mạng để tham gia",
   "wsfInviteLoading": "Đang tải lời mời",
-  "wsfAskedName": "Đã nhắn {name}",
-  "@wsfAskedName": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "wsfInviteNotFound": "Không tìm thấy lời mời",
   "wsfInviteNotFoundText": "Liên kết này không đúng hoặc đã bị xóa. Hãy kiểm tra lại với người đã gửi cho bạn.",
   "errInviteInvalid": "Mã mời không đúng, đã hết hạn hoặc đã bị thu hồi.",
@@ -6322,7 +6314,8 @@
   "settingsCalReminderSameDay": "9:00 cùng ngày",
   "wsfAskNewLinkPlain": "Nhắn người mời xin liên kết mới",
   "wsfAskNewInvitePlain": "Nhắn người mời xin lời mời mới",
-  "wsfAskedPlain": "Đã nhắn người mời",
   "wsfInviteExpiredTextPlain": "Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới.",
-  "wsfWrongAccountPlain": "Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản."
+  "wsfWrongAccountPlain": "Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản.",
+  "wsfAskShared": "Đã chia sẻ lời nhắn",
+  "wsfAskShareText": "Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé."
 }

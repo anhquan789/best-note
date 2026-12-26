@@ -2936,7 +2936,6 @@
   "wsfJoinTitle": "参加の招待",
   "wsfJoinNeedNet": "参加するにはネットワークが必要です",
   "wsfInviteLoading": "招待を読み込み中",
-  "wsfAskedName": "{name}にメッセージを送りました",
   "wsfInviteNotFound": "招待が見つかりません",
   "wsfInviteNotFoundText": "このリンクは正しくないか削除されています。送ってくれた人に確認してください。",
   "errInviteInvalid": "招待コードが正しくないか、期限切れ、または取り消されています。",
@@ -3882,7 +3881,8 @@
   "tplSavedView": "テンプレートを表示",
   "wsfAskNewLinkPlain": "招待した人に新しいリンクを依頼する",
   "wsfAskNewInvitePlain": "招待した人に新しい招待を依頼する",
-  "wsfAskedPlain": "招待した人に連絡しました",
   "wsfInviteExpiredTextPlain": "この招待リンクは期限切れです。招待した人に新しいリンクを依頼してください。",
-  "wsfWrongAccountPlain": "この招待は別のアカウント宛てです。正しいアカウントでログインしてください。"
+  "wsfWrongAccountPlain": "この招待は別のアカウント宛てです。正しいアカウントでログインしてください。",
+  "wsfAskShared": "メッセージを共有しました",
+  "wsfAskShareText": "いただいた招待が使えなくなりました。新しい招待を送っていただけますか。"
 }

@@ -9629,11 +9629,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wsfInviteLoading => 'Đang tải lời mời';
 
   @override
-  String wsfAskedName(String name) {
-    return 'Đã nhắn $name';
-  }
-
-  @override
   String get wsfInviteNotFound => 'Không tìm thấy lời mời';
 
   @override
@@ -12774,13 +12769,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get wsfAskNewInvitePlain => 'Nhắn người mời xin lời mời mới';
 
   @override
-  String get wsfAskedPlain => 'Đã nhắn người mời';
-
-  @override
   String get wsfInviteExpiredTextPlain =>
       'Liên kết mời này đã hết hạn. Hãy xin người mời một liên kết mới.';
 
   @override
   String get wsfWrongAccountPlain =>
       'Lời mời này gửi tới một tài khoản khác. Hãy đăng nhập đúng tài khoản.';
+
+  @override
+  String get wsfAskShared => 'Đã chia sẻ lời nhắn';
+
+  @override
+  String get wsfAskShareText =>
+      'Lời mời bạn gửi mình không còn dùng được. Bạn gửi giúp mình một lời mời mới nhé.';
 }

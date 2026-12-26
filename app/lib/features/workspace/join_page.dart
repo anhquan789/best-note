@@ -7,6 +7,8 @@ import '../../l10n/l10n.dart';
 import '../../l10n/role_l10n.dart';
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
+import '../../core/utils/share_origin.dart';
+import '../../data/providers/share_link_providers.dart' show sharePortProvider;
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
@@ -62,6 +64,7 @@ class JoinPage extends ConsumerWidget {
         onJoin: () async {
           await ref.read(workspaceRepositoryProvider).acceptInvite(token);
         },
+        onAsk: (text, origin) async => await ref.read(sharePortProvider)?.shareText(text, origin: origin) ?? false,
         // Đổi trạng thái sớm sẽ làm guard đẩy đi ngay và bỏ lỡ màn chào mừng, nên chỉ ghi nhận khi vào app.
         onOpenNotes: () async {
           final joined = ref.read(joinedWorkspaceProvider);
@@ -152,18 +155,22 @@ class JoinView extends StatefulWidget {
     required this.onLogin,
     required this.onJoin,
     required this.onOpenNotes,
+    required this.onAsk,
   });
   final Invite invite;
   final bool offline;
   final VoidCallback onClose, onLogin, onOpenNotes;
   final Future<void> Function() onJoin;
 
+  /// Mở bảng chia sẻ với lời nhắn xin lời mời mới; true chỉ khi đã chia sẻ thật.
+  final Future<bool> Function(String text, Rect? origin) onAsk;
+
   @override
   State<JoinView> createState() => _JoinViewState();
 }
 
 class _JoinViewState extends State<JoinView> {
-  bool _joining = false, _joined = false, _asked = false, _asking = false;
+  bool _joining = false, _joined = false, _asked = false, _asking = false, _askFailed = false;
   String? _failure;
 
   Invite get inv => widget.invite;
@@ -184,14 +191,24 @@ class _JoinViewState extends State<JoinView> {
     }
   }
 
-  Future<void> _ask() async {
+  Future<void> _ask(BuildContext button) async {
     if (_asking || _asked) return;
-    setState(() => _asking = true);
-    await Future<void>.delayed(const Duration(milliseconds: 800));
+    final text = context.l10n.wsfAskShareText, origin = shareOriginOf(button);
+    setState(() {
+      _asking = true;
+      _askFailed = false;
+    });
+    var shared = false, failed = false;
+    try {
+      shared = await widget.onAsk(text, origin);
+    } catch (_) {
+      failed = true;
+    }
     if (mounted) {
       setState(() {
         _asking = false;
-        _asked = true;
+        _asked = shared;
+        _askFailed = failed;
       });
     }
   }
@@ -206,11 +223,19 @@ class _JoinViewState extends State<JoinView> {
 
   Widget _toList() => PillButton(label: context.l10n.wsfBackToMyList, kind: BtnKind.text, onTap: widget.onClose);
 
-  Widget _askButton(String label) => PillButton(
-        label: _asked ? _named(context.l10n.wsfAskedName, context.l10n.wsfAskedPlain) : label,
-        leading: _asking ? null : (_asked ? 'check' : 'mail'),
-        onTap: _asked || _asking ? null : _ask,
-      );
+  Widget _askButton(String label) => Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Builder(
+          builder: (button) => PillButton(
+            label: _asked ? context.l10n.wsfAskShared : label,
+            leading: _asking ? null : (_asked ? 'check' : 'mail'),
+            onTap: _asked || _asking ? null : () => _ask(button),
+          ),
+        ),
+        if (_askFailed) ...[
+          const SizedBox(height: AppTokens.s2),
+          Semantics(liveRegion: true, child: NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.shareSendFailed)),
+        ],
+      ]);
 
   Widget _body(BuildContext context) {
     final t = context.tokens;
