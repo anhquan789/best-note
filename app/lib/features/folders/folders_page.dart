@@ -18,9 +18,8 @@ import '../../core/widgets/sheet_parts.dart';
 import '../../core/widgets/sync_text.dart';
 import '../../data/providers/sync_providers.dart';
 
-/// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
+/// SCR-NOTE-FOLDERS — thư mục một cấp: tạo, đổi tên/màu, kéo tay cầm ≡ hoặc đưa lên/xuống (kèm Hoàn tác), xóa (chuyển ghi chú ra ngoài hoặc vào thùng rác).
 /// Trạng thái: default, empty, loading, error, ngoại tuyến (vẫn sửa được, đồng bộ sau), chỉ xem.
-/// TODO(chờ chủ dự án): kéo thả đổi thứ tự (prototype dùng tay cầm ≡) chưa dựng; hiện dùng "Đưa lên/Đưa xuống".
 class FoldersPage extends ConsumerWidget {
   const FoldersPage({super.key});
 
@@ -79,6 +78,16 @@ class FoldersPage extends ConsumerWidget {
       if (!moved) return;
     }
 
+    Future<void> drop(int from, int to) async {
+      if (from == to) return;
+      final before = list.map((x) => x.id).toList();
+      await _run(context, () async {
+        if (await notifier.moveTo(before[from], to) && context.mounted) {
+          _toast(context, context.l10n.foldersReordered, action: SnackBarAction(label: context.l10n.foldersUndo, onPressed: () => _run(context, () => notifier.restoreOrder(before))));
+        }
+      });
+    }
+
     Future<void> confirmDelete(Folder f) async {
       final choice = await showDialog<bool?>(context: context, builder: (_) => _DeleteDialog(folder: f));
       if (choice == null || !context.mounted) return;
@@ -107,24 +116,27 @@ class FoldersPage extends ConsumerWidget {
       }
     }
 
-    final Widget body = folders.when(
+    Widget box(Widget child) => SliverToBoxAdapter(child: child);
+    final List<Widget> body = folders.when(
       skipLoadingOnRefresh: false,
-      loading: () => const NotesSkeleton(),
-      error: (e, _) => StateBlock(
+      loading: () => [box(const NotesSkeleton())],
+      error: (e, _) => [box(StateBlock(
         art: const ToneArt(icon: 'alert', tone: NoteTone.danger),
         title: context.l10n.foldersErrorTitle,
         text: e is FolderException ? context.l10n.errMsg(e.message) : context.l10n.foldersErrorText,
         actions: [PillButton(label: context.l10n.foldersRetry, kind: BtnKind.tonal, leading: 'refresh', expand: false, onTap: () => ref.invalidate(foldersProvider))],
-      ),
-      data: (items) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      ))],
+      data: (items) => [
+        box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         _Section(context.l10n.foldersSectionDefault),
         _Group(children: [
           _FixedRow(key: const Key('folders-all'), countKey: const Key('folders-all-count'), icon: 'notes', title: context.l10n.foldersAllNotes, count: notes?.length, primary: true),
           _FixedRow(countKey: const Key('folders-none-count'), icon: 'note', title: context.l10n.foldersNoFolder, count: notes?.where((n) => n.folderId.isEmpty).length),
         ]),
         _Section(context.l10n.foldersSectionWorkspace),
+        ])),
         if (items.isEmpty)
-          StateBlock(
+          box(StateBlock(
             art: const ToneArt(icon: 'folder', tone: NoteTone.neutral),
             title: context.l10n.foldersEmptyTitle,
             text: teamCopy(ref, context.l10n.foldersEmptyText, solo: context.l10n.foldersEmptyTextSolo),
@@ -134,11 +146,14 @@ class FoldersPage extends ConsumerWidget {
               else
                 Text(context.l10n.foldersEmptyViewOnly, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tSm)),
             ],
-          )
+          ))
+        else if (canEdit && items.length > 1)
+          _SortableGroup(folders: items, onDrop: drop, onMore: openActions)
         else
-          _Group(children: [
+          box(_Group(children: [
             for (final f in items) _FolderRow(folder: f, canEdit: canEdit, onMore: () => openActions(f)),
-          ]),
+          ])),
+        box(Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (canEdit && items.length > 1)
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
@@ -152,7 +167,8 @@ class FoldersPage extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, 0),
           child: Text(context.l10n.foldersPermNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
         ),
-      ]),
+        ])),
+      ],
     );
 
     return ColoredBox(
@@ -170,13 +186,11 @@ class FoldersPage extends ConsumerWidget {
           ),
           if (offline) _Banner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.foldersOffline), warn: true),
           Expanded(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.only(bottom: AppTokens.s8),
-              child: Column(children: [
-                if (!canEdit) _Banner(icon: 'info', text: context.l10n.foldersViewOnlyNote),
-                body,
-              ]),
-            ),
+            child: CustomScrollView(slivers: [
+              if (!canEdit) box(_Banner(icon: 'info', text: context.l10n.foldersViewOnlyNote)),
+              ...body,
+              const SliverPadding(padding: EdgeInsets.only(bottom: AppTokens.s8)),
+            ]),
           ),
         ]),
       ),
@@ -252,6 +266,40 @@ class _Group extends StatelessWidget {
   }
 }
 
+/// Khung thư mục khi sắp xếp được: cùng dáng [_Group], mỗi dòng kéo được bằng tay cầm; kéo sát mép thì danh sách tự cuộn.
+class _SortableGroup extends StatelessWidget {
+  const _SortableGroup({required this.folders, required this.onDrop, required this.onMore});
+  final List<Folder> folders;
+  final void Function(int from, int to) onDrop;
+  final void Function(Folder) onMore;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return SliverPadding(
+      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+      sliver: DecoratedSliver(
+        decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line)),
+        sliver: SliverReorderableList(
+          itemCount: folders.length,
+          onReorderItem: onDrop,
+          proxyDecorator: (child, _, _) => Material(
+            type: MaterialType.transparency,
+            child: DecoratedBox(decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), boxShadow: t.elev2), child: child),
+          ),
+          itemBuilder: (context, i) {
+            final f = folders[i];
+            return Column(key: ValueKey('folder-row-${f.id}'), mainAxisSize: MainAxisSize.min, children: [
+              if (i > 0) Divider(height: 1, color: t.line),
+              _FolderRow(folder: f, canEdit: true, onMore: () => onMore(f), dragIndex: i),
+            ]);
+          },
+        ),
+      ),
+    );
+  }
+}
+
 class _FixedRow extends StatelessWidget {
   const _FixedRow({super.key, required this.countKey, required this.icon, required this.title, required this.count, this.primary = false});
   final Key countKey;
@@ -284,10 +332,13 @@ class _FixedRow extends StatelessWidget {
 }
 
 class _FolderRow extends StatelessWidget {
-  const _FolderRow({required this.folder, required this.canEdit, required this.onMore});
+  const _FolderRow({required this.folder, required this.canEdit, required this.onMore, this.dragIndex});
   final Folder folder;
   final bool canEdit;
   final VoidCallback onMore;
+
+  /// Vị trí trong danh sách kéo được; null = không có tay cầm.
+  final int? dragIndex;
 
   @override
   Widget build(BuildContext context) {
@@ -324,6 +375,15 @@ class _FolderRow extends StatelessWidget {
             )
           else
             AppIcon('chevron_r', color: t.ink3),
+          // Trình đọc màn hình dùng "Đưa lên/Đưa xuống" trong ⋮ nên tay cầm không vào cây trợ năng.
+          if (dragIndex case final i?)
+            ExcludeSemantics(
+              child: ReorderableDragStartListener(
+                key: Key('folder-drag-${folder.id}'),
+                index: i,
+                child: ColoredBox(color: Colors.transparent, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('drag', color: t.ink3)))),
+              ),
+            ),
         ]),
       ),
     );

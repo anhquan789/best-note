@@ -6319,7 +6319,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get foldersReorderHint =>
-      'Mở ⋮ rồi chọn “Đưa lên” hoặc “Đưa xuống” để sắp xếp lại.';
+      'Giữ và kéo tay cầm ở cuối dòng để sắp xếp lại.';
 
   @override
   String get foldersPermNote =>
