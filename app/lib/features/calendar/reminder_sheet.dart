@@ -11,7 +11,7 @@ import '../../l10n/l10n.dart';
 
 /// SCR-NOTIF-REMINDER — sheet chọn các lời nhắc "trước N phút" của sự kiện. Trả về danh sách chuẩn hóa (tăng dần); null khi hủy/đóng.
 /// [startUtc]: giờ bắt đầu của lần xảy ra dùng để xem trước giờ nhắc; [now] để đánh dấu lần đã qua.
-/// Chưa có "Đặt làm mặc định cho sự kiện mới" của prototype (cần Cài đặt › Thông báo).
+/// Mặc định cho sự kiện mới chọn ở Cài đặt › Lịch (Q269).
 Future<List<int>?> showReminderSheet(
   BuildContext context, {
   required List<int> initial,

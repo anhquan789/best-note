@@ -6257,5 +6257,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "settingsCalReminder": "Lời nhắc mặc định",
+  "settingsCalReminderHint": "Chỉ áp cho sự kiện tạo mới. Vẫn sửa riêng từng sự kiện được.",
+  "settingsCalReminderTimed": "Sự kiện có giờ",
+  "settingsCalReminderAllDay": "Sự kiện cả ngày (nhắc theo mốc 9:00)",
+  "settingsCalReminderSameDay": "9:00 cùng ngày"
 }
