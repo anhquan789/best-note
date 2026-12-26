@@ -1,10 +1,10 @@
-import 'dart:async';
 import 'dart:ui' show Locale;
 
 import '../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/err_code.dart';
+import 'silent_reload.dart';
 import '../../core/state/app_state.dart';
 import '../drift/drift_folders_repository.dart';
 import 'database_providers.dart';
@@ -39,28 +39,23 @@ String? validateFolderName(String raw, List<Folder> existing, {String? exceptId}
 /// Mọi thay đổi cập nhật ngay (lạc quan) và HOÀN LẠI khi repository lỗi, rồi ném [FolderException].
 /// Tên và quyền (editor+) được kiểm lại trong notifier nên không phụ thuộc giao diện; Security Rules vẫn là kiểm soát thật ở M2.
 class FoldersNotifier extends AsyncNotifier<List<Folder>> {
-  /// Số lần tải lại đã bắt đầu: chỉ kết quả của lần mới nhất được dùng.
-  int _reloads = 0;
+  late SilentReload<List<Folder>> _reload;
 
   @override
   Future<List<Folder>> build() {
-    // Ghi cục bộ hay kéo từ máy chủ: đọc lại NGẦM (không dựng lại provider nên không quay về trạng thái đang tải).
-    // Số ghi được tăng từ zone gốc (ngoài giao dịch Drift); đọc lại phải chạy ở zone của provider, như `notesProvider` dựng lại.
-    final zone = Zone.current;
-    ref.listen(localWriteTickProvider, (_, _) => zone.scheduleMicrotask(() => unawaited(_reload())));
+    // Ghi cục bộ hay kéo từ máy chủ: đọc lại lặng lẽ (không dựng lại provider nên không quay về trạng thái đang tải).
+    _reload = SilentReload(
+      load: () async {
+        await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
+        return _repo.load();
+      },
+      apply: (d) {
+        if (state.hasValue) state = AsyncData(d);
+      },
+    );
+    ref.onDispose(_reload.dispose);
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
     return ref.watch(foldersRepositoryProvider).load();
-  }
-
-  Future<void> _reload() async {
-    final mine = ++_reloads;
-    try {
-      // Lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè.
-      await future;
-      final list = await _repo.load();
-      if (ref.mounted && mine == _reloads) state = AsyncData(list);
-    } catch (_) {
-      // Đọc lại hỏng thì giữ danh sách đang có.
-    }
   }
 
   List<Folder> get _items => state.asData?.value ?? const [];
@@ -70,23 +65,17 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
     if (!ref.read(currentRoleProvider).canEdit) throw FolderException(ErrCode.noPermEditFolder.msg);
   }
 
-  Future<T> _guard<T>(List<Folder> rollback, Future<T> Function() op) async {
-    final before = _reloads;
-    void restore() {
-      state = AsyncData(rollback);
-      if (_reloads != before) unawaited(_reload()); // đã đọc lại giữa chừng: bản chụp cũ có thể thiếu dữ liệu mới
-    }
-
-    try {
-      return await op();
-    } on FolderException {
-      restore();
-      rethrow;
-    } catch (_) {
-      restore();
-      throw FolderException(ErrCode.actionFailed.msg);
-    }
-  }
+  Future<T> _guard<T>(List<Folder> rollback, Future<T> Function() op) => _reload.track(() async {
+        try {
+          return await op();
+        } on FolderException {
+          state = AsyncData(rollback);
+          rethrow;
+        } catch (_) {
+          state = AsyncData(rollback);
+          throw FolderException(ErrCode.actionFailed.msg);
+        }
+      });
 
   Future<void> create(String name, int colorIndex) async {
     _requireEdit();
