@@ -1,0 +1,151 @@
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/state/prefs.dart';
+import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/fake/fake_members_repository.dart';
+import 'package:best_note/data/fake/fake_notes_repository.dart';
+import 'package:best_note/data/fake/fake_trash_repository.dart';
+import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/data/providers/editor_providers.dart';
+import 'package:best_note/data/providers/members_providers.dart';
+import 'package:best_note/data/providers/notes_providers.dart';
+import 'package:best_note/data/providers/trash_providers.dart';
+import 'package:best_note/features/auth/login_page.dart';
+import 'package:best_note/features/calendar/calendar_day_page.dart';
+import 'package:best_note/features/calendar/calendar_page.dart';
+import 'package:best_note/features/calendar/calendar_week_page.dart';
+import 'package:best_note/features/editor/editor_page.dart';
+import 'package:best_note/features/members/members_page.dart';
+import 'package:best_note/features/notes/notes_page.dart';
+import 'package:best_note/features/search/search_page.dart';
+import 'package:best_note/features/settings/settings_page.dart';
+import 'package:best_note/features/sync/sync_pending_page.dart';
+import 'package:best_note/features/sync/sync_status_page.dart';
+import 'package:best_note/features/trash/trash_page.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../support/cut_texts.dart';
+import '../support/test_fonts.dart';
+
+/// Q310: các màn đầy đủ ở 320 px, chữ 200%, tiếng Việt và Nhật: không tràn, câu cảnh báo/lỗi/nút không bị cắt. Tên người dùng đặt được rút gọn.
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
+final _now = DateTime(2026, 10, 28, 9);
+
+/// Tên và nội dung người dùng đặt trong dữ liệu mẫu (được rút gọn). Chỉ lấy chuỗi đủ dài để không che nhầm chữ của ứng dụng.
+Future<List<String>> _userTexts() async {
+  final notes = (await const FakeNotesRepository().loadNotes()).notes;
+  final events = (await FakeCalendarRepository().load(_now)).events;
+  final trash = await FakeTrashRepository(FakeTrashScenario.normal, () => _now).load();
+  final members = await FakeMembersRepository().load();
+  return [
+    'Studio Hoa Mai',
+    for (final n in notes) ...[n.title, n.preview, n.by.name],
+    for (final e in events) e.title,
+    for (final t in trash) t.title,
+    for (final m in members) ...[m.name, m.email ?? ''],
+  ].where((t) => t.length >= 6).toList();
+}
+
+void main() {
+  setUpAll(loadTestFonts);
+
+  Future<void> settle(WidgetTester tester) async {
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 300));
+    }
+  }
+
+  Future<void> run(WidgetTester tester, String lang, Widget page, {List<Override> overrides = const [], Future<void> Function(WidgetTester t)? act}) async {
+    final userText = (await tester.runAsync(_userTexts))!;
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    SharedPreferences.setMockInitialValues({});
+    final sp = await SharedPreferences.getInstance();
+    final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => Scaffold(body: page))]);
+    addTearDown(router.dispose);
+    await tester.pumpWidget(ProviderScope(
+      key: UniqueKey(),
+      retry: (_, _) => null,
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sp),
+        currentRoleProvider.overrideWith(_Owner.new),
+        clockProvider.overrideWithValue(() => _now),
+        localeProvider.overrideWithValue(Locale(lang)),
+        ...overrides,
+      ],
+      child: MaterialApp.router(
+        theme: buildTheme(Brightness.light),
+        locale: Locale(lang),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        routerConfig: router,
+      ),
+    ));
+    await settle(tester);
+    if (act != null) await act(tester);
+    // Xét từng khung hình khi cuộn hết trang (danh sách dựng lười).
+    final problems = <String>{};
+    final vertical = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down);
+    for (var step = 0; step < 30; step++) {
+      final error = tester.takeException();
+      if (error != null) problems.add('tràn: ${error.toString().split('\n').first}');
+      final hints = [lookupAppLocalizations(Locale(lang)).searchHint, lookupAppLocalizations(Locale(lang)).membersPageSearchHint];
+      problems.addAll(cutTexts(tester, find.byType(Scaffold).first, [...userText, ...hints]));
+      if (vertical.evaluate().isEmpty) break;
+      final position = tester.state<ScrollableState>(vertical.first).position;
+      if (position.pixels >= position.maxScrollExtent) break;
+      position.jumpTo((position.pixels + 300).clamp(0, position.maxScrollExtent).toDouble());
+      await settle(tester);
+    }
+    expect(problems, isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 30));
+  }
+
+  void screen(String name, Widget Function() page, {List<Override> Function()? overrides, Future<void> Function(WidgetTester t)? act}) {
+    for (final lang in ['vi', 'ja']) {
+      testWidgets('$lang: $name', (tester) async => run(tester, lang, page(), overrides: overrides?.call() ?? const [], act: act));
+    }
+  }
+
+  screen('đăng nhập', () => const LoginPage());
+  for (final s in ['', 'empty', 'error']) {
+    screen('danh sách ghi chú $s', () => NotesPage(scenario: s));
+    screen('lịch tháng $s', () => CalendarPage(scenario: s));
+    screen('lịch tuần $s', () => CalendarWeekPage(scenario: s));
+    screen('lịch ngày $s', () => CalendarDayPage(scenario: s));
+  }
+  screen('soạn thảo', () => const EditorPage(args: EditorArgs(noteId: 'n1')));
+  screen('tìm kiếm, chưa gõ', () => const SearchPage());
+  screen('tìm kiếm có kết quả', () => const SearchPage(), act: (t) async {
+    await t.enterText(find.byType(TextField), 'a');
+    await settle(t);
+  });
+  screen('tìm kiếm không có kết quả', () => const SearchPage(), act: (t) async {
+    await t.enterText(find.byType(TextField), 'khong-co-tu-nay');
+    await settle(t);
+  });
+  for (final s in [FakeTrashScenario.normal, FakeTrashScenario.empty, FakeTrashScenario.error]) {
+    screen('thùng rác ${s.name}', () => const TrashPage(), overrides: () => [trashRepositoryProvider.overrideWithValue(FakeTrashRepository(s, () => _now))]);
+  }
+  for (final s in [FakeMembersScenario.normal, FakeMembersScenario.empty, FakeMembersScenario.error]) {
+    screen('thành viên ${s.name}', () => const MembersPage(), overrides: () => [membersRepositoryProvider.overrideWithValue(FakeMembersRepository(s))]);
+  }
+  screen('cài đặt', () => const SettingsPage());
+  screen('đồng bộ', () => const SyncStatusPage());
+  screen('đồng bộ: mục chờ gửi', () => const SyncPendingPage());
+}
