@@ -1,6 +1,5 @@
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/router/app_router.dart';
-import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/data/fake/fake_plan_gateway.dart';
 import 'package:best_note/data/providers/plan_providers.dart';
@@ -106,6 +105,13 @@ void main() {
 
     await _go(tester, '/settings/workspace');
     expect(_k('row-invite-links'), findsNothing);
+    await _close(tester);
+  });
+
+  testWidgets('Bố cục: không cho chọn thanh 4 mục khi mục thứ tư (Thông báo) chưa có', (tester) async {
+    await _go(tester, '/settings/layout');
+    expect(_k('layout-current'), findsOneWidget);
+    expect(_k('layout-nav-4'), findsNothing);
     await _close(tester);
   });
 
