@@ -3,16 +3,20 @@
 import 'search_ranges.dart';
 import 'text_fold.dart';
 
+/// Một đoạn chữ để tìm: cả khối, hoặc một ô của bảng ([row], [col]; -1 = không phải ô).
 class FindBlock {
-  const FindBlock(this.id, this.text);
+  const FindBlock(this.id, this.text, {this.row = -1, this.col = -1});
   final String id, text;
+  final int row, col;
 }
 
-/// Một chỗ khớp: khối [blockId], khoảng [start, end) trong văn bản gốc của khối.
+/// Một chỗ khớp: khối [blockId], khoảng [start, end) trong chữ của khối, hoặc của ô ([row], [col]) nếu là bảng.
 class FindMatch {
-  const FindMatch(this.blockId, this.start, this.end);
+  const FindMatch(this.blockId, this.start, this.end, {this.row = -1, this.col = -1});
   final String blockId;
-  final int start, end;
+  final int start, end, row, col;
+
+  bool get inCell => row >= 0;
 }
 
 /// Các chỗ khớp của [query] theo thứ tự khối rồi vị trí. Mặc định bỏ dấu, không phân biệt hoa/thường, toàn/bán chiều (như tìm ghi chú);
@@ -29,7 +33,7 @@ List<FindMatch> findInNote(List<FindBlock> blocks, String query, {bool matchCase
     for (final r in ranges) {
       // Dấu rời (NFD) ngay sau chỗ khớp thuộc về chữ cuối: "ba" không khớp "bạ".
       if (keepMarks && r.$2 < b.text.length && _isCombining(b.text.codeUnitAt(r.$2))) continue;
-      out.add(FindMatch(b.id, r.$1, r.$2));
+      out.add(FindMatch(b.id, r.$1, r.$2, row: b.row, col: b.col));
     }
   }
   return out;

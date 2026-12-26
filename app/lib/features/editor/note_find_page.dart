@@ -58,7 +58,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
 
   /// Đang mở Thay thế thì phải khớp đúng dấu ("ban" không được đổi luôn "bạn") và không giới hạn số chỗ, để chỗ tô sáng đúng bằng chỗ sẽ thay.
   List<FindMatch> _matches(NoteDocument doc) {
-    final blocks = [for (final b in doc.blocks) FindBlock(b.id, b.text)];
+    final blocks = findBlocksOf(doc);
     return _replacing
         ? findInNote(blocks, _query.text, matchCase: _matchCase, keepMarks: true, limit: blocks.fold(1, (n, b) => n + b.text.length))
         : findInNote(blocks, _query.text, matchCase: _matchCase);
@@ -68,7 +68,8 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     if (matches.isEmpty) return;
     final d = context.motion.base;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final ctx = _keys[matches[_index.clamp(0, matches.length - 1)].blockId]?.currentContext;
+      final m = matches[_index.clamp(0, matches.length - 1)];
+      final ctx = _keys[m.inCell ? _cellKey(m.blockId, m.row, m.col) : m.blockId]?.currentContext;
       if (ctx == null || !ctx.mounted) return;
       Scrollable.ensureVisible(ctx, duration: d, alignment: .35, curve: AppMotion.standard);
     });
@@ -320,7 +321,9 @@ class _Doc extends StatelessWidget {
           Padding(
             key: keys.putIfAbsent(b.id, () => GlobalKey()),
             padding: EdgeInsets.only(top: b.isHeadingLike ? AppTokens.s3 : 0, bottom: AppTokens.s3),
-            child: _BlockText(block: b, matches: [for (var i = 0; i < matches.length; i++) if (matches[i].blockId == b.id) (matches[i], i == current)]),
+            child: b.isTable
+                ? _FindTable(block: b, matches: [for (var i = 0; i < matches.length; i++) if (matches[i].blockId == b.id) (matches[i], i == current)], keys: keys)
+                : _BlockText(block: b, matches: [for (var i = 0; i < matches.length; i++) if (matches[i].blockId == b.id) (matches[i], i == current)]),
           ),
       ],
     );
@@ -342,17 +345,62 @@ class _BlockText extends StatelessWidget {
       DocBlockKind.mono => ts(t.ink2, AppTokens.tSm, h: 1.6).copyWith(fontFamily: AppTokens.fontMono, fontFamilyFallback: AppTokens.fontMonoFallback),
       DocBlockKind.paragraph || DocBlockKind.table => ts(t.ink2, AppTokens.tBody, h: 1.8),
     };
-    final spans = <InlineSpan>[];
-    var pos = 0;
-    for (final (m, cur) in matches) {
-      if (m.start > pos) spans.add(TextSpan(text: block.text.substring(pos, m.start)));
-      spans.add(TextSpan(text: block.text.substring(m.start, m.end), style: TextStyle(backgroundColor: cur ? t.accent : t.accentSoft, color: t.ink, fontWeight: cur ? FontWeight.w800 : null)));
-      pos = m.end;
-    }
-    // Bảng không có chỗ khớp (chưa tìm trong ô) nên hiện chữ các ô nguyên văn.
-    if (block.isTable) spans.add(TextSpan(text: block.plainText));
-    if (pos < block.text.length) spans.add(TextSpan(text: block.text.substring(pos)));
-    return Text.rich(TextSpan(style: base, children: spans));
+    return Text.rich(TextSpan(style: base, children: _highlight(t, block.text, matches)));
+  }
+}
+
+String _cellKey(String blockId, int row, int col) => '$blockId:$row:$col';
+
+/// Chữ kèm tô sáng các chỗ khớp; chỗ đang chọn đậm hơn.
+List<InlineSpan> _highlight(AppTokens t, String text, List<(FindMatch, bool)> matches) {
+  final spans = <InlineSpan>[];
+  var pos = 0;
+  for (final (m, cur) in matches) {
+    if (m.start > pos) spans.add(TextSpan(text: text.substring(pos, m.start)));
+    spans.add(TextSpan(text: text.substring(m.start, m.end), style: TextStyle(backgroundColor: cur ? t.accent : t.accentSoft, color: cur ? t.onAccent : t.ink, fontWeight: cur ? FontWeight.w800 : null)));
+    pos = m.end;
+  }
+  if (pos < text.length) spans.add(TextSpan(text: text.substring(pos)));
+  return spans;
+}
+
+/// Bảng chỉ để đọc, giữ hàng và cột để thấy chỗ khớp nằm ở ô nào; rộng quá thì cuộn ngang.
+class _FindTable extends StatelessWidget {
+  const _FindTable({required this.block, required this.matches, required this.keys});
+  final DocBlock block;
+  final List<(FindMatch, bool)> matches;
+  final Map<String, GlobalKey> keys;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Table(
+        defaultColumnWidth: const IntrinsicColumnWidth(),
+        border: TableBorder.all(color: t.line, width: AppTokens.stroke),
+        children: [
+          for (var r = 0; r < block.cells.length; r++)
+            TableRow(children: [
+              for (var c = 0; c < block.cells[r].length; c++)
+                KeyedSubtree(
+                  key: keys.putIfAbsent(_cellKey(block.id, r, c), () => GlobalKey()),
+                  child: ConstrainedBox(
+                    key: Key('cell-${block.id}-$r-$c'),
+                    constraints: const BoxConstraints(minWidth: AppTokens.d64, maxWidth: AppTokens.d206),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s2),
+                      child: Text.rich(TextSpan(
+                        style: ts(t.ink2, AppTokens.tBody, w: block.headerRow && r == 0 ? FontWeight.w800 : FontWeight.w400, h: 1.5),
+                        children: _highlight(t, block.cells[r][c], [for (final m in matches) if (m.$1.row == r && m.$1.col == c) m]),
+                      )),
+                    ),
+                  ),
+                ),
+            ]),
+        ],
+      ),
+    );
   }
 }
 
