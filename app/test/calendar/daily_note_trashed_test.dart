@@ -82,7 +82,7 @@ void main() {
     await tick(tester);
   }
 
-  Future<NoteRecord?> stored(WidgetTester tester, String id) => tester.runAsync(() => db.notes.byId(id));
+  Future<NoteRecord?> stored(WidgetTester tester, String id) => tester.runAsync<NoteRecord?>(() => db.notes.byId(id));
   String text(NoteRecord r) => r.doc.blocks.map((b) => b.text).join('\n');
 
   Future<void> close(WidgetTester tester) async {
