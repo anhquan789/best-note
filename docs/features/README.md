@@ -245,6 +245,7 @@
 | [sync-three-way](sync-three-way/README.md) | Gộp ba bên khi đồng bộ (Q55, WP-07 lát 4) |  |  |
 | [table-sync](table-sync/README.md) | Đồng bộ ghi chú có bảng (Q273) |  |  |
 | [team-copy-personal](team-copy-personal/README.md) | Câu "cả team" chỉ ở không gian chung đang đồng bộ (Q249) |  |  |
+| [template-creator-id](template-creator-id/README.md) | Q281: người tạo mẫu là mã người dùng |  |  |
 | [test-only-code-triage](test-only-code-triage/README.md) | Q71: rà 44 mục "chỉ test dùng" của dead_code_allow | WP-19 |  |
 | [time-format](time-format/README.md) | Định dạng giờ 12/24 |  |  |
 | [time-labels-past-midnight](time-labels-past-midnight/README.md) | Nhãn giờ tự đổi khi qua nửa đêm (Q248) |  |  |

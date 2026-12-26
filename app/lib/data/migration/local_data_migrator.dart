@@ -1,3 +1,6 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
 import 'package:drift/drift.dart' show Variable;
 
 import '../db/app_database.dart';
@@ -115,6 +118,10 @@ class LocalDataMigrator {
 
   static const _localAuthor = 'local';
   String _who(String s) => s == _localAuthor ? uid : s;
+
+  /// Người tạo mẫu trên máy: rỗng (chưa đăng nhập), hoặc chữ giao diện mà bản trước Q281 đã ghi nhầm, đều là của người đang đưa dữ liệu vào.
+  static final _legacyCreators = {'', for (final code in const ['vi', 'en', 'ja']) lookupAppLocalizations(Locale(code)).commentsMe};
+  String _creator(String s) => _legacyCreators.contains(s) ? uid : _who(s);
 
   /// Số bản ghi của `local` và mốc sửa mới nhất của ghi chú: "dáng" dùng để biết sau này có gì mới.
   Future<(int, int)> _stamp() async {
@@ -404,7 +411,7 @@ class LocalDataMigrator {
         r.skippedExisting++;
         return;
       }
-      final mine = NoteTemplate(id: t.id, name: t.name, description: t.description, icon: t.icon, colorIndex: t.colorIndex, blocks: t.blocks, custom: t.custom, createdBy: _who(t.createdBy));
+      final mine = NoteTemplate(id: t.id, name: t.name, description: t.description, icon: t.icon, colorIndex: t.colorIndex, blocks: t.blocks, custom: t.custom, createdBy: _creator(t.createdBy));
       await target.templates.insert(mine);
       await outbox.record(entity: 'template', entityId: mine.id, kind: OutboxKind.create, payload: templatePayload(mine), baseRevision: -1);
       _made('template', mine.id);
