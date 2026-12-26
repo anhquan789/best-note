@@ -6236,6 +6236,20 @@
   "connectivityResultNowLocal": "Làm được ngay. Thay đổi lưu trên máy này.",
   "settingsSyncRuleNoneLocal": "Giữ lại trên máy này.",
   "shareSendFailed": "Chưa gửi được. Bạn vẫn sao chép được.",
+  "findReplaceToggle": "Thay thế",
+  "findReplaceHint": "Thay bằng…",
+  "findReplaceOne": "Thay",
+  "findReplaceAll": "Thay tất cả",
+  "findReplaced": "Đã thay {n} chỗ",
+  "@findReplaced": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "findReplaceMarksHint": "Khi thay thế, chữ phải khớp đúng dấu.",
+  "findReplaceFailed": "Chưa thay được. Mở lại ghi chú rồi thử lại.",
   "trashDeletedAt": "Đã xóa · {when}",
   "@trashDeletedAt": {
     "placeholders": {

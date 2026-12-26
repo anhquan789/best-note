@@ -12556,6 +12556,29 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareSendFailed => 'Chưa gửi được. Bạn vẫn sao chép được.';
 
   @override
+  String get findReplaceToggle => 'Thay thế';
+
+  @override
+  String get findReplaceHint => 'Thay bằng…';
+
+  @override
+  String get findReplaceOne => 'Thay';
+
+  @override
+  String get findReplaceAll => 'Thay tất cả';
+
+  @override
+  String findReplaced(int n) {
+    return 'Đã thay $n chỗ';
+  }
+
+  @override
+  String get findReplaceMarksHint => 'Khi thay thế, chữ phải khớp đúng dấu.';
+
+  @override
+  String get findReplaceFailed => 'Chưa thay được. Mở lại ghi chú rồi thử lại.';
+
+  @override
   String trashDeletedAt(String when) {
     return 'Đã xóa · $when';
   }
