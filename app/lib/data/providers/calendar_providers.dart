@@ -10,6 +10,7 @@ import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../calendar/recurrence_edit.dart';
 import '../drift/drift_calendar_repository.dart';
+import 'calendar_range_providers.dart';
 import 'database_providers.dart';
 import 'event_notes_providers.dart';
 import '../fake/fake_calendar_repository.dart';
@@ -46,7 +47,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     _reload = SilentReload(
       load: () async {
         await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
-        return ref.read(calendarRepositoryProvider).load(ref.read(clockProvider)());
+        return _load(ref.read(calendarRepositoryProvider), ref.read(clockProvider)());
       },
       apply: (d) {
         if (state.hasValue) state = AsyncData(d);
@@ -54,8 +55,45 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     );
     ref.onDispose(_reload.dispose);
     ref.listen(localWriteTickProvider, (_, _) => _reload.request());
-    return ref.watch(calendarRepositoryProvider).load(ref.watch(clockProvider)());
+    // Kho giả không đọc được ngoài khoảng nền nên không đọc lại theo khoảng hay ghim.
+    void viewedChanged() {
+      if (ref.read(calendarRepositoryProvider) is CalendarRangeSource) _reload.request();
+    }
+
+    ref.listen(calendarRangeProvider, (_, _) => viewedChanged());
+    ref.listen(calendarPinsProvider, (_, _) => viewedChanged());
+    return _load(ref.watch(calendarRepositoryProvider), ref.watch(clockProvider)());
   }
+
+  /// Khoảng nền, cộng khoảng màn đang xem và các sự kiện được ghim (Q299). Không nạp cả đời.
+  Future<CalendarData> _load(CalendarRepository repo, DateTime now) async {
+    final base = await repo.load(now);
+    if (repo is! CalendarRangeSource) return base;
+    final source = repo as CalendarRangeSource;
+    final events = {for (final e in base.events) e.id: e};
+    final want = ref.read(calendarRangeProvider);
+    final more = <(DateTime, DateTime)>[];
+    if (want != null) {
+      // Phần nằm ngoài khoảng nền (trước và/hoặc sau).
+      final (from, to) = want;
+      if (from.isBefore(base.from)) more.add((from, to.isBefore(base.from) ? to : DateTime(base.from.year, base.from.month, base.from.day - 1)));
+      if (to.isAfter(base.to)) more.add((from.isAfter(base.to) ? from : DateTime(base.to.year, base.to.month, base.to.day + 1), to));
+      for (final (a, b) in more) {
+        for (final e in await source.range(a, b)) {
+          events[e.id] = e;
+        }
+      }
+    }
+    final missing = ref.read(calendarPinsProvider).where((id) => !events.containsKey(id)).toSet();
+    if (missing.isNotEmpty) {
+      for (final e in await source.byIds(missing)) {
+        events[e.id] = e;
+      }
+    }
+    return base.copyWith(events: events.values.toList(), more: more);
+  }
+
+  void _pin(String id) => ref.read(calendarPinsProvider.notifier).add(id);
 
   List<CalendarEvent> get _events => state.asData?.value.events ?? const [];
 
@@ -83,6 +121,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     _reload.begin();
     try {
       final saved = await ref.read(calendarRepositoryProvider).createEvent(draft);
+      _pin(saved.id); // tạo cho ngày xa vẫn giữ trong danh sách sau khi đọc lại
       // Ghép vào danh sách hiện tại (có thể đã đổi trong lúc chờ): thay bản nháp bằng bản đã lưu (cùng id).
       _swap(draft, saved);
       return saved;
@@ -114,6 +153,7 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     _reload.begin();
     try {
       final saved = await ref.read(calendarRepositoryProvider).updateEvent(clean);
+      _pin(saved.id);
       _swap(clean, saved);
       return saved;
     } on CalendarException catch (e) {
@@ -264,6 +304,9 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     _reload.begin();
     try {
       final saved = await ref.read(calendarRepositoryProvider).applyScoped(change);
+      for (final e in saved) {
+        _pin(e.id);
+      }
       if (change.linkOps.isNotEmpty || change.deletes.isNotEmpty) ref.invalidate(eventNotesProvider); // liên kết đã đổi ở lớp dữ liệu
       for (var i = 0; i < change.upserts.length; i++) {
         _swap(change.upserts[i], saved[i]);
@@ -337,3 +380,21 @@ final eventIndexProvider = Provider.autoDispose<EventIndex?>(
   },
   dependencies: [calendarProvider, viewerTzProvider],
 );
+
+/// Mọi sự kiện trong máy, cho Tìm kiếm (kho không đọc được ngoài khoảng nền thì dùng dữ liệu đã nạp).
+final searchableEventsProvider = FutureProvider.autoDispose<List<CalendarEvent>>((ref) async {
+  ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+  final repo = ref.watch(calendarRepositoryProvider);
+  if (repo is CalendarRangeSource) return (repo as CalendarRangeSource).allEvents();
+  return (await ref.watch(calendarProvider.future)).events;
+});
+
+/// Tìm sự kiện mở thẳng theo mã mà danh sách chưa nạp: có trong máy thì ghim vào danh sách và trả true.
+final farEventProvider = FutureProvider.autoDispose.family<bool, String>((ref, id) async {
+  ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+  final repo = ref.watch(calendarRepositoryProvider);
+  if (repo is! CalendarRangeSource) return false;
+  if ((await (repo as CalendarRangeSource).byIds({id})).isEmpty) return false;
+  ref.read(calendarPinsProvider.notifier).add(id);
+  return true;
+});

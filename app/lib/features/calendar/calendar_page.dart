@@ -1,4 +1,6 @@
 import 'dart:math' as math;
+import 'widgets/range_need.dart';
+import '../../data/providers/calendar_range_providers.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
@@ -160,6 +162,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
             );
     }
 
+    needCalendarRange(context, ref, calendar, addMonths(_month, -1), addDays(addMonths(_month, 2), -1));
     final large = MediaQuery.textScalerOf(context).scale(1) > _largeTextScale;
     final monthPages = PageView.builder(
       controller: _pages,
@@ -263,7 +266,8 @@ class _MonthPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final days = monthGrid(month, firstDay: firstDay);
-    final far = !calendar.loaded(firstOfMonth(month)) && !calendar.loaded(DateTime(month.year, month.month, daysInMonth(month)));
+    // Dữ liệu trong máy: chưa nạp tới chỉ là đang đọc, không bảo người dùng cần mạng (Q299).
+    final far = !calendar.local && !calendar.loaded(firstOfMonth(month)) && !calendar.loaded(DateTime(month.year, month.month, daysInMonth(month)));
     // Lưới dày đặc nên chữ trong ô không phóng quá 1.3 lần; phần còn lại của màn vẫn theo cỡ chữ hệ thống.
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
@@ -396,7 +400,7 @@ class _DayCell extends StatelessWidget {
   }
 }
 
-class _Drawer extends StatelessWidget {
+class _Drawer extends ConsumerWidget {
   const _Drawer({required this.inline, required this.onOpenEvent, required this.day, required this.tz, required this.labels, required this.calendar, required this.canEdit, required this.onOpenDay, required this.onAdd});
   /// Trong khối cuộn chung (chữ lớn): không tự giới hạn chiều cao và không tự cuộn.
   final bool inline;
@@ -409,11 +413,13 @@ class _Drawer extends StatelessWidget {
   final ValueChanged<CalendarEvent> onOpenEvent;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
     final palette = t.eventColors;
-    final loaded = calendar.loaded(day);
-    final events = loaded ? calendar.on(day, tz: tz) : const <CalendarEvent>[];
+    final covered = calendar.loaded(day);
+    final events = covered ? calendar.on(day, tz: tz) : const <CalendarEvent>[];
+    // Kho trong máy: chỉ nói "cần mạng" khi lượt đồng bộ đầu chưa xong và ngày đang trống.
+    final loaded = calendar.local ? !(events.isEmpty && ref.watch(firstPullPendingProvider)) : covered;
     final count = events.isEmpty ? context.l10n.calNoEvents : context.l10n.calEventsCount(events.length);
     final calendarEmpty = calendar.events.isEmpty;
     Widget wrap(EdgeInsets pad, Widget child) => inline ? Padding(padding: pad, child: child) : Flexible(child: SingleChildScrollView(padding: pad, child: child));

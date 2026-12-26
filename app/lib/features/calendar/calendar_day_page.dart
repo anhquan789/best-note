@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'widgets/range_need.dart';
+import '../../data/providers/calendar_range_providers.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -139,8 +141,11 @@ class _DayViewState extends ConsumerState<_DayView> {
             );
     }
 
-    final loaded = calendar?.loaded(_selected) ?? false;
-    final events = loaded ? calendar!.on(_selected, tz: tz) : const <CalendarEvent>[];
+    needCalendarRange(context, ref, calendar, addDays(_selected, -7), addDays(_selected, 7));
+    final covered = calendar?.loaded(_selected) ?? false;
+    final loaded = covered || (calendar?.local ?? false);
+    final events = covered ? calendar!.on(_selected, tz: tz) : const <CalendarEvent>[];
+    final waiting = (calendar?.local ?? false) && events.isEmpty && ref.watch(firstPullPendingProvider);
     if (state == null && loaded) _scrollOnce();
 
     return ColoredBox(
@@ -163,7 +168,7 @@ class _DayViewState extends ConsumerState<_DayView> {
                 onToday: () => setState(() => _selected = _today),
               ),
               _Strip(selected: _selected, today: _today, firstDay: firstDay, labels: labels, onSelect: (d) => setState(() => _selected = d)),
-              _Summary(day: _selected, today: _today, events: events, loaded: loaded, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
+              _Summary(day: _selected, today: _today, events: events, loaded: loaded && !waiting, isEmpty: calendar!.events.isEmpty, tz: tz, labels: labels, nowMinutes: _nowMinutes()),
               Expanded(
                 child: loaded
                     ? SwipeNavigator(onStep: _shift, child: HourGrid(workingHours: ref.watch(workingHoursProvider), onTapEvent: (e) => context.push(eventPathOf(e)), onCreateRange: canEdit ? (d, s, e) => showQuickEvent(context, day: d, startMinutes: s, durationMinutes: e - s) : null, onChangeEvent: canEdit ? (ev, d, s, e) => saveDraggedTimes(context, ref, ev, d, s, e) : null, controller: _scroll, days: [_selected], events: [events], tz: tz, labels: labels, today: _today, nowMinutes: _nowMinutes()))

@@ -117,11 +117,19 @@ class CalendarEvent {
 
 DateTime _dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 
-/// Dữ liệu đã tải về máy: sự kiện trong khoảng [from, to] (ngoài khoảng đó cần mạng, giống prototype ±2 tháng).
+/// Sự kiện đang nạp: khoảng nền [from, to] quanh hôm nay, cộng các khoảng đang xem ([more], Q299).
 class CalendarData {
-  const CalendarData({required this.events, required this.from, required this.to});
+  const CalendarData({required this.events, required this.from, required this.to, this.more = const [], this.local = false});
   final List<CalendarEvent> events;
   final DateTime from, to;
+
+  /// Khoảng nạp thêm ngoài khoảng nền (ngày đầu, ngày cuối, bao gồm), không chồng nhau và không chồng khoảng nền.
+  final List<(DateTime, DateTime)> more;
+
+  /// Đọc từ DB trong máy: ngày chưa nạp chỉ là đang đọc, không phải "cần mạng".
+  final bool local;
+
+  List<(DateTime, DateTime)> get ranges => [(from, to), ...more];
 
   CalendarEvent? eventById(String id) {
     for (final e in events) {
@@ -130,9 +138,12 @@ class CalendarData {
     return null;
   }
 
-  CalendarData copyWith({List<CalendarEvent>? events}) => CalendarData(events: events ?? this.events, from: from, to: to);
+  CalendarData copyWith({List<CalendarEvent>? events, List<(DateTime, DateTime)>? more, bool? local}) => CalendarData(events: events ?? this.events, from: from, to: to, more: more ?? this.more, local: local ?? this.local);
 
-  bool loaded(DateTime day) => !DateTime(day.year, day.month, day.day).isBefore(from) && !DateTime(day.year, day.month, day.day).isAfter(to);
+  bool loaded(DateTime day) {
+    final d = DateTime(day.year, day.month, day.day);
+    return ranges.any((r) => !d.isBefore(r.$1) && !d.isAfter(r.$2));
+  }
 
   /// Sự kiện của ngày [day] theo múi giờ người xem [tz]: cả ngày trước, rồi theo giờ bắt đầu.
   List<CalendarEvent> on(DateTime day, {required String tz}) {
@@ -156,12 +167,14 @@ class EventIndex {
 
   factory EventIndex.build(CalendarData data, String tz, {int maxOccurrencesPerEvent = 1000}) {
     final by = <int, List<CalendarEvent>>{};
-    final lo = _key(data.from), hi = _key(data.to);
-    for (final base in data.events) {
-      for (final e in base.occurrencesBetween(data.from, data.to, viewerTz: tz, limit: maxOccurrencesPerEvent)) {
-        final (first, last) = e.daySpan(tz);
-        for (var k = _key(first) < lo ? lo : _key(first); k <= hi && k <= _key(last); k++) {
-          (by[k] ??= []).add(e);
+    for (final (from, to) in data.ranges) {
+      final lo = _key(from), hi = _key(to);
+      for (final base in data.events) {
+        for (final e in base.occurrencesBetween(from, to, viewerTz: tz, limit: maxOccurrencesPerEvent)) {
+          final (first, last) = e.daySpan(tz);
+          for (var k = _key(first) < lo ? lo : _key(first); k <= hi && k <= _key(last); k++) {
+            (by[k] ??= []).add(e);
+          }
         }
       }
     }

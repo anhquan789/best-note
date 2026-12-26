@@ -10,6 +10,7 @@ import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/zoned_time.dart';
 import '../drift/drift_tasks_repository.dart';
+import 'calendar_range_providers.dart';
 import 'database_providers.dart';
 import 'editor_providers.dart';
 import '../repositories/note_documents_repository.dart';
@@ -71,7 +72,20 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     final today = DateTime(n.year, n.month, n.day);
     // Cùng khoảng với lịch: 2 tháng trước tới hết tháng thứ 2 sau.
     final repo = watch ? ref.watch(tasksRepositoryProvider) : ref.read(tasksRepositoryProvider);
-    return repo.load(today: today, from: DateTime(today.year, today.month - 2, 1), to: DateTime(today.year, today.month + 3, 0));
+    return _withViewed(repo, today, DateTime(today.year, today.month - 2, 1), DateTime(today.year, today.month + 3, 0));
+  }
+
+  /// Khoảng nền, cộng việc ở khoảng đang xem và việc chưa xong đã quá hạn từ trước (Q299).
+  Future<TasksData> _withViewed(TasksRepository repo, DateTime today, DateTime from, DateTime to) async {
+    final base = await repo.load(today: today, from: from, to: to);
+    if (repo is! TaskRangeSource) return base;
+    final source = repo as TaskRangeSource;
+    final tasks = {for (final t in base.tasks) t.id: t};
+    final want = ref.read(calendarRangeProvider);
+    for (final t in [...await source.openBefore(from), if (want != null) ...await source.range(want.$1, want.$2)]) {
+      tasks[t.id] = t;
+    }
+    return base.copyWith(tasks: tasks.values.toList());
   }
 
   @override
@@ -88,6 +102,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     );
     ref.onDispose(_reload.dispose);
     ref.listen(localWriteTickProvider, (_, _) => _reload.request());
+    ref.listen(calendarRangeProvider, (_, _) {
+      if (ref.read(tasksRepositoryProvider) is TaskRangeSource) _reload.request();
+    });
     return _load(watch: true);
   }
 

@@ -10,7 +10,7 @@ import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Việc lưu trong Drift. Khoảng ngày tính theo múi giờ người xem [timeZone] (cùng quy ước với lịch).
-class DriftTasksRepository implements TasksRepository, TaskRemover {
+class DriftTasksRepository implements TasksRepository, TaskRemover, TaskRangeSource {
   DriftTasksRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
@@ -20,6 +20,15 @@ class DriftTasksRepository implements TasksRepository, TaskRemover {
   Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async {
     final tasks = await db.tasks.inWindow(CalendarWindow.days(from, to, timeZone()));
     return TasksData(tasks: tasks, from: from, to: to);
+  }
+
+  @override
+  Future<List<DayTask>> range(DateTime from, DateTime to) => db.tasks.inWindow(CalendarWindow.days(from, to, timeZone()));
+
+  @override
+  Future<List<DayTask>> openBefore(DateTime day) async {
+    final tz = timeZone();
+    return [for (final t in await db.tasks.visible()) if (!t.done && t.dayIn(tz).isBefore(day)) t];
   }
 
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
