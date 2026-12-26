@@ -9,6 +9,7 @@ import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-SET-LAYOUT (Gói WP-15) — bố cục theo bề rộng cửa sổ (Compact/Medium/Expanded), xoay màn hình không mất việc đang làm,
 /// và chọn 3 hay 4 mục thanh điều hướng (áp dụng thật cho thanh dưới/thanh bên).
@@ -148,32 +149,35 @@ class _LayoutPageState extends ConsumerState<LayoutPage> {
               ),
             ],
           ),
-          SmHead(context.l10n.settingsMoreNavHead),
-          Text(
-            context.l10n.settingsMoreNavLead,
-            style: ts(t.ink2, AppTokens.tSm, h: 1.45),
-          ),
-          const SizedBox(height: AppTokens.s3),
-          Wrap(
-            spacing: AppTokens.s2,
-            runSpacing: AppTokens.s2,
-            children: [
-              for (final c in navItemChoices)
-                KeyedSubtree(
-                  key: Key('layout-nav-$c'),
-                  child: SmChoice(
-                    label: context.l10n.settingsMoreNavChoice(c),
-                    selected: nav == c,
-                    onTap: () => n.setNavItems(c),
+          // Mục thứ tư là Thông báo: chưa có hộp thư thì không có gì để chọn (Q262).
+          if (ref.watch(entryAvailableProvider(Entry.inbox))) ...[
+            SmHead(context.l10n.settingsMoreNavHead),
+            Text(
+              context.l10n.settingsMoreNavLead,
+              style: ts(t.ink2, AppTokens.tSm, h: 1.45),
+            ),
+            const SizedBox(height: AppTokens.s3),
+            Wrap(
+              spacing: AppTokens.s2,
+              runSpacing: AppTokens.s2,
+              children: [
+                for (final c in navItemChoices)
+                  KeyedSubtree(
+                    key: Key('layout-nav-$c'),
+                    child: SmChoice(
+                      label: context.l10n.settingsMoreNavChoice(c),
+                      selected: nav == c,
+                      onTap: () => n.setNavItems(c),
+                    ),
                   ),
-                ),
-            ],
-          ),
-          const SizedBox(height: AppTokens.s2),
-          Text(
-            context.l10n.settingsMoreNavHint,
-            style: ts(t.ink3, AppTokens.tXs, h: 1.4),
-          ),
+              ],
+            ),
+            const SizedBox(height: AppTokens.s2),
+            Text(
+              context.l10n.settingsMoreNavHint,
+              style: ts(t.ink3, AppTokens.tXs, h: 1.4),
+            ),
+          ],
         ],
       ),
     );
