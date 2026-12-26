@@ -45,20 +45,24 @@ class QuickSettingsPage extends ConsumerWidget {
     ];
     final anyChanged = tiles.any((x) => x.changed);
 
+    void press(_Tile x) {
+      x.toggle();
+      // Đọc sau khi đổi: vừa tắt rung thì không rung cho chính cú chạm này.
+      ref.read(hapticsProvider).select();
+    }
+
     Widget tile(_Tile x) => Semantics(
           button: true,
           toggled: x.on,
           label: '${x.label}, ${x.status}${x.changed ? ', ${context.l10n.settingsM2QuickChanged}' : ''}',
           hint: context.l10n.settingsM2QuickDetail,
           excludeSemantics: true,
+          onTap: () => press(x),
+          onLongPress: () => context.push(x.route),
           child: InkWell(
             key: Key('quick-${x.id}'),
             borderRadius: BorderRadius.circular(AppTokens.rLg),
-            onTap: () {
-              x.toggle();
-              // Đọc sau khi đổi: vừa tắt rung thì không rung cho chính cú chạm này.
-              ref.read(hapticsProvider).select();
-            },
+            onTap: () => press(x),
             onLongPress: () => context.push(x.route),
             child: Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touchLg * 2),

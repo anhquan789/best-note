@@ -76,7 +76,7 @@ class _Row extends StatelessWidget {
     return Semantics(
       button: tappable,
       label: '${context.l10n.permLabel(row)}: $text',
-      excludeSemantics: true,
+      excludeSemantics: true, enabled: tappable, onTap: tappable ? onTap : null,
       child: GestureDetector(
         key: Key('perm-${row.id}'),
         behavior: HitTestBehavior.opaque,

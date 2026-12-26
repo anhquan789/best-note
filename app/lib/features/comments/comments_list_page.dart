@@ -171,7 +171,7 @@ class _Filter extends StatelessWidget {
       button: true,
       selected: on,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -204,7 +204,7 @@ class _ThreadCard extends StatelessWidget {
     return Semantics(
       button: true,
       label: '$author, ${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}${orphan ? ', ${context.l10n.commentsOrphanBadge}' : ''}',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('cmt-thread-${thread.id}'),
         behavior: HitTestBehavior.opaque,

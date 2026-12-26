@@ -144,7 +144,7 @@ class _Item extends StatelessWidget {
     return Semantics(
       button: true,
       label: title,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key(k),
         behavior: HitTestBehavior.opaque,
@@ -183,7 +183,7 @@ class _FolderPicker extends StatelessWidget {
           button: true,
           selected: id == current,
           label: name,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: () => Navigator.of(context).pop(id),
           child: GestureDetector(
             key: Key(key),
             behavior: HitTestBehavior.opaque,
@@ -230,7 +230,7 @@ class _TagPickerState extends State<_TagPicker> {
             button: true,
             selected: _sel.contains(g.id),
             label: '#${g.name}',
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => setState(() => _sel.contains(g.id) ? _sel.remove(g.id) : _sel.add(g.id)),
             child: GestureDetector(
               key: Key('tag-${g.id}'),
               behavior: HitTestBehavior.opaque,

@@ -78,7 +78,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
     Widget removable(Key k, String what, Widget label, VoidCallback onRemove) => Semantics(
           button: true,
           label: context.l10n.meetFindRemoveFilter(what),
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onRemove,
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,
@@ -92,7 +92,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       Semantics(
         button: true,
         label: hasFilter ? context.l10n.meetFindFiltersWithCount(_filters.count) : context.l10n.meetFindFilters,
-        excludeSemantics: true,
+        excludeSemantics: true, enabled: notes != null, onTap: notes == null ? null : () => _openFilters(notes, members, tags, today),
         child: GestureDetector(
           key: const Key('mf-filters'),
           behavior: HitTestBehavior.opaque,
@@ -189,7 +189,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
               Semantics(
                 button: true,
                 label: context.l10n.meetFindBack,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'),
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
               Expanded(child: Semantics(header: true, child: Text(context.l10n.meetFindTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
@@ -231,7 +231,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
                   Semantics(
                     button: true,
                     label: context.l10n.meetFindClear,
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: () => setState(_query.clear),
                     child: GestureDetector(
                       key: const Key('mf-clear'),
                       behavior: HitTestBehavior.opaque,
@@ -316,7 +316,7 @@ class _Result extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.l10n.meetFindResultLabel(n.title, when),
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('mf-hit-${n.noteId}'),
         behavior: HitTestBehavior.opaque,
@@ -386,7 +386,7 @@ class _FilterSheetState extends State<_FilterSheet> {
           button: true,
           selected: on,
           label: label,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: tap,
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,

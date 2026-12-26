@@ -52,7 +52,7 @@ class CalendarSettingsPage extends ConsumerWidget {
                 inMutuallyExclusiveGroup: true,
                 selected: view == k,
                 label: _viewLabel(context, k),
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => ref.read(defaultCalendarViewProvider.notifier).set(k),
                 child: GestureDetector(
                   key: Key('cal-view-${k.name}'),
                   behavior: HitTestBehavior.opaque,
@@ -79,7 +79,7 @@ class CalendarSettingsPage extends ConsumerWidget {
               button: true,
               selected: current == m,
               label: context.l10n.settingsCalDurationText(m),
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: () => ref.read(defaultEventDurationProvider.notifier).set(m),
               child: GestureDetector(
                 key: Key('cal-duration-$m'),
                 behavior: HitTestBehavior.opaque,
@@ -143,6 +143,11 @@ class _ReminderChoices extends ConsumerWidget {
   final List<int> choices;
   final String Function(int) label;
 
+  Future<void> _pick(BuildContext context, WidgetRef ref, int? minutes) async {
+    ref.read(provider.notifier).set(minutes);
+    if (minutes != null) await ensureReminderPermission(context, ref); // chọn nhắc thì xin quyền thông báo ngay lúc này
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
@@ -161,13 +166,11 @@ class _ReminderChoices extends ConsumerWidget {
               selected: current == m,
               label: m == null ? context.l10n.calNoReminders : label(m),
               excludeSemantics: true,
+              onTap: () => _pick(context, ref, m),
               child: GestureDetector(
                 key: Key('cal-reminder-$prefix-${m ?? 'none'}'),
                 behavior: HitTestBehavior.opaque,
-                onTap: () async {
-                  ref.read(provider.notifier).set(m);
-                  if (m != null) await ensureReminderPermission(context, ref); // chọn nhắc thì xin quyền thông báo ngay lúc này
-                },
+                onTap: () => _pick(context, ref, m),
                 child: Container(
                   constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.d64),
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),

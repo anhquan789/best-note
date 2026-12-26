@@ -31,7 +31,7 @@ class PresenceBar extends ConsumerWidget {
       button: true,
       label: context.l10n.presenceLabelText(s, meLabel: context.edPres.me),
       hint: context.edPres.barHint,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: () => GoRouter.maybeOf(context)?.push('/notes/presence/$noteId'),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => GoRouter.maybeOf(context)?.push('/notes/presence/$noteId'),

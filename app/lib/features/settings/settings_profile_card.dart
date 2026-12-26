@@ -107,7 +107,7 @@ class SettingsProfileCard extends ConsumerWidget {
           trailing: Semantics(
             button: true,
             label: l.settingsProfileSwitch,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => showWorkspaceSwitcher(context),
             child: GestureDetector(key: const Key('prof-switch'), behavior: HitTestBehavior.opaque, onTap: () => showWorkspaceSwitcher(context), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('refresh', color: t.ink2)))),
           ),
         ),

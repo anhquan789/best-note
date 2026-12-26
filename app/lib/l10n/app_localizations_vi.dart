@@ -12899,4 +12899,7 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get syncHeadFirstDownloadText =>
       'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.';
+
+  @override
+  String get notifMarkRead => 'Đánh dấu đã đọc';
 }

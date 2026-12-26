@@ -13421,4 +13421,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get syncHeadFirstDownloadText =>
       'Your notes, calendar and tasks are being downloaded to this device. You can keep using the app.';
+
+  @override
+  String get notifMarkRead => 'Mark as read';
 }

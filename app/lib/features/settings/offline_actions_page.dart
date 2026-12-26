@@ -50,7 +50,7 @@ class _OfflineActionsPageState extends ConsumerState<OfflineActionsPage> {
       return Semantics(
         button: true,
         label: '${context.l10n.offlineActionLabel(a)}, ${need ? context.l10n.connectivityBadgeNeed : context.l10n.connectivityBadgeNow}${noPerm ? ', ${context.l10n.connectivityNeedRole(context.l10n.roleName(a.minRole))}' : ''}',
-        excludeSemantics: true,
+        excludeSemantics: true, onTap: () => _tap(a, role, offline),
         child: GestureDetector(
           key: Key('action-${a.id}'),
           behavior: HitTestBehavior.opaque,

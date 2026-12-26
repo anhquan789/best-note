@@ -253,7 +253,7 @@ class _WsRow extends StatelessWidget {
       button: true,
       selected: current,
       label: '${w.name}, ${context.l10n.roleName(w.role)}${w.unread > 0 ? ', ${context.l10n.wsAdminUnreadText(w.unread)}' : ''}${current ? ', ${context.l10n.wsAdminCurrent}' : ''}',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('ws-${w.id}'),
         behavior: HitTestBehavior.opaque,

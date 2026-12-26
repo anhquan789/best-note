@@ -139,7 +139,7 @@ class _Which extends StatelessWidget {
       button: true,
       selected: on,
       label: '$label $value',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key(k),
         behavior: HitTestBehavior.opaque,
@@ -217,7 +217,7 @@ class _WheelState extends State<_Wheel> {
                 selected: i == widget.selected,
                 enabled: widget.enabled,
                 label: '${widget.label} ${widget.items[i]}',
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: widget.enabled ? () => widget.onPick(i) : null,
                 child: GestureDetector(
                   key: Key('${widget.prefix}-${widget.items[i]}'),
                   behavior: HitTestBehavior.opaque,
@@ -248,7 +248,7 @@ class _Chip extends StatelessWidget {
       button: true,
       selected: on,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key(k),
         behavior: HitTestBehavior.opaque,

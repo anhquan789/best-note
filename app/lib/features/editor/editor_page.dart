@@ -694,7 +694,7 @@ class _JumpButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key(keyName),
         behavior: HitTestBehavior.opaque,
@@ -750,14 +750,14 @@ class _Header extends StatelessWidget {
           Semantics(
             button: true,
             label: context.edEd.outline,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: onOutline,
             child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOutline, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('list', color: t.ink)))),
           ),
         if (onComments != null)
           Semantics(
             button: true,
             label: context.edEd.commentsUnresolved(commentCount ?? 0),
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: onComments,
             child: GestureDetector(
               key: const Key('hdr-comments'),
               behavior: HitTestBehavior.opaque,
@@ -856,7 +856,7 @@ class _AttachChips extends ConsumerWidget {
     Widget chip(Key k, String icon, String text, String route) => Semantics(
           button: true,
           label: text,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: () => context.push(route),
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,
@@ -1011,7 +1011,7 @@ class _OutlineSheet extends StatelessWidget {
           Semantics(
             button: true,
             label: context.edEd.outlineItem(e.title),
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => Navigator.of(context).pop(e.blockId),
             child: GestureDetector(
               key: Key('ol-item-${e.blockId}'),
               behavior: HitTestBehavior.opaque,
@@ -1200,7 +1200,7 @@ class _BlockRow extends StatelessWidget {
             Semantics(
               button: true,
               label: context.edEd.blockComments(openComments),
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: onComments,
               child: GestureDetector(
                 key: Key('block-comments-${block.id}'),
                 behavior: HitTestBehavior.opaque,

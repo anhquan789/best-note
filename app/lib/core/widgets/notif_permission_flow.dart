@@ -119,7 +119,7 @@ class _NotifPrimerPageState extends ConsumerState<NotifPrimerPage> {
         button: true,
         selected: on,
         label: s.$2,
-        excludeSemantics: true,
+        excludeSemantics: true, onTap: () => setState(() => _shown = id),
         child: GestureDetector(
           key: Key('notif-preview-$id'),
           behavior: HitTestBehavior.opaque,

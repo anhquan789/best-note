@@ -88,7 +88,7 @@ class _Swatch extends StatelessWidget {
       selected: on,
       enabled: enabled,
       label: name,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: enabled ? onTap : null,
       child: GestureDetector(
         key: Key(k),
         behavior: HitTestBehavior.opaque,

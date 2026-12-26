@@ -624,7 +624,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                   Semantics(
                     button: true,
                     label: '${context.l10n.calColor}: ${context.l10n.calColorNames[_color % context.l10n.calColorNames.length]}',
-                    excludeSemantics: true,
+                    excludeSemantics: true, enabled: canEdit && !_busy, onTap: canEdit && !_busy ? _pickColor : null,
                     child: GestureDetector(
                       key: const Key('edit-color-row'),
                       behavior: HitTestBehavior.opaque,
