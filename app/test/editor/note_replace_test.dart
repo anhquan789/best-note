@@ -5,6 +5,7 @@ import 'package:best_note/core/utils/inline_spans.dart';
 import 'package:best_note/core/utils/note_replace.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
+import 'package:best_note/data/security/note_lock.dart';
 import 'package:best_note/data/providers/note_lock_providers.dart';
 import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:best_note/features/editor/note_find_page.dart';
@@ -88,9 +89,11 @@ void main() {
     expect(r.text, 'Ai đó mới, Ai đó cũ.');
     expect(r.spans, const [StyleSpan(0, 5, styleBold), StyleSpan(10, 19, styleItalic)]);
     final longer = replaceRanges('ab cd ef', const [StyleSpan(6, 8, styleBold)], const [(0, 2)], 'xyzxyz');
-    expect((longer.text, longer.spans), ('xyzxyz cd ef', const [StyleSpan(10, 12, styleBold)]));
+    expect(longer.text, 'xyzxyz cd ef');
+    expect(longer.spans, const [StyleSpan(10, 12, styleBold)]);
     final gone = replaceRanges('ab cd', const [StyleSpan(0, 2, styleBold)], const [(0, 2)], '');
-    expect((gone.text, gone.spans), (' cd', const <StyleSpan>[]));
+    expect(gone.text, ' cd');
+    expect(gone.spans, isEmpty);
   });
 
   testWidgets('Thay tất cả: đúng tiếng Việt có dấu, báo số chỗ, một lần Hoàn tác trả lại hết', (tester) async {
