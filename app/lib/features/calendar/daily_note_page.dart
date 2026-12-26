@@ -139,7 +139,7 @@ class _DailyBody extends ConsumerStatefulWidget {
 
 enum _Status { none, saved, failed }
 
-class _DailyBodyState extends ConsumerState<_DailyBody> {
+class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObserver {
   /// Nhịp chờ sau lần gõ cuối trước khi tự lưu.
   static const _debounce = Duration(milliseconds: 600);
 
@@ -161,6 +161,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _wid; // chốt không gian lúc mở
     _repo.findNote(_id).then((found) async {
       // Có trong kho nhưng provider nói không có: đang ở thùng rác. Không mở ô soạn, chữ gõ vào sẽ lặng lẽ vào thùng rác.
@@ -177,11 +178,20 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     _reload.dispose();
     if (widget.canEdit) unawaited(_persist()); // rời màn khi còn chữ chưa lưu thì lưu nốt
     _ctl.dispose();
     super.dispose();
+  }
+
+  /// Xuống nền: ghi ngay chữ đang chờ, hệ điều hành có thể đóng app trước khi hẹn giờ chạy (Q293).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed || state == AppLifecycleState.detached || !(_timer?.isActive ?? false)) return;
+    _timer!.cancel();
+    unawaited(_persist());
   }
 
   bool get _unsaved {

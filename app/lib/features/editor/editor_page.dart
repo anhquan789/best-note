@@ -111,7 +111,7 @@ class EditorPage extends ConsumerStatefulWidget {
   ConsumerState<EditorPage> createState() => _EditorPageState();
 }
 
-class _EditorPageState extends ConsumerState<EditorPage> {
+class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObserver {
   final _title = TextEditingController();
   final _ctrls = <String, InlineStyleController>{};
   final _nodes = <String, FocusNode>{};
@@ -130,6 +130,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _scroll.addListener(_onScroll);
     // Ghi nhớ "đã mở" khi nội dung tải được (ghi chú mới chưa có mã thì chờ tới lần mở sau).
     ref.listenManual(editorProvider(widget.args).select((v) => v.asData?.value.doc.id ?? ''), (_, id) {
@@ -142,6 +143,7 @@ class _EditorPageState extends ConsumerState<EditorPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _section.dispose();
     _scroll.removeListener(_onScroll);
     _scroll.dispose();
@@ -153,6 +155,14 @@ class _EditorPageState extends ConsumerState<EditorPage> {
       n.dispose();
     }
     super.dispose();
+  }
+
+  /// Xuống nền thì hệ điều hành có thể đóng app trước khi hẹn giờ tự lưu chạy: ghi ngay phần đang chờ (Q293).
+  /// `flush` không ghi khi không có gì mới và dừng khi lưu lỗi, xung đột hay ghi chú ở thùng rác.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed || state == AppLifecycleState.detached) return;
+    unawaited(ref.read(editorProvider(widget.args).notifier).flush());
   }
 
   /// Ghi nhớ ghi chú vừa sửa cho "Mở lại ghi chú đang sửa dở" (chỉ mã, một lần cho mỗi lần mở màn).

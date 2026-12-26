@@ -30,7 +30,7 @@ class QuickNotePage extends ConsumerStatefulWidget {
   ConsumerState<QuickNotePage> createState() => _QuickNotePageState();
 }
 
-class _QuickNotePageState extends ConsumerState<QuickNotePage> {
+class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindingObserver {
   late final TextEditingController _ctl;
   Timer? _debounce;
   bool _saved = true, _done = false, _busy = false;
@@ -39,14 +39,25 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _ctl = TextEditingController(text: ref.read(sharedPreferencesProvider)?.getString(_draftKey) ?? '');
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _debounce?.cancel();
     _ctl.dispose();
     super.dispose();
+  }
+
+  /// Xuống nền: giữ nháp ngay, không đợi hẹn giờ (Q293). Chỉ khi còn hẹn giờ đang chờ, nên nháp đã bỏ (đã Lưu) không sống lại.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed || state == AppLifecycleState.detached || !(_debounce?.isActive ?? false)) return;
+    _debounce!.cancel();
+    _store(_ctl.text);
+    setState(() => _saved = true);
   }
 
   Future<void> _store(String? v) async {
