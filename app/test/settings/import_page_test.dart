@@ -6,6 +6,8 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/export/json_export.dart';
+import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/folder.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
@@ -98,6 +100,26 @@ void main() {
     final db = c.read(appDatabaseProvider);
     final made = (await tester.runAsync(db.folders.all))!.single;
     expect((await tester.runAsync(db.notes.listActive))!.firstWhere((n) => n.doc.title == 'Từ tệp').doc.folderId, made.id);
+  });
+
+  testWidgets('gói có lịch: xem trước nói đủ số sự kiện, việc, mẫu; nhập rồi Hoàn tác (Q292)', (tester) async {
+    final json = exportJson(WorkspaceExport(workspaceName: 'Cũ', exportedAt: DateTime.utc(2026, 12, 26), events: [
+      CalendarEvent.allDay(id: 'e', title: 'Nghỉ', startDate: DateTime.utc(2027, 1, 1)),
+    ], tasks: [
+      DayTask.dated(id: 'k', title: 'Việc', dueDate: DateTime.utc(2027, 1, 2)),
+    ]));
+    final c = await boot(tester, pick: () => (name: 'du-lieu.json', bytes: Uint8List.fromList(utf8.encode(json))));
+    await tester.tap(find.byKey(const Key('import-pick')));
+    await settle(tester);
+    expect(find.text('1 sự kiện, 1 việc, 0 mẫu sẽ được nhập'), findsOneWidget);
+    final db = c.read(appDatabaseProvider);
+    await tester.tap(find.byKey(const Key('import-confirm')));
+    await settle(tester);
+    expect((await tester.runAsync(db.events.all))!.map((e) => e.title), contains('Nghỉ'));
+    await tester.tap(find.byKey(const Key('import-undo')));
+    await settle(tester);
+    expect((await tester.runAsync(db.events.all))!, isEmpty);
+    expect((await tester.runAsync(db.tasks.all))!, isEmpty);
   });
 
   testWidgets('tệp hỏng: báo rõ, không tạo gì; hủy chọn thì không đổi gì', (tester) async {
