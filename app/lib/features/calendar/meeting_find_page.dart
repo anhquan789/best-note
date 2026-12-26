@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../core/state/today.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -182,7 +183,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       color: t.bg,
       child: SafeArea(
         bottom: false,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child: MinHeightPage(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
@@ -253,7 +254,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
             ),
           ),
           Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s8), children: [body])),
-        ]),
+        ])),
       ),
     );
   }

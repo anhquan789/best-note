@@ -12902,4 +12902,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get notifMarkRead => 'Đánh dấu đã đọc';
+
+  @override
+  String get prefsSaveFailed =>
+      'Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ.';
+
+  @override
+  String get reminderScheduleFailed =>
+      'Một số lời nhắc chưa đặt được trên máy này.';
 }

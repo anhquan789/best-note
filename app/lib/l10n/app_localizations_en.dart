@@ -13424,4 +13424,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifMarkRead => 'Mark as read';
+
+  @override
+  String get prefsSaveFailed =>
+      'Couldn\'t save this setting on the device. It may revert the next time you open the app.';
+
+  @override
+  String get reminderScheduleFailed =>
+      'Some reminders couldn\'t be set on this device.';
 }

@@ -36,6 +36,7 @@
   --stroke: 1px; --stroke-strong: 2px;             /* độ dày viền: đường kẻ / viền chọn, viền ô nhập */
   --nav-rail: 96px;                                /* bề rộng thanh điều hướng bên (cửa sổ ≥ 600dp) */
   --touch: 48px;                                   /* NFR-020: ≥ 44pt iOS / 48dp Android */
+  --min-page-h: 320px; --min-sheet-h: 260px; /* dưới mức này màn / bảng cuộn cả khối */
   --cal-hour-h: 64px; --cal-gutter-w: 48px;       /* lưới giờ lịch ngày */
   --cal-hour-h-dense: 56px; --cal-gutter-w-dense: 40px; /* lưới giờ lịch tuần (7 cột) */
   --safe-top: 0px; --safe-bottom: 0px;             /* lab đặt theo thiết bị */

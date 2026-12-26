@@ -1,3 +1,4 @@
+import 'reminder_failure_provider.dart';
 import 'dart:async';
 
 import '../security/note_lock.dart' show NoteLockSettings;
@@ -23,6 +24,8 @@ import '../db/app_database.dart';
 import 'calendar_providers.dart';
 import 'database_providers.dart' show appDatabaseProvider, baseDatabaseProvider, useLocalDataProvider;
 import 'tasks_providers.dart';
+
+export 'reminder_failure_provider.dart';
 
 /// Cho phép dùng bản giả của bộ lập lịch/quyền thông báo: chỉ khi KHÔNG phải release. Bản release không được âm thầm dùng bản giả
 /// (thông báo sẽ không bao giờ hiện); release dùng bản thật qua `flutter_local_notifications`.
@@ -80,9 +83,12 @@ final reminderAutoSyncProvider = Provider<void>((ref) {
     final data = v.asData?.value, coordinator = ref.read(reminderCoordinatorProvider);
     final activeWid = ref.read(appDatabaseProvider).workspaceId;
     if (data == null || coordinator == null) return;
+    final failure = ref.read(reminderFailureProvider.notifier);
     // Lỗi của bộ lập lịch không được làm hỏng lịch: coordinator đã gom lỗi từng lần nhắc, đây chặn thêm lỗi bất ngờ.
     // Nhắc phủ MỌI không gian trên máy (Q189): nhắc của không gian không đang mở vẫn giữ, đổi không gian không làm mất.
-    unawaited(_otherWorkspaceItems(ref).then((other) => coordinator.sync([...data.events, ...other.events], tasks: [...tasks, ...other.tasks], workspaceOf: {for (final e in data.events) e.id: activeWid, for (final t in tasks) 'task:${t.id}': activeWid, ...other.owner}, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider)), l10n: lookupAppLocalizations(ref.read(localeProvider))).then<void>((_) {}, onError: (Object _) {})).then<void>((_) {}, onError: (Object _) {}));
+    unawaited(_otherWorkspaceItems(ref).then((other) => coordinator.sync([...data.events, ...other.events], tasks: [...tasks, ...other.tasks], workspaceOf: {for (final e in data.events) e.id: activeWid, for (final t in tasks) 'task:${t.id}': activeWid, ...other.owner}, now: ref.read(clockProvider)().toUtc(), viewerTz: ref.read(viewerTzProvider), prefs: ref.read(notificationPrefsProvider), hiddenNoteIds: _hiddenNoteIds(ref.read(noteLockSettingsProvider)), l10n: lookupAppLocalizations(ref.read(localeProvider))).then<void>((r) {
+      if (r != null) failure.set(r.failed.isNotEmpty);
+    }, onError: (Object _) => failure.set(true))).then<void>((_) {}, onError: (Object _) {}));
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
