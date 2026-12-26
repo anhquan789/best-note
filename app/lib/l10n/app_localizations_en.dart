@@ -1542,6 +1542,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get daySetTimeTitle => 'Set a time for the task';
 
   @override
+  String get dayRecreateTask => 'Create again as a new task';
+
+  @override
+  String get dayOpenNote => 'Open note';
+
+  @override
+  String get dayTaskFromNote => 'The task name comes from the note.';
+
+  @override
+  String get dayTaskDeleted => 'Task deleted';
+
+  @override
+  String get dayDeleteTask => 'Delete task';
+
+  @override
+  String get daySaveTask => 'Save task';
+
+  @override
+  String get dayTaskDate => 'Date';
+
+  @override
+  String get dayTaskName => 'Task name';
+
+  @override
+  String get dayEditTaskTitle => 'Edit task';
+
+  @override
   String get dayRemoveTime => 'Remove time (keep only the due date)';
 
   @override

@@ -5,7 +5,6 @@ import 'package:best_note/data/fake/fake_tasks_repository.dart';
 import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
 import 'package:best_note/data/reminders/task_reminders.dart';
-import 'package:best_note/features/calendar/calendar_l10n.dart';
 import 'package:best_note/features/calendar/widgets/day_tasks.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';

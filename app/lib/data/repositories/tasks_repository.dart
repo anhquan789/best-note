@@ -15,7 +15,7 @@ abstract class TasksRepository {
   Future<DayTask> update(DayTask task);
 }
 
-/// Kho xóa được việc (dùng khi hoàn tác lượt nhập). Tách riêng: chưa màn nào khác xóa việc.
+/// Kho xóa được việc (người dùng xóa, hoặc hoàn tác lượt nhập).
 abstract class TaskRemover {
   Future<void> remove(String id);
 }
@@ -29,6 +29,9 @@ class TaskException implements Exception {
   final DayTask? remote;
 
   bool get isConflict => remote != null;
+
+  /// Việc đang sửa không còn (đã bị xóa ở nơi khác).
+  bool get isGone => message == ErrCode.taskNotFoundDeleted.msg || message == ErrCode.taskNotFoundElsewhere.msg;
 
   @override
   String toString() => message;

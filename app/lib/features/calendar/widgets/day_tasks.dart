@@ -14,6 +14,8 @@ import '../../../data/repositories/tasks_repository.dart';
 import '../../../l10n/l10n.dart';
 import '../calendar_l10n.dart';
 import '../../../core/widgets/sheet_parts.dart';
+import 'task_edit_sheet.dart';
+import 'time_slots.dart';
 
 /// Một dòng việc (tích xong, tên, nút đặt giờ), sheet đặt giờ và sheet thêm việc của trang ngày.
 class TaskLine extends ConsumerWidget {
@@ -76,12 +78,17 @@ class TaskLine extends ConsumerWidget {
           ),
         ),
         Expanded(
-          child: Padding(
+          child: GestureDetector(
+            key: canEdit ? Key('task-open-${task.id}') : null,
+            behavior: HitTestBehavior.opaque,
+            onTap: canEdit && !saving ? () => showTaskEditSheet(context, task) : null,
+            child: Padding(
             padding: const EdgeInsets.symmetric(vertical: AppTokens.s2),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(task.title, style: ts(task.done ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600, h: 1.3).copyWith(decoration: task.done ? TextDecoration.lineThrough : null)),
               if (overdue) Text(labels.dayLabel(task.dayIn(tz)), style: ts(t.danger, AppTokens.tXs)),
             ]),
+          ),
           ),
         ),
         // Chỉ đọc: giờ đã đặt vẫn hiện (không màu nút); chưa có giờ thì không mời đặt.
@@ -144,7 +151,6 @@ class _TimeSheet extends ConsumerWidget {
     final t = context.tokens;
     final labels = ref.watch(calendarLabelsProvider);
     final cur = task.minutesIn(ref.watch(viewerTzProvider));
-    final slots = [for (var m = 6 * 60; m <= 21 * 60 + 30; m += 30) m];
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -154,24 +160,7 @@ class _TimeSheet extends ConsumerWidget {
         const SizedBox(height: AppTokens.s1),
         Text(task.title, style: ts(t.ink3, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
-        Wrap(spacing: 8, runSpacing: 8, children: [
-          for (final m in slots)
-            Semantics(
-              button: true,
-              selected: cur == m,
-              label: labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () => _pick(context, ref, m),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 48, minWidth: 76),
-                  padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
-                  decoration: BoxDecoration(color: cur == m ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: cur == m ? Border.all(color: t.primary, width: 2) : null),
-                  child: Center(widthFactor: 1, child: Text(labels.hm(DateTime(2000, 1, 1, m ~/ 60, m % 60)), style: ts(cur == m ? t.primary : t.ink, AppTokens.tBody, w: FontWeight.w700))),
-                ),
-              ),
-            ),
-        ]),
+        TimeSlots(current: cur, labels: labels, onPick: (m) => _pick(context, ref, m)),
         const SizedBox(height: AppTokens.s3),
         PillButton(label: context.l10n.dayRemoveTime, kind: BtnKind.text, onTap: () => _pick(context, ref, null)),
       ]),
