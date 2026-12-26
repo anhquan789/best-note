@@ -2,6 +2,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/utils/inline_spans.dart';
+import 'package:best_note/core/utils/note_find.dart';
 import 'package:best_note/core/utils/note_replace.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
@@ -127,6 +128,48 @@ void main() {
     await tester.tap(find.byKey(const Key('replace-all')));
     await _settle(tester);
     expect(_texts(repo)[0], 'Tiếng Việt và 大阪');
+    await _close(tester);
+  });
+
+  test('khớp đúng dấu khi thay: "ban" không đụng "bạn", "bàn"; vẫn bỏ qua hoa/thường và toàn/bán chiều', () {
+    List<(int, int)> hits(String text, String q) => [for (final m in findInNote([FindBlock('b', text)], q, keepMarks: true)) (m.start, m.end)];
+    expect(hits('Ban ngày bạn dọn bàn ở ban công', 'ban'), const [(0, 3), (23, 26)]);
+    expect(hits('Ban ngày bạn dọn bàn', 'BẠN'), const [(9, 12)]);
+    expect(hits('ánana', 'ana'), const [(2, 5)]);
+    expect(hits('ＡＢＣ abc', 'abc'), const [(0, 3), (4, 7)]);
+    expect(hits('ba\u0323', 'ba'), isEmpty, reason: 'dấu rời: thay "ba" sẽ để lại dấu mồ côi');
+  });
+
+  testWidgets('Thay tất cả chỉ đổi chữ đúng dấu và không dừng ở 500 chỗ', (tester) async {
+    final repo = await _pump(tester);
+    repo.doc = _doc.copyWith(blocks: [DocBlock(id: 'p', kind: DocBlockKind.paragraph, text: 'bạn ban ' * 600)]);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(ProviderScope(
+      key: UniqueKey(),
+      overrides: [currentRoleProvider.overrideWith(() => _Role(WorkspaceRole.editor)), noteDocumentsRepositoryProvider.overrideWithValue(repo)],
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: const Scaffold(body: NoteFindPage(noteId: 'x'))),
+    ));
+    await _settle(tester);
+    await _enter(tester, 'ban', 'X');
+    expect(find.text('Khi thay thế, chữ phải khớp đúng dấu.'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('replace-all')));
+    await _settle(tester);
+    expect(_texts(repo).single, 'bạn X ' * 600);
+    await _close(tester);
+  });
+
+  testWidgets('rời màn thì cất nút Hoàn tác (không để nút bấm không có tác dụng)', (tester) async {
+    await _pump(tester);
+    final nav = tester.state<NavigatorState>(find.byType(Navigator));
+    nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold(body: NoteFindPage(noteId: 'x'))));
+    await _settle(tester);
+    await _enter(tester, 'người', 'bạn');
+    await tester.tap(find.byKey(const Key('replace-all')));
+    await _settle(tester);
+    expect(find.text('Hoàn tác'), findsWidgets);
+    nav.pop();
+    await _settle(tester);
+    expect(find.text('Hoàn tác'), findsNothing);
     await _close(tester);
   });
 

@@ -17,7 +17,7 @@ class FindMatch {
 
 /// Các chỗ khớp của [query] theo thứ tự khối rồi vị trí. Mặc định bỏ dấu, không phân biệt hoa/thường, toàn/bán chiều (như tìm ghi chú);
 /// [matchCase] = so khớp nguyên văn (phân biệt hoa/thường và dấu). Tối đa [limit] kết quả.
-List<FindMatch> findInNote(List<FindBlock> blocks, String query, {bool matchCase = false, int limit = 500}) {
+List<FindMatch> findInNote(List<FindBlock> blocks, String query, {bool matchCase = false, bool keepMarks = false, int limit = 500}) {
   if (query.isEmpty) return const [];
   final term = matchCase ? query : foldText(query).text;
   if (term.isEmpty) return const [];
