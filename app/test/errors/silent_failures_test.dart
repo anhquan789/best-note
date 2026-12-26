@@ -240,7 +240,7 @@ void main() {
     showShareNoteSheet(context, noteId: 'n1', title: 'Biên bản').ignore();
     await _settle(tester);
     await _settle(tester);
-    expect(find.byType(SnackBar), findsOneWidget);
+    expect(find.byKey(const Key('share-link-error')), findsOneWidget); // Q315: nằm trong bảng, không còn là SnackBar bị bảng che
     await _finish(tester);
   });
 
