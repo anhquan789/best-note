@@ -52,7 +52,10 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
   bool _busy = false, _gone = false;
   String? _error;
 
-  bool get _fromNote => widget.task.blockId.isNotEmpty;
+  /// Việc sinh từ khối: nguồn còn hay mất. Chưa biết thì coi như còn (không cho sửa tên).
+  TaskSource? get _source => widget.task.blockId.isEmpty ? null : ref.read(taskSourceProvider((noteId: widget.task.noteId, blockId: widget.task.blockId))).asData?.value ?? TaskSource.block;
+  bool get _fromNote => _source == TaskSource.block;
+  bool get _detached => _source == TaskSource.blockGone || _source == TaskSource.noteGone;
 
   @override
   void dispose() {
@@ -87,6 +90,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
     await _run(() => ref.read(tasksProvider.notifier).edit(
           widget.task.id,
           title: !_fromNote && _ctrl.text.trim() != widget.task.title ? _ctrl.text : null,
+          detached: _detached,
           day: _day == _openedDay ? null : _day,
           time: _time == _openedTime ? null : (minutes: _time),
           remind: _remind == widget.task.remindMinutes ? null : (minutes: _remind),
@@ -123,6 +127,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
         await ref.read(tasksProvider.notifier).recreate(
               widget.task,
               title: _fromNote ? null : _ctrl.text,
+              detached: _detached,
               day: _day == _openedDay ? null : _day,
               time: _time == _openedTime ? null : (minutes: _time),
               remind: (minutes: _remind),
@@ -134,6 +139,19 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
     final t = context.tokens;
     final l = context.l10n;
     final labels = ref.watch(calendarLabelsProvider);
+    if (widget.task.blockId.isNotEmpty) ref.watch(taskSourceProvider((noteId: widget.task.noteId, blockId: widget.task.blockId)));
+    final source = _source;
+    Widget openNote() => PillButton(
+          key: const Key('task-open-note'),
+          label: l.dayOpenNote,
+          kind: BtnKind.text,
+          leading: 'note',
+          expand: false,
+          onTap: () {
+            Navigator.of(context).pop();
+            widget.openNote!();
+          },
+        );
     Widget label(String text) => Padding(padding: const EdgeInsets.only(top: AppTokens.s4, bottom: AppTokens.s2), child: Text(text, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)));
     Widget arrow(String key, String icon, String text, int delta) => Semantics(
           button: true,
@@ -179,19 +197,13 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
             Text(widget.task.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w600)),
             const SizedBox(height: AppTokens.s1),
             Text(l.dayTaskFromNote, style: ts(t.ink3, AppTokens.tSm)),
-            if (widget.openNote != null)
-              PillButton(
-                key: const Key('task-open-note'),
-                label: l.dayOpenNote,
-                kind: BtnKind.text,
-                leading: 'note',
-                expand: false,
-                onTap: () {
-                  Navigator.of(context).pop();
-                  widget.openNote!();
-                },
-              ),
+            if (widget.openNote != null) openNote(),
           ] else ...[
+            if (_detached) ...[
+              const SizedBox(height: AppTokens.s3),
+              Text(source == TaskSource.noteGone ? l.dayTaskNoteGone : l.dayTaskBlockGone, style: ts(t.ink3, AppTokens.tSm)),
+              if (source == TaskSource.blockGone && widget.openNote != null) openNote(),
+            ],
             label(l.dayTaskName),
             Container(
               constraints: const BoxConstraints(minHeight: AppTokens.touch),

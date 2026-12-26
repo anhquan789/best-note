@@ -1564,6 +1564,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dayEditTaskTitle => 'Sửa việc';
 
   @override
+  String get dayTaskBlockGone =>
+      'Dòng tạo ra việc này không còn trong ghi chú.';
+
+  @override
+  String get dayTaskNoteGone => 'Ghi chú của việc này không còn trên máy này.';
+
+  @override
   String get dayRemoveTime => 'Bỏ giờ (chỉ giữ ngày hạn)';
 
   @override

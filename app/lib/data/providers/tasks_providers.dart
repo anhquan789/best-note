@@ -11,6 +11,8 @@ import '../../core/utils/ids.dart';
 import '../../core/utils/zoned_time.dart';
 import '../drift/drift_tasks_repository.dart';
 import 'database_providers.dart';
+import 'editor_providers.dart';
+import '../repositories/note_documents_repository.dart';
 import '../fake/fake_tasks_repository.dart';
 import '../models/day_task.dart';
 import '../models/note_document.dart';
@@ -27,6 +29,19 @@ final tasksRepositoryProvider = Provider<TasksRepository>((ref) {
 final taskIdProvider = Provider<String Function()>((ref) => newUuid);
 
 const maxTaskTitle = 200;
+
+/// Nguồn của việc sinh từ khối: còn khối, mất khối, hay không còn ghi chú trên máy này.
+enum TaskSource { block, blockGone, noteGone }
+
+final taskSourceProvider = FutureProvider.autoDispose.family<TaskSource, ({String noteId, String blockId})>((ref, key) async {
+  ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+  try {
+    final doc = await ref.watch(noteDocumentsRepositoryProvider).load(key.noteId);
+    return doc.blocks.any((b) => b.id == key.blockId) ? TaskSource.block : TaskSource.blockGone;
+  } on DocumentException {
+    return TaskSource.noteGone;
+  }
+});
 
 /// Các việc đang được lưu (để giao diện hiện trạng thái đang lưu và bỏ qua chạm lặp). Hết khi lưu xong, kể cả khi lỗi và đã hoàn tác.
 class TaskSavingNotifier extends Notifier<Set<String>> {
@@ -199,10 +214,11 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     return _edit(id, (t) => minutes == null ? t.withoutTime(tz) : t.withTime(minutes, tz));
   }
 
-  /// Sửa việc [id]; chỉ tham số khác null được đổi. Tên của việc sinh từ khối ghi chú lấy từ khối nên không đổi ở đây.
-  Future<DayTask> edit(String id, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind}) async {
+  /// Sửa việc [id]; chỉ tham số khác null được đổi. Tên của việc sinh từ khối ghi chú lấy từ khối nên không đổi ở đây,
+  /// trừ khi [detached] (khối hay ghi chú không còn).
+  Future<DayTask> edit(String id, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind, bool detached = false}) async {
     _checkTitle(title);
-    return _edit(id, (t) => _changed(t, title: title, day: day, time: time, remind: remind));
+    return _edit(id, (t) => _changed(t, title: title, day: day, time: time, remind: remind, detached: detached));
   }
 
   void _checkTitle(String? title) {
@@ -210,9 +226,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     if (err != null) throw TaskException(err);
   }
 
-  DayTask _changed(DayTask t, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind}) {
+  DayTask _changed(DayTask t, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind, bool detached = false}) {
     final tz = ref.read(viewerTzProvider);
-    final name = title == null || t.blockId.isNotEmpty ? t.title : title.trim();
+    final name = title == null || (t.blockId.isNotEmpty && !detached) ? t.title : title.trim();
     final alarm = remind == null ? t.remindMinutes : remind.minutes;
     // Không đổi ngày giờ thì giữ nguyên thời điểm và múi giờ gốc.
     if (day == null && time == null) return t.copyWith(title: name, remindMinutes: alarm, clearRemind: alarm == null);
@@ -245,10 +261,10 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
 
   /// Tạo lại việc đã xóa (Hoàn tác, hoặc bị xóa ở nơi khác khi đang sửa), kèm các thay đổi nếu có, bằng MỘT lần ghi.
   /// Mã MỚI: máy chủ không cho ghi đè bản ghi đã xóa.
-  Future<DayTask> recreate(DayTask original, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind}) async {
+  Future<DayTask> recreate(DayTask original, {String? title, DateTime? day, ({int? minutes})? time, ({int? minutes})? remind, bool detached = false}) async {
     _requireEdit();
     _checkTitle(title);
-    final removed = _changed(original, title: title, day: day, time: time, remind: remind);
+    final removed = _changed(original, title: title, day: day, time: time, remind: remind, detached: detached);
     final id = ref.read(taskIdProvider)();
     return _createDraft(removed.hasTime
         ? DayTask.timed(id: id, title: removed.title, dueUtc: removed.dueUtc!, tz: removed.tz!, done: removed.done, assigneeId: removed.assigneeId, noteId: removed.noteId, blockId: removed.blockId, remindMinutes: removed.remindMinutes)

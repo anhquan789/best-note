@@ -484,6 +484,8 @@
   "dayTaskDate": "Date",
   "dayTaskName": "Task name",
   "dayEditTaskTitle": "Edit task",
+  "dayTaskBlockGone": "The line that created this task is no longer in the note.",
+  "dayTaskNoteGone": "The note for this task is no longer on this device.",
   "dayRemoveTime": "Remove time (keep only the due date)",
   "dayAddTaskTitle": "Add task with due date",
   "dayTaskHint": "For example: Send the quote",

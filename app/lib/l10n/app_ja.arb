@@ -484,6 +484,8 @@
   "dayTaskDate": "日付",
   "dayTaskName": "タスク名",
   "dayEditTaskTitle": "タスクを編集",
+  "dayTaskBlockGone": "このタスクを作った行はノートにありません。",
+  "dayTaskNoteGone": "このタスクのノートはこの端末にありません。",
   "dayRemoveTime": "時刻を外す（期限日のみ残す）",
   "dayAddTaskTitle": "期限付きタスクを追加",
   "dayTaskHint": "例：見積書を送る",
