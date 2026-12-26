@@ -52,7 +52,7 @@ class PillButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           if (leading != null) ...[AppIcon.sm(leading!, color: fg), const SizedBox(width: AppTokens.s2)],
-          Flexible(child: Text(label, style: ts(fg, small ? AppTokens.tSm : AppTokens.tBody, w: FontWeight.w700), textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis)),
+          Flexible(child: Text(label, style: ts(fg, small ? AppTokens.tSm : AppTokens.tBody, w: FontWeight.w700), textAlign: TextAlign.center)), // nhãn nút xuống dòng cho đủ, không cắt (Q307)
           if (trailing != null) ...[const SizedBox(width: AppTokens.s2), AppIcon(trailing!, size: 20, color: fg)],
         ],
       ),

@@ -46,7 +46,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
     showEventSheet<void>(context, (ctx) {
       final t = ctx.tokens;
       return SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -76,7 +76,7 @@ class _PrivacyCrashPageState extends ConsumerState<PrivacyCrashPage> {
               ),
             ],
           ),
-        ),
+        )),
       );
     });
   }

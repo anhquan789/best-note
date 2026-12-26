@@ -192,6 +192,11 @@ void main() {
     }),
     'thao tác phiên bản': (page: const NoteVersionsPage(noteId: 'n1'), open: (t, c, r, l) async {
       final menu = find.byWidgetPredicate((w) => w.key.toString().contains('ver-more-'));
+      // Danh sách dựng lười: nút đầu trang cao hơn khi chữ to nên phải cuộn tới mục đã.
+      for (var i = 0; i < 20 && menu.evaluate().isEmpty; i++) {
+        await t.drag(find.byType(Scrollable).first, const Offset(0, -200));
+        await t.pump();
+      }
       await t.ensureVisible(menu.first);
       await settle(t);
       await t.tap(menu.first);

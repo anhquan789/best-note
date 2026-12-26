@@ -21,7 +21,8 @@ class GBadge extends StatelessWidget {
         height: size,
         decoration: BoxDecoration(color: t.infoSoft, shape: BoxShape.circle),
         child: Center(
-          child: Text('G', style: ts(t.info, size * 0.45, w: FontWeight.w800)),
+          // Huy hiệu là hình (nhãn đọc ở Semantics), khung cố định nên chữ không phóng theo cỡ chữ.
+          child: Text('G', textScaler: TextScaler.noScaling, style: ts(t.info, size * 0.45, w: FontWeight.w800)),
         ),
       ),
     );
