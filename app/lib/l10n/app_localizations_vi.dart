@@ -12554,4 +12554,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareSendFailed => 'Chưa gửi được. Bạn vẫn sao chép được.';
+
+  @override
+  String trashDeletedAt(String when) {
+    return 'Đã xóa · $when';
+  }
 }

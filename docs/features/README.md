@@ -3,7 +3,7 @@
 > Tệp này SINH RA từ phần đầu của `docs/features/*/README.md` bằng `python3 tool/features_index.py`; đừng sửa tay ở đây.
 > Mỗi dòng đọc từ chính README (tiêu đề, `Gói:`, `SCR-*` trong khối trích dẫn đầu); chỗ nào README không ghi thì để trống. Mẫu viết README: [`_TEMPLATE.md`](_TEMPLATE.md).
 
-Tổng: 255 thư mục chức năng.
+Tổng: 256 thư mục chức năng.
 
 | Thư mục | Tiêu đề | Gói | Màn |
 |---|---|---|---|
@@ -71,7 +71,6 @@ Tổng: 255 thư mục chức năng.
 | [editor-inline-format](editor-inline-format/README.md) | Định dạng chữ trong dòng: in đậm, nghiêng, gạch chân | WP-19 | `SCR-EDIT-NOTE` |
 | [editor-open-last](editor-open-last/README.md) | Q90: mở lại ghi chú đang sửa dở khi mở app | WP-15/WP-02 | `SCR-SET-NOTES` |
 | [editor-reads-notes-prefs](editor-reads-notes-prefs/README.md) | Q88: trình soạn thảo đọc cài đặt Ghi chú | WP-15/WP-02 | `SCR-SET-NOTES`, `SCR-EDITOR` |
-| [empty-trash-function](empty-trash-function/README.md) | Q265: máy chủ dọn thùng rác quá 30 ngày ở không gian chung |  |  |
 | [event-meeting-mode](event-meeting-mode/README.md) | Chế độ họp và Chữ thành sự kiện |  |  |
 | [event-note-series](event-note-series/README.md) | Chuỗi họp, so với lần trước, ghi chú của sự kiện đã xóa (lát 2) | WP-09 | `SCR-EVN-SERIES`, `SCR-EVN-PREVIOUS`, `SCR-EVN-DELETED`, `SCR-MEET-SERIES` |
 | [event-note-sheet](event-note-sheet/README.md) | Ghi chú gắn với sự kiện (lát 1) | WP-09 | `SCR-EVN-NOTE`, `SCR-EVN-ACCESS`, `SCR-EVN-OFFLINE` |
@@ -200,6 +199,7 @@ Tổng: 255 thư mục chức năng.
 | [release-notes-draft-refresh](release-notes-draft-refresh/README.md) | Bản nháp "Có gì mới" luôn khớp docs/features | WP-19 |  |
 | [release-readiness-check](release-readiness-check/README.md) | Q102: `tool/release_readiness.py` liệt kê blocker của PR release | WP-19 |  |
 | [release-safe-providers](release-safe-providers/README.md) | Bản release mở được và dùng được ngoại tuyến: ba provider không còn ném |  |  |
+| [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
 | [search-empty-state](search-empty-state/README.md) | Màn tìm kiếm khi chưa gõ: Gần đây, Thử ngay, quyền riêng tư | WP-19 | `SCR-SRCH-HOME` |
@@ -241,6 +241,7 @@ Tổng: 255 thư mục chức năng.
 | [time-sheet-ambiguous-hour](time-sheet-ambiguous-hour/README.md) | Bảng chọn giờ báo giờ mơ hồ khi đồng hồ lùi | WP-08 | `SCR-CAL-TIME` |
 | [transfer-show-target](transfer-show-target/README.md) | Màn xác nhận chuyển quyền cho thấy người nhận |  |  |
 | [trash-auto-purge](trash-auto-purge/README.md) | Q264: tự xóa hẳn ghi chú cá nhân quá 30 ngày trong thùng rác |  |  |
+| [trash-name-and-invite-cta](trash-name-and-invite-cta/README.md) | Q266: tên người xóa ở Thùng rác và nút mời sau khi tạo không gian |  |  |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |

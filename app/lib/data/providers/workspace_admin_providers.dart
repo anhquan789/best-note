@@ -17,6 +17,8 @@ import '../workspace/workspace_policy.dart';
 import '../rules/workspace_rules.dart';
 import 'members_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
+import '../workspace/last_workspace.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 
 /// Đăng nhập thật: quản trị trên máy chủ (Functions). Dữ liệu thật mà chưa đăng nhập: không gian cá nhân lưu cục bộ, thao tác cần máy chủ
 /// báo "chưa khả dụng". Còn lại: bản giả.
@@ -35,14 +37,35 @@ final workspaceAdminRepositoryProvider = Provider<WorkspaceAdminRepository?>((re
   );
 });
 
-/// Id không gian đang mở. TODO(Q267): lưu lựa chọn cuối cùng của người dùng.
+/// Id không gian đang mở. Tài khoản thật: nhớ không gian chung đang mở và khôi phục khi mở lại app, riêng từng tài khoản.
 class CurrentWorkspaceIdNotifier extends Notifier<String> {
   @override
   String build() {
-    ref.watch(cloudAdminUidProvider); // đổi tài khoản thì về không gian mặc định
-    return ref.watch(releaseModeProvider) ? localWorkspaceId : 'w1';
+    final uid = ref.watch(cloudAdminUidProvider); // đổi tài khoản thì về lựa chọn của tài khoản đó
+    final fallback = ref.watch(releaseModeProvider) ? localWorkspaceId : 'w1';
+    if (uid == null) return fallback;
+    return LastWorkspace.read(ref.read(sharedPreferencesProvider), uid)?.id ?? fallback;
   }
-  void set(String id) => state = id;
+
+  void set(String id) {
+    state = id;
+    final uid = ref.read(cloudAdminUidProvider);
+    if (uid == null) return;
+    final p = ref.read(sharedPreferencesProvider);
+    if (id.isEmpty || isPersonalWorkspaceId(id)) {
+      LastWorkspace.write(p, uid, null);
+    } else if (LastWorkspace.read(p, uid)?.id != id) {
+      LastWorkspace.write(p, uid, LastWorkspace(id: id)); // vai và tên điền khi danh sách xác nhận ([rememberWorkspace])
+    }
+  }
+}
+
+/// Theo vai của không gian [w] đang mở và nhớ lại để lần mở sau đúng vai ngay từ đầu. Chỉ khi quản trị chạy trên máy chủ.
+void rememberWorkspace(Ref ref, WorkspaceSummary w) {
+  final uid = ref.read(cloudAdminUidProvider);
+  if (uid == null) return;
+  ref.read(currentRoleProvider.notifier).set(w.role);
+  if (!isPersonalWorkspaceId(w.id)) LastWorkspace.write(ref.read(sharedPreferencesProvider), uid, LastWorkspace(id: w.id, role: w.role, name: w.name));
 }
 
 final currentWorkspaceIdProvider = NotifierProvider<CurrentWorkspaceIdNotifier, String>(CurrentWorkspaceIdNotifier.new);
@@ -57,10 +80,9 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
 
   /// Trên máy chủ, vai của người dùng là vai ở không gian đang mở (bản giả/cục bộ giữ cách cũ).
   void _followRole(List<WorkspaceSummary> all) {
-    if (ref.read(cloudAdminUidProvider) == null) return;
     final id = ref.read(currentWorkspaceIdProvider);
-    final role = all.where((w) => w.id == id).firstOrNull?.role;
-    if (role != null) ref.read(currentRoleProvider.notifier).set(role);
+    final cur = all.where((w) => w.id == id).firstOrNull;
+    if (cur != null) rememberWorkspace(ref, cur);
   }
 
   /// Đổi tên/màu không gian đang mở. Kiểm quyền, mạng và tên trước; lưu lỗi thì giữ nguyên tên cũ.
