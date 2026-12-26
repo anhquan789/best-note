@@ -82,7 +82,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
       useRootNavigator: true,
       backgroundColor: t.surface,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-      builder: (_) => _TagForm(tag: tag, existing: tags),
+      builder: (_) => _TagForm(tag: tag, existing: tags, stillExists: () => ref.read(tagsProvider).asData?.value.any((g) => g.id == tag.id) ?? false),
     );
     if (result == null || !mounted) return;
     final notifier = ref.read(tagsProvider.notifier);
@@ -447,7 +447,8 @@ class _CloudView extends StatelessWidget {
 
 /// Sheet sửa thẻ: tên, màu, xem trước, Xóa / Lưu.
 class _TagForm extends StatefulWidget {
-  const _TagForm({required this.tag, required this.existing});
+  const _TagForm({required this.tag, required this.existing, required this.stillExists});
+  final bool Function() stillExists;
   final Tag tag;
   final List<Tag> existing;
 
@@ -458,6 +459,16 @@ class _TagForm extends StatefulWidget {
 class _TagFormState extends State<_TagForm> {
   late final _ctrl = TextEditingController(text: widget.tag.name);
   late int _color = widget.tag.colorIndex;
+  bool _gone = false;
+
+  void _save() {
+    // Máy khác đã xóa thẻ đang sửa: giữ bảng và chữ đã gõ, báo rõ (Q289).
+    if (!widget.stillExists()) {
+      setState(() => _gone = true);
+      return;
+    }
+    Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null));
+  }
 
   @override
   void dispose() {
@@ -503,6 +514,7 @@ class _TagFormState extends State<_TagForm> {
               child: TextField(controller: _ctrl, autocorrect: false, onChanged: (_) => setState(() {}), style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
             if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
+            if (_gone) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errItemDeletedElsewhere, style: ts(t.danger, AppTokens.tXs))),
             if (_conflict != null) ...[
               const SizedBox(height: AppTokens.s2),
               PillButton(
@@ -556,7 +568,7 @@ class _TagFormState extends State<_TagForm> {
             Row(children: [
               Expanded(child: PillButton(label: context.l10n.tagsDeleteTag, kind: BtnKind.dangerSoft, onTap: () => Navigator.of(context).pop((name: null, color: _color, delete: true, mergeInto: null)))),
               const SizedBox(width: AppTokens.s2),
-              Expanded(child: PillButton(label: context.l10n.tagsSave, onTap: err == null ? () => Navigator.of(context).pop((name: _ctrl.text, color: _color, delete: false, mergeInto: null)) : null)),
+              Expanded(child: PillButton(label: context.l10n.tagsSave, onTap: err == null ? _save : null)),
             ]),
           ]),
         ),

@@ -1076,6 +1076,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get calNoTitle => '(Untitled)';
 
   @override
+  String get calRecreateEvent => 'Create again as a new event';
+
+  @override
   String get calSaveEvent => 'Save event';
 
   @override
@@ -11820,6 +11823,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errNoPermMeetingNote =>
       'You don\'t have permission to create a note for the meeting';
+
+  @override
+  String get errItemDeletedElsewhere =>
+      'This item was deleted on another device. Nothing was saved.';
 
   @override
   String get errEventNotFoundDeleted =>

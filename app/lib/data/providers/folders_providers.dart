@@ -89,6 +89,7 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
 
   Future<void> edit(String id, String name, int colorIndex) async {
     _requireEdit();
+    if (!_items.any((f) => f.id == id)) throw FolderException(ErrCode.itemDeletedElsewhere.msg);
     final err = validateFolderName(name, _items, exceptId: id);
     if (err != null) throw FolderException(err);
     final before = _items;

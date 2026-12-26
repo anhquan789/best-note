@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/state/app_state.dart';
+import '../../core/utils/ids.dart';
 import '../../core/state/prefs.dart';
 import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
@@ -43,7 +44,7 @@ import '../../core/widgets/sync_text.dart';
 import '../../data/providers/sync_providers.dart';
 
 /// SCR-CAL-EDIT — sửa sự kiện: tên, cả ngày, ngày, giờ bắt đầu/kết thúc (theo múi giờ của bạn), màu. Hỏi trước khi bỏ thay đổi.
-class CalendarEventEditPage extends ConsumerWidget {
+class CalendarEventEditPage extends ConsumerStatefulWidget {
   const CalendarEventEditPage({super.key, required this.eventId, this.occurrenceStart}) : draft = null;
 
   /// Sự kiện mới từ bản nháp ("Thêm chi tiết" ở tạo nhanh): chưa có gì được lưu cho tới khi bấm Lưu.
@@ -56,13 +57,23 @@ class CalendarEventEditPage extends ConsumerWidget {
   final DateTime? occurrenceStart;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<CalendarEventEditPage> createState() => _CalendarEventEditPageState();
+}
+
+class _CalendarEventEditPageState extends ConsumerState<CalendarEventEditPage> {
+  CalendarEvent? _opened; // bản đã mở: máy khác xóa thì vẫn giữ form và chữ đang gõ (Q289)
+
+  @override
+  Widget build(BuildContext context) {
     final t = context.tokens;
     final data = ref.watch(calendarProvider);
-    final fresh = draft;
+    final fresh = widget.draft;
     if (fresh != null && data.hasValue) return _EditForm(event: fresh, isNew: true);
-    final event = data.asData?.value.eventById(eventId);
-    if (event != null) return _EditForm(event: event, occurrenceStart: occurrenceStart);
+    final event = data.asData?.value.eventById(widget.eventId) ?? (data.hasValue ? _opened : null);
+    if (event != null) {
+      _opened = event;
+      return _EditForm(event: event, occurrenceStart: widget.occurrenceStart);
+    }
     return Scaffold(
       backgroundColor: t.bg,
       body: SafeArea(
@@ -110,6 +121,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   late int _baseRevision; // revision lúc mở form: gửi kèm khi lưu để phát hiện người khác đã sửa trước
   bool _busy = false;
   String? _titleError, _failure;
+  bool _gone = false; // sự kiện đã bị xóa ở nơi khác: cho tạo lại thành sự kiện mới
 
   @override
   void initState() {
@@ -264,15 +276,24 @@ class _EditFormState extends ConsumerState<_EditForm> {
 
   EditScope? _scope; // phạm vi đã chọn cho lần lưu này (giữ lại khi giải quyết xung đột để không hỏi lại)
 
-  Future<void> _save() async {
+  /// Tên và giờ trên form lưu được không; tên sai thì báo dưới ô tên (giờ sai đã có câu báo sẵn trên form).
+  bool _valid() {
     final err = validateEventTitle(_title.text);
-    if (err != null) {
-      setState(() => _titleError = context.l10n.errMsg(err));
-      return;
-    }
-    if (_rangeBad) return;
+    if (err != null) setState(() => _titleError = context.l10n.errMsg(err));
+    return err == null && !_rangeBad;
+  }
+
+  Future<void> _save() async {
+    if (!_valid()) return;
     await _dropNonMembers();
     if (!mounted) return;
+    if (!widget.isNew && ref.read(calendarProvider).asData?.value.eventById(widget.event.id) == null) {
+      setState(() {
+        _gone = true;
+        _failure = context.l10n.errEventNotFoundDeleted;
+      });
+      return;
+    }
     if (widget.event.isRecurring && !widget.isNew) {
       final scope = await showEditScopeDialog(context);
       if (scope == null || !mounted) return;
@@ -311,9 +332,40 @@ class _EditFormState extends ConsumerState<_EditForm> {
       if (!mounted) return;
       setState(() {
         _busy = false;
+        _gone = !widget.isNew && e.isGone;
         _failure = e.isConflict ? null : context.l10n.errMsg(e.message);
       });
       if (e.isConflict) await _resolveConflict(e.remote!);
+    }
+  }
+
+  /// Sự kiện đang sửa đã bị xóa: người dùng chủ động tạo lại từ nội dung trên form (id mới, không kèm các lần đã bỏ).
+  Future<void> _recreate() async {
+    if (!_valid()) return;
+    await _dropNonMembers();
+    if (!mounted) return;
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    final b = _build();
+    try {
+      final draft = b.allDay
+          ? CalendarEvent.allDay(id: newUuid(), title: b.title, startDate: b.startDate!, endDate: b.endDate!, colorIndex: b.colorIndex, noteId: b.noteId, rrule: b.rrule, location: b.location, attendees: b.attendees, reminders: b.reminders)
+          : CalendarEvent.timed(id: newUuid(), title: b.title, startUtc: b.startUtc!, endUtc: b.endUtc!, tz: b.tz!, colorIndex: b.colorIndex, noteId: b.noteId, rrule: b.rrule, location: b.location, attendees: b.attendees, reminders: b.reminders);
+      await ref.read(calendarProvider.notifier).create(draft);
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(l10n.calQuickCreated(b.title))));
+      if (mounted) {
+        _snapshotSaved = true;
+        context.go('/calendar');
+      }
+    } on CalendarException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _failure = l10n.errMsg(e.message);
+      });
     }
   }
 
@@ -453,6 +505,11 @@ class _EditFormState extends ConsumerState<_EditForm> {
                   if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.calQuickOffline))),
                   if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: context.l10n.calEditLocked)),
                   if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
+                  if (_gone)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: AppTokens.s3),
+                      child: PillButton(key: const Key('event-recreate'), label: context.l10n.calRecreateEvent, kind: BtnKind.tonal, leading: 'plus', onTap: _busy ? null : _recreate),
+                    ),
                   Container(
                     constraints: const BoxConstraints(minHeight: 52),
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),

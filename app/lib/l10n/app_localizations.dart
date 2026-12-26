@@ -2038,6 +2038,12 @@ abstract class AppLocalizations {
   /// **'(Chưa đặt tên)'**
   String get calNoTitle;
 
+  /// No description provided for @calRecreateEvent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo lại thành sự kiện mới'**
+  String get calRecreateEvent;
+
   /// No description provided for @calSaveEvent.
   ///
   /// In vi, this message translates to:
@@ -20413,6 +20419,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không có quyền tạo ghi chú cho cuộc họp'**
   String get errNoPermMeetingNote;
+
+  /// No description provided for @errItemDeletedElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục này đã bị xóa ở máy khác. Chưa lưu gì.'**
+  String get errItemDeletedElsewhere;
 
   /// No description provided for @errEventNotFoundDeleted.
   ///

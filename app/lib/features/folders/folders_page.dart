@@ -59,7 +59,12 @@ class FoldersPage extends ConsumerWidget {
         useRootNavigator: true,
         backgroundColor: t.surface,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppTokens.rXl))),
-        builder: (_) => _FolderForm(folder: folder, existing: list, defaultColor: list.length % paletteSize.length),
+        builder: (_) => _FolderForm(
+          folder: folder,
+          existing: list,
+          defaultColor: list.length % paletteSize.length,
+          stillExists: () => folder == null || (ref.read(foldersProvider).asData?.value.any((f) => f.id == folder.id) ?? false),
+        ),
       );
       if (result == null || !context.mounted) return;
       final ok = await _run(context, () => folder == null ? notifier.create(result.name, result.color) : notifier.edit(folder.id, result.name, result.color));
@@ -433,7 +438,8 @@ class _ActionsSheet extends StatelessWidget {
 
 /// Sheet tạo/sửa thư mục: tên (kiểm ngay khi gõ), màu.
 class _FolderForm extends StatefulWidget {
-  const _FolderForm({required this.folder, required this.existing, required this.defaultColor});
+  const _FolderForm({required this.folder, required this.existing, required this.defaultColor, required this.stillExists});
+  final bool Function() stillExists;
   final Folder? folder;
   final List<Folder> existing;
   final int defaultColor;
@@ -445,7 +451,7 @@ class _FolderForm extends StatefulWidget {
 class _FolderFormState extends State<_FolderForm> {
   late final _ctrl = TextEditingController(text: widget.folder?.name ?? '');
   late int _color = widget.folder?.colorIndex ?? widget.defaultColor;
-  bool _submitted = false;
+  bool _submitted = false, _gone = false;
 
   @override
   void dispose() {
@@ -461,6 +467,11 @@ class _FolderFormState extends State<_FolderForm> {
 
   void _save() {
     setState(() => _submitted = true);
+    // Máy khác đã xóa thư mục đang sửa: giữ bảng và chữ đã gõ, báo rõ (Q289).
+    if (!widget.stillExists()) {
+      setState(() => _gone = true);
+      return;
+    }
     if (validateFolderName(_ctrl.text, widget.existing, exceptId: widget.folder?.id) == null) {
       Navigator.of(context).pop((name: _ctrl.text.trim(), color: _color));
     }
@@ -498,6 +509,7 @@ class _FolderFormState extends State<_FolderForm> {
               ),
             ),
             if (err != null) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errMsg(err), style: ts(t.danger, AppTokens.tXs))),
+            if (_gone) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(context.l10n.errItemDeletedElsewhere, style: ts(t.danger, AppTokens.tXs))),
             const SizedBox(height: AppTokens.s4),
             Text(context.l10n.foldersColorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
             const SizedBox(height: AppTokens.s2),
