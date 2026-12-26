@@ -1,3 +1,4 @@
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -50,7 +51,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
   void _toast(String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(context);
     bar.hideCurrentSnackBar();
-    bar.showSnackBar(SnackBar(content: Text(m), action: action));
+    showAppSnackBar(bar, m, action: action);
   }
 
   Future<bool> _run(Future<void> Function() op) async {

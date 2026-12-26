@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,9 +47,7 @@ class _MembersPageState extends ConsumerState<MembersPage> {
     super.dispose();
   }
 
-  void _toast(String m, {SnackBarAction? action}) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m), action: action));
+  void _toast(String m, {SnackBarAction? action}) => showAppSnackBar(ScaffoldMessenger.of(context)..hideCurrentSnackBar(), m, action: action);
 
   Future<void> _change(Member m) async {
     if (ref.read(offlineProvider)) return _toast(context.l10n.membersPageNeedNet);

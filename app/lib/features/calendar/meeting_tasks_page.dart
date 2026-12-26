@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -46,9 +47,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
     final messenger = ScaffoldMessenger.of(context);
     final notifier = ref.read(tasksProvider.notifier);
     final l10n = context.l10n;
-    void say(String m, {VoidCallback? undo}) => messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(m), action: undo == null ? null : SnackBarAction(label: l10n.meetTasksUndo, onPressed: undo)));
+    void say(String m, {VoidCallback? undo}) => showAppSnackBar(messenger..hideCurrentSnackBar(), m, action: undo == null ? null : SnackBarAction(label: l10n.meetTasksUndo, onPressed: undo));
     if (!ref.read(currentRoleProvider).canEdit) return say(l10n.meetTasksViewOnly);
     ref.read(hapticsProvider).select();
     try {

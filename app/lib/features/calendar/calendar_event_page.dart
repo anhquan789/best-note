@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
-import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
@@ -145,11 +145,7 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
   } else {
     router.go('/calendar');
   }
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(l10n.calDeleted(removed.title)),
-      duration: AppMotion.toastWithAction,
+  showAppSnackBar(messenger..hideCurrentSnackBar(), l10n.calDeleted(removed.title),
       action: SnackBarAction(
         label: l10n.calUndo,
         onPressed: () {
@@ -160,8 +156,7 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
             messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? l10n.errMsg(e.message) : l10n.calErrorFallback)));
           });
         },
-      ),
-    ));
+      ));
 }
 
 /// Kết quả xóa: sự kiện gốc (trước khi xóa) và, với sự kiện lặp, thay đổi theo phạm vi để hoàn tác đúng.

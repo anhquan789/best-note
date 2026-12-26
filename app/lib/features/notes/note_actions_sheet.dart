@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -51,9 +52,7 @@ Future<void> _perform(BuildContext context, WidgetRef ref, NoteItem note, _Act a
   final l10n = context.l10n;
   final folders = ref.read(foldersProvider).asData?.value ?? const <Folder>[];
   final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
-  void toast(String m, {SnackBarAction? action}) => messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m), action: action));
+  void toast(String m, {SnackBarAction? action}) => showAppSnackBar(messenger..hideCurrentSnackBar(), m, action: action);
   final repo = ref.read(noteActionsRepositoryProvider);
   Future<void> run(Future<void> Function() op, String ok, {SnackBarAction? action}) async {
     try {
