@@ -121,7 +121,7 @@ class SheetAvatar extends StatelessWidget {
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(color: palette[colorIndex % palette.length], shape: BoxShape.circle),
-      child: Text(initial, style: ts(t.onColor, size * .42, w: FontWeight.w800)),
+      child: FittedBox(fit: BoxFit.scaleDown, child: Text(initial, style: ts(t.onColor, size * .42, w: FontWeight.w800))),
     );
   }
 }

@@ -152,7 +152,7 @@ class _HourGridState extends State<HourGrid> {
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                     Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
                     const SizedBox(height: AppTokens.sHalf),
-                    Container(width: AppTokens.d32, height: AppTokens.d32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1))),
+                    Container(width: AppTokens.d32, height: AppTokens.d32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: FittedBox(fit: BoxFit.scaleDown, child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1)))),
                   ]),
                 ),
               ),
@@ -164,7 +164,7 @@ class _HourGridState extends State<HourGrid> {
           padding: const EdgeInsets.symmetric(vertical: AppTokens.sHalf),
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.s1h, AppTokens.s1h, 0), child: Text(context.l10n.calAllDay, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2)))),
+            SizedBox(width: gw, child: Padding(padding: const EdgeInsets.fromLTRB(0, AppTokens.s1h, AppTokens.s1h, 0), child: _allDayLabel(context, t))),
             for (var i = 0; i < n; i++)
               Expanded(
                 child: Padding(
@@ -212,7 +212,7 @@ class _HourGridState extends State<HourGrid> {
                 if (todayCol >= 0) Positioned(left: gw + colW * todayCol, width: colW, top: 0, bottom: 0, child: ColoredBox(color: t.accent.withValues(alpha: .08))),
                 for (var h = 0; h < 24; h++) ...[
                   Positioned(left: gw, right: 0, top: h * hh, child: Container(height: AppTokens.dPx, color: t.line)),
-                  if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: AppTokens.s1h), child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2)))),
+                  if (h > 0) Positioned(left: 0, width: gw, top: h * hh - 8, child: Padding(padding: const EdgeInsets.only(right: AppTokens.s1h), child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerRight, child: Text(labels.hm(DateTime(2000, 1, 1, h)), maxLines: 1, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2))))),
                 ],
                 for (var i = 0; i < n; i++) Positioned(left: gw + colW * i, top: 0, bottom: 0, child: Container(width: AppTokens.dPx, color: t.line)),
                 // Lớp bắt cử chỉ nằm DƯỚI các khối sự kiện nên khối vẫn nhận chạm của nó. Chỉ có khi được phép tạo.
@@ -342,6 +342,14 @@ class _HourGridState extends State<HourGrid> {
       ),
     ]);
   }
+}
+
+/// Nhãn "Cả ngày" ở máng giờ. Chữ lớn: mỗi từ một dòng rồi mới thu cho vừa máng, để còn đọc được (Q310); cỡ thường giữ như cũ.
+Widget _allDayLabel(BuildContext context, AppTokens t) {
+  final large = MediaQuery.textScalerOf(context).scale(10) > 13;
+  final label = context.l10n.calAllDay;
+  final text = Text(large ? label.replaceAll(' ', '\n') : label, textAlign: TextAlign.right, style: ts(t.ink3, AppTokens.tXs, h: 1.2));
+  return large ? FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.topRight, child: text) : text;
 }
 
 class _EventBlock extends StatelessWidget {
