@@ -16,7 +16,7 @@ Future<void> _show(WidgetTester tester, InviteStatus s) async {
   addTearDown(() => tester.binding.setSurfaceSize(null));
   await tester.pumpWidget(MaterialApp(
     theme: buildTheme(Brightness.light),
-    home: JoinView(invite: Invite(status: s, role: WorkspaceRole.editor), offline: false, onClose: () {}, onLogin: () {}, onJoin: () async {}, onOpenNotes: () {}),
+    home: JoinView(invite: Invite(status: s, role: WorkspaceRole.editor), offline: false, onClose: () {}, onLogin: () {}, onJoin: () async {}, onOpenNotes: () {}, onAsk: (_, _) async => true),
   ));
   await tester.pump();
 }
@@ -24,12 +24,12 @@ Future<void> _show(WidgetTester tester, InviteStatus s) async {
 void main() {
   setUpAll(loadTestFonts);
 
-  testWidgets('hết hạn: câu và nút trung tính, bấm xong báo đã nhắn người mời', (tester) async {
+  testWidgets('hết hạn: câu và nút trung tính, bấm xong báo đã chia sẻ', (tester) async {
     await _show(tester, InviteStatus.expired);
     expect(find.text(vi.wsfInviteExpiredTextPlain), findsOneWidget);
     await tester.tap(find.text(vi.wsfAskNewLinkPlain));
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text(vi.wsfAskedPlain), findsOneWidget);
+    expect(find.text(vi.wsfAskShared), findsOneWidget);
   });
 
   testWidgets('thu hồi: nút trung tính', (tester) async {
