@@ -149,6 +149,48 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('việc cũ trước năm 2000 (nhập từ tệp): bộ chọn ngày vẫn mở được', (tester) async {
+    await boot(tester, extra: [DayTask.dated(id: 'xua', title: 'Việc xưa', dueDate: DateTime.utc(1985, 3, 2))]);
+    await open(tester, 'xua');
+    await tester.tap(find.byKey(const Key('task-date')));
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+    expect(find.byType(DatePickerDialog), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('thanh Hoàn tác tự tắt, không nằm lại mãi', (tester) async {
+    await boot(tester);
+    await open(tester, 't2');
+    await tester.tap(find.byKey(const Key('task-delete')));
+    await settle(tester);
+    expect(find.text(l.noteActUndo), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+    await settle(tester);
+    expect(find.text(l.noteActUndo), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('tạo lại việc đã bị xóa giữ trạng thái xong, người được giao và ghi chú nguồn', (tester) async {
+    await boot(tester, extra: [DayTask.dated(id: 'kb', title: 'Từ ghi chú', dueDate: DateTime.utc(2026, 12, 26), noteId: 'n9', blockId: 'b1', assigneeId: 'u5', done: true)]);
+    await open(tester, 'kb');
+    await tester.tap(find.byKey(const Key('task-date-next')));
+    await tester.tap(find.byKey(const Key('task-remind-60')));
+    await tester.pump();
+    final gone = repo.remove('kb');
+    await settle(tester);
+    await gone;
+    c.invalidate(tasksProvider);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('task-save')));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('task-recreate')));
+    await settle(tester);
+    final t = tasks().singleWhere((t) => t.title == 'Từ ghi chú');
+    expect((t.id == 'kb', t.done, t.assigneeId, t.noteId, t.blockId, t.dueDate, t.remindMinutes), (false, true, 'u5', 'n9', 'b1', DateTime.utc(2026, 12, 27), 60));
+    await close(tester);
+  });
+
   testWidgets('người chỉ xem không mở được bảng sửa', (tester) async {
     await boot(tester, role: WorkspaceRole.viewer);
     expect(find.byKey(const Key('task-open-t2')), findsNothing);
