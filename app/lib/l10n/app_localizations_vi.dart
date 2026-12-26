@@ -5584,6 +5584,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get membersPageAloneTitle => 'Mới có mình bạn';
 
   @override
+  String get membersPageAloneSoloText =>
+      'Không gian này chỉ dành cho bạn. Để làm việc cùng người khác, hãy dùng không gian chung (cần đăng nhập).';
+
+  @override
   String get membersPageAloneText => 'Mời đồng đội để cùng xem và sửa ghi chú.';
 
   @override

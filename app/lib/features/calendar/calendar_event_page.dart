@@ -14,7 +14,6 @@ import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/share_event_sheet.dart';
-import '../../data/providers/share_providers.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../data/models/calendar_event.dart';
@@ -32,6 +31,7 @@ import 'event_paths.dart';
 import 'scope_chooser.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
+import '../../data/providers/entry_providers.dart';
 
 /// SCR-CAL-EVENT — chi tiết sự kiện: tiêu đề + màu, đếm ngược trong ngày, ngày giờ (kèm múi giờ gốc nếu khác), dải ngày, ghi chú,
 /// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
@@ -82,7 +82,7 @@ class CalendarEventPage extends ConsumerWidget {
             _IconBtn(icon: 'arrow_left', label: context.l10n.calBack, onTap: () => context.canPop() ? context.pop() : context.go('/calendar')),
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2), child: Text(context.l10n.calEventTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w700)))),
             if (event != null) ...[
-              if (ref.watch(shareAvailableProvider)) _IconBtn(icon: 'link', label: context.l10n.calShare, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
+              if (ref.watch(entryAvailableProvider(Entry.eventShare))) _IconBtn(icon: 'link', label: context.l10n.calShare, onTap: () => showShareEventSheet(context, eventId: event.id, eventTitle: event.title, occurrenceUtc: at, recurring: event.isOccurrence)),
               if (canEdit) _IconBtn(icon: 'edit', label: context.l10n.calEditTitle, onTap: () => context.push(eventPath(eventId, at: at, edit: true))),
               _MoreMenu(canEdit: canEdit, onDuplicate: () => _duplicate(context, ref, view!), onDelete: () => _confirmDelete(context, ref, event, tz, labels, at)),
             ],

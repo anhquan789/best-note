@@ -16,9 +16,13 @@ import 'settings_catalog.dart';
 import 'settings_profile_card.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../data/providers/entry_providers.dart';
+
+/// Mục danh mục cần một cổng phía sau (Q262).
+const _entryOf = {'plan': Entry.plan, 'gcal': Entry.gcal, 'devices': Entry.devices, 'ime-lab': Entry.labs, 'merge-lab': Entry.labs};
 
 /// SCR-SET-HOME — Cài đặt: tìm kiếm, cài đặt nhanh (Tối, Chữ lớn, Gói, Xuất dữ liệu), trạng thái đồng bộ, 9 nhóm có thể mở rộng
-/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có màn báo "sẽ có ở bước sau".
+/// (ẩn theo vai trò và theo đăng nhập), Đăng xuất / Xóa tài khoản. Mục chưa có cổng thật thì ẩn.
 /// TODO(M5): các màn con còn lại, nhớ nhóm đang mở, bố cục hai cột trên máy tính bảng, "Chờ G1" của gói.
 class SettingsPage extends ConsumerStatefulWidget {
   const SettingsPage({super.key});
@@ -80,7 +84,8 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
     final groups = [
       for (final g in settingsGroups)
-        if (!(g.needsAuth && !signedIn)) (g, [for (final i in g.items) if (i.visibleTo(role, signedIn: signedIn)) i]),
+        if (!(g.needsAuth && !signedIn))
+          (g, [for (final i in g.items) if (i.visibleTo(role, signedIn: signedIn) && (_entryOf[i.id] == null || ref.watch(entryAvailableProvider(_entryOf[i.id]!)))) i]),
     ].where((e) => e.$2.isNotEmpty).toList();
 
     final results = query.isEmpty
@@ -174,7 +179,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                   Wrap(spacing: 8, runSpacing: 8, children: [
                     if (signedIn) chip('quick-large', context.l10n.settingsQuickLargeText, 'info', () => large ? ref.read(textScaleProvider.notifier).useSystem() : ref.read(textScaleProvider.notifier).set(130), on: large),
                     chip('quick-dark', context.l10n.settingsQuickDark, 'moon', () => ref.read(themeModeProvider.notifier).set(dark ? ThemeMode.light : ThemeMode.dark), on: dark),
-                    if (signedIn) chip('quick-plan', context.l10n.settingsQuickPlan, 'star', () => context.push('/settings/plan')),
+                    if (signedIn && ref.watch(entryAvailableProvider(Entry.plan))) chip('quick-plan', context.l10n.settingsQuickPlan, 'star', () => context.push('/settings/plan')),
                     if (signedIn && role == WorkspaceRole.owner) chip('quick-export', context.l10n.settingsQuickExport, 'download', () => context.push('/settings/export')),
                   ]),
                   if (signedIn) ...[const SizedBox(height: AppTokens.s4), const SettingsProfileCard()],

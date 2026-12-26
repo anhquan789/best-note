@@ -10173,6 +10173,12 @@ abstract class AppLocalizations {
   /// **'Mới có mình bạn'**
   String get membersPageAloneTitle;
 
+  /// No description provided for @membersPageAloneSoloText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không gian này chỉ dành cho bạn. Để làm việc cùng người khác, hãy dùng không gian chung (cần đăng nhập).'**
+  String get membersPageAloneSoloText;
+
   /// No description provided for @membersPageAloneText.
   ///
   /// In vi, this message translates to:

@@ -5681,6 +5681,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get membersPageAloneTitle => 'It\'s just you so far';
 
   @override
+  String get membersPageAloneSoloText =>
+      'This space is just for you. To work with others, use a shared workspace (sign-in required).';
+
+  @override
   String get membersPageAloneText =>
       'Invite teammates to view and edit notes together.';
 

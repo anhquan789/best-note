@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3713 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3317; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3714 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3318; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -418,7 +418,7 @@ Tổng: 3713 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `wsLostNotice` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân | You are no longer in “{name}”, so we switched you to your personal space | 「{name}」から外れたため、個人用スペースに切り替えました | {name} |  |
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 
-## Còn lại (3317)
+## Còn lại (3318)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1978,6 +1978,7 @@ Tổng: 3713 chuỗi; pháp lý 53; có tham số/số nhiều 343; còn lại 3
 | `membersPageNoResultTitle` | members | (nhóm: members) | Không tìm thấy ai | No one found | 該当する人がいません |  |  |
 | `membersPageNoResultText` | members | (nhóm: members) | Thử tên khác hoặc bỏ lọc vai trò. | Try another name or clear the role filter. | 別の名前を試すか、ロールの絞り込みを解除してください。 |  |  |
 | `membersPageAloneTitle` | members | (nhóm: members) | Mới có mình bạn | It's just you so far | まだあなただけです |  |  |
+| `membersPageAloneSoloText` | members | (nhóm: members) | Không gian này chỉ dành cho bạn. Để làm việc cùng người khác, hãy dùng không gian chung (cần đăng nhập). | This space is just for you. To work with others, use a shared workspace (sign-in required). | このスペースはあなた専用です。ほかの人と使うには、共有ワークスペースを利用してください（ログインが必要です）。 |  |  |
 | `membersPageAloneText` | members | (nhóm: members) | Mời đồng đội để cùng xem và sửa ghi chú. | Invite teammates to view and edit notes together. | チームメイトを招待して、一緒にノートを閲覧・編集しましょう。 |  |  |
 | `membersPageErrorTitle` | members | (nhóm: members) | Chưa tải được thành viên | Couldn't load members | メンバーを読み込めませんでした |  |  |
 | `membersPageRetry` | members | (nhóm: members) | Thử lại | Try again | 再試行 |  |  |

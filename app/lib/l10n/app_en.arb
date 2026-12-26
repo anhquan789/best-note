@@ -1714,6 +1714,7 @@
   "membersPageNoResultTitle": "No one found",
   "membersPageNoResultText": "Try another name or clear the role filter.",
   "membersPageAloneTitle": "It's just you so far",
+  "membersPageAloneSoloText": "This space is just for you. To work with others, use a shared workspace (sign-in required).",
   "membersPageAloneText": "Invite teammates to view and edit notes together.",
   "membersPageErrorTitle": "Couldn't load members",
   "membersPageRetry": "Try again",

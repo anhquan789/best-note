@@ -1714,6 +1714,7 @@
   "membersPageNoResultTitle": "該当する人がいません",
   "membersPageNoResultText": "別の名前を試すか、ロールの絞り込みを解除してください。",
   "membersPageAloneTitle": "まだあなただけです",
+  "membersPageAloneSoloText": "このスペースはあなた専用です。ほかの人と使うには、共有ワークスペースを利用してください（ログインが必要です）。",
   "membersPageAloneText": "チームメイトを招待して、一緒にノートを閲覧・編集しましょう。",
   "membersPageErrorTitle": "メンバーを読み込めませんでした",
   "membersPageRetry": "再試行",
