@@ -17,6 +17,7 @@ import 'package:best_note/data/sync/payloads.dart';
 import 'package:best_note/features/editor/editor_page.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:best_note/core/widgets/app_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,8 +51,9 @@ class _Docs implements NoteDocumentsRepository {
 
 class _Templates implements TemplatesRepository {
   final items = <NoteTemplate>[];
+  var failLoad = false;
   @override
-  Future<List<NoteTemplate>> load() async => [...items];
+  Future<List<NoteTemplate>> load() async => failLoad ? throw StateError('hỏng') : [...items];
   @override
   Future<NoteTemplate> create(String name, List<TemplateBlock> blocks) async {
     final t = NoteTemplate(id: 'n${items.length}', name: name, description: '', icon: 'star', colorIndex: 0, blocks: blocks, custom: true);
@@ -130,6 +132,15 @@ void main() {
     expect((old.kind, old.text, old.spans.isEmpty), (DocBlockKind.paragraph, 'cũ', true));
   });
 
+  test('ô bảng hỏng hoặc lệch cột từ máy chủ: không làm vỡ bảng, chữ không mất', () {
+    DocBlock read(Object? cells) => TemplateBlock.fromWire({'kind': 'paragraph', 'text': 'Ai\tViệc', 'style': 'table', 'cells': cells}).toDocBlock('n');
+    expect(read('[["a","b"],["c"]]').cells, [['a', 'b'], ['c', '']]);
+    for (final bad in <Object?>['{', '[]', '[[]]', 7, null]) {
+      final b = read(bad);
+      expect((b.kind, b.text), (DocBlockKind.paragraph, 'Ai\tViệc'), reason: '$bad');
+    }
+  });
+
   testWidgets('Người chỉnh sửa: menu Thêm có "Lưu thành mẫu", nói rõ phần bị bỏ, lưu được', (tester) async {
     final repo = await _pump(tester);
     await _openMore(tester);
@@ -142,6 +153,20 @@ void main() {
     expect(repo.items.single.name, 'Họp hằng tuần');
     _expectSameAsNote([for (final b in repo.items.single.blocks.skip(1)) b.toDocBlock('n')]);
     expect(find.text('Đã lưu thành mẫu'), findsOneWidget);
+    await _close(tester);
+  });
+
+  testWidgets('không tải được danh sách mẫu: báo lỗi và bấm lại được, không kẹt', (tester) async {
+    final repo = await _pump(tester);
+    repo.failLoad = true;
+    await _openMore(tester);
+    await tester.tap(find.byKey(const Key('chip-savetpl')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('tpl-save')));
+    await _settle(tester);
+    expect(repo.items, isEmpty);
+    expect(find.byKey(const Key('tpl-error')), findsOneWidget);
+    expect(tester.widget<PillButton>(find.byKey(const Key('tpl-save'))).onTap, isNotNull);
     await _close(tester);
   });
 
