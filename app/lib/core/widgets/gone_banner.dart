@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_icon.dart';
-import '../../core/widgets/app_widgets.dart';
+import '../theme/tokens.dart';
+import 'app_icon.dart';
+import 'app_widgets.dart';
 import '../../l10n/l10n.dart';
 
 /// Ghi chú vừa vào thùng rác hay bị xóa hẳn ở nơi khác: nói rõ chữ chưa được lưu và cho cách cứu (Q287).

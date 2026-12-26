@@ -12,6 +12,8 @@ import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../../core/widgets/discard_dialog.dart';
+import '../../core/widgets/gone_banner.dart';
 import '../../data/daily/daily_note.dart';
 import '../../data/models/day_task.dart';
 import '../../data/models/note_document.dart';
@@ -20,11 +22,10 @@ import '../../data/providers/database_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/providers/workspace_guard_providers.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../data/providers/silent_reload.dart';
 import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../l10n/l10n.dart';
-import '../editor/discard_dialog.dart';
-import '../editor/gone_banner.dart';
 import 'widgets/day_tasks.dart';
 
 /// SCR-DAY-DAILY — ghi chú hằng ngày (Q168): một ghi chú chung cho cả không gian mỗi ngày (mã cố định theo ngày, xem `data/daily/daily_note.dart`).
@@ -177,6 +178,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
   @override
   void dispose() {
     _timer?.cancel();
+    _reload.dispose();
     if (widget.canEdit) unawaited(_persist()); // rời màn khi còn chữ chưa lưu thì lưu nốt
     _ctl.dispose();
     super.dispose();
@@ -187,11 +189,17 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
     return doc != null && _ctl.text != dailyNoteText(doc);
   }
 
-  /// Ghi chú còn dùng được không. Chỉ giữ chỗ khi có chữ chưa lưu; không có thì theo đường cũ (báo không còn).
-  Future<void> _checkFate() async {
+  late final _reload = SilentReload<NoteFate>(load: _readFate, apply: (f) => unawaited(_onFate(f)));
+
+  Future<NoteFate> _readFate() async {
     final repo = _repo;
-    if (repo is! NoteFateSource || _doc == null) return;
-    final fate = await (repo as NoteFateSource).fate(_id);
+    return repo is! NoteFateSource || _doc == null ? NoteFate.active : (repo as NoteFateSource).fate(_id);
+  }
+
+  Future<void> _checkFate() async => _onFate(await _readFate());
+
+  /// Ghi chú còn dùng được không. Chỉ giữ chỗ khi có chữ chưa lưu; không có thì theo đường cũ (báo không còn).
+  Future<void> _onFate(NoteFate fate) async {
     if (!mounted) return;
     if (fate == NoteFate.active) {
       if (_fate != NoteFate.active) await _resume();
@@ -325,7 +333,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> {
     final l = context.l10n;
     final labels = ref.watch(calendarLabelsProvider);
     final offline = ref.watch(offlineProvider);
-    ref.listen(localWriteTickProvider, (_, _) => unawaited(_checkFate()));
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
     ref.listen(dailyNoteProvider(_key), (_, next) {
       if (!next.isLoading && next.hasValue) _remote(next.value);
     });

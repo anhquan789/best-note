@@ -19,14 +19,15 @@ import '../../data/meeting/meeting_timer.dart';
 import '../../data/models/member.dart';
 import '../../data/models/note_document.dart';
 import '../../data/providers/editor_providers.dart';
+import '../../core/widgets/discard_dialog.dart';
+import '../../core/widgets/gone_banner.dart';
 import '../../data/providers/database_providers.dart';
+import '../../data/providers/silent_reload.dart';
 import '../../data/providers/meeting_mode_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
 import '../../data/providers/workspace_guard_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../data/providers/members_providers.dart';
-import 'discard_dialog.dart';
-import 'gone_banner.dart';
 import 'meeting_mode_sheets.dart';
 import 'meeting_mode_strings.dart';
 
@@ -62,6 +63,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   @override
   void dispose() {
     _tick?.cancel();
+    _reload.dispose();
     super.dispose();
   }
 
@@ -109,10 +111,16 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
     }
   }
 
-  Future<void> _checkFate() async {
+  late final _reload = SilentReload<NoteFate>(load: _readFate, apply: (f) => unawaited(_onFate(f)));
+
+  Future<NoteFate> _readFate() async {
     final repo = _repo;
-    if (repo is! NoteFateSource || _doc == null) return;
-    final fate = await (repo as NoteFateSource).fate(widget.noteId);
+    return repo is! NoteFateSource || _doc == null ? NoteFate.active : (repo as NoteFateSource).fate(widget.noteId);
+  }
+
+  Future<void> _checkFate() async => _onFate(await _readFate());
+
+  Future<void> _onFate(NoteFate fate) async {
     if (!mounted || fate == _fate) return;
     setState(() => _fate = fate);
     if (fate == NoteFate.active) await _flush();
@@ -210,7 +218,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    ref.listen(localWriteTickProvider, (_, _) => unawaited(_checkFate()));
+    ref.listen(localWriteTickProvider, (_, _) => _reload.request());
     return PopScope(
       canPop: _allowPop || (_finished && _pending.isEmpty),
       onPopInvokedWithResult: (didPop, _) {

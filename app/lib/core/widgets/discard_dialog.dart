@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/tokens.dart';
-import '../../core/widgets/app_widgets.dart';
+import '../theme/tokens.dart';
+import 'app_widgets.dart';
 import '../../l10n/l10n.dart';
 
 /// Hỏi trước khi rời màn còn chữ chưa lưu được; true = người dùng chấp nhận bỏ.

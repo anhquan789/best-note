@@ -42,7 +42,7 @@ import 'event_note_strings.dart';
 import '../../data/notes/editor_failure.dart';
 import 'note_versions_strings.dart';
 import 'save_template_sheet.dart';
-import 'gone_banner.dart';
+import '../../core/widgets/gone_banner.dart';
 import 'meeting_mode_strings.dart';
 import 'note_checkdue_strings.dart';
 import 'note_export_strings.dart';
