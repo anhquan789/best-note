@@ -192,6 +192,7 @@
 - Mẫu ghi chú có sẵn theo ngôn ngữ. _(nguồn: docs/features/i18n-data-layer-2)_
 - Lý do xác thực có kiểu, bỏ chuỗi Việt chết ở khóa, đính kèm, ma trận quyền. _(nguồn: docs/features/i18n-data-layer-8)_
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
+- Nhập giữ thư mục. _(nguồn: docs/features/import-folders)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" (người chỉnh sửa trở lên): chọn tệp → xem trước → nhập → có thể Hoàn tác. _(nguồn: docs/features/import-notes)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" nhận thêm tệp.zip do app xuất. _(nguồn: docs/features/import-zip)_
 - Người mới không bị hứa đồng sửa thời gian thực, thứ app chưa có. _(nguồn: docs/features/intro-honest-copy)_
