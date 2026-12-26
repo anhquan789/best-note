@@ -6,6 +6,7 @@ import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
+import 'package:best_note/features/search/search_logic.dart';
 import 'package:best_note/features/search/search_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -132,5 +133,15 @@ void main() {
     expect(y('d'), lessThan(y('c')));
     expect(y('c'), lessThan(y('a')));
     expect(y('a'), lessThan(y('b')));
+  });
+
+  test('xếp hàng nghìn kết quả chỉ tính khoảng cách tới hôm nay một lần cho mỗi sự kiện', () {
+    var calls = 0;
+    final hits = searchEvents([for (var i = 0; i < 300; i++) _timed('$i', DateTime.utc(2026, 1, 1 + (i * 37) % 300))], 'họp', daysAway: (e) {
+      calls++;
+      return e.startUtc!.difference(DateTime.utc(2026, 6, 1)).inDays.abs();
+    });
+    expect(hits, hasLength(300));
+    expect(calls, 300);
   });
 }
