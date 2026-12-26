@@ -14,6 +14,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../support/test_fonts.dart';
 
@@ -84,12 +85,17 @@ void main() {
     });
     await tester.pumpWidget(UncontrolledProviderScope(
       container: c,
-      child: MaterialApp(
+      child: MaterialApp.router(
         theme: buildTheme(Brightness.light),
-        home: Scaffold(body: Consumer(builder: (context, ref, _) {
-          final data = ref.watch(tasksProvider).asData?.value;
-          return ListView(children: [for (final t in data?.tasks ?? const <DayTask>[]) TaskLine(key: ValueKey(t.id), task: t, labels: ref.watch(calendarLabelsProvider), canEdit: true)]);
-        })),
+        routerConfig: GoRouter(routes: [
+          GoRoute(
+            path: '/',
+            builder: (_, _) => Scaffold(body: Consumer(builder: (context, ref, _) {
+              final data = ref.watch(tasksProvider).asData?.value;
+              return ListView(children: [for (final t in data?.tasks ?? const <DayTask>[]) TaskLine(key: ValueKey(t.id), task: t, labels: ref.watch(calendarLabelsProvider), canEdit: true)]);
+            })),
+          ),
+        ]),
       ),
     ));
     await settle(tester);
