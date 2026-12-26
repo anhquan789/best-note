@@ -29,7 +29,6 @@ class DriftTrashRepository implements TrashRepository {
       id: n.doc.id,
       title: n.doc.title,
       preview: first?.text.trim() ?? '',
-      // TODO(Q266): đổi id người xóa sang tên hiển thị.
       deletedBy: n.deletedBy,
       trashedAt: n.deletedAt!,
       folderId: n.doc.folderId,
