@@ -1,3 +1,4 @@
+import '../../core/widgets/sheet_message.dart';
 import 'package:flutter/material.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
@@ -395,10 +396,9 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(context.l10n.meetingSaved(widget.entry.event.title))));
     } on CalendarException catch (e) {
-      if (mounted) setState(() => _busy = false);
-      widget.messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
+      if (!mounted) return;
+      setState(() => _busy = false);
+      showSheetMessage(context, context.l10n.errMsg(e.message));
     }
   }
 

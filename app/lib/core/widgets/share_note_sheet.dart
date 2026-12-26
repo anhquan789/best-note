@@ -1,3 +1,4 @@
+import 'sheet_message.dart';
 import '../../data/errors/err_code.dart';
 import 'dart:async';
 
@@ -56,9 +57,23 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     super.dispose();
   }
 
-  void _toast(String m) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m)));
+  void _toast(String m) => showSheetMessage(context, m);
+
+  /// Câu lỗi của lần tạo liên kết thành viên hỏng; null = chưa hỏng. Có lỗi thì bảng hiện nút thử lại thay cho khung chờ.
+  Object? _linkError;
+
+  Future<void> _ensureLink() async {
+    try {
+      await ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink();
+    } catch (e) {
+      if (mounted) setState(() => _linkError = e);
+    }
+  }
+
+  void _retryLink() {
+    setState(() => _linkError = null);
+    unawaited(_ensureLink());
+  }
 
   Future<void> _run(Future<void> Function() op) async {
     setState(() => _busy = true);
@@ -97,12 +112,7 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
     ref.listen(shareProvider(widget.noteId), (_, next) {
       final s = next.asData?.value;
       if (host != null && s != null && s.blocked == null && s.member == null && !ref.read(offlineProvider)) {
-        unawaited(ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink().catchError((Object e) {
-          if (!context.mounted) return;
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(e is ShareException ? context.l10n.errMsg(e.message) : context.l10n.errText(ErrCode.linkCreateNet))));
-        }));
+        unawaited(_ensureLink());
       }
     });
 
@@ -199,7 +209,20 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
           const SizedBox(height: AppTokens.s3),
           if (!isPub) _MemberPerm(preview: _preview, workspace: workspace, onPick: (r) => setState(() => _preview = r)) else _PublicPerm(onOff: _busy ? null : () => _run(ref.read(shareProvider(widget.noteId).notifier).disablePublic)),
           _Section(context.l10n.shareLink),
-          _LinkBox(link: active, host: host, noLink: noLink, flash: _copied),
+          if (active == null && _linkError != null && !offline) ...[
+            Semantics(
+              liveRegion: true,
+              child: NoteBox(
+                key: const Key('share-link-error'),
+                tone: NoteTone.danger,
+                icon: 'alert',
+                text: switch (_linkError) { final ShareException e => context.l10n.errMsg(e.message), _ => context.l10n.errText(ErrCode.linkCreateNet) },
+              ),
+            ),
+            const SizedBox(height: AppTokens.s2),
+            PillButton(label: context.l10n.shareRetry, kind: BtnKind.tonal, leading: 'refresh', onTap: _retryLink),
+          ] else
+            _LinkBox(link: active, host: host, noLink: noLink, flash: _copied),
           if (!noLink) ...[
             const SizedBox(height: AppTokens.s2),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -1,3 +1,4 @@
+import 'sheet_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -24,15 +25,12 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
 
   Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
     final nav = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n; // lấy trước await: không dùng BuildContext sau khoảng trống bất đồng bộ
     try {
       await ref.read(workspacesProvider.notifier).switchTo(w.id);
       nav.pop();
     } on WorkspaceAdminException catch (e) {
-      messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
+      if (context.mounted) showSheetMessage(context, l10n.wsAdminErrorText(e.error));
     }
   }
 
