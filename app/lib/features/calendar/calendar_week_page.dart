@@ -1,4 +1,6 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'widgets/range_need.dart';
+import '../../data/providers/calendar_range_providers.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -141,8 +143,11 @@ class _WeekViewState extends ConsumerState<_WeekView> {
     final start = weekStart(_selected, firstDay: firstDay);
     final days = [for (var i = 0; i < 7; i++) addDays(start, i)];
     final sameWeek = sameDay(start, weekStart(_today, firstDay: firstDay));
-    final loaded = calendar?.loaded(days.first) ?? false;
-    final events = [for (final d in days) loaded ? calendar!.on(d, tz: tz) : const <CalendarEvent>[]];
+    needCalendarRange(context, ref, calendar, days.first, days.last);
+    final covered = calendar?.loaded(days.first) ?? false;
+    final loaded = covered || (calendar?.local ?? false);
+    final events = [for (final d in days) covered ? calendar!.on(d, tz: tz) : const <CalendarEvent>[]];
+    final waiting = (calendar?.local ?? false) && events.every((e) => e.isEmpty) && ref.watch(firstPullPendingProvider);
     if (state == null && loaded) _scrollOnce(sameWeek);
 
     void markHintSeen() {
@@ -186,7 +191,7 @@ class _WeekViewState extends ConsumerState<_WeekView> {
                   _scrolled = false;
                 }),
               ),
-              if (!loaded) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
+              if (!loaded || waiting) note('cloud_off', context.l10n.calWeekNotLoaded) else if (calendar!.events.isEmpty) note('calendar', context.l10n.calWeekEmpty),
               if (showHint) WeekDragHintCard(onClose: markHintSeen),
               Expanded(
                 child: loaded

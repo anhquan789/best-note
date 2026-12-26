@@ -70,6 +70,9 @@ class _CalendarEventEditPageState extends ConsumerState<CalendarEventEditPage> {
     final fresh = widget.draft;
     if (fresh != null && data.hasValue) return _EditForm(event: fresh, isNew: true);
     final event = data.asData?.value.eventById(widget.eventId) ?? (data.hasValue ? _opened : null);
+    // Sự kiện ngoài khoảng đang nạp: tìm trong máy trước khi nói không có (Q299).
+    final far = event == null && (data.asData?.value.local ?? false) ? ref.watch(farEventProvider(widget.eventId)) : null;
+    final searching = far != null && (far.isLoading || far.value == true);
     if (event != null) {
       _opened = event;
       return _EditForm(event: event, occurrenceStart: widget.occurrenceStart);
@@ -77,7 +80,7 @@ class _CalendarEventEditPageState extends ConsumerState<CalendarEventEditPage> {
     return Scaffold(
       backgroundColor: t.bg,
       body: SafeArea(
-        child: data.isLoading && !data.hasValue
+        child: (data.isLoading && !data.hasValue) || searching
             ? const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton())
             : StateBlock(
                 art: const ToneArt(icon: 'alert', tone: NoteTone.danger),

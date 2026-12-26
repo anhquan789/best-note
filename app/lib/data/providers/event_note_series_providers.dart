@@ -28,12 +28,16 @@ final seriesSessionsProvider = Provider.autoDispose.family<List<SeriesSession>?,
 /// Ghi chú gắn sự kiện còn, đã mất sự kiện (SCR-EVN-DELETED) hay không gắn gì.
 final eventNoteLinkStateProvider = Provider.autoDispose.family<EventNoteLinkState, String>(
   (ref, noteId) {
-    final events = ref.watch(calendarProvider).asData?.value.events;
+    final data = ref.watch(calendarProvider).asData?.value;
+    final events = data?.events;
     final links = ref.watch(eventNotesProvider).asData?.value;
     if (events == null || links == null) return EventNoteLinkState.none;
-    return eventNoteLinkState(noteId, events, links);
+    final state = eventNoteLinkState(noteId, events, links);
+    if (state != EventNoteLinkState.deleted || !data!.local) return state;
+    // Không có trong danh sách đang nạp chưa phải là đã xóa: chỉ báo khi trong máy cũng không còn (Q299).
+    return ref.watch(farNoteEventProvider(noteId)).value == false ? state : EventNoteLinkState.none;
   },
-  dependencies: [calendarProvider, eventNotesProvider],
+  dependencies: [calendarProvider, eventNotesProvider, farNoteEventProvider],
 );
 
 /// Tạo ghi chú cho MỘT lần họp [occurrence] của sự kiện [eventId] (mang việc chưa xong của buổi trước sang) và gắn vào đúng lần đó; trả mã ghi chú.

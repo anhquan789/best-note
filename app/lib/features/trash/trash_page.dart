@@ -1,3 +1,4 @@
+import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
@@ -33,7 +34,7 @@ class TrashPage extends ConsumerWidget {
   void _toast(BuildContext c, String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(c);
     bar.hideCurrentSnackBar();
-    bar.showSnackBar(SnackBar(content: Text(m), action: action, duration: action == null ? AppMotion.toast : AppMotion.toastWithAction));
+    showAppSnackBar(bar, m, action: action, duration: action == null ? AppMotion.toast : null);
   }
 
   /// Chạy một thao tác; lỗi từ notifier (mất mạng, repository) hiện thành thông báo.

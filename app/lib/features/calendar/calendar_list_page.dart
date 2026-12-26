@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'widgets/range_need.dart';
 import '../../core/widgets/sync_text.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
@@ -141,7 +142,7 @@ class _ListViewState extends ConsumerState<_ListView> {
   /// Dữ liệu đã nằm trên máy nên thêm ngày ngay, không chờ. TODO(chờ chủ dự án): khi cần dữ liệu ngoài khoảng đã tải thì gọi
   /// `CalendarRepository.loadRange` (Future thật, độ trễ mô phỏng đặt trong FakeCalendarRepository, không ở UI).
   void _more() {
-    if (!_to.isBefore(addDays(_today, _limitDays))) return;
+    if (!_to.isBefore(addDays(_selected.isAfter(_today) ? _selected : _today, _limitDays))) return;
     setState(() => _to = addDays(_to, 14));
   }
 
@@ -200,6 +201,7 @@ class _ListViewState extends ConsumerState<_ListView> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final calendar = data.asData?.value;
+    needCalendarRange(context, ref, calendar, _from, addDays(_to, -1));
 
     Widget? state;
     if (data.isLoading && !data.hasValue) {

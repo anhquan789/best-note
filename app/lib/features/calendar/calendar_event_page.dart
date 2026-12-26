@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +7,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/state/haptics.dart';
 import '../../core/state/now.dart';
-import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/calendar_labels.dart';
@@ -70,6 +70,9 @@ class CalendarEventPage extends ConsumerWidget {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final event = data.asData?.value.eventById(eventId);
+    // Sự kiện ngoài khoảng đang nạp: tìm trong máy trước khi nói không có (Q299).
+    final far = event == null && (data.asData?.value.local ?? false) ? ref.watch(farEventProvider(eventId)) : null;
+    final searching = far != null && (far.isLoading || far.value == true);
     final at = occurrenceStart;
     // Sự kiện lặp mở từ một lần xảy ra thì hiển thị lần đó (giờ, ngày, đếm ngược), không phải ngày đầu của chuỗi.
     final view = (event != null && event.isRecurring && at != null) ? event.asOccurrence(at) : event;
@@ -89,7 +92,7 @@ class CalendarEventPage extends ConsumerWidget {
         );
 
     Widget body;
-    if (data.isLoading && !data.hasValue) {
+    if ((data.isLoading && !data.hasValue) || searching) {
       body = const Padding(padding: EdgeInsets.only(top: AppTokens.s4), child: NotesSkeleton());
     } else if (event == null) {
       body = StateBlock(
@@ -145,11 +148,7 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
   } else {
     router.go('/calendar');
   }
-  messenger
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      content: Text(l10n.calDeleted(removed.title)),
-      duration: AppMotion.toastWithAction,
+  showAppSnackBar(messenger..hideCurrentSnackBar(), l10n.calDeleted(removed.title),
       action: SnackBarAction(
         label: l10n.calUndo,
         onPressed: () {
@@ -160,8 +159,7 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
             messenger.showSnackBar(SnackBar(content: Text(e is CalendarException ? l10n.errMsg(e.message) : l10n.calErrorFallback)));
           });
         },
-      ),
-    ));
+      ));
 }
 
 /// Kết quả xóa: sự kiện gốc (trước khi xóa) và, với sự kiện lặp, thay đổi theo phạm vi để hoàn tác đúng.

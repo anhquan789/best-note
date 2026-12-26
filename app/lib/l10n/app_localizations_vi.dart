@@ -2191,6 +2191,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get calOfflineAll =>
+      'Mọi sự kiện đã lưu trên máy này đều xem được khi ngoại tuyến.';
+
+  @override
   String calOfflineCacheSameYear(int m1, int m2, int year) {
     return 'Dữ liệu đã tải trên máy: tháng $m1 – tháng $m2/$year. Ngoài khoảng này báo “chưa có dữ liệu”.';
   }
@@ -6209,7 +6213,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get searchOffline =>
-      'Ngoại tuyến — chỉ tìm trong ghi chú và sự kiện đã tải trên máy (sự kiện khoảng ±2 tháng)';
+      'Ngoại tuyến — tìm trong ghi chú và sự kiện đã lưu trên máy này';
 
   @override
   String get searchTabNotes => 'Ghi chú';

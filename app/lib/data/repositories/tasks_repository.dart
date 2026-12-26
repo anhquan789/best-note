@@ -20,6 +20,14 @@ abstract class TaskRemover {
   Future<void> remove(String id);
 }
 
+/// Kho đọc thêm được việc ngoài khoảng nền (Q299).
+abstract class TaskRangeSource {
+  Future<List<DayTask>> range(DateTime from, DateTime to);
+
+  /// Việc chưa xong có hạn trước [day] (để nhóm quá hạn không mất việc cũ).
+  Future<List<DayTask>> openBefore(DateTime day);
+}
+
 class TaskException implements Exception {
   const TaskException(this.message) : remote = null;
 

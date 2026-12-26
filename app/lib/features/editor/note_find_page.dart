@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/app_snack_bar.dart';
 import '../../core/theme/app_motion.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/note_find.dart';
@@ -126,12 +127,10 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     final (before, count) = done;
     final messenger = ScaffoldMessenger.of(context)..removeCurrentSnackBar();
     _undoAt = messenger;
-    final bar = messenger.showSnackBar(SnackBar(
-        content: Text(context.l10n.findReplaced(count)),
+    final bar = showAppSnackBar(messenger, context.l10n.findReplaced(count),
         action: SnackBarAction(label: context.l10n.trashUndo, onPressed: () {
           if (mounted) _edit((n, _) => n.restoreBlocks(before));
-        }),
-      ));
+        }));
     _undoShown = bar;
     unawaited(bar.closed.then((_) {
       if (identical(_undoShown, bar)) _undoAt = null;

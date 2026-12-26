@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kDebugMode;
+import 'widgets/range_need.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -139,6 +140,7 @@ class _DateViewState extends ConsumerState<_DateView> {
     final overdueTotal = isToday ? (taskIndex?.overdueCount(today) ?? 0) : 0;
     final open = dayTasks.where((x) => !x.done).length;
 
+    needCalendarRange(context, ref, data.asData?.value, addDays(_day, -7), addDays(_day, 7));
     return ColoredBox(
       color: t.bg,
       child: SafeArea(

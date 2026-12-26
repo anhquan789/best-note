@@ -28,6 +28,16 @@ abstract class CalendarRepository {
   Future<List<CalendarEvent>> applyScoped(ScopedChange change);
 }
 
+/// Kho có toàn bộ dữ liệu trong máy nên đọc thêm được ngoài khoảng nền (Q299). Kho giả không cài.
+abstract class CalendarRangeSource {
+  Future<List<CalendarEvent>> range(DateTime from, DateTime to);
+  Future<List<CalendarEvent>> byIds(Set<String> ids);
+  Future<List<CalendarEvent>> allEvents();
+
+  /// Sự kiện có tờ ghi chú riêng [noteId]; null nếu không có.
+  Future<CalendarEvent?> ofNote(String noteId);
+}
+
 class CalendarException implements Exception {
   const CalendarException(this.message, {this.noAccess = false}) : remote = null;
 

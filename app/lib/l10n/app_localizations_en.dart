@@ -2197,6 +2197,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get calOfflineAll =>
+      'All events saved on this device can be viewed offline.';
+
+  @override
   String calOfflineCacheSameYear(int m1, int m2, int year) {
     return 'Data downloaded on this device: month $m1 – month $m2/$year. Outside this range it shows “no data yet”.';
   }
@@ -6375,7 +6379,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchOffline =>
-      'Offline — searching only notes and events loaded on this device (events about ±2 months)';
+      'Offline — searching the notes and events saved on this device';
 
   @override
   String get searchTabNotes => 'Notes';

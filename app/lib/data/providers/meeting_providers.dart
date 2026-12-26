@@ -109,8 +109,10 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
     ref.watch(dayProvider); // sang ngày mới thì tính lại
     final now = ref.read(clockProvider)();
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
+    // Phạm vi này rộng hơn khoảng lịch đang nạp nên đọc mọi sự kiện trong máy; chưa đọc xong thì tạm dùng phần đã nạp (Q299).
+    final known = data.local ? ref.watch(searchableEventsProvider).value : null;
     final all = meetingEntries(
-      data: data,
+      data: known == null ? data : data.copyWith(events: known),
       tz: tz,
       links: links,
       nowUtc: utcFromWall(now, tz),
@@ -119,7 +121,7 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
     );
     return AsyncData([for (final e in all) if (e.mark == MeetingMark.hasNote) e]);
   },
-  dependencies: [calendarProvider, eventNotesProvider, viewerTzProvider],
+  dependencies: [calendarProvider, searchableEventsProvider, eventNotesProvider, viewerTzProvider],
 );
 
 /// Ghi chú họp để tìm toàn văn: nội dung chữ thuần của từng ghi chú (bảng gồm cả các ô), thẻ, cờ họp lặp. Ghi chú không đọc được thì bỏ qua.
@@ -127,7 +129,6 @@ final meetingNotesProvider = FutureProvider.autoDispose<List<MeetingNote>>(
   (ref) async {
     await ref.watch(calendarProvider.future); // lịch chưa có/lỗi thì chờ/lỗi theo lịch
     final entries = ref.watch(meetingNoteEntriesProvider).asData?.value ?? const <MeetingEntry>[];
-    final calendar = ref.watch(calendarProvider).asData?.value;
     final tags = <String, List<String>>{for (final n in ref.watch(notesProvider).asData?.value.notes ?? const <NoteItem>[]) n.id: n.tagIds};
     final locks = ref.watch(noteLockSettingsProvider);
     final repo = ref.read(noteDocumentsRepositoryProvider);
@@ -149,7 +150,7 @@ final meetingNotesProvider = FutureProvider.autoDispose<List<MeetingNote>>(
         // Ghi chú khóa + ẩn xem trước: chỉ khớp theo tiêu đề, không để nội dung lọt vào kết quả tìm.
         body: locks[e.noteId]?.hidesContent == true ? '' : doc.blocks.map((b) => b.plainText).where((t) => t.trim().isNotEmpty).join('\n'),
         tagIds: tags[e.noteId] ?? const [],
-        recurring: calendar?.eventById(e.event.id)?.isRecurring ?? false,
+        recurring: e.event.isRecurring,
       ));
     }
     return out;
