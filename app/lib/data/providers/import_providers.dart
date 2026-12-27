@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../repositories/file_picker_service.dart';
 import '../import/note_import.dart';
 import '../import/note_importer.dart';
 import '../../core/utils/ids.dart';
@@ -22,17 +23,24 @@ typedef PickedImport = ({String name, Uint8List bytes});
 
 /// Chọn một tệp qua bộ chọn của hệ điều hành; null = người dùng hủy. Test ghi đè.
 final importPickerProvider = Provider<Future<PickedImport?> Function()>((ref) => () async {
-      final file = await ref.read(filePickerProvider)?.pickFile();
+      final picker = ref.read(filePickerProvider);
+      // Đọc thẳng bản chép của bộ chọn rồi bỏ ngay; không đưa tệp nhập (thường là toàn bộ ghi chú) vào kho đính kèm (Q334).
+      final transient = picker is TransientFilePicker ? picker as TransientFilePicker : null;
+      final file = transient != null ? await transient.pickTransient() : await picker?.pickFile();
       if (file == null) return null;
-      if (file.path.isEmpty) throw const ImportException(ImportError.broken);
-      final copy = File(file.path);
       try {
+        if (file.path.isEmpty) throw const ImportException(ImportError.broken);
         // Kiểm cỡ trước khi đọc vào bộ nhớ.
         if (file.sizeBytes > maxImportBytes) throw const ImportException(ImportError.tooLarge);
-        return (name: file.name, bytes: await copy.readAsBytes());
+        return (name: file.name, bytes: await File(file.path).readAsBytes());
       } finally {
-        // Bộ chọn chép tệp vào kho đính kèm: đây không phải đính kèm nên xóa bản chép.
-        if (await copy.exists()) await copy.delete();
+        if (transient != null) {
+          await transient.release(file);
+        } else if (file.path.isNotEmpty) {
+          // Bộ chọn chép tệp vào kho đính kèm: đây không phải đính kèm nên xóa bản chép.
+          final copy = File(file.path);
+          if (await copy.exists()) await copy.delete();
+        }
       }
     });
 
