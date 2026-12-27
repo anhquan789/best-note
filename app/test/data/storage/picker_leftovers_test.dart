@@ -39,6 +39,13 @@ ProviderContainer _app(FilePickerService picker) {
 
 Future<void> _settle() => Future<void>.delayed(const Duration(milliseconds: 100));
 
+/// Việc xóa chạy nền; máy đang tải nặng (CI) có thể quá 100 ms. Đợi tới khi [done] đúng, tối đa 10 giây; phép kiểm vẫn ở `expect` phía sau.
+Future<void> _until(bool Function() done) async {
+  for (var i = 0; i < 100 && !done(); i++) {
+    await _settle();
+  }
+}
+
 void main() {
   setUp(() {
     _root = Directory.systemTemp.createTempSync('q334');
@@ -123,11 +130,11 @@ void main() {
     final c = _app(_service(_plugin(() => [])));
     c.read(sessionProvider.notifier).signIn(uid: 'u');
     c.listen(exportCleanupProvider, (_, _) {});
-    await _settle();
+    await _until(() => _files(_cache).isEmpty);
     expect(_files(_cache), isEmpty);
     _put(_tmp, 'pick_x/a.json');
     c.read(sessionProvider.notifier).signOut();
-    await _settle();
+    await _until(() => _files(_tmp).isEmpty);
     expect(_files(_tmp), isEmpty);
   });
 }
