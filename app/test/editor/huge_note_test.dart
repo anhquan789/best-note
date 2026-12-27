@@ -108,6 +108,32 @@ void main() {
     await _end(tester);
   });
 
+  testWidgets('dán vào tiêu đề hay việc: chỉ dòng đầu giữ loại, không thành hàng nghìn tiêu đề hay việc', (tester) async {
+    for (final kind in [DocBlockKind.heading, DocBlockKind.subheading, DocBlockKind.task]) {
+      final (c, _) = await pump(tester);
+      final ed = c.read(editorProvider(args).notifier);
+      final id = ed.insertAfter(null, kind);
+      int count() => c.read(editorProvider(args)).value!.doc.blocks.where((b) => b.kind == kind).length;
+      final before = count();
+      ed.setText(id, _lines(400));
+      expect(c.read(editorProvider(args)).value!.doc.blocks.length, greaterThan(300));
+      expect(count(), before, reason: kind.name);
+      await _end(tester);
+    }
+  });
+
+  testWidgets('văn bản rất dài bắt đầu bằng "[ ]" cũng được tách, dòng đầu thành việc', (tester) async {
+    final (c, _) = await pump(tester);
+    final first = c.read(editorProvider(args)).value!.doc.blocks.firstWhere((b) => b.kind == DocBlockKind.paragraph);
+    await tester.enterText(_field(first.id), '[ ] ${_lines(400)}');
+    await settle(tester);
+    final blocks = c.read(editorProvider(args)).value!.doc.blocks;
+    final b = blocks.firstWhere((b) => b.id == first.id);
+    expect((b.kind, b.text), (DocBlockKind.task, 'Dòng 0 会議の議事録'));
+    expect(blocks.length, greaterThan(300));
+    await _end(tester);
+  });
+
   testWidgets('gần mức thì báo sắp đầy, quá mức thì báo không đồng bộ được, cắt bớt thì hết', (tester) async {
     final (c, _) = await pump(tester);
     final first = c.read(editorProvider(args)).value!.doc.blocks.firstWhere((b) => b.kind == DocBlockKind.paragraph);
