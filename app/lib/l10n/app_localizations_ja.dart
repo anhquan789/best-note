@@ -4101,8 +4101,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。';
 
   @override
-  String get importErrTooLarge =>
-      'ファイルが大きすぎてインポートできません（最大50MB、ZIPは展開後100MBまで）。';
+  String get importErrTooLarge => 'ファイルが大きすぎるため読み込めません（最大50MB、zipは解凍後100MBまで）。';
 
   @override
   String importErrTooMany(int max) {
@@ -12454,21 +12453,21 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String importProgress(int done, int total) {
-    return 'インポート中 $done/$total';
+    return '読み込み中 $done/$total';
   }
 
   @override
-  String get importStop => 'インポートを中止';
+  String get importStop => '読み込みを中止';
 
   @override
-  String get importStopped => '中止しました。何もインポートされていません。';
+  String get importStopped => '中止しました。何も読み込まれていません。';
 
   @override
   String get settingsPrefsExportReimport =>
-      'アプリに再インポートするには、JSONデータを含む形式を選んでください。コメント、添付ファイル、版の履歴、ごみ箱のノート、900KBを超えるノートは再インポートされません。';
+      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。';
 
   @override
   String settingsPrefsExportTooBig(int mb) {
-    return 'この書き出しは${mb}MBを超えるため、アプリに再インポートできません。一部のデータを除いてください。';
+    return 'このエクスポートは${mb}MBを超えるため、アプリに再び読み込めません。一部のデータを除いてください。';
   }
 }

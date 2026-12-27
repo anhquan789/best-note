@@ -94,7 +94,9 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         _stop = false;
         // Rời màn này thì lượt nhập cũng dừng (được hoàn lại), không chạy ngầm không ai biết.
         final result = await ref.read(noteImporterProvider).run(_preview!, members: members, isCancelled: () => _stop || !mounted, onProgress: (done, total) {
-          if (mounted) setState(() => _progress = (done, total));
+          final last = _progress;
+          // Vẽ lại khi phần trăm đổi, không phải sau mỗi mục.
+          if (mounted && (last == null || last.$2 != total || last.$1 * 100 ~/ total != done * 100 ~/ total)) setState(() => _progress = (done, total));
         });
         if (mounted) {
           setState(() {
@@ -154,7 +156,15 @@ class _ImportPageState extends ConsumerState<ImportPage> {
             ],
             const SizedBox(height: AppTokens.s4),
             if (_progress case (final done, final total)) ...[
-              Semantics(liveRegion: true, child: Text(l.importProgress(done, total), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700))),
+              // Vùng tự đọc chỉ đổi theo từng phần mười: nhập hàng nghìn mục mà đọc từng mục thì không nghe được gì khác.
+              Semantics(
+                key: const Key('import-progress'),
+                container: true,
+                liveRegion: true,
+                label: l.importProgress(total == 0 ? 0 : (done * 10 ~/ total) * total ~/ 10, total),
+                excludeSemantics: true,
+                child: Text(l.importProgress(done, total), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+              ),
               const SizedBox(height: AppTokens.s1),
               LinearProgressIndicator(value: total == 0 ? null : done / total, color: t.primary, backgroundColor: t.surface2),
               const SizedBox(height: AppTokens.s2),
