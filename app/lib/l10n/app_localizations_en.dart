@@ -13647,4 +13647,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keptMoving =>
       'This copy is only partly moved. Reopen the app to finish, then you can delete it.';
+
+  @override
+  String exportLimitNotes(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString notes, over the limit of $maxString per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitEvents(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString events, over the limit of $maxString per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitTasks(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString tasks, over the limit of $maxString per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitTemplates(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString templates, over the limit of $maxString per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitFiles(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'The archive has $countString files, over the limit of $maxString per import: it can’t be imported back.';
+  }
+
+  @override
+  String exportLimitHuge(int count, int max) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Notes larger than $maxString KB will be skipped on import: $countString.';
+  }
+
+  @override
+  String get exportLimitKeep => 'You can still create the file to keep.';
 }

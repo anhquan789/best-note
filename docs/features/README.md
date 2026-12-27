@@ -88,6 +88,7 @@
 | [event-search-dates](event-search-dates/README.md) | Ngày trong kết quả Tìm kiếm sự kiện (Q306) |  |  |
 | [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
 | [export-file-sink](export-file-sink/README.md) | Xuất ghi chú ra tệp thật ở bản release |  |  |
+| [export-import-limits](export-import-limits/README.md) | Xuất dữ liệu: báo trước phần không nhập lại được (Q345) |  |  |
 | [find-replace-tables](find-replace-tables/README.md) | Q271: tìm và thay thế trong ô bảng |  |  |
 | [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
 | [firebase-emulator-rules](firebase-emulator-rules/README.md) | Nền Firebase: .firebaserc đúng project và chạy test Rules bằng Emulator |  |  |
@@ -159,6 +160,7 @@
 | [locale-format-audit](locale-format-audit/README.md) | Q64: định dạng ngày, giờ, số, dung lượng theo intl và ngôn ngữ ứng dụng | WP-18 |  |
 | [login-cleanup](login-cleanup/README.md) | Dọn màn đăng nhập cũ |  |  |
 | [login-local-mode-honest](login-local-mode-honest/README.md) | Đăng nhập trung thực khi chưa có đăng nhập đám mây |  |  |
+| [login-provider-errors](login-provider-errors/README.md) | Đăng nhập hỏng: bảng từng trường hợp (Q348) |  |  |
 | [meeting-find-todo](meeting-find-todo/README.md) | Tìm trong ghi chú họp + Việc từ cuộc họp |  |  |
 | [member-dialog-empty-name](member-dialog-empty-name/README.md) | Thành viên chưa có tên không còn để chỗ trống giữa câu |  |  |
 | [month-cell-more-allday](month-cell-more-allday/README.md) | Ô ngày lịch tháng: nền theo số sự kiện, dấu cả ngày, nhãn đọc được | WP-19 | `SCR-CAL-MONTH` |
