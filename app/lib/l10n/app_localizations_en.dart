@@ -1224,7 +1224,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calLocationNote =>
-      'The location is plain text (no map yet). Web links ask for confirmation before opening.';
+      'The location is plain text (no map yet). The app cannot open web links yet, so a link is only saved.';
 
   @override
   String get calLocationLink => 'Online meeting link';
@@ -8164,7 +8164,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageLater => 'Later';
 
   @override
-  String get imageOpenSettings => 'Open Settings';
+  String get imageHowToEnable => 'How to turn on';
 
   @override
   String get imageSettingsHint =>
@@ -8493,6 +8493,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authDelDoneBack => 'Back to sign in';
 
   @override
+  String get authDelInfo0Title =>
+      'Your own notes, calendar and tasks are deleted';
+
+  @override
+  String get authDelInfo0Text =>
+      'Notes, events, tasks, tags, templates and folders in your personal workspace on the server are permanently deleted and cannot be restored. To keep a copy, choose “Export data first” below.';
+
+  @override
   String get authDelInfo1Title => 'Your profile, photo and email are deleted';
 
   @override
@@ -8737,17 +8745,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLegalS3Text =>
-      'Delete in the app (Profile › Delete account) or on the website if you no longer have the device.';
+      'Delete in the app (Profile › Delete account). If you no longer have the device, reinstall the app on another one, sign in, then delete; sending a deletion request on the web is not available yet.';
 
   @override
   String get authLegalTitle => 'Legal and support';
-
-  @override
-  String get authLegalOpenWeb => 'Open web version';
-
-  @override
-  String get authLegalOpenWebToast =>
-      'Opening the web version in the browser (simulated)';
 
   @override
   String get authLegalDraftNote =>
@@ -8761,16 +8762,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test address — waiting for the real domain';
 
   @override
-  String get authLegalSendEmail => 'Send email';
+  String get authLegalCopyEmail => 'Copy email';
 
   @override
-  String get authLegalSendEmailToast => 'Opening the email app (simulated)';
+  String authLegalCopyVersion(String v) {
+    return 'Copy version: $v';
+  }
 
   @override
-  String get authLegalCopyVersion => 'Copy version: v1.0.0 (100)';
-
-  @override
-  String get authLegalCopiedVersion => 'Copied version v1.0.0 (100)';
+  String authLegalCopiedVersion(String v) {
+    return 'Copied version $v';
+  }
 
   @override
   String get authLoginErrNetwork =>
