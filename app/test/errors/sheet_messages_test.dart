@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -53,6 +55,18 @@ class _NoSwitch extends WorkspacesNotifier {
   Future<void> switchTo(String id) async => throw const WorkspaceAdminException(WorkspaceAdminError.needsNetwork);
 }
 
+/// Chuyển không gian chờ [gate] rồi mới xong ([fail]: hỏng).
+class _SlowSwitch extends WorkspacesNotifier {
+  _SlowSwitch(this.gate, {this.fail = true});
+  final Future<void> gate;
+  final bool fail;
+  @override
+  Future<void> switchTo(String id) async {
+    await gate;
+    if (fail) throw const WorkspaceAdminException(WorkspaceAdminError.needsNetwork);
+  }
+}
+
 Future<void> _settle(WidgetTester tester) async {
   for (var i = 0; i < 6; i++) {
     await tester.pump(const Duration(milliseconds: 250));
@@ -68,6 +82,7 @@ Future<BuildContext> _pump(WidgetTester tester, {Widget? page, List<Override> ov
       context = c;
       return page ?? const SizedBox.expand();
     }))),
+    GoRoute(path: '/tren', builder: (_, _) => const Scaffold(body: Text('MÀN TRÊN'))),
   ]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
@@ -159,6 +174,62 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const Key('mk-quick-save')));
     await _expectSeen(tester, 'Không lưu được ghi chú. Kiểm tra mạng rồi thử lại.');
+    await _finish(tester);
+  });
+
+  testWidgets('đóng bảng trong lúc đang lưu mà lưu hỏng: vẫn báo ở trang phía dưới', (tester) async {
+    final gate = Completer<void>();
+    await _pump(tester, page: const MeetingMarksPage(), overrides: [
+      meetingQuickNoteProvider.overrideWithValue((entry, text) async {
+        await gate.future;
+        throw const CalendarException('Không lưu được ghi chú. Kiểm tra mạng rồi thử lại.');
+      }),
+    ]);
+    final quick = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('mk-quick-'));
+    await tester.scrollUntilVisible(quick.first, 200, scrollable: find.byType(Scrollable).first);
+    await tester.tap(quick.first);
+    await _settle(tester);
+    await tester.enterText(find.byKey(const Key('mk-quick-text')), 'ý chính');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('mk-quick-save')));
+    await tester.pump();
+    await tester.tapAt(const Offset(200, 20)); // chạm lớp phủ để đóng bảng
+    await _settle(tester);
+    expect(find.byKey(const Key('mk-quick-text')), findsNothing);
+    gate.complete();
+    await _expectSeen(tester, 'Không lưu được ghi chú. Kiểm tra mạng rồi thử lại.');
+    await _finish(tester);
+  });
+
+  testWidgets('đóng bảng chuyển không gian trước khi biết là hỏng: vẫn báo', (tester) async {
+    final gate = Completer<void>();
+    final c = await _pump(tester, overrides: [workspacesProvider.overrideWith(() => _SlowSwitch(gate.future))]);
+    showWorkspaceSwitcher(c).ignore();
+    await _settle(tester);
+    await tester.tap(find.text('Kuma 開発チーム'));
+    await tester.pump();
+    await tester.tapAt(const Offset(200, 20));
+    await _settle(tester);
+    expect(find.text('Kuma 開発チーム'), findsNothing);
+    gate.complete();
+    await _expectSeen(tester, vi.wsAdminErrorText(WorkspaceAdminError.needsNetwork));
+    await _finish(tester);
+  });
+
+  testWidgets('đóng bảng chuyển không gian trước khi chuyển xong: không đóng nhầm màn phía dưới', (tester) async {
+    final gate = Completer<void>();
+    final c = await _pump(tester, page: const Text('TRANG'), overrides: [workspacesProvider.overrideWith(() => _SlowSwitch(gate.future, fail: false))]);
+    GoRouter.of(c).push('/tren').ignore();
+    await _settle(tester);
+    showWorkspaceSwitcher(tester.element(find.text('MÀN TRÊN'))).ignore();
+    await _settle(tester);
+    await tester.tap(find.text('Kuma 開発チーム'));
+    await tester.pump();
+    await tester.tapAt(const Offset(200, 20));
+    await _settle(tester);
+    gate.complete();
+    await _settle(tester);
+    expect(find.text('MÀN TRÊN'), findsOneWidget);
     await _finish(tester);
   });
 }
