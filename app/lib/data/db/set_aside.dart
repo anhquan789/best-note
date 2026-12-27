@@ -65,6 +65,11 @@ Future<void> finishSetAside(Directory dir, String name, {Rename rename = _defaul
         if (await from.exists() && !await File(to).exists()) await rename(from, to);
       }
     }
-    await rename(work, work.path.substring(0, work.path.length - _moving.length));
+    try {
+      await rename(work, work.path.substring(0, work.path.length - _moving.length));
+    } on FileSystemException {
+      // Tệp chính đã ở chỗ giữ lại thì chỉ còn cái tên: không chặn mở app, lần sau đổi tiếp. Chưa có nó mà để yên thì lần sau sẽ nuốt tệp MỚI.
+      if (!await File(_path(work, name)).exists()) rethrow;
+    }
   }
 }
