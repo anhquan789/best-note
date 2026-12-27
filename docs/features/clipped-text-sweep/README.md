@@ -19,3 +19,9 @@ Không tính (có lý do, trong mã test):
 
 ## Kiểm tra
 Test ba ngôn ngữ xanh. Ảnh chuẩn (golden) của vài màn có thể đổi do thanh tiêu đề cao hơn ở chữ lớn: Tech Lead sinh lại trên Linux nếu CI báo.
+
+## Sửa khi review
+- Thông báo: chữ do người khác viết vẫn chặn số dòng (tiêu đề 6, nội dung 10), không để dài vô hạn.
+- Chào mừng: ở cỡ thường "Ngôn ngữ" và "Đổi ngôn ngữ" vẫn nằm một hàng; hết chỗ mới xuống hàng.
+- Báo cáo nội dung: nhãn ngoài ô được gộp trợ năng nên trình đọc màn hình vẫn đọc tên ô.
+- Sinh lại ảnh chuẩn `key_notifications_*` và `profile_*_200` trên Linux.
