@@ -27,7 +27,13 @@ class EmailAuthForm extends ConsumerStatefulWidget {
 class _EmailAuthFormState extends ConsumerState<EmailAuthForm> {
   final _email = TextEditingController(), _password = TextEditingController();
   bool _signUp = false, _busy = false, _submitted = false, _resetSent = false;
-  AuthErrorCode? _error;
+  /// Lời báo của biểu mẫu này; nằm chung với ô Google/Apple để chỉ một lời báo hiện cùng lúc (Q348).
+  AuthErrorCode? get _error {
+    final f = ref.read(loginFailureProvider);
+    return f != null && f.fromEmail ? f.code : null;
+  }
+
+  set _error(AuthErrorCode? v) => v == null ? ref.read(loginFailureProvider.notifier).clear() : ref.read(loginFailureProvider.notifier).show(true, v);
 
   @override
   void dispose() {
@@ -107,6 +113,7 @@ class _EmailAuthFormState extends ConsumerState<EmailAuthForm> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(loginFailureProvider);
     final t = context.tokens;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       _field(t,
