@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:isolate';
 
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
+
+import 'attachment_references.dart';
 
 /// Kết quả một lần dọn: [done] false = chưa dọn được (lỗi đọc, DB hỏng đang giữ lại) nên KHÔNG xóa gì và lần mở sau thử lại.
 typedef SweepResult = ({bool done, int removed});
@@ -25,11 +25,7 @@ class OrphanAttachmentSweeper {
       if (!await storeDir.exists()) return (done: true, removed: 0);
       final entries = await docsDir.list().toList();
       if (entries.any((e) => e is Directory && p.basename(e.path).contains('.damaged-'))) return (done: false, removed: 0);
-      final referenced = <String>{};
-      for (final e in entries) {
-        final name = p.basename(e.path);
-        if (e is File && name.startsWith('best_note') && name.endsWith('.sqlite')) referenced.addAll(await _referencedNames(e));
-      }
+      final referenced = await referencedAttachmentNames(docsDir);
       final cutoff = _now().subtract(minAge);
       var removed = 0;
       await for (final e in storeDir.list(followLinks: false)) {
@@ -44,20 +40,6 @@ class OrphanAttachmentSweeper {
     } catch (_) {
       return (done: false, removed: 0);
     }
-  }
-
-  /// Mở CHỈ ĐỌC bằng SQLite trực tiếp, không qua drift: drift tự ghi lại `user_version` lúc mở, làm lần mở app sau chạy lại mọi bước nâng cấp.
-  /// Chạy ở isolate khác để không khựng giao diện.
-  Future<Set<String>> _referencedNames(File dbFile) {
-    final path = dbFile.path;
-    return Isolate.run(() {
-      final db = sqlite3.open(path, mode: OpenMode.readOnly);
-      try {
-        return {for (final r in db.select("SELECT local_path FROM note_attachments WHERE local_path <> ''")) p.basename('${r['local_path']}')};
-      } finally {
-        db.close();
-      }
-    });
   }
 }
 

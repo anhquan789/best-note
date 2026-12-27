@@ -42,6 +42,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
 
   Future<void> _add() async {
     final picker = ref.read(filePickerProvider);
+    final remover = ref.read(localFileRemoverProvider);
     if (picker == null) {
       _toast(context.l10n.attachmentPickerUnavailable);
       return;
@@ -53,7 +54,8 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
       if (mounted) _toast(context.l10n.attachmentPermDenied);
       return;
     }
-    if (f == null || !mounted) return;
+    if (f == null) return;
+    if (!mounted) return remover?.call([f.path]); // rời trang lúc đang chọn: không thêm, dọn bản chép trong kho
     final file = f;
     final gone = LateToast(context);
     try {

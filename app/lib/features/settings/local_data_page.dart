@@ -9,6 +9,7 @@ import '../../data/migration/local_migration_store.dart';
 import '../../data/providers/database_providers.dart' show localWriteTickProvider;
 import '../../data/providers/local_migration_providers.dart';
 import '../../l10n/l10n.dart';
+import 'kept_copies_section.dart';
 import 'subpage_scaffold.dart';
 
 /// Cài đặt → "Dữ liệu trên máy này" (MIGRATION-DESIGN lát M3): trạng thái dữ liệu tạo trước khi đăng nhập, đưa vào tài khoản sau (hoặc tiếp tục lượt dừng vì
@@ -128,6 +129,7 @@ class _LocalDataPageState extends ConsumerState<LocalDataPage> {
         },
       ));
     }
+    body.add(const KeptCopiesSection());
     return Material(type: MaterialType.transparency, child: SettingsSubpage(title: l.localDataTitle, children: body));
   }
 }

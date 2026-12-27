@@ -3960,5 +3960,14 @@
   "dbFreshThenImport": "The app will then open Import so you can bring back the file you saved.",
   "dbFreshYes": "Create empty data",
   "dbFreshNo": "Cancel",
-  "dbFreshFail": "Could not create new data. The old file is untouched; please try again."
+  "dbFreshFail": "Could not create new data. The old file is untouched; please try again.",
+  "keptHead": "Damaged copies kept on this device",
+  "keptInfo": "They stay on this device until you delete them. The app never deletes them on its own.",
+  "keptDelete": "Delete this copy",
+  "keptDeleteTitle": "Delete this copy for good?",
+  "keptDeleteText": "This cannot be undone. If you still need it, save the readable part first.",
+  "keptDeleteYes": "Delete for good",
+  "keptDeleteNo": "Keep",
+  "keptDeleteFail": "Could not delete it. The copy is still on this device, so try again.",
+  "keptMoving": "This copy is only partly moved. Reopen the app to finish, then you can delete it."
 }

@@ -185,7 +185,7 @@ void main() {
     Future<void> tapAdd(WidgetTester tester, {Future<bool> Function()? until}) async {
       await tester.tap(find.byKey(const Key('att-add')));
       // Việc đọc/sao chép tệp là I/O thật gồm nhiều bước: xen kẽ chờ thật (ngoài đồng hồ giả) và dựng lại giao diện.
-      await pumpUntil(tester, until ?? () async => true, rounds: 8, real: const Duration(milliseconds: 80), frame: const Duration(milliseconds: 100));
+      await pumpUntil(tester, until ?? () async => true, rounds: 16, real: const Duration(milliseconds: 80), frame: const Duration(milliseconds: 100));
     }
 
     testWidgets('chọn xong tệp: tạo bản ghi đính kèm với đường dẫn trong kho', (tester) async {

@@ -17,6 +17,7 @@ Future<T> runWithRecentLogin<T>(BuildContext context, WidgetRef ref, Future<T> F
   try {
     return await action();
   } on WorkspaceAdminException catch (e) {
+    if (!context.mounted) rethrow; // đã rời trang: để người gọi báo lỗi, không đụng ref đã hủy
     final auth = ref.read(accountAuthProvider);
     if (e.error != WorkspaceAdminError.recentLoginRequired || auth == null || !context.mounted) rethrow;
     final verified = await showEventSheet<bool>(context, (_) => _ReauthSheet(auth: auth));
