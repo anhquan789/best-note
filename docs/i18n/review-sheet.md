@@ -64,7 +64,7 @@ Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `authLegalOpenWebToast` | auth | (nhóm: auth) | Mở bản web trong trình duyệt (giả lập) | Opening the web version in the browser (simulated) | ブラウザでWeb版を開きます（シミュレーション） |  |  |
 | `authLegalDraftNote` | auth | (nhóm: auth) | Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn. | This is a draft, not the official text yet. When the official version is ready, this content will be replaced. The page opens in your interface language. | これは草案であり、正式な文書ではありません。正式版ができたら、この内容は差し替えられます。ページはアプリの表示言語で開きます。 |  |  |
 | `authLegalUpdated` | auth | (nhóm: auth) | Cập nhật lần cuối: 25/10/2026 (bản nháp) | Last updated: 25/10/2026 (draft) | 最終更新：2026年10月25日（草案） |  |  |
-| `authLegalAddressNote` | auth | (nhóm: auth) | Địa chỉ thử — chờ tên miền thật (O-04) | Test address — waiting for the real domain (O-04) | テスト用アドレス — 本番ドメイン待ち（O-04） |  |  |
+| `authLegalAddressNote` | auth | (nhóm: auth) | Địa chỉ thử — chờ tên miền thật | Test address — waiting for the real domain | テスト用アドレス — 本番ドメイン待ち |  |  |
 | `authLegalSendEmail` | auth | (nhóm: auth) | Gửi email | Send email | メールを送る |  |  |
 | `authLegalSendEmailToast` | auth | (nhóm: auth) | Mở ứng dụng email (giả lập) | Opening the email app (simulated) | メールアプリを開きます（シミュレーション） |  |  |
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
