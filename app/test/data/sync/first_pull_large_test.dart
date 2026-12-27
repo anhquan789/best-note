@@ -73,7 +73,7 @@ void main() {
     final notes = await db.notes.listActive();
     expect(notes, hasLength(1000));
     final one = notes.firstWhere((n) => n.doc.title == 'G 7');
-    expect((one.doc.folderId, one.tagIds, one.colorIndex, one.doc.blocks.single.text, one.doc.revision), (_id('folders', 3), [_id('tags', 1)], 1, 'Nội dung 7', 1));
+    expect([one.doc.folderId, one.tagIds, one.colorIndex, one.doc.blocks.single.text, one.doc.revision], [_id('folders', 3), [_id('tags', 1)], 1, 'Nội dung 7', 1]);
     expect((await db.events.all()).length, 2000);
     expect((await db.tasks.all()).length, 500);
     expect((await db.eventNotes.all()).length, 1000);
