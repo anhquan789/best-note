@@ -26,6 +26,7 @@
 | [app-workspace-real-admin](app-workspace-real-admin/README.md) | Quản trị không gian chung thật (lát A3 của R3-DESIGN, phần 1) |  |  |
 | [attach-event-picker](attach-event-picker/README.md) | Q302: bảng chọn sự kiện để gắn lại ghi chú |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
+| [attachment-path-after-update](attachment-path-after-update/README.md) | Ảnh/tệp đính kèm vẫn tìm thấy sau khi iOS đổi thư mục app |  |  |
 | [auth-apple](auth-apple/README.md) | Đăng nhập Apple thật (iOS) — lát 3: sign_in_with_apple có nonce, entitlements theo flavor |  |  |
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
 | [auth-google](auth-google/README.md) | Đăng nhập Google thật — lát 2: adapter google_sign_in, URL scheme iOS theo flavor, Android |  |  |
