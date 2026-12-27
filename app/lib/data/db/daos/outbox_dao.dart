@@ -16,8 +16,9 @@ class OutboxDao {
   Expression<bool> _ws($OutboxRowsTable r) => r.workspaceId.equals(_db.workspaceId);
 
   /// Mã các thao tác đang được bộ đồng bộ gửi (hoặc nằm trong lượt đang gửi): KHÔNG được gộp thêm vào, nếu không bản đang bay bị đổi
-  /// giữa chừng rồi bị xóa khi gửi xong và mất lần sửa mới.
-  final _inFlight = <String>{};
+  /// giữa chừng rồi bị xóa khi gửi xong và mất lần sửa mới. Dùng chung cho mọi khung nhìn của một DB: ở không gian chung, màn hình và bộ
+  /// đồng bộ là hai khung nhìn khác nhau.
+  Set<String> get _inFlight => _db.opsInFlight;
   void beginPush(Iterable<String> opIds) => _inFlight.addAll(opIds);
   void endPush(Iterable<String> opIds) => _inFlight.removeAll(opIds);
 
@@ -113,18 +114,44 @@ class OutboxDao {
   /// (không đổi thứ tự thao tác trên một bản ghi); bản ghi khác không bị chặn, trừ bình luận: phải đợi thao tác tạo ghi chú của nó,
   /// vì máy chủ từ chối hẳn bình luận của ghi chú chưa có.
   Future<List<OutboxOp>> ready(DateTime now, {int limit = 50}) async {
-    final q = _db.select(_t)
-      ..where((r) =>
+    Expression<bool> sendable($OutboxRowsTable r) =>
           _ws(r) &
           r.status.equals(OutboxStatus.pending.index) &
           // Hẹn xa hơn mức lùi tối đa là do giờ máy lúc đặt chạy nhanh: coi như đã tới hạn, không thì kẹt tới hàng năm (Q321).
           (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc()) | r.nextAttemptAt.isBiggerThanValue(now.toUtc().add(retryHorizon))) &
           CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.workspace_id = outbox.workspace_id AND o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)') &
-          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))"))
-      ..orderBy([(r) => OrderingTerm.asc(r.seq)])
-      ..limit(limit);
-    return [for (final r in await q.get()) _toOp(r)];
+          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))");
+    var rows = await (_db.select(_t)
+          ..where(sendable)
+          ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+          ..limit(limit + 1))
+        .get();
+    if (rows.length > limit) {
+      // Hàng đợi dài hơn một đợt (thường là nhập hàng loạt, Q332): thao tác TẠO ghi chú cũ nhường cho mọi thao tác khác, để sửa đổi vừa làm
+      // không phải chờ cả lô. Thư mục, thẻ và mọi thứ khác giữ thứ tự `seq` với nhau nên vẫn tới trước ghi chú cần chúng.
+      final newest = await (_db.selectOnly(_t)
+            ..addColumns([_t.seq.max()])
+            ..where(_t.workspaceId.equals(_db.workspaceId)))
+          .map((r) => r.read(_t.seq.max())!)
+          .getSingle();
+      rows = await (_db.select(_t)
+            ..where(sendable)
+            ..orderBy([
+              (r) => OrderingTerm.asc(CustomExpression<int>("CASE WHEN outbox.entity = 'note' AND outbox.kind = ${OutboxKind.create.index} AND outbox.seq <= ${newest - _recentOps} THEN 1 ELSE 0 END")),
+              (r) => OrderingTerm.asc(r.seq),
+            ])
+            ..limit(limit))
+          .get();
+    }
+    return [for (final r in rows) _toOp(r)];
   }
+
+  /// Chừng này thao tác xếp sau cùng không bị xếp lùi dù là tạo ghi chú (ghi chú người dùng vừa tạo giữa lúc đang gửi cả lô).
+  static const _recentOps = 20;
+
+  /// Bản ghi mới tạo mà chắc chắn máy chủ chưa nhận: thao tác tạo còn đó, chưa thử gửi lần nào và không nằm trong đợt đang gửi.
+  Future<bool> neverSent(String entity, String entityId) async => (await (_db.select(_t)..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get())
+      .any((r) => r.attempts == 0 && !_inFlight.contains(r.opId));
 
   /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
   Future<void> markDone(String opId) => (_db.delete(_t)..where((r) => r.opId.equals(opId))).go();
