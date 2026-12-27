@@ -212,7 +212,7 @@ $('#askSup').addEventListener('click',function(){$('#msg').value=st.q?t('Mình �
 /* ---------- liên hệ hỗ trợ ---------- */
 function osName(){return /android|pixel|fold|tablet/i.test(TCN.params.dev)?'Android 15':'iOS 19.1'}
 function syncTxt(){return offNow()?t('Ngoại tuyến · 3 thay đổi chờ đồng bộ','Offline · 3 changes waiting to sync','オフライン · 3件の変更が同期待ち'):t('Đã đồng bộ 14:32 · 0 thay đổi chờ','Synced 2:32 PM · 0 changes waiting','同期済み 14:32 · 待機中の変更0件')}
-function diagLines(){return [[t('Ứng dụng','App','アプリ'),'Team Calendar Notes 1.0.0 (42)'],[t('Hệ điều hành','Operating system','OS'),osName()],[t('Tình trạng đồng bộ','Sync status','同期の状態'),syncTxt()]]}
+function diagLines(){return [[t('Ứng dụng','App','アプリ'),'Best Note 1.0.0 (42)'],[t('Hệ điều hành','Operating system','OS'),osName()],[t('Tình trạng đồng bộ','Sync status','同期の状態'),syncTxt()]]}
 function drawDiag(){
   $('#diagPre').innerHTML=diagLines().map(function(l){return '<div><span class="k">'+esc(l[0])+':</span> '+esc(l[1])+'</div>'}).join('');
   $('#diag').classList.toggle('show',st.diag);

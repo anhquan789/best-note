@@ -29,9 +29,10 @@ class OldNameTest(unittest.TestCase):
     def test_no_old_app_name(self):
         found = []
         for rel, p in files():
-            for i, line in enumerate(open(p, encoding="utf-8", errors="ignore"), 1):
-                if OLD.search(line):
-                    found.append(f"{rel}:{i}: {line.strip()[:90]}")
+            with open(p, encoding="utf-8", errors="ignore") as fh:
+                for i, line in enumerate(fh, 1):
+                    if OLD.search(line):
+                        found.append(f"{rel}:{i}: {line.strip()[:90]}")
         self.assertEqual(found, [], "tên cũ còn trong:\n" + "\n".join(found[:40]))
 
 
