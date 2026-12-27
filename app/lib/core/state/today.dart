@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../utils/calendar_dates.dart';
 import '../utils/zoned_time.dart';
 import 'app_state.dart';
+import 'now.dart';
+import 'prefs.dart';
 
 /// Hôm nay theo giờ máy và theo múi giờ người xem. Không tự hẹn giờ: `DayWatcher` ở gốc app gọi [DayNotifier.refresh];
 /// chỉ báo đổi khi sang ngày mới.
@@ -28,3 +31,12 @@ DateTime watchToday(WidgetRef ref) {
   ref.watch(dayProvider);
   return ref.read(clockProvider)();
 }
+
+/// Ngày "hôm nay" (00:00) của người xem, trong widget: dựng lại khi sang ngày mới.
+DateTime watchViewerToday(WidgetRef ref) {
+  ref.watch(dayProvider);
+  return dayOf(viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider)));
+}
+
+/// Như [watchViewerToday] cho thao tác bấm (chỉ đọc).
+DateTime readViewerToday(WidgetRef ref) => dayOf(viewerWall(ref.read(clockProvider)(), ref.read(profileTzProvider)));

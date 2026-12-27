@@ -1,3 +1,6 @@
+import '../../core/utils/zoned_time.dart';
+import '../../core/state/prefs.dart';
+import '../../core/state/now.dart';
 import 'note_lock_providers.dart';
 import '../../core/state/today.dart';
 import '../errors/err_code.dart';
@@ -6,7 +9,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/router/guards.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
-import '../../core/utils/zoned_time.dart';
 import '../meeting/meeting_marks.dart';
 import '../meeting/meeting_notes.dart';
 import '../meeting/meeting_search.dart';
@@ -33,7 +35,7 @@ final meetingEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingEntry
     if (data == null) return cal.hasError ? AsyncError(cal.error!, cal.stackTrace ?? StackTrace.empty) : const AsyncLoading();
     final tz = ref.watch(viewerTzProvider);
     ref.watch(dayProvider); // sang ngày mới thì tính lại
-    final now = ref.read(clockProvider)();
+    final now = viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider));
     final today = DateTime(now.year, now.month, now.day);
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final open = <String, int>{};
@@ -107,7 +109,8 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
     if (data == null) return cal.hasError ? AsyncError(cal.error!, cal.stackTrace ?? StackTrace.empty) : const AsyncLoading();
     final tz = ref.watch(viewerTzProvider);
     ref.watch(dayProvider); // sang ngày mới thì tính lại
-    final now = ref.read(clockProvider)();
+    final now = viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider));
+    final today = DateTime(now.year, now.month, now.day);
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     // Phạm vi này rộng hơn khoảng lịch đang nạp nên đọc mọi sự kiện trong máy; chưa đọc xong thì tạm dùng phần đã nạp (Q299).
     final known = data.local ? ref.watch(searchableEventsProvider).value : null;
@@ -116,8 +119,8 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
       tz: tz,
       links: links,
       nowUtc: utcFromWall(now, tz),
-      fromDay: DateTime(now.year, now.month, now.day - meetingSearchPastDays),
-      toDay: DateTime(now.year, now.month, now.day + meetingSearchFutureDays),
+      fromDay: DateTime(today.year, today.month, today.day - meetingSearchPastDays),
+      toDay: DateTime(today.year, today.month, today.day + meetingSearchFutureDays),
     );
     return AsyncData([for (final e in all) if (e.mark == MeetingMark.hasNote) e]);
   },
@@ -181,7 +184,7 @@ final meetingTasksProvider = Provider.autoDispose<AsyncValue<List<MeetingTask>>>
     final s = sources.asData?.value, t = tasks.asData?.value;
     if (s == null || t == null) return const AsyncLoading();
     ref.watch(dayProvider); // sang ngày mới thì tính lại
-    final now = ref.read(clockProvider)();
+    final now = viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider));
     return AsyncData(meetingTasks(tasks: t.tasks, sourceByNote: s, tz: ref.watch(viewerTzProvider), today: DateTime(now.year, now.month, now.day)));
   },
   dependencies: [meetingTaskSourcesProvider, tasksProvider, viewerTzProvider],

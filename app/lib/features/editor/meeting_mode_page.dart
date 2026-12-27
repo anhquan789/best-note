@@ -1,3 +1,4 @@
+import '../../core/state/today.dart';
 import 'dart:async';
 
 import '../../l10n/error_l10n.dart';
@@ -163,7 +164,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
   }
 
   Future<void> _task() async {
-    final now = ref.read(clockProvider)();
+    final today = readViewerToday(ref);
     List<Member> members;
     try {
       members = await ref.read(membersProvider.future);
@@ -171,7 +172,7 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
       members = const []; // chưa nạp được danh sách: vẫn thêm việc được, chỉ không giao
     }
     if (!mounted) return;
-    final input = await showMeetingTaskSheet(context, members: members, today: DateTime(now.year, now.month, now.day));
+    final input = await showMeetingTaskSheet(context, members: members, today: today);
     if (input == null || !mounted) return;
     await _apply((d) => addMeetingTask(d, input.text, assignee: input.assignee, due: input.due, newId: newUuid), () {
       setState(() => _tasks++);

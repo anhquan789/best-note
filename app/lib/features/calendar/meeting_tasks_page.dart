@@ -71,8 +71,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
     final async = ref.watch(meetingTasksProvider);
     final me = ref.watch(meIdProvider);
     final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
-    final now = watchToday(ref);
-    final today = DateTime(now.year, now.month, now.day);
+    final today = watchViewerToday(ref);
     final all = async.asData?.value;
     final who = _who;
     final mine = who != null && who == me;

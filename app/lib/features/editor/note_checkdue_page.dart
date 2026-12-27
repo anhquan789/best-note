@@ -51,7 +51,7 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
     final members = await ref.read(membersProvider.future);
     if (!mounted) return;
     final tz = ref.read(viewerTzProvider);
-    final today = ref.read(clockProvider)();
+    final today = readViewerToday(ref);
     final available = ref.read(remindersAvailableProvider);
     final r = await showAssignTaskSheet(
       context,
@@ -139,8 +139,7 @@ class _List extends ConsumerWidget {
     final t = context.tokens;
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
-    final now = watchToday(ref);
-    final today = DateTime(now.year, now.month, now.day);
+    final today = watchViewerToday(ref);
     final available = ref.watch(remindersAvailableProvider);
     final gate = ref.watch(reminderGateProvider).asData?.value;
     DayTask? taskOf(DocBlock b) => byBlock[b.id];

@@ -1,3 +1,5 @@
+import '../state/prefs.dart';
+import '../state/now.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,7 +73,7 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final labels = ref.watch(calendarLabelsProvider);
     final tz = ref.watch(viewerTzProvider);
-    final nowUtc = utcFromWall(ref.watch(clockProvider)(), tz);
+    final nowUtc = utcFromWall(viewerWall(ref.watch(clockProvider)(), ref.watch(profileTzProvider)), tz);
     final held = sessions.where((s) => s.state == SessionState.held).length;
     final dur = event.allDay ? null : event.endUtc!.difference(event.startUtc!);
     return ListView(
