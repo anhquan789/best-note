@@ -24,6 +24,29 @@ class WorkspaceNoticeNotifier extends Notifier<String?> {
 
 final workspaceNoticeProvider = NotifierProvider<WorkspaceNoticeNotifier, String?>(WorkspaceNoticeNotifier.new);
 
+/// Số thay đổi chưa gửi đã mất theo nơi vừa bị đưa ra, chờ báo một lần (Q319).
+class LostUnsentNotifier extends Notifier<int> {
+  @override
+  int build() {
+    ref.watch(cloudAdminUidProvider); // đổi tài khoản thì bỏ
+    return 0;
+  }
+
+  void add(int n) => state += n;
+  void clear() => state = 0;
+}
+
+final lostUnsentProvider = NotifierProvider<LostUnsentNotifier, int>(LostUnsentNotifier.new);
+
+/// Phần mất ở nơi KHÔNG đang mở: không có câu "đã chuyển về cá nhân" để ghép vào nên báo riêng.
+class LostUnsentElsewhereNotifier extends Notifier<int> {
+  @override
+  int build() => 0;
+  void set(int n) => state = n;
+}
+
+final lostUnsentElsewhereProvider = NotifierProvider<LostUnsentElsewhereNotifier, int>(LostUnsentElsewhereNotifier.new);
+
 /// Các không gian đã MẤT quyền (máy chủ xác nhận, hoặc đã bị gỡ rõ ràng): trình soạn đang mở ở đó không được ghi nữa (chữ vẫn còn trên màn hình).
 class LostWorkspaceIdsNotifier extends Notifier<Set<String>> {
   @override
@@ -72,7 +95,14 @@ final workspaceLostHandlerProvider = Provider<Future<void> Function(Set<String>)
       // Trong lúc chờ, người dùng có thể đã chuyển nơi khác hoặc guard đã xử lý: chỉ báo khi vẫn đang ở nơi đã mất.
       if (ref.mounted && ref.read(currentWorkspaceIdProvider) == id) _fallBackToPersonal(ref, id, all.where((w) => w.id == id).firstOrNull?.name ?? '');
     }
-    if (ref.mounted) ref.invalidate(workspacesProvider);
+    if (!ref.mounted) return;
+    // Câu chuyển về cá nhân (nếu có) đã lấy con số này; còn lại là mất ở nơi khác.
+    final unsent = ref.read(lostUnsentProvider);
+    if (unsent > 0 && ref.read(workspaceNoticeProvider) == null) {
+      ref.read(lostUnsentProvider.notifier).clear();
+      ref.read(lostUnsentElsewhereProvider.notifier).set(unsent);
+    }
+    ref.invalidate(workspacesProvider);
   };
 });
 

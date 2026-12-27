@@ -16,6 +16,9 @@ class WorkspaceSyncReport {
   /// Không gian đã mất quyền nên dữ liệu trên máy đã bị xóa.
   final purged = <String>[];
 
+  /// Tổng thao tác chưa gửi đã bị xóa theo các không gian [purged] (Q319).
+  var unsentLost = 0;
+
   /// Không gian lỗi (mã → lỗi); các không gian khác vẫn chạy.
   final failed = <String, Object>{};
 
@@ -49,7 +52,7 @@ class SharedSyncFailed implements Exception {
 /// Mất quyền (bị đuổi, không gian bị xóa): chỉ xóa dữ liệu máy khi (1) đọc được danh sách `memberships` và không gian vắng mặt, VÀ (2) máy chủ xác nhận
 /// không còn là thành viên (`members/{uid}` không có hoặc bị từ chối). Chỉ mục lỗi thời hoặc lỗi mạng thì giữ nguyên dữ liệu.
 class WorkspaceSyncHub {
-  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles}) : _jitter = jitter ?? (() => 0.5);
+  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles, this.beforePurge}) : _jitter = jitter ?? (() => 0.5);
   final AppDatabase base;
   final DocStore store;
   final String uid;
@@ -59,6 +62,9 @@ class WorkspaceSyncHub {
 
   /// Xóa tệp đính kèm của không gian đã mất quyền (null = chỉ dọn DB).
   final LocalFileRemover? removeFiles;
+
+  /// Gọi TRƯỚC khi xóa một không gian đã mất quyền, để trình soạn đang mở ở đó thôi ghi (không ghi ngược lại dữ liệu vừa xóa).
+  final void Function(String workspaceId)? beforePurge;
 
   static const _limit = 200;
 
@@ -87,7 +93,8 @@ class WorkspaceSyncHub {
     for (final wid in known) {
       if (shared.contains(wid)) continue;
       if (await _confirmedLost(wid)) {
-        await base.purgeWorkspace(wid, removeFiles: removeFiles);
+        beforePurge?.call(wid);
+        report.unsentLost += await base.purgeWorkspace(wid, removeFiles: removeFiles);
         report.purged.add(wid);
       }
     }

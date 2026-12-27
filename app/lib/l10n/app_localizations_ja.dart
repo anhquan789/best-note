@@ -12402,4 +12402,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get imagePanDown => '下側を表示';
+
+  @override
+  String wsLostNoticeUnsent(String name, int n) {
+    return '「$name」のメンバーではなくなったため、個人スペースに戻りました。未送信の変更$n件は保存されませんでした。';
+  }
+
+  @override
+  String wsLostNoticeUnknownUnsent(int n) {
+    return '開いていたスペースのメンバーではなくなったため、個人スペースに戻りました。未送信の変更$n件は保存されませんでした。';
+  }
+
+  @override
+  String wsLostUnsentElsewhere(int n) {
+    return '共有スペースのメンバーではなくなりました。そのスペースの未送信の変更$n件は保存されませんでした。';
+  }
 }
