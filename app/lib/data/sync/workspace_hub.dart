@@ -10,6 +10,9 @@ class WorkspaceSyncReport {
   /// Không gian đã gửi và kéo xong.
   final synced = <String>[];
 
+  /// Không gian đã kéo được dữ liệu về, kể cả khi một thao tác gửi còn lỗi (khi đó nằm cả ở [failed]).
+  final pulled = <String>[];
+
   /// Không gian đã mất quyền nên dữ liệu trên máy đã bị xóa.
   final purged = <String>[];
 
@@ -73,7 +76,7 @@ class WorkspaceSyncHub {
     final shared = [for (final w in ids) if (w != personal) w];
     for (final wid in shared) {
       try {
-        await _syncOne(wid);
+        await _syncOne(wid, report);
         report.synced.add(wid);
       } catch (e) {
         report.failed[wid] = e;
@@ -91,13 +94,18 @@ class WorkspaceSyncHub {
     return report;
   }
 
-  Future<void> _syncOne(String wid) async {
+  Future<void> _syncOne(String wid, WorkspaceSyncReport report) async {
     final view = AppDatabase.view(base, wid);
     final gateway = FirestoreRemoteGateway(store: store, uid: uid, workspaceIdOverride: wid, isSyncExcluded: isSyncExcluded);
     final push = await SyncEngine(db: view, gateway: gateway, now: now, jitter: _jitter).syncOnce();
-    if (push.error != null) throw push.error!;
-    if (push.stoppedOffline) throw const DocUnavailable();
+    // Mất mạng hoặc mất quyền thì dừng. Lỗi bất ngờ chỉ ở một bản ghi thì vẫn kéo thay đổi của người khác rồi mới báo lỗi (Q313),
+    // như không gian cá nhân.
+    if (push.stoppedOffline) throw push.error ?? const DocUnavailable();
+    final stuck = push.error;
+    if (stuck is DocPermissionDenied) throw stuck;
     await PullEngine(db: view, store: store, uid: uid, workspaceIdOverride: wid, isSyncExcluded: isSyncExcluded).pull();
+    report.pulled.add(wid);
+    if (stuck != null) throw stuck;
   }
 
   Future<bool> _confirmedLost(String wid) async {

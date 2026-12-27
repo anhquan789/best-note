@@ -1,3 +1,4 @@
+import 'sheet_message.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/role_l10n.dart';
@@ -42,9 +43,7 @@ class _RoleSheetState extends State<_RoleSheet> {
     return null;
   }
 
-  void _toast(String m) => ScaffoldMessenger.of(context)
-    ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(content: Text(m)));
+  void _toast(String m) => showSheetMessage(context, m);
 
   @override
   Widget build(BuildContext context) {
