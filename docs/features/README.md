@@ -42,6 +42,7 @@
 | [calendar-tz-dst-wiring](calendar-tz-dst-wiring/README.md) | Đổi múi giờ giữ đúng thời điểm và đẩy giờ khỏi khoảng nhảy giờ mùa hè | WP-08 | `SCR-CAL-TZ`, `SCR-CAL-TIME` |
 | [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
 | [cleared-fields-sync](cleared-fields-sync/README.md) | Bỏ lời nhắc, bỏ giờ, tắt lặp phải đồng bộ (tìm thấy ở Q275) |  |  |
+| [clipped-text-sheets](clipped-text-sheets/README.md) | Quét chữ bị cắt ở bảng trượt, hộp thoại và trạng thái lỗi/trống/ngoại tuyến (Q350) |  |  |
 | [clipped-text-sweep](clipped-text-sweep/README.md) | Quét chữ bị cắt ở mọi màn (200%, 300 px, 402 px) |  |  |
 | [comments-filters-counts](comments-filters-counts/README.md) | Danh sách bình luận: số đếm, bộ lọc và thẻ luồng đầy đủ hơn | WP-19 | `SCR-CMT-LIST` |
 | [comments-paging](comments-paging/README.md) | Tải bình luận theo con trỏ và báo mất quyền |  |  |
