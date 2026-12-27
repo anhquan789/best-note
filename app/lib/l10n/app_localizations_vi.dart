@@ -1221,7 +1221,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get calLocationNote =>
-      'Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.';
+      'Địa điểm chỉ là chữ (chưa có bản đồ). App chưa mở được liên kết web, nên liên kết chỉ được lưu lại.';
 
   @override
   String get calLocationLink => 'Liên kết họp trực tuyến';
@@ -7896,7 +7896,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get imageLater => 'Để sau';
 
   @override
-  String get imageOpenSettings => 'Mở Cài đặt';
+  String get imageHowToEnable => 'Xem cách bật';
 
   @override
   String get imageSettingsHint =>
@@ -8201,6 +8201,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authDelDoneBack => 'Về màn hình đăng nhập';
 
   @override
+  String get authDelInfo0Title => 'Ghi chú, lịch và việc của riêng bạn bị xóa';
+
+  @override
+  String get authDelInfo0Text =>
+      'Ghi chú, sự kiện, việc, thẻ, mẫu và thư mục trong không gian cá nhân của bạn trên máy chủ bị xóa vĩnh viễn, không khôi phục được. Muốn giữ bản sao, hãy chọn “Xuất dữ liệu trước” bên dưới.';
+
+  @override
   String get authDelInfo1Title => 'Hồ sơ, ảnh và email của bạn bị xóa';
 
   @override
@@ -8443,16 +8450,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authLegalS3Text =>
-      'Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.';
+      'Xóa trong app (Hồ sơ › Xóa tài khoản). Nếu không còn thiết bị, cài lại app trên máy khác, đăng nhập rồi xóa; gửi yêu cầu xóa qua web chưa mở.';
 
   @override
   String get authLegalTitle => 'Pháp lý và hỗ trợ';
-
-  @override
-  String get authLegalOpenWeb => 'Mở bản web';
-
-  @override
-  String get authLegalOpenWebToast => 'Mở bản web trong trình duyệt (giả lập)';
 
   @override
   String get authLegalDraftNote =>
@@ -8465,16 +8466,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật';
 
   @override
-  String get authLegalSendEmail => 'Gửi email';
+  String get authLegalCopyEmail => 'Sao chép email';
 
   @override
-  String get authLegalSendEmailToast => 'Mở ứng dụng email (giả lập)';
+  String authLegalCopyVersion(String v) {
+    return 'Sao chép phiên bản: $v';
+  }
 
   @override
-  String get authLegalCopyVersion => 'Sao chép phiên bản: v1.0.0 (100)';
-
-  @override
-  String get authLegalCopiedVersion => 'Đã sao chép phiên bản v1.0.0 (100)';
+  String authLegalCopiedVersion(String v) {
+    return 'Đã sao chép phiên bản $v';
+  }
 
   @override
   String get authLoginErrNetwork =>

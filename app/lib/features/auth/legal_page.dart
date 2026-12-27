@@ -117,6 +117,11 @@ class _LegalPageState extends ConsumerState<LegalPage> {
     }
   }
 
+  Future<void> _copy(String text, String done) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (mounted) _toast(done);
+  }
+
   void _toast(String m) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(m), duration: AppMotion.toastBrief));
@@ -146,15 +151,8 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                 ),
               ),
               Expanded(child: Text(context.l10n.authLegalTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
-              Semantics(
-                button: true,
-                label: context.l10n.authLegalOpenWeb,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _toast(context.l10n.authLegalOpenWebToast),
-                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('globe', color: t.ink))),
-                ),
-              ),
+              // Chưa có trang web nên không có nút mở web (Q371). Chỗ để lại cho nút khi có địa chỉ thật.
+              const SizedBox(width: AppTokens.touchLg),
             ]),
           ),
           SizedBox(height: AppTokens.d3, child: Align(alignment: Alignment.centerLeft, child: Container(color: t.surface3, width: double.infinity, alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: _progress, child: Container(color: t.primary))))),
@@ -277,18 +275,15 @@ class _LegalPageState extends ConsumerState<LegalPage> {
           const SizedBox(height: AppTokens.s4),
           ],
           Wrap(spacing: 8, runSpacing: 8, children: [
-            if (email != null) PillButton(label: context.l10n.authLegalSendEmail, leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast(context.l10n.authLegalSendEmailToast)),
+            if (email != null) PillButton(label: context.l10n.authLegalCopyEmail, leading: 'copy', small: true, height: 44, expand: false, onTap: () => _copy(email, context.l10n.aboutCopiedMail)),
             PillButton(
-              label: context.l10n.authLegalCopyVersion,
+              label: context.l10n.authLegalCopyVersion(ref.watch(appInfoProvider).label),
               kind: BtnKind.tonal,
               leading: 'copy',
               small: true,
               height: 44,
               expand: false,
-              onTap: () {
-                Clipboard.setData(const ClipboardData(text: 'v1.0.0 (100)'));
-                _toast(context.l10n.authLegalCopiedVersion);
-              },
+              onTap: () => _copy(ref.read(appInfoProvider).label, context.l10n.authLegalCopiedVersion(ref.read(appInfoProvider).label)),
             ),
           ]),
         ]),
