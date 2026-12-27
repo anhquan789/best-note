@@ -14,6 +14,7 @@ class BusyLock extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         container: busy,
+        explicitChildNodes: busy, // không gộp chữ của biểu mẫu vào câu "đang lưu" (vùng đọc tự động)
         liveRegion: busy,
         label: busy ? context.l10n.daySaving : null,
         child: AbsorbPointer(absorbing: busy, child: child),
