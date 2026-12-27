@@ -13042,4 +13042,42 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get dbRescueFail =>
       'Không tạo được tệp. Có thể máy không còn đủ chỗ trống.';
+
+  @override
+  String get dbFresh => 'Bắt đầu với dữ liệu trống';
+
+  @override
+  String get dbFreshConfirm =>
+      'Tệp hỏng được đổi tên và giữ lại trên máy, app không xóa. App sẽ tạo tệp dữ liệu mới, trống.';
+
+  @override
+  String dbFreshUnsent(int count) {
+    return '$count thay đổi chưa gửi sẽ không lên máy chủ.';
+  }
+
+  @override
+  String get dbFreshUnsentUnknown =>
+      'Không rõ còn bao nhiêu thay đổi chưa gửi. Chúng sẽ không lên máy chủ.';
+
+  @override
+  String dbFreshLocked(int count) {
+    return '$count mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại.';
+  }
+
+  @override
+  String get dbFreshThenSync => 'Sau đó dữ liệu được tải lại từ máy chủ.';
+
+  @override
+  String get dbFreshThenImport =>
+      'Sau đó app mở màn Nhập để bạn nhập lại tệp vừa lưu.';
+
+  @override
+  String get dbFreshYes => 'Tạo dữ liệu trống';
+
+  @override
+  String get dbFreshNo => 'Hủy';
+
+  @override
+  String get dbFreshFail =>
+      'Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại.';
 }

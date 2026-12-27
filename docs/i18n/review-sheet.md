@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3845 chuỗi; pháp lý 53; có tham số/số nhiều 369; còn lại 3423; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3431; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3845 chuỗi; pháp lý 53; có tham số/số nhiều 369; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (369)
+## Chuỗi có tham số hoặc số nhiều (371)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -443,8 +443,10 @@ Tổng: 3845 chuỗi; pháp lý 53; có tham số/số nhiều 369; còn lại 3
 | `dbRescueLost` | db | (nhóm: db) | {count} mục không đọc được. | Items that could not be read: {count}. | 読み取れなかった項目：{count}件。 | {count} |  |
 | `dbRescuePartial` | db | (nhóm: db) | {count} ghi chú chỉ lấy được một phần. | Notes only partly recovered: {count}. | 一部だけ復元できたノート：{count}件。 | {count} |  |
 | `dbRescueLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không được đưa vào. | Items from locked notes left out: {count}. | ロック中のノートの項目は含めていません：{count}件。 | {count} |  |
+| `dbFreshUnsent` | db | (nhóm: db) | {count} thay đổi chưa gửi sẽ không lên máy chủ. | Changes not yet sent that will not reach the server: {count}. | 未送信の変更{count}件はサーバーに送られません。 | {count} |  |
+| `dbFreshLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại. | Items from locked notes that are not in the saved file and will not come back: {count}. | ロック中のノートの{count}件は保存したファイルに含まれず、元に戻りません。 | {count} |  |
 
-## Còn lại (3423)
+## Còn lại (3431)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3871,3 +3873,11 @@ Tổng: 3845 chuỗi; pháp lý 53; có tham số/số nhiều 369; còn lại 3
 | `dbRescueNothing` | db | (nhóm: db) | Không đọc được mục nào từ tệp này. | Nothing in this file could be read. | このファイルからは何も読み取れませんでした。 |  |  |
 | `dbRescueCancelled` | db | (nhóm: db) | Chưa lưu. Bấm lại để chọn nơi lưu. | Not saved yet. Tap again to choose where to save it. | まだ保存されていません。もう一度タップして保存先を選んでください。 |  |  |
 | `dbRescueFail` | db | (nhóm: db) | Không tạo được tệp. Có thể máy không còn đủ chỗ trống. | Could not create the file. The device may be out of storage. | ファイルを作成できませんでした。空き容量が不足している可能性があります。 |  |  |
+| `dbFresh` | db | (nhóm: db) | Bắt đầu với dữ liệu trống | Start with empty data | 空のデータで始める |  |  |
+| `dbFreshConfirm` | db | (nhóm: db) | Tệp hỏng được đổi tên và giữ lại trên máy, app không xóa. App sẽ tạo tệp dữ liệu mới, trống. | The damaged file is renamed and kept on this device; the app does not delete it. A new, empty data file will be created. | 破損したファイルは名前を変えて端末に残します。アプリは削除しません。新しい空のデータファイルを作成します。 |  |  |
+| `dbFreshUnsentUnknown` | db | (nhóm: db) | Không rõ còn bao nhiêu thay đổi chưa gửi. Chúng sẽ không lên máy chủ. | It is not known how many changes are not yet sent. They will not reach the server. | 未送信の変更が何件あるか分かりません。それらはサーバーに送られません。 |  |  |
+| `dbFreshThenSync` | db | (nhóm: db) | Sau đó dữ liệu được tải lại từ máy chủ. | Your data will then be downloaded from the server again. | その後、データはサーバーから再びダウンロードされます。 |  |  |
+| `dbFreshThenImport` | db | (nhóm: db) | Sau đó app mở màn Nhập để bạn nhập lại tệp vừa lưu. | The app will then open Import so you can bring back the file you saved. | その後、保存したファイルを取り込めるようにインポート画面を開きます。 |  |  |
+| `dbFreshYes` | db | (nhóm: db) | Tạo dữ liệu trống | Create empty data | 空のデータを作成 |  |  |
+| `dbFreshNo` | db | (nhóm: db) | Hủy | Cancel | キャンセル |  |  |
+| `dbFreshFail` | db | (nhóm: db) | Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại. | Could not create new data. The old file is untouched; please try again. | 新しいデータを作成できませんでした。古いファイルはそのままです。もう一度お試しください。 |  |  |

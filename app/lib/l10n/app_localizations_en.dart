@@ -13584,4 +13584,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dbRescueFail =>
       'Could not create the file. The device may be out of storage.';
+
+  @override
+  String get dbFresh => 'Start with empty data';
+
+  @override
+  String get dbFreshConfirm =>
+      'The damaged file is renamed and kept on this device; the app does not delete it. A new, empty data file will be created.';
+
+  @override
+  String dbFreshUnsent(int count) {
+    return 'Changes not yet sent that will not reach the server: $count.';
+  }
+
+  @override
+  String get dbFreshUnsentUnknown =>
+      'It is not known how many changes are not yet sent. They will not reach the server.';
+
+  @override
+  String dbFreshLocked(int count) {
+    return 'Items from locked notes that are not in the saved file and will not come back: $count.';
+  }
+
+  @override
+  String get dbFreshThenSync =>
+      'Your data will then be downloaded from the server again.';
+
+  @override
+  String get dbFreshThenImport =>
+      'The app will then open Import so you can bring back the file you saved.';
+
+  @override
+  String get dbFreshYes => 'Create empty data';
+
+  @override
+  String get dbFreshNo => 'Cancel';
+
+  @override
+  String get dbFreshFail =>
+      'Could not create new data. The old file is untouched; please try again.';
 }

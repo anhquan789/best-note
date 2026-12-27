@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart' show getApplicationDocumentsDi
 import '../../core/state/app_state.dart' show clockProvider;
 import '../db/database_file_name.dart';
 import '../db/rescue.dart';
+import '../db/set_aside.dart';
 import 'database_providers.dart';
 import 'export_providers.dart';
 import 'note_lock_providers.dart';
@@ -23,4 +24,13 @@ final rescueRunnerProvider = Provider<Future<Rescue> Function()>((ref) => () asy
         lockedNoteIds: {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.enabled) e.key},
         now: ref.read(clockProvider)(),
       );
+    });
+
+/// Đổi chỗ tệp hỏng rồi mở tệp mới, trống (Q336). Ném khi không đổi được (tệp cũ còn nguyên, màn báo vẫn đứng).
+final startFreshProvider = Provider<Future<void> Function()>((ref) => () async {
+      final dir = await ref.read(databaseDirProvider)();
+      final name = databaseFileNameFor(ref.read(currentUserIdProvider));
+      await ref.read(baseDatabaseProvider).close().catchError((Object _) {}); // tệp chưa mở được thì đóng cũng ném
+      await setAsideDatabase(dir, name, now: ref.read(clockProvider)());
+      ref.invalidate(baseDatabaseProvider);
     });

@@ -6398,5 +6398,17 @@
   "@dbRescueLocked": {"placeholders": {"count": {"type": "int"}}},
   "dbRescueNothing": "Không đọc được mục nào từ tệp này.",
   "dbRescueCancelled": "Chưa lưu. Bấm lại để chọn nơi lưu.",
-  "dbRescueFail": "Không tạo được tệp. Có thể máy không còn đủ chỗ trống."
+  "dbRescueFail": "Không tạo được tệp. Có thể máy không còn đủ chỗ trống.",
+  "dbFresh": "Bắt đầu với dữ liệu trống",
+  "dbFreshConfirm": "Tệp hỏng được đổi tên và giữ lại trên máy, app không xóa. App sẽ tạo tệp dữ liệu mới, trống.",
+  "dbFreshUnsent": "{count} thay đổi chưa gửi sẽ không lên máy chủ.",
+  "@dbFreshUnsent": {"placeholders": {"count": {"type": "int"}}},
+  "dbFreshUnsentUnknown": "Không rõ còn bao nhiêu thay đổi chưa gửi. Chúng sẽ không lên máy chủ.",
+  "dbFreshLocked": "{count} mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại.",
+  "@dbFreshLocked": {"placeholders": {"count": {"type": "int"}}},
+  "dbFreshThenSync": "Sau đó dữ liệu được tải lại từ máy chủ.",
+  "dbFreshThenImport": "Sau đó app mở màn Nhập để bạn nhập lại tệp vừa lưu.",
+  "dbFreshYes": "Tạo dữ liệu trống",
+  "dbFreshNo": "Hủy",
+  "dbFreshFail": "Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại."
 }
