@@ -246,6 +246,7 @@
 - **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_
 - Mất phiên ngoài ý muốn → màn "Phiên hết hạn". _(nguồn: docs/features/session-expired-route)_
 - Chữ quan trọng đọc được ở máy hẹp; không lệch nút, không lặp thông tin. _(nguồn: docs/features/small-label-polish)_
+- Trên màn báo tệp hỏng, sau khi đã lưu phần còn đọc được, hoặc không có gì để lưu, hiện thêm "Bắt đầu với dữ liệu trống". _(nguồn: docs/features/start-fresh-after-damage)_
 - **Lỗi:** ở Tìm kiếm khi không có kết quả, khối biểu tượng và chữ lệch về bên trái nếu chữ ngắn hơn bề ngang màn. _(nguồn: docs/features/state-block-center)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
 - Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú. _(nguồn: docs/features/sync-calendar-tasks)_
