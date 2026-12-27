@@ -207,7 +207,11 @@
 - App không báo "đã nhắn" khi chưa gửi gì. _(nguồn: docs/features/invite-ask-honest)_
 - Liên kết mời dạng scheme riêng của app. _(nguồn: docs/features/invite-deep-link)_
 - Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
+<<<<<<< HEAD
 - Quét bốn chỗ ghi ở (chiều cao cố định) và sửa những chỗ thật sự cắt chữ hoặc tràn ở cỡ chữ 200%. _(nguồn: docs/features/large-text-auth)_
+=======
+- Bản dữ liệu hỏng được giữ lại. _(nguồn: docs/features/kept-damaged-files)_
+>>>>>>> p745
 - Ở cỡ chữ 200%, màn Hồ sơ không cắt "Tiếng Việt" thành "Tiếng" và chữ trong ô nhập không sát mép. _(nguồn: docs/features/large-text-profile)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
@@ -243,6 +247,7 @@
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
 - Trước đây mở lại app luôn về không gian cá nhân. _(nguồn: docs/features/remember-workspace)_
 - Backlog: phần cuối. _(nguồn: docs/features/reminder-other-workspace)_
+- dọn tệp mồ côi một lần; gỡ từng tệp trước đây chỉ xóa bản ghi nên mỗi lần gỡ lại sinh một tệp mồ côi mới. _(nguồn: docs/features/removed-attachment-file)_
 - Màn "Chưa mở được dữ liệu trên máy", trường hợp tệp hỏng, có thêm nút "Lưu phần còn đọc được". _(nguồn: docs/features/rescue-damaged-data)_
 - Người dùng không còn thấy tên của bản thiết kế (Studio Hoa Mai, Quân, Linh, 田中, Phòng Sen) như thể là dữ liệu của mình. _(nguồn: docs/features/sample-names-in-copy)_
 - Trình soạn thảo › Thêm › "Lưu thành mẫu": đặt tên (gợi ý sẵn tiêu đề ghi chú) rồi lưu vào mẫu của không gian đang mở. _(nguồn: docs/features/save-note-as-template)_

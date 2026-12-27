@@ -28,7 +28,28 @@ class AttachmentCleanup {
       }
     }
     await db.attachments.deleteForNote(noteId);
-    final paths = {for (final a in list) if (a.localPath.isNotEmpty) a.localPath};
+    return unusedPaths({for (final a in list) if (a.localPath.isNotEmpty) a.localPath});
+  }
+
+  /// Gỡ MỘT đính kèm [id] (Q341): như [dropForNote] cho một hàng. Trả đường dẫn tệp cần xóa sau commit (rỗng nếu tệp còn bản ghi khác dùng).
+  /// Gọi bên trong `db.transaction` của người gọi. Không có hàng thì trả rỗng.
+  Future<List<String>> dropOne(String id) async {
+    final a = await db.attachments.byId(id);
+    if (a == null) return const [];
+    final rec = outbox;
+    if (rec != null) {
+      if (await db.outbox.hasUnsentCreate('attachment', id)) {
+        await db.outbox.removeForEntity('attachment', id);
+      } else {
+        await rec.record(entity: 'attachment', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: -1);
+      }
+    }
+    await db.attachments.delete(id);
+    return unusedPaths({if (a.localPath.isNotEmpty) a.localPath});
+  }
+
+  /// Trong [paths], những đường dẫn KHÔNG còn bản ghi đính kèm nào (ở mọi ghi chú/không gian của cơ sở dữ liệu này) dùng.
+  Future<List<String>> unusedPaths(Set<String> paths) async {
     final used = await db.attachments.pathsInUse(paths);
     return [for (final p in paths) if (!used.contains(p)) p];
   }

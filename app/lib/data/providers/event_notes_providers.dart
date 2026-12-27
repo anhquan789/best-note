@@ -25,6 +25,7 @@ class EventNotesNotifier extends AsyncNotifier<List<EventNoteLink>> {
   Future<List<EventNoteLink>> build() {
     // Liên kết kéo về từ máy khác tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q245).
     _reload = SilentReload(
+      hold: () => ref.keepAlive().close,
       load: () async {
         await future;
         return ref.read(eventNotesRepositoryProvider).load();

@@ -147,7 +147,11 @@
 | [invite-deep-link](invite-deep-link/README.md) | Liên kết mời dạng scheme riêng của app (Q194, phần còn lại của A4) |  |  |
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
 | [keep-rejected-personal](keep-rejected-personal/README.md) | Không còn quyền sửa: giữ bản của mình ở không gian cá nhân |  |  |
+<<<<<<< HEAD
 | [large-text-auth](large-text-auth/README.md) | Màn đăng nhập/pháp lý ở cỡ chữ 200% |  |  |
+=======
+| [kept-damaged-files](kept-damaged-files/README.md) | Bản dữ liệu hỏng được giữ lại (Q340) |  |  |
+>>>>>>> p745
 | [large-text-profile](large-text-profile/README.md) | Hồ sơ ở cỡ chữ lớn (200%) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |
@@ -229,6 +233,7 @@
 | [release-safe-providers](release-safe-providers/README.md) | Bản release mở được và dùng được ngoại tuyến: ba provider không còn ném |  |  |
 | [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
+| [removed-attachment-file](removed-attachment-file/README.md) | Gỡ tệp đính kèm thì xóa luôn tệp trong kho |  |  |
 | [rescue-damaged-data](rescue-damaged-data/README.md) | Lưu phần còn đọc được khi tệp dữ liệu hỏng (Q329) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
 | [sample-names-in-copy](sample-names-in-copy/README.md) | Bỏ tên mẫu khỏi câu người dùng thấy |  |  |

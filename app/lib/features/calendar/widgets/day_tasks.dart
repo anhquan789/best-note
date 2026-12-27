@@ -234,9 +234,10 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> with CloseWhenShow
     });
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
+    final haptics = ref.read(hapticsProvider);
     try {
       await ref.read(tasksProvider.notifier).create(_ctrl.text, widget.day, id: _id, timeMinutes: _time);
-      ref.read(hapticsProvider).success();
+      haptics.success();
       closeWhenShown();
     } on TaskException catch (e) {
       if (!mounted || isClosed(context)) {

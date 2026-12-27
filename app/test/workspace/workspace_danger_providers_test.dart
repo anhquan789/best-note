@@ -11,6 +11,7 @@ import 'package:best_note/data/workspace/workspace_policy.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:best_note/data/providers/workspace_guard_providers.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../support/wait_until.dart';
 
 class _Role extends CurrentRoleNotifier {
   _Role(this.r);
@@ -139,7 +140,7 @@ void main() {
       final x = await boot(role: WorkspaceRole.editor, me: 'u3');
       x.c.listen(workspaceGuardProvider, (_, _) {});
       await x.c.read(workspacesProvider.notifier).leaveCurrent(wipeLocal: true);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await waitUntil(() => x.c.read(currentWorkspaceIdProvider) == 'w2');
       expect(x.c.read(currentWorkspaceIdProvider), 'w2');
       expect(x.c.read(workspaceNoticeProvider), isNull);
       expect(x.c.read(lostWorkspaceIdsProvider), isEmpty);

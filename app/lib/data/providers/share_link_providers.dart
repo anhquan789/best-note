@@ -8,6 +8,7 @@ import '../repositories/share_link_gateway.dart';
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../share/share_links.dart';
 import '../workspace/cloud_invites.dart';
+import 'silent_reload.dart' show stayAlive;
 import 'cloud_workspace_providers.dart';
 import 'sync_providers.dart' show docStoreProvider;
 import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
@@ -48,7 +49,9 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
     return g.list(kind: LinkKind.invite, targetId: _ws);
   }
 
-  Future<IssuedLink> create({required WorkspaceRole role, required LinkTtl ttl, int? maxUses, String message = ''}) async {
+  Future<IssuedLink> create({required WorkspaceRole role, required LinkTtl ttl, int? maxUses, String message = ''}) => stayAlive(ref, () => _create(role: role, ttl: ttl, maxUses: maxUses, message: message));
+
+  Future<IssuedLink> _create({required WorkspaceRole role, required LinkTtl ttl, int? maxUses, String message = ''}) async {
     final g = ref.read(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     if (!ref.read(currentRoleProvider).canAdmin) throw const ShareLinkException(ShareLinkError.forbidden);
@@ -69,7 +72,9 @@ class InviteLinksNotifier extends AsyncNotifier<List<LinkRecord>> {
     return issued;
   }
 
-  Future<void> revoke(String id) async {
+  Future<void> revoke(String id) => stayAlive(ref, () => _revoke(id));
+
+  Future<void> _revoke(String id) async {
     final g = ref.read(inviteLinkGatewayProvider);
     if (g == null) throw const ShareLinkException(ShareLinkError.unavailable);
     if (!ref.read(currentRoleProvider).canAdmin) throw const ShareLinkException(ShareLinkError.forbidden);

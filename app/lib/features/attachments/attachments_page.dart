@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/late_toast.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -41,6 +42,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
 
   Future<void> _add() async {
     final picker = ref.read(filePickerProvider);
+    final remover = ref.read(localFileRemoverProvider);
     if (picker == null) {
       _toast(context.l10n.attachmentPickerUnavailable);
       return;
@@ -52,25 +54,29 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
       if (mounted) _toast(context.l10n.attachmentPermDenied);
       return;
     }
-    if (f == null || !mounted) return;
+    if (f == null) return;
+    if (!mounted) return remover?.call([f.path]); // rời trang lúc đang chọn: không thêm, dọn bản chép trong kho
     final file = f;
+    final gone = LateToast(context);
     try {
       await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: file.name, sizeBytes: file.sizeBytes, localPath: file.path);
       if (mounted) setState(() => _problem = null);
     } on AttachmentException catch (e) {
-      if (mounted) setState(() => _problem = context.l10n.attachmentProblemText(e.problem, file.name));
+      if (!mounted) return gone.show(gone.l10n.attachmentProblemText(e.problem, file.name));
+      setState(() => _problem = context.l10n.attachmentProblemText(e.problem, file.name));
     } on AttachmentDeniedException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
   }
 
   Future<void> _guard(Future<void> Function() op) async {
+    final gone = LateToast(context);
     try {
       await op();
     } on AttachmentDeniedException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     } catch (_) {
-      if (mounted) _toast(context.l10n.attachmentActionFailed);
+      mounted ? _toast(context.l10n.attachmentActionFailed) : gone.show(gone.l10n.attachmentActionFailed);
     }
   }
 

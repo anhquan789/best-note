@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/note_links.dart';
@@ -41,17 +42,20 @@ class _NoteLinksPageState extends ConsumerState<NoteLinksPage> {
     // Giữ phiên soạn thảo sống trong lúc thêm (màn soạn thảo có thể không còn mở phía dưới) rồi lưu ngay để không mất liên kết.
     final args = EditorArgs(noteId: widget.noteId);
     final hold = ref.listenManual(editorProvider(args), (_, _) {});
+    final gone = LateToast(context);
+    final failed = context.edLinks.addFailed;
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
-      await ref.read(editorProvider(args).future);
-      final id = ref.read(editorProvider(args).notifier).appendLink(picked.title);
-      if (id != null) await ref.read(editorProvider(args).notifier).flush();
+      await container.read(editorProvider(args).future);
+      final id = container.read(editorProvider(args).notifier).appendLink(picked.title);
+      if (id != null) await container.read(editorProvider(args).notifier).flush();
       if (mounted) _toast(id == null ? context.edLinks.addFailed : context.edLinks.added);
     } catch (_) {
-      if (mounted) _toast(context.edLinks.addFailed);
+      mounted ? _toast(failed) : gone.show(failed);
     } finally {
       hold.close();
     }
-    ref.invalidate(noteLinkIndexProvider);
+    container.invalidate(noteLinkIndexProvider);
   }
 
   @override

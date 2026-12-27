@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/err_code.dart';
 import 'silent_reload.dart';
-import '../storage/local_files.dart';
+import 'attachments_providers.dart' show localFileRemoverProvider;
 import '../../core/state/app_state.dart';
 import '../drift/drift_trash_repository.dart';
 import 'database_providers.dart';
@@ -13,7 +13,7 @@ import '../repositories/trash_repository.dart';
 
 /// Bản release phải nối repository thật (M2); chỉ debug/test dùng bản giả.
 final trashRepositoryProvider = Provider<TrashRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider), removeFiles: deleteLocalFiles);
+  if (ref.watch(useLocalDataProvider)) return DriftTrashRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), outbox: ref.watch(outboxRecorderProvider), removeFiles: ref.read(localFileRemoverProvider));
   return FakeTrashRepository(FakeTrashScenario.normal, ref.watch(clockProvider), ref.watch(eventNotesRepositoryProvider));
 });
 
@@ -35,6 +35,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
   Future<List<TrashedNote>> build() {
     // Ghi chú bị xóa ở máy khác tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
     _reload = SilentReload(
+      hold: () => ref.keepAlive().close,
       load: () async {
         await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
         return _load(watch: false);

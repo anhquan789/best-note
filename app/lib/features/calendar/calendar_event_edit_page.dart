@@ -332,7 +332,7 @@ class _EditFormState extends ConsumerState<_EditForm> with CloseWhenShown {
       container.read(hapticsProvider).success();
       messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : (widget.isNew ? l10n.calQuickCreated(_title.text.trim()) : l10n.calSavedChanges))));
+        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, container.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : (widget.isNew ? l10n.calQuickCreated(_title.text.trim()) : l10n.calSavedChanges))));
       _snapshotSaved = true;
       closeWhenShown();
     } on CalendarException catch (e) {
@@ -375,7 +375,10 @@ class _EditFormState extends ConsumerState<_EditForm> with CloseWhenShown {
         context.go('/calendar');
       }
     } on CalendarException catch (e) {
-      if (!mounted) return;
+      if (!mounted) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+        return;
+      }
       setState(() {
         _busy = false;
         _failure = l10n.errMsg(e.message);

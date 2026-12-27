@@ -39,7 +39,7 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
     ('users', context.l10n.authDelInfo2Title, context.l10n.authDelInfo2Text),
     ('note', context.l10n.authDelInfo3Title, context.l10n.authDelInfo3Text),
     ('link', context.l10n.authDelInfo4Title, context.l10n.authDelInfo4Text),
-    ('bell_off', context.l10n.authDelInfo5Title, context.l10n.authDelInfo5Text),
+    ('logout', context.l10n.authDelInfo5Title, context.l10n.authDelInfo5Text),
   ];
 
   int? _open;

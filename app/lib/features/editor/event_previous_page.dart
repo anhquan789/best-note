@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -37,21 +38,25 @@ class _EventNotePreviousPageState extends ConsumerState<EventNotePreviousPage> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _carry(NoteDocument prev) async {
-    final args = EditorArgs(noteId: widget.noteId);
+    final noteId = widget.noteId;
+    final args = EditorArgs(noteId: noteId);
     // Giữ phiên soạn thảo sống trong lúc mang việc sang rồi lưu ngay để không mất.
     final hold = ref.listenManual(editorProvider(args), (_, _) {});
+    final gone = LateToast(context);
+    final failed = context.l10n.seriesCreateFailed;
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
-      await ref.read(editorProvider(args).future);
-      final n = ref.read(editorProvider(args).notifier).carryOver(prev);
+      await container.read(editorProvider(args).future);
+      final n = container.read(editorProvider(args).notifier).carryOver(prev);
       if (n > 0) {
-        await ref.read(editorProvider(args).notifier).flush();
-        ref.invalidate(noteDocumentProvider(widget.noteId));
+        await container.read(editorProvider(args).notifier).flush();
+        container.invalidate(noteDocumentProvider(noteId));
       }
       if (!mounted) return;
       _toast(n > 0 ? context.l10n.seriesCarried(n) : context.l10n.seriesCarryNothing);
       if (n > 0) setState(() => _showPrev = false);
     } catch (_) {
-      if (mounted) _toast(context.l10n.seriesCreateFailed);
+      mounted ? _toast(failed) : gone.show(failed);
     } finally {
       hold.close();
     }

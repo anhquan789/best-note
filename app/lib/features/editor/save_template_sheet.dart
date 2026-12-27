@@ -67,14 +67,18 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> with Close
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }
 
+    final container = ProviderScope.containerOf(context, listen: false);
+    final hold = container.listen(templatesProvider, (_, _) {}); // đóng bảng giữa chừng vẫn lưu xong
     try {
-      await ref.read(templatesProvider.future); // để kiểm trùng tên với danh sách đã tải
-      await ref.read(templatesProvider.notifier).create(_name.text, templateBlocksOf(doc));
+      await container.read(templatesProvider.future); // để kiểm trùng tên với danh sách đã tải
+      await container.read(templatesProvider.notifier).create(_name.text, templateBlocksOf(doc));
       closeWhenShown(true);
     } on TemplateException catch (e) {
       failed(l10n.errMsg(e.message));
     } catch (_) {
       failed(l10n.errMsg(ErrCode.actionFailed.msg));
+    } finally {
+      hold.close();
     }
   }
 

@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../l10n/admin_l10n.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -183,6 +184,7 @@ class _JoinViewState extends State<JoinView> {
 
   Future<void> _join() async {
     if (_joining || _joined) return;
+    final gone = LateToast(context);
     setState(() {
       _joining = true;
       _failure = null;
@@ -191,7 +193,8 @@ class _JoinViewState extends State<JoinView> {
       await widget.onJoin();
       if (mounted) setState(() => _joined = true);
     } on WorkspaceException catch (e) {
-      if (mounted) setState(() => _failure = context.l10n.errMsg(e.message));
+      if (!mounted) return gone.show(gone.l10n.errMsg(e.message));
+      setState(() => _failure = context.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _joining = false);
     }

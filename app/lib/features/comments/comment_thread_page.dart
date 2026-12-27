@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import '../../l10n/note_text_l10n.dart';
 import '../../core/state/today.dart';
@@ -49,12 +50,14 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _run(Future<Object?> Function() action, {VoidCallback? ok}) async {
+    final gone = LateToast(context);
     setState(() => _busy = true);
     try {
       await action();
       ok?.call();
     } on CommentException catch (e) {
-      if (mounted) _toast(e.error == CommentError.forbidden ? context.l10n.commentsForbidden : (e.error == CommentError.invalid ? context.l10n.commentsInvalid : context.l10n.commentsFailed));
+      final text = e.error == CommentError.forbidden ? gone.l10n.commentsForbidden : (e.error == CommentError.invalid ? gone.l10n.commentsInvalid : gone.l10n.commentsFailed);
+      mounted ? _toast(text) : gone.show(text);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

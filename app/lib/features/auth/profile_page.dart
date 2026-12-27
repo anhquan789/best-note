@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/busy_lock.dart';
 import 'package:best_note/l10n/l10n.dart';
@@ -63,6 +64,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _save() async {
+    final gone = LateToast(context);
+    final device = ref.read(deviceTzProvider);
+    final tzPref = ref.read(profileTzProvider.notifier);
     setState(() => _busy = true);
     try {
       final name = _name.text.trim();
@@ -71,9 +75,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       final publish = ref.read(publishProfileNameProvider);
       if (renamed) await ref.read(membersProvider.notifier).renameMe(name);
       if (_tz != _origTz) {
-        final tzPref = ref.read(profileTzProvider.notifier);
         // Múi giờ của máy không nằm trong danh sách cố định: chọn nó nghĩa là theo máy.
-        !profileTimeZones.contains(_tz) && _tz == ref.read(deviceTzProvider) ? tzPref.followDevice() : tzPref.set(_tz);
+        !profileTimeZones.contains(_tz) && _tz == device ? tzPref.followDevice() : tzPref.set(_tz);
       }
       var shared = true;
       if (renamed && publish != null) {
@@ -92,7 +95,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       });
       _toast(shared ? context.l10n.authProfileSaved : context.l10n.authProfileNotShared);
     } on MemberException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
