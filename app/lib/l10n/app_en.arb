@@ -3982,5 +3982,6 @@
   "exportLimitHuge": "Notes larger than {max} KB will be skipped on import: {count}.",
   "exportLimitKeep": "You can still create the file to keep.",
   "exportLimitUnzipped": "The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back.",
-  "dbWriteFailed": "Couldn't save the change on this device. Please try again."
+  "dbWriteFailed": "Couldn't save the change on this device. Please try again.",
+  "syncQueueMore": "{count} more changes"
 }
