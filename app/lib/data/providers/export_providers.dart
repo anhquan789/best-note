@@ -1,11 +1,12 @@
 import 'dart:async';
 import 'dart:io' show Directory;
 
-import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:flutter/foundation.dart' show TargetPlatform, compute, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart' show getTemporaryDirectory;
 
 import '../../core/router/guards.dart' show sessionProvider;
+import '../export/export_job.dart';
 import '../export/export_leftovers.dart';
 import '../export/import_limits.dart';
 import '../export/json_export.dart';
@@ -14,7 +15,6 @@ import '../export/local_note_file_sink.dart';
 import '../export/note_file_sink.dart';
 import '../export/share_plus_gateway.dart';
 import '../export/workspace_archive.dart';
-import '../export/zip_store.dart';
 import '../fake/fake_note_file_sink.dart';
 import 'database_providers.dart';
 import 'note_lock_providers.dart';
@@ -53,33 +53,57 @@ final exportCleanupProvider = Provider<void>((ref) {
 /// Tạo tệp zip xuất không gian đang mở từ DB trên máy. Ghi chú khóa + ẩn xem trước bị che nội dung. Ghi đè được trong test.
 typedef WorkspaceArchiveRunner = Future<ExportedNote> Function(ExportInclude include, ExportFormat format);
 
+/// Chạy việc nặng của màn xuất ở isolate khác (Q352). Ghi đè được trong test.
+typedef ExportOffload = Future<R> Function<M, R>(R Function(M) job, M message);
+
+final exportOffloadProvider = Provider<ExportOffload>((ref) => <M, R>(R Function(M) job, M message) => compute(job, message));
+
+/// Đọc dữ liệu cần xuất MỘT lần và gom phần phụ thuộc Riverpod; phần còn lại là việc thuần ([ExportJob]).
+Future<({ExportJob job, String name, DateTime now})> _loadExport(Ref ref, ExportInclude include, ExportFormat format) async {
+  final now = ref.read(clockProvider)();
+  final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';
+  final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: now);
+  final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
+  return (job: (data: data, include: include, format: format, hidden: hidden), name: name, now: now);
+}
+
+Future<R> _run<R>(Ref ref, R Function(ExportJob) work, ExportJob job) async => isLargeExport(job.data) ? ref.read(exportOffloadProvider)(work, job) : work(job);
+
+/// Ước tính dung lượng và kiểm giới hạn nhập của một lựa chọn. Hai nơi hỏi cùng lúc thì dùng chung một lượt đọc DB (Q352); xong rồi
+/// thì quên, lần hỏi sau đọc lại.
+final _exportAnalysisProvider = Provider<Future<ExportAnalysis> Function(ExportInclude, ExportFormat)>((ref) {
+  final running = <Object, Future<ExportAnalysis>>{};
+  return (include, format) {
+    final key = (ref.read(appDatabaseProvider), include.notes, include.events, format);
+    final current = running[key];
+    if (current != null) return current;
+    final next = _loadExport(ref, include, format).then((x) => _run(ref, analyzeExport, x.job));
+    running[key] = next;
+    void forget(Object? _) => running.remove(key);
+    next.then(forget, onError: forget);
+    return next;
+  };
+});
+
 /// Ước tính dung lượng tệp xuất theo lựa chọn và định dạng (dựng gói trong bộ nhớ rồi cộng kích thước các tệp; chưa nén nên là cận trên).
 /// Ghi chú khóa + ẩn xem trước được che như khi xuất thật. Ghi đè được trong test.
 typedef WorkspaceSizeEstimator = Future<int> Function(ExportInclude include, ExportFormat format);
 
-final workspaceExportSizeProvider = Provider<WorkspaceSizeEstimator>((ref) => (include, format) async {
-      final now = ref.read(clockProvider)();
-      final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';
-      final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: now);
-      final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
-      return estimateArchiveBytes(buildArchive(data, include: include, format: format, hiddenNoteIds: hidden));
-    });
+final workspaceExportSizeProvider = Provider<WorkspaceSizeEstimator>((ref) {
+  final analyze = ref.watch(_exportAnalysisProvider);
+  return (include, format) async => (await analyze(include, format)).bytes;
+});
 
 /// Phần nào của gói sắp xuất mà bộ nhập không nhận (Q345). Ghi đè được trong test.
 typedef WorkspaceLimitChecker = Future<List<ImportLimitIssue>> Function(ExportInclude include, ExportFormat format);
 
-final workspaceImportLimitsProvider = Provider<WorkspaceLimitChecker>((ref) => (include, format) async {
-      final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';
-      final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: ref.read(clockProvider)());
-      final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
-      return importLimitIssues(data, include: include, format: format, hiddenNoteIds: hidden);
-    });
+final workspaceImportLimitsProvider = Provider<WorkspaceLimitChecker>((ref) {
+  final analyze = ref.watch(_exportAnalysisProvider);
+  return (include, format) async => (await analyze(include, format)).issues;
+});
 
 final workspaceArchiveRunnerProvider = Provider<WorkspaceArchiveRunner>((ref) => (include, format) async {
-      final now = ref.read(clockProvider)();
-      final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';
-      final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: now);
-      final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
-      final files = buildArchive(data, include: include, format: format, hiddenNoteIds: hidden);
-      return ExportedNote(fileName: archiveName(name, now), bytes: zipStore(files), mimeType: 'application/zip');
+      final x = await _loadExport(ref, include, format);
+      final bytes = await _run(ref, zipExport, x.job);
+      return ExportedNote(fileName: archiveName(x.name, x.now), bytes: bytes, mimeType: 'application/zip');
     });
