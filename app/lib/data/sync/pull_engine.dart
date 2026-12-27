@@ -161,7 +161,9 @@ class PullEngine {
           });
       if (done.isNotEmpty) await db.syncDeferred.removeAll(entity, done.toList());
       return done;
-    } on Exception {
+    } on Exception catch (e) {
+      // Hết chỗ: SQLite đã hủy cả giao dịch của trang, ghi từng mục tiếp là ghi lẻ ngoài giao dịch.
+      if (isDiskFull(e)) rethrow;
       return const {};
     }
   }
