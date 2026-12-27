@@ -49,7 +49,7 @@ void _show(OverlayState overlay, _Board board) {
                   keep: true,
                   onDone: () {
                     board.kept.remove(m);
-                    _show(overlay, board);
+                    _dropped(overlay, board);
                   }),
             if (board.toast case final m?)
               _SheetMessage(
@@ -57,7 +57,7 @@ void _show(OverlayState overlay, _Board board) {
                   message: m.text,
                   onDone: () {
                     if (board.toast == m) board.toast = null;
-                    _show(overlay, board);
+                    _dropped(overlay, board);
                   }),
           ]),
         ),
@@ -67,6 +67,9 @@ void _show(OverlayState overlay, _Board board) {
   board.entry = entry;
   overlay.insert(entry);
 }
+
+/// Vừa tắt một câu: còn câu khác thì chỉ dựng lại tại chỗ, để trình đọc màn hình không đọc lại câu đang đứng.
+void _dropped(OverlayState overlay, _Board board) => board.kept.isEmpty && board.toast == null ? _show(overlay, board) : board.entry?.markNeedsBuild();
 
 class _SheetMessage extends StatefulWidget {
   const _SheetMessage({super.key, required this.message, required this.onDone, this.keep = false});

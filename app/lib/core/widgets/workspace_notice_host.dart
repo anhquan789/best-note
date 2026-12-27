@@ -43,28 +43,22 @@ class WorkspaceNoticeHost extends ConsumerWidget {
   }
 
   /// Đang mở bảng hay hộp thoại thì báo ở lớp trên cùng (Q324), không thì `SnackBar`. [replace]: nhiều lần hỏng liền nhau chỉ hiện một câu.
-  /// [keep]: câu nói dữ liệu đã mất, đứng tới khi người dùng tắt.
+  /// [keep]: câu nói dữ liệu đã mất, đứng tới khi người dùng tắt; luôn ở lớp trên cùng, vì `SnackBar` đứng mãi sẽ chặn hàng đợi thông báo
+  /// của các màn khác (cả nút "Hoàn tác").
   void _say(BuildContext context, String text, {bool keep = false, bool replace = true}) {
-    final modal = _openModal(context);
-    if (modal != null) return showSheetMessage(modal, text, keep: keep);
+    final (:modal, :page) = _openRoutes(context);
+    final top = modal ?? (keep ? page : null);
+    if (top != null) return showSheetMessage(top, text, keep: keep);
     final messenger = ScaffoldMessenger.of(context);
-    if (keep) return _keepSnack(messenger, text);
     if (replace) messenger.hideCurrentSnackBar();
     messenger.showSnackBar(SnackBar(content: Text(text)));
   }
 
-  /// Màn khác tắt SnackBar đang hiện để báo việc của nó thì câu này xếp hàng hiện lại; chỉ người dùng đóng hoặc vuốt mới hết.
-  void _keepSnack(ScaffoldMessengerState messenger, String text) {
-    messenger.showSnackBar(SnackBar(content: Text(text), persist: true, showCloseIcon: true)).closed.then((reason) {
-      if (reason != SnackBarClosedReason.dismiss && reason != SnackBarClosedReason.swipe && messenger.mounted) _keepSnack(messenger, text);
-    });
-  }
-
-  /// Ngữ cảnh trong bảng/hộp thoại đang mở (ở navigator bất kỳ bên dưới host, bỏ qua nhánh đang ẩn); null nếu không có.
-  BuildContext? _openModal(BuildContext host) {
-    BuildContext? found;
+  /// Ngữ cảnh trong bảng/hộp thoại đang mở (ở navigator bất kỳ bên dưới host, bỏ qua nhánh đang ẩn; null nếu không có) và trong màn đang mở.
+  ({BuildContext? modal, BuildContext? page}) _openRoutes(BuildContext host) {
+    BuildContext? modal, page;
     void visit(Element e) {
-      if (found != null) return;
+      if (modal != null) return;
       final w = e.widget;
       if (w is Offstage && w.offstage) return;
       if (e is StatefulElement && e.state is NavigatorState) {
@@ -73,12 +67,12 @@ class WorkspaceNoticeHost extends ConsumerWidget {
           top = r;
           return true; // chỉ để đọc route trên cùng, không đóng gì
         });
-        if (top case final PopupRoute<dynamic> p) found = p.subtreeContext;
+        if (top case final ModalRoute<dynamic> r) r is PopupRoute ? modal = r.subtreeContext : page ??= r.subtreeContext;
       }
       e.visitChildren(visit);
     }
 
     host.visitChildElements(visit);
-    return found;
+    return (modal: modal, page: page);
   }
 }
