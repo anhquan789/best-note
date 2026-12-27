@@ -2440,6 +2440,8 @@
   "attachmentActionFailed": "実行できませんでした。後でもう一度お試しください。",
   "imageDeleteFailed": "画像を削除できませんでした。後でもう一度お試しください。",
   "authChooseSignedIn": "ログインしました",
+  "authChooseSignedInTrial": "この端末のみで利用中（アカウント未ログイン）",
+  "authChooseJoinHintTrial": "試用版にはまだサーバーがないため、招待は開けません。この端末上でワークスペースを作成することはできます。",
   "authChooseTitle": "どのように始めますか？",
   "authChooseLead": "チームでカレンダーとノートを共有するには、ワークスペースが必要です。",
   "authChooseLater": "あとで — まずアプリへ",

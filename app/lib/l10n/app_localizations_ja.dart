@@ -7684,6 +7684,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authChooseSignedIn => 'ログインしました';
 
   @override
+  String get authChooseSignedInTrial => 'この端末のみで利用中（アカウント未ログイン）';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      '試用版にはまだサーバーがないため、招待は開けません。この端末上でワークスペースを作成することはできます。';
+
+  @override
   String get authChooseTitle => 'どのように始めますか？';
 
   @override

@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/guards.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
-import '../../data/providers/auth_providers.dart' show currentAccountProvider;
+import '../../data/providers/auth_providers.dart' show currentAccountProvider, localAuthModeProvider;
 import '../../data/workspace/workspace_policy.dart' show initialOf;
 import 'widgets/auth_widgets.dart';
 
@@ -65,7 +65,7 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                 ),
                 const SizedBox(width: AppTokens.d14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(context.l10n.authChooseSignedIn, style: ts(t.ink3, AppTokens.tSm)),
+                  Text(ref.watch(localAuthModeProvider) ? context.l10n.authChooseSignedInTrial : context.l10n.authChooseSignedIn, style: ts(t.ink3, AppTokens.tSm)),
                   Text(who, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.2, ls: -0.3)),
                 ])),
               ]),
@@ -76,7 +76,7 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
               const SizedBox(height: AppTokens.s5),
               _CreateCard(onTap: () => context.push('/workspace/create')),
               const SizedBox(height: AppTokens.d14),
-              _JoinCard(controller: _link, onOpen: _openInvite),
+              _JoinCard(controller: _link, onOpen: _openInvite, trial: ref.watch(localAuthModeProvider)),
               const SizedBox(height: AppTokens.s6),
               Center(
                 child: GestureDetector(
@@ -144,9 +144,12 @@ class _CreateCard extends StatelessWidget {
 }
 
 class _JoinCard extends StatelessWidget {
-  const _JoinCard({required this.controller, required this.onOpen});
+  const _JoinCard({required this.controller, required this.onOpen, required this.trial});
   final TextEditingController controller;
   final VoidCallback onOpen;
+
+  /// Bản dùng thử (phiên cục bộ): lời mời chưa mở được nên không hứa (Q360).
+  final bool trial;
 
   @override
   Widget build(BuildContext context) {
@@ -171,7 +174,7 @@ class _JoinCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(context.l10n.authChooseJoin, style: ts(t.ink, AppTokens.tH, w: FontWeight.w700)),
                 const SizedBox(height: AppTokens.s1),
-                Text(context.l10n.authChooseJoinHint, style: ts(t.ink3, AppTokens.tSm, h: 1.7)),
+                Text(trial ? context.l10n.authChooseJoinHintTrial : context.l10n.authChooseJoinHint, style: ts(t.ink3, AppTokens.tSm, h: 1.7)),
               ]),
             ),
           ]),

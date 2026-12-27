@@ -8001,6 +8001,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authChooseSignedIn => 'Đăng nhập thành công';
 
   @override
+  String get authChooseSignedInTrial =>
+      'Đang dùng trên máy này (chưa đăng nhập tài khoản)';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      'Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.';
+
+  @override
   String get authChooseTitle => 'Bắt đầu thế nào?';
 
   @override

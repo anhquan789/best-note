@@ -14313,6 +14313,18 @@ abstract class AppLocalizations {
   /// **'Đăng nhập thành công'**
   String get authChooseSignedIn;
 
+  /// No description provided for @authChooseSignedInTrial.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang dùng trên máy này (chưa đăng nhập tài khoản)'**
+  String get authChooseSignedInTrial;
+
+  /// No description provided for @authChooseJoinHintTrial.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.'**
+  String get authChooseJoinHintTrial;
+
   /// No description provided for @authChooseTitle.
   ///
   /// In vi, this message translates to:
