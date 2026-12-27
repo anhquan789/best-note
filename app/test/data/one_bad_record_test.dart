@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:best_note/core/utils/zoned_time.dart';
+import 'package:best_note/core/utils/inline_spans.dart';
 import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/drift/drift_calendar_repository.dart';
@@ -127,6 +128,26 @@ void main() {
       final again = await r.load(saved.id);
       final sent = (documentPayload(again)['blocks']! as List).last as Map;
       expect(jsonDecode(jsonEncode(sent)), raw);
+    });
+
+    test('cập nhật app xong đã biết kiểu khối: khối lưu từ trước thành khối thường, sửa được', () async {
+      final r = repo();
+      final created = await r.create(const NoteDocument(id: 'n', title: 't', blocks: [DocBlock(id: 'a', kind: DocBlockKind.paragraph, text: 'x')]));
+      // Bản app cũ chưa biết kiểu này đã cất nguyên JSON.
+      await db.customStatement('UPDATE note_blocks SET kind = -1, body = ? WHERE block_id = ?', ['{"id":"a","kind":"table","cells":[["1","2"]],"header":false}', 'a']);
+      final b = (await r.load(created.id)).blocks.single;
+      expect((b.isForeign, b.kind, b.headerRow), (false, DocBlockKind.table, false));
+      expect(b.cells, [['1', '2']]);
+    });
+
+    test('dòng chỉ số kiểu lạ giữ cả màu tô và định dạng khi lưu', () async {
+      final r = repo();
+      final created = await r.create(const NoteDocument(id: 'n', title: 't', blocks: [DocBlock(id: 'a', kind: DocBlockKind.paragraph, text: 'nội dung', highlight: 2, spans: [StyleSpan(0, 3, styleBold)])]));
+      await db.customStatement('UPDATE note_blocks SET kind = 42 WHERE block_id = ?', ['a']);
+      Future<List<Object?>> row() async => (await db.customSelect('SELECT kind, body, highlight, spans FROM note_blocks').getSingle()).data.values.toList();
+      final before = await row();
+      await r.save((await r.load(created.id)).copyWith(title: 'mới'));
+      expect(await row(), before);
     });
 
     test('dòng trong máy mang chỉ số kiểu lạ: mở rồi lưu không đổi chỉ số và chữ', () async {
