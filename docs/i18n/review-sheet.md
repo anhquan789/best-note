@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3869 chuỗi; pháp lý 53; có tham số/số nhiều 377; còn lại 3439; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3871 chuỗi; pháp lý 53; có tham số/số nhiều 378; còn lại 3440; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3869 chuỗi; pháp lý 53; có tham số/số nhiều 377; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (377)
+## Chuỗi có tham số hoặc số nhiều (378)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -300,6 +300,7 @@ Tổng: 3869 chuỗi; pháp lý 53; có tham số/số nhiều 377; còn lại 3
 | `imageNotImage` | image | (nhóm: image) | Chỉ thêm được ảnh ở đây: “{name}” không phải ảnh. | Only images can be added here: “{name}” isn't an image. | ここには画像のみ追加できます。「{name}」は画像ではありません。 | {name} |  |
 | `authConsentTitle` | auth | (nhóm: auth) | Bạn có muốn giúp cải thiện {app}? | Would you like to help improve {app}? | {app} の改善にご協力いただけますか？ | {app} |  |
 | `authDelDoneLead` | auth | (nhóm: auth) | Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng {app}. | You were signed out of this device. Thanks for using {app}. | この端末からログアウトしました。{app} をご利用いただきありがとうございました。 | {app} |  |
+| `authDelDoneLeadTrial` | auth | (nhóm: auth) | Bản thử không có máy chủ nên chưa có tài khoản nào bị xóa. Bạn chỉ được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng {app}. | The trial build has no server, so no account was deleted. You were only signed out of this device. Thanks for using {app}. | 試用版にはサーバーがないため、アカウントは削除されていません。この端末からログアウトしただけです。{app} をご利用いただきありがとうございました。 | {app} |  |
 | `authWelcomeTitle` | auth | (nhóm: auth) | Chào mừng đến {app} | Welcome to {app} | {app} へようこそ | {app} |  |
 | `authDelOwnerRemain` | auth | (nhóm: auth) | Còn {n} việc cần xử lý | {n, plural, =1{1 task left to handle} other{{n} tasks left to handle}} | 対応が必要なもの：{n}件 | {n} |  |
 | `authConsentIncluded` | auth | (nhóm: auth) | {label}: có | {label}: included | {label}：あり | {label} |  |
@@ -452,7 +453,7 @@ Tổng: 3869 chuỗi; pháp lý 53; có tham số/số nhiều 377; còn lại 3
 | `exportLimitFiles` | export | (nhóm: export) | Gói có {count} tệp, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | The archive has {count} files, over the limit of {max} per import: it can’t be imported back. | ファイル数が{count}件で、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
 | `exportLimitHuge` | export | (nhóm: export) | {count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại. | Notes larger than {max} KB will be skipped on import: {count}. | {max} KBを超えるノート{count}件は、読み込み直すときに除外されます。 | {count}, {max} |  |
 
-## Còn lại (3439)
+## Còn lại (3440)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2650,6 +2651,7 @@ Tổng: 3869 chuỗi; pháp lý 53; có tham số/số nhiều 377; còn lại 3
 | `authDelDone1` | auth | (nhóm: auth) | Bản thử: chưa xóa gì thật, bạn chỉ bị đăng xuất khỏi thiết bị này | Trial build: nothing was really deleted; you were only signed out of this device | 試用版：実際には何も削除されず、この端末からログアウトしただけです |  |  |
 | `authDelDone2` | auth | (nhóm: auth) | Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ | No sign-in access was revoked because this build has no server | このビルドにはサーバーがないため、ログイン権限は取り消されていません |  |  |
 | `authDelDoneTitle` | auth | (nhóm: auth) | Tài khoản đã được xóa | Your account was deleted | アカウントを削除しました |  |  |
+| `authDelDoneTitleTrial` | auth | (nhóm: auth) | Đã đăng xuất (bản thử) | Signed out (trial build) | ログアウトしました（試用版） |  |  |
 | `authDelDoneNote` | auth | (nhóm: auth) | Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được. | If you change your mind you can sign up again — but it will be a new account and the old data can't be restored. | 気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。 |  |  |
 | `authDelDoneBack` | auth | (nhóm: auth) | Về màn hình đăng nhập | Back to sign in | ログイン画面へ戻る |  |  |
 | `authDelOwnerTitle` | auth | (nhóm: auth) | Xử lý không gian của bạn | Take care of your workspaces | ワークスペースの対応 |  |  |
