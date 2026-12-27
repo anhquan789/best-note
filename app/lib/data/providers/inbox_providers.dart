@@ -30,26 +30,31 @@ class InboxNotifier extends AsyncNotifier<List<InboxItem>> {
     }
   }
 
-  Future<void> markRead(String id) async {
+  /// false: máy chủ không nhận, đã trở lại chưa đọc (màn phải nói cho người dùng, Q356).
+  Future<bool> markRead(String id) async {
     final base = await future;
     final target = base.where((e) => e.id == id).firstOrNull;
-    if (target == null || target.read) return;
+    if (target == null || target.read) return true;
     state = AsyncData(ib.markRead(base, id));
     try {
       await ref.read(inboxRepositoryProvider)!.markRead(id);
+      return true;
     } catch (_) {
       state = AsyncData(base);
+      return false;
     }
   }
 
-  Future<void> markAllRead() async {
+  Future<bool> markAllRead() async {
     final base = await future;
-    if (ib.unreadCount(base) == 0) return;
+    if (ib.unreadCount(base) == 0) return true;
     state = AsyncData(ib.markAllRead(base));
     try {
       await ref.read(inboxRepositoryProvider)!.markAllRead();
+      return true;
     } catch (_) {
       state = AsyncData(base);
+      return false;
     }
   }
 }

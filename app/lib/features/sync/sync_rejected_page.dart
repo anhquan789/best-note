@@ -79,7 +79,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTokens.rXl)),
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: SingleChildScrollView(primary: false, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(context.l10n.syncDiscardTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25)),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.syncDiscardBody, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
@@ -87,7 +87,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
             PillButton(label: context.l10n.syncDiscard, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)),
             const SizedBox(height: AppTokens.s2),
             PillButton(label: context.l10n.syncCancel, kind: BtnKind.text, onTap: () => Navigator.of(ctx).pop(false)),
-          ]),
+          ])),
         ),
       ),
     );

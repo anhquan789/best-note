@@ -42,6 +42,7 @@
 | [calendar-tz-dst-wiring](calendar-tz-dst-wiring/README.md) | Đổi múi giờ giữ đúng thời điểm và đẩy giờ khỏi khoảng nhảy giờ mùa hè | WP-08 | `SCR-CAL-TZ`, `SCR-CAL-TIME` |
 | [calendar-week-numbers](calendar-week-numbers/README.md) | Hiện số tuần ISO ở lịch tháng |  |  |
 | [cleared-fields-sync](cleared-fields-sync/README.md) | Bỏ lời nhắc, bỏ giờ, tắt lặp phải đồng bộ (tìm thấy ở Q275) |  |  |
+| [clipped-text-sheets](clipped-text-sheets/README.md) | Quét chữ bị cắt ở bảng trượt, hộp thoại và trạng thái lỗi/trống/ngoại tuyến (Q350) |  |  |
 | [clipped-text-sweep](clipped-text-sweep/README.md) | Quét chữ bị cắt ở mọi màn (200%, 300 px, 402 px) |  |  |
 | [comments-filters-counts](comments-filters-counts/README.md) | Danh sách bình luận: số đếm, bộ lọc và thẻ luồng đầy đủ hơn | WP-19 | `SCR-CMT-LIST` |
 | [comments-paging](comments-paging/README.md) | Tải bình luận theo con trỏ và báo mất quyền |  |  |
@@ -144,6 +145,7 @@
 | [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
 | [import-calendar](import-calendar/README.md) | Q292: nhập sự kiện, việc và mẫu |  |  |
 | [import-folders](import-folders/README.md) | Q290: nhập giữ thư mục |  |  |
+| [import-keeps-everything](import-keeps-everything/README.md) | Nhập lại bản sao lưu không mất dữ liệu (Q353) |  |  |
 | [import-notes](import-notes/README.md) | Q283: nhập ghi chú |  |  |
 | [import-zip](import-zip/README.md) | Q286: nhập thẳng gói zip |  |  |
 | [intro-honest-copy](intro-honest-copy/README.md) | Trang giới thiệu nói đúng điều app làm được |  |  |
@@ -286,6 +288,7 @@
 | [transfer-show-target](transfer-show-target/README.md) | Màn xác nhận chuyển quyền cho thấy người nhận |  |  |
 | [trash-auto-purge](trash-auto-purge/README.md) | Q264: tự xóa hẳn ghi chú cá nhân quá 30 ngày trong thùng rác |  |  |
 | [trash-name-and-invite-cta](trash-name-and-invite-cta/README.md) | Q266: tên người xóa ở Thùng rác và nút mời sau khi tạo không gian |  |  |
+| [trial-delete-wording](trial-delete-wording/README.md) | Bản dùng thử: lời xóa tài khoản nói đúng (Q355) |  |  |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |

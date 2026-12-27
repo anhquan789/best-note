@@ -131,6 +131,9 @@ class _HourGridState extends State<HourGrid> {
     Widget cols(Widget Function(int i) cell) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [SizedBox(width: gw), for (var i = 0; i < n; i++) Expanded(child: cell(i))]);
 
     return Column(children: [
+      // Chữ lớn làm hàng thứ và dải cả ngày cao: giới hạn lại và cho cuộn để lưới giờ còn chỗ, không tràn (Q350).
+      ...(() {
+        final head = <Widget>[
       if (onSelectDay != null)
         Container(
           decoration: BoxDecoration(border: Border(bottom: BorderSide(color: t.line))),
@@ -190,6 +193,9 @@ class _HourGridState extends State<HourGrid> {
               ),
           ]),
         ),
+        ];
+        return MediaQuery.textScalerOf(context).scale(10) > 15 ? [Flexible(child: SingleChildScrollView(child: Column(children: head)))] : head;
+      }()),
       Expanded(
         child: SingleChildScrollView(
           controller: controller,

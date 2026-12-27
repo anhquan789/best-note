@@ -1,4 +1,6 @@
 import 'data/providers/export_providers.dart';
+import 'data/providers/write_failure_provider.dart';
+import 'core/error/write_failure.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb, kReleaseMode;
 import 'data/providers/recent_notes_providers.dart';
 import 'data/providers/privacy_center_providers.dart';
@@ -55,7 +57,8 @@ import 'data/storage/orphan_attachment_sweeper.dart';
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
 Future<void> bootstrap(AppEnv env) async {
   // Mọi thứ chạy trong một vùng bảo vệ: lỗi chưa bắt vào nhật ký cục bộ (không nội dung người dùng) thay vì làm sập app.
-  CrashReporter reporter = LocalCrashReporter(log: ErrorLog(), now: DateTime.now);
+  void Function(Object) onWriteFailure = (_) {}; // nối vào giao diện sau khi có container (Q356)
+  CrashReporter reporter = AnnouncingReporter(LocalCrashReporter(log: ErrorLog(), now: DateTime.now), (e) => onWriteFailure(e));
   await runGuarded(reporter, () async {
     WidgetsFlutterBinding.ensureInitialized();
     // Firebase theo flavor; lỗi hoặc thiếu cấu hình (prod) thì app vẫn chạy ngoại tuyến.
@@ -74,11 +77,14 @@ Future<void> bootstrap(AppEnv env) async {
     await initFormats();
     final log = ErrorLog.fromJson(prefs.getString(_errorLogKey));
     late final ProviderContainer container;
-    reporter = LocalCrashReporter(
-      log: log,
-      now: DateTime.now,
-      currentScreen: () => redactRoute(container.read(routerProvider).routerDelegate.currentConfiguration.uri.toString()),
-      onChanged: (l) => prefs.setString(_errorLogKey, l.toJson()),
+    reporter = AnnouncingReporter(
+      LocalCrashReporter(
+        log: log,
+        now: DateTime.now,
+        currentScreen: () => redactRoute(container.read(routerProvider).routerDelegate.currentConfiguration.uri.toString()),
+        onChanged: (l) => prefs.setString(_errorLogKey, l.toJson()),
+      ),
+      (e) => onWriteFailure(e),
     );
     installGlobalErrorHandling(reporter);
     container = ProviderContainer(overrides: [
@@ -94,6 +100,7 @@ Future<void> bootstrap(AppEnv env) async {
       // Debug tự nâng lên chủ sở hữu để thử mọi nút; release dùng vai trò thật (mặc định ít quyền nhất).
       bootRoleOverride(),
     ]);
+    onWriteFailure = (e) => container.read(writeFailureProvider.notifier).report(e);
     // Đọc múi giờ máy trước khung đầu tiên để giờ không nhảy sau khi mở.
     await container.read(deviceTzProvider.notifier).refreshForBoot();
     runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));

@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/utils/zoned_time.dart';
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/notif_permission_flow.dart';
@@ -49,7 +50,14 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
     return formatClock(lang, w.hour, w.minute);
   }
 
+  /// Đánh dấu đã đọc; không được thì báo, kể cả khi đã rời màn.
+  Future<void> _mark(LateToast late, Future<bool> Function() op) async {
+    if (!await op()) late.show(late.l10n.errActionFailed);
+  }
+
   Future<void> _open(BuildContext context, WidgetRef ref, InboxItem e) async {
+    final late = LateToast(context);
+    final inbox = ref.read(inboxProvider.notifier);
     if (e.hidden) {
       await showEventSheet<void>(context, (ctx) {
         final t = ctx.tokens;
@@ -68,7 +76,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
         );
       });
     }
-    await ref.read(inboxProvider.notifier).markRead(e.id);
+    await _mark(late, () => inbox.markRead(e.id));
   }
 
   @override
@@ -119,7 +127,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                     icon: _icon(e.kind),
                     time: _time(context.l10n.localeName, e, now, tz, day),
                     onOpen: () => _open(context, ref, e),
-                    onMarkRead: () => ref.read(inboxProvider.notifier).markRead(e.id),
+                    onMarkRead: () => _mark(LateToast(context), () => ref.read(inboxProvider.notifier).markRead(e.id)),
                   ),
               ]),
             ),
@@ -149,7 +157,7 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
                   child: GestureDetector(
                     key: const Key('mark-all'),
                     behavior: HitTestBehavior.opaque,
-                    onTap: () => ref.read(inboxProvider.notifier).markAllRead(),
+                    onTap: () => _mark(LateToast(context), ref.read(inboxProvider.notifier).markAllRead),
                     child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('check', color: t.primary))),
                   ),
                 ),

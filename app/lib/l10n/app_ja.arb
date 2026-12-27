@@ -2495,6 +2495,10 @@
   "authDelDoneTitle": "アカウントを削除しました",
   "authDelDoneLead": "この端末からログアウトしました。{app} をご利用いただきありがとうございました。",
   "@authDelDoneLead": {"placeholders": {"app": {"type": "String"}}},
+  "authDelTrialBefore": "試用版：実際には何も削除されず、この端末からログアウトするだけです",
+  "authDelDoneTitleTrial": "ログアウトしました（試用版）",
+  "authDelDoneLeadTrial": "試用版にはサーバーがないため、アカウントは削除されていません。この端末からログアウトしただけです。{app} をご利用いただきありがとうございました。",
+  "@authDelDoneLeadTrial": {"placeholders": {"app": {"type": "String"}}},
   "authDelDoneNote": "気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。",
   "authDelDoneBack": "ログイン画面へ戻る",
   "authDelInfo1Title": "プロフィール、写真、メールが削除されます",
@@ -3939,7 +3943,7 @@
   "importProgress": "読み込み中 {done}/{total}",
   "importStop": "読み込みを中止",
   "importStopped": "中止しました。何も読み込まれていません。",
-  "settingsPrefsExportReimport": "アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。 ピン留めと更新日時は読み込んだ端末にのみ残ります。ほかの端末には読み込んだ日時が表示されます。",
+  "settingsPrefsExportReimport": "アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。同期した別の端末には、ピン留めは反映されず、日付は読み込んだ日時になります。",
   "settingsPrefsExportTooBig": "このエクスポートは{mb}MBを超えるため、アプリに再び読み込めません。一部のデータを除いてください。",
   "dbRescue": "読み取れるデータを保存",
   "dbRescueBusy": "データを読み取っています…",
@@ -3977,5 +3981,6 @@
   "exportLimitFiles": "ファイル数が{count}件で、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。",
   "exportLimitHuge": "{max} KBを超えるノート{count}件は、読み込み直すときに除外されます。",
   "exportLimitKeep": "保管用のファイルは作成できます。",
-  "exportLimitUnzipped": "展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。"
+  "exportLimitUnzipped": "展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。",
+  "dbWriteFailed": "この端末に変更を保存できませんでした。もう一度お試しください。"
 }

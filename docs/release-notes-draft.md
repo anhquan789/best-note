@@ -203,6 +203,7 @@
 - Lát cuối của. _(nguồn: docs/features/i18n-data-layer-9)_
 - Nhập sự kiện, việc và mẫu. _(nguồn: docs/features/import-calendar)_
 - Nhập giữ thư mục. _(nguồn: docs/features/import-folders)_
+- Nhập lại bản sao lưu không mất dữ liệu. _(nguồn: docs/features/import-keeps-everything)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" (người chỉnh sửa trở lên): chọn tệp → xem trước → nhập → có thể Hoàn tác. _(nguồn: docs/features/import-notes)_
 - Cài đặt → Dữ liệu → "Nhập ghi chú" nhận thêm tệp.zip do app xuất. _(nguồn: docs/features/import-zip)_
 - Người mới không bị hứa đồng sửa thời gian thực, thứ app chưa có. _(nguồn: docs/features/intro-honest-copy)_
@@ -277,6 +278,7 @@
 - Chuyển quyền chủ không tự lấy lại được, nên trước khi giữ nút phải thấy rõ đang giao cho ai, kể cả khi người đó chưa đặt tên. _(nguồn: docs/features/transfer-show-target)_
 - Giao diện hứa "giữ 30 ngày rồi tự xóa hẳn" nhưng trước đây không nơi nào xóa: ghi chú quá hạn chỉ bị ẩn khỏi Thùng rác, dữ liệu vẫn nằm trên máy. _(nguồn: docs/features/trash-auto-purge)_
 - Tên người xóa ở Thùng rác và nút mời sau khi tạo không gian. _(nguồn: docs/features/trash-name-and-invite-cta)_
+- Bản dùng thử: lời xóa tài khoản nói đúng. _(nguồn: docs/features/trial-delete-wording)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
 - Cài đặt → Lịch → "Giờ làm việc": chọn giờ bắt đầu và kết thúc, chỉnh từng 30 phút bằng nút (có nhãn cho trình đọc màn hình). _(nguồn: docs/features/working-hours)_
@@ -298,6 +300,7 @@
 - auth-google: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - backlog-lint: nhánh `chore/backlog-lint` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- clipped-text-sheets: nhánh `test/clipped-text-sheets` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - clipped-text-sweep: nhánh `test/clipped-text-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-1: nhánh `chore/container-size-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-2: nhánh `chore/container-size-burndown-2` là việc nội bộ (test/chore), không đưa vào Có gì mới

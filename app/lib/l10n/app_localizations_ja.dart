@@ -7850,6 +7850,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore => '試用版：実際には何も削除されず、この端末からログアウトするだけです';
+
+  @override
+  String get authDelDoneTitleTrial => 'ログアウトしました（試用版）';
+
+  @override
+  String authDelDoneLeadTrial(String app) {
+    return '試用版にはサーバーがないため、アカウントは削除されていません。この端末からログアウトしただけです。$app をご利用いただきありがとうございました。';
+  }
+
+  @override
   String get authDelDoneNote => '気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。';
 
   @override
@@ -12462,7 +12473,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPrefsExportReimport =>
-      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。 ピン留めと更新日時は読み込んだ端末にのみ残ります。ほかの端末には読み込んだ日時が表示されます。';
+      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。同期した別の端末には、ピン留めは反映されず、日付は読み込んだ日時になります。';
 
   @override
   String settingsPrefsExportTooBig(int mb) {
@@ -12654,4 +12665,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String exportLimitUnzipped(int count, int max) {
     return '展開後のデータは$count MBで、上限の$max MBを超えています。このファイルは読み込み直せません。';
   }
+
+  @override
+  String get dbWriteFailed => 'この端末に変更を保存できませんでした。もう一度お試しください。';
 }

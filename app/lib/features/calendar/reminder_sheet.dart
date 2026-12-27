@@ -186,11 +186,12 @@ class _ReminderSheetState extends State<ReminderSheet> {
             padding: const EdgeInsets.all(AppTokens.s3),
             decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Row(children: [
+              Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, runSpacing: AppTokens.s2, children: [
+                Row(mainAxisSize: MainAxisSize.min, children: [
                 stepBtn('rm-custom-minus', 'minus', () => setState(() => _n = (_n - 1).clamp(1, _maxN)), context.l10n.calRepeatDecrease),
                 ConstrainedBox(constraints: const BoxConstraints(minWidth: AppTokens.touch), child: Center(child: Text('$_n', key: const Key('rm-custom-value'), style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800)))),
                 stepBtn('rm-custom-plus', 'plus', () => setState(() => _n = (_n + 1).clamp(1, _maxN)), context.l10n.calRepeatIncrease),
-                const Spacer(),
+                ]),
                 SizedBox(
                   width: AppTokens.d96,
                   child: KeyedSubtree(key: const Key('rm-add'), child: PillButton(label: context.l10n.calReminderAdd, kind: BtnKind.tonal, small: true, onTap: _full ? null : _add)),
