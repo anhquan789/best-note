@@ -13623,4 +13623,35 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dbFreshFail =>
       'Could not create new data. The old file is untouched; please try again.';
+
+  @override
+  String get keptHead => 'Damaged copies kept on this device';
+
+  @override
+  String get keptInfo =>
+      'They stay on this device until you delete them. The app never deletes them on its own.';
+
+  @override
+  String get keptDelete => 'Delete this copy';
+
+  @override
+  String get keptDeleteTitle => 'Delete this copy for good?';
+
+  @override
+  String get keptDeleteText =>
+      'This cannot be undone. If you still need it, save the readable part first.';
+
+  @override
+  String get keptDeleteYes => 'Delete for good';
+
+  @override
+  String get keptDeleteNo => 'Keep';
+
+  @override
+  String get keptDeleteFail =>
+      'Could not delete it. The copy is still on this device, so try again.';
+
+  @override
+  String get keptMoving =>
+      'This copy is only partly moved. Reopen the app to finish, then you can delete it.';
 }

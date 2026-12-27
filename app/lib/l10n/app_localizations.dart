@@ -23239,6 +23239,60 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại.'**
   String get dbFreshFail;
+
+  /// No description provided for @keptHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản dữ liệu hỏng đang giữ lại'**
+  String get keptHead;
+
+  /// No description provided for @keptInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Những bản này còn nằm trên máy cho tới khi bạn xóa. App không tự xóa.'**
+  String get keptInfo;
+
+  /// No description provided for @keptDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa bản này'**
+  String get keptDelete;
+
+  /// No description provided for @keptDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa hẳn bản này?'**
+  String get keptDeleteTitle;
+
+  /// No description provided for @keptDeleteText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lấy lại được. Nếu còn cần, hãy lưu phần còn đọc được trước.'**
+  String get keptDeleteText;
+
+  /// No description provided for @keptDeleteYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa hẳn'**
+  String get keptDeleteYes;
+
+  /// No description provided for @keptDeleteNo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại'**
+  String get keptDeleteNo;
+
+  /// No description provided for @keptDeleteFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xóa được. Bản này còn trên máy, hãy thử lại.'**
+  String get keptDeleteFail;
+
+  /// No description provided for @keptMoving.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được.'**
+  String get keptMoving;
 }
 
 class _AppLocalizationsDelegate

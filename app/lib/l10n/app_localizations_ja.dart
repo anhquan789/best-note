@@ -12547,4 +12547,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbFreshFail => '新しいデータを作成できませんでした。古いファイルはそのままです。もう一度お試しください。';
+
+  @override
+  String get keptHead => '保管している破損データ';
+
+  @override
+  String get keptInfo => '削除するまでこの端末に残ります。アプリが自動で削除することはありません。';
+
+  @override
+  String get keptDelete => 'この控えを削除';
+
+  @override
+  String get keptDeleteTitle => 'この控えを完全に削除しますか？';
+
+  @override
+  String get keptDeleteText => '元に戻せません。必要な場合は、先に読み取れる部分を保存してください。';
+
+  @override
+  String get keptDeleteYes => '完全に削除';
+
+  @override
+  String get keptDeleteNo => '残す';
+
+  @override
+  String get keptDeleteFail => '削除できませんでした。控えは端末に残っています。もう一度お試しください。';
+
+  @override
+  String get keptMoving => 'この控えは移動の途中です。アプリを開き直して完了させると削除できます。';
 }
