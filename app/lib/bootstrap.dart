@@ -7,6 +7,7 @@ import 'core/widgets/app_shortcuts.dart';
 import 'core/widgets/day_watcher.dart';
 import 'core/widgets/trash_auto_purge.dart';
 import 'core/widgets/app_lock_gate.dart';
+import 'core/widgets/database_gate.dart';
 import 'core/widgets/text_scale_scope.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -140,7 +141,7 @@ class BestNoteApp extends ConsumerWidget {
       locale: ref.watch(effectiveLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-      builder: (context, child) => DayWatcher(child: TrashAutoPurge(child: AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink()))))))),
+      builder: (context, child) => DayWatcher(child: TrashAutoPurge(child: AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: DatabaseGate(child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink())))))))),
       routerConfig: ref.watch(routerProvider),
     );
   }
