@@ -41,7 +41,7 @@ class WelcomePage extends ConsumerWidget {
                         children: [
                           AppIcon.sm('clock', color: t.ink2),
                           const SizedBox(width: AppTokens.s1h),
-                          Flexible(child: Text(context.l10n.authWelcomeDate, style: ts(t.ink2, AppTokens.tSm), overflow: TextOverflow.ellipsis)),
+                          Flexible(child: Text(context.l10n.authWelcomeDate, style: ts(t.ink2, AppTokens.tSm))),
                         ],
                       ),
                     ),
@@ -54,18 +54,18 @@ class WelcomePage extends ConsumerWidget {
                         children: [
                           AppIcon('globe', color: t.primary),
                           const SizedBox(width: AppTokens.s3),
+                          // Đủ chỗ thì nằm một hàng; chữ lớn thì "Đổi ngôn ngữ" xuống hàng dưới, không cắt chữ (Q347).
                           Expanded(
-                            child: Text.rich(
-                              TextSpan(children: [
-                                TextSpan(text: context.l10n.authWelcomeLangLabel, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
-                                TextSpan(text: 'Tiếng Việt', style: ts(t.primary, AppTokens.tBody, w: FontWeight.w800)),
-                              ]),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                            child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppTokens.s2, children: [
+                              Text.rich(
+                                TextSpan(children: [
+                                  TextSpan(text: context.l10n.authWelcomeLangLabel, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
+                                  TextSpan(text: 'Tiếng Việt', style: ts(t.primary, AppTokens.tBody, w: FontWeight.w800)),
+                                ]),
+                              ),
+                              Text(context.l10n.authWelcomeChangeLang, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
+                            ]),
                           ),
-                          const SizedBox(width: AppTokens.s2),
-                          Flexible(child: Text(context.l10n.authWelcomeChangeLang, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700))),
                         ],
                       ),
                     ),

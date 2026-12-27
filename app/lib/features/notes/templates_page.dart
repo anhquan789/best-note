@@ -209,8 +209,8 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(cur.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-                      Text(cur.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+                      Text(cur.name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                      Text(cur.description, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                     ]),
                   ),
                   const SizedBox(width: AppTokens.s3),
@@ -272,7 +272,7 @@ class _TemplateCard extends StatelessWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(template.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                Text(template.name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                 Text(template.custom ? context.l10n.tplTeam : context.l10n.tplBuiltin, style: ts(t.ink3, AppTokens.tXs)),
               ]),
             ),

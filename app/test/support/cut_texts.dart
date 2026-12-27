@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 List<String> cutTexts(WidgetTester tester, Finder root, [List<String> userText = const []]) {
   final cut = <String>[];
   void visit(RenderObject o) {
-    if (o is RenderParagraph) {
+    if (o is RenderParagraph && o.hasSize) {
       final text = o.text.toPlainText();
       final short = o.size.height + .5 < o.getMaxIntrinsicHeight(o.size.width);
       if ((o.didExceedMaxLines || short) && !userText.any(text.contains)) cut.add(text);

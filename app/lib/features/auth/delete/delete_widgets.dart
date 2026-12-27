@@ -21,8 +21,8 @@ class DeleteScaffold extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            SizedBox(
-              height: AppTokens.touchLg,
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
               child: Row(children: [
                 Semantics(
                   button: true,
@@ -33,7 +33,7 @@ class DeleteScaffold extends StatelessWidget {
                     child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('arrow_left', color: t.ink))),
                   ),
                 ),
-                Expanded(child: Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
+                Expanded(child: Text(title, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
               ]),
             ),
             Expanded(child: body),

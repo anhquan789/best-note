@@ -262,18 +262,23 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               ],
             ),
             const SizedBox(height: AppTokens.s4),
-            TextField(
- readOnly: _sending,
-              key: const Key('report-note'),
-              controller: _note,
-              maxLength: reportNoteMax,
-              maxLines: 4,
-              minLines: 3,
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: context.l10n.settingsSecNoteLabel,
-                hintText: context.l10n.settingsSecNoteHint,
-              ),
+            // Nhãn là chữ riêng (xuống dòng được), không phải nhãn trong ô: nhãn trong ô bị cắt ở chữ lớn (Q347).
+            // Gộp trợ năng để trình đọc màn hình vẫn đọc nhãn này làm tên của ô.
+            MergeSemantics(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(context.l10n.settingsSecNoteLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+                const SizedBox(height: AppTokens.s1),
+                TextField(
+                  readOnly: _sending,
+                  key: const Key('report-note'),
+                  controller: _note,
+                  maxLength: reportNoteMax,
+                  maxLines: 4,
+                  minLines: 3,
+                  onChanged: (_) => setState(() {}),
+                  decoration: InputDecoration(hintText: context.l10n.settingsSecNoteHint),
+                ),
+              ]),
             ),
             Text(
               context.l10n.settingsSecAnonymous,

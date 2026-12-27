@@ -150,7 +150,7 @@ class _HourGridState extends State<HourGrid> {
                   constraints: const BoxConstraints(minHeight: 56),
                   padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
+                    MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: Text(labels.dowShort(d.weekday), maxLines: 1, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600))),
                     const SizedBox(height: AppTokens.sHalf),
                     Container(width: AppTokens.d32, height: AppTokens.d32, alignment: Alignment.center, decoration: BoxDecoration(color: bg, shape: BoxShape.circle), child: FittedBox(fit: BoxFit.scaleDown, child: Text('${d.day}', style: ts(fg, AppTokens.tSm, w: FontWeight.w600, h: 1)))),
                   ]),
