@@ -3,6 +3,8 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/daily/daily_note.dart';
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/features/calendar/daily_note_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -40,6 +42,11 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
     addTearDown(db.close);
+    // Ghi chú ngày đã có sẵn, chưa ai bấm "Tạo ghi chú" trong lần mở này.
+    await tester.runAsync(() => db.notes.upsert(NoteRecord(
+          doc: NoteDocument(id: dailyNoteId(_day), title: 'Ghi chú ngày', revision: 1, blocks: const [DocBlock(id: 'b', kind: DocBlockKind.paragraph, text: '')]),
+          updatedAt: DateTime.utc(2026, 12, 26),
+        )));
     final router = GoRouter(initialLocation: '/home', routes: [
       GoRoute(path: '/home', builder: (_, _) => const Scaffold(body: Text('HOME'))),
       GoRoute(path: '/page', builder: (_, _) => Scaffold(body: DailyNotePage(day: _day))),
@@ -77,7 +84,7 @@ void main() {
 
   testWidgets('gõ rồi rời trang mà lưu hỏng: báo ở trang đang mở', (tester) async {
     final (db, router) = await open(tester);
-    await tester.runAsync(() => db.customStatement("CREATE TRIGGER hong BEFORE INSERT ON notes BEGIN SELECT RAISE(ABORT, 'hong'); END"));
+    await tester.runAsync(() => db.customStatement("CREATE TRIGGER hong BEFORE UPDATE ON notes BEGIN SELECT RAISE(ABORT, 'hong'); END"));
     await typeAndLeave(tester, router);
     expect(find.byType(SnackBar), findsOneWidget);
   });
