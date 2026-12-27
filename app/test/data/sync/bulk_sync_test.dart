@@ -110,4 +110,14 @@ void main() {
     expect(ids.toSet(), hasLength(ids.length));
     expect([for (final o in gateway.applied) if (o.entity == 'note') o.entityId], hasLength(120));
   });
+
+  test('hoàn tác khi chưa gửi: ghi chú người dùng đã sửa sau khi nhập thì vào thùng rác chứ không mất hẳn', () async {
+    final importer = _importer(a);
+    final result = await importer.run(_preview(5));
+    final id = result.noteIds[2];
+    await a.notes.save((await a.notes.load(id)).copyWith(title: 'Tôi viết thêm'));
+    expect(await importer.undo(result), 1, reason: 'số ghi chú vào thùng rác, để màn hình nói đúng');
+    expect([for (final n in await a.db.notes.listTrashed()) n.doc.title], ['Tôi viết thêm']);
+    expect(await a.db.notes.listActive(), isEmpty);
+  });
 }
