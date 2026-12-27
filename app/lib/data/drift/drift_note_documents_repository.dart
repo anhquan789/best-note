@@ -89,7 +89,8 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateS
       final files = await AttachmentCleanup(db, outbox).dropForNote(id);
       final rec = outbox;
       if (rec != null) {
-        if (await db.outbox.hasUnsentCreate('note', id)) {
+        // Đã từng gửi (dù chưa có phản hồi) thì máy chủ có thể đang giữ nó: phải gửi lệnh xóa (Q370).
+        if (await db.outbox.neverSent('note', id)) {
           await db.outbox.removeForEntity('note', id);
         } else {
           await rec.record(entity: 'note', entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: cur.doc.revision);
