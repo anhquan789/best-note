@@ -133,7 +133,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
           decoration: BoxDecoration(color: t.infoSoft, borderRadius: BorderRadius.circular(AppTokens.rLg)),
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-            side('${me == null ? widget.viewerTz : _name(me)} · ${context.l10n.calTzYourTime}', _hm(widget.viewerTz)),
+            side('${me == null ? offsetZoneLabel(widget.viewerTz) ?? widget.viewerTz : _name(me)} · ${context.l10n.calTzYourTime}', _hm(widget.viewerTz)),
             Container(
               margin: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3, vertical: AppTokens.s1),
@@ -144,7 +144,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
                 Text(context.l10n.tzDiff(diff), style: ts(t.info, AppTokens.tSm, w: FontWeight.w700)),
               ]),
             ),
-            side('${cur == null ? offsetZoneLabel(_tz) ?? _tz : _name(cur)} · ${cur?.abbr ?? ''}', _hm(_tz), end: true),
+            side(cur == null ? offsetZoneLabel(_tz) ?? _tz : '${_name(cur)} · ${cur.abbr}', _hm(_tz), end: true),
           ]),
         ),
         const SizedBox(height: AppTokens.s3),
