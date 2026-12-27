@@ -3920,5 +3920,9 @@
   "syncHeadFirstDownloadText": "ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。",
   "notifMarkRead": "既読にする",
   "prefsSaveFailed": "この端末に設定を保存できませんでした。次にアプリを開くと元に戻る可能性があります。",
-  "reminderScheduleFailed": "この端末で一部のリマインダーを設定できませんでした。"
+  "reminderScheduleFailed": "この端末で一部のリマインダーを設定できませんでした。",
+  "imagePanLeft": "左側を表示",
+  "imagePanRight": "右側を表示",
+  "imagePanUp": "上側を表示",
+  "imagePanDown": "下側を表示"
 }

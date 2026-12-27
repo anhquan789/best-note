@@ -1,3 +1,4 @@
+import 'route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -51,7 +52,7 @@ class _ReauthSheetState extends State<_ReauthSheet> {
     });
     try {
       await f();
-      if (mounted) Navigator.of(context).pop(true);
+      if (mounted && isOnTop(context)) Navigator.of(context).pop(true);
       return;
     } on AuthException catch (e) {
       // Người dùng tự đóng cửa sổ Google/Apple: im lặng.

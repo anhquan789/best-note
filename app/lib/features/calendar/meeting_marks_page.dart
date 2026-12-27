@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import '../../core/widgets/sheet_message.dart';
 import 'package:flutter/material.dart';
 import '../../core/state/today.dart';
@@ -390,13 +391,12 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
     final l10n = context.l10n; // bảng có thể đóng trước khi lưu xong
     try {
       await ref.read(meetingQuickNoteProvider)(widget.entry, _text.text);
-      if (!mounted) return;
-      Navigator.of(context).pop();
+      if (mounted && isOnTop(context)) Navigator.of(context).pop();
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(context.l10n.meetingSaved(widget.entry.event.title))));
+        ..showSnackBar(SnackBar(content: Text(l10n.meetingSaved(widget.entry.event.title))));
     } on CalendarException catch (e) {
-      if (!mounted) {
+      if (!mounted || isClosed(context)) {
         widget.messenger // bảng đã đóng: báo ở trang phía dưới
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));

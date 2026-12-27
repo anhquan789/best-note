@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -177,9 +178,11 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       widget.messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calQuickCreated(saved.title))));
-      if (mounted) Navigator.of(context).pop();
+      if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on CalendarException catch (e) {
-      if (mounted) {
+      if (!mounted || isClosed(context)) {
+        widget.messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+      } else {
         setState(() {
           _busy = false;
           _error = context.l10n.errMsg(e.message);

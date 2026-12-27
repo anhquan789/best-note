@@ -6356,5 +6356,9 @@
   "syncHeadFirstDownloadText": "Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.",
   "notifMarkRead": "Đánh dấu đã đọc",
   "prefsSaveFailed": "Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ.",
-  "reminderScheduleFailed": "Một số lời nhắc chưa đặt được trên máy này."
+  "reminderScheduleFailed": "Một số lời nhắc chưa đặt được trên máy này.",
+  "imagePanLeft": "Xem phần bên trái",
+  "imagePanRight": "Xem phần bên phải",
+  "imagePanUp": "Xem phần phía trên",
+  "imagePanDown": "Xem phần phía dưới"
 }

@@ -13432,4 +13432,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderScheduleFailed =>
       'Some reminders couldn\'t be set on this device.';
+
+  @override
+  String get imagePanLeft => 'Move view left';
+
+  @override
+  String get imagePanRight => 'Move view right';
+
+  @override
+  String get imagePanUp => 'Move view up';
+
+  @override
+  String get imagePanDown => 'Move view down';
 }

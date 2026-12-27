@@ -22987,6 +22987,30 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Một số lời nhắc chưa đặt được trên máy này.'**
   String get reminderScheduleFailed;
+
+  /// No description provided for @imagePanLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem phần bên trái'**
+  String get imagePanLeft;
+
+  /// No description provided for @imagePanRight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem phần bên phải'**
+  String get imagePanRight;
+
+  /// No description provided for @imagePanUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem phần phía trên'**
+  String get imagePanUp;
+
+  /// No description provided for @imagePanDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem phần phía dưới'**
+  String get imagePanDown;
 }
 
 class _AppLocalizationsDelegate

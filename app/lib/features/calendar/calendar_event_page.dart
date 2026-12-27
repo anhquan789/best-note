@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
@@ -143,7 +144,8 @@ Future<void> _confirmDelete(BuildContext context, WidgetRef ref, CalendarEvent e
   if (result == null) return;
   final removed = result.event;
   container.read(hapticsProvider).warning();
-  if (router.canPop()) {
+  // Hộp xóa đã đóng và trả kết quả nên màn sự kiện đang ở trên cùng.
+  if (context.mounted && isOnTop(context) && router.canPop()) {
     router.pop();
   } else {
     router.go('/calendar');
@@ -194,6 +196,8 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       _busy = true;
       _error = null;
     });
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       final n = ref.read(calendarProvider.notifier);
       final _Deleted done;
@@ -203,9 +207,11 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       } else {
         done = _Deleted(await n.delete(widget.event.id, revision: _conflict?.revision), null);
       }
-      if (mounted) Navigator.of(context).pop(done);
+      if (mounted && isOnTop(context)) Navigator.of(context).pop(done);
     } on CalendarException catch (e) {
-      if (mounted) {
+      if (!mounted || isClosed(context)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+      } else {
         setState(() {
           _busy = false;
           _conflict = e.remote;

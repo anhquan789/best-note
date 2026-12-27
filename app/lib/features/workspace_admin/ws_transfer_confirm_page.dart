@@ -93,7 +93,12 @@ class _WsTransferConfirmPageState extends ConsumerState<WsTransferConfirmPage> {
             if (ambiguous) DangerNote(noteKey: 'transfer-unnamed', text: context.l10n.wsTransferAmbiguous),
             KeyedSubtree(
               key: const Key('transfer-hold'),
-              child: HoldToConfirmButton(label: context.l10n.wsDangerHold, holdingLabel: context.l10n.wsDangerHolding, enabled: !offline && !_busy && valid && !ambiguous, onConfirmed: () => _go(target?.name ?? '')),
+              child: HoldToConfirmButton(label: context.l10n.wsDangerHold, holdingLabel: context.l10n.wsDangerHolding, enabled: !offline && !_busy && valid && !ambiguous, onConfirmed: () => _go(target?.name ?? ''),
+                // Trình đọc màn hình, công tắc và giọng nói không giữ được: chạm thì hỏi lại rồi mới chuyển (Q317).
+                altTitle: context.l10n.wsDangerTransferTitle,
+                altText: '${context.l10n.withMember(target?.name ?? '', context.l10n.wsDangerBecomesOwner)} ${context.l10n.wsDangerIrreversible}',
+                altConfirmLabel: context.l10n.wsDangerTransferCta,
+                altCancelLabel: context.l10n.wsAdminCancel),
             ),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.wsDangerHoldHint, textAlign: TextAlign.center, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
