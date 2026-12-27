@@ -13752,6 +13752,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String syncQueueMore(int count) {
-    return '$count more changes';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString more changes';
   }
 }

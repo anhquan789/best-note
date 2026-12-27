@@ -13207,6 +13207,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String syncQueueMore(int count) {
-    return 'Còn $count thay đổi nữa';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Còn $countString thay đổi nữa';
   }
 }

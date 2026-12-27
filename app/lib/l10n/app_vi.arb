@@ -6439,5 +6439,5 @@
   "@exportLimitUnzipped": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
   "dbWriteFailed": "Chưa lưu được thay đổi vào máy. Hãy thử lại.",
   "syncQueueMore": "Còn {count} thay đổi nữa",
-  "@syncQueueMore": {"placeholders": {"count": {"type": "int"}}}
+  "@syncQueueMore": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}}
 }
