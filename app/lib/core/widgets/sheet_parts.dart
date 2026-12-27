@@ -75,11 +75,11 @@ class SheetActions extends StatelessWidget {
 
 /// Ô tìm kiếm/nhập một dòng có icon, cao tối thiểu [AppTokens.touch].
 class SheetField extends StatelessWidget {
-  const SheetField({super.key, required this.fieldKey, required this.controller, required this.hint, required this.icon, required this.label, this.enabled = true, this.onChanged, this.trailing, this.error = false});
+  const SheetField({super.key, required this.fieldKey, required this.controller, required this.hint, required this.icon, required this.label, this.enabled = true, this.onChanged, this.trailing, this.error = false, this.readOnly = false});
   final Key fieldKey;
   final TextEditingController controller;
   final String hint, icon, label;
-  final bool enabled, error;
+  final bool enabled, error, readOnly;
   final ValueChanged<String>? onChanged;
   final Widget? trailing;
 
@@ -95,7 +95,7 @@ class SheetField extends StatelessWidget {
         Expanded(
           child: Semantics(
             label: label,
-            child: TextField(
+            child: TextField(readOnly: readOnly, 
               key: fieldKey,
               controller: controller,
               enabled: enabled,

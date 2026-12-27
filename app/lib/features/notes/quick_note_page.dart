@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -276,7 +277,7 @@ class _Editor extends StatelessWidget {
             hasScrollBody: false,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s2),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              child: BusyLock(busy: busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppTokens.s3),
                   child: Align(
@@ -298,7 +299,7 @@ class _Editor extends StatelessWidget {
                         child: Semantics(
                           label: context.l10n.quickField,
                           textField: true,
-                          child: TextField(
+                          child: TextField(readOnly: busy, 
                             key: const Key('quick-text'),
                             controller: controller,
                             autofocus: true,
@@ -348,7 +349,7 @@ class _Editor extends StatelessWidget {
                   const SizedBox(width: AppTokens.s3),
                   Expanded(child: KeyedSubtree(key: const Key('quick-save'), child: PillButton(label: context.l10n.quickSave, leading: 'check', height: 56, onTap: canSave ? onSave : null))),
                 ]),
-              ]),
+              ])),
             ),
           ),
         ]);

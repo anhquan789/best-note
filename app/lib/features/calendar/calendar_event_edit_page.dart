@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/route_guard.dart';
 import '../../core/widgets/min_height.dart';
 import 'package:flutter/foundation.dart' show listEquals;
@@ -105,8 +106,9 @@ class _EditForm extends ConsumerStatefulWidget {
   ConsumerState<_EditForm> createState() => _EditFormState();
 }
 
-class _EditFormState extends ConsumerState<_EditForm> {
+class _EditFormState extends ConsumerState<_EditForm> with CloseWhenShown {
   final _title = TextEditingController();
+  final _titleFocus = FocusNode();
   late final String _tz;
   late bool _allDay;
   late DateTime _date; // ngày bắt đầu theo lịch của người xem
@@ -167,6 +169,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
   @override
   void dispose() {
     _title.dispose();
+    _titleFocus.dispose();
     super.dispose();
   }
 
@@ -312,6 +315,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     final container = ProviderScope.containerOf(context);
     final messenger = ScaffoldMessenger.of(context);
     final offline = ref.read(offlineProvider);
+    final typing = _titleFocus.hasFocus;
     setState(() {
       _busy = true;
       _failure = null;
@@ -329,10 +333,8 @@ class _EditFormState extends ConsumerState<_EditForm> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : (widget.isNew ? l10n.calQuickCreated(_title.text.trim()) : l10n.calSavedChanges))));
-      if (mounted && isOnTop(context)) {
-        _snapshotSaved = true;
-        context.pop();
-      }
+      _snapshotSaved = true;
+      closeWhenShown();
     } on CalendarException catch (e) {
       if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
@@ -343,7 +345,11 @@ class _EditFormState extends ConsumerState<_EditForm> {
         _gone = !widget.isNew && e.isGone;
         _failure = e.isConflict ? null : context.l10n.errMsg(e.message);
       });
-      if (e.isConflict) await _resolveConflict(e.remote!);
+      if (e.isConflict) {
+        await _resolveConflict(e.remote!);
+      } else if (typing) {
+        WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _titleFocus.requestFocus(); }); // ô bị tắt lúc lưu nên mất con trỏ: trả lại
+      }
     }
   }
 
@@ -509,7 +515,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s4),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                child: BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.calQuickOffline))),
                   if (!canEdit) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(icon: 'lock', text: context.l10n.calEditLocked)),
                   if (_failure != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _failure!)),
@@ -526,6 +532,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                     child: TextField(
                       controller: _title,
                       enabled: canEdit && !_busy,
+                      focusNode: _titleFocus,
                       textInputAction: TextInputAction.done,
                       style: ts(t.ink, AppTokens.tLg, w: FontWeight.w600),
                       decoration: InputDecoration.collapsed(hintText: context.l10n.calEventName, hintStyle: ts(t.ink3, AppTokens.tLg)),
@@ -647,7 +654,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                       ),
                     ),
                   ),
-                ]),
+                ])),
               ),
             ),
             if (canEdit)
