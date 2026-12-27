@@ -12470,4 +12470,42 @@ class AppLocalizationsJa extends AppLocalizations {
   String settingsPrefsExportTooBig(int mb) {
     return 'このエクスポートは${mb}MBを超えるため、アプリに再び読み込めません。一部のデータを除いてください。';
   }
+
+  @override
+  String get dbRescue => '読み取れるデータを保存';
+
+  @override
+  String get dbRescueBusy => 'データを読み取っています…';
+
+  @override
+  String dbRescueDone(int notes, int events, int tasks) {
+    return 'ノート$notes件、予定$events件、タスク$tasks件をまとめました。添付ファイルは含まれていません。';
+  }
+
+  @override
+  String dbRescueLost(int count) {
+    return '読み取れなかった項目：$count件。';
+  }
+
+  @override
+  String get dbRescueLostUnknown => '読み取れない部分があります。件数は分かりません。';
+
+  @override
+  String dbRescuePartial(int count) {
+    return '一部だけ復元できたノート：$count件。';
+  }
+
+  @override
+  String dbRescueLocked(int count) {
+    return 'ロック中のノートの項目は含めていません：$count件。';
+  }
+
+  @override
+  String get dbRescueNothing => 'このファイルからは何も読み取れませんでした。';
+
+  @override
+  String get dbRescueCancelled => 'まだ保存されていません。もう一度タップして保存先を選んでください。';
+
+  @override
+  String get dbRescueFail => 'ファイルを作成できませんでした。空き容量が不足している可能性があります。';
 }

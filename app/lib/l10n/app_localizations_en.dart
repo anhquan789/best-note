@@ -13531,4 +13531,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsPrefsExportTooBig(int mb) {
     return 'This export is larger than $mb MB, so the app cannot import it back yet. Leave some data out.';
   }
+
+  @override
+  String get dbRescue => 'Save what can still be read';
+
+  @override
+  String get dbRescueBusy => 'Reading your data…';
+
+  @override
+  String dbRescueDone(int notes, int events, int tasks) {
+    return 'Packed $notes notes, $events events and $tasks tasks. Attachments are not included.';
+  }
+
+  @override
+  String dbRescueLost(int count) {
+    return 'Items that could not be read: $count.';
+  }
+
+  @override
+  String get dbRescueLostUnknown =>
+      'Some data could not be read, and it is not known how much.';
+
+  @override
+  String dbRescuePartial(int count) {
+    return 'Notes only partly recovered: $count.';
+  }
+
+  @override
+  String dbRescueLocked(int count) {
+    return 'Items from locked notes left out: $count.';
+  }
+
+  @override
+  String get dbRescueNothing => 'Nothing in this file could be read.';
+
+  @override
+  String get dbRescueCancelled =>
+      'Not saved yet. Tap again to choose where to save it.';
+
+  @override
+  String get dbRescueFail =>
+      'Could not create the file. The device may be out of storage.';
 }
