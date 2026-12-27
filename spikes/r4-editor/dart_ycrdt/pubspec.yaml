@@ -1,0 +1,15 @@
+name: r4_spike_ycrdt
+publish_to: none
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+dependencies:
+  y_crdt: 0.2.0
+  wasm_run: ^0.2.0
+  wasm_wit_component: ^0.2.0
+  r4_spike:
+    path: ../dart
+dev_dependencies:
+  test: ^1.25.0
+# wasm_run 0.2.x sinh mã bằng flutter_rust_bridge 2.12.0; bản 2.13.0 (mặc định khi giải) làm thư viện không khởi động được.
+dependency_overrides:
+  flutter_rust_bridge: 2.12.0

@@ -1,0 +1,13 @@
+name: r4_spike_embed
+publish_to: none
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_js: 0.8.7
+  r4_spike:
+    path: ../dart
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
