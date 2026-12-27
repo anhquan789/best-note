@@ -17,6 +17,11 @@ Một lượt trên máy Linux 4 nhân, DB trong bộ nhớ (máy thật ghi đ�
 
 Tệp: 20,3 MB (mức bộ nhập nhận: 50 MB).
 
+## Trần nào chặn trước
+Với bộ này (ghi chú ngắn) tệp 20,3 MB, dưới trần 50 MB. Còn khoảng 32 MB, tức mỗi ghi chú chỉ được thêm chừng 3,2 KB trong tệp. Định dạng "Cả hai" chứa chữ hai lần (Markdown và JSON) nên đó là khoảng 1,6 KB chữ mỗi ghi chú (khoảng 500 ký tự tiếng Nhật). Vậy **người có nhiều ghi chú dài sẽ vượt 50 MB trước khi tới 10.000 ghi chú**. Đây là số suy ra từ cỡ tệp đo được, chưa chạy thử một bộ trên 50 MB. Màn xuất đã cảnh báo khi vượt 50 MB. Trần 100 MB sau giải nén không chặn trước, vì bộ nhập chỉ giải nén `du-lieu.json`.
+
+Chưa đổi trần: nâng 50 MB là đổi giới hạn bộ nhớ trên điện thoại, cần Tech Lead quyết.
+
 ## Kết quả
 - Khớp cả số lượng và nội dung: ghi chú (khối, thẻ, thư mục, màu), thư mục, thẻ, sự kiện, việc, khối của mẫu, liên kết sự kiện với ghi chú, việc với khối.
 - Hỏng ở mẫu thứ 401: không còn bản ghi nào, không còn thao tác chờ gửi.
