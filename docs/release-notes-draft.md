@@ -279,6 +279,7 @@
 - Giao diện hứa "giữ 30 ngày rồi tự xóa hẳn" nhưng trước đây không nơi nào xóa: ghi chú quá hạn chỉ bị ẩn khỏi Thùng rác, dữ liệu vẫn nằm trên máy. _(nguồn: docs/features/trash-auto-purge)_
 - Tên người xóa ở Thùng rác và nút mời sau khi tạo không gian. _(nguồn: docs/features/trash-name-and-invite-cta)_
 - Bản dùng thử: lời xóa tài khoản nói đúng. _(nguồn: docs/features/trial-delete-wording)_
+- Trang xóa tài khoản trên web nói đúng. _(nguồn: docs/features/web-delete-honest)_
 - Prototype có dòng gợi ý trên lưới tuần; app chưa có nên người mới không biết lưới tuần kéo được. _(nguồn: docs/features/week-drag-hint)_
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
 - Cài đặt → Lịch → "Giờ làm việc": chọn giờ bắt đầu và kết thúc, chỉnh từng 30 phút bằng nút (có nhãn cho trình đọc màn hình). _(nguồn: docs/features/working-hours)_
