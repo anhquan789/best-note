@@ -75,7 +75,7 @@
 </div>
 <div class="sheet" id="sIn">
   <div class="grab"></div>
-  <div class="sheet-h" data-vi="Lưu vào Team Notes" data-en="Save to Team Notes" data-ja="Team Notes に保存">Lưu vào Team Notes</div>
+  <div class="sheet-h" data-vi="Lưu vào Best Note" data-en="Save to Best Note" data-ja="Best Note に保存">Lưu vào Best Note</div>
   <div class="sheet-body" id="inBody"></div>
   <div class="sheet-actions" id="inAct"><button class="btn text" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="inSave" style="min-height:52px"></button></div>
 </div>
@@ -108,14 +108,14 @@ function source(){
 function osOpen(){
   var it=ITEM();document.getElementById('osH').innerHTML='<div class="row" style="gap:var(--s3)"><span class="th" style="width:44px;height:44px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;flex:none">'+TCN.icon(it.ic)+'</span><div class="grow" style="min-width:0"><div class="t-sm bold ellipsis" style="white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">'+esc(it.t)+'</div><div class="t-xs muted ellipsis" style="font-weight:500">'+esc(it.sub)+'</div></div></div>';
   var apps=[['mail','Mail','var(--c2)'],['comment','Messages','var(--c7)'],['copy',S('Sao chép','Copy','コピー'),'var(--art-35)'],['more',S('Thêm','More','その他'),'var(--c8)']];
-  TCN.render('#osApps','<button class="si-app us" data-us="1"><span class="ic2">'+TCN.icon('notes')+'</span>Team Notes</button>'+apps.map(function(a){return '<button class="si-app" data-other="1"><span class="ic2" style="background:'+a[2]+'">'+TCN.icon(a[0])+'</span>'+a[1]+'</button>'}).join(''));
+  TCN.render('#osApps','<button class="si-app us" data-us="1"><span class="ic2">'+TCN.icon('notes')+'</span>Best Note</button>'+apps.map(function(a){return '<button class="si-app" data-other="1"><span class="ic2" style="background:'+a[2]+'">'+TCN.icon(a[0])+'</span>'+a[1]+'</button>'}).join(''));
   TCN.open('sOS');
 }
 function firstAllowed(){var w=WS.filter(canW)[0];return w?w.id:''}
 function inView(){
   var it=ITEM(),h;
   if(P.state==='need-login'){
-    h='<div class="empty" style="padding:var(--s4) 0"><div class="art" style="width:88px;height:88px"><i data-icon="key" data-c="lg"></i></div><h3>'+S('Đăng nhập để lưu','Sign in to save','ログインして保存')+'</h3><p class="t-sm">'+S('Bạn cần đăng nhập Team Notes trước. Nội dung vừa chia sẻ sẽ được giữ lại và lưu sau khi đăng nhập.','Sign in to Team Notes first. The shared content is kept and saved after you sign in.','先にTeam Notesにログインしてください。共有した内容は保持され、ログイン後に保存されます。')+'</p><button class="btn primary" data-go="SCR-AUTH-LOGIN"><i data-icon="login" data-c="sm"></i><span>'+S('Đăng nhập','Sign in','ログイン')+'</span></button></div>';
+    h='<div class="empty" style="padding:var(--s4) 0"><div class="art" style="width:88px;height:88px"><i data-icon="key" data-c="lg"></i></div><h3>'+S('Đăng nhập để lưu','Sign in to save','ログインして保存')+'</h3><p class="t-sm">'+S('Bạn cần đăng nhập Best Note trước. Nội dung vừa chia sẻ sẽ được giữ lại và lưu sau khi đăng nhập.','Sign in to Best Note first. The shared content is kept and saved after you sign in.','先にTeam Notesにログインしてください。共有した内容は保持され、ログイン後に保存されます。')+'</p><button class="btn primary" data-go="SCR-AUTH-LOGIN"><i data-icon="login" data-c="sm"></i><span>'+S('Đăng nhập','Sign in','ログイン')+'</span></button></div>';
     TCN.render('#inBody',h);document.getElementById('inAct').style.display='none';return}
   document.getElementById('inAct').style.display=done?'none':'';
   if(done){

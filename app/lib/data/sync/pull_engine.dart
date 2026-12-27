@@ -30,6 +30,11 @@ class PullReport {
   final int skipped;
 }
 
+/// Lượt kéo bị bỏ giữa chừng vì dữ liệu máy của không gian đó vừa bị xóa (rời, bị gỡ).
+class PullCancelled implements Exception {
+  const PullCancelled();
+}
+
 /// Kéo dữ liệu từ không gian cá nhân `workspaces/p_<uid>` về DB cục bộ theo con trỏ (SYNC-DESIGN §3.1).
 ///
 /// Thứ tự kéo theo khóa ngoại: thư mục, thẻ và mẫu trước; rồi ghi chú (mang thẻ, nằm trong thư mục); rồi sự kiện và việc; liên kết sự kiện–ghi chú
@@ -39,7 +44,7 @@ class PullReport {
 ///
 /// Đây là phần "kéo theo con trỏ"; trình lắng nghe thời gian thực (plugin) chỉ là một cách khác để đưa tài liệu tới cùng đường áp dụng này.
 class PullEngine {
-  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData});
+  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData, this.isCancelled});
   final AppDatabase db;
   final DocStore store;
   final String uid;
@@ -50,6 +55,13 @@ class PullEngine {
 
   /// Gọi trong lúc kéo khi có thêm đáng kể dữ liệu đã vào máy, để màn hình đọc lại (Q362).
   final Future<void> Function()? onData;
+
+  /// Hỏi TRONG giao dịch ghi mỗi trang: true thì bỏ trang và ném [PullCancelled].
+  final bool Function()? isCancelled;
+
+  void _checkCancelled() {
+    if (isCancelled?.call() ?? false) throw const PullCancelled();
+  }
 
   /// Không gian kéo về: mặc định `p_<uid>`; không gian chung (R3) truyền mã riêng.
   final String? workspaceIdOverride;
@@ -92,6 +104,7 @@ class PullEngine {
         final last = page.last;
         final next = DocCursor(last.data['updatedAt']! as DateTime, last.id);
         await db.transaction(() async {
+          _checkCancelled();
           final fresh = await _applyNew(entity, page);
           applied += fresh.length;
           for (final d in page) {
@@ -270,6 +283,7 @@ class PullEngine {
         continue;
       }
       await db.transaction(() async {
+        _checkCancelled();
         try {
           final o = await _apply(entity, DocSnap(path: path, data: data!), force: true);
           if (o == _Outcome.applied) applied++;

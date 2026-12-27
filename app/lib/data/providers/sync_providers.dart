@@ -171,14 +171,21 @@ Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgres
   final store = ref.read(docStoreProvider);
   if (store == null) return;
   // Kéo lâu (máy mới, không gian lớn) thì danh sách đọc lại dần để dùng được phần đã về (Q362).
-  final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider), onData: () async => ref.read(localWriteTickProvider.notifier).bump()).pull();
-  if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
+  Future<void> showMore() async => ref.read(localWriteTickProvider.notifier).bump();
+  Future<void> pullMine() async {
+    final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider), onData: showMore).pull();
+    if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
+  }
+
+  // Đang mở một không gian chung thì kéo nó trước, rồi mới tới không gian cá nhân và các nơi khác (Q365).
+  final open = ref.read(appDatabaseProvider).workspaceId;
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
-  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: ref.read(localFileRemoverProvider), beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump).syncAll();
+  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: ref.read(localFileRemoverProvider), beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump, onData: showMore).syncAll(first: open, afterFirst: pullMine);
   if (r.purged.isNotEmpty || r.pulled.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
   if (r.unsentLost > 0) ref.read(lostUnsentProvider.notifier).add(r.unsentLost);
   if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
   // Ném SAU khi phần đã tải được hiện ra: nơi khác và dữ liệu cá nhân không bị ảnh hưởng.
+  if (r.afterFirstError case final e?) Error.throwWithStackTrace(e.error, e.stack);
   if (r.retryableError case final e?) throw SharedSyncFailed(e);
 }
 
@@ -254,10 +261,21 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
   yield* coordinator.changes;
 });
 
+/// Số thao tác đầu hàng đợi mà màn hình đọc và hiện (Q357).
+const syncQueueShown = 200;
+
 /// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
 final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
   ref.watch(syncStatusProvider);
-  return [for (final r in await ref.watch(baseDatabaseProvider).outbox.byStatusEverywhere(OutboxStatus.pending)) r.op]; // mọi không gian: khớp số đếm
+  // Không đọc cả hàng: sau lượt nhập lớn có hàng chục nghìn thao tác, mà provider này đọc lại sau mỗi đợt đẩy.
+  return ref.watch(baseDatabaseProvider).outbox.pendingShown(syncQueueShown); // mọi không gian
+});
+
+/// Số thao tác sự kiện đang chờ gửi (số thật trên cả hàng, không phải số dòng màn hình đọc).
+final syncPendingEventsProvider = FutureProvider<int>((ref) async {
+  ref.watch(syncStatusProvider);
+  ref.watch(localWriteTickProvider);
+  return ref.watch(baseDatabaseProvider).outbox.pendingEventCount();
 });
 
 /// Mã thao tác theo trạng thái của mọi không gian, nơi đang mở xếp trước (danh sách khớp số đếm).

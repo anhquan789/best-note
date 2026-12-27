@@ -118,7 +118,7 @@ function cardHtml(skel){
   if(skel)return '<div class="pv-card skeleton"><div class="im"></div><div class="tx"><div class="tt">.</div><div class="ds">.</div></div></div>';
   var leak=mode==='leak',to=recv==='yes'?'SCR-LINK-OPEN':'SCR-LINK-WEB';
   var lt={note:{t:'Họp kế hoạch quý 4',d:'Mục tiêu: ra bản beta trước 15/12. Việc cần làm: chốt phạm vi…'},event:{t:'Họp kế hoạch quý 4 · 26/10 09:00',d:'Phòng Sen · 3F — Linh, Minh, 田中さん'},invite:{t:'Mời vào Studio Hoa Mai',d:'Linh Trần mời bạn tham gia không gian làm việc'}}[kind];
-  var h='<button class="pv-card'+(leak?' leak':'')+'" data-go="'+to+'"><div class="im">'+TCN.icon(leak?'note':'calendar_check')+'</div><div class="tx"><div class="tt">'+(leak?lt.t:'Team Calendar Notes')+'</div><div class="ds">'+(leak?lt.d:T('Mở liên kết trong ứng dụng Team Calendar Notes.','Open this link in the Team Calendar Notes app.','Team Calendar Notesアプリでリンクを開きます。'))+'</div><div class="dm">teamnotes.example</div></div></button>';
+  var h='<button class="pv-card'+(leak?' leak':'')+'" data-go="'+to+'"><div class="im">'+TCN.icon(leak?'note':'calendar_check')+'</div><div class="tx"><div class="tt">'+(leak?lt.t:'Best Note')+'</div><div class="ds">'+(leak?lt.d:T('Mở liên kết trong ứng dụng Best Note.','Open this link in the Best Note app.','Best Noteアプリでリンクを開きます。'))+'</div><div class="dm">teamnotes.example</div></div></button>';
   if(leak)h+='<span class="pv-leaktag">'+TCN.icon('alert','sm')+T('KHÔNG làm vậy','Never do this','これはNG')+'</span>';
   return h;
 }
@@ -138,7 +138,7 @@ function msgs(skel){
 }
 function P_noPrev(){return $('#noPrev').classList.contains('on')}
 function lists(){
-  var Y=[T('Tên app: Team Calendar Notes','App name: Team Calendar Notes','アプリ名：Team Calendar Notes'),T('Một câu chung về việc mở trong app','One generic line about opening in the app','アプリで開くという汎用の一文'),T('Tên miền: teamnotes.example','Domain: teamnotes.example','ドメイン：teamnotes.example'),T('Biểu tượng app','The app icon','アプリのアイコン')];
+  var Y=[T('Tên app: Best Note','App name: Best Note','アプリ名：Best Note'),T('Một câu chung về việc mở trong app','One generic line about opening in the app','アプリで開くという汎用の一文'),T('Tên miền: teamnotes.example','Domain: teamnotes.example','ドメイン：teamnotes.example'),T('Biểu tượng app','The app icon','アプリのアイコン')];
   var N=[T('Tiêu đề ghi chú “Họp kế hoạch quý 4”','Note title “Họp kế hoạch quý 4”','ノートのタイトル「Họp kế hoạch quý 4」'),T('Nội dung hay đoạn trích của ghi chú','Note content or an excerpt','ノートの内容や抜粋'),T('Tên sự kiện, giờ, địa điểm, người tham gia','Event name, time, place, attendees','予定名・時刻・場所・参加者'),T('Tên người chia sẻ','The sharer’s name','共有した人の名前'),T('Tên không gian làm việc (cả với lời mời)','Workspace name (even for invitations)','ワークスペース名（招待でも）'),T('Loại liên kết: ghi chú, sự kiện hay lời mời','Link type: note, event or invitation','リンクの種類（ノート・予定・招待）')];
   var hy='',hn='';Y.forEach(function(x){hy+='<li>'+TCN.icon('check','sm')+'<span>'+x+'</span></li>'});N.forEach(function(x){hn+='<li>'+TCN.icon('x','sm')+'<span class="x">'+x+'</span></li>'});
   TCN.render('#yes',hy);TCN.render('#no',hn);

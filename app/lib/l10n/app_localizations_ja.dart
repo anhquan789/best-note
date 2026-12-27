@@ -7684,6 +7684,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authChooseSignedIn => 'ログインしました';
 
   @override
+  String get authChooseSignedInTrial => 'この端末のみで利用中（アカウント未ログイン）';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      '試用版にはまだサーバーがないため、招待は開けません。この端末上でワークスペースを作成することはできます。';
+
+  @override
   String get authChooseTitle => 'どのように始めますか？';
 
   @override
@@ -12672,4 +12679,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get errDiskFull =>
       '端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。';
+
+  @override
+  String syncQueueMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'ほか$countString件の変更';
+  }
 }

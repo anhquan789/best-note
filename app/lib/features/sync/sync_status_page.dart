@@ -169,6 +169,8 @@ class _Content extends StatelessWidget {
         else
           for (final op in queue) SyncQueueRow(op: op, mode: mode),
       ]),
+      if (queue.length >= syncQueueShown && status.pending > queue.length)
+        Padding(key: const Key('sync-queue-more'), padding: const EdgeInsets.all(AppTokens.s4), child: Text(context.l10n.syncQueueMore(status.pending - queue.length), style: ts(t.ink3, AppTokens.tSm))),
       SyncSectionHeader(context.l10n.syncNeedsReviewSection),
       SyncGroup(children: [
         SyncRow(rowKey: 'queue', icon: 'arrow_up', tone: NoteTone.warn, title: context.l10n.syncUnsyncedQueueRow, subtitle: context.l10n.syncKeptSafeSub, trailing: SyncCount(status.pending, NoteTone.warn), onTap: () => context.push('/notes/sync/pending')),

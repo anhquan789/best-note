@@ -14313,6 +14313,18 @@ abstract class AppLocalizations {
   /// **'Đăng nhập thành công'**
   String get authChooseSignedIn;
 
+  /// No description provided for @authChooseSignedInTrial.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang dùng trên máy này (chưa đăng nhập tài khoản)'**
+  String get authChooseSignedInTrial;
+
+  /// No description provided for @authChooseJoinHintTrial.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.'**
+  String get authChooseJoinHintTrial;
+
   /// No description provided for @authChooseTitle.
   ///
   /// In vi, this message translates to:
@@ -23359,6 +23371,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.'**
   String get errDiskFull;
+
+  /// No description provided for @syncQueueMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {count} thay đổi nữa'**
+  String syncQueueMore(int count);
 }
 
 class _AppLocalizationsDelegate

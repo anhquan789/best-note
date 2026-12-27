@@ -8001,6 +8001,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authChooseSignedIn => 'Đăng nhập thành công';
 
   @override
+  String get authChooseSignedInTrial =>
+      'Đang dùng trên máy này (chưa đăng nhập tài khoản)';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      'Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.';
+
+  @override
   String get authChooseTitle => 'Bắt đầu thế nào?';
 
   @override
@@ -13208,4 +13216,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get errDiskFull =>
       'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.';
+
+  @override
+  String syncQueueMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Còn $countString thay đổi nữa';
+  }
 }
