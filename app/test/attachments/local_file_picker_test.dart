@@ -184,7 +184,7 @@ void main() {
     Future<void> tapAdd(WidgetTester tester) async {
       await tester.tap(find.byKey(const Key('att-add')));
       // Việc đọc/sao chép tệp là I/O thật gồm nhiều bước: xen kẽ chờ thật (ngoài đồng hồ giả) và dựng lại giao diện.
-      for (var i = 0; i < 8; i++) {
+      for (var i = 0; i < 16; i++) {
         await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
         await tester.pump(const Duration(milliseconds: 100));
       }
