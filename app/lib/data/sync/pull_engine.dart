@@ -37,8 +37,13 @@ class PullReport {
 /// Bản ghi cục bộ còn thao tác trong outbox KHÔNG bị ghi đè: để thao tác đó đẩy lên và để so sánh-và-đặt quyết định.
 ///
 /// Đây là phần "kéo theo con trỏ"; trình lắng nghe thời gian thực (plugin) chỉ là một cách khác để đưa tài liệu tới cùng đường áp dụng này.
+/// Lượt kéo bị bỏ giữa chừng vì dữ liệu máy của không gian đó vừa bị xóa (rời, bị gỡ).
+class PullCancelled implements Exception {
+  const PullCancelled();
+}
+
 class PullEngine {
-  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData});
+  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData, this.isCancelled});
   final AppDatabase db;
   final DocStore store;
   final String uid;
@@ -49,6 +54,13 @@ class PullEngine {
 
   /// Gọi trong lúc kéo khi có thêm đáng kể dữ liệu đã vào máy, để màn hình đọc lại (Q362).
   final Future<void> Function()? onData;
+
+  /// Hỏi TRONG giao dịch ghi mỗi trang: true thì bỏ trang và ném [PullCancelled].
+  final bool Function()? isCancelled;
+
+  void _checkCancelled() {
+    if (isCancelled?.call() ?? false) throw const PullCancelled();
+  }
 
   /// Không gian kéo về: mặc định `p_<uid>`; không gian chung (R3) truyền mã riêng.
   final String? workspaceIdOverride;
@@ -91,6 +103,7 @@ class PullEngine {
         final last = page.last;
         final next = DocCursor(last.data['updatedAt']! as DateTime, last.id);
         await db.transaction(() async {
+          _checkCancelled();
           final fresh = await _applyNew(entity, page);
           applied += fresh.length;
           for (final d in page) {
@@ -267,6 +280,7 @@ class PullEngine {
         continue;
       }
       await db.transaction(() async {
+        _checkCancelled();
         try {
           final o = await _apply(entity, DocSnap(path: path, data: data!), force: true);
           if (o == _Outcome.applied) applied++;
