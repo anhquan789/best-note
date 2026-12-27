@@ -23029,6 +23029,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.'**
   String wsLostUnsentElsewhere(int n);
+
+  /// No description provided for @edBlockNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.'**
+  String get edBlockNewer;
 }
 
 class _AppLocalizationsDelegate

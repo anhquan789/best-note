@@ -6366,5 +6366,6 @@
   "wsLostNoticeUnknownUnsent": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại.",
   "@wsLostNoticeUnknownUnsent": {"placeholders": {"n": {"type": "int"}}},
   "wsLostUnsentElsewhere": "Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.",
-  "@wsLostUnsentElsewhere": {"placeholders": {"n": {"type": "int"}}}
+  "@wsLostUnsentElsewhere": {"placeholders": {"n": {"type": "int"}}},
+  "edBlockNewer": "Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa."
 }

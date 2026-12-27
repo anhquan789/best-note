@@ -63,6 +63,9 @@ Map<String, Object?> documentPayload(NoteDocument d) => {
       'folderId': d.folderId,
       'blocks': [
         for (final b in d.blocks)
+          if (b.foreign != null)
+            {...b.foreign!, 'id': b.id} // khối của bản app mới hơn: gửi lại y nguyên (Q328)
+          else
           {
             'id': b.id,
             'kind': b.kind.name,
@@ -110,16 +113,18 @@ DateTime? _dt(Object? v) {
 }
 
 CalendarEvent eventFromPayload(Map<String, Object?> p, {required int revision}) {
-  final ex = [for (final e in (p['exdates'] as List? ?? const [])) if (_dt(e) != null) _dt(e)!];
-  final att = [for (final e in (p['attendees'] as List? ?? const [])) if (e is String) e];
-  final rem = [for (final e in (p['reminders'] as List? ?? const [])) if (e is int) e];
+  List<Object?> list(Object? v) => v is List ? v : const [];
+  final ex = [for (final e in list(p['exdates'])) ?_dt(e)];
+  final att = [for (final e in list(p['attendees'])) if (e is String) e];
+  final rem = [for (final e in list(p['reminders'])) if (e is int) e];
+  final rrule = p['rrule'] is String ? p['rrule']! as String : null;
   final color = p['colorIndex'] is int ? p['colorIndex']! as int : 0;
   final start = _dt(p['startDate']);
   if (p['allDay'] == true && start != null) {
-    return CalendarEvent.allDay(id: _s(p['id']), title: _s(p['title']), startDate: start, endDate: _dt(p['endDate']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: p['rrule'] as String?, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
+    return CalendarEvent.allDay(id: _s(p['id']), title: _s(p['title']), startDate: start, endDate: _dt(p['endDate']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: rrule, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
   }
   final su = _dt(p['startUtc']) ?? DateTime.utc(1970);
-  return CalendarEvent.timed(id: _s(p['id']), title: _s(p['title']), startUtc: su, endUtc: _dt(p['endUtc']) ?? su, tz: _s(p['tz']).isEmpty ? 'UTC' : _s(p['tz']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: p['rrule'] as String?, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
+  return CalendarEvent.timed(id: _s(p['id']), title: _s(p['title']), startUtc: su, endUtc: _dt(p['endUtc']) ?? su, tz: _s(p['tz']).isEmpty ? 'UTC' : _s(p['tz']), colorIndex: color, noteId: _s(p['noteId']), revision: revision, rrule: rrule, exdates: ex, location: _s(p['location']), attendees: att, reminders: rem);
 }
 
 DayTask taskFromPayload(Map<String, Object?> p, {required int revision}) {

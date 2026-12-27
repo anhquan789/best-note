@@ -12417,4 +12417,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String wsLostUnsentElsewhere(int n) {
     return '共有スペースのメンバーではなくなりました。そのスペースの未送信の変更$n件は保存されませんでした。';
   }
+
+  @override
+  String get edBlockNewer =>
+      '新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。';
 }

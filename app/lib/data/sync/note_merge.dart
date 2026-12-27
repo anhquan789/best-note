@@ -47,7 +47,12 @@ NoteDocument documentFromPayload(Map<String, Object?> payload, {required int rev
       if (e is! Map) continue;
       final id = e['id'];
       if (id is! String || id.isEmpty) continue;
-      final kind = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull ?? DocBlockKind.paragraph;
+      final known = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull;
+      if (known == null && e['kind'] is String) {
+        blocks.add(DocBlock(id: id, kind: DocBlockKind.paragraph, text: str(e['text']), foreign: {for (final f in e.entries) '${f.key}': f.value}));
+        continue;
+      }
+      final kind = known ?? DocBlockKind.paragraph;
       final h = e['highlight'];
       final highlight = h is int && h >= 0 && h <= highlightColors ? h : 0;
       blocks.add(kind == DocBlockKind.table

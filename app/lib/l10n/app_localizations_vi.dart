@@ -12937,4 +12937,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String wsLostUnsentElsewhere(int n) {
     return 'Bạn không còn ở một không gian chung. $n thay đổi chưa gửi ở đó không được giữ lại.';
   }
+
+  @override
+  String get edBlockNewer =>
+      'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.';
 }

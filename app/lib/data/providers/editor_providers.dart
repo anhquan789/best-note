@@ -241,7 +241,10 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
 
   /// [composing]: bộ gõ đang soạn dở (có gạch chân) nên hoãn lưu tự động tới khi soạn xong (hoặc quá [composeMaxDefer]).
   /// [spans]: định dạng chữ trong dòng sau khi sửa (do ô nhập tính theo chữ); không nêu thì định dạng cũ được cắt cho vừa chữ mới.
-  void setText(String blockId, String v, {bool composing = false, List<StyleSpan>? spans}) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v, spans: spans) : b]), defer: composing);
+  /// Khối của bản app mới hơn chỉ đọc: sửa chữ sẽ lệch với các trường khác của nó (Q328).
+  bool _foreign(String blockId) => _s.doc.blocks.any((b) => b.id == blockId && b.isForeign);
+
+  void setText(String blockId, String v, {bool composing = false, List<StyleSpan>? spans}) => _foreign(blockId) ? null : _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v, spans: spans) : b]), defer: composing);
 
   /// Đặt định dạng chữ trong dòng của khối (đậm/nghiêng/gạch chân); bảng không có định dạng này.
   void setSpans(String blockId, List<StyleSpan> spans) => _editBlock(blockId, (b) => b.isTable ? b : b.copyWith(spans: normalizeSpans(spans, b.text.length)));
@@ -259,7 +262,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     final blocks = [
       for (final b in _s.doc.blocks)
         () {
-          final mine = [for (final m in matches) if (m.blockId == b.id && m.inCell == b.isTable) m];
+          final mine = [for (final m in matches) if (m.blockId == b.id && m.inCell == b.isTable && !b.isForeign) m];
           if (mine.isEmpty) return b;
           before.add(b);
           if (b.isTable) {
@@ -304,7 +307,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     if (t.isEmpty || !ref.read(currentRoleProvider).canEdit) return null;
     final token = linkToken(t);
     final last = _s.doc.blocks.isEmpty ? null : _s.doc.blocks.last;
-    if (last != null && last.kind == DocBlockKind.paragraph) {
+    if (last != null && last.kind == DocBlockKind.paragraph && !last.isForeign) {
       setText(last.id, last.text.trim().isEmpty ? token : '${last.text.trimRight()} $token');
       return last.id;
     }
@@ -355,7 +358,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     return true;
   }
 
-  void _editBlock(String blockId, DocBlock Function(DocBlock b) edit) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? edit(b) : b]));
+  void _editBlock(String blockId, DocBlock Function(DocBlock b) edit) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId && !b.isForeign ? edit(b) : b]));
 
   /// Xóa khối; luôn giữ lại ít nhất một khối (khối cuối cùng chỉ bị xóa chữ).
   void remove(String blockId) {

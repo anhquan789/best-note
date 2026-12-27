@@ -53,7 +53,7 @@ List<String> _fold(String line) {
 (String, String) _timed(DateTime utc, String tz) {
   try {
     final wall = wallTime(utc, tz);
-    if (utcFromWall(wall, tz).isAtSameMomentAs(utc)) return (';TZID=$tz', _local(wall));
+    if (isKnownZone(tz) && utcFromWall(wall, tz).isAtSameMomentAs(utc)) return (';TZID=$tz', _local(wall));
   } catch (_) {}
   return ('', _utc(utc));
 }

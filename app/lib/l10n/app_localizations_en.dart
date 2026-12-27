@@ -13477,4 +13477,8 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'You are no longer in a shared space. $_temp0';
   }
+
+  @override
+  String get edBlockNewer =>
+      'Block from a newer app version, read-only. Update the app to edit it.';
 }
