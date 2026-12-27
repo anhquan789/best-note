@@ -14,6 +14,11 @@ import '../repositories/tasks_repository.dart';
 import '../repositories/templates_repository.dart';
 import 'note_import.dart';
 
+/// Người dùng dừng lượt nhập: giao dịch được hoàn lại, không còn gì dở dang.
+class ImportCancelled implements Exception {
+  const ImportCancelled();
+}
+
 /// Kết quả một lượt nhập, đủ để hoàn tác.
 class ImportResult {
   const ImportResult({required this.noteIds, required this.createdTagIds, this.createdFolderIds = const [], this.eventIds = const [], this.taskIds = const [], this.templateIds = const []});
@@ -41,7 +46,15 @@ class NoteImporter {
   }
 
   /// Một giao dịch: lỗi giữa chừng thì không tạo gì. Thẻ trùng tên (không phân biệt hoa thường) thì dùng thẻ đang có.
-  Future<ImportResult> run(ImportPreview preview, {Set<String> members = const {}}) => db.transaction(() async {
+  /// [onProgress] báo (số mục đã xong, tổng số) sau mỗi mục; [isCancelled] trả true thì ném [ImportCancelled] và hoàn lại cả lượt.
+  Future<ImportResult> run(ImportPreview preview, {Set<String> members = const {}, void Function(int done, int total)? onProgress, bool Function()? isCancelled}) => db.transaction(() async {
+        final total = preview.notes.length + preview.events.length + preview.tasks.length + preview.templates.length;
+        var done = 0;
+        void step() {
+          onProgress?.call(++done, total);
+          if (done < total && (isCancelled?.call() ?? false)) throw const ImportCancelled();
+        }
+
         // Mã trong tệp → mã mới của ghi chú và khối, để nối lại liên kết.
         final noteMap = <String, String>{};
         final blockMap = <String, Map<String, String>>{};
@@ -78,6 +91,7 @@ class NoteImporter {
           if (n.colorIndex != 0 || n.icon.isNotEmpty) await actions.setStyle(doc.id, colorIndex: n.colorIndex, icon: n.icon);
           if (tagIds.isNotEmpty) await actions.setTags(doc.id, tagIds);
           noteIds.add(doc.id);
+          step();
         }
         final eventMap = <String, String>{};
         final eventIds = <String>[], taskIds = <String>[], templateIds = <String>[];
@@ -90,6 +104,7 @@ class NoteImporter {
               : CalendarEvent.timed(id: id, title: e.title, startUtc: e.startUtc!, endUtc: e.endUtc!, tz: e.tz!, colorIndex: e.colorIndex, noteId: noteId, rrule: e.rrule, exdates: e.exdates, location: e.location, attendees: attendees, reminders: e.reminders));
           eventMap[e.id] = id;
           eventIds.add(id);
+          step();
         }
         for (final t in preview.tasks) {
           final id = newId();
@@ -100,6 +115,7 @@ class NoteImporter {
               ? DayTask.timed(id: id, title: t.title, dueUtc: t.dueUtc!, tz: t.tz!, done: t.done, assigneeId: assignee, noteId: noteId, blockId: blockId, remindMinutes: t.remindMinutes)
               : DayTask.dated(id: id, title: t.title, dueDate: t.dueDate!, done: t.done, assigneeId: assignee, noteId: noteId, blockId: blockId, remindMinutes: t.remindMinutes));
           taskIds.add(id);
+          step();
         }
         final names = {for (final t in await templates.load()) t.name.toLowerCase()};
         for (final t in preview.templates) {
@@ -109,6 +125,7 @@ class NoteImporter {
           }
           names.add(name.toLowerCase());
           templateIds.add((await templates.create(name, t.blocks)).id);
+          step();
         }
         for (final l in preview.links) {
           final event = eventMap[l.eventId], note = noteMap[l.noteId];

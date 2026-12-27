@@ -19,21 +19,23 @@ import '../sync/payloads.dart';
 import 'calendar_import.dart';
 import 'zip_entries.dart';
 
+// Các mức dưới đây phải đủ rộng để bản xuất của chính app nhập lại được (Q330); chúng chỉ để chặn tệp lạ quá lớn và zip nén bom.
+
 /// Tệp nhập lớn hơn mức này không được đọc.
-const maxImportBytes = 5 * 1024 * 1024;
+const maxImportBytes = 50 * 1024 * 1024;
 
 /// Số ghi chú tối đa mỗi lần nhập; hơn thì không nhập gì (không nhập một phần).
-const maxImportNotes = 500;
+const maxImportNotes = 10000;
 
 /// Tệp lớn hơn mức này được đọc ở isolate khác để giao diện không khựng.
 const importIsolateThreshold = 200 * 1024;
 
 /// Gói zip: tổng dung lượng SAU giải nén và số mục tối đa (chặn zip bom).
-const maxImportUnzippedBytes = 20 * 1024 * 1024;
-const maxImportZipEntries = 2000;
+const maxImportUnzippedBytes = 100 * 1024 * 1024;
+const maxImportZipEntries = 25000; // mỗi ghi chú một tệp .md, cộng thùng rác
 
 /// Số mục lịch và mẫu tối đa mỗi lần nhập.
-const maxImportEvents = 2000, maxImportTasks = 2000, maxImportTemplates = 100;
+const maxImportEvents = 20000, maxImportTasks = 20000, maxImportTemplates = 500;
 
 /// Số màu chọn được (bảng `eventColors`).
 const _colors = 8;

@@ -1297,7 +1297,7 @@
   "importDone": "{count, plural, one{Imported 1 note} other{Imported {count} notes}}",
   "importUndo": "Undo",
   "importUndone": "Import undone: notes moved to the trash; the events, tasks and templates it created were deleted.",
-  "importErrTooLarge": "The file is too large to import (up to 5 MB, or 20 MB once a zip is unpacked).",
+  "importErrTooLarge": "The file is too large to import (50 MB at most, or 100 MB after unzipping a zip).",
   "importErrTooMany": "The file has more than {max} notes, so nothing was imported. Split it into smaller files.",
   "importErrType": "Only .zip, .md, .markdown or .json files can be imported.",
   "importErrBroken": "This file could not be read (damaged, or not exported by this app). Nothing was created.",
@@ -3933,5 +3933,10 @@
   "dbFailCorrupt": "The data file is damaged and cannot be read. The app keeps the file and does not delete it. Do not uninstall the app, or the file will be lost.",
   "dbFailFull": "This device is out of storage. Free up some space, then try again. Your data is untouched.",
   "dbFailOther": "Something went wrong while opening your data. The app keeps the file and does not delete it. Please try again.",
-  "dbFailRetry": "Try again"
+  "dbFailRetry": "Try again",
+  "importProgress": "Importing {done}/{total}",
+  "importStop": "Stop import",
+  "importStopped": "Stopped. Nothing was imported.",
+  "settingsPrefsExportReimport": "To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back.",
+  "settingsPrefsExportTooBig": "This export is larger than {mb} MB, so the app cannot import it back yet. Leave some data out."
 }

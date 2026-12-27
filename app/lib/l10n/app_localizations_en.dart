@@ -4350,7 +4350,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get importErrTooLarge =>
-      'The file is too large to import (up to 5 MB, or 20 MB once a zip is unpacked).';
+      'The file is too large to import (50 MB at most, or 100 MB after unzipping a zip).';
 
   @override
   String importErrTooMany(int max) {
@@ -13499,4 +13499,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dbFailRetry => 'Try again';
+
+  @override
+  String importProgress(int done, int total) {
+    return 'Importing $done/$total';
+  }
+
+  @override
+  String get importStop => 'Stop import';
+
+  @override
+  String get importStopped => 'Stopped. Nothing was imported.';
+
+  @override
+  String get settingsPrefsExportReimport =>
+      'To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back.';
+
+  @override
+  String settingsPrefsExportTooBig(int mb) {
+    return 'This export is larger than $mb MB, so the app cannot import it back yet. Leave some data out.';
+  }
 }

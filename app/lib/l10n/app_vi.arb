@@ -2150,7 +2150,7 @@
   "@importDone": {"placeholders": {"count": {"type": "int"}}},
   "importUndo": "Hoàn tác",
   "importUndone": "Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa.",
-  "importErrTooLarge": "Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).",
+  "importErrTooLarge": "Tệp quá lớn nên không nhập được (tối đa 50 MB, gói zip tối đa 100 MB sau khi giải nén).",
   "importErrTooMany": "Tệp có hơn {max} ghi chú nên chưa nhập được. Hãy tách thành nhiều tệp.",
   "@importErrTooMany": {"placeholders": {"max": {"type": "int"}}},
   "importErrType": "Chỉ nhập được tệp .zip, .md, .markdown hoặc .json.",
@@ -6372,5 +6372,12 @@
   "dbFailCorrupt": "Tệp dữ liệu bị hỏng nên chưa đọc được. App giữ nguyên tệp, không xóa. Đừng gỡ app vì gỡ là mất tệp này.",
   "dbFailFull": "Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.",
   "dbFailOther": "Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại.",
-  "dbFailRetry": "Thử lại"
+  "dbFailRetry": "Thử lại",
+  "importProgress": "Đang nhập {done}/{total}",
+  "importStop": "Dừng nhập",
+  "importStopped": "Đã dừng. Chưa có gì được nhập.",
+  "settingsPrefsExportReimport": "Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.",
+  "settingsPrefsExportTooBig": "Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.",
+  "@importProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
+  "@settingsPrefsExportTooBig": {"placeholders": {"mb": {"type": "int"}}}
 }
