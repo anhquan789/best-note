@@ -103,6 +103,19 @@ void main() {
     expect((await AppDatabase.view(db, 'w_khac').notes.byId('la'))!.doc.title, 'Của nơi khác');
   });
 
+  test('hai tài liệu cùng khóa tờ họp trong một trang: bản sửa sau thắng, như khi ghi từng mục', () async {
+    final (db, _) = _db();
+    final store = _store(3, 2, 0);
+    store.collections['workspaces/p_u1/eventNotes'] = [];
+    store
+      ..fill('eventNotes', 2, (i) => {'eventId': _id('events', 0), 'occurrenceUtc': null, 'noteId': _id('notes', i)})
+      // Bản sau là "đã gỡ": tờ họp không được sống lại.
+      ..fill('eventNotes', 1, (_) => {'eventId': _id('events', 1), 'occurrenceUtc': null, 'noteId': _id('notes', 2)})
+      ..fill('eventNotes', 1, (_) => {'eventId': _id('events', 1), 'occurrenceUtc': null, 'noteId': '', 'purged': true});
+    await PullEngine(db: db, store: store, uid: 'u1').pull();
+    expect([for (final l in await db.eventNotes.all()) (l.eventId, l.noteId)], [(_id('events', 0), _id('notes', 1))]);
+  });
+
   test('đứt giữa chừng thì lần sau đi tiếp từ con trỏ, không đọc lại phần đã về', () async {
     final (db, _) = _db();
     final store = _store(1000, 0, 0)..failAtPage = 5; // thư mục, thẻ, rồi ghi chú: đứt ở trang ghi chú thứ ba
