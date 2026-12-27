@@ -96,6 +96,16 @@ CalendarEvent _rebuild(
   return CalendarEvent.timed(id: id ?? e.id, title: title ?? e.title, startUtc: start ?? e.startUtc!, endUtc: end ?? e.endUtc!, tz: e.tz!, colorIndex: colorIndex ?? e.colorIndex, noteId: noteId ?? e.noteId, revision: revision ?? e.revision, rrule: rule, exdates: ex, location: location ?? e.location, attendees: attendees ?? e.attendees, reminders: reminders ?? e.reminders);
 }
 
+/// Luật lặp đọc được không. Luật lạ thì không cắt được chuỗi: "lần này và về sau" áp cho cả chuỗi (lịch cũng chỉ hiện nó một lần).
+bool _understood(String rrule) {
+  try {
+    RRule.parse(rrule);
+    return true;
+  } on FormatException {
+    return false;
+  }
+}
+
 DateTime _start(CalendarEvent e) => e.allDay ? e.startDate! : e.startUtc!;
 
 /// Lần xảy ra [occ] có phải lần đầu (hoặc trước lần đầu) của chuỗi không.
@@ -155,7 +165,7 @@ ScopedChange applyScopedEdit(CalendarEvent series, DateTime occurrenceStartUtc, 
     return ScopedChange(upserts: [_rebuild(edited, id: series.id, revision: series.revision)], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision);
   }
   var effective = scope;
-  if (scope == EditScope.thisAndFollowing && _isFirst(series, occurrenceStartUtc)) effective = EditScope.all;
+  if (scope == EditScope.thisAndFollowing && (_isFirst(series, occurrenceStartUtc) || !_understood(series.rrule!))) effective = EditScope.all;
 
   switch (effective) {
     case EditScope.thisOnly:
@@ -217,7 +227,7 @@ ScopedChange applyScopedDelete(CalendarEvent series, DateTime occurrenceStartUtc
     return ScopedChange(upserts: c.upserts, deletes: c.deletes, seriesId: c.seriesId, seriesBaseRevision: c.seriesBaseRevision, linkOps: [DropLink(series.id, _key(series, occurrenceStartUtc))]);
   }
   // Từ lần này trở đi: lần đầu thì xóa cả chuỗi, ngược lại cắt chuỗi.
-  if (_isFirst(series, occurrenceStartUtc)) return drop();
+  if (_isFirst(series, occurrenceStartUtc) || !_understood(series.rrule!)) return drop();
   final (old, _) = _truncate(series, occurrenceStartUtc);
   return ScopedChange(upserts: [old], deletes: const [], seriesId: series.id, seriesBaseRevision: series.revision, linkOps: [DropLinksFrom(series.id, _key(series, occurrenceStartUtc))]);
 }

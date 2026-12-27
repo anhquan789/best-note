@@ -13507,4 +13507,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dbFailRetry => 'Try again';
+
+  @override
+  String get edBlockNewer =>
+      'Block from a newer app version, read-only. Update the app to edit it.';
 }

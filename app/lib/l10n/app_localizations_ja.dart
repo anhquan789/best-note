@@ -12446,4 +12446,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbFailRetry => '再試行';
+
+  @override
+  String get edBlockNewer =>
+      '新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。';
 }

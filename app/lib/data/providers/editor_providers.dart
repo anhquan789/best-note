@@ -244,6 +244,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   /// [spans]: định dạng chữ trong dòng sau khi sửa (do ô nhập tính theo chữ); không nêu thì định dạng cũ được cắt cho vừa chữ mới.
   void setText(String blockId, String v, {bool composing = false, List<StyleSpan>? spans}) {
     final old = _s.doc.blocks.where((b) => b.id == blockId).firstOrNull;
+    if (old?.isForeign ?? false) return; // khối của bản app mới hơn chỉ đọc: sửa chữ sẽ lệch với các trường khác của nó (Q328)
     if (old != null && !composing && !old.isTable && isHugePaste(old.text, v)) return _splitPaste(old, v, spans ?? old.spans);
     _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v, spans: spans) : b]), defer: composing);
   }
@@ -279,7 +280,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     final blocks = [
       for (final b in _s.doc.blocks)
         () {
-          final mine = [for (final m in matches) if (m.blockId == b.id && m.inCell == b.isTable) m];
+          final mine = [for (final m in matches) if (m.blockId == b.id && m.inCell == b.isTable && !b.isForeign) m];
           if (mine.isEmpty) return b;
           before.add(b);
           if (b.isTable) {
@@ -324,7 +325,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     if (t.isEmpty || !ref.read(currentRoleProvider).canEdit) return null;
     final token = linkToken(t);
     final last = _s.doc.blocks.isEmpty ? null : _s.doc.blocks.last;
-    if (last != null && last.kind == DocBlockKind.paragraph) {
+    if (last != null && last.kind == DocBlockKind.paragraph && !last.isForeign) {
       setText(last.id, last.text.trim().isEmpty ? token : '${last.text.trimRight()} $token');
       return last.id;
     }
@@ -375,7 +376,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
     return true;
   }
 
-  void _editBlock(String blockId, DocBlock Function(DocBlock b) edit) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? edit(b) : b]));
+  void _editBlock(String blockId, DocBlock Function(DocBlock b) edit) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId && !b.isForeign ? edit(b) : b]));
 
   /// Xóa khối; luôn giữ lại ít nhất một khối (khối cuối cùng chỉ bị xóa chữ).
   void remove(String blockId) {

@@ -3935,5 +3935,6 @@
   "dbFailCorrupt": "The data file is damaged and cannot be read. The app keeps the file and does not delete it. Do not uninstall the app, or the file will be lost.",
   "dbFailFull": "This device is out of storage. Free up some space, then try again. Your data is untouched.",
   "dbFailOther": "Something went wrong while opening your data. The app keeps the file and does not delete it. Please try again.",
-  "dbFailRetry": "Try again"
+  "dbFailRetry": "Try again",
+  "edBlockNewer": "Block from a newer app version, read-only. Update the app to edit it."
 }

@@ -6374,5 +6374,6 @@
   "dbFailCorrupt": "Tệp dữ liệu bị hỏng nên chưa đọc được. App giữ nguyên tệp, không xóa. Đừng gỡ app vì gỡ là mất tệp này.",
   "dbFailFull": "Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.",
   "dbFailOther": "Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại.",
-  "dbFailRetry": "Thử lại"
+  "dbFailRetry": "Thử lại",
+  "edBlockNewer": "Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa."
 }

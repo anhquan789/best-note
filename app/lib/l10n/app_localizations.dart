@@ -23077,6 +23077,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Thử lại'**
   String get dbFailRetry;
+
+  /// No description provided for @edBlockNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.'**
+  String get edBlockNewer;
 }
 
 class _AppLocalizationsDelegate

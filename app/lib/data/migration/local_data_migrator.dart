@@ -517,7 +517,10 @@ class LocalDataMigrator {
         r.broken.add('event:$id');
         return;
       }
-      if (e == null) return;
+      if (e == null) {
+        r.broken.add('event:$id'); // mã lấy từ nguồn mà đọc không ra: dòng thiếu thời gian (Q328), phải đếm chứ không bỏ im
+        return;
+      }
       final mine = e.copyWith(revision: 1, attendees: [for (final a in e.attendees) _who(a)]);
       await target.events.upsert(mine);
       await outbox.record(entity: 'event', entityId: id, kind: OutboxKind.create, payload: eventSyncPayload(mine), baseRevision: 0);
@@ -555,7 +558,10 @@ class LocalDataMigrator {
         r.broken.add('task:$id');
         return;
       }
-      if (t == null) return;
+      if (t == null) {
+        r.broken.add('task:$id'); // mã lấy từ nguồn mà đọc không ra: dòng thiếu thời gian (Q328), phải đếm chứ không bỏ im
+        return;
+      }
       final mine = t.copyWith(revision: 1, assigneeId: _who(t.assigneeId));
       await target.tasks.upsert(mine);
       await outbox.record(entity: 'task', entityId: id, kind: OutboxKind.create, payload: taskSyncPayload(mine), baseRevision: 0);

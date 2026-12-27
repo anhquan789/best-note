@@ -12967,4 +12967,8 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dbFailRetry => 'Thử lại';
+
+  @override
+  String get edBlockNewer =>
+      'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.';
 }

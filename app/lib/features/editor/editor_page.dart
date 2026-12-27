@@ -1171,7 +1171,7 @@ class _BlockRow extends StatelessWidget {
     final field = TextField(
       controller: controller,
       focusNode: node,
-      readOnly: !canEdit,
+      readOnly: !canEdit || block.isForeign,
       maxLines: isTask ? 1 : (compact ? longRowLines : null),
       textInputAction: isTask ? TextInputAction.next : TextInputAction.newline,
       onSubmitted: isTask && canEdit ? (_) => onEnter() : null,
@@ -1185,6 +1185,10 @@ class _BlockRow extends StatelessWidget {
     );
     // Cỡ chữ riêng của trình soạn thảo nhân với cỡ chữ hệ thống (token cỡ chữ không đổi).
     final sized = fontScale == 100 ? field : MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(MediaQuery.textScalerOf(context).scale(1) * fontScale / 100)), child: field);
+    // Khối của bản app mới hơn: chỉ đọc, nói rõ vì sao (Q328).
+    final content = block.isForeign
+        ? Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [sized, Text(context.l10n.edBlockNewer, style: ts(t.ink3, AppTokens.tXs))])
+        : sized;
     // Tô sáng cả khối (token theo sáng/tối); khối mono có nền riêng khi không tô.
     final fill = t.highlightFill(block.highlight) ?? (openComments > 0 ? t.accentSoft : (block.kind == DocBlockKind.mono ? t.surface2 : null));
     return Padding(
@@ -1218,7 +1222,7 @@ class _BlockRow extends StatelessWidget {
                 ),
               ),
             ),
-          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: sized)),
+          Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: AppTokens.s2h), child: content)),
           if (openComments > 0 && onComments != null)
             Semantics(
               button: true,
