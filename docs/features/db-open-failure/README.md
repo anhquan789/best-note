@@ -8,3 +8,5 @@ Lúc mở app (và khi đổi tài khoản) cơ sở dữ liệu được mở, 
 | ![mới hơn](screenshots/newer-light.png) | ![mới hơn](screenshots/newer-dark.png) |
 
 Ảnh dựng từ widget test. Chưa thử trên máy thật.
+
+Trong lúc soát hoặc khi chưa mở được, app không đồng bộ và không tự dọn thùng rác. Một dòng trái ràng buộc (vẫn đọc được) không bị coi là tệp hỏng.
