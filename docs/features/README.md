@@ -88,6 +88,7 @@
 | [event-search-dates](event-search-dates/README.md) | Ngày trong kết quả Tìm kiếm sự kiện (Q306) |  |  |
 | [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
 | [export-file-sink](export-file-sink/README.md) | Xuất ghi chú ra tệp thật ở bản release |  |  |
+| [export-import-limits](export-import-limits/README.md) | Xuất dữ liệu: báo trước phần không nhập lại được (Q345) |  |  |
 | [find-replace-tables](find-replace-tables/README.md) | Q271: tìm và thay thế trong ô bảng |  |  |
 | [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
 | [firebase-emulator-rules](firebase-emulator-rules/README.md) | Nền Firebase: .firebaserc đúng project và chạy test Rules bằng Emulator |  |  |

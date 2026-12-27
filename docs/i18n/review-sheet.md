@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3862 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3438; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3869 chuỗi; pháp lý 53; có tham số/số nhiều 377; còn lại 3439; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3862 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (371)
+## Chuỗi có tham số hoặc số nhiều (377)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -445,8 +445,14 @@ Tổng: 3862 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `dbRescueLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không được đưa vào. | Items from locked notes left out: {count}. | ロック中のノートの項目は含めていません：{count}件。 | {count} |  |
 | `dbFreshUnsent` | db | (nhóm: db) | {count} thay đổi chưa gửi sẽ không lên máy chủ. | Changes not yet sent that will not reach the server: {count}. | 未送信の変更{count}件はサーバーに送られません。 | {count} |  |
 | `dbFreshLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại. | Items from locked notes that are not in the saved file and will not come back: {count}. | ロック中のノートの{count}件は保存したファイルに含まれず、元に戻りません。 | {count} |  |
+| `exportLimitNotes` | export | (nhóm: export) | Có {count} ghi chú, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | {count} notes, over the limit of {max} per import: this file can’t be imported back. | ノートが{count}件あり、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `exportLimitEvents` | export | (nhóm: export) | Có {count} sự kiện, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | {count} events, over the limit of {max} per import: this file can’t be imported back. | 予定が{count}件あり、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `exportLimitTasks` | export | (nhóm: export) | Có {count} việc, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | {count} tasks, over the limit of {max} per import: this file can’t be imported back. | タスクが{count}件あり、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `exportLimitTemplates` | export | (nhóm: export) | Có {count} mẫu, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | {count} templates, over the limit of {max} per import: this file can’t be imported back. | テンプレートが{count}件あり、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `exportLimitFiles` | export | (nhóm: export) | Gói có {count} tệp, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | The archive has {count} files, over the limit of {max} per import: it can’t be imported back. | ファイル数が{count}件で、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `exportLimitHuge` | export | (nhóm: export) | {count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại. | Notes larger than {max} KB will be skipped on import: {count}. | {max} KBを超えるノート{count}件は、読み込み直すときに除外されます。 | {count}, {max} |  |
 
-## Còn lại (3438)
+## Còn lại (3439)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3888,3 +3894,4 @@ Tổng: 3862 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `keptDeleteNo` | kept | (nhóm: kept) | Giữ lại | Keep | 残す |  |  |
 | `keptDeleteFail` | kept | (nhóm: kept) | Chưa xóa được. Bản này còn trên máy, hãy thử lại. | Could not delete it. The copy is still on this device, so try again. | 削除できませんでした。控えは端末に残っています。もう一度お試しください。 |  |  |
 | `keptMoving` | kept | (nhóm: kept) | Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được. | This copy is only partly moved. Reopen the app to finish, then you can delete it. | この控えは移動の途中です。アプリを開き直して完了させると削除できます。 |  |  |
+| `exportLimitKeep` | export | (nhóm: export) | Bạn vẫn tạo được tệp để lưu giữ. | You can still create the file to keep. | 保管用のファイルは作成できます。 |  |  |
