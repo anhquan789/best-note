@@ -67,7 +67,7 @@ void main() {
     await s.sync();
     await s.sync();
     final n = await note(s.db, s.id);
-    expect((n.tagIds, n.doc.folderId, n.colorIndex), ([s.tag], s.folder, 5));
+    expect([n.tagIds, n.doc.folderId, n.colorIndex], [[s.tag], s.folder, 5]);
   });
 
   test('tự gộp không còn gì để gửi: thẻ và thư mục của máy kia không mất', () async {
@@ -76,7 +76,7 @@ void main() {
     await s.sync();
     await s.sync();
     final n = await note(s.db, s.id);
-    expect((n.tagIds, n.doc.folderId), ([s.tag], s.folder));
+    expect([n.tagIds, n.doc.folderId], [[s.tag], s.folder]);
   });
 
   for (final existing in [false, true]) {
@@ -94,7 +94,7 @@ void main() {
       await put('folders/f', {'name': 'Nhà', 'colorIndex': 1, 'order': 0});
       await d.sync();
       final n = await note(d.db, 'n');
-      expect((n.tagIds, n.doc.folderId), (['t'], 'f'));
+      expect([n.tagIds, n.doc.folderId], [['t'], 'f']);
     });
   }
 }
