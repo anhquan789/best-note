@@ -68,6 +68,18 @@ Future<void> _close(WidgetTester tester) async {
 void main() {
   setUpAll(loadTestFonts);
 
+  testWidgets('múi giờ suy từ độ lệch của máy hiện UTC+9, không lộ mã Etc (Q323)', (tester) async {
+    await _open(tester);
+    await _sheet(tester, 'Họp');
+    await tester.tap(find.text('Asia/Ho_Chi_Minh'));
+    await tester.pumpAndSettle();
+    Navigator.of(tester.element(find.byType(TimeZoneSheet))).pop('Etc/GMT-9');
+    await tester.pumpAndSettle();
+    expect(find.text('UTC+9'), findsOneWidget);
+    expect(find.textContaining('Etc/'), findsNothing);
+    await _close(tester);
+  });
+
   testWidgets('chạm giờ mở bảng chọn giờ và áp vào sự kiện', (tester) async {
     final (c, _) = await _open(tester);
     await _sheet(tester, 'Họp');

@@ -426,13 +426,16 @@ class ProfileTzNotifier extends Notifier<String?> {
 /// Mã cũ mà máy còn trả về → mã trong danh sách của app, để Hồ sơ và sự kiện hiện đúng tên.
 const _zoneAliases = {'Asia/Saigon': defaultViewerTz, 'Japan': 'Asia/Tokyo', 'ROK': 'Asia/Seoul', 'Singapore': 'Asia/Singapore', 'Etc/UTC': 'UTC', 'GMT': 'UTC', 'Etc/GMT': 'UTC'};
 
-/// Múi giờ của máy (mã IANA đã kiểm); null = chưa đọc được hoặc mã lạ. Đọc lại khi app quay lại từ nền (`DayWatcher`).
+/// Múi giờ của máy (mã IANA đã kiểm). Tên lạ / không đọc được thì theo độ lệch hiện tại của máy (Q323); null = cũng không biết độ lệch. Đọc lại khi app quay lại từ nền (`DayWatcher`).
 class DeviceTzNotifier extends Notifier<String?> {
   @override
   String? build() {
     refresh();
     return null;
   }
+
+  /// [state] đang lấy từ tên máy trả về (không phải suy từ độ lệch).
+  bool _named = false;
 
   Future<void> refresh() async {
     String? zone;
@@ -442,9 +445,34 @@ class DeviceTzNotifier extends Notifier<String?> {
       zone = null;
     }
     if (!ref.mounted) return;
-    if (zone == null) return; // không đọc được: giữ múi giờ đang dùng (lần đầu là null → mặc định)
+    if (zone == null) {
+      if (!_named) _followOffset(); // đã đọc được tên rồi thì lỗi nhất thời không đổi múi giờ đang dùng
+      return;
+    }
     zone = _zoneAliases[zone] ?? zone;
-    state = isKnownZone(zone) ? zone : null;
+    if (zone.isNotEmpty && isKnownZone(zone)) {
+      _named = true;
+      state = zone;
+      return;
+    }
+    _named = false;
+    _followOffset(parseOffsetZone(zone));
+  }
+
+  /// Suy múi giờ từ [minutes], không có thì từ độ lệch của máy; lệch đúng như múi giờ mặc định thì giữ tên mặc định.
+  void _followOffset([int? minutes]) {
+    final device = ref.read(deviceTimeZoneProvider);
+    final source = device is DeviceOffset ? device as DeviceOffset : null;
+    final offset = minutes != null ? Duration(minutes: minutes) : source?.currentOffset();
+    if (offset == null) {
+      state = null;
+      return;
+    }
+    final utc = source?.nowUtc() ?? DateTime.now().toUtc();
+    // Không có mã lệch đúng (hiếm) thì giờ chẵn gần nhất, vẫn hơn múi giờ mặc định.
+    state = zoneOffsetMinutes(defaultViewerTz, utc) == offset.inMinutes
+        ? defaultViewerTz
+        : zoneForOffset(offset, utc) ?? zoneForOffset(Duration(hours: (offset.inMinutes / 60).round()), utc);
   }
 
   /// Như [refresh] nhưng chờ nhiều nhất 500 ms để plugin treo không giữ app ở màn mở; đọc xong muộn thì vẫn cập nhật.
