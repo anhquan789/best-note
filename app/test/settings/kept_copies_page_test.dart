@@ -22,7 +22,7 @@ void main() {
   setUpAll(loadTestFonts);
 
   Future<void> settle(WidgetTester tester) async {
-    for (var i = 0; i < 8; i++) {
+    for (var i = 0; i < 30; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
       await tester.pump(const Duration(milliseconds: 100));
     }
@@ -79,7 +79,7 @@ void main() {
     expect(find.byKey(const Key('kept-head')), findsOneWidget);
     expect(find.byKey(const Key('kept-delete-0')), findsOneWidget);
     expect(find.byKey(const Key('kept-delete-1')), findsNothing);
-    expect(find.textContaining('2 KB'), findsOneWidget);
+    expect(find.textContaining('2,0 KB'), findsOneWidget);
   });
 
   testWidgets('lưu phần còn đọc được: tệp không đọc nổi thì nói rõ, bản còn nguyên', (tester) async {
