@@ -35,12 +35,12 @@ class QuoteCard extends StatelessWidget {
 
 /// Ô nhập nhiều dòng có bộ đếm.
 class CommentField extends StatelessWidget {
-  const CommentField({super.key, required this.fieldKey, required this.controller, required this.hint, this.onChanged, this.enabled = true, this.maxLines = 5});
+  const CommentField({super.key, required this.fieldKey, required this.controller, required this.hint, this.onChanged, this.enabled = true, this.readOnly = false, this.maxLines = 5});
   final Key fieldKey;
   final TextEditingController controller;
   final String hint;
   final ValueChanged<String>? onChanged;
-  final bool enabled;
+  final bool enabled, readOnly;
   final int maxLines;
 
   @override
@@ -51,7 +51,7 @@ class CommentField extends StatelessWidget {
       decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
       child: Semantics(
         label: hint,
-        child: TextField(
+        child: TextField(readOnly: readOnly, 
           key: fieldKey,
           controller: controller,
           enabled: enabled,

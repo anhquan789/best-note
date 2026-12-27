@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../l10n/note_text_l10n.dart';
 import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
@@ -155,8 +156,8 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
               padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3 + MediaQuery.viewInsetsOf(context).bottom),
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: canReply
-                  ? Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Expanded(child: CommentField(fieldKey: const Key('cmt-reply-field'), controller: _reply, hint: context.l10n.commentsReplyHint, enabled: !_busy, maxLines: 4, onChanged: (_) => setState(() {}))),
+                  ? BusyLock(busy: _busy, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                      Expanded(child: CommentField(fieldKey: const Key('cmt-reply-field'), readOnly: _busy, controller: _reply, hint: context.l10n.commentsReplyHint, enabled: !_busy, maxLines: 4, onChanged: (_) => setState(() {}))),
                       const SizedBox(width: AppTokens.s2),
                       Semantics(
                         button: true,
@@ -169,7 +170,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
                           child: Container(width: AppTokens.touch, height: AppTokens.touch, decoration: BoxDecoration(color: normalizeCommentBody(_reply.text) == null ? t.surface3 : t.primary, shape: BoxShape.circle), child: Center(child: AppIcon('check', color: normalizeCommentBody(_reply.text) == null ? t.ink3 : t.primaryInk))),
                         ),
                       ),
-                    ])
+                    ]))
                   : Text(context.l10n.commentsViewerHint, key: const Key('cmt-thread-viewer-hint'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
             ),
         ]),

@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -97,7 +98,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
       type: MaterialType.transparency,
       child: SettingsSubpage(
         title: context.l10n.settingsSecReportTitle,
-        children: [
+        children: [BusyLock(busy: _sending, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (!available)
             NoteBox(
               key: Key('report-unavailable'),
@@ -194,6 +195,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               ),
               const SizedBox(height: AppTokens.s3),
               TextField(
+ readOnly: _sending,
                 key: const Key('report-code'),
                 controller: _code,
                 onChanged: (_) => setState(() {}),
@@ -257,6 +259,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
             ),
             const SizedBox(height: AppTokens.s4),
             TextField(
+ readOnly: _sending,
               key: const Key('report-note'),
               controller: _note,
               maxLength: reportNoteMax,
@@ -279,7 +282,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               onTap: ok ? _send : null,
             ),
           ],
-        ],
+        ]))],
       ),
     );
   }

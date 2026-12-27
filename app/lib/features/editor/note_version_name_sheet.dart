@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,7 +26,7 @@ class _NameSheet extends ConsumerStatefulWidget {
   ConsumerState<_NameSheet> createState() => _NameSheetState();
 }
 
-class _NameSheetState extends ConsumerState<_NameSheet> {
+class _NameSheetState extends ConsumerState<_NameSheet> with CloseWhenShown {
   late final TextEditingController _c = TextEditingController(text: widget.version.name ?? '');
   bool _busy = false;
   String? _error;
@@ -50,7 +51,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
         };
     try {
       await ref.read(versionRenameProvider)(widget.noteId, widget.version.id, name);
-      if (mounted && isOnTop(context)) Navigator.of(context).pop();
+      closeWhenShown();
     } on VersionException catch (e) {
       if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(reason(e.error))));
@@ -73,7 +74,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s4, AppTokens.s4, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
         child: SingleChildScrollView(
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Semantics(header: true, child: Text(!canEdit ? context.edVer.nameTitleView : (had ? context.edVer.nameTitleEdit : context.edVer.nameTitleNew), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800))),
             const SizedBox(height: AppTokens.s3),
             if (!canEdit) ...[
@@ -83,7 +84,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
               const SizedBox(height: AppTokens.s3),
               KeyedSubtree(key: const Key('vname-close'), child: PillButton(label: context.edVer.back, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop())),
             ] else ...[
-              SheetField(fieldKey: const Key('vname-field'), controller: _c, hint: context.edVer.nameHint, icon: 'star', label: context.edVer.nameHint, enabled: !_busy, onChanged: (_) => setState(() {})),
+              SheetField(fieldKey: const Key('vname-field'), readOnly: _busy, controller: _c, hint: context.edVer.nameHint, icon: 'star', label: context.edVer.nameHint, enabled: !_busy, onChanged: (_) => setState(() {})),
               Padding(
                 padding: const EdgeInsets.only(top: AppTokens.s1),
                 child: Align(alignment: Alignment.centerRight, child: Text(context.edVer.counter(len > versionNameMax ? versionNameMax : len), key: const Key('vname-counter'), style: ts(t.ink3, AppTokens.tXs))),
@@ -117,7 +118,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
               KeyedSubtree(key: const Key('vname-save'), child: PillButton(label: _busy ? context.edVer.nameBusy : context.edVer.nameSave, leading: 'check', onTap: _busy ? null : () => _save(_c.text))),
               if (had) ...[const SizedBox(height: AppTokens.s2), KeyedSubtree(key: const Key('vname-remove'), child: PillButton(label: context.edVer.nameRemove, kind: BtnKind.dangerSoft, onTap: _busy ? null : () => _save(null)))],
             ],
-          ]),
+          ])),
         ),
       ),
     );
