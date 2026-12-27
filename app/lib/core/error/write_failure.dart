@@ -1,4 +1,6 @@
+import '../../data/db/db_health.dart';
 import '../../data/errors/crash_reporter.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Lỗi ghi vào máy: SQLite (hết chỗ, tệp méo, chỉ đọc; lỗi từ isolate nền chỉ chắc giữ được phần chữ) hoặc tệp.
 /// Kho Drift không bọc các lỗi này và màn chỉ bắt lỗi theo loại, nên chúng lọt tới vùng bảo vệ (Q356).
@@ -6,6 +8,10 @@ bool isWriteFailure(Object error) {
   final s = '$error';
   return s.contains('SqliteException') || s.contains('FileSystemException');
 }
+
+/// Câu báo cho một lần ghi hỏng: hết chỗ thì nói hết chỗ, còn lại thì mời thử lại.
+String writeFailureText(AppLocalizations l, Object error) =>
+    classifyDbError(error) == DbFailure.full || '$error'.contains('errno = 28') ? l.dbFailFull : l.dbWriteFailed;
 
 /// Ghi nhật ký như thường, thêm một việc: lỗi ghi không ai bắt thì gọi [onWriteFailure] để người dùng được biết.
 /// Lỗi khung giao diện không tính: đã có khối "Có lỗi xảy ra".

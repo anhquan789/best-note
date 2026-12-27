@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/error/write_failure.dart';
 import '../../core/widgets/late_toast.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -25,6 +26,7 @@ class LocalDataPage extends ConsumerStatefulWidget {
 class _LocalDataPageState extends ConsumerState<LocalDataPage> {
   Future<LocalDataStatus>? _future;
   LocalMigrationUndoReport? _undone;
+  bool _undoing = false;
 
   void _reload() => setState(() => _future = null);
 
@@ -37,6 +39,7 @@ class _LocalDataPageState extends ConsumerState<LocalDataPage> {
   }
 
   Future<void> _undo(LocalDataMigrator m) async {
+    if (_undoing) return; // lượt trước còn chạy
     final ok = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -68,12 +71,14 @@ class _LocalDataPageState extends ConsumerState<LocalDataPage> {
     final tick = ref.read(localWriteTickProvider.notifier);
     final gone = LateToast(context);
     final LocalMigrationUndoReport r;
+    _undoing = true;
     try {
       r = await m.undo();
-    } catch (_) {
-      gone.show(gone.l10n.dbWriteFailed); // nút hoàn tác còn đó để thử lại
+    } catch (e) {
+      gone.show(writeFailureText(gone.l10n, e)); // nút hoàn tác còn đó để thử lại
       return;
     } finally {
+      _undoing = false;
       tick.bump(); // có thể đã gỡ được một phần
     }
     if (!mounted) return;

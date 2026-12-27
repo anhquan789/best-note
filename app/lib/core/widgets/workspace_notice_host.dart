@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../data/providers/write_failure_provider.dart';
-import '../../data/db/db_health.dart';
+import '../error/write_failure.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/prefs.dart';
@@ -32,10 +32,7 @@ class WorkspaceNoticeHost extends ConsumerWidget {
       ref.read(lostUnsentElsewhereProvider.notifier).set(0);
     });
     ref.listen(prefsFailureProvider, (_, _) => _say(context, AppLocalizations.of(context).prefsSaveFailed));
-    ref.listen(writeFailureProvider, (_, failure) {
-      final l = AppLocalizations.of(context);
-      _say(context, classifyDbError(failure.error!) == DbFailure.full ? l.dbFailFull : l.dbWriteFailed);
-    });
+    ref.listen(writeFailureProvider, (_, failure) => _say(context, writeFailureText(AppLocalizations.of(context), failure.error!)));
     ref.listen(reminderFailureProvider, (_, failed) {
       if (failed) _say(context, AppLocalizations.of(context).reminderScheduleFailed);
     });
