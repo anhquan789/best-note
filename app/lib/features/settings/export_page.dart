@@ -147,7 +147,7 @@ class _ExportPageState extends ConsumerState<ExportPage> {
             _EstimateCard(estimate: _estimate),
             FutureBuilder<int>(
               future: _estimate,
-              builder: (context, s) => (s.data ?? 0) <= maxImportBytes
+              builder: (context, s) => s.connectionState != ConnectionState.done || (s.data ?? 0) <= maxImportBytes
                   ? const SizedBox.shrink()
                   : Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.settingsPrefsExportTooBig(maxImportBytes ~/ (1024 * 1024)))),
             ),
@@ -155,7 +155,8 @@ class _ExportPageState extends ConsumerState<ExportPage> {
             FutureBuilder<List<ImportLimitIssue>>(
               future: _limits,
               builder: (context, s) {
-                final issues = s.data ?? const <ImportLimitIssue>[];
+                // Đang tính cho lựa chọn mới thì không giữ cảnh báo của lựa chọn cũ.
+                final issues = (s.connectionState == ConnectionState.done ? s.data : null) ?? const <ImportLimitIssue>[];
                 if (issues.isEmpty) return const SizedBox.shrink();
                 final l = context.l10n;
                 final text = [for (final i in issues) _limitLine(l, i), l.exportLimitKeep].join('\n');
@@ -253,7 +254,7 @@ class _EstimateCard extends StatelessWidget {
             builder: (context, snap) => Semantics(
               liveRegion: true,
               child: Text(
-                snap.hasData ? '~ ${formatBytes(snap.data!, lang: l.localeName)}' : (snap.hasError ? '—' : '…'),
+                snap.connectionState != ConnectionState.done ? '…' : (snap.hasData ? '~ ${formatBytes(snap.data!, lang: l.localeName)}' : '—'),
                 key: const Key('export-estimate-value'),
                 style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800),
               ),
