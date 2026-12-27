@@ -7,7 +7,7 @@ import 'outbox_recorder.dart' show localOnlyEntities;
 import 'remote_gateway.dart';
 
 const _baseDelayMs = 5000;
-const _maxDelayMs = 15 * 60 * 1000;
+const _maxDelayMs = maxRetryDelayMs;
 
 /// Số lần lỗi bất ngờ (không phải lỗi mạng) liên tiếp của một thao tác trước khi đưa vào mục bị từ chối.
 const maxUnexpectedAttempts = 8;
