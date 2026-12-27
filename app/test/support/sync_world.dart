@@ -43,7 +43,7 @@ class Step {
 
 const _kinds = {
   'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'delFolder': 1,
-  'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
+  'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
 List<Step> script(int seed, {int length = 40}) {
@@ -68,6 +68,9 @@ class Net implements LiveDocStore, PagedDocStore {
   var calls = 0;
   int failFrom = -1, loseReplyAt = -1;
   var denyAll = false;
+
+  /// Chỉ gửi, chưa kéo: lượt đọc theo trang (chỉ bên kéo dùng) đứt.
+  var noPull = false;
 
   /// Tắt app ngay sau lượt ghi mất phản hồi: chụp hàng đợi đúng lúc đó, mọi lượt gọi sau đều hỏng.
   var kill = false;
@@ -96,6 +99,7 @@ class Net implements LiveDocStore, PagedDocStore {
     failFrom = -1;
     loseReplyAt = -1;
     denyAll = false;
+    noPull = false;
   }
 
   bool _read(String path) {
@@ -138,12 +142,14 @@ class Net implements LiveDocStore, PagedDocStore {
 
   @override
   Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    if (noPull) throw const DocUnavailable();
     _call(collectionPath);
     return world.server.pageByUpdated(collectionPath, after: after, limit: limit);
   }
 
   @override
   Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
+    if (noPull) throw const DocUnavailable();
     _call(collectionPath);
     return world.server.pageById(collectionPath, afterId: afterId, limit: limit);
   }
@@ -317,6 +323,13 @@ class World {
         await d.sync();
         await d.net.restart();
         d.net.heal();
+      case 'send':
+        d.net.heal();
+        d.net.noPull = true;
+        await d.sync();
+        d.net.heal();
+        // Người dùng gõ tiếp ngay, trước lượt kéo sau.
+        if (s.b.isEven) await run(Step('edit', s.device, s.inShared, s.a, s.b >> 1));
       case 'role':
         if (roles['u2'] != null) await setRole('u2', s.a.isEven ? 'viewer' : 'editor');
       case 'remove':
