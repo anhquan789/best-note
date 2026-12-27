@@ -30,12 +30,19 @@ final _vi = lookupAppLocalizations(const Locale('vi'));
 class _Importer implements NoteImporter {
   final gate = Completer<void>();
 
+  /// Mỗi bước hoàn tất thì báo thêm một mục (trên 1.000).
+  List<Completer<void>> steps = const [];
+
   @override
   Future<int> newFolderCount(ImportPreview preview) async => 0;
 
   @override
   Future<ImportResult> run(ImportPreview preview, {Set<String> members = const {}, void Function(int done, int total)? onProgress, bool Function()? isCancelled}) async {
     onProgress?.call(3, 10);
+    for (final step in steps) {
+      await step.future;
+      onProgress?.call(300 + steps.indexOf(step), 1000);
+    }
     await gate.future;
     if (isCancelled?.call() ?? false) throw const ImportCancelled();
     return const ImportResult(noteIds: ['a'], createdTagIds: []);
@@ -83,6 +90,39 @@ void main() {
     expect(find.text(_vi.importStopped), findsOneWidget);
     expect(find.text(_vi.importProgress(3, 10)), findsNothing);
     expect(find.byKey(const Key('import-confirm')), findsOneWidget, reason: 'bản xem trước còn đó để nhập lại');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('trình đọc màn hình chỉ nghe tiến độ theo từng phần mười, không phải từng mục', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final semantics = tester.ensureSemantics();
+    final importer = _Importer()..steps = [for (var i = 0; i < 9; i++) Completer<void>()];
+    final c = ProviderContainer(overrides: [
+      useLocalDataProvider.overrideWithValue(true),
+      currentRoleProvider.overrideWith(() => TestRole(WorkspaceRole.owner)),
+      noteImporterProvider.overrideWithValue(importer),
+      importPickerProvider.overrideWithValue(() async => (name: 'a.md', bytes: Uint8List.fromList('# A\n\nb\n'.codeUnits))),
+    ]);
+    addTearDown(c.dispose);
+    c.listen(membersProvider, (_, _) {});
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: _app(const Scaffold(body: ImportPage()))));
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('import-pick')));
+    await _settle(tester);
+    await tester.tap(find.byKey(const Key('import-confirm')));
+    await _settle(tester);
+    final heard = <String>{};
+    for (final step in importer.steps) {
+      step.complete();
+      await _settle(tester);
+      heard.add(tester.getSemantics(find.byKey(const Key('import-progress'))).label);
+    }
+    expect(heard, {_vi.importProgress(300, 1000)});
+    importer.gate.complete();
+    await _settle(tester);
+    semantics.dispose();
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 5));
   });
