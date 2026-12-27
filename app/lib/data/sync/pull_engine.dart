@@ -1,4 +1,4 @@
-import 'package:drift/drift.dart' show BooleanExpressionOperators, Value;
+import 'package:drift/drift.dart' show BooleanExpressionOperators, GeneratedColumn, Table, TableInfo, Value;
 
 import '../db/app_database.dart';
 import '../db/note_record.dart';
@@ -9,7 +9,7 @@ import '../models/folder.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
 import 'note_merge.dart' show documentFromPayload;
-import 'payloads.dart' show eventFromPayload, taskFromPayload;
+import 'payloads.dart' show eventFromPayload, eventNoteKey, taskFromPayload;
 import 'remote_gateway.dart' show RemoteUnavailable;
 
 /// Kết quả một lượt kéo về.
@@ -73,6 +73,8 @@ class PullEngine {
 
   Future<PullReport> pull() async {
     var pages = 0, applied = 0, removed = 0, skipped = 0;
+    // Mốc báo [onData] kế tiếp: tăng gấp đôi, để màn hình thấy dữ liệu sớm mà không đọc lại cả danh sách sau từng trang.
+    var nextNotice = pageSize;
     for (final entity in collections) {
       final retried = await _retryDeferred(entity);
       applied += retried.applied;
@@ -89,7 +91,10 @@ class PullEngine {
         final last = page.last;
         final next = DocCursor(last.data['updatedAt']! as DateTime, last.id);
         await db.transaction(() async {
+          final fresh = await _applyNew(entity, page);
+          applied += fresh.length;
           for (final d in page) {
+            if (fresh.contains(d.id)) continue;
             try {
               final outcome = await _apply(entity, d);
               switch (outcome) {
@@ -114,10 +119,129 @@ class PullEngine {
         });
         pages++;
         cursor = next;
+        if (onData != null && applied + removed >= nextNotice) {
+          nextNotice = 2 * (applied + removed);
+          await onData!();
+        }
         if (page.length < pageSize) break;
       }
     }
     return PullReport(pages: pages, applied: applied, removed: removed, skipped: skipped);
+  }
+
+  /// Đường nhanh cho tài liệu HOÀN TOÀN MỚI của một trang (máy mới kéo lần đầu, Q362): chưa có ở không gian nào, không có thao tác chờ,
+  /// không bị xóa và đọc được thì ghi cả lô. Trả mã tài liệu đã ghi; mọi trường hợp khác đi đường từng mục như cũ.
+  Future<Set<String>> _applyNew(String entity, List<DocSnap> page) async {
+    final docs = [for (final d in page) if (d.data['purged'] != true) d];
+    if (docs.isEmpty) return const {};
+    try {
+      // Giao dịch con: lô hỏng (ví dụ một tài liệu làm vỡ ràng buộc) thì hoàn lại riêng lô này rồi ghi từng mục.
+      final done = await db.transaction(() => switch (entity) {
+            'notes' => _newNotes(docs),
+            'events' => _newRevisioned(docs, 'event', db.eventRows, db.eventRows.id, (d, rev) => eventFromPayload({...d.data, 'id': d.id}, revision: rev), db.events.insertAll),
+            'tasks' => _newRevisioned(docs, 'task', db.taskRows, db.taskRows.id, (d, rev) => taskFromPayload({...d.data, 'id': d.id}, revision: rev), db.tasks.insertAll),
+            'eventNotes' => _newLinks(docs),
+            _ => Future.value(<String>{}),
+          });
+      if (done.isNotEmpty) await db.syncDeferred.removeAll(entity, done.toList());
+      return done;
+    } on Exception {
+      return const {};
+    }
+  }
+
+  /// Mã (trong [ids]) đã có trong bảng, ở BẤT KỲ không gian nào: trùng với không gian khác phải đi đường từng mục để bị từ chối đúng cách.
+  Future<Set<String>> _known(TableInfo<Table, dynamic> table, GeneratedColumn<String> column, List<String> ids) async => {
+        for (final r in await (db.selectOnly(table)
+              ..addColumns([column])
+              ..where(column.isIn(ids)))
+            .get())
+          r.read(column)!,
+      };
+
+  Future<Set<String>> _pending(String entity, List<String> ids) async => {
+        for (final r in await (db.select(db.outboxRows)..where((t) => t.workspaceId.equals(db.workspaceId) & t.entity.equals(entity) & t.entityId.isIn(ids))).get()) r.entityId,
+      };
+
+  Future<Set<String>> _newNotes(List<DocSnap> docs) async {
+    final ids = [for (final d in docs) d.id];
+    final taken = {...await _known(db.noteRows, db.noteRows.id, ids), ...await _pending('note', ids)};
+    final wantFolders = {for (final d in docs) if (d.data['folderId'] case final String f when f.isNotEmpty) f};
+    final wantTags = {for (final d in docs) if (d.data['tagIds'] case final List<Object?> l) ...l.whereType<String>()};
+    final folders = {for (final r in await (db.select(db.folderRows)..where((t) => t.id.isIn(wantFolders) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
+    final tags = {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
+    final records = <NoteRecord>[];
+    for (final d in docs) {
+      final data = d.data, rev = data['revision'];
+      if (taken.contains(d.id) || (isSyncExcluded?.call('note', d.id) ?? false) || rev is! int || data['title'] is! String && data['title'] != null) continue;
+      try {
+        records.add(_noteRecord(d.id, data, rev, existing: null, folderIds: folders, tagIds: tags));
+      } catch (_) {
+        // tài liệu hỏng: đường từng mục đếm nó là bị bỏ qua
+      }
+    }
+    await db.notes.insertAll(records);
+    return {for (final r in records) r.id};
+  }
+
+  Future<Set<String>> _newRevisioned<T>(List<DocSnap> docs, String entity, TableInfo<Table, dynamic> table, GeneratedColumn<String> column, T Function(DocSnap d, int revision) parse, Future<void> Function(List<T>) insert) async {
+    final ids = [for (final d in docs) d.id];
+    final taken = {...await _known(table, column, ids), ...await _pending(entity, ids)};
+    final items = <T>[];
+    final done = <String>{};
+    for (final d in docs) {
+      final rev = d.data['revision'];
+      if (taken.contains(d.id) || rev is! int || d.data['title'] is! String) continue;
+      try {
+        items.add(parse(d, rev));
+        done.add(d.id);
+      } catch (_) {}
+    }
+    await insert(items);
+    return done;
+  }
+
+  Future<Set<String>> _newLinks(List<DocSnap> docs) async {
+    final links = <String, ({String doc, EventNoteLink link})>{};
+    for (final d in docs) {
+      final eventId = d.data['eventId'], occ = d.data['occurrenceUtc'], noteId = d.data['noteId'];
+      if (eventId is! String || eventId.isEmpty || noteId is! String || noteId.isEmpty || (occ != null && occ is! String)) continue;
+      final at = occ == null ? null : DateTime.tryParse(occ as String)?.toUtc();
+      if (occ != null && at == null) continue;
+      final link = EventNoteLink(eventId: eventId, occurrenceStartUtc: at, noteId: noteId);
+      links[eventNoteKey(link)] = (doc: d.id, link: link);
+    }
+    if (links.isEmpty) return const {};
+    final eventIds = [for (final x in links.values) x.link.eventId];
+    final noteIds = [for (final x in links.values) x.link.noteId];
+    final events = {for (final r in await (db.select(db.eventRows)..where((t) => t.id.isIn(eventIds) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
+    final notes = {for (final r in await (db.selectOnly(db.noteRows)..addColumns([db.noteRows.id])..where(db.noteRows.id.isIn(noteIds) & db.noteRows.workspaceId.equals(db.workspaceId))).get()) r.read(db.noteRows.id)!};
+    final linked = await _known(db.eventNoteRows, db.eventNoteRows.eventId, eventIds);
+    final pending = await _pending('event_note', links.keys.toList());
+    final ready = [
+      for (final e in links.entries)
+        if (!pending.contains(e.key) && !linked.contains(e.value.link.eventId) && events.contains(e.value.link.eventId) && notes.contains(e.value.link.noteId)) e.value,
+    ];
+    await db.eventNotes.upsertAll([for (final x in ready) x.link]);
+    return {for (final x in ready) x.doc};
+  }
+
+  NoteRecord _noteRecord(String id, Map<String, Object?> data, int rev, {required NoteRecord? existing, required Set<String> folderIds, required Set<String> tagIds}) {
+    final folderId = data['folderId'] is String ? data['folderId']! as String : '';
+    final wantTags = [for (final t in (data['tagIds'] as List? ?? const [])) if (t is String) t];
+    final doc = documentFromPayload({...data, 'id': id, 'folderId': folderIds.contains(folderId) ? folderId : ''}, revision: rev);
+    final trashed = data['trashedAt'];
+    return NoteRecord(
+      doc: doc,
+      updatedAt: (data['updatedAt'] as DateTime?) ?? DateTime.now().toUtc(),
+      pinned: existing?.pinned ?? false, // ghim là của riêng máy này
+      colorIndex: data['colorIndex'] is int ? data['colorIndex']! as int : 0,
+      icon: data['icon'] is String ? data['icon']! as String : '',
+      authorId: existing?.authorId ?? (data['updatedBy'] is String ? data['updatedBy']! as String : ''),
+      deletedAt: trashed is DateTime ? trashed.toUtc() : null,
+      deletedBy: trashed is DateTime && data['deletedBy'] is String ? data['deletedBy']! as String : '',
+      tagIds: [for (final t in wantTags) if (tagIds.contains(t)) t],
+    );
   }
 
   /// Thử lại các tài liệu đã bị bỏ qua vì thao tác chờ: hết thao tác thì áp dụng bản từ xa HIỆN CÓ (đọc trực tiếp, không phụ thuộc con trỏ).
@@ -167,22 +291,10 @@ class PullEngine {
     }
     if (!force && existing != null && existing.doc.revision == rev) return _Outcome.unchanged; // tiếng vọng của chính mình / đã có bản này
     final folderId = data['folderId'] is String ? data['folderId']! as String : '';
-    final folderOk = folderId.isEmpty || (await (db.select(db.folderRows)..where((t) => t.id.equals(folderId) & t.workspaceId.equals(db.workspaceId))).getSingleOrNull()) != null;
+    final folderOk = folderId.isNotEmpty && (await (db.select(db.folderRows)..where((t) => t.id.equals(folderId) & t.workspaceId.equals(db.workspaceId))).getSingleOrNull()) != null;
     final wantTags = [for (final t in (data['tagIds'] as List? ?? const [])) if (t is String) t];
     final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
-    final doc = documentFromPayload({...data, 'id': id, 'folderId': folderOk ? folderId : ''}, revision: rev);
-    final trashed = data['trashedAt'];
-    await db.notes.upsert(NoteRecord(
-      doc: doc,
-      updatedAt: (data['updatedAt'] as DateTime?) ?? DateTime.now().toUtc(),
-      pinned: existing?.pinned ?? false, // ghim là của riêng máy này
-      colorIndex: data['colorIndex'] is int ? data['colorIndex']! as int : 0,
-      icon: data['icon'] is String ? data['icon']! as String : '',
-      authorId: existing?.authorId ?? (data['updatedBy'] is String ? data['updatedBy']! as String : ''),
-      deletedAt: trashed is DateTime ? trashed.toUtc() : null,
-      deletedBy: trashed is DateTime && data['deletedBy'] is String ? data['deletedBy']! as String : '',
-      tagIds: [for (final t in wantTags) if (haveTags.contains(t)) t],
-    ));
+    await db.notes.upsert(_noteRecord(id, data, rev, existing: existing, folderIds: {if (folderOk) folderId}, tagIds: haveTags));
     return _Outcome.applied;
   }
 
