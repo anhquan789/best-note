@@ -73,7 +73,9 @@ void main() {
       ]) {
         expect(find.descendant(of: _box, matching: find.textContaining(line)), findsOneWidget, reason: line);
       }
-      expect(l.exportLimitNotes(10001, 10000), allOf(contains('10001'), contains('10000')));
+      // Số nghìn có dấu phân cách theo ngôn ngữ: "10001" và "10000" viết liền rất khó phân biệt.
+      final sep = lang == 'vi' ? '.' : ',';
+      expect(l.exportLimitNotes(10001, 10000), allOf(contains('10${sep}001'), contains('10${sep}000')));
       expect(tester.takeException(), isNull);
       expect(tester.widget<PillButton>(find.byKey(const Key('export-create'))).onTap, isNotNull);
     });
