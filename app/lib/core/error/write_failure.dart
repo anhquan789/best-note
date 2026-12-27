@@ -11,7 +11,21 @@ bool isWriteFailure(Object error) {
 
 /// Câu báo cho một lần ghi hỏng: hết chỗ thì nói hết chỗ, còn lại thì mời thử lại.
 String writeFailureText(AppLocalizations l, Object error) =>
-    classifyDbError(error) == DbFailure.full || '$error'.contains('errno = 28') ? l.dbFailFull : l.dbWriteFailed;
+    isDiskFull(error) ? l.dbFailFull : l.dbWriteFailed;
+
+/// Việc nền tự thử lại: máy còn hết chỗ thì không báo lại mỗi lượt (Q361). [reset] khi một lượt chạy xong.
+class OncePerStreak {
+  var _told = false;
+
+  /// false: lỗi hết chỗ này đã báo trong đợt hỏng hiện tại.
+  bool allow(Object error) {
+    if (!isDiskFull(error)) return true;
+    if (_told) return false;
+    return _told = true;
+  }
+
+  void reset() => _told = false;
+}
 
 /// Ghi nhật ký như thường, thêm một việc: lỗi ghi không ai bắt thì gọi [onWriteFailure] để người dùng được biết.
 /// Lỗi khung giao diện không tính: đã có khối "Có lỗi xảy ra".

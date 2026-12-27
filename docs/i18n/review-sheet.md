@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3877 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3444; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3445; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -45,7 +45,7 @@ Tổng: 3877 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `authLegalP3Title` | auth | (nhóm: auth) | Chia sẻ với ai | Who we share with | 共有先 |  |  |
 | `authLegalP3Text` | auth | (nhóm: auth) | Thành viên cùng không gian làm việc thấy nội dung theo vai trò. Nhà cung cấp hạ tầng chỉ xử lý theo hợp đồng. | Members of the same workspace see content according to their role. Infrastructure providers process data only under contract. | 同じワークスペースのメンバーは、ロールに応じて内容を閲覧できます。インフラ事業者は契約の範囲でのみデータを処理します。 |  |  |
 | `authLegalP4Title` | auth | (nhóm: auth) | Quyền của bạn và xóa dữ liệu | Your rights and deleting data | あなたの権利とデータの削除 |  |  |
-| `authLegalP4Text` | auth | (nhóm: auth) | Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư. | You can export your data and delete your account in the app or on the website. The deletion period follows the Privacy Policy. | データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はプライバシーポリシーに従います。 |  |  |
+| `authLegalP4Text` | auth | (nhóm: auth) | Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư. | You can export your data and delete your account in the app. The deletion period follows the Privacy Policy. | データのエクスポートとアカウント削除は、アプリで行えます。削除完了までの期間はプライバシーポリシーに従います。 |  |  |
 | `authLegalT1Title` | auth | (nhóm: auth) | Chấp nhận điều khoản | Accepting the terms | 規約への同意 |  |  |
 | `authLegalT1Text` | auth | (nhóm: auth) | Khi đăng nhập và dùng app, bạn đồng ý với các điều khoản này. Nếu không đồng ý, vui lòng không dùng app. | By signing in and using the app you agree to these terms. If you don't agree, please don't use the app. | ログインしてアプリを利用すると、本規約に同意したものとみなされます。同意しない場合は、アプリを利用しないでください。 |  |  |
 | `authLegalT2Title` | auth | (nhóm: auth) | Tài khoản và không gian | Accounts and workspaces | アカウントとワークスペース |  |  |
@@ -62,9 +62,9 @@ Tổng: 3877 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `authLegalTitle` | auth | (nhóm: auth) | Pháp lý và hỗ trợ | Legal and support | 法務とサポート |  |  |
 | `authLegalOpenWeb` | auth | (nhóm: auth) | Mở bản web | Open web version | Web版を開く |  |  |
 | `authLegalOpenWebToast` | auth | (nhóm: auth) | Mở bản web trong trình duyệt (giả lập) | Opening the web version in the browser (simulated) | ブラウザでWeb版を開きます（シミュレーション） |  |  |
-| `authLegalDraftNote` | auth | (nhóm: auth) | Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn. | An illustrative draft for testing the layout. The official legal text is written by the legal team (T701/T702). The page opens in your interface language. | レイアウト確認用のイメージ草案です。正式な法的文書は法務部門が作成します（T701/T702）。ページはアプリの表示言語で開きます。 |  |  |
+| `authLegalDraftNote` | auth | (nhóm: auth) | Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn. | This is a draft, not the official text yet. When the official version is ready, this content will be replaced. The page opens in your interface language. | これは草案であり、正式な文書ではありません。正式版ができたら、この内容は差し替えられます。ページはアプリの表示言語で開きます。 |  |  |
 | `authLegalUpdated` | auth | (nhóm: auth) | Cập nhật lần cuối: 25/10/2026 (bản nháp) | Last updated: 25/10/2026 (draft) | 最終更新：2026年10月25日（草案） |  |  |
-| `authLegalAddressNote` | auth | (nhóm: auth) | Địa chỉ thử — chờ tên miền thật (O-04) | Test address — waiting for the real domain (O-04) | テスト用アドレス — 本番ドメイン待ち（O-04） |  |  |
+| `authLegalAddressNote` | auth | (nhóm: auth) | Địa chỉ thử — chờ tên miền thật | Test address — waiting for the real domain | テスト用アドレス — 本番ドメイン待ち |  |  |
 | `authLegalSendEmail` | auth | (nhóm: auth) | Gửi email | Send email | メールを送る |  |  |
 | `authLegalSendEmailToast` | auth | (nhóm: auth) | Mở ứng dụng email (giả lập) | Opening the email app (simulated) | メールアプリを開きます（シミュレーション） |  |  |
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
@@ -455,7 +455,7 @@ Tổng: 3877 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `exportLimitUnzipped` | export | (nhóm: export) | Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được. | The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back. | 展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
 | `syncQueueMore` | sync | (nhóm: sync) | Còn {count} thay đổi nữa | {count} more changes | ほか{count}件の変更 | {count} |  |
 
-## Còn lại (3444)
+## Còn lại (3445)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3903,3 +3903,4 @@ Tổng: 3877 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `keptMoving` | kept | (nhóm: kept) | Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được. | This copy is only partly moved. Reopen the app to finish, then you can delete it. | この控えは移動の途中です。アプリを開き直して完了させると削除できます。 |  |  |
 | `exportLimitKeep` | export | (nhóm: export) | Bạn vẫn tạo được tệp để lưu giữ. | You can still create the file to keep. | 保管用のファイルは作成できます。 |  |  |
 | `dbWriteFailed` | db | (nhóm: db) | Chưa lưu được thay đổi vào máy. Hãy thử lại. | Couldn't save the change on this device. Please try again. | この端末に変更を保存できませんでした。もう一度お試しください。 |  |  |
+| `errDiskFull` | err | (nhóm: err) | Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên. | This device is out of storage. Free up some space, then try again. Your data is untouched. | 端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。 |  |  |

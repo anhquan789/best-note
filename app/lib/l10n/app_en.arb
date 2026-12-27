@@ -2563,7 +2563,7 @@
   "authLegalP3Title": "Who we share with",
   "authLegalP3Text": "Members of the same workspace see content according to their role. Infrastructure providers process data only under contract.",
   "authLegalP4Title": "Your rights and deleting data",
-  "authLegalP4Text": "You can export your data and delete your account in the app or on the website. The deletion period follows the Privacy Policy.",
+  "authLegalP4Text": "You can export your data and delete your account in the app. The deletion period follows the Privacy Policy.",
   "authLegalT1Title": "Accepting the terms",
   "authLegalT1Text": "By signing in and using the app you agree to these terms. If you don't agree, please don't use the app.",
   "authLegalT2Title": "Accounts and workspaces",
@@ -2580,9 +2580,9 @@
   "authLegalTitle": "Legal and support",
   "authLegalOpenWeb": "Open web version",
   "authLegalOpenWebToast": "Opening the web version in the browser (simulated)",
-  "authLegalDraftNote": "An illustrative draft for testing the layout. The official legal text is written by the legal team (T701/T702). The page opens in your interface language.",
+  "authLegalDraftNote": "This is a draft, not the official text yet. When the official version is ready, this content will be replaced. The page opens in your interface language.",
   "authLegalUpdated": "Last updated: 25/10/2026 (draft)",
-  "authLegalAddressNote": "Test address — waiting for the real domain (O-04)",
+  "authLegalAddressNote": "Test address — waiting for the real domain",
   "authLegalSendEmail": "Send email",
   "authLegalSendEmailToast": "Opening the email app (simulated)",
   "authLegalCopyVersion": "Copy version: v1.0.0 (100)",
@@ -3985,5 +3985,6 @@
   "exportLimitKeep": "You can still create the file to keep.",
   "exportLimitUnzipped": "The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back.",
   "dbWriteFailed": "Couldn't save the change on this device. Please try again.",
+  "errDiskFull": "This device is out of storage. Free up some space, then try again. Your data is untouched.",
   "syncQueueMore": "{count} more changes"
 }

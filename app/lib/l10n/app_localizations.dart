@@ -15036,7 +15036,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalP4Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.'**
+  /// **'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.'**
   String get authLegalP4Text;
 
   /// No description provided for @authLegalT1Title.
@@ -15138,7 +15138,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalDraftNote.
   ///
   /// In vi, this message translates to:
-  /// **'Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.'**
+  /// **'Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn.'**
   String get authLegalDraftNote;
 
   /// No description provided for @authLegalUpdated.
@@ -15150,7 +15150,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalAddressNote.
   ///
   /// In vi, this message translates to:
-  /// **'Địa chỉ thử — chờ tên miền thật (O-04)'**
+  /// **'Địa chỉ thử — chờ tên miền thật'**
   String get authLegalAddressNote;
 
   /// No description provided for @authLegalSendEmail.
@@ -23365,6 +23365,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa lưu được thay đổi vào máy. Hãy thử lại.'**
   String get dbWriteFailed;
+
+  /// No description provided for @errDiskFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.'**
+  String get errDiskFull;
 
   /// No description provided for @syncQueueMore.
   ///

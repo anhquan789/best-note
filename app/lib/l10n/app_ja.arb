@@ -2563,7 +2563,7 @@
   "authLegalP3Title": "共有先",
   "authLegalP3Text": "同じワークスペースのメンバーは、ロールに応じて内容を閲覧できます。インフラ事業者は契約の範囲でのみデータを処理します。",
   "authLegalP4Title": "あなたの権利とデータの削除",
-  "authLegalP4Text": "データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はプライバシーポリシーに従います。",
+  "authLegalP4Text": "データのエクスポートとアカウント削除は、アプリで行えます。削除完了までの期間はプライバシーポリシーに従います。",
   "authLegalT1Title": "規約への同意",
   "authLegalT1Text": "ログインしてアプリを利用すると、本規約に同意したものとみなされます。同意しない場合は、アプリを利用しないでください。",
   "authLegalT2Title": "アカウントとワークスペース",
@@ -2580,9 +2580,9 @@
   "authLegalTitle": "法務とサポート",
   "authLegalOpenWeb": "Web版を開く",
   "authLegalOpenWebToast": "ブラウザでWeb版を開きます（シミュレーション）",
-  "authLegalDraftNote": "レイアウト確認用のイメージ草案です。正式な法的文書は法務部門が作成します（T701/T702）。ページはアプリの表示言語で開きます。",
+  "authLegalDraftNote": "これは草案であり、正式な文書ではありません。正式版ができたら、この内容は差し替えられます。ページはアプリの表示言語で開きます。",
   "authLegalUpdated": "最終更新：2026年10月25日（草案）",
-  "authLegalAddressNote": "テスト用アドレス — 本番ドメイン待ち（O-04）",
+  "authLegalAddressNote": "テスト用アドレス — 本番ドメイン待ち",
   "authLegalSendEmail": "メールを送る",
   "authLegalSendEmailToast": "メールアプリを開きます（シミュレーション）",
   "authLegalCopyVersion": "バージョンをコピー：v1.0.0 (100)",
@@ -3985,5 +3985,6 @@
   "exportLimitKeep": "保管用のファイルは作成できます。",
   "exportLimitUnzipped": "展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。",
   "dbWriteFailed": "この端末に変更を保存できませんでした。もう一度お試しください。",
+  "errDiskFull": "端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。",
   "syncQueueMore": "ほか{count}件の変更"
 }
