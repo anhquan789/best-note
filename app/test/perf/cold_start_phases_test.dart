@@ -150,7 +150,7 @@ void main() {
 
 /// Q94: bật "Mở lại ghi chú đang sửa dở" với 5.000 ghi chú. `OpenLastHost` đọc danh sách ngay khi vào khung điều hướng (đọc lần hai, song song với danh sách).
 /// Đo A/B trên cùng DB: (A) công tắc tắt, (B) công tắc bật; pha thêm = chậm hơn của B so với A khi danh sách có dòng đầu, cộng khoảng chờ tới khi
-/// trình trình soạn thảo hiện. Nhanh nhất trong 7 lần (sau 1 lần làm nóng) vì đây là hiệu của hai số đo nên nhiễu gấp đôi.
+/// trình trình soạn thảo hiện. Pha thêm lấy trung vị 7 hiệu (sau 1 lần làm nóng) vì hiệu của hai số đo nhiễu gấp đôi; số đo đơn lấy lần nhanh nhất.
 void _reopenGroup() {
   testWidgets('pha "mở lại ghi chú" với 5.000 ghi chú: thêm không quá ngân sách, tổng vẫn trong ngân sách khởi động', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
@@ -211,12 +211,11 @@ void _reopenGroup() {
       l.removeRange(0, _warmup); // lần chạy đầu của bài (nạp phông, JIT) không tính
     }
     final extra = [for (var i = 0; i < _reopenRuns; i++) (onRow[i] - offRow[i]).clamp(0, 1 << 30) + (onEditor[i] - onRow[i]).clamp(0, 1 << 30)];
-    // Hiệu của hai số đo: lấy lần nhanh nhất của TỪNG đại lượng rồi mới trừ, để một lần bật tình cờ nhanh bên cạnh một lần tắt chậm
-    // không cho ra hiệu bằng 0 (Q344). Dòng PERF vẫn in hiệu của từng lần.
-    final mEditor = fastest(onEditor);
-    final mExtra = (fastest(onRow) - fastest(offRow)).clamp(0, 1 << 30) + (mEditor - fastest(onRow)).clamp(0, 1 << 30);
+    // HIỆU của hai số đo thì lấy trung vị các hiệu từng lần, không trừ hai lượt nhanh nhất: một lượt "tắt" nhanh bất thường
+    // (566 ms so với khoảng 1100 ms) làm hiệu phồng lên và đỏ giả (Q344, ép tải lượt 3). Số đo đơn vẫn lấy lượt nhanh nhất.
+    final mExtra = median(extra), mEditor = fastest(onEditor);
     // ignore: avoid_print
-    print('PERF open-last (nhanh nhất trong $_reopenRuns lần sau $_warmup lần làm nóng, ms): dòng đầu khi tắt ${fastest(offRow)} | dòng đầu khi bật ${fastest(onRow)} | trình soạn thảo hiện $mEditor | pha thêm $mExtra\n  chi tiết: tắt $offRow, bật $onRow, soạn thảo $onEditor, thêm $extra');
+    print('PERF open-last (nhanh nhất trong $_reopenRuns lần sau $_warmup lần làm nóng, ms): dòng đầu khi tắt ${fastest(offRow)} | dòng đầu khi bật ${fastest(onRow)} | trình soạn thảo hiện $mEditor | pha thêm (trung vị) $mExtra\n  chi tiết: tắt $offRow, bật $onRow, soạn thảo $onEditor, thêm $extra');
     expect(mExtra, lessThanOrEqualTo(budgetReopen.inMilliseconds), reason: 'pha mở lại ghi chú thêm ${mExtra}ms (ngân sách ${budgetReopen.inMilliseconds}ms); số đo từng lần ở dòng PERF phía trên');
     expect(mEditor, lessThan(budgetInteractive.inMilliseconds), reason: 'trình soạn thảo hiện sau ${mEditor}ms (ngân sách tương tác ${budgetInteractive.inMilliseconds}ms)');
   }, timeout: const Timeout(Duration(minutes: 5)));

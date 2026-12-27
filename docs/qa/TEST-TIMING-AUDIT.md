@@ -144,7 +144,7 @@ Lưu ý khi đọc số: các lượt nằm chung một tiến trình nên từ 
 | Tệp | Trước | Sau |
 |---|---|---|
 | `perf_budget_test.dart` | khởi động và mở 5000 ghi chú đo một lần; gõ lấy trung vị 4 đợt | nhanh nhất trong 3, 3, 4 |
-| `cold_start_phases_test.dart` | trung vị | nhanh nhất; hiệu "pha thêm" trừ từ lượt nhanh nhất của từng đại lượng |
+| `cold_start_phases_test.dart` | trung vị | nhanh nhất; riêng hiệu "pha thêm" giữ trung vị các hiệu từng lượt (trừ hai lượt nhanh nhất từng đỏ giả ở ép tải lượt 3) |
 | `search_5000_test.dart`, `search_events_5000_test.dart` | trung vị | nhanh nhất |
 | `lazy_lists_test.dart` | đo một lần | nhanh nhất trong 3 |
 | `search_full_text_perf_test.dart` | đã nhanh nhất trong 3 | giữ |
