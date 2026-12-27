@@ -78,6 +78,7 @@ void main() {
     final db = AppDatabase(NativeDatabase(f), workspaceId: 'p_u1');
     await db.customStatement('PRAGMA ignore_check_constraints = ON');
     await db.customStatement("UPDATE notes SET pinned = 7 WHERE id = 'n3'");
+    await db.customStatement('PRAGMA ignore_check_constraints = OFF');
     final rows = await db.customSelect('PRAGMA quick_check(1)').get();
     expect(rows.single.data.values.first, isNot('ok'), reason: 'SQLite có báo dòng này');
     await db.close();
