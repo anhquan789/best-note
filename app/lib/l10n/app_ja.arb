@@ -3982,5 +3982,6 @@
   "exportLimitHuge": "{max} KBを超えるノート{count}件は、読み込み直すときに除外されます。",
   "exportLimitKeep": "保管用のファイルは作成できます。",
   "exportLimitUnzipped": "展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。",
-  "dbWriteFailed": "この端末に変更を保存できませんでした。もう一度お試しください。"
+  "dbWriteFailed": "この端末に変更を保存できませんでした。もう一度お試しください。",
+  "syncQueueMore": "ほか{count}件の変更"
 }
