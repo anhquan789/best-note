@@ -228,6 +228,7 @@
 | [release-safe-providers](release-safe-providers/README.md) | Bản release mở được và dùng được ngoại tuyến: ba provider không còn ném |  |  |
 | [remember-workspace](remember-workspace/README.md) | Q267: mở lại app vào đúng không gian đang dùng |  |  |
 | [reminder-other-workspace](reminder-other-workspace/README.md) | Chạm thông báo nhắc của không gian khác (Q189 phần d) |  |  |
+| [removed-attachment-file](removed-attachment-file/README.md) | Gỡ tệp đính kèm thì xóa luôn tệp trong kho |  |  |
 | [rescue-damaged-data](rescue-damaged-data/README.md) | Lưu phần còn đọc được khi tệp dữ liệu hỏng (Q329) |  |  |
 | [rules-unicode-size](rules-unicode-size/README.md) | Rules và độ dài chuỗi Unicode (Q167) |  |  |
 | [sample-names-in-copy](sample-names-in-copy/README.md) | Bỏ tên mẫu khỏi câu người dùng thấy |  |  |
