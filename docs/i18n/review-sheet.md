@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3876 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3444; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3877 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3444; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3876 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (379)
+## Chuỗi có tham số hoặc số nhiều (380)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -453,6 +453,7 @@ Tổng: 3876 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `exportLimitFiles` | export | (nhóm: export) | Gói có {count} tệp, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | The archive has {count} files, over the limit of {max} per import: it can’t be imported back. | ファイル数が{count}件で、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
 | `exportLimitHuge` | export | (nhóm: export) | {count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại. | Notes larger than {max} KB will be skipped on import: {count}. | {max} KBを超えるノート{count}件は、読み込み直すときに除外されます。 | {count}, {max} |  |
 | `exportLimitUnzipped` | export | (nhóm: export) | Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được. | The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back. | 展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `syncQueueMore` | sync | (nhóm: sync) | Còn {count} thay đổi nữa | {count} more changes | ほか{count}件の変更 | {count} |  |
 
 ## Còn lại (3444)
 
