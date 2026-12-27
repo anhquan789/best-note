@@ -242,4 +242,15 @@ void main() {
     }
     expect(bad, isEmpty);
   });
+
+  test('ô đã đặt readOnly lúc lưu thì không tắt hẳn (tắt là mất con trỏ khi lưu hỏng)', () {
+    final both = RegExp(r'readOnly: _?(busy|saving|sending)\b.*enabled: [^,]*!_?(busy|saving|sending)\b|enabled: [^,]*!_?(busy|saving|sending)\b.*readOnly: _?(busy|saving|sending)\b');
+    final bad = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.dart'))) {
+      for (final line in f.readAsLinesSync()) {
+        if (both.hasMatch(line)) bad.add(f.path);
+      }
+    }
+    expect(bad, isEmpty);
+  });
 }
