@@ -12417,4 +12417,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String wsLostUnsentElsewhere(int n) {
     return '共有スペースのメンバーではなくなりました。そのスペースの未送信の変更$n件は保存されませんでした。';
   }
+
+  @override
+  String get edSizeNear => 'このノートは同期できる上限（約900KB）に近づいています。一部を別のノートに移してください。';
+
+  @override
+  String get edSizeOver =>
+      'このノートは大きすぎて同期できません。文章はこの端末にすべて残っています。短くするか分割すると再び同期できます。';
 }

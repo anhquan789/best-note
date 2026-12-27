@@ -13477,4 +13477,12 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'You are no longer in a shared space. $_temp0';
   }
+
+  @override
+  String get edSizeNear =>
+      'This note is close to the sync limit (about 900 KB). Move some of it to another note.';
+
+  @override
+  String get edSizeOver =>
+      'This note is too large to sync. All the text is still on this device; shorten or split the note to sync it again.';
 }

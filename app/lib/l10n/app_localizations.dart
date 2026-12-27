@@ -23029,6 +23029,18 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.'**
   String wsLostUnsentElsewhere(int n);
+
+  /// No description provided for @edSizeNear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú sắp quá mức đồng bộ được (khoảng 900 KB). Hãy tách bớt sang ghi chú khác.'**
+  String get edSizeNear;
+
+  /// No description provided for @edSizeOver.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú quá lớn nên chưa đồng bộ được. Chữ vẫn còn đủ trên máy này; cắt bớt hoặc tách ghi chú để đồng bộ lại.'**
+  String get edSizeOver;
 }
 
 class _AppLocalizationsDelegate

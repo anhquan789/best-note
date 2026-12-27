@@ -12937,4 +12937,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String wsLostUnsentElsewhere(int n) {
     return 'Bạn không còn ở một không gian chung. $n thay đổi chưa gửi ở đó không được giữ lại.';
   }
+
+  @override
+  String get edSizeNear =>
+      'Ghi chú sắp quá mức đồng bộ được (khoảng 900 KB). Hãy tách bớt sang ghi chú khác.';
+
+  @override
+  String get edSizeOver =>
+      'Ghi chú quá lớn nên chưa đồng bộ được. Chữ vẫn còn đủ trên máy này; cắt bớt hoặc tách ghi chú để đồng bộ lại.';
 }
