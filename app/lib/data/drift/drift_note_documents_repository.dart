@@ -76,7 +76,10 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateS
           final prior = await db.outbox.pendingBaseDoc('note', saved.id);
           base = prior == null ? documentPayload(cur.doc) : jsonDecode(prior) as Map<String, Object?>;
         }
-        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: documentPayload(saved), baseRevision: doc.revision, baseDoc: base);
+        final payload = documentPayload(saved);
+        // Thư mục của ghi chú chưa kéo về máy này: "không thư mục" chỉ là vì chưa biết, gửi đi thì ghi chú rời thư mục trên mọi máy (Q370).
+        if (saved.folderId.isEmpty && cur.doc.folderId.isEmpty && await db.syncDeferred.has(SyncDeferredDao.noteRefs, saved.id)) payload.remove('folderId');
+        await outbox?.record(entity: 'note', entityId: saved.id, kind: OutboxKind.update, payload: payload, baseRevision: doc.revision, baseDoc: base);
         return saved;
       });
 

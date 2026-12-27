@@ -7,6 +7,12 @@ class SyncDeferredDao {
   SyncDeferredDao(this._db);
   final AppDatabase _db;
 
+  /// Khóa (thay cho tên bộ sưu tập) của ghi chú đã ghi nhưng thiếu thẻ hay thư mục chưa kéo về (Q370).
+  static const noteRefs = 'noteRefs';
+
+  Future<bool> has(String entity, String docId) async =>
+      await (_db.select(_db.syncDeferredRows)..where((t) => t.workspaceId.equals(_db.workspaceId) & t.entity.equals(entity) & t.docId.equals(docId))).getSingleOrNull() != null;
+
   Future<void> add(String entity, String docId) => _db.into(_db.syncDeferredRows).insertOnConflictUpdate(SyncDeferredRowsCompanion.insert(workspaceId: _db.workspaceId, entity: entity, docId: docId));
 
   /// Như [remove] cho cả lô, một câu lệnh.
