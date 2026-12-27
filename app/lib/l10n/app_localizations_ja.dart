@@ -12568,4 +12568,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get keptMoving => 'この控えは移動の途中です。アプリを開き直して完了させると削除できます。';
+
+  @override
+  String exportLimitNotes(int count, int max) {
+    return 'ノートが$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+  }
+
+  @override
+  String exportLimitEvents(int count, int max) {
+    return '予定が$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+  }
+
+  @override
+  String exportLimitTasks(int count, int max) {
+    return 'タスクが$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+  }
+
+  @override
+  String exportLimitTemplates(int count, int max) {
+    return 'テンプレートが$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+  }
+
+  @override
+  String exportLimitFiles(int count, int max) {
+    return 'ファイル数が$count件で、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+  }
+
+  @override
+  String exportLimitHuge(int count, int max) {
+    return '$max KBを超えるノート$count件は、読み込み直すときに除外されます。';
+  }
+
+  @override
+  String get exportLimitKeep => '保管用のファイルは作成できます。';
 }

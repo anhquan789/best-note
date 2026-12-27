@@ -13647,4 +13647,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get keptMoving =>
       'This copy is only partly moved. Reopen the app to finish, then you can delete it.';
+
+  @override
+  String exportLimitNotes(int count, int max) {
+    return '$count notes, over the limit of $max per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitEvents(int count, int max) {
+    return '$count events, over the limit of $max per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitTasks(int count, int max) {
+    return '$count tasks, over the limit of $max per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitTemplates(int count, int max) {
+    return '$count templates, over the limit of $max per import: this file can’t be imported back.';
+  }
+
+  @override
+  String exportLimitFiles(int count, int max) {
+    return 'The archive has $count files, over the limit of $max per import: it can’t be imported back.';
+  }
+
+  @override
+  String exportLimitHuge(int count, int max) {
+    return 'Notes larger than $max KB will be skipped on import: $count.';
+  }
+
+  @override
+  String get exportLimitKeep => 'You can still create the file to keep.';
 }

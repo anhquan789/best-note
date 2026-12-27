@@ -13103,4 +13103,37 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get keptMoving =>
       'Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được.';
+
+  @override
+  String exportLimitNotes(int count, int max) {
+    return 'Có $count ghi chú, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+  }
+
+  @override
+  String exportLimitEvents(int count, int max) {
+    return 'Có $count sự kiện, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+  }
+
+  @override
+  String exportLimitTasks(int count, int max) {
+    return 'Có $count việc, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+  }
+
+  @override
+  String exportLimitTemplates(int count, int max) {
+    return 'Có $count mẫu, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+  }
+
+  @override
+  String exportLimitFiles(int count, int max) {
+    return 'Gói có $count tệp, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+  }
+
+  @override
+  String exportLimitHuge(int count, int max) {
+    return '$count ghi chú lớn hơn $max KB sẽ bị bỏ qua khi nhập lại.';
+  }
+
+  @override
+  String get exportLimitKeep => 'Bạn vẫn tạo được tệp để lưu giữ.';
 }
