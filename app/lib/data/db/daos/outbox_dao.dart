@@ -90,22 +90,24 @@ class OutboxDao {
     return (stored, 1);
   }
 
+  /// Xếp cả lô theo đúng thứ tự trong [ops], một lượt ghi. Mã thao tác đã có thì bỏ qua như [enqueue].
+  Future<void> enqueueNew(List<OutboxOp> ops) => _db.batch((b) => b.insertAll(_t, [for (final op in ops) _row(op)], mode: InsertMode.insertOrIgnore));
+
+  OutboxRowsCompanion _row(OutboxOp op) => OutboxRowsCompanion.insert(
+        workspaceId: _db.workspaceId,
+        opId: op.opId,
+        entity: op.entity,
+        entityId: op.entityId,
+        kind: op.kind.index,
+        payload: op.payload,
+        baseRevision: op.baseRevision,
+        createdAt: op.createdAt.toUtc(),
+        baseDoc: Value(op.baseDoc),
+      );
+
   /// Xếp hàng; cùng [OutboxOp.opId] đã có thì KHÔNG ghi đè và trả về số thứ tự cũ (idempotent). Trả về `seq`.
   Future<int> enqueue(OutboxOp op) async {
-    await _db.into(_t).insert(
-          OutboxRowsCompanion.insert(
-            workspaceId: _db.workspaceId,
-            opId: op.opId,
-            entity: op.entity,
-            entityId: op.entityId,
-            kind: op.kind.index,
-            payload: op.payload,
-            baseRevision: op.baseRevision,
-            createdAt: op.createdAt.toUtc(),
-            baseDoc: Value(op.baseDoc),
-          ),
-          mode: InsertMode.insertOrIgnore,
-        );
+    await _db.into(_t).insert(_row(op), mode: InsertMode.insertOrIgnore);
     return (await (_db.select(_t)..where((r) => r.opId.equals(op.opId))).getSingle()).seq;
   }
 

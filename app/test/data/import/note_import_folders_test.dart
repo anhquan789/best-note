@@ -54,19 +54,19 @@ void main() {
     return {for (final n in await db.notes.listActive()) n.doc.title: names[n.doc.folderId] ?? ''};
   }
 
-  test('nhập: trùng tên (không phân biệt hoa thường) dùng thư mục đang có, chưa có thì tạo cùng màu; thư mục rỗng không tạo', () async {
+  test('nhập: trùng tên (không phân biệt hoa thường) dùng thư mục đang có, chưa có thì tạo cùng màu; thư mục rỗng trong bản sao lưu cũng được tạo (Q353)', () async {
     final c = await boot();
     final db = c.read(appDatabaseProvider);
     await db.folders.insert(folder('san-co', 'Họp', 0));
     final importer = c.read(noteImporterProvider);
     final preview = parseNoteImport('du-lieu.json', sample);
-    expect(await importer.newFolderCount(preview), 1);
+    expect(await importer.newFolderCount(preview), 2);
     final result = await importer.run(preview);
     expect(await where(c), {'Một': 'Khách hàng', 'Hai': 'Họp', 'Ba': 'Khách hàng', 'Lẻ': '', 'Mất': ''});
     final all = await db.folders.all();
-    expect([for (final f in all) f.name]..sort(), ['Họp', 'Khách hàng']);
+    expect([for (final f in all) f.name]..sort(), ['Họp', 'Khách hàng', 'Rỗng']);
     expect(all.firstWhere((f) => f.name == 'Khách hàng').colorIndex, 4);
-    expect(result.createdFolderIds, hasLength(1));
+    expect(result.createdFolderIds, hasLength(2));
   });
 
   test('Hoàn tác gỡ thư mục do lượt đó tạo, giữ thư mục có sẵn', () async {

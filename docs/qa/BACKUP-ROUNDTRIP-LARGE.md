@@ -26,12 +26,32 @@ Chưa đổi trần: nâng 50 MB là đổi giới hạn bộ nhớ trên điệ
 - Khớp cả số lượng và nội dung: ghi chú (khối, thẻ, thư mục, màu), thư mục, thẻ, sự kiện, việc, khối của mẫu, liên kết sự kiện với ghi chú, việc với khối.
 - Hỏng ở mẫu thứ 401: không còn bản ghi nào, không còn thao tác chờ gửi.
 
-## Bộ nhập không mang theo (đọc từ mã, test không so)
-- Mô tả, biểu tượng và màu của mẫu: bộ nhập chỉ tạo mẫu với tên và khối.
-- Ghim và ngày sửa của ghi chú.
-- Thư mục và thẻ không có ghi chú nào.
+## Bộ nhập không mang theo
+Từ Q353 bộ nhập giữ thêm: ghim (tối đa 5 ghi chú như khi ghim tay), ngày sửa (không muộn hơn giờ nhập), mô tả, biểu tượng và màu của mẫu, thư mục và thẻ không có ghi chú nào (test so cả các mục này). Ghim và ngày sửa chỉ giữ trên máy nhập: ghim là của riêng máy, còn Rules bắt `updatedAt` bằng giờ máy chủ.
+
+Vẫn không mang theo:
 - Người được mời, người được giao không phải thành viên không gian đích.
 - Ghi chú trong thùng rác (màn nhập có nói).
+- Bình luận, tệp đính kèm (màn xuất có nói).
 
-## Cần xem tiếp
-Nhập 93 giây cho gần 50.000 mục là lâu; trên điện thoại sẽ lâu hơn. Chưa đo phần nào chiếm thời gian.
+## Thời gian nhập (Q354)
+### Tốn ở đâu (trước khi sửa)
+Đo ở 1/5 quy mô (2.000 ghi chú, 4.000 sự kiện, 4.000 việc), tổng 30 giây:
+
+| Phần | Thời gian | Mỗi mục |
+|---|---|---|
+| Ghi chú | khoảng 16 giây | 8 ms |
+| Sự kiện | khoảng 7 giây | 1,6 ms |
+| Việc | khoảng 6 giây | 1,6 ms |
+
+Trong đó chạy SQL chỉ khoảng 8 giây, phần còn lại là phí của từng lượt gọi DB: mỗi ghi chú bị ghi ba lần (tạo, đặt màu, gắn thẻ), mỗi mục đọc kiểm trùng rồi mới ghi, và xếp hàng đồng bộ đọc lại dòng vừa ghi. Với 1.350 mục là 15.031 lượt gọi.
+
+### Sửa
+Kho Drift nhận cả lô 200 mục (ghi chú, sự kiện, việc, tờ họp), mã mới nên không cần đọc kiểm, mỗi mục vẫn xếp một thao tác tạo. Vẫn một giao dịch, vẫn báo tiến độ từng mục (theo đợt), dừng giữa chừng không còn gì.
+
+| Toàn bộ dữ liệu | Trước | Sau |
+|---|---|---|
+| Nhập | 95 giây | 8,9 giây |
+| Nhập hỏng gần cuối rồi hoàn lại | 96 giây | 9,5 giây |
+
+Đo trên máy Linux 4 nhân, DB trong bộ nhớ. Trên điện thoại DB chạy ở isolate riêng nên số thật sẽ khác.

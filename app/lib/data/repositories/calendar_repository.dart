@@ -2,6 +2,11 @@ import '../calendar/recurrence_edit.dart';
 import '../errors/err_code.dart';
 import '../models/calendar_event.dart';
 
+/// Kho ghi được cả lô sự kiện mới (mã mới) trong một lượt (Q354).
+abstract class BulkEventImport {
+  Future<void> createImportedEvents(List<CalendarEvent> events);
+}
+
 /// Sự kiện của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/events` qua Drift (offline-first), mở rộng RRULE.
 /// Quyền (tạo/sửa/xóa sự kiện: editor+) PHẢI do Security Rules thực thi.
 abstract class CalendarRepository {

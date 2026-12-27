@@ -101,7 +101,10 @@ class CalendarOfflineBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return Container(
+    // Chữ lớn làm dải này cao: giới hạn lại và cho cuộn để lịch còn chỗ, không tràn (Q350). Cỡ thường thì thấp hơn mức này.
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .2),
+      child: SingleChildScrollView(primary: false, child: Container(
       margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s1),
       padding: const EdgeInsets.only(left: AppTokens.s4),
       decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
@@ -119,6 +122,7 @@ class CalendarOfflineBanner extends StatelessWidget {
           ),
         ),
       ]),
+    )),
     );
   }
 }

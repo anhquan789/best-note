@@ -1,8 +1,15 @@
 import '../errors/err_code.dart';
+import '../db/note_record.dart';
 import '../models/note_document.dart';
 
 /// Lưu và đọc nội dung ghi chú. M3: bản thật ghi vào Drift (nguồn cục bộ) + outbox, đồng bộ Yjs lên Firestore.
 /// Quyền sửa (editor+) PHẢI do Security Rules thực thi; đọc cần là thành viên không gian.
+/// Kho ghi được cả lô ghi chú MỚI trong một lượt (nhập bản sao lưu, Q354): mỗi ghi chú vẫn xếp một thao tác tạo đồng bộ.
+/// Mã trong [notes] phải là mã mới; ghim, màu, thẻ, ngày sửa lấy nguyên từ bản ghi.
+abstract class BulkNoteImport {
+  Future<void> createImported(List<NoteRecord> notes);
+}
+
 abstract class NoteDocumentsRepository {
   /// Ném [DocumentException] (kèm `noAccess` nếu người dùng không có quyền xem).
   Future<NoteDocument> load(String id);

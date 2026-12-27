@@ -7850,6 +7850,17 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore => '試用版：実際には何も削除されず、この端末からログアウトするだけです';
+
+  @override
+  String get authDelDoneTitleTrial => 'ログアウトしました（試用版）';
+
+  @override
+  String authDelDoneLeadTrial(String app) {
+    return '試用版にはサーバーがないため、アカウントは削除されていません。この端末からログアウトしただけです。$app をご利用いただきありがとうございました。';
+  }
+
+  @override
   String get authDelDoneNote => '気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。';
 
   @override
@@ -12462,7 +12473,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPrefsExportReimport =>
-      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。';
+      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。同期した別の端末には、ピン留めは反映されず、日付は読み込んだ日時になります。';
 
   @override
   String settingsPrefsExportTooBig(int mb) {

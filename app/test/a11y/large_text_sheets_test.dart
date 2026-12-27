@@ -47,6 +47,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../support/cut_texts.dart';
 import '../support/test_fonts.dart';
 
 /// Q305: mọi bảng kéo lên ở máy hẹp 320, chữ 200%, tiếng Việt và tiếng Nhật không được tràn.
@@ -69,9 +70,9 @@ void main() {
     }
   }
 
-  Future<void> run(WidgetTester tester, String lang, Widget? page, _Open open) async {
+  Future<void> run(WidgetTester tester, String lang, Widget? page, _Open open, double width) async {
     // Đổi cửa sổ thật (không chỉ khung vẽ) để `MediaQuery` cũng thấy máy hẹp.
-    tester.view.physicalSize = const Size(320, 640);
+    tester.view.physicalSize = Size(width, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -95,12 +96,20 @@ void main() {
       ),
     ));
     await settle(tester);
-    expect((MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(10)), (320, 20));
+    expect((MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(10)), (width, 20));
     tester.takeException(); // chỉ xét bảng kéo lên; màn nền có bộ kiểm riêng
+    // Giữ lại lỗi tràn kèm chỗ trong mã, để biết sửa ở đâu.
+    final prev = FlutterError.onError;
+    final errors = <String>[];
+    FlutterError.onError = (d) => errors.add('${d.exceptionAsString().split('\n').first} @ ${RegExp(r'error-causing widget[^\n]*\n[^\n]*app/(lib/[\w/]+\.dart:\d+)').firstMatch(d.toString())?.group(1) ?? RegExp(r'app/(lib/[\w/]+\.dart:\d+)').firstMatch(d.toDiagnosticsNode().toStringDeep())?.group(1)}');
+    addTearDown(() => FlutterError.onError = prev);
     await open(tester, context, ref, lookupAppLocalizations(Locale(lang)));
     await settle(tester);
+    FlutterError.onError = prev;
     expect(find.byType(BottomSheet), findsWidgets, reason: 'bảng phải mở được');
-    expect(tester.takeException(), isNull);
+    expect(errors.toSet(), isEmpty, reason: 'tràn');
+    // Q350: không đoạn chữ nào trong bảng bị ép thấp hơn chiều cao cần (chữ người dùng gõ vào thì được rút gọn).
+    expect(cutTexts(tester, find.byType(BottomSheet).last, const ['Nguyễn Hoàng Phương Linh', '佐藤 健太郎', 'Gửi báo giá cho khách hàng Kuma', 'Phòng họp tầng 3', 'Họp 3pm mai', 'Biên bản họp kế hoạch quý', 'Họp kế hoạch quý', 'Một đoạn văn khá dài', '#khách-hàng', '#kế-hoạch']), isEmpty, reason: 'chữ bị cắt');
     // Nút cuối (nút chính hoặc Hủy/Xong) cuộn tới được và bấm được.
     final buttons = find.descendant(of: find.byType(BottomSheet).last, matching: find.byType(PillButton));
     if (buttons.evaluate().isNotEmpty) {
@@ -187,6 +196,8 @@ void main() {
     'ghi nhanh cuộc họp': (page: const MeetingMarksPage(), open: (t, c, r, l) async {
       final quick = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('mk-quick-'));
       await t.scrollUntilVisible(quick.first, 200, scrollable: find.byType(Scrollable).first);
+      await t.ensureVisible(quick.first);
+      await settle(t);
       await t.tap(quick.first);
       await settle(t);
     }),
@@ -270,9 +281,11 @@ void main() {
     'mẫu: lưu thành mẫu mới': (page: const TemplatesPage(), open: (t, c, r, l) async => tapLabel(t, l.tplSaveAs)),
   };
 
-  for (final lang in ['vi', 'ja']) {
-    for (final entry in cases.entries) {
-      testWidgets('$lang: ${entry.key}', (tester) async => run(tester, lang, entry.value.page, entry.value.open));
+  for (final lang in ['vi', 'en', 'ja']) {
+    for (final width in [300.0, 402.0]) {
+      for (final entry in cases.entries) {
+        testWidgets('$lang ${width.round()}: ${entry.key}', (tester) async => run(tester, lang, entry.value.page, entry.value.open, width));
+      }
     }
   }
 }

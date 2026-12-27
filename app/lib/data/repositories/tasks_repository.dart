@@ -1,6 +1,11 @@
 import '../errors/err_code.dart';
 import '../models/day_task.dart';
 
+/// Kho ghi được cả lô việc mới (mã mới) trong một lượt (Q354).
+abstract class BulkTaskImport {
+  Future<void> createImportedTasks(List<DayTask> tasks);
+}
+
 /// Việc có hạn của không gian hiện tại. M4: bản thật đọc `workspaces/{wid}/tasks` qua Drift (offline-first).
 /// Quyền (tạo/sửa việc: editor+) PHẢI do Security Rules thực thi.
 abstract class TasksRepository {

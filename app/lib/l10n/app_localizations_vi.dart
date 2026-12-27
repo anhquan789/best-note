@@ -8174,6 +8174,18 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore =>
+      'Bản thử: sẽ không có gì bị xóa thật, bạn chỉ được đăng xuất khỏi thiết bị này';
+
+  @override
+  String get authDelDoneTitleTrial => 'Đã đăng xuất (bản thử)';
+
+  @override
+  String authDelDoneLeadTrial(String app) {
+    return 'Bản thử không có máy chủ nên chưa có tài khoản nào bị xóa. Bạn chỉ được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng $app.';
+  }
+
+  @override
   String get authDelDoneNote =>
       'Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được.';
 
@@ -12988,7 +13000,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsPrefsExportReimport =>
-      'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.';
+      'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. Khi đồng bộ, máy khác không nhận ghim và thấy ngày nhập.';
 
   @override
   String settingsPrefsExportTooBig(int mb) {

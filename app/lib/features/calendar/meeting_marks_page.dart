@@ -329,7 +329,7 @@ class _Row extends StatelessWidget {
     Widget pill(String icon, String text, Color fg, Color bg) => Container(
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2, vertical: AppTokens.s1),
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: AppTokens.s1), Text(text, style: ts(fg, AppTokens.tXs, w: FontWeight.w700))]),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [AppIcon.sm(icon, color: fg), const SizedBox(width: AppTokens.s1), Flexible(child: Text(text, style: ts(fg, AppTokens.tXs, w: FontWeight.w700)))]),
         );
     return Container(
       key: ValueKey('mk-row-${e.id}-${e.startUtc!.millisecondsSinceEpoch}'),

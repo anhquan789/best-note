@@ -12,13 +12,10 @@ class EventsDao {
 
   Expression<bool> _ws($EventRowsTable t) => t.workspaceId.equals(_db.workspaceId);
 
-  /// Thêm hoặc ghi đè theo id (idempotent). Ghi rõ mọi cột của dạng còn lại là NULL để không sót dữ liệu cũ khi đổi dạng.
-  /// `exdates` lưu dạng chuỗi ISO 8601 UTC ngăn cách bằng dấu phẩy (rỗng/NULL = không có).
-  Future<void> upsert(CalendarEvent e) async {
-    final foreign = await (_db.select(_db.eventRows)..where((r) => r.id.equals(e.id) & r.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();
-    if (foreign != null) throw WorkspaceIdCollision('event', e.id);
-    await _db.into(_db.eventRows).insert(
-        EventRowsCompanion.insert(
+  /// Thêm cả lô sự kiện mới (mã chưa có) trong một lượt ghi.
+  Future<void> insertAll(List<CalendarEvent> events) => _db.batch((b) => b.insertAll(_db.eventRows, [for (final e in events) _insertRow(e)]));
+
+  EventRowsCompanion _insertRow(CalendarEvent e) => EventRowsCompanion.insert(
           workspaceId: _db.workspaceId,
           id: e.id,
           title: e.title,
@@ -36,7 +33,15 @@ class EventsDao {
           location: Value(e.location),
           attendees: Value(_encodeAttendees(e.attendees)),
           reminders: Value(_encodeReminders(e.reminders)),
-        ),
+        );
+
+  /// Thêm hoặc ghi đè theo id (idempotent). Ghi rõ mọi cột của dạng còn lại là NULL để không sót dữ liệu cũ khi đổi dạng.
+  /// `exdates` lưu dạng chuỗi ISO 8601 UTC ngăn cách bằng dấu phẩy (rỗng/NULL = không có).
+  Future<void> upsert(CalendarEvent e) async {
+    final foreign = await (_db.select(_db.eventRows)..where((r) => r.id.equals(e.id) & r.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();
+    if (foreign != null) throw WorkspaceIdCollision('event', e.id);
+    await _db.into(_db.eventRows).insert(
+        _insertRow(e),
         onConflict: DoUpdate((_) => EventRowsCompanion(
               title: Value(e.title),
               colorIndex: Value(e.colorIndex),

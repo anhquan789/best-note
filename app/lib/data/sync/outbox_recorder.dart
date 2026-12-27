@@ -23,6 +23,17 @@ class OutboxRecorder {
   /// Gọi sau mỗi lần xếp hàng (báo bộ điều phối đồng bộ có việc mới). Chạy TRƯỚC khi giao dịch cam kết nên bộ điều phối chỉ hẹn giờ, không gửi ngay.
   final void Function()? onRecorded;
 
+  /// Xếp cả lô thao tác TẠO của các bản ghi vừa sinh mã (nhập hàng loạt, Q354): không có gì để gộp nên ghi thẳng một lượt.
+  Future<void> recordCreates(String entity, Iterable<({String id, Map<String, Object?> payload, int baseRevision})> items) async {
+    if (!localOnly.contains(entity)) {
+      final at = now().toUtc();
+      await db.outbox.enqueueNew([
+        for (final x in items) OutboxOp(opId: newOpId(), entity: entity, entityId: x.id, kind: OutboxKind.create, payload: jsonEncode(x.payload), baseRevision: x.baseRevision, createdAt: at),
+      ]);
+    }
+    onRecorded?.call();
+  }
+
   Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) async {
     if (localOnly.contains(entity)) {
       onRecorded?.call(); // vẫn báo có ghi cục bộ để giao diện làm mới
