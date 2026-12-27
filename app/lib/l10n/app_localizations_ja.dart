@@ -12419,6 +12419,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get edSizeNear => 'このノートは同期できる上限（約900KB）に近づいています。一部を別のノートに移してください。';
+
+  @override
+  String get edSizeOver =>
+      'このノートは大きすぎて同期できません。文章はこの端末にすべて残っています。短くするか分割すると再び同期できます。';
+
+  @override
   String get dbFailTitle => 'この端末のデータを開けませんでした';
 
   @override

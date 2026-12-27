@@ -1,3 +1,5 @@
+import '../../data/sync/note_size.dart';
+import '../../core/utils/paste_split.dart';
 import '../../core/state/today.dart';
 import '../../core/widgets/route_guard.dart';
 import '../../data/errors/err_code.dart';
@@ -568,10 +570,20 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
         final spans = ctl?.spans;
         // "Gõ [] tự thành checklist" (cài đặt Ghi chú): chỉ đoạn văn thường, và không cắt ngang khi bộ gõ đang soạn dở.
         final auto = prefs.autoChecklist && !composing && b.kind == DocBlockKind.paragraph ? autoChecklistOf(v) : null;
-        if (auto != null) {
+        if (auto != null && !isHugePaste('', v)) {
           notifier.convertToTask(b.id, auto.text, done: auto.done);
         } else {
           notifier.setText(b.id, v, composing: composing, spans: spans);
+          // Dán rất dài đã tách khối: đổi chữ của ô NGAY Ở ĐÂY, để lúc dựng lại không sửa bộ điều khiển đang được vẽ (Q326).
+          DocBlock? current() => ref.read(editorProvider(widget.args)).asData?.value.doc.blocks.where((x) => x.id == b.id).firstOrNull;
+          // Bắt đầu bằng "[ ]": tách trước rồi chỉ dòng đầu thành việc.
+          final first = auto == null ? null : autoChecklistOf(current()?.text ?? '');
+          if (first != null) notifier.convertToTask(b.id, first.text, done: first.done);
+          final kept = current();
+          if (ctl != null && kept != null && kept.text != v) {
+            ctl.spans = kept.spans;
+            ctl.value = TextEditingValue(text: kept.text, selection: TextSelection.collapsed(offset: kept.text.length));
+          }
         }
         _markEdited(doc.id);
       },
@@ -607,6 +619,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
         const SizedBox(height: AppTokens.s3),
     ];
 
+    final size = doc == null ? NoteSize.ok : noteSizeOf(doc);
     final isLong = isLongDoc(doc?.blocks.length ?? 0);
     if (!isLong) _longBlocks = null;
     return PopScope(
@@ -621,6 +634,8 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
           child: Column(children: [
             _Header(title: (doc?.title.trim().isNotEmpty ?? false) ? doc!.title : context.l10n.edPageNewNote, onOutline: outline.isEmpty ? null : () => _openOutline(outline), commentCount: persisted && commentsOn ? openByBlock.values.fold<int>(0, (n, l) => n + l.length) : null, onComments: persisted && commentsOn ? () => context.push('/notes/edit/${widget.args.noteId}/comments') : null, roleChip: doc == null || canEdit ? null : (role == WorkspaceRole.commenter ? context.edEd.chipCommenter : context.edEd.chipViewer), status: state?.save, onBack: _close, onRetry: notifier.retrySave, onConflict: _resolveConflict, onShare: widget.args.isNew || doc == null || !ref.watch(entryAvailableProvider(Entry.noteShare)) ? null : () => showShareNoteSheet(context, noteId: widget.args.noteId, title: doc.title.trim().isNotEmpty ? doc.title : context.edVer.untitled)),
             if (offline) EditorBanner(icon: 'cloud_off', text: offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.edPageOfflineBanner), warn: true),
+            if (size == NoteSize.over) EditorBanner(key: const Key('note-size-over'), icon: 'alert', text: context.l10n.edSizeOver, warn: true),
+            if (size == NoteSize.near) EditorBanner(key: const Key('note-size-near'), icon: 'alert', text: context.l10n.edSizeNear, warn: true),
             if (state != null && state.fate != NoteFate.active) GoneBanner(purged: state.fate == NoteFate.purged, unsaved: state.save == SaveStatus.failed || state.save == SaveStatus.saving, canEdit: canEdit, onRestore: notifier.restore, onKeep: _keepAsNew, onClose: _close),
             if (doc != null && !canEdit) EditorBanner(icon: 'lock', text: role == WorkspaceRole.commenter ? context.edEd.bannerCommenter : context.edEd.bannerViewer),
             Expanded(

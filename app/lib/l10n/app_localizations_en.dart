@@ -13479,6 +13479,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get edSizeNear =>
+      'This note is close to the sync limit (about 900 KB). Move some of it to another note.';
+
+  @override
+  String get edSizeOver =>
+      'This note is too large to sync. All the text is still on this device; shorten or split the note to sync it again.';
+
+  @override
   String get dbFailTitle => 'Your data on this device could not be opened';
 
   @override

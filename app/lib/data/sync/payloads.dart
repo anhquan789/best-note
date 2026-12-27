@@ -61,21 +61,18 @@ Map<String, Object?> documentPayload(NoteDocument d) => {
       'id': d.id,
       'title': d.title,
       'folderId': d.folderId,
-      'blocks': [
-        for (final b in d.blocks)
-          if (b.foreign != null)
-            {...b.foreign!, 'id': b.id} // khối của bản app mới hơn: gửi lại y nguyên (Q328)
-          else
-          {
-            'id': b.id,
-            'kind': b.kind.name,
-            'text': b.text,
-            'done': b.done,
-            if (b.highlight != 0) 'highlight': b.highlight,
-            if (b.spans.isNotEmpty) 'spans': encodeSpans(b.spans),
-            if (b.isTable) ...{'cells': b.cells, 'header': b.headerRow},
-          },
-      ],
+      'blocks': [for (final b in d.blocks) blockPayload(b)],
+    };
+
+/// Khối của bản app mới hơn gửi lại y nguyên (Q328).
+Map<String, Object?> blockPayload(DocBlock b) => b.foreign != null ? {...b.foreign!, 'id': b.id} : {
+      'id': b.id,
+      'kind': b.kind.name,
+      'text': b.text,
+      'done': b.done,
+      if (b.highlight != 0) 'highlight': b.highlight,
+      if (b.spans.isNotEmpty) 'spans': encodeSpans(b.spans),
+      if (b.isTable) ...{'cells': b.cells, 'header': b.headerRow},
     };
 
 Map<String, Object?> folderPayload(Folder f) => {'id': f.id, 'name': f.name, 'colorIndex': f.colorIndex};
