@@ -127,7 +127,7 @@ class _Tab extends StatelessWidget {
       button: true,
       selected: on,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

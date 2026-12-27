@@ -46,7 +46,7 @@ class TextStyleSheet extends ConsumerWidget {
         inMutuallyExclusiveGroup: true,
         checked: on,
         label: label,
-        excludeSemantics: true,
+        excludeSemantics: true, enabled: block != null, onTap: block == null ? null : () => notifier.setKind(blockId, kind),
         child: GestureDetector(
           key: Key('style-${kind.name}'),
           behavior: HitTestBehavior.opaque,
@@ -70,7 +70,7 @@ class TextStyleSheet extends ConsumerWidget {
         inMutuallyExclusiveGroup: true,
         checked: on,
         label: n == 0 ? context.edFmt.noHighlight : context.edFmt.highlightLabel(n),
-        excludeSemantics: true,
+        excludeSemantics: true, enabled: block != null, onTap: block == null ? null : () => notifier.setHighlight(blockId, n),
         child: GestureDetector(
           key: Key('hl-$n'),
           behavior: HitTestBehavior.opaque,

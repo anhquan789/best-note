@@ -287,7 +287,7 @@ class _PinnedLink extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.l10n.pinnedTitle,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -329,7 +329,7 @@ class _FabHint extends StatelessWidget {
         Semantics(
           button: true,
           label: context.l10n.notesFabHintClose,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onClose,
           child: GestureDetector(
             key: const Key('fab-hint-close'),
             behavior: HitTestBehavior.opaque,

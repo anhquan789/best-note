@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -137,6 +138,19 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     }));
   }
 
+  void _clearQuery() {
+    _query.clear();
+    setState(() => _index = 0);
+  }
+
+  void _toggleCase(NoteDocument? doc) {
+    setState(() {
+      _matchCase = !_matchCase;
+      _index = 0;
+    });
+    if (doc != null) _jump(_matches(doc));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
@@ -161,7 +175,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     return ColoredBox(
       color: t.bg,
       child: SafeArea(
-        child: Column(children: [
+        child: MinHeightPage(child: Column(children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
@@ -200,14 +214,11 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
                         Semantics(
                           button: true,
                           label: context.edView.clear,
-                          excludeSemantics: true,
+                          excludeSemantics: true, onTap: _clearQuery,
                           child: GestureDetector(
                             key: const Key('find-clear'),
                             behavior: HitTestBehavior.opaque,
-                            onTap: () {
-                              _query.clear();
-                              setState(() => _index = 0);
-                            },
+                            onTap: _clearQuery,
                             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon.sm('x', color: t.ink2))),
                           ),
                         )
@@ -267,17 +278,11 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
               Semantics(
                 checked: _matchCase,
                 label: context.edView.matchCase,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => _toggleCase(doc),
                 child: GestureDetector(
                   key: const Key('find-case'),
                   behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    setState(() {
-                      _matchCase = !_matchCase;
-                      _index = 0;
-                    });
-                    if (doc != null) _jump(_matches(doc));
-                  },
+                  onTap: () => _toggleCase(doc),
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
                     child: Row(children: [
@@ -295,7 +300,7 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
               ),
             ]),
           ),
-        ]),
+        ])),
       ),
     );
   }
@@ -417,7 +422,7 @@ class _IconBtn extends StatelessWidget {
       button: true,
       enabled: enabled,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: enabled ? onTap : null,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: enabled ? onTap : null,

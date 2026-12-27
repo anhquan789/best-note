@@ -151,7 +151,7 @@ class _EmailAuthFormState extends ConsumerState<EmailAuthForm> {
   Widget _linkButton(AppTokens t, Key key, String label, VoidCallback onTap) => Semantics(
         button: true,
         label: label,
-        excludeSemantics: true,
+        excludeSemantics: true, onTap: onTap,
         child: GestureDetector(
           key: key,
           behavior: HitTestBehavior.opaque,

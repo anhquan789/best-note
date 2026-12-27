@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../core/state/today.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -78,7 +79,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
     Widget removable(Key k, String what, Widget label, VoidCallback onRemove) => Semantics(
           button: true,
           label: context.l10n.meetFindRemoveFilter(what),
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onRemove,
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,
@@ -92,7 +93,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       Semantics(
         button: true,
         label: hasFilter ? context.l10n.meetFindFiltersWithCount(_filters.count) : context.l10n.meetFindFilters,
-        excludeSemantics: true,
+        excludeSemantics: true, enabled: notes != null, onTap: notes == null ? null : () => _openFilters(notes, members, tags, today),
         child: GestureDetector(
           key: const Key('mf-filters'),
           behavior: HitTestBehavior.opaque,
@@ -182,14 +183,14 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
       color: t.bg,
       child: SafeArea(
         bottom: false,
-        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child: MinHeightPage(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
             child: Row(children: [
               Semantics(
                 button: true,
                 label: context.l10n.meetFindBack,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'),
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
               Expanded(child: Semantics(header: true, child: Text(context.l10n.meetFindTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
@@ -231,7 +232,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
                   Semantics(
                     button: true,
                     label: context.l10n.meetFindClear,
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: () => setState(_query.clear),
                     child: GestureDetector(
                       key: const Key('mf-clear'),
                       behavior: HitTestBehavior.opaque,
@@ -253,7 +254,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
             ),
           ),
           Expanded(child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, 0, AppTokens.s4, AppTokens.s8), children: [body])),
-        ]),
+        ])),
       ),
     );
   }
@@ -316,7 +317,7 @@ class _Result extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.l10n.meetFindResultLabel(n.title, when),
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('mf-hit-${n.noteId}'),
         behavior: HitTestBehavior.opaque,
@@ -386,7 +387,7 @@ class _FilterSheetState extends State<_FilterSheet> {
           button: true,
           selected: on,
           label: label,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: tap,
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,

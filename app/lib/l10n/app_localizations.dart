@@ -22970,6 +22970,12 @@ abstract class AppLocalizations {
   /// **'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.'**
   String get syncHeadFirstDownloadText;
 
+  /// No description provided for @notifMarkRead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đánh dấu đã đọc'**
+  String get notifMarkRead;
+
   /// No description provided for @prefsSaveFailed.
   ///
   /// In vi, this message translates to:

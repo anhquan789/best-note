@@ -87,7 +87,7 @@ class NoteCollapsePage extends ConsumerWidget {
               Semantics(
                 button: true,
                 label: context.edView.back,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
@@ -120,7 +120,7 @@ class _Section extends StatelessWidget {
         button: true,
         expanded: open,
         label: context.edView.sectionLabel(section.title, open),
-        excludeSemantics: true,
+        excludeSemantics: true, onTap: onToggle,
         child: GestureDetector(
           key: Key('section-${section.headingId}'),
           behavior: HitTestBehavior.opaque,

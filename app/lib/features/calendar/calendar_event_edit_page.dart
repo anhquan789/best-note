@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -491,7 +492,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
         backgroundColor: t.bg,
         body: SafeArea(
           bottom: false,
-          child: Column(children: [
+          child: MinHeightPage(child: Column(children: [
             Container(
               constraints: const BoxConstraints(minHeight: 56),
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
@@ -624,7 +625,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                   Semantics(
                     button: true,
                     label: '${context.l10n.calColor}: ${context.l10n.calColorNames[_color % context.l10n.calColorNames.length]}',
-                    excludeSemantics: true,
+                    excludeSemantics: true, enabled: canEdit && !_busy, onTap: canEdit && !_busy ? _pickColor : null,
                     child: GestureDetector(
                       key: const Key('edit-color-row'),
                       behavior: HitTestBehavior.opaque,
@@ -651,7 +652,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
                 decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
                 child: PillButton(label: _busy ? '…' : context.l10n.calSaveEvent, leading: _busy ? null : 'check', onTap: _busy || _rangeBad ? null : _save),
               ),
-          ]),
+          ])),
         ),
       ),
     );

@@ -250,7 +250,7 @@ class _Row extends StatelessWidget {
       button: true,
       enabled: canEdit,
       label: context.edDue.rowLabel(title: title, due: _dueText(context), state: stateText, remind: remind == null ? null : context.edDue.remindLabel(remind)),
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('cd-row-${block.id}'),
         behavior: HitTestBehavior.opaque,

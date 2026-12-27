@@ -161,7 +161,7 @@ class _SyncSettingsPageState extends ConsumerState<SyncSettingsPage> with Widget
           Semantics(
             button: true,
             label: context.l10n.settingsSyncCenter,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => context.push('/notes/sync'),
             child: GestureDetector(
               key: const Key('sync-center-link'),
               behavior: HitTestBehavior.opaque,

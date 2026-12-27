@@ -12901,6 +12901,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ghi chú, lịch và việc đang được tải về máy này. Bạn cứ dùng app bình thường.';
 
   @override
+  String get notifMarkRead => 'Đánh dấu đã đọc';
+
+  @override
   String get prefsSaveFailed =>
       'Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ.';
 

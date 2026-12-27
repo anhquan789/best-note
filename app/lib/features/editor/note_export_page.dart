@@ -84,7 +84,7 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
         selected: on,
         enabled: enabled,
         label: label,
-        excludeSemantics: true,
+        excludeSemantics: true, onTap: enabled ? () => setState(() => _format = f) : null,
         child: GestureDetector(
           key: Key('ex-fmt-${f.name}'),
           behavior: HitTestBehavior.opaque,

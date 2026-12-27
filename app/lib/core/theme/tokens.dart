@@ -151,6 +151,8 @@ class AppTokens extends ThemeExtension<AppTokens> {
   static const String fontMono = 'Menlo';
   static const List<String> fontMonoFallback = ['SF Mono', 'Consolas', 'monospace'];
   // Lưới giờ của lịch ngày/tuần (--cal-hour-h, --cal-gutter-w).
+  /// Chiều cao tối thiểu của một màn / một bảng trước khi chuyển sang cuộn cả khối (máy xoay ngang mở bàn phím).
+  static const double minPageH = 320, minSheetH = 260;
   static const double calHourH = 64, calGutterW = 48, calHourHDense = 56, calGutterWDense = 40;
   /// Trung tính cố định, không đổi theo theme (--white / --black trong tokens.css).
   static const Color white = Color(0xFFFFFFFF), black = Color(0xFF000000);
