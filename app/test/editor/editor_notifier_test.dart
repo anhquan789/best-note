@@ -7,6 +7,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/settle_until.dart';
+
 /// Repository không độ trễ, đếm số lần gọi.
 class Repo implements NoteDocumentsRepository {
   final docs = <String, NoteDocument>{
@@ -176,7 +178,7 @@ void main() {
       n.setText('a', 'xyz');
       expect(st(c, existing).save, SaveStatus.saving);
       expect(repo.saved, isEmpty, reason: 'chưa tới hạn debounce');
-      await wait();
+      await settleUntil(() => repo.saved.isNotEmpty && st(c, existing).save == SaveStatus.saved, atLeast: const Duration(milliseconds: 800));
       expect(repo.saved, hasLength(1));
       expect(repo.saved.single.blocks.first.text, 'xyz');
       expect(st(c, existing).save, SaveStatus.saved);

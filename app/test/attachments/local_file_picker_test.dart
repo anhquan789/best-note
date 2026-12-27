@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+import '../support/settle_until.dart';
 import '../support/test_fonts.dart';
 
 class _Owner extends CurrentRoleNotifier {
@@ -174,19 +175,16 @@ void main() {
       return repo;
     }
 
-    Future<void> tapAdd(WidgetTester tester) async {
+    Future<void> tapAdd(WidgetTester tester, {Future<bool> Function()? until}) async {
       await tester.tap(find.byKey(const Key('att-add')));
       // Việc đọc/sao chép tệp là I/O thật gồm nhiều bước: xen kẽ chờ thật (ngoài đồng hồ giả) và dựng lại giao diện.
-      for (var i = 0; i < 8; i++) {
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 80)));
-        await tester.pump(const Duration(milliseconds: 100));
-      }
+      await pumpUntil(tester, until ?? () async => true, rounds: 8, real: const Duration(milliseconds: 80), frame: const Duration(milliseconds: 100));
     }
 
     testWidgets('chọn xong tệp: tạo bản ghi đính kèm với đường dẫn trong kho', (tester) async {
       final src = await tester.runAsync(() => makeFile('Hop-dong.pdf', 2048));
       final repo = await pump(tester, svc(_Raw([RawPick(name: 'Hop-dong.pdf', path: src!)])));
-      await tapAdd(tester);
+      await tapAdd(tester, until: () async => (await repo.list('n1')).isNotEmpty);
       final list = await tester.runAsync(() => repo.list('n1'));
       expect(list, hasLength(1));
       expect((list!.single.name, list.single.sizeBytes), ('Hop-dong.pdf', 2048));
@@ -196,7 +194,7 @@ void main() {
     testWidgets('quá giới hạn dung lượng: báo lý do, không tạo bản ghi', (tester) async {
       final src = await tester.runAsync(() => makeFile('lon.pdf', attachmentMaxBytes + 1));
       final repo = await pump(tester, svc(_Raw([RawPick(name: 'lon.pdf', path: src!)])));
-      await tapAdd(tester);
+      await tapAdd(tester, until: () async => find.textContaining('lon.pdf').evaluate().isNotEmpty);
       expect(await tester.runAsync(() => repo.list('n1')), isEmpty);
       expect(find.textContaining('lon.pdf'), findsWidgets);
     });
@@ -210,7 +208,7 @@ void main() {
 
     testWidgets('từ chối quyền: không tạo bản ghi, không ném, hiện hướng dẫn cấp quyền', (tester) async {
       final repo = await pump(tester, svc(_Raw(const [], error: const PickerDeniedException())));
-      await tapAdd(tester);
+      await tapAdd(tester, until: () async => find.textContaining('Chưa được phép truy cập tệp').evaluate().isNotEmpty);
       expect(await tester.runAsync(() => repo.list('n1')), isEmpty);
       expect(tester.takeException(), isNull);
       expect(find.text('Chưa được phép truy cập tệp. Hãy cho phép trong Cài đặt của máy rồi thử lại.'), findsOneWidget);

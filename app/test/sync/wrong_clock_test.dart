@@ -28,6 +28,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/settle_until.dart';
 import '../data/db/db_helper.dart';
 import '../data/sync/sync_coordinator_test.dart' show FakeScheduler;
 
@@ -82,7 +83,7 @@ void main() {
       now = _t.subtract(back);
       coord.onLocalWrite();
       await sched.fire();
-      await Future<void>.delayed(const Duration(milliseconds: 20));
+      await settleUntil(() => pulls >= 2, atLeast: const Duration(milliseconds: 20));
       expect(pulls, 2, reason: '$back');
     }
   });

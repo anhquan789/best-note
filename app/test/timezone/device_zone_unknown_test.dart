@@ -23,6 +23,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/settle_until.dart';
 import '../support/test_fonts.dart';
 
 /// Q323: máy không cho biết tên múi giờ thì theo độ lệch hiện tại của máy, không rơi về Hà Nội.
@@ -129,7 +130,7 @@ void main() {
     addTearDown(c.dispose);
     c.listen(reminderAutoSyncProvider, (_, _) {});
     await c.read(deviceTzProvider.notifier).refresh();
-    await Future<void>.delayed(const Duration(milliseconds: 400));
+    await settleUntil(() => s.scheduledReminders.length == 1 && s.scheduledReminders.single.fireAtUtc == DateTime.utc(2026, 11, 3, 0), atLeast: const Duration(milliseconds: 400));
     expect(s.scheduledReminders.single.fireAtUtc, DateTime.utc(2026, 11, 3, 0));
   });
 

@@ -13,6 +13,8 @@ import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/settle_until.dart';
+
 const vn = 'Asia/Ho_Chi_Minh';
 final now = DateTime.utc(2026, 11, 20, 8);
 
@@ -78,7 +80,7 @@ void main() {
       final slow = _SlowScheduler();
       final c = ReminderCoordinator(scheduler: slow, gate: ReminderPermissionGate(FakeReminderPermissionService(ReminderPermission.granted)));
       final f1 = c.sync([ev('a'), ev('b')], now: now, viewerTz: vn);
-      await Future<void>.delayed(const Duration(milliseconds: 15)); // lần 1 đã chạy dở
+      await settleUntil(() => slow.active > 0, atLeast: const Duration(milliseconds: 15)); // lần 1 đã chạy dở
       final f2 = c.sync([ev('c')], now: now, viewerTz: vn);
       await Future.wait([f1, f2]);
       expect(slow.maxActive, 1);
@@ -127,22 +129,20 @@ void main() {
       return c;
     }
 
-    Future<void> settle() async {
-      await Future<void>.delayed(const Duration(milliseconds: 600));
-    }
+    Future<void> settle([bool Function()? done]) => settleUntil(done ?? () => true, atLeast: const Duration(milliseconds: 600));
 
     test('tạo/sửa/xóa sự kiện cập nhật lịch nhắc của hệ điều hành', () async {
       final c = make(ReminderPermission.granted);
       await c.read(calendarProvider.future);
       final n = c.read(calendarProvider.notifier);
       final saved = await n.createTimed(title: 'Họp', startUtc: DateTime.utc(2026, 11, 21, 2), endUtc: DateTime.utc(2026, 11, 21, 3), tz: vn, reminders: const [10]);
-      await settle();
+      await settle(() => scheduler.scheduledReminders.length == 1 && scheduler.scheduledReminders.single.eventId == saved.id);
       expect(scheduler.scheduledReminders.single.eventId, saved.id);
       await n.edit(c.read(calendarProvider).value!.eventById(saved.id)!.copyWith(reminders: const [10, 60]));
-      await settle();
+      await settle(() => scheduler.scheduledReminders.length == 2);
       expect(scheduler.scheduledReminders.length, 2);
       await n.delete(saved.id);
-      await settle();
+      await settle(() => scheduler.scheduledReminders.isEmpty);
       expect(scheduler.scheduledReminders, isEmpty);
     });
 

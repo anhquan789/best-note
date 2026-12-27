@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../support/settle_until.dart';
 import '../support/test_fonts.dart';
 
 /// Q287: đang soạn mà máy khác đưa ghi chú vào thùng rác (hay xóa hẳn) thì không được lặng lẽ ghi tiếp; báo rõ và cho cứu chữ.
@@ -127,7 +128,7 @@ void main() {
     await n.flush();
     await db.notes.restore('n1');
     pulled();
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    await settleUntil(() => state().fate == NoteFate.active, atLeast: const Duration(milliseconds: 100));
     await n.flush();
     expect(state().fate, NoteFate.active);
     expect(await stored(), 'thêm');

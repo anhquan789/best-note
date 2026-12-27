@@ -17,6 +17,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart' as sql;
 
+import '../support/settle_until.dart';
+
 class _Owner extends CurrentRoleNotifier {
   @override
   WorkspaceRole build() => WorkspaceRole.owner;
@@ -53,7 +55,7 @@ void main() {
     c.listen(calendarProvider, (_, _) {});
     c.listen(reminderAutoSyncProvider, (_, _) {});
     await c.read(calendarProvider.future);
-    await Future<void>.delayed(const Duration(milliseconds: 700));
+    await settleUntil(() => {for (final r in scheduler.scheduledReminders) r.eventId}.containsAll(const ['ep', 'ew', 'ex']), atLeast: const Duration(milliseconds: 700));
     expect({for (final r in scheduler.scheduledReminders) r.eventId}, {'ep', 'ew', 'ex'});
 
     c.read(currentWorkspaceIdProvider.notifier).set('local-ws');
@@ -81,7 +83,7 @@ void main() {
     c.listen(calendarProvider, (_, _) {});
     c.listen(reminderAutoSyncProvider, (_, _) {});
     await c.read(calendarProvider.future);
-    await Future<void>.delayed(const Duration(milliseconds: 700));
+    await settleUntil(() => scheduler.scheduledReminders.any((r) => r.eventId == 'ex') && scheduler.scheduledReminders.any((r) => r.eventId == 'ep'), atLeast: const Duration(milliseconds: 700));
     final by = {for (final r in scheduler.scheduledReminders) r.eventId: r.workspaceId};
     expect(by['ex'], 'w2');
     expect(by['ep'], 'p_u1', reason: 'nhắc của không gian cá nhân mang mã gốc');
@@ -106,7 +108,7 @@ void main() {
     c.listen(calendarProvider, (_, _) {});
     c.listen(reminderAutoSyncProvider, (_, _) {});
     await c.read(calendarProvider.future);
-    await Future<void>.delayed(const Duration(milliseconds: 700));
+    await settleUntil(() => {for (final r in scheduler.scheduledReminders) r.eventId}.contains('ex'), atLeast: const Duration(milliseconds: 700));
     expect({for (final r in scheduler.scheduledReminders) r.eventId}, {'ex'});
 
     boom.on = true;
