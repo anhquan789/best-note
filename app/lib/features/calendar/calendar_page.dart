@@ -1,3 +1,4 @@
+import '../../core/state/now.dart';
 import 'dart:math' as math;
 import 'widgets/range_need.dart';
 import '../../data/providers/calendar_range_providers.dart';
@@ -76,18 +77,20 @@ class _CalendarView extends ConsumerStatefulWidget {
 }
 
 class _CalendarViewState extends ConsumerState<_CalendarView> {
-  late final DateTime _today, _start;
+  /// Ngày làm mốc đánh số trang (cố định từ lúc mở); [_today] thì theo đồng hồ, qua nửa đêm hay đổi múi giờ là đổi.
+  late final DateTime _base, _start;
+  DateTime get _today => dayOf(ref.read(viewerNowProvider));
   late final PageController _pages;
   late DateTime _month, _selected;
 
   @override
   void initState() {
     super.initState();
-    _today = dayOf(ref.read(clockProvider)());
+    _base = _today;
     _start = dayOf(widget.initialDay ?? _today);
     _month = firstOfMonth(_start);
     _selected = _start;
-    _pages = PageController(initialPage: _basePage + (_start.year - _today.year) * 12 + _start.month - _today.month);
+    _pages = PageController(initialPage: _basePage + (_start.year - _base.year) * 12 + _start.month - _base.month);
     if (widget.openDefaultView) {
       // Sau khung hình đầu (không đổi provider trong initState): lần đầu mỗi lần vào app thì chuyển sang kiểu xem mặc định.
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -104,7 +107,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
     super.dispose();
   }
 
-  DateTime _monthOfPage(int page) => addMonths(firstOfMonth(_today), page - _basePage);
+  DateTime _monthOfPage(int page) => addMonths(firstOfMonth(_base), page - _basePage);
 
   void _onPage(int page) {
     final m = _monthOfPage(page);
@@ -138,6 +141,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(viewerNowProvider.select(dayOf)); // sang ngày mới thì đánh dấu lại "hôm nay"
     final t = context.tokens;
     final data = ref.watch(calendarProvider);
     final tz = ref.watch(viewerTzProvider);

@@ -68,7 +68,7 @@ class _DayViewState extends ConsumerState<_DayView> {
   @override
   void initState() {
     super.initState();
-    _selected = dayOf(widget.initialDay ?? ref.read(nowProvider));
+    _selected = dayOf(widget.initialDay ?? ref.read(viewerNowProvider));
     _scroll = ScrollController();
   }
 
@@ -80,11 +80,11 @@ class _DayViewState extends ConsumerState<_DayView> {
 
   void _shift(int n) => setState(() => _selected = addDays(_selected, n));
 
-  /// "Hôm nay" và "bây giờ" lấy từ [nowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
-  DateTime get _today => dayOf(ref.read(nowProvider));
+  /// "Hôm nay" và "bây giờ" lấy từ [viewerNowProvider] (cập nhật mỗi phút, qua nửa đêm đổi ngày).
+  DateTime get _today => dayOf(ref.read(viewerNowProvider));
 
   int _nowMinutes() {
-    final n = ref.read(nowProvider);
+    final n = ref.read(viewerNowProvider);
     return n.hour * 60 + n.minute;
   }
 
@@ -113,9 +113,9 @@ class _DayViewState extends ConsumerState<_DayView> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    ref.watch(nowProvider);
+    ref.watch(viewerNowProvider);
     // Qua nửa đêm: nếu đang xem đúng "hôm nay" cũ thì theo sang ngày mới; đang xem ngày khác thì giữ nguyên.
-    ref.listen(nowProvider, (prev, next) {
+    ref.listen(viewerNowProvider, (prev, next) {
       if (prev != null && !sameDay(prev, next) && sameDay(_selected, prev)) setState(() => _selected = dayOf(next));
     });
     final data = ref.watch(calendarProvider);

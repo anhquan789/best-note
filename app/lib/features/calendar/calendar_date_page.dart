@@ -114,7 +114,7 @@ class _DateViewState extends ConsumerState<_DateView> {
     final firstDay = ref.watch(firstDayProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(viewerNowProvider);
     final today = dayOf(now);
     final isToday = sameDay(_day, today);
 
