@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3813 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3401; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3817 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3405; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -434,7 +434,7 @@ Tổng: 3813 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
 
-## Còn lại (3401)
+## Còn lại (3405)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3839,3 +3839,7 @@ Tổng: 3813 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `notifMarkRead` | notif | (nhóm: notif) | Đánh dấu đã đọc | Mark as read | 既読にする |  |  |
 | `prefsSaveFailed` | prefs | (nhóm: prefs) | Chưa lưu được cài đặt trên máy này. Lần mở ứng dụng sau có thể trở lại như cũ. | Couldn't save this setting on the device. It may revert the next time you open the app. | この端末に設定を保存できませんでした。次にアプリを開くと元に戻る可能性があります。 |  |  |
 | `reminderScheduleFailed` | reminder | (nhóm: reminder) | Một số lời nhắc chưa đặt được trên máy này. | Some reminders couldn't be set on this device. | この端末で一部のリマインダーを設定できませんでした。 |  |  |
+| `imagePanLeft` | image | (nhóm: image) | Xem phần bên trái | Move view left | 左側を表示 |  |  |
+| `imagePanRight` | image | (nhóm: image) | Xem phần bên phải | Move view right | 右側を表示 |  |  |
+| `imagePanUp` | image | (nhóm: image) | Xem phần phía trên | Move view up | 上側を表示 |  |  |
+| `imagePanDown` | image | (nhóm: image) | Xem phần phía dưới | Move view down | 下側を表示 |  |  |
