@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io' show Directory;
 
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,15 +30,22 @@ final exportTempDirProvider = Provider<TempDirProvider>((_) => getTemporaryDirec
 /// Nơi chia sẻ tệp xuất: release dùng bản thật (ghi tệp tạm rồi mở bảng chia sẻ/lưu), debug/test dùng bản giả.
 final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseModeProvider) ? LocalNoteFileSink(ref.watch(fileShareGatewayProvider), tempDir: ref.watch(exportTempDirProvider)) : FakeNoteFileSink());
 
+/// Thư mục tạm của hệ thống: nơi app tự ghi tệp được chọn mà không nằm trên đĩa (`pick_*`) và nơi bộ chọn iOS chép vào; test ghi đè.
+final pickerSpoolDirProvider = Provider<TempDirProvider>((_) => () async => Directory.systemTemp);
+
 /// Dọn tệp xuất còn sót (Q331): lúc mở app, và mỗi khi phiên chuyển sang đã thoát (đăng xuất, xóa tài khoản, hết phiên). Chỉ trên bản phát
 /// hành của Android/iOS: ở đó thư mục tạm là của riêng app, còn máy để bàn thì chung với chương trình khác.
 final exportCleanupProvider = Provider<void>((ref) {
   if (!ref.watch(releaseModeProvider) || kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
   final tempDir = ref.watch(exportTempDirProvider);
   // Vừa chia sẻ xong mà app bị hệ thống tắt rồi mở lại: app nhận có thể chưa đọc xong, để lần mở sau dọn.
+  final spoolDir = ref.watch(pickerSpoolDirProvider);
   unawaited(cleanExportLeftovers(tempDir, keepCopiesFor: const Duration(hours: 1)));
+  unawaited(cleanPickerLeftovers(tempDir, spoolDir)); // bản chép của tệp đã chọn (Q334)
   ref.listen(sessionProvider.select((s) => s.signedIn), (prev, next) {
-    if (prev == true && !next) unawaited(cleanExportLeftovers(tempDir));
+    if (prev != true || next) return;
+    unawaited(cleanExportLeftovers(tempDir));
+    unawaited(cleanPickerLeftovers(tempDir, spoolDir));
   });
 });
 

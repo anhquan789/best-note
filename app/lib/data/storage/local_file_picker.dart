@@ -25,7 +25,7 @@ Future<Directory> attachmentsStoreDir() async => Directory(p.join((await getAppl
 /// Bộ chọn tệp/ảnh thật cho bản release: mỗi tệp được chọn SAO CHÉP vào kho cục bộ của app (không phụ thuộc thư mục tạm của bộ chọn),
 /// rồi trả tên gốc, cỡ thật và đường dẫn trong kho. Hủy trả null/rỗng, từ chối quyền ném [PickerDeniedException] (không tạo gì).
 /// Chụp ảnh trực tiếp chưa hỗ trợ ([PickerUnsupportedException]): gói chọn tệp không có máy ảnh.
-class LocalFilePickerService implements FilePickerService {
+class LocalFilePickerService implements FilePickerService, TransientFilePicker {
   LocalFilePickerService({required this.raw, required this.storeDir, required this.newId});
   final RawFilePicker raw;
 
@@ -47,11 +47,32 @@ class LocalFilePickerService implements FilePickerService {
     final picked = await raw.pick(images: images, multiple: multiple);
     final out = <PickedFile>[];
     for (final r in picked) {
-      final f = await _copy(r);
-      if (f != null) out.add(f);
+      try {
+        final f = await _copy(r);
+        if (f != null) out.add(f);
+      } finally {
+        await _releaseRaw(r.path); // đã có bản trong kho: bản chép của bộ chọn không còn cần
+      }
     }
     return out;
   }
+
+  Future<void> _releaseRaw(String path) async {
+    final source = raw;
+    if (source is RawPickRelease) await (source as RawPickRelease).release(path);
+  }
+
+  @override
+  Future<PickedFile?> pickTransient() async {
+    final r = (await raw.pick(images: false, multiple: false)).firstOrNull;
+    if (r == null) return null;
+    final src = File(r.path);
+    if (!await src.exists()) return null;
+    return PickedFile(name: r.name, sizeBytes: await src.length(), path: r.path);
+  }
+
+  @override
+  Future<void> release(PickedFile file) => _releaseRaw(file.path);
 
   @override
   Future<PickedFile?> pickFile() async => (await _pickMany(images: false, multiple: false)).firstOrNull;
