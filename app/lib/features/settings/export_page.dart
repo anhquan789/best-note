@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/import/note_import.dart' show maxImportBytes;
 import '../../core/utils/share_origin.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -139,6 +140,12 @@ class _ExportPageState extends ConsumerState<ExportPage> {
             ]),
             const SizedBox(height: AppTokens.s4),
             _EstimateCard(estimate: _estimate),
+            FutureBuilder<int>(
+              future: _estimate,
+              builder: (context, s) => (s.data ?? 0) <= maxImportBytes
+                  ? const SizedBox.shrink()
+                  : Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.settingsPrefsExportTooBig(maxImportBytes ~/ (1024 * 1024)))),
+            ),
             const SizedBox(height: AppTokens.s4),
             NoteBox(key: Key('export-locked-note'), tone: NoteTone.info, icon: 'lock', text: context.l10n.settingsPrefsExportLocked),
             const SizedBox(height: AppTokens.s2),
@@ -146,6 +153,8 @@ class _ExportPageState extends ConsumerState<ExportPage> {
             if (nothing) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Text(context.l10n.settingsPrefsExportNothing, key: const Key('export-nothing'), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w700))),
             const SizedBox(height: AppTokens.s4),
             PillButton(key: const Key('export-create'), label: _phase == _Phase.error ? context.l10n.settingsPrefsExportRetry : context.l10n.settingsPrefsExportCreate, leading: 'download', onTap: offline || nothing ? null : _create),
+            const SizedBox(height: AppTokens.s2),
+            Text(context.l10n.settingsPrefsExportReimport, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
           ],
           if (_phase == _Phase.running)
             Semantics(

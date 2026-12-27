@@ -4250,7 +4250,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get importErrTooLarge =>
-      'Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).';
+      'Tệp quá lớn nên không nhập được (tối đa 50 MB, gói zip tối đa 100 MB sau khi giải nén).';
 
   @override
   String importErrTooMany(int max) {
@@ -12971,4 +12971,24 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get edBlockNewer =>
       'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.';
+
+  @override
+  String importProgress(int done, int total) {
+    return 'Đang nhập $done/$total';
+  }
+
+  @override
+  String get importStop => 'Dừng nhập';
+
+  @override
+  String get importStopped => 'Đã dừng. Chưa có gì được nhập.';
+
+  @override
+  String get settingsPrefsExportReimport =>
+      'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.';
+
+  @override
+  String settingsPrefsExportTooBig(int mb) {
+    return 'Bản này lớn hơn $mb MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.';
+  }
 }
