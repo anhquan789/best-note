@@ -332,6 +332,7 @@
 - i18n-ja-all-routes: nhánh `test/i18n-ja-all-routes` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - ios-notifications-share-setup: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - locale-format-audit: nhánh `test/locale-format-audit` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- login-provider-errors: nhánh `test/login-provider-errors` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - new-screens-a11y-sweep: nhánh `test/new-screens-a11y-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - note-find-collapse: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - note-style-checkdue-backlink: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
