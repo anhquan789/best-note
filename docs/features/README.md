@@ -292,6 +292,7 @@
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
 | [vi-200-overflow](vi-200-overflow/README.md) | Q63: duyệt mọi route cả ở tiếng Việt 200% và sửa chỗ tràn | WP-19/WP-18 |  |
+| [web-delete-honest](web-delete-honest/README.md) | Trang xóa tài khoản trên web nói đúng (Q366) |  |  |
 | [week-drag-hint](week-drag-hint/README.md) | Lịch tuần: gợi ý lần đầu "kéo để tạo, giữ rồi kéo để dời" |  | `SCR-CAL-WEEK` |
 | [whats-new](whats-new/README.md) | Có gì mới (ghi chú phát hành) |  |  |
 | [wire-hold-to-delete](wire-hold-to-delete/README.md) | Q84: nút giữ để xóa không gian | WP-13 | `SCR-WS-DELETE` |
