@@ -89,9 +89,9 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
     } on TemplateException {
       state = AsyncData(rollback);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       state = AsyncData(rollback);
-      throw TemplateException(ErrCode.actionFailed.msg);
+      throw TemplateException(failCode(e, ErrCode.actionFailed).msg);
     } finally {
       _reload.end();
     }

@@ -13214,6 +13214,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dbWriteFailed => 'Chưa lưu được thay đổi vào máy. Hãy thử lại.';
 
   @override
+  String get errDiskFull =>
+      'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.';
+
+  @override
   String syncQueueMore(int count) {
     final intl.NumberFormat countNumberFormat =
         intl.NumberFormat.decimalPattern(localeName);

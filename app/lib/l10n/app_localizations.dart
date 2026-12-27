@@ -23366,6 +23366,12 @@ abstract class AppLocalizations {
   /// **'Chưa lưu được thay đổi vào máy. Hãy thử lại.'**
   String get dbWriteFailed;
 
+  /// No description provided for @errDiskFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.'**
+  String get errDiskFull;
+
   /// No description provided for @syncQueueMore.
   ///
   /// In vi, this message translates to:

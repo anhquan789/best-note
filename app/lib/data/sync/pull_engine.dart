@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show BooleanExpressionOperators, GeneratedColumn, Table, TableInfo, Value;
 
+import '../db/db_health.dart';
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../firebase/doc_store.dart';
@@ -124,7 +125,9 @@ class PullEngine {
                   break;
               }
               if (outcome == _Outcome.applied || outcome == _Outcome.removed || outcome == _Outcome.unchanged) await db.syncDeferred.remove(entity, d.id);
-            } on Exception {
+            } on Exception catch (e) {
+              // Hết chỗ không phải tài liệu hỏng: SQLite đã tự hủy giao dịch, đi tiếp là ghi lẻ và đẩy con trỏ qua bản chưa lưu (Q361).
+              if (isDiskFull(e)) rethrow;
               skipped++; // tài liệu hỏng không làm hỏng cả trang
             }
           }
@@ -158,7 +161,9 @@ class PullEngine {
           });
       if (done.isNotEmpty) await db.syncDeferred.removeAll(entity, done.toList());
       return done;
-    } on Exception {
+    } on Exception catch (e) {
+      // Hết chỗ: SQLite đã hủy cả giao dịch của trang, ghi từng mục tiếp là ghi lẻ ngoài giao dịch.
+      if (isDiskFull(e)) rethrow;
       return const {};
     }
   }
@@ -286,7 +291,8 @@ class PullEngine {
           if (o == _Outcome.applied) applied++;
           if (o == _Outcome.removed) removed++;
           if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(entity, id);
-        } on Exception {
+        } on Exception catch (e) {
+          if (isDiskFull(e)) rethrow;
           await db.syncDeferred.remove(entity, id); // tài liệu hỏng: không thử lại mãi
         }
       });

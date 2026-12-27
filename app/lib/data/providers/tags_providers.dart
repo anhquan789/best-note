@@ -71,9 +71,9 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
         } on TagException {
           state = AsyncData(rollback);
           rethrow;
-        } catch (_) {
+        } catch (e) {
           state = AsyncData(rollback);
-          throw TagException(ErrCode.actionFailed.msg);
+          throw TagException(failCode(e, ErrCode.actionFailed).msg);
         }
       });
 
