@@ -61,7 +61,8 @@ void main() {
     ('/delete/info', _ready, '削除する前にご確認ください'),
     ('/delete/owner', _ready, 'ワークスペースの対応'),
     ('/delete/confirm', _ready, '削除の確認'),
-    ('/delete/done', _ready, 'アカウントを削除しました'),
+    ('/delete/done', _ready, 'ログアウトしました（試用版）'), // không có ?cloud=1: bản thử (Q355)
+    ('/delete/done?cloud=1', _ready, 'アカウントを削除しました'),
   ];
   for (final (route, session, text) in cases) {
     testWidgets('ja ở $route: đúng chữ', (tester) async {

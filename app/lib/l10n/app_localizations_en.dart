@@ -8466,6 +8466,18 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore =>
+      'Trial build: nothing will really be deleted; you will only be signed out of this device';
+
+  @override
+  String get authDelDoneTitleTrial => 'Signed out (trial build)';
+
+  @override
+  String authDelDoneLeadTrial(String app) {
+    return 'The trial build has no server, so no account was deleted. You were only signed out of this device. Thanks for using $app.';
+  }
+
+  @override
   String get authDelDoneNote =>
       'If you change your mind you can sign up again — but it will be a new account and the old data can\'t be restored.';
 
