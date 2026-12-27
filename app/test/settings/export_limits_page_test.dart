@@ -82,7 +82,7 @@ void main() {
   testWidgets('đổi lựa chọn thì kiểm lại', (tester) async {
     await _open(tester, issues: (i) => i.events ? [_all[1]] : const []);
     expect(_box, findsOneWidget);
-    await tester.tap(find.byKey(const Key('export-events')));
+    await tester.tap(find.byKey(const Key('export-events-switch')));
     for (var i = 0; i < 4; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
