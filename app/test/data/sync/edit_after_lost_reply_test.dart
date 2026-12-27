@@ -112,6 +112,16 @@ void main() {
     expect(neverSent, isFalse);
   });
 
+  test('mất phản hồi của lượt tạo rồi bỏ ghi chú: máy chủ cũng xóa, không hiện lại', () async {
+    final n = await create('một');
+    net.afterApply = () async => throw const RemoteUnavailable();
+    await sync();
+    await notes.discard(n.id);
+    await sync();
+    expect((await store.get('workspaces/p_u1/notes/${n.id}'))!['purged'], isTrue);
+    expect((await db.outbox.counts()).pending, 0);
+  });
+
   test('chưa gửi lần nào thì các lần sửa vẫn gộp thành một thao tác', () async {
     final n = await create('một');
     await edit(n.id, 'hai');
