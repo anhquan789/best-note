@@ -162,7 +162,8 @@ class NoteImporter {
         var pinned = (await db.notes.listActive()).where((n) => n.pinned).length;
         final latest = now().toUtc();
         for (final (id, at, pin) in stamps) {
-          if (at != null) await db.notes.setUpdatedAt(id, at.isAfter(latest) ? latest : at);
+          // Tệp là dữ liệu không tin cậy: ngày ở tương lai hoặc trước 1970 thì lấy giờ lúc nhập.
+          if (at != null) await db.notes.setUpdatedAt(id, at.isAfter(latest) || at.toUtc().year < 1970 ? latest : at);
           if (pin && pinned < NoteActionsRepository.maxPinned) {
             await db.notes.setPinned(id, true);
             pinned++;
