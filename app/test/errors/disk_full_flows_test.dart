@@ -117,11 +117,11 @@ void main() {
       expect(c.read(ed).requireValue.doc.blocks.first.text, long);
       expect(c.read(writeFailureProvider).count, 1);
       expect(writeFailureText(vi, c.read(writeFailureProvider).error!), vi.dbFailFull);
-      if (!isNew) expect((await c.read(noteDocumentsRepositoryProvider).load(id))!.blocks.first.text, 'cũ');
+      if (!isNew) expect((await c.read(noteDocumentsRepositoryProvider).load(id)).blocks.first.text, 'cũ');
       await freeDisk(db);
       await c.read(ed.notifier).retrySave();
       expect(c.read(ed).requireValue.save, isNot(SaveStatus.failed));
-      expect((await c.read(noteDocumentsRepositoryProvider).load(c.read(ed).requireValue.doc.id))!.blocks.first.text, long);
+      expect((await c.read(noteDocumentsRepositoryProvider).load(c.read(ed).requireValue.doc.id)).blocks.first.text, long);
     });
   }
 
