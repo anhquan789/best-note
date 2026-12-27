@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Q367: mọi địa chỉ mẫu (`*.example`, `@example.com`) còn trong app/lib hoặc web/public phải được liệt kê trong docs/OWNER-DECISIONS.md
-(việc chờ chủ dự án điền địa chỉ thật). Thêm địa chỉ mẫu mới mà quên ghi vào tài liệu thì test đỏ; tài liệu ghi địa chỉ đã bỏ khỏi mã cũng đỏ.
+"""Q367: mọi địa chỉ mẫu (`*.example`, `@example.com`) còn trong app/lib phải được liệt kê trong docs/OWNER-DECISIONS.md
+(việc chờ chủ dự án điền địa chỉ thật). Bỏ qua `app/lib/data/fake/` (dữ liệu giả chỉ ở debug/test) và `web/` (có test riêng, Q366). Thêm địa chỉ mẫu mới mà quên ghi vào tài liệu thì test đỏ; tài liệu ghi địa chỉ đã bỏ khỏi mã cũng đỏ.
 Chạy: python3 tool/tests/sample_addresses_test.py"""
 import os
 import re
@@ -14,8 +14,10 @@ SKIP = {"app_localizations.dart", "app_localizations_vi.dart", "app_localization
 
 def used():
     found = {}
-    for top in ("app/lib", "web/public"):
+    for top in ("app/lib",):
         for d, _, names in os.walk(os.path.join(ROOT, top)):
+            if os.sep + os.path.join("data", "fake") in d + os.sep:
+                continue  # dữ liệu giả chỉ dựng ở debug/test (`releaseModeProvider` false), người dùng bản thật không thấy
             for n in names:
                 if n in SKIP or os.path.splitext(n)[1] not in {".dart", ".arb", ".html", ".js"}:
                     continue

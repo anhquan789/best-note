@@ -8389,7 +8389,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.';
+      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.';
 
   @override
   String get authLegalT1Title => 'Chấp nhận điều khoản';
@@ -8448,7 +8448,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authLegalDraftNote =>
-      'Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.';
+      'Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn.';
 
   @override
   String get authLegalUpdated => 'Cập nhật lần cuối: 25/10/2026 (bản nháp)';

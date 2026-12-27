@@ -8683,7 +8683,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'You can export your data and delete your account in the app or on the website. The deletion period follows the Privacy Policy.';
+      'You can export your data and delete your account in the app. The deletion period follows the Privacy Policy.';
 
   @override
   String get authLegalT1Title => 'Accepting the terms';
@@ -8743,7 +8743,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLegalDraftNote =>
-      'An illustrative draft for testing the layout. The official legal text is written by the legal team (T701/T702). The page opens in your interface language.';
+      'This is a draft, not the official text yet. When the official version is ready, this content will be replaced. The page opens in your interface language.';
 
   @override
   String get authLegalUpdated => 'Last updated: 25/10/2026 (draft)';
