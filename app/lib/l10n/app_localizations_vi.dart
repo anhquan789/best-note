@@ -12937,4 +12937,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String wsLostUnsentElsewhere(int n) {
     return 'Bạn không còn ở một không gian chung. $n thay đổi chưa gửi ở đó không được giữ lại.';
   }
+
+  @override
+  String get dbFailTitle => 'Chưa mở được dữ liệu trên máy';
+
+  @override
+  String get dbFailNewer =>
+      'Dữ liệu này do bản app mới hơn tạo ra. Hãy cập nhật app. Dữ liệu vẫn còn nguyên.';
+
+  @override
+  String get dbFailCorrupt =>
+      'Tệp dữ liệu bị hỏng nên chưa đọc được. App giữ nguyên tệp, không xóa. Đừng gỡ app vì gỡ là mất tệp này.';
+
+  @override
+  String get dbFailFull =>
+      'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.';
+
+  @override
+  String get dbFailOther =>
+      'Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại.';
+
+  @override
+  String get dbFailRetry => 'Thử lại';
 }
