@@ -205,6 +205,34 @@ void main() {
     });
   }
 
+  testWidgets('màn sửa sự kiện đang bị một bảng khác che lúc lưu hỏng: màn vẫn dùng tiếp được, không kẹt ở trạng thái đang lưu', (tester) async {
+    const message = 'Không lưu được. Kiểm tra mạng rồi thử lại.';
+    final repo = _Calendar();
+    await _pump(tester, calendar: repo);
+    Navigator.of(tester.element(find.text('MÀN HAI'))).push(MaterialPageRoute<void>(builder: (_) => const CalendarEventEditPage(eventId: 'e1'))).ignore();
+    await _settle(tester);
+    await tester.enterText(find.byType(TextField).first, 'Tên mới');
+    await tester.pump();
+    await tester.tap(find.text(vi.calQuickSave));
+    await tester.pump();
+    if (find.byType(Dialog).evaluate().isNotEmpty) {
+      await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byType(PillButton)).first);
+      await _settle(tester);
+    }
+    expect(repo.started, isTrue);
+    showModalBottomSheet<void>(context: tester.element(find.byType(CalendarEventEditPage)), builder: (_) => const Text('BẢNG CHE')).ignore();
+    await _settle(tester);
+    repo.gate.completeError(const CalendarException(message));
+    await _settle(tester);
+    await tester.binding.handlePopRoute();
+    await _settle(tester);
+    expect(find.byType(CalendarEventEditPage), findsOneWidget);
+    expect(find.text(message), findsWidgets);
+    final save = tester.widget<PillButton>(find.ancestor(of: find.text(vi.calQuickSave), matching: find.byType(PillButton)).first);
+    expect(save.onTap, isNotNull, reason: 'phải lưu lại được');
+    await _finish(tester);
+  });
+
   test('mọi pop() sau await trong app/lib đều kiểm isOnTop (hoặc có lý do)', () {
     // Đoạn mã → lý do an toàn. Chỉ thêm khi đóng bằng tay không thể xảy ra trước dòng đó.
     const allowed = <String, String>{
