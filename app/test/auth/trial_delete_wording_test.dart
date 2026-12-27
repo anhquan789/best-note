@@ -68,8 +68,12 @@ void main() {
       testWidgets('$tag, bản thử: màn "Trước khi xóa" và màn xác nhận có dòng nói rõ chưa xóa gì thật', (tester) async {
         await show(tester, const DeleteInfoPage(), lang: lang, dark: dark, real: false);
         expect(find.byKey(const Key('del-trial-banner')), findsOneWidget);
+        expect(find.text(l.authDelTrialBefore), findsOneWidget, reason: 'chưa bấm gì thì nói điều SẼ xảy ra');
+        expect(find.text(l.authDelDone1), findsNothing);
         await show(tester, const DeleteConfirmPage(), lang: lang, dark: dark, real: false);
         expect(find.byKey(const Key('del-trial-banner')), findsOneWidget);
+        expect(find.text(l.authDelTrialBefore), findsOneWidget, reason: 'chưa bấm gì thì nói điều SẼ xảy ra');
+        expect(find.text(l.authDelDone1), findsNothing);
       });
       testWidgets('$tag, bản thật: không có dòng bản thử', (tester) async {
         await show(tester, const DeleteInfoPage(), lang: lang, dark: dark, real: true);

@@ -14631,6 +14631,12 @@ abstract class AppLocalizations {
   /// **'Bạn đã được đăng xuất khỏi thiết bị này. Cảm ơn bạn đã dùng {app}.'**
   String authDelDoneLead(String app);
 
+  /// No description provided for @authDelTrialBefore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản thử: sẽ không có gì bị xóa thật, bạn chỉ được đăng xuất khỏi thiết bị này'**
+  String get authDelTrialBefore;
+
   /// No description provided for @authDelDoneTitleTrial.
   ///
   /// In vi, this message translates to:

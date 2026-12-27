@@ -8466,6 +8466,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore =>
+      'Trial build: nothing will really be deleted; you will only be signed out of this device';
+
+  @override
   String get authDelDoneTitleTrial => 'Signed out (trial build)';
 
   @override

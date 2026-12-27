@@ -2495,6 +2495,7 @@
   "authDelDoneTitle": "アカウントを削除しました",
   "authDelDoneLead": "この端末からログアウトしました。{app} をご利用いただきありがとうございました。",
   "@authDelDoneLead": {"placeholders": {"app": {"type": "String"}}},
+  "authDelTrialBefore": "試用版：実際には何も削除されず、この端末からログアウトするだけです",
   "authDelDoneTitleTrial": "ログアウトしました（試用版）",
   "authDelDoneLeadTrial": "試用版にはサーバーがないため、アカウントは削除されていません。この端末からログアウトしただけです。{app} をご利用いただきありがとうございました。",
   "@authDelDoneLeadTrial": {"placeholders": {"app": {"type": "String"}}},

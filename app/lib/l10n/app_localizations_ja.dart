@@ -7850,6 +7850,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore => '試用版：実際には何も削除されず、この端末からログアウトするだけです';
+
+  @override
   String get authDelDoneTitleTrial => 'ログアウトしました（試用版）';
 
   @override

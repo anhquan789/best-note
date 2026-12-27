@@ -8174,6 +8174,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get authDelTrialBefore =>
+      'Bản thử: sẽ không có gì bị xóa thật, bạn chỉ được đăng xuất khỏi thiết bị này';
+
+  @override
   String get authDelDoneTitleTrial => 'Đã đăng xuất (bản thử)';
 
   @override
