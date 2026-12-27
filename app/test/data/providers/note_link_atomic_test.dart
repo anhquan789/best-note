@@ -11,6 +11,7 @@ import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/event_note_series_providers.dart';
 import 'package:best_note/data/providers/event_notes_providers.dart';
 import 'package:best_note/data/providers/meeting_providers.dart';
+import 'package:best_note/data/repositories/calendar_repository.dart' show CalendarException;
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -120,5 +121,22 @@ void main() {
     await block('UPDATE ON events');
     await block('INSERT ON events');
     await expectUnchanged(() => c.read(attachNoteToEventProvider)('n', 'single'), notes: 1, links: ['gone:n']);
+  });
+
+  test('hỏng ở bước hoàn tất giao dịch (hết chỗ...): lỗi vẫn là loại mà màn hình bắt được, không để lại gì, làm lại được', () async {
+    // Khóa ngoài kiểm lúc COMMIT: mọi lần ghi đều qua, chỉ bước hoàn tất hỏng.
+    await db.customStatement('CREATE TABLE t_cha (id INTEGER PRIMARY KEY)');
+    await db.customStatement('CREATE TABLE t_con (x INTEGER REFERENCES t_cha(id) DEFERRABLE INITIALLY DEFERRED)');
+    await db.customStatement('CREATE TRIGGER t_commit AFTER INSERT ON notes BEGIN INSERT INTO t_con VALUES (1); END');
+    final e = c.read(calendarProvider).requireValue.eventById('single')!;
+    Future<void> quick() => c.read(meetingQuickNoteProvider)(MeetingEntry(event: e, day: DateTime(2026, 12, 21), noteId: null, mark: MeetingMark.upcoming), 'chốt giá');
+    await expectLater(quick(), throwsA(isA<CalendarException>()));
+    await expectLater(c.read(createSessionNoteProvider)('series', start), throwsA(isA<CalendarException>()));
+    expect(await state(), isA<(int, int, List<String>)>().having((s) => (s.$1, s.$2, s.$3.length), 'ghi chú, hàng đợi, liên kết', (0, 0, 0)));
+    expect((await c.read(eventNotesProvider.future)), isEmpty, reason: 'màn hình khớp dữ liệu');
+    expect(c.read(calendarProvider).requireValue.eventById('single')!.noteId, isEmpty, reason: 'màn hình khớp dữ liệu');
+    await db.customStatement('DROP TRIGGER t_commit');
+    await quick();
+    expect((await state()).$1, 1);
   });
 }
