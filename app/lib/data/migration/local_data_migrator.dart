@@ -1,6 +1,5 @@
 import 'dart:ui' show Locale;
 
-import '../db/db_health.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:drift/drift.dart' show Variable;
 
@@ -359,8 +358,7 @@ class LocalDataMigrator {
     List<Folder> all;
     try {
       all = await source.folders.all();
-    } catch (e) {
-      if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+    } catch (_) {
       r.broken.add('folder:*');
       return;
     }
@@ -381,8 +379,7 @@ class LocalDataMigrator {
     List<Tag> all;
     try {
       all = await source.tags.all();
-    } catch (e) {
-      if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+    } catch (_) {
       r.broken.add('tag:*');
       return;
     }
@@ -404,8 +401,7 @@ class LocalDataMigrator {
     List<NoteTemplate> all;
     try {
       all = await source.templates.all();
-    } catch (e) {
-      if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+    } catch (_) {
       r.broken.add('template:*');
       return;
     }
@@ -451,8 +447,7 @@ class LocalDataMigrator {
       NoteRecord? rec;
       try {
         rec = await source.notes.byId(id);
-      } catch (e) {
-        if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+      } catch (_) {
         r.broken.add('note:$id');
         return;
       }
@@ -493,8 +488,7 @@ class LocalDataMigrator {
       NoteRecord? rec;
       try {
         rec = await source.notes.byId(id);
-      } catch (e) {
-        if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+      } catch (_) {
         r.lockedNoteIds.remove(id);
         r.broken.add('note:$id');
         return;
@@ -519,8 +513,7 @@ class LocalDataMigrator {
       CalendarEvent? e;
       try {
         e = await source.events.byId(id);
-      } catch (e) {
-        if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+      } catch (_) {
         r.broken.add('event:$id');
         return;
       }
@@ -561,8 +554,7 @@ class LocalDataMigrator {
       DayTask? t;
       try {
         t = await source.tasks.byId(id);
-      } catch (e) {
-        if (isDiskFull(e)) rethrow; // không phải bản ghi hỏng: dừng và nói hết chỗ (Q361)
+      } catch (_) {
         r.broken.add('task:$id');
         return;
       }

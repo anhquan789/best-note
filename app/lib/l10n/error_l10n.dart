@@ -90,7 +90,7 @@ extension ErrorL10n on AppLocalizations {
         ErrCode.noPermEditTemplate => errNoPermEditTemplate,
         ErrCode.onlyTeamTemplates => errOnlyTeamTemplates,
         ErrCode.actionFailed => errActionFailed,
-        ErrCode.diskFull => dbFailFull,
+        ErrCode.diskFull => errDiskFull,
         ErrCode.cannotShareNote => errCannotShareNote,
         ErrCode.publicLinkOnPerm => errPublicLinkOnPerm,
         ErrCode.publicLinkOnNet => errPublicLinkOnNet,

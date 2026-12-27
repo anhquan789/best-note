@@ -12663,4 +12663,8 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbWriteFailed => 'この端末に変更を保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get errDiskFull =>
+      '端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。';
 }

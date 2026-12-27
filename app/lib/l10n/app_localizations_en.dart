@@ -13744,4 +13744,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dbWriteFailed =>
       'Couldn\'t save the change on this device. Please try again.';
+
+  @override
+  String get errDiskFull =>
+      'This device is out of storage. Free up some space, then try again. Your data is untouched.';
 }
