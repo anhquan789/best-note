@@ -262,16 +262,20 @@ class _Tile extends StatelessWidget {
 }
 
 /// Hình của một ảnh đính kèm: ảnh thật nếu có tệp cục bộ, không thì ô màu kèm biểu tượng (bản giả/debug).
-class AttachmentImage extends StatelessWidget {
+class AttachmentImage extends ConsumerWidget {
   const AttachmentImage({super.key, required this.a, required this.color, this.fit = BoxFit.cover});
   final NoteAttachment a;
   final Color color;
   final BoxFit fit;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = context.tokens;
-    if (a.localPath.isNotEmpty && File(a.localPath).existsSync()) return Image.file(File(a.localPath), fit: fit, errorBuilder: (_, _, _) => _placeholder(t));
+    if (a.localPath.isEmpty) return _placeholder(t);
+    // Thư mục app có thể đã đổi chỗ sau khi cập nhật: tìm tệp theo tên trong kho hiện tại (Q346).
+    // Đường dẫn còn đúng thì hiện ngay, không chờ dò để khỏi nháy ô trống.
+    final path = File(a.localPath).existsSync() ? a.localPath : ref.watch(attachmentFilePathProvider(a.localPath)).asData?.value;
+    if (path != null && File(path).existsSync()) return Image.file(File(path), fit: fit, errorBuilder: (_, _, _) => _placeholder(t));
     return _placeholder(t);
   }
 

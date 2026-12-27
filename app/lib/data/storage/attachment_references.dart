@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'package:path/path.dart' as p;
 import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 
+import 'attachment_files.dart';
 import 'local_files.dart';
 
 /// Tên tệp đính kèm (có mã duy nhất) mà MỌI cơ sở dữ liệu trên máy (mọi tài khoản và bản trước khi đăng nhập) trong [docsDir] còn trỏ tới.
@@ -39,6 +40,7 @@ Future<void> deleteUnreferencedFiles(Future<Directory> Function() docsDir, List<
   if (paths.every((e) => e.isEmpty)) return;
   try {
     final used = await referencedAttachmentNames(await docsDir());
-    await deleteLocalFiles([for (final e in paths) if (!used.contains(p.basename(e))) e]);
+    final store = Directory(p.join((await docsDir()).path, 'attachments'));
+    await deleteLocalFiles([for (final e in paths) if (!used.contains(p.basename(e))) resolveAttachmentPath(e, store)]);
   } catch (_) {}
 }
