@@ -224,6 +224,15 @@ class OutboxDao {
     return [for (final seq in rows.keys.toList()..sort()) _toOp(rows[seq]!)];
   }
 
+  /// Số thao tác SỰ KIỆN đang chờ gửi của mọi không gian (đếm trong SQL, không đọc hàng).
+  Future<int> pendingEventCount() async {
+    final n = _t.opId.count();
+    final q = _db.selectOnly(_t)
+      ..addColumns([n])
+      ..where(_t.status.equals(OutboxStatus.pending.index) & _t.entity.equals('event'));
+    return (await q.getSingle()).read(n) ?? 0;
+  }
+
   /// Không gian chứa thao tác [opId] (null nếu không còn).
   Future<String?> workspaceOfOp(String opId) async => (await (_db.select(_t)..where((r) => r.opId.equals(opId))..limit(1)).getSingleOrNull())?.workspaceId;
 

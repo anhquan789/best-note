@@ -261,7 +261,10 @@ final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
 });
 
 /// Số thao tác sự kiện đang chờ gửi (số thật trên cả hàng, không phải số dòng màn hình đọc).
-final syncPendingEventsProvider = FutureProvider<int>((ref) async => 0);
+final syncPendingEventsProvider = FutureProvider<int>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(baseDatabaseProvider).outbox.pendingEventCount();
+});
 
 /// Mã thao tác theo trạng thái của mọi không gian, nơi đang mở xếp trước (danh sách khớp số đếm).
 Future<List<String>> _opIdsEverywhere(Ref ref, OutboxStatus status) async {
