@@ -22,8 +22,9 @@ import 'package:best_note/features/tags/tags_page.dart';
 import 'package:best_note/features/trash/trash_page.dart';
 import 'package:best_note/features/workspace_admin/ws_member_detail_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:best_note/core/state/prefs.dart';
 
 import '../support/leave_harness.dart';
 import '../support/meeting_page_fixtures.dart';
@@ -157,7 +158,9 @@ void main() {
   });
 
   testWidgets('ghi nhanh: Hoàn tác nút Xóa chữ sau khi rời trang không lỗi', (tester) async {
-    final router = await openPage(tester, (_) => const QuickNotePage(), <Override>[]);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = (await tester.runAsync(SharedPreferences.getInstance))!;
+    final router = await openPage(tester, (_) => const QuickNotePage(), [sharedPreferencesProvider.overrideWithValue(prefs)]);
     await tester.enterText(find.byType(TextField).first, 'chữ sắp xóa');
     await tester.pump();
     await press(tester, find.bySemanticsLabel(vi.quickClear));
