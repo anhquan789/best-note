@@ -144,6 +144,7 @@
 | [i18n-stored-strings](i18n-stored-strings/README.md) | Q65: chuỗi lưu vào dữ liệu chốt theo ngôn ngữ lúc tạo | WP-18 |  |
 | [import-calendar](import-calendar/README.md) | Q292: nhập sự kiện, việc và mẫu |  |  |
 | [import-folders](import-folders/README.md) | Q290: nhập giữ thư mục |  |  |
+| [import-keeps-everything](import-keeps-everything/README.md) | Nhập lại bản sao lưu không mất dữ liệu (Q353) |  |  |
 | [import-notes](import-notes/README.md) | Q283: nhập ghi chú |  |  |
 | [import-zip](import-zip/README.md) | Q286: nhập thẳng gói zip |  |  |
 | [intro-honest-copy](intro-honest-copy/README.md) | Trang giới thiệu nói đúng điều app làm được |  |  |
