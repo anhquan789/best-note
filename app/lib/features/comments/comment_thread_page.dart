@@ -54,7 +54,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
     setState(() => _busy = true);
     try {
       await action();
-      ok?.call();
+      if (mounted) ok?.call(); // rời trang rồi mới xong: ô nhập đã hủy, không đụng nữa
     } on CommentException catch (e) {
       final text = e.error == CommentError.forbidden ? gone.l10n.commentsForbidden : (e.error == CommentError.invalid ? gone.l10n.commentsInvalid : gone.l10n.commentsFailed);
       mounted ? _toast(text) : gone.show(text);
