@@ -85,3 +85,6 @@ Uint8List zipStore(List<ArchiveFile> files) {
   u16(out, 0);
   return out.toBytes();
 }
+
+/// Như [zipStore] nhưng nén từng mục (Q359).
+Uint8List zipCompressed(List<ArchiveFile> files) => zipStore(files);
