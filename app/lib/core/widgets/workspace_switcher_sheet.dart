@@ -24,13 +24,17 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
   const WorkspaceSwitcherBody({super.key});
 
   Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
-    final nav = Navigator.of(context);
+    final nav = Navigator.of(context), messenger = ScaffoldMessenger.of(context), sheet = ModalRoute.of(context);
     final l10n = context.l10n; // lấy trước await: không dùng BuildContext sau khoảng trống bất đồng bộ
     try {
       await ref.read(workspacesProvider.notifier).switchTo(w.id);
-      nav.pop();
+      if (sheet?.isCurrent ?? true) nav.pop(); // người dùng đã tự đóng bảng thì không đóng nhầm màn phía dưới
     } on WorkspaceAdminException catch (e) {
-      if (context.mounted) showSheetMessage(context, l10n.wsAdminErrorText(e.error));
+      final text = l10n.wsAdminErrorText(e.error);
+      if (context.mounted) return showSheetMessage(context, text);
+      messenger // bảng đã đóng: báo ở trang phía dưới
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(text)));
     }
   }
 

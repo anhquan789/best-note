@@ -388,6 +388,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
   Future<void> _save() async {
     if (_busy) return;
     setState(() => _busy = true);
+    final l10n = context.l10n; // bảng có thể đóng trước khi lưu xong
     try {
       await ref.read(meetingQuickNoteProvider)(widget.entry, _text.text);
       if (!mounted) return;
@@ -396,9 +397,14 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(context.l10n.meetingSaved(widget.entry.event.title))));
     } on CalendarException catch (e) {
-      if (!mounted) return;
+      if (!mounted) {
+        widget.messenger // bảng đã đóng: báo ở trang phía dưới
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+        return;
+      }
       setState(() => _busy = false);
-      showSheetMessage(context, context.l10n.errMsg(e.message));
+      showSheetMessage(context, l10n.errMsg(e.message));
     }
   }
 
