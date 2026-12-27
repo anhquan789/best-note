@@ -6,6 +6,8 @@ for t in tdd_guard_test.sh coverage_gate_test.sh feature_docs_guard_test.sh prot
   echo "== $t"
   bash "$t" || rc=1
 done
+echo "== sample_addresses_test.py (địa chỉ mẫu .example đều có trong docs/OWNER-DECISIONS.md)"
+python3 sample_addresses_test.py || rc=1
 echo "== prototype_token_test.py (prototype không hardcode màu ngoài token)"
 python3 prototype_token_test.py || rc=1
 echo "== golden_legacy_guard_test.py (bánh cóc danh sách golden cũ)"
