@@ -12512,4 +12512,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbRescueFail => 'ファイルを作成できませんでした。空き容量が不足している可能性があります。';
+
+  @override
+  String get dbFresh => '空のデータで始める';
+
+  @override
+  String get dbFreshConfirm =>
+      '破損したファイルは名前を変えて端末に残します。アプリは削除しません。新しい空のデータファイルを作成します。';
+
+  @override
+  String dbFreshUnsent(int count) {
+    return '未送信の変更$count件はサーバーに送られません。';
+  }
+
+  @override
+  String get dbFreshUnsentUnknown => '未送信の変更が何件あるか分かりません。それらはサーバーに送られません。';
+
+  @override
+  String dbFreshLocked(int count) {
+    return 'ロック中のノートの$count件は保存したファイルに含まれず、元に戻りません。';
+  }
+
+  @override
+  String get dbFreshThenSync => 'その後、データはサーバーから再びダウンロードされます。';
+
+  @override
+  String get dbFreshThenImport => 'その後、保存したファイルを取り込めるようにインポート画面を開きます。';
+
+  @override
+  String get dbFreshYes => '空のデータを作成';
+
+  @override
+  String get dbFreshNo => 'キャンセル';
+
+  @override
+  String get dbFreshFail => '新しいデータを作成できませんでした。古いファイルはそのままです。もう一度お試しください。';
 }
