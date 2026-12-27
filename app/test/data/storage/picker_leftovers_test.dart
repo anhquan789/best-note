@@ -48,6 +48,7 @@ Future<void> _until(bool Function() done) async {
 
 void main() {
   setUp(() {
+    pickerCopiesInUse.clear();
     _root = Directory.systemTemp.createTempSync('q334');
     _cache = Directory('${_root.path}/cache')..createSync();
     _tmp = Directory('${_root.path}/tmp')..createSync();
@@ -108,6 +109,31 @@ void main() {
     final picked = await picker.pickFile();
     expect(File(picked!.path).existsSync(), isTrue);
     expect(_files(_cache), isEmpty);
+  });
+
+  test('chọn nhiều tệp, tệp đầu chép hỏng: không bản chép nào nằm lại hay kẹt trong danh sách đang dùng', () async {
+    final picker = LocalFilePickerService(
+      raw: _plugin(() => [for (final n in ['a', 'b', 'c']) _copy(_cache, 'file_picker/$n/$n.png')]),
+      storeDir: () async => throw const FileSystemException('hết chỗ'),
+      newId: () => 'id',
+    );
+    await expectLater(picker.pickImages(), throwsA(anything));
+    expect(_files(_cache), isEmpty);
+    expect(pickerCopiesInUse, isEmpty);
+  });
+
+  test('tệp thứ hai ghi luồng hỏng: tệp đầu cũng được bỏ', () async {
+    final raw = _plugin(() => [_copy(_cache, 'file_picker/u1/a.png'), (name: 'b.png', path: null, bytes: () => Stream<List<int>>.error(const FileSystemException('hết chỗ')))]);
+    await expectLater(raw.pick(images: true, multiple: true), throwsA(anything));
+    expect(_files(_cache), isEmpty);
+    expect(_files(_tmp), isEmpty);
+    expect(pickerCopiesInUse, isEmpty);
+  });
+
+  test('bản chép biến mất trước khi đọc: không kẹt trong danh sách đang dùng', () async {
+    final picker = _service(_plugin(() => [(name: 'a.md', path: '${_cache.path}/file_picker/u1/a.md', bytes: () => const Stream<List<int>>.empty())]));
+    expect(await picker.pickTransient(), isNull);
+    expect(pickerCopiesInUse, isEmpty);
   });
 
   test('mở app sau khi bị tắt giữa chừng thì dọn; tệp đang được đọc và tệp khác không bị xóa', () async {
