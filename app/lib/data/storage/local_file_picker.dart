@@ -40,6 +40,12 @@ class LocalFilePickerService implements FilePickerService, TransientFilePicker {
     await dir.create(recursive: true);
     final dest = File(p.join(dir.path, '${newId()}_${p.basename(r.name)}'));
     await src.copy(dest.path);
+    // iOS/macOS chép cả giờ sửa của tệp gốc: ảnh cũ vừa chọn, chưa kịp có bản ghi, sẽ bị bộ dọn tệp mồ côi coi là tệp cũ (Q232).
+    try {
+      await dest.setLastModified(DateTime.now());
+    } on FileSystemException {
+      // không đặt được giờ thì vẫn dùng tệp bình thường
+    }
     return PickedFile(name: r.name, sizeBytes: await dest.length(), path: dest.path);
   }
 
