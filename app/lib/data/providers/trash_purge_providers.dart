@@ -4,7 +4,7 @@ import '../../core/state/app_state.dart';
 import '../../core/state/prefs.dart';
 import '../drift/drift_trash_repository.dart';
 import '../models/note.dart' show TrashedNote;
-import '../storage/local_files.dart';
+import 'attachments_providers.dart' show localFileRemoverProvider;
 import '../trash/trash_purge.dart';
 import 'database_providers.dart';
 import 'event_notes_providers.dart';
@@ -38,7 +38,7 @@ final trashAutoPurgeProvider = Provider<Future<int> Function()>((ref) => () asyn
         // Chỉ chờ gửi khi đồng bộ đang chạy. Đồng bộ tắt (mặc định) thì thao tác bỏ vào thùng rác nằm mãi trong hàng đợi; nếu bật lại sau này,
         // thao tác xóa mang revision cũ nên máy chủ báo xung đột khi ghi chú đã đổi ở máy khác, không xóa nhầm.
         final keepPending = ref.read(syncBlockProvider) == SyncBlock.none;
-        final repo = DriftTrashRepository(db, now: () => now, actorId: () => ref.read(currentUserIdProvider), outbox: ref.read(baseOutboxRecorderProvider), removeFiles: deleteLocalFiles);
+        final repo = DriftTrashRepository(db, now: () => now, actorId: () => ref.read(currentUserIdProvider), outbox: ref.read(baseOutboxRecorderProvider), removeFiles: ref.read(localFileRemoverProvider));
         var purged = 0;
         for (final n in trashed) {
           if (hold.held.contains(n.doc.id)) continue;

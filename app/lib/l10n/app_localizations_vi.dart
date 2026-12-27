@@ -13072,4 +13072,35 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get dbFreshFail =>
       'Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại.';
+
+  @override
+  String get keptHead => 'Bản dữ liệu hỏng đang giữ lại';
+
+  @override
+  String get keptInfo =>
+      'Những bản này còn nằm trên máy cho tới khi bạn xóa. App không tự xóa.';
+
+  @override
+  String get keptDelete => 'Xóa bản này';
+
+  @override
+  String get keptDeleteTitle => 'Xóa hẳn bản này?';
+
+  @override
+  String get keptDeleteText =>
+      'Không lấy lại được. Nếu còn cần, hãy lưu phần còn đọc được trước.';
+
+  @override
+  String get keptDeleteYes => 'Xóa hẳn';
+
+  @override
+  String get keptDeleteNo => 'Giữ lại';
+
+  @override
+  String get keptDeleteFail =>
+      'Chưa xóa được. Bản này còn trên máy, hãy thử lại.';
+
+  @override
+  String get keptMoving =>
+      'Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được.';
 }

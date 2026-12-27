@@ -75,6 +75,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
 
   Future<void> _addFrom(Future<List<PickedFile>> Function(FilePickerService p) pick) async {
     final picker = ref.read(filePickerProvider);
+    final remover = ref.read(localFileRemoverProvider);
     if (picker == null) {
       _toast(context.l10n.imagePickerUnavailable);
       return;
@@ -89,7 +90,8 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
       if (mounted) _toast(context.l10n.imageCameraUnsupported);
       return;
     }
-    if (!mounted || files.isEmpty) return;
+    if (!mounted) return remover?.call([for (final f in files) f.path]); // rời trang lúc đang chọn: không thêm, dọn bản chép trong kho
+    if (files.isEmpty) return;
     final gone = LateToast(context); // lấy trước các await bên dưới
     final l10n = gone.l10n;
     final list = attachmentsProvider(widget.noteId);
@@ -97,9 +99,11 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
     final hold = container.listen(list, (_, _) {}); // rời màn giữa chừng vẫn thêm đủ các ảnh đã chọn
     String? problem;
     try {
-      for (final f in files) {
+      for (var i = 0; i < files.length; i++) {
+        final f = files[i];
         if (!isImageName(cleanAttachmentName(f.name))) {
           problem = l10n.imageNotImage(f.name);
+          await container.read(list.notifier).discard(f.path);
           continue;
         }
         try {
@@ -107,8 +111,14 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
         } on AttachmentException catch (e) {
           problem = l10n.attachmentProblemText(e.problem, f.name);
         } on AttachmentDeniedException catch (e) {
+          // Không đủ quyền: các ảnh còn lại cũng không thêm được, dọn bản chép của chúng.
+          for (final rest in files.skip(i + 1)) {
+            await container.read(list.notifier).discard(rest.path);
+          }
           mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
           return;
+        } catch (_) {
+          problem = l10n.attachmentActionFailed; // một ảnh hỏng không làm mất các ảnh khác
         }
       }
     } finally {
