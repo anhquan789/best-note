@@ -56,7 +56,7 @@ class SharedSyncFailed implements Exception {
 /// Mất quyền (bị đuổi, không gian bị xóa): chỉ xóa dữ liệu máy khi (1) đọc được danh sách `memberships` và không gian vắng mặt, VÀ (2) máy chủ xác nhận
 /// không còn là thành viên (`members/{uid}` không có hoặc bị từ chối). Chỉ mục lỗi thời hoặc lỗi mạng thì giữ nguyên dữ liệu.
 class WorkspaceSyncHub {
-  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles, this.beforePurge, this.onProgress, this.onMerged}) : _jitter = jitter ?? (() => 0.5);
+  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles, this.beforePurge, this.onProgress, this.onMerged, this.onData}) : _jitter = jitter ?? (() => 0.5);
   final AppDatabase base;
   final DocStore store;
   final String uid;
@@ -76,9 +76,13 @@ class WorkspaceSyncHub {
   /// Gọi ngay khi vừa tự gộp một xung đột trên máy: lượt này có thể đứt trước khi kéo, mà màn đang mở vẫn phải đọc lại bản gộp.
   final void Function()? onMerged;
 
+  /// Gọi trong lúc kéo một không gian chung khi có thêm đáng kể dữ liệu (Q365).
+  final Future<void> Function()? onData;
+
   static const _limit = 200;
 
-  Future<WorkspaceSyncReport> syncAll() async {
+  /// [first]: không gian đang mở, kéo trước; [afterFirst] chạy ngay sau nó (một lần, kể cả khi [first] không có trong danh sách).
+  Future<WorkspaceSyncReport> syncAll({String? first, Future<void> Function()? afterFirst}) async {
     final report = WorkspaceSyncReport();
     final List<String> ids;
     try {
