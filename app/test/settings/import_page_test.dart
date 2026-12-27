@@ -16,6 +16,7 @@ import 'package:best_note/data/providers/import_providers.dart';
 import 'package:best_note/features/settings/import_page.dart';
 import 'package:best_note/features/settings/settings_catalog.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -161,4 +162,27 @@ void main() {
     final old = (await tester.runAsync(() => c.read(appDatabaseProvider).notes.byId('cu')))!;
     expect((old.doc.title, old.doc.blocks.length), ('Có sẵn', 0));
   });
+
+  for (final edited in [false, true]) {
+    testWidgets('hoàn tác nói đúng ghi chú đi đâu (đã sửa sau khi nhập: $edited)', (tester) async {
+      final c = await boot(tester, pick: md);
+      final l = lookupAppLocalizations(const Locale('vi'));
+      await tester.tap(find.byKey(const Key('import-pick')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('import-confirm')));
+      await settle(tester);
+      if (edited) {
+        await tester.runAsync(() async {
+          final repo = c.read(noteDocumentsRepositoryProvider);
+          final made = (await c.read(appDatabaseProvider).notes.listActive()).firstWhere((n) => n.id != 'cu');
+          await repo.save((await repo.load(made.id)).copyWith(title: 'Tôi viết thêm'));
+        });
+      }
+      await tester.tap(find.byKey(const Key('import-undo')));
+      await settle(tester);
+      final trashed = await tester.runAsync(() => c.read(appDatabaseProvider).notes.listTrashed());
+      expect(trashed, hasLength(edited ? 1 : 0));
+      expect(find.text(edited ? l.importUndoneTrash(1) : l.importUndoneAll), findsOneWidget);
+    });
+  }
 }

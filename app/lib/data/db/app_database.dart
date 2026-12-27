@@ -55,14 +55,17 @@ class WorkspaceIdCollision implements Exception {
 class AppDatabase extends _$AppDatabase {
   /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
   /// (`p_local` khi chưa đăng nhập); khi nâng cấp từ v14, mọi hàng cũ được gán giá trị này.
-  AppDatabase(super.executor, {this.workspaceId = 'p_local'}) : _isView = false;
+  AppDatabase(super.executor, {this.workspaceId = 'p_local'}) : _isView = false, opsInFlight = {};
 
   /// Khung nhìn của một không gian KHÁC trên cùng kết nối với [base] (đồng bộ nhiều không gian, R3 lát A2): cùng tệp, DAO lọc theo [workspaceId].
   /// Đóng khung nhìn không đóng kết nối chung (chỉ đóng [base]).
-  AppDatabase.view(AppDatabase base, this.workspaceId) : _isView = true, super(base.executor);
+  AppDatabase.view(AppDatabase base, this.workspaceId) : _isView = true, opsInFlight = base.opsInFlight, super(base.executor);
 
   final String workspaceId;
   final bool _isView;
+
+  /// Mã các thao tác outbox đang được gửi; [OutboxDao] đọc và ghi, mọi khung nhìn trên cùng kết nối dùng chung.
+  final Set<String> opsInFlight;
 
   @override
   Future<void> close() => _isView ? Future<void>.value() : super.close();

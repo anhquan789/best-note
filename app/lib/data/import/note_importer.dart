@@ -12,6 +12,7 @@ import '../repositories/note_documents_repository.dart';
 import '../repositories/tags_repository.dart';
 import '../repositories/tasks_repository.dart';
 import '../repositories/templates_repository.dart';
+import '../sync/payloads.dart' show eventNoteKey;
 import 'note_import.dart';
 
 /// Người dùng dừng lượt nhập: giao dịch được hoàn lại, không còn gì dở dang.
@@ -21,7 +22,10 @@ class ImportCancelled implements Exception {
 
 /// Kết quả một lượt nhập, đủ để hoàn tác.
 class ImportResult {
-  const ImportResult({required this.noteIds, required this.createdTagIds, this.createdFolderIds = const [], this.eventIds = const [], this.taskIds = const [], this.templateIds = const []});
+  const ImportResult({required this.noteIds, required this.createdTagIds, this.createdFolderIds = const [], this.eventIds = const [], this.taskIds = const [], this.templateIds = const [], this.noteRevisions = const {}});
+
+  /// Số sửa đổi của từng ghi chú lúc nhập xong: khác đi nghĩa là người dùng đã sửa.
+  final Map<String, int> noteRevisions;
   final List<String> noteIds, createdTagIds, createdFolderIds, eventIds, taskIds, templateIds;
 }
 
@@ -131,35 +135,69 @@ class NoteImporter {
           final event = eventMap[l.eventId], note = noteMap[l.noteId];
           if (event != null && note != null) await eventNotes.link(EventNoteLink(eventId: event, occurrenceStartUtc: l.occurrenceStartUtc, noteId: note));
         }
-        return ImportResult(noteIds: noteIds, createdTagIds: createdTags, createdFolderIds: createdFolders, eventIds: eventIds, taskIds: taskIds, templateIds: templateIds);
+        final made = noteIds.toSet();
+        final revisions = {
+          for (final r in await db.raw('SELECT id, revision FROM notes WHERE workspace_id = ?', [db.workspaceId]))
+            if (made.contains(r['id'])) r['id']! as String: r['revision']! as int,
+        };
+        return ImportResult(noteRevisions: revisions, noteIds: noteIds, createdTagIds: createdTags, createdFolderIds: createdFolders, eventIds: eventIds, taskIds: taskIds, templateIds: templateIds);
       });
 
   /// Đưa đúng những ghi chú vừa nhập vào thùng rác (khôi phục được nếu bấm nhầm); gỡ thẻ và thư mục do lượt nhập tạo mà không ghi chú nào khác dùng.
-  Future<void> undo(ImportResult result) => db.transaction(() async {
+  /// Thứ nào máy chủ chắc chắn chưa nhận thì bỏ hẳn khỏi máy cùng thao tác đang chờ: hoàn tác trước khi gửi thì không gửi gì lên (Q332).
+  /// Ghi chú người dùng đã sửa sau khi nhập thì luôn vào thùng rác (tệp nhập không có phần sửa đó). Trả số ghi chú vào thùng rác.
+  Future<int> undo(ImportResult result) => db.transaction(() async {
+        var trashed = 0;
+        Future<void> drop(String entity, String id, Future<void> Function() remove) async {
+          final unsent = await db.outbox.neverSent(entity, id);
+          await remove();
+          if (unsent) await db.outbox.removeForEntity(entity, id);
+        }
+
+        final linkKeys = <String, List<String>>{};
+        if (result.eventIds.isNotEmpty) {
+          for (final l in await db.eventNotes.all()) {
+            (linkKeys[l.eventId] ??= []).add(eventNoteKey(l));
+          }
+        }
         for (final id in result.eventIds) {
           final cur = await db.events.byId(id);
-          if (cur != null) await calendar.deleteEvent(id, revision: cur.revision); // gỡ luôn liên kết tờ họp
+          if (cur == null) continue;
+          final unsentLinks = [for (final key in linkKeys[id] ?? const <String>[]) if (await db.outbox.neverSent('event_note', key)) key];
+          await drop('event', id, () async => calendar.deleteEvent(id, revision: cur.revision)); // gỡ luôn liên kết tờ họp
+          for (final key in unsentLinks) {
+            await db.outbox.removeForEntity('event_note', key);
+          }
         }
         if (tasks case final TaskRemover remover) {
           for (final id in result.taskIds) {
-            await remover.remove(id);
+            await drop('task', id, () => remover.remove(id));
           }
         }
         for (final id in result.templateIds) {
-          await templates.delete(id);
+          await drop('template', id, () => templates.delete(id));
         }
         for (final id in result.noteIds) {
-          await actions.trash(id);
+          // `discard` tự hủy thao tác chờ của ghi chú chưa từng gửi.
+          final cur = await db.notes.byId(id);
+          if (cur == null) continue; // người dùng đã xóa hẳn
+          if (cur.doc.revision == result.noteRevisions[id] && await db.outbox.neverSent('note', id)) {
+            await documents.discard(id);
+          } else {
+            await actions.trash(id);
+            trashed++;
+          }
         }
         final used = {for (final n in await db.notes.listActive()) ...n.tagIds};
         for (final id in result.createdTagIds) {
-          if (!used.contains(id)) await tags.delete(id);
+          if (!used.contains(id)) await drop('tag', id, () => tags.delete(id));
         }
         // Ghi chú khác đã vào thư mục mới (kể cả đang ở thùng rác) thì giữ thư mục để khôi phục không mất chỗ.
         final imported = result.noteIds.toSet();
         final occupied = {for (final n in [...await db.notes.listActive(), ...await db.notes.listTrashed()]) if (!imported.contains(n.id)) n.doc.folderId};
         for (final id in result.createdFolderIds) {
-          if (!occupied.contains(id)) await folders.delete(id, notesToTrash: false);
+          if (!occupied.contains(id)) await drop('folder', id, () => folders.delete(id, notesToTrash: false));
         }
+        return trashed;
       });
 }

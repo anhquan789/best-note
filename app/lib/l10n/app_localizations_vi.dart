@@ -4245,8 +4245,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importUndo => 'Hoàn tác';
 
   @override
-  String get importUndone =>
-      'Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa.';
+  String get importUndoneAll =>
+      'Đã hoàn tác lượt nhập: mọi thứ vừa nhập đã xóa. Tệp gốc của bạn vẫn còn.';
+
+  @override
+  String importUndoneTrash(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Đã hoàn tác lượt nhập: $count ghi chú vào thùng rác, phần còn lại đã xóa.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get importErrTooLarge =>

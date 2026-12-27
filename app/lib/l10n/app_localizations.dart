@@ -7665,11 +7665,17 @@ abstract class AppLocalizations {
   /// **'Hoàn tác'**
   String get importUndo;
 
-  /// No description provided for @importUndone.
+  /// No description provided for @importUndoneAll.
   ///
   /// In vi, this message translates to:
-  /// **'Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa.'**
-  String get importUndone;
+  /// **'Đã hoàn tác lượt nhập: mọi thứ vừa nhập đã xóa. Tệp gốc của bạn vẫn còn.'**
+  String get importUndoneAll;
+
+  /// No description provided for @importUndoneTrash.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count, plural, other{Đã hoàn tác lượt nhập: {count} ghi chú vào thùng rác, phần còn lại đã xóa.}}'**
+  String importUndoneTrash(int count);
 
   /// No description provided for @importErrTooLarge.
   ///
