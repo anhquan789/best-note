@@ -1,11 +1,16 @@
 import 'package:best_note/core/error/write_failure.dart';
+import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/data/calendar/recurrence_edit.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/db_health.dart';
 import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/fake/fake_calendar_repository.dart';
+import 'package:best_note/data/fake/fake_tasks_repository.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/migration/local_data_migrator.dart';
 import 'package:best_note/data/migration/local_migration_store.dart';
 import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/note_template.dart';
 import 'package:best_note/data/providers/attachments_providers.dart';
@@ -23,10 +28,12 @@ import 'package:best_note/l10n/error_l10n.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart' show Locale;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../data/sync/pull_engine_test.dart' show Device, titles;
 import '../support/disk_full.dart';
+import '../support/leave_harness.dart' show Owner;
 
 /// Q361: các luồng ghi với SQLite hết chỗ thật: câu báo nói hết chỗ, dữ liệu đã lưu còn nguyên, dọn chỗ xong thử lại được ngay.
 void main() {
@@ -178,6 +185,41 @@ void main() {
     expect(await titles(b.db), hasLength(5));
   });
 
+  test('kéo đồng bộ thử lại bản hoãn: hết chỗ thì vẫn nhớ để thử lại, không bỏ quên', () async {
+    final store = InMemoryDocStore();
+    final a = Device('a', store), b = Device('b', store);
+    addTearDown(a.db.close);
+    addTearDown(b.db.close);
+    final note = await a.create('lớn', text: 'x' * 200000);
+    await a.sync();
+    await b.db.syncDeferred.add('notes', note.id);
+    await fillDisk(b.db);
+    await expectLater(b.pull.pull(), throwsA(predicate((Object e) => isDiskFull(e))));
+    expect(await b.db.syncDeferred.all('notes'), [note.id]);
+    await freeDisk(b.db);
+    await b.pull.pull();
+    expect(await titles(b.db), ['lớn']);
+  });
+
+  // Sửa/xóa bản đã có ít khi cần thêm trang nên khó ép bằng DB thật: kho ném đúng chữ của SQLite.
+  test('sửa, xóa việc và sửa cả chuỗi sự kiện khi hết chỗ cũng nói hết chỗ', () async {
+    final c = ProviderContainer(overrides: [
+      currentRoleProvider.overrideWith(Owner.new),
+      tasksRepositoryProvider.overrideWithValue(_FullTasks()),
+      calendarRepositoryProvider.overrideWithValue(_FullCalendar()),
+    ]);
+    addTearDown(c.dispose);
+    c.listen(tasksProvider, (_, _) {});
+    c.listen(calendarProvider, (_, _) {});
+    final task = (await c.read(tasksProvider.future)).tasks.first;
+    Matcher full() => throwsA(predicate((Object e) => vi.errMsg((e as dynamic).message as String) == vi.dbFailFull));
+    await expectLater(c.read(tasksProvider.notifier).toggleDone(task.id), full());
+    await expectLater(c.read(tasksProvider.notifier).remove(task.id), full());
+    await c.read(calendarProvider.future);
+    final series = await c.read(calendarProvider.notifier).create(CalendarEvent.allDay(id: 'chuoi', title: 'Họp', startDate: DateTime.utc(2026, 12, 14), rrule: 'FREQ=WEEKLY'));
+    await expectLater(c.read(calendarProvider.notifier).deleteScoped(series.id, DateTime.utc(2026, 12, 14), EditScope.all), full());
+  });
+
   test('việc nền hỏng liên tiếp vì hết chỗ chỉ báo một lần cho tới lượt chạy xong', () {
     final once = OncePerStreak();
     final full = Exception('SqliteException(13)');
@@ -186,4 +228,18 @@ void main() {
     expect(once.allow(full), isTrue);
   });
 
+}
+
+final _fullError = Exception('SqliteException(13): database or disk is full');
+
+class _FullTasks extends FakeTasksRepository {
+  @override
+  Future<DayTask> update(DayTask task) async => throw _fullError;
+  @override
+  Future<void> remove(String id) async => throw _fullError;
+}
+
+class _FullCalendar extends FakeCalendarRepository {
+  @override
+  Future<List<CalendarEvent>> applyScoped(ScopedChange change) async => throw _fullError;
 }
