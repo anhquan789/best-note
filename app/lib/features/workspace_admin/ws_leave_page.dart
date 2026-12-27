@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -30,6 +31,7 @@ class _WsLeavePageState extends ConsumerState<WsLeavePage> {
 
   Future<void> _leave() async {
     if (_busy) return;
+    final gone = LateToast(context);
     setState(() {
       _busy = true;
       _error = null;
@@ -41,7 +43,8 @@ class _WsLeavePageState extends ConsumerState<WsLeavePage> {
       context.go('/notes');
       messenger.showSnackBar(SnackBar(content: Text(context.l10n.wsDangerLeft)));
     } on WorkspaceAdminException catch (e) {
-      if (mounted) setState(() => _error = e.error);
+      if (!mounted) return gone.show(gone.l10n.wsAdminErrorText(e.error));
+      setState(() => _error = e.error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

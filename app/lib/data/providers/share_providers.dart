@@ -5,6 +5,7 @@ import '../../core/env/app_env.dart';
 import '../../core/state/app_state.dart';
 import '../fake/fake_share_repository.dart';
 import '../local/unavailable_share_repository.dart';
+import 'silent_reload.dart' show stayAlive;
 import 'reminder_providers.dart' show releaseModeProvider;
 import 'workspace_admin_providers.dart' show currentWorkspaceProvider;
 import '../models/share_link.dart';
@@ -49,7 +50,9 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
   }
 
   /// Tạo liên kết thành viên nếu chưa có (cần mạng). Có rồi thì không làm gì.
-  Future<void> ensureMemberLink() async {
+  Future<void> ensureMemberLink() => stayAlive(ref, () => _ensureMemberLink());
+
+  Future<void> _ensureMemberLink() async {
     final cur = _cur;
     if (cur.blocked != null || cur.member != null) return;
     _requireOnline(ErrCode.linkCreateNet);
@@ -66,7 +69,7 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
     if (!ref.read(currentRoleProvider).canAdmin) return Future.error(ShareException(ErrCode.publicLinkOnPerm.msg));
     if (ref.read(offlineProvider)) return Future.error(ShareException(ErrCode.publicLinkOnNet.msg));
     if (_cur.public != null) return Future.value();
-    return _enabling ??= _enable().whenComplete(() => _enabling = null);
+    return _enabling ??= stayAlive(ref, _enable).whenComplete(() => _enabling = null);
   }
 
   Future<void> _enable() async {
@@ -75,7 +78,9 @@ class ShareNotifier extends AsyncNotifier<ShareState> {
   }
 
   /// Tắt liên kết công khai: liên kết ngừng dùng ngay.
-  Future<void> disablePublic() async {
+  Future<void> disablePublic() => stayAlive(ref, () => _disablePublic());
+
+  Future<void> _disablePublic() async {
     if (!ref.read(currentRoleProvider).canAdmin) throw ShareException(ErrCode.publicLinkOffPerm.msg);
     _requireOnline(ErrCode.publicLinkOffNet);
     await _guard(() => ref.read(shareRepositoryProvider).disablePublic(noteId));

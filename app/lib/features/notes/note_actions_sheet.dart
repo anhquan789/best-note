@@ -54,10 +54,12 @@ Future<void> _perform(BuildContext context, WidgetRef ref, NoteItem note, _Act a
   final tags = ref.read(tagsProvider).asData?.value ?? const <Tag>[];
   void toast(String m, {SnackBarAction? action}) => showAppSnackBar(messenger..hideCurrentSnackBar(), m, action: action);
   final repo = ref.read(noteActionsRepositoryProvider);
+  final trash = ref.read(trashRepositoryProvider);
+  final container = ProviderScope.containerOf(context, listen: false);
   Future<void> run(Future<void> Function() op, String ok, {SnackBarAction? action}) async {
     try {
       await op();
-      ref.invalidate(notesProvider);
+      container.invalidate(notesProvider);
       toast(ok, action: action);
     } on NoteActionException catch (e) {
       toast(e.error == NoteActionError.pinLimit ? l10n.noteActToastPinLimit : l10n.noteActToastFailed);
@@ -91,9 +93,9 @@ Future<void> _perform(BuildContext context, WidgetRef ref, NoteItem note, _Act a
           label: l10n.noteActUndo,
           onPressed: () async {
             try {
-              await ref.read(trashRepositoryProvider).restore(note.id);
-              ref.invalidate(notesProvider);
-              ref.invalidate(trashProvider);
+              await trash.restore(note.id);
+              container.invalidate(notesProvider);
+              container.invalidate(trashProvider);
             } catch (_) {
               messenger.showSnackBar(SnackBar(content: Text(l10n.noteActToastFailed)));
             }

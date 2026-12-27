@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/route_guard.dart';
 import 'dart:async';
 
@@ -30,6 +31,8 @@ import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../l10n/l10n.dart';
 import 'widgets/day_tasks.dart';
+import '../../data/errors/err_code.dart';
+import '../../l10n/error_l10n.dart';
 
 /// SCR-DAY-DAILY — ghi chú hằng ngày (Q168): một ghi chú chung cho cả không gian mỗi ngày (mã cố định theo ngày, xem `data/daily/daily_note.dart`).
 /// Chưa có thì hiện trạng thái trống (tạo khi chạm nút hoặc chèn mẫu); có rồi thì soạn thẳng, tự lưu sau một nhịp ngắn và khi rời màn.
@@ -159,6 +162,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
   var _fate = NoteFate.active; // khác active: còn chữ chưa lưu mà ghi chú đã vào thùng rác hay bị xóa hẳn (Q291)
   late final String _wid = ref.read(currentWorkspaceIdProvider);
   Timer? _timer;
+  late LateToast _toastAfterLeave; // chụp sẵn: lưu nốt lúc rời trang mà hỏng thì vẫn báo
   Future<void> _chain = Future<void>.value();
 
   @override
@@ -166,6 +170,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _wid; // chốt không gian lúc mở
+    _newBlockId; // lần lưu nốt chạy sau khi trang đã đóng, lúc đó không còn đọc được `ref` (Q338)
     _repo.findNote(_id).then((found) async {
       // Có trong kho nhưng provider nói không có: đang ở thùng rác. Không mở ô soạn, chữ gõ vào sẽ lặng lẽ vào thùng rác.
       final d = found == null || !mounted || await ref.read(dailyNoteProvider(_key).future) == null ? null : found;
@@ -177,6 +182,12 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
         if (d != null) _ctl.text = dailyNoteText(d);
       });
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _toastAfterLeave = LateToast(context);
   }
 
   @override
@@ -296,8 +307,9 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
         _done(await _repo.save(edited(remote))); // xung đột: ghi đè lên bản mới nhất bằng văn bản đang soạn
       }
     } catch (_) {
-      if (mounted) setState(() => _status = _Status.failed);
-      if (mounted) await _checkFate();
+      if (!mounted) return _toastAfterLeave.show(_toastAfterLeave.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _status = _Status.failed);
+      await _checkFate();
     }
   }
 

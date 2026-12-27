@@ -1,12 +1,28 @@
 import 'dart:async';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
+
+/// Chạy [op] mà vẫn giữ notifier tự hủy sống: người dùng rời màn giữa chừng thì việc ghi vẫn xong (Q338).
+Future<T> stayAlive<T>(Ref ref, Future<T> Function() op) async {
+  final link = ref.keepAlive();
+  try {
+    return await op();
+  } finally {
+    link.close();
+  }
+}
+
 /// Đọc lại một danh sách từ DB cục bộ MỘT CÁCH LẶNG LẼ khi có ghi mới (`localWriteTickProvider`): thay dữ liệu bằng [apply] mà không đổi sang trạng thái
 /// "đang tải" (không nháy khung xương, không mất vị trí cuộn). Không bao giờ đè lên thao tác đang chạy của chính notifier (cập nhật lạc quan còn dang dở):
 /// trong lúc [track] còn thao tác, yêu cầu chỉ được nhớ và chạy một lần ngay sau khi thao tác cuối xong. Lỗi đọc lại bị bỏ qua (giữ dữ liệu đang hiện).
 class SilentReload<T> {
-  SilentReload({required this.load, required this.apply});
+  SilentReload({required this.load, required this.apply, this.hold});
   final Future<T> Function() load;
   final void Function(T fresh) apply;
+
+  /// Giữ provider tự hủy sống trong lúc có thao tác ghi, để người dùng rời màn giữa chừng thì việc ghi vẫn xong (Q338). Trả hàm nhả.
+  final void Function() Function()? hold;
+  void Function()? _release;
 
   final Zone _zone = Zone.current;
   var _busy = 0;
@@ -29,13 +45,15 @@ class SilentReload<T> {
 
   /// Dạng cặp cho thân hàm dài: `begin()` TRƯỚC khi đặt bản lạc quan, `end()` trong `finally`.
   void begin() {
-    _busy++;
+    if (_busy++ == 0) _release = hold?.call();
     _gen++;
   }
 
   void end() {
-    _busy--;
-    if (_busy == 0 && _again) unawaited(request());
+    if (--_busy > 0) return;
+    if (_again) unawaited(request());
+    _release?.call(); // sau khi đã hẹn đọc lại: còn người xem thì không có gì đổi, không còn thì provider được hủy
+    _release = null;
   }
 
   /// Số ghi được tăng từ zone gốc (ngoài giao dịch Drift); đọc lại phải chạy ở zone của provider, nếu không truy vấn và hẹn giờ thoát khỏi zone đó

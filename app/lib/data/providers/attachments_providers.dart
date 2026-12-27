@@ -10,6 +10,7 @@ import '../repositories/attachments_repository.dart';
 import '../repositories/file_picker_service.dart';
 import '../storage/file_picker_plugin.dart';
 import '../storage/local_file_picker.dart';
+import 'silent_reload.dart' show stayAlive;
 import 'database_providers.dart';
 import 'reminder_providers.dart' show releaseModeProvider;
 import '../../core/utils/ids.dart';
@@ -57,7 +58,9 @@ class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
   }
 
   /// Ném [AttachmentException] khi tệp không hợp lệ, [AttachmentDeniedException] khi không có quyền.
-  Future<NoteAttachment> add({required String name, required int sizeBytes, String localPath = ''}) async {
+  Future<NoteAttachment> add({required String name, required int sizeBytes, String localPath = ''}) => stayAlive(ref, () => _add(name: name, sizeBytes: sizeBytes, localPath: localPath));
+
+  Future<NoteAttachment> _add({required String name, required int sizeBytes, String localPath = ''}) async {
     _requireEdit();
     final a = await _repo.add(noteId, name: name, sizeBytes: sizeBytes, localPath: localPath);
     state = AsyncData([..._items, a]);
@@ -65,7 +68,9 @@ class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
   }
 
   /// Gỡ ngay (lạc quan); repository lỗi thì đặt tệp lại đúng vị trí cũ rồi ném lại lỗi.
-  Future<void> remove(String id) async {
+  Future<void> remove(String id) => stayAlive(ref, () => _remove(id));
+
+  Future<void> _remove(String id) async {
     _requireEdit();
     final before = _items;
     state = AsyncData([for (final a in before) if (a.id != id) a]);
@@ -78,7 +83,9 @@ class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
   }
 
   /// Thử lại tệp thất bại: đổi trạng thái ngay (lạc quan), lỗi thì hoàn lại.
-  Future<void> retry(String id) async {
+  Future<void> retry(String id) => stayAlive(ref, () => _retry(id));
+
+  Future<void> _retry(String id) async {
     _requireEdit();
     final before = _items;
     state = AsyncData([for (final a in before) a.id == id && a.status == AttachmentStatus.failed ? a.copyWith(status: AttachmentStatus.local) : a]);
