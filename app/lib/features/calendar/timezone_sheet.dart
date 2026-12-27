@@ -144,7 +144,7 @@ class _TimeZoneSheetState extends State<TimeZoneSheet> {
                 Text(context.l10n.tzDiff(diff), style: ts(t.info, AppTokens.tSm, w: FontWeight.w700)),
               ]),
             ),
-            side('${cur == null ? _tz : _name(cur)} · ${cur?.abbr ?? ''}', _hm(_tz), end: true),
+            side('${cur == null ? offsetZoneLabel(_tz) ?? _tz : _name(cur)} · ${cur?.abbr ?? ''}', _hm(_tz), end: true),
           ]),
         ),
         const SizedBox(height: AppTokens.s3),

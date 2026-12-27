@@ -1,3 +1,4 @@
+import '../../core/utils/zoned_time.dart';
 import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -134,6 +135,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     final zones = [...profileTimeZones, if (device != null && !profileTimeZones.contains(device)) device];
     final fixed = {defaultViewerTz: context.l10n.authProfileTzHanoi, 'Asia/Tokyo': context.l10n.authProfileTzTokyo, 'Asia/Singapore': 'Singapore (UTC+8)', 'UTC': 'UTC'};
     String zoneName(String id) {
+      final offset = offsetZoneLabel(id);
+      if (offset != null) return offset;
       final z = kTimeZones.where((x) => x.id == id).firstOrNull;
       final name = z == null ? id : switch (langCode) { 'en' => z.en, 'ja' => z.ja, _ => z.vi };
       return '$name (${utcOffsetLabel(id, ref.read(clockProvider)().toUtc())})';
