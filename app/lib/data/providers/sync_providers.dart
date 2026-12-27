@@ -217,7 +217,7 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     pauseTimer?.cancel();
     pauseTimer = null;
     final until = ref.read(syncSettingsProvider).pausedUntil;
-    if (until != null && until.isAfter(now())) {
+    if (until != null && ref.read(syncSettingsProvider).isPaused(now())) {
       pauseTimer = ref.read(syncSchedulerProvider).schedule(until.difference(now()), coordinator.onPolicyChanged);
     }
   }

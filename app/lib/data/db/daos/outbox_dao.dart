@@ -95,7 +95,8 @@ class OutboxDao {
       ..where((r) =>
           _ws(r) &
           r.status.equals(OutboxStatus.pending.index) &
-          (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc())) &
+          // Hẹn xa hơn mức lùi tối đa là do giờ máy lúc đặt chạy nhanh: coi như đã tới hạn, không thì kẹt tới hàng năm (Q321).
+          (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc()) | r.nextAttemptAt.isBiggerThanValue(now.toUtc().add(retryHorizon))) &
           CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.workspace_id = outbox.workspace_id AND o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)') &
           CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))"))
       ..orderBy([(r) => OrderingTerm.asc(r.seq)])
