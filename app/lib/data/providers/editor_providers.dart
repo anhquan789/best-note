@@ -1,4 +1,6 @@
 import '../../core/utils/paste_split.dart';
+import '../db/db_health.dart';
+import 'write_failure_provider.dart';
 import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_find.dart' show FindMatch;
 import '../../core/utils/note_replace.dart';
@@ -460,8 +462,10 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
       // Bị đưa vào thùng rác đúng lúc đang lưu: báo ngay, không đợi lượt đọc lại.
       final fate = !e.isConflict && _s.persisted ? await _fates?.fate(_s.doc.id) : null;
       state = AsyncData(_s.copyWith(save: e.isConflict ? SaveStatus.conflict : SaveStatus.failed, fate: fate));
-    } catch (_) {
+    } catch (e) {
       state = AsyncData(_s.copyWith(save: SaveStatus.failed));
+      // Nhãn "Lưu lỗi" không nói vì sao. Tự lưu dừng sau lỗi nên mỗi lần thử chỉ báo một câu (Q361).
+      if (isDiskFull(e)) ref.read(writeFailureProvider.notifier).report(e);
     }
     if (_version != startVersion && !_blocked && !(_timer?.isActive ?? false)) _timer = Timer(autosaveDelay, _saveNow);
   }

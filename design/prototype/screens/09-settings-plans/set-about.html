@@ -74,7 +74,7 @@ body:not([data-offline="1"]) .sx-ofl{display:none!important}
   <div class="content"><div class="sx-wrap">
     <div class="sx-hero">
       <div class="sx-logo" id="logo"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14.5h4M8 17.5h7"/></svg></div>
-      <div class="t-title">Team Calendar Notes</div>
+      <div class="t-title">Best Note</div>
       <button class="sx-ver" id="ver" aria-label="Phiên bản 1.0.0, bản dựng 42" data-al-vi="Phiên bản 1.0.0, bản dựng 42" data-al-en="Version 1.0.0, build 42" data-al-ja="バージョン1.0.0、ビルド42"><i data-icon="info" data-c="sm"></i><span data-vi="Phiên bản" data-en="Version" data-ja="バージョン">Phiên bản</span> <b>1.0.0 (42)</b></button>
       <div class="sx-dots" id="dots" aria-hidden="true"></div>
     </div>
@@ -105,7 +105,7 @@ body:not([data-offline="1"]) .sx-ofl{display:none!important}
       <button class="list-item" data-go="SCR-AUTH-LEGAL"><span class="lead"><i data-icon="file"></i></span><span class="txt"><span class="t1" data-vi="Điều khoản sử dụng" data-en="Terms of use" data-ja="利用規約">Điều khoản sử dụng</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
       <button class="list-item" data-open="mLic"><span class="lead"><i data-icon="receipt"></i></span><span class="txt"><span class="t1" data-vi="Giấy phép mã nguồn mở" data-en="Open-source licenses" data-ja="オープンソースライセンス">Giấy phép mã nguồn mở</span></span><span class="trail"><i data-icon="chevron_r" data-c="sm"></i></span></button>
     </div></div>
-    <p class="tc t-xs muted mt6" style="padding-bottom:var(--s4)">© 2026 Team Calendar Notes</p>
+    <p class="tc t-xs muted mt6" style="padding-bottom:var(--s4)">© 2026 Best Note</p>
   </div></div>
 </div></div>
 <div class="sx-grid" id="grid"></div>
@@ -160,7 +160,7 @@ function clip(txt,ok){try{navigator.clipboard.writeText(txt).then(ok,ok)}catch(e
 $('#mail').addEventListener('click',function(){clip('support@teamnotes.example',function(){TCN.toast({vi:'Đã chép địa chỉ hỗ trợ (chờ O-04 chốt email thật)',en:'Support address copied (real email pending O-04)',ja:'サポートのアドレスをコピーしました（本番メールはO-04待ち）'})})});
 $$('[data-web]').forEach(function(w){w.addEventListener('click',function(){if(isOff())TCN.toast({vi:'Đang ngoại tuyến, chưa mở được liên kết web',en:'You’re offline, so the web link can’t open',ja:'オフラインのためWebリンクを開けません'});else TCN.toast({vi:'Mở trình duyệt…',en:'Opening browser…',ja:'ブラウザーを開いています…'})})});
 function infoTxt(){var L={owner:'Owner',admin:'Admin',editor:'Editor',commenter:'Commenter',viewer:'Viewer'}[TCN.params.role];
-  return ['App: Team Calendar Notes 1.0.0 (42)','OS: '+(/android|pixel|fold|tablet/i.test(TCN.params.dev)?'Android 15':'iOS 19.1'),'Locale: '+TCN.params.lang,'Workspace: WS-17C9 ('+L+')','Screen: '+innerWidth+'dp'].join('\n')}
+  return ['App: Best Note 1.0.0 (42)','OS: '+(/android|pixel|fold|tablet/i.test(TCN.params.dev)?'Android 15':'iOS 19.1'),'Locale: '+TCN.params.lang,'Workspace: WS-17C9 ('+L+')','Screen: '+innerWidth+'dp'].join('\n')}
 function drawInfo(){$('#info').innerHTML=infoTxt().split('\n').join('<br>')}
 $('#copy').addEventListener('click',function(){clip(infoTxt(),function(){var b=$('#copyT'),old=b.innerHTML;b.textContent=t('Đã sao chép','Copied','コピーしました');setTimeout(function(){b.innerHTML=old},1600);TCN.toast({vi:'Đã sao chép thông tin phiên bản',en:'Version info copied',ja:'バージョン情報をコピーしました'})})});
 window.addEventListener('tcn:params',drawInfo);window.addEventListener('resize',drawInfo);drawInfo();dots();

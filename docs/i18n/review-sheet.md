@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3442; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3445; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (379)
+## Chuỗi có tham số hoặc số nhiều (380)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -453,8 +453,9 @@ Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `exportLimitFiles` | export | (nhóm: export) | Gói có {count} tệp, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được. | The archive has {count} files, over the limit of {max} per import: it can’t be imported back. | ファイル数が{count}件で、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
 | `exportLimitHuge` | export | (nhóm: export) | {count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại. | Notes larger than {max} KB will be skipped on import: {count}. | {max} KBを超えるノート{count}件は、読み込み直すときに除外されます。 | {count}, {max} |  |
 | `exportLimitUnzipped` | export | (nhóm: export) | Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được. | The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back. | 展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
+| `syncQueueMore` | sync | (nhóm: sync) | Còn {count} thay đổi nữa | {count} more changes | ほか{count}件の変更 | {count} |  |
 
-## Còn lại (3442)
+## Còn lại (3445)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2601,6 +2602,8 @@ Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `attachmentActionFailed` | attachment | (nhóm: attachment) | Chưa thực hiện được. Thử lại sau. | Couldn't do that. Try again later. | 実行できませんでした。後でもう一度お試しください。 |  |  |
 | `imageDeleteFailed` | image | (nhóm: image) | Chưa xóa được ảnh. Thử lại sau. | Couldn't remove the image. Try again later. | 画像を削除できませんでした。後でもう一度お試しください。 |  |  |
 | `authChooseSignedIn` | auth | (nhóm: auth) | Đăng nhập thành công | Signed in | ログインしました |  |  |
+| `authChooseSignedInTrial` | auth | (nhóm: auth) | Đang dùng trên máy này (chưa đăng nhập tài khoản) | Using this device only (not signed in to an account) | この端末のみで利用中（アカウント未ログイン） |  |  |
+| `authChooseJoinHintTrial` | auth | (nhóm: auth) | Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này. | The trial build has no server yet, so invitations cannot be opened. You can still create a workspace on this device. | 試用版にはまだサーバーがないため、招待は開けません。この端末上でワークスペースを作成することはできます。 |  |  |
 | `authChooseTitle` | auth | (nhóm: auth) | Bắt đầu thế nào? | How do you want to start? | どのように始めますか？ |  |  |
 | `authChooseLead` | auth | (nhóm: auth) | Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team. | You need a workspace to keep calendars and notes together with your team. | チームでカレンダーとノートを共有するには、ワークスペースが必要です。 |  |  |
 | `authChooseLater` | auth | (nhóm: auth) | Để sau — vào app trước | Later — go to the app first | あとで — まずアプリへ |  |  |
@@ -3900,3 +3903,4 @@ Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `keptMoving` | kept | (nhóm: kept) | Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được. | This copy is only partly moved. Reopen the app to finish, then you can delete it. | この控えは移動の途中です。アプリを開き直して完了させると削除できます。 |  |  |
 | `exportLimitKeep` | export | (nhóm: export) | Bạn vẫn tạo được tệp để lưu giữ. | You can still create the file to keep. | 保管用のファイルは作成できます。 |  |  |
 | `dbWriteFailed` | db | (nhóm: db) | Chưa lưu được thay đổi vào máy. Hãy thử lại. | Couldn't save the change on this device. Please try again. | この端末に変更を保存できませんでした。もう一度お試しください。 |  |  |
+| `errDiskFull` | err | (nhóm: err) | Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên. | This device is out of storage. Free up some space, then try again. Your data is untouched. | 端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。 |  |  |

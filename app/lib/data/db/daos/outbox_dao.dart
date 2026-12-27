@@ -210,6 +210,29 @@ class OutboxDao {
           (workspaceId: r.workspaceId, op: _toOp(r)),
       ];
 
+  /// Phần màn hình đọc của hàng đợi (Q357): [limit] thao tác chờ đầu tiên của mọi không gian, cộng [limit] thao tác SỰ KIỆN đầu tiên (màn
+  /// Lịch ngoại tuyến chỉ xem sự kiện, mà sau một lượt nhập chúng nằm sau hàng nghìn ghi chú); theo thứ tự xếp hàng.
+  Future<List<OutboxOp>> pendingShown(int limit) async {
+    Future<List<OutboxRow>> first(Expression<bool> Function($OutboxRowsTable) where) => (_db.select(_t)
+          ..where((r) => r.status.equals(OutboxStatus.pending.index) & where(r))
+          ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+          ..limit(limit))
+        .get();
+    final rows = {
+      for (final r in [...await first((_) => const Constant(true)), ...await first((r) => r.entity.equals('event'))]) r.seq: r,
+    };
+    return [for (final seq in rows.keys.toList()..sort()) _toOp(rows[seq]!)];
+  }
+
+  /// Số thao tác SỰ KIỆN đang chờ gửi của mọi không gian (đếm trong SQL, không đọc hàng).
+  Future<int> pendingEventCount() async {
+    final n = _t.opId.count();
+    final q = _db.selectOnly(_t)
+      ..addColumns([n])
+      ..where(_t.status.equals(OutboxStatus.pending.index) & _t.entity.equals('event'));
+    return (await q.getSingle()).read(n) ?? 0;
+  }
+
   /// Không gian chứa thao tác [opId] (null nếu không còn).
   Future<String?> workspaceOfOp(String opId) async => (await (_db.select(_t)..where((r) => r.opId.equals(opId))..limit(1)).getSingleOrNull())?.workspaceId;
 

@@ -72,3 +72,5 @@ Mỗi mục nhập là đúng một lượt ghi; ghi chú, sự kiện và việ
 | Bộ Q351 (khoảng 50.000 mục) | hơn 50.000 | gấp hơn 2,5 lần |
 
 Project ở gói Blaze nên vượt mức không bị dừng mà tính tiền theo mức dùng; chủ dự án nên đặt cảnh báo ngân sách trước khi mở đồng bộ cho người dùng.
+
+Đẩy hàng đợi (Q363): với 30.000 thao tác chờ, ba màn đồng bộ trước đây đọc cả hàng sau mỗi đợt đẩy (khoảng 0,45 giây mỗi lần trên máy Linux 4 nhân); nay đọc 200 thao tác đầu (khoảng 15 ms). Màn Lịch ngoại tuyến đọc thêm 200 thao tác sự kiện đầu và đếm số sự kiện chờ bằng một câu SQL.
