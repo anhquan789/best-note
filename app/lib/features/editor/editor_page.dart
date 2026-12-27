@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import '../../data/errors/err_code.dart';
 import 'dart:async';
 
@@ -234,7 +235,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
       final leave = await showDialog<bool>(context: context, builder: (_) => _LeaveDialog(conflict: conflict));
       if (leave != true || !mounted) return;
     }
-    if (mounted) context.canPop() ? context.pop() : context.go('/notes');
+    if (mounted && isOnTop(context)) context.canPop() ? context.pop() : context.go('/notes');
   }
 
   Future<void> _resolveConflict() async {

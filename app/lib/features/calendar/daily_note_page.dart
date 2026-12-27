@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -62,7 +63,7 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
   }
 
   Future<void> _back() async {
-    if (await _mayLeave() && mounted) context.pop();
+    if (await _mayLeave() && mounted && isOnTop(context)) context.pop();
   }
 
   @override

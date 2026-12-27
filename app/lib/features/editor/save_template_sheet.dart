@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -58,14 +59,21 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
       _busy = true;
       _error = null;
     });
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    void failed(String message) {
+      if (mounted && !isClosed(context)) return _fail(message);
+      messenger.showSnackBar(SnackBar(content: Text(message)));
+    }
+
     try {
       await ref.read(templatesProvider.future); // để kiểm trùng tên với danh sách đã tải
       await ref.read(templatesProvider.notifier).create(_name.text, templateBlocksOf(doc));
-      if (mounted) Navigator.of(context).pop(true);
+      if (mounted && isOnTop(context)) Navigator.of(context).pop(true);
     } on TemplateException catch (e) {
-      if (mounted) _fail(context.l10n.errMsg(e.message));
+      failed(l10n.errMsg(e.message));
     } catch (_) {
-      if (mounted) _fail(context.l10n.errMsg(ErrCode.actionFailed.msg));
+      failed(l10n.errMsg(ErrCode.actionFailed.msg));
     }
   }
 
