@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
@@ -24,6 +25,11 @@ import 'package:best_note/features/members/members_page.dart';
 import 'package:best_note/features/notes/note_style_page.dart';
 import 'package:best_note/features/notes/quick_note_page.dart';
 import 'package:best_note/features/trash/trash_page.dart';
+import 'package:best_note/data/import/note_import.dart';
+import 'package:best_note/data/import/note_importer.dart';
+import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/import_providers.dart';
+import 'package:best_note/features/settings/import_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,6 +86,22 @@ class _Members extends FakeMembersRepository {
 class _Comments extends FakeCommentsRepository {
   @override
   Future<void> save(CommentThread thread) => _slow(() => const CommentException(CommentError.invalid));
+}
+
+class _Importer implements NoteImporter {
+  bool? cancelled;
+  @override
+  Future<int> newFolderCount(ImportPreview preview) async => 0;
+  @override
+  Future<ImportResult> run(ImportPreview preview, {Set<String> members = const {}, void Function(int done, int total)? onProgress, bool Function()? isCancelled}) async {
+    await _gate.future;
+    cancelled = isCancelled?.call();
+    if (cancelled ?? false) throw const ImportCancelled();
+    return const ImportResult(noteIds: ['a'], createdTagIds: []);
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => throw UnimplementedError('${invocation.memberName}');
 }
 
 class _Owner extends CurrentRoleNotifier {
@@ -204,4 +226,17 @@ void main() {
     await tapAndLeave(tester, router, find.byKey(const Key('cmt-send')));
     expect(find.text(l.commentsInvalid), findsOneWidget);
   });
+  testWidgets('nhập: rời trang thì lượt nhập tự dừng (chủ ý), không lỗi ngầm', (tester) async {
+    final importer = _Importer();
+    final router = await open(tester, const ImportPage(), [
+      useLocalDataProvider.overrideWithValue(true),
+      noteImporterProvider.overrideWithValue(importer),
+      importPickerProvider.overrideWithValue(() async => (name: 'a.md', bytes: Uint8List.fromList('# A\n\nb\n'.codeUnits))),
+    ]);
+    await tester.tap(find.byKey(const Key('import-pick')));
+    await wait(tester);
+    await tapAndLeave(tester, router, find.byKey(const Key('import-confirm')));
+    expect(importer.cancelled, isTrue);
+  });
+
 }
