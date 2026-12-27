@@ -8,6 +8,7 @@ import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/db/database_file_name.dart' show encodeUidForKey;
 import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/drift/drift_note_documents_repository.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
@@ -30,7 +31,7 @@ import 'package:drift/native.dart';
 /// Q181: bộ điều phối thật gọi hub nhiều không gian trong mỗi lượt đồng bộ: kéo không gian chung về, mất quyền thì xóa dữ liệu máy.
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
-  late InMemoryDocStore store;
+  late _CuttableStore store;
   late FakeScheduler sched;
   late FakeFirebaseAuthGateway gw;
   final t0 = DateTime.utc(2026, 5, 1, 9);
@@ -45,7 +46,7 @@ void main() {
     final who = encodeUidForKey('uid-1');
     SharedPreferences.setMockInitialValues({'pref.syncEnabled.$who': true, 'pref.syncAsked.$who': true});
     final sp = await SharedPreferences.getInstance();
-    store = InMemoryDocStore();
+    store = _CuttableStore();
     sched = FakeScheduler();
     gw = FakeFirebaseAuthGateway();
     final c = ProviderContainer(overrides: [
@@ -103,4 +104,47 @@ void main() {
     expect([for (final n in await db.notes.listActive()) n.doc.title], ['Riêng']);
     expect(c.read(localWriteTickProvider), greaterThan(tick), reason: 'báo danh sách làm mới sau khi xóa');
   });
+
+  test('không gian chung vừa tự gộp thì đứt mạng: app thật vẫn làm mới màn đang mở', () async {
+    final (c, uid) = await make();
+    await seedSharedNote(uid);
+    final sync = c.read(syncCoordinatorProvider);
+    await sync.syncNow();
+    await settle();
+    final view = AppDatabase.view(c.read(appDatabaseProvider), 'w1');
+    DocBlock block(String id, String text) => DocBlock(id: id, kind: DocBlockKind.paragraph, text: text);
+    Future<void> edit(AppDatabase db, String who, DocBlock added) async {
+      final repo = DriftNoteDocumentsRepository(db, now: () => t0, actorId: () => who, newId: () => 'x', outbox: OutboxRecorder(db, now: () => t0, newOpId: () => 'op-$who'));
+      final d = await repo.load('n1');
+      await repo.save(d.copyWith(blocks: [...d.blocks, added]));
+    }
+
+    // Người kia thêm một khối và gửi trước; máy này thêm khối khác.
+    final other = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u2');
+    addTearDown(other.close);
+    await WorkspaceSyncHub(base: other, store: store, uid: 'u2', now: () => t0).syncAll();
+    await edit(AppDatabase.view(other, 'w1'), 'u2', block('b', 'của B'));
+    await WorkspaceSyncHub(base: other, store: store, uid: 'u2', now: () => t0).syncAll();
+    await edit(view, uid, block('a', 'của A'));
+    store.cutAfter = 1; // gặp xung đột, gộp xong, rồi đứt
+    final tick = c.read(localWriteTickProvider);
+    await sync.syncNow();
+    await settle();
+    expect([for (final b in (await view.notes.byId('n1'))!.doc.blocks) b.text], unorderedEquals(['của A', 'của B']));
+    expect(c.read(localWriteTickProvider), greaterThan(tick), reason: 'trình soạn đang mở phải đọc bản gộp');
+  });
+}
+
+class _CuttableStore extends InMemoryDocStore {
+  /// Còn bao nhiêu lượt gửi nữa thì đứt mạng; null = không đứt.
+  int? cutAfter;
+
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
+    if (cutAfter case final left?) {
+      if (left == 0) throw const DocUnavailable();
+      cutAfter = left - 1;
+    }
+    return super.runTransaction(body);
+  }
 }

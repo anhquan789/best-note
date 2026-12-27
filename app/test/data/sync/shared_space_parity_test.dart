@@ -19,11 +19,18 @@ class _Store extends InMemoryDocStore {
   Future<void> Function()? duringPush, duringPull;
   var failPushes = 0;
 
+  /// Còn bao nhiêu lượt gửi nữa thì đứt mạng; null = không đứt.
+  int? pushesBeforeCut;
+
   @override
   Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
     if (failPushes > 0) {
       failPushes--;
       throw const DocUnavailable();
+    }
+    if (pushesBeforeCut case final left?) {
+      if (left == 0) throw const DocUnavailable();
+      pushesBeforeCut = left - 1;
     }
     final r = await super.runTransaction(body);
     final hook = duringPush;
@@ -56,11 +63,11 @@ class _Device {
   final _Store store;
   late final AppDatabase base, screen;
   late final DriftNoteDocumentsRepository notes;
-  var progress = 0;
+  var progress = 0, merges = 0;
 
   Future<WorkspaceSyncReport> sync() async {
     await screen.customStatement('UPDATE outbox SET next_attempt_at = NULL');
-    return WorkspaceSyncHub(base: base, store: store, uid: uid, now: () => _t0, jitter: () => 0.5, onProgress: () async => progress++).syncAll();
+    return WorkspaceSyncHub(base: base, store: store, uid: uid, now: () => _t0, jitter: () => 0.5, onProgress: () async => progress++, onMerged: () => merges++).syncAll();
   }
 
   Future<List<OutboxOp>> ops(OutboxStatus s) => screen.outbox.byStatus(s);
@@ -103,6 +110,20 @@ void main() {
     expect(await a.texts(id), 'MỘT của A|HAI của B');
     await b.sync();
     expect(await b.texts(id), 'MỘT của A|HAI của B');
+  });
+
+  test('vừa tự gộp xong thì mất mạng: vẫn báo để màn đang mở đọc bản gộp, không chờ lượt kéo', () async {
+    await a.type(id, 0, 'MỘT của A');
+    await b.type(id, 1, 'HAI của B');
+    await b.sync();
+    a.merges = 0;
+    // Lượt giao dịch đầu gặp xung đột (bản của B), gộp trên máy; lượt gửi bản gộp thì đứt mạng.
+    store.pushesBeforeCut = 1;
+    final r = await a.sync();
+    expect(r.failed.keys, ['w1']);
+    expect(await a.texts(id), 'MỘT của A|HAI của B');
+    expect(r.pulled, isEmpty);
+    expect(a.merges, greaterThan(0));
   });
 
   test('cùng sửa một khối: không đè lên nhau, chờ người dùng chọn', () async {
