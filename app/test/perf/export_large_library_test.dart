@@ -10,6 +10,7 @@ import 'package:best_note/data/export/zip_store.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/export_providers.dart';
+import 'package:best_note/data/providers/workspace_admin_providers.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/perf_stats.dart';
+import '../support/wait_until.dart';
 
 /// Q352: màn Xuất dữ liệu với 10.000 ghi chú không đọc DB hai lần và không dựng gói trên luồng giao diện.
 final _now = DateTime.utc(2026, 12, 1);
@@ -70,8 +72,11 @@ void main() {
     addTearDown(c.dispose);
     const include = ExportInclude();
 
+    // Tên không gian nạp bất đồng bộ: đợi có tên rồi mới dựng tệp đối chiếu.
+    c.listen(currentWorkspaceProvider, (_, _) {});
+    await waitUntil(() => c.read(currentWorkspaceProvider) != null);
     reads.notes = 0;
-    final data = await exportWorkspace(db, workspaceName: c.read(currentWorkspaceProvider)?.name ?? 'Không gian', now: _now);
+    final data = await exportWorkspace(db, workspaceName: c.read(currentWorkspaceProvider)!.name, now: _now);
     final oneRead = reads.notes;
     final files = buildArchive(data, include: include, format: ExportFormat.both);
 
