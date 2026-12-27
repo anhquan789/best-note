@@ -13204,4 +13204,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dbWriteFailed => 'Chưa lưu được thay đổi vào máy. Hãy thử lại.';
+
+  @override
+  String syncQueueMore(int count) {
+    return 'Còn $count thay đổi nữa';
+  }
 }
