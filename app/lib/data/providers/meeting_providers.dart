@@ -1,6 +1,7 @@
 import '../../core/utils/zoned_time.dart';
 import '../../core/state/prefs.dart';
 import '../../core/state/now.dart';
+import 'event_note_series_providers.dart' show noteLinkTransaction;
 import 'note_lock_providers.dart';
 import '../../core/state/today.dart';
 import '../errors/err_code.dart';
@@ -74,25 +75,27 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
     final at = blocks.indexWhere((b) => b.kind == DocBlockKind.heading && b.text == 'Ghi chú');
     if (at >= 0 && at + 1 < blocks.length) blocks[at + 1] = blocks[at + 1].copyWith(text: text.trim());
     final docs = ref.read(noteDocumentsRepositoryProvider);
-    final NoteDocument saved;
-    try {
-      saved = await docs.create(record.doc.copyWith(blocks: blocks, revision: 0));
-    } catch (_) {
-      throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
-    }
-    try {
-      if (occurrence != null) {
-        await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: base.id, occurrenceStartUtc: occurrence, noteId: saved.id));
-      } else {
-        await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: saved.id));
-      }
-    } catch (e) {
+    return noteLinkTransaction(ref, () async {
+      final NoteDocument saved;
       try {
-        await docs.discard(saved.id);
-      } catch (_) {}
-      throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
-    }
-    return saved.id;
+        saved = await docs.create(record.doc.copyWith(blocks: blocks, revision: 0));
+      } catch (_) {
+        throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
+      }
+      try {
+        if (occurrence != null) {
+          await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: base.id, occurrenceStartUtc: occurrence, noteId: saved.id));
+        } else {
+          await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: saved.id));
+        }
+      } catch (e) {
+        try {
+          await docs.discard(saved.id);
+        } catch (_) {}
+        throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+      }
+      return saved.id;
+    });
   },
   dependencies: [calendarProvider, eventNotesProvider],
 );
