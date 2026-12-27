@@ -11,7 +11,6 @@ import 'note_merge.dart';
 import 'three_way_merge.dart';
 import 'outbox_recorder.dart';
 import 'payloads.dart';
-import 'pull_engine.dart';
 
 /// Một xung đột ghi chú đã dựng sẵn để người dùng gộp: thao tác bị chặn và kết quả so khớp bản của tôi với bản máy chủ.
 class NoteConflict {
@@ -197,7 +196,7 @@ class ConflictResolver {
           clearDeleted: trashed == null,
         ));
         // Bản máy chủ thường có thẻ, thư mục mà máy này chưa kéo (đẩy trước, kéo sau): nhớ để tải lại, không thì cùng revision nên bị bỏ qua (Q370).
-        if (!folderOk || wantTags.any((t) => !haveTags.contains(t))) await db.syncDeferred.add(PullEngine.noteRefs, id);
+        if (!folderOk || wantTags.any((t) => !haveTags.contains(t))) await db.syncDeferred.add(SyncDeferredDao.noteRefs, id);
         // Bản gốc của lần gửi sau là bản MÁY CHỦ vừa thấy (nguyên văn), để lần xung đột sau gộp ba bên đúng.
         if (send) await recorder.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: payload, baseRevision: rev, baseDoc: remote.isEmpty ? null : remote);
       });
