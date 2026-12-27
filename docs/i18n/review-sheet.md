@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3820 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3405; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3821 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3406; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -437,7 +437,7 @@ Tổng: 3820 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `wsLostNoticeUnknownUnsent` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại. | You are no longer in the space you had open, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}} | 開いていたスペースのメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。 | {n} |  |
 | `wsLostUnsentElsewhere` | ws | (nhóm: ws) | Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại. | You are no longer in a shared space. {n, plural, one{1 unsent change there was not kept.} other{{n} unsent changes there were not kept.}} | 共有スペースのメンバーではなくなりました。そのスペースの未送信の変更{n}件は保存されませんでした。 | {n} |  |
 
-## Còn lại (3405)
+## Còn lại (3406)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3846,3 +3846,4 @@ Tổng: 3820 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `imagePanRight` | image | (nhóm: image) | Xem phần bên phải | Move view right | 右側を表示 |  |  |
 | `imagePanUp` | image | (nhóm: image) | Xem phần phía trên | Move view up | 上側を表示 |  |  |
 | `imagePanDown` | image | (nhóm: image) | Xem phần phía dưới | Move view down | 下側を表示 |  |  |
+| `edBlockNewer` | ed | (nhóm: ed) | Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa. | Block from a newer app version, read-only. Update the app to edit it. | 新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。 |  |  |
