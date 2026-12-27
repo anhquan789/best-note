@@ -13106,32 +13106,80 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String exportLimitNotes(int count, int max) {
-    return 'Có $count ghi chú, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Có $countString ghi chú, quá mức $maxString mỗi lần nhập: tệp này sẽ không nhập lại được.';
   }
 
   @override
   String exportLimitEvents(int count, int max) {
-    return 'Có $count sự kiện, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Có $countString sự kiện, quá mức $maxString mỗi lần nhập: tệp này sẽ không nhập lại được.';
   }
 
   @override
   String exportLimitTasks(int count, int max) {
-    return 'Có $count việc, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Có $countString việc, quá mức $maxString mỗi lần nhập: tệp này sẽ không nhập lại được.';
   }
 
   @override
   String exportLimitTemplates(int count, int max) {
-    return 'Có $count mẫu, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Có $countString mẫu, quá mức $maxString mỗi lần nhập: tệp này sẽ không nhập lại được.';
   }
 
   @override
   String exportLimitFiles(int count, int max) {
-    return 'Gói có $count tệp, quá mức $max mỗi lần nhập: tệp này sẽ không nhập lại được.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'Gói có $countString tệp, quá mức $maxString mỗi lần nhập: tệp này sẽ không nhập lại được.';
   }
 
   @override
   String exportLimitHuge(int count, int max) {
-    return '$count ghi chú lớn hơn $max KB sẽ bị bỏ qua khi nhập lại.';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$countString ghi chú lớn hơn $maxString KB sẽ bị bỏ qua khi nhập lại.';
   }
 
   @override

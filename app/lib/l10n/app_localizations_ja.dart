@@ -12571,32 +12571,80 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String exportLimitNotes(int count, int max) {
-    return 'ノートが$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'ノートが$countString件あり、1回の読み込み上限$maxString件を超えています。このファイルは読み込み直せません。';
   }
 
   @override
   String exportLimitEvents(int count, int max) {
-    return '予定が$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '予定が$countString件あり、1回の読み込み上限$maxString件を超えています。このファイルは読み込み直せません。';
   }
 
   @override
   String exportLimitTasks(int count, int max) {
-    return 'タスクが$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'タスクが$countString件あり、1回の読み込み上限$maxString件を超えています。このファイルは読み込み直せません。';
   }
 
   @override
   String exportLimitTemplates(int count, int max) {
-    return 'テンプレートが$count件あり、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'テンプレートが$countString件あり、1回の読み込み上限$maxString件を超えています。このファイルは読み込み直せません。';
   }
 
   @override
   String exportLimitFiles(int count, int max) {
-    return 'ファイル数が$count件で、1回の読み込み上限$max件を超えています。このファイルは読み込み直せません。';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return 'ファイル数が$countString件で、1回の読み込み上限$maxString件を超えています。このファイルは読み込み直せません。';
   }
 
   @override
   String exportLimitHuge(int count, int max) {
-    return '$max KBを超えるノート$count件は、読み込み直すときに除外されます。';
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+    final intl.NumberFormat maxNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String maxString = maxNumberFormat.format(max);
+
+    return '$maxString KBを超えるノート$countString件は、読み込み直すときに除外されます。';
   }
 
   @override
