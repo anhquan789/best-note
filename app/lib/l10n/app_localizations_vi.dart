@@ -4245,8 +4245,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importUndo => 'Hoàn tác';
 
   @override
-  String get importUndone =>
-      'Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa.';
+  String get importUndoneAll =>
+      'Đã hoàn tác lượt nhập: mọi thứ vừa nhập đã xóa. Tệp gốc của bạn vẫn còn.';
+
+  @override
+  String importUndoneTrash(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Đã hoàn tác lượt nhập: $count ghi chú vào thùng rác, phần còn lại đã xóa.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get importErrTooLarge =>
@@ -12991,4 +13002,44 @@ class AppLocalizationsVi extends AppLocalizations {
   String settingsPrefsExportTooBig(int mb) {
     return 'Bản này lớn hơn $mb MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.';
   }
+
+  @override
+  String get dbRescue => 'Lưu phần còn đọc được';
+
+  @override
+  String get dbRescueBusy => 'Đang đọc dữ liệu…';
+
+  @override
+  String dbRescueDone(int notes, int events, int tasks) {
+    return 'Đã đóng gói $notes ghi chú, $events sự kiện, $tasks việc. Tệp đính kèm không có trong bản này.';
+  }
+
+  @override
+  String dbRescueLost(int count) {
+    return '$count mục không đọc được.';
+  }
+
+  @override
+  String get dbRescueLostUnknown =>
+      'Có phần không đọc được, không rõ bao nhiêu.';
+
+  @override
+  String dbRescuePartial(int count) {
+    return '$count ghi chú chỉ lấy được một phần.';
+  }
+
+  @override
+  String dbRescueLocked(int count) {
+    return '$count mục của ghi chú đang khóa không được đưa vào.';
+  }
+
+  @override
+  String get dbRescueNothing => 'Không đọc được mục nào từ tệp này.';
+
+  @override
+  String get dbRescueCancelled => 'Chưa lưu. Bấm lại để chọn nơi lưu.';
+
+  @override
+  String get dbRescueFail =>
+      'Không tạo được tệp. Có thể máy không còn đủ chỗ trống.';
 }

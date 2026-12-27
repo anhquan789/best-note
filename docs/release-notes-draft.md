@@ -240,6 +240,7 @@
 - Phiên cục bộ ở bản release: hết dữ liệu demo, giữ trạng thái qua lần mở sau. _(nguồn: docs/features/release-local-mode-polish)_
 - Trước đây mở lại app luôn về không gian cá nhân. _(nguồn: docs/features/remember-workspace)_
 - Backlog: phần cuối. _(nguồn: docs/features/reminder-other-workspace)_
+- Màn "Chưa mở được dữ liệu trên máy", trường hợp tệp hỏng, có thêm nút "Lưu phần còn đọc được". _(nguồn: docs/features/rescue-damaged-data)_
 - Người dùng không còn thấy tên của bản thiết kế (Studio Hoa Mai, Quân, Linh, 田中, Phòng Sen) như thể là dữ liệu của mình. _(nguồn: docs/features/sample-names-in-copy)_
 - Trình soạn thảo › Thêm › "Lưu thành mẫu": đặt tên (gợi ý sẵn tiêu đề ghi chú) rồi lưu vào mẫu của không gian đang mở. _(nguồn: docs/features/save-note-as-template)_
 - **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_

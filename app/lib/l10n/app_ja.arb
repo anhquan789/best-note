@@ -1296,7 +1296,8 @@
   "importDoneItems": "ノート{notes}件、予定{events}件、タスク{tasks}件、テンプレート{templates}件を読み込みました",
   "importDone": "{count}件のノートを読み込みました",
   "importUndo": "元に戻す",
-  "importUndone": "読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。",
+  "importUndoneAll": "読み込みを取り消しました。読み込んだものはすべて削除しました。元のファイルは残っています。",
+  "importUndoneTrash": "読み込みを取り消しました。{count}件のノートをゴミ箱に移し、残りは削除しました。",
   "importErrTooLarge": "ファイルが大きすぎるため読み込めません（最大50MB、zipは解凍後100MBまで）。",
   "importErrTooMany": "ファイルのノートが{max}件を超えるため読み込めません。ファイルを分割してください。",
   "importErrType": "読み込めるのは .zip、.md、.markdown、.json ファイルのみです。",
@@ -3941,5 +3942,15 @@
   "importStop": "読み込みを中止",
   "importStopped": "中止しました。何も読み込まれていません。",
   "settingsPrefsExportReimport": "アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。",
-  "settingsPrefsExportTooBig": "このエクスポートは{mb}MBを超えるため、アプリに再び読み込めません。一部のデータを除いてください。"
+  "settingsPrefsExportTooBig": "このエクスポートは{mb}MBを超えるため、アプリに再び読み込めません。一部のデータを除いてください。",
+  "dbRescue": "読み取れるデータを保存",
+  "dbRescueBusy": "データを読み取っています…",
+  "dbRescueDone": "ノート{notes}件、予定{events}件、タスク{tasks}件をまとめました。添付ファイルは含まれていません。",
+  "dbRescueLost": "読み取れなかった項目：{count}件。",
+  "dbRescueLostUnknown": "読み取れない部分があります。件数は分かりません。",
+  "dbRescuePartial": "一部だけ復元できたノート：{count}件。",
+  "dbRescueLocked": "ロック中のノートの項目は含めていません：{count}件。",
+  "dbRescueNothing": "このファイルからは何も読み取れませんでした。",
+  "dbRescueCancelled": "まだ保存されていません。もう一度タップして保存先を選んでください。",
+  "dbRescueFail": "ファイルを作成できませんでした。空き容量が不足している可能性があります。"
 }

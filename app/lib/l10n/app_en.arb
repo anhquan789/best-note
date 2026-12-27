@@ -1296,7 +1296,8 @@
   "importDoneItems": "Imported: {notes} notes, {events} events, {tasks} tasks, {templates} templates",
   "importDone": "{count, plural, one{Imported 1 note} other{Imported {count} notes}}",
   "importUndo": "Undo",
-  "importUndone": "Import undone: notes moved to the trash; the events, tasks and templates it created were deleted.",
+  "importUndoneAll": "Import undone: everything it created was deleted. Your original file is untouched.",
+  "importUndoneTrash": "{count, plural, one{Import undone: 1 note moved to the trash, the rest deleted.} other{Import undone: {count} notes moved to the trash, the rest deleted.}}",
   "importErrTooLarge": "The file is too large to import (50 MB at most, or 100 MB after unzipping a zip).",
   "importErrTooMany": "The file has more than {max} notes, so nothing was imported. Split it into smaller files.",
   "importErrType": "Only .zip, .md, .markdown or .json files can be imported.",
@@ -3941,5 +3942,15 @@
   "importStop": "Stop import",
   "importStopped": "Stopped. Nothing was imported.",
   "settingsPrefsExportReimport": "To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back.",
-  "settingsPrefsExportTooBig": "This export is larger than {mb} MB, so the app cannot import it back yet. Leave some data out."
+  "settingsPrefsExportTooBig": "This export is larger than {mb} MB, so the app cannot import it back yet. Leave some data out.",
+  "dbRescue": "Save what can still be read",
+  "dbRescueBusy": "Reading your data…",
+  "dbRescueDone": "Packed {notes} notes, {events} events and {tasks} tasks. Attachments are not included.",
+  "dbRescueLost": "Items that could not be read: {count}.",
+  "dbRescueLostUnknown": "Some data could not be read, and it is not known how much.",
+  "dbRescuePartial": "Notes only partly recovered: {count}.",
+  "dbRescueLocked": "Items from locked notes left out: {count}.",
+  "dbRescueNothing": "Nothing in this file could be read.",
+  "dbRescueCancelled": "Not saved yet. Tap again to choose where to save it.",
+  "dbRescueFail": "Could not create the file. The device may be out of storage."
 }
