@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/fake/fake_note_actions_repository.dart';
@@ -23,10 +26,12 @@ import '../support/test_fonts.dart';
 
 /// Q356: hoàn tác hỏng mà trước đây không nói gì.
 class _Ledger extends InMemoryLocalMigrationStore {
-  var broken = false;
+  Object? broken;
+  Completer<void>? gate;
   @override
   Future<List<String>> readLedger() async {
-    if (broken) throw StateError('hỏng');
+    await gate?.future;
+    if (broken case final e?) throw e;
     return super.readLedger();
   }
 }
@@ -56,7 +61,7 @@ void main() {
     expect(find.text(vi.noteActToastPinLimit), findsOneWidget);
   });
 
-  testWidgets('dữ liệu trên máy: hoàn tác hỏng thì nói rõ, nút hoàn tác vẫn còn', (tester) async {
+  Future<(_Ledger, Future<void> Function())> openLocalData(WidgetTester tester) async {
     final t0 = DateTime.utc(2026, 5, 1, 9);
     final source = AppDatabase(NativeDatabase.memory());
     final target = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
@@ -80,12 +85,31 @@ void main() {
     }
 
     await settle();
+    return (ledger, settle);
+  }
+
+  for (final (error, text) in [(StateError('hỏng'), vi.dbWriteFailed), (Exception('SqliteException(13): database or disk is full'), vi.dbFailFull), (const FileSystemException('ghi', 'x', OSError('No space left on device', 28)), vi.dbFailFull)]) {
+    testWidgets('dữ liệu trên máy: hoàn tác hỏng ($error) thì nói đúng lý do, nút hoàn tác vẫn còn', (tester) async {
+      final (ledger, settle) = await openLocalData(tester);
+      await press(tester, find.byKey(const Key('local-data-undo')));
+      ledger.broken = error;
+      await press(tester, find.byKey(const Key('local-data-undo-confirm')));
+      await settle();
+      expect(tester.takeException(), isNull);
+      expect(find.text(text), findsOneWidget);
+      expect(find.byKey(const Key('local-data-undo')), findsOneWidget);
+    });
+  }
+
+  testWidgets('dữ liệu trên máy: đang hoàn tác thì bấm lại không mở thêm lượt nữa', (tester) async {
+    final (ledger, settle) = await openLocalData(tester);
     await press(tester, find.byKey(const Key('local-data-undo')));
-    ledger.broken = true;
+    final gate = ledger.gate = Completer<void>();
     await press(tester, find.byKey(const Key('local-data-undo-confirm')));
+    await press(tester, find.byKey(const Key('local-data-undo')));
+    expect(find.byKey(const Key('local-data-undo-confirm')), findsNothing);
+    gate.complete();
     await settle();
-    expect(tester.takeException(), isNull);
-    expect(find.text(vi.dbWriteFailed), findsOneWidget);
-    expect(find.byKey(const Key('local-data-undo')), findsOneWidget);
+    expect(find.byKey(const Key('local-data-undo-result')), findsOneWidget);
   });
 }
