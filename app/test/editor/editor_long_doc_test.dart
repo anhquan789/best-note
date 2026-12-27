@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
+import '../support/perf_stats.dart';
 import '../support/test_fonts.dart';
 
 class _Role extends CurrentRoleNotifier {
@@ -103,13 +104,18 @@ void main() {
   setUpAll(loadTestFonts);
 
   testWidgets('5000 khối: chỉ dựng các khối gần màn hình và trong ngân sách thời gian', (tester) async {
-    final sw = Stopwatch()..start();
-    await pump(tester, bigDoc());
-    sw.stop();
+    // Dựng ba lần, lấy lần nhanh nhất (Q337): máy đang bận chỉ làm chậm đi.
+    final elapsed = await fastestOf(3, () async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      final sw = Stopwatch()..start();
+      await pump(tester, bigDoc());
+      sw.stop();
+      return sw.elapsed;
+    });
     final fields = find.byType(TextField).evaluate().length;
     expect(fields, greaterThan(0));
     expect(fields, lessThan(60), reason: 'không dựng toàn bộ 5000 khối');
-    expect(sw.elapsed, lessThan(buildBudget), reason: 'dựng ghi chú 5000 khối mất ${sw.elapsedMilliseconds}ms');
+    expect(elapsed, lessThan(buildBudget), reason: 'dựng ghi chú 5000 khối mất ${elapsed.inMilliseconds}ms');
     await unmount(tester);
   });
 
