@@ -110,10 +110,28 @@ void main() {
     await settle(tester);
     await settle(tester);
     expect(find.text(vi.wsLostUnsentElsewhere(2)), findsOneWidget);
-    await tester.tap(find.byIcon(Icons.close));
+    // Câu của màn khác (nhất là "Hoàn tác") vẫn hiện ngay, không phải xếp hàng sau câu đang đứng.
+    ScaffoldMessenger.of(page).showSnackBar(const SnackBar(content: Text('CÂU KHÁC')));
+    await settle(tester);
+    expect(find.text('CÂU KHÁC').hitTestable(), findsOneWidget);
+    expect(find.text(vi.wsLostUnsentElsewhere(2)).hitTestable(), findsOneWidget);
+    await tester.tap(find.text(vi.wsLostUnsentElsewhere(2)));
     await settle(tester);
     await settle(tester);
     expect(find.text(vi.wsLostUnsentElsewhere(2)), findsNothing);
+  });
+
+  testWidgets('câu thường tự tắt thì câu đang đứng giữ nguyên, trình đọc không phải nghe lại', (tester) async {
+    await loseInSheet(tester);
+    c.read(prefsFailureProvider.notifier).report();
+    await settle(tester);
+    final before = tester.element(find.text(vi.wsLostUnsentElsewhere(2)));
+    await tester.pump(AppMotion.toast * 2);
+    await settle(tester);
+    expect(find.text(vi.prefsSaveFailed), findsNothing);
+    expect(tester.element(find.text(vi.wsLostUnsentElsewhere(2))), same(before));
+    await tester.tap(find.text(vi.wsLostUnsentElsewhere(2)));
+    await settle(tester);
   });
 
   testWidgets('không có gì đang mở: câu thường là SnackBar tự tắt như cũ', (tester) async {
