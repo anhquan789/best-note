@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/data/export/export_leftovers.dart';
