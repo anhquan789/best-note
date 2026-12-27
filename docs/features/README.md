@@ -288,6 +288,7 @@
 | [transfer-show-target](transfer-show-target/README.md) | Màn xác nhận chuyển quyền cho thấy người nhận |  |  |
 | [trash-auto-purge](trash-auto-purge/README.md) | Q264: tự xóa hẳn ghi chú cá nhân quá 30 ngày trong thùng rác |  |  |
 | [trash-name-and-invite-cta](trash-name-and-invite-cta/README.md) | Q266: tên người xóa ở Thùng rác và nút mời sau khi tạo không gian |  |  |
+| [trial-build-truth](trial-build-truth/README.md) | Bản dùng thử: rà mọi lời "đã xong" (Q360) |  |  |
 | [trial-delete-wording](trial-delete-wording/README.md) | Bản dùng thử: lời xóa tài khoản nói đúng (Q355) |  |  |
 | [version-consistency-guard](version-consistency-guard/README.md) | Q99: một số phiên bản cho mọi nơi | WP-19 |  |
 | [versions-timeline](versions-timeline/README.md) | Lịch sử phiên bản dạng dòng thời gian | WP-19 | `SCR-VER-LIST` |
