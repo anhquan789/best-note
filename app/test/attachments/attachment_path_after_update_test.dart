@@ -64,6 +64,16 @@ void main() {
     expect((img.image as FileImage).file.path, p.join(store.path, 'u1_a.png'));
   });
 
+  testWidgets('đường dẫn còn đúng: ảnh hiện ngay ở khung đầu, không nháy ô trống', (tester) async {
+    final f = put('u1_a.png');
+    final a = NoteAttachment(id: 'a1', noteId: 'n1', name: 'a.png', sizeBytes: 10, addedBy: 'u', addedAt: DateTime.utc(2026), localPath: f.path);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [attachmentStoreDirProvider.overrideWithValue(() async => store)],
+      child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: AttachmentImage(a: a, color: Colors.red))),
+    ));
+    expect(find.byType(Image), findsOneWidget);
+  });
+
   group('gỡ sau khi đổi thư mục', () {
     late AppDatabase db;
     DriftAttachmentsRepository repo() => DriftAttachmentsRepository(db,
