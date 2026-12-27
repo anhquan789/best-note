@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 
+import '../support/wait_until.dart';
 import '../data/db/db_helper.dart';
 
 /// Q346: iOS đổi thư mục chứa app sau khi cập nhật/khôi phục máy; bản ghi cũ lưu đường dẫn tuyệt đối nên phải tìm tệp theo TÊN trong kho hiện tại.
@@ -58,10 +59,14 @@ void main() {
       overrides: [attachmentStoreDirProvider.overrideWithValue(() async => store)],
       child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: AttachmentImage(a: a, color: Colors.red))),
     ));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
-    await tester.pump();
+    final moved = p.join(store.path, 'u1_a.png');
+    bool shown() {
+      final f = find.byType(Image).evaluate();
+      return f.length == 1 && ((f.single.widget as Image).image as FileImage).file.path == moved;
+    }
+    await pumpUntil(tester, () async => shown(), rounds: 1, real: const Duration(milliseconds: 20), frame: const Duration(milliseconds: 20));
     final img = tester.widget<Image>(find.byType(Image));
-    expect((img.image as FileImage).file.path, p.join(store.path, 'u1_a.png'));
+    expect((img.image as FileImage).file.path, moved);
   });
 
   testWidgets('đường dẫn còn đúng: ảnh hiện ngay ở khung đầu, không nháy ô trống', (tester) async {

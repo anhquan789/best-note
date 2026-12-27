@@ -77,6 +77,8 @@ Bảng dưới lấy số dòng theo lần kiểm kê Q337.
 | `test/day_done/task_saving_test.dart:29` | chờ thật (ms) | Giữ: phải quan sát lúc ĐANG lưu (repository giả trễ 200 ms); đợi theo điều kiện không kiểm được "chưa xong". Hai hẹn giờ 20 và 200 ms nổ theo thứ tự hạn |
 | `test/day_done/task_saving_test.dart:47` | chờ thật (ms) | Giữ: phải quan sát lúc ĐANG lưu (repository giả trễ 200 ms); đợi theo điều kiện không kiểm được "chưa xong". Hai hẹn giờ 20 và 200 ms nổ theo thứ tự hạn |
 | `test/attachments/local_file_picker_test.dart:181` | runAsync + chờ thật | Đã đổi sang đợi theo điều kiện (Q344) |
+| `test/attachments/attachment_path_after_update_test.dart` | runAsync + chờ thật | Đã đổi sang đợi theo điều kiện (review Q344) |
+| `test/settings/kept_copies_page_test.dart` | runAsync + chờ thật, 30 vòng | Giữ: 30 vòng xen kẽ dựng khung, có cả bài khẳng định "không đổi gì" |
 | `test/perf/cold_start_phases_test.dart:114` | runAsync + chờ thật | Giữ: vòng bơm khung nằm TRONG phép đo khởi động; vòng lặp đã dừng theo điều kiện (dòng đầu hiện), có trần số vòng |
 | `test/perf/cold_start_phases_test.dart:180` | runAsync + chờ thật | Giữ: vòng bơm khung nằm TRONG phép đo khởi động; vòng lặp đã dừng theo điều kiện (dòng đầu hiện), có trần số vòng |
 | `test/data/comments/comments_listen_retry_test.dart:52` | chờ thật (ms) | Giữ: chỉ chạy trong bộ nhớ (SQLite và repository trong bộ nhớ, độ trễ giả bằng hẹn giờ), không đụng đĩa. Chuỗi vi tác vụ chạy hết trước khi hẹn giờ nổ, hẹn giờ nổ theo thứ tự hạn, nên máy chậm không đổi kết quả |
