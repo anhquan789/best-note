@@ -3980,5 +3980,6 @@
   "exportLimitTemplates": "{count} templates, over the limit of {max} per import: this file can’t be imported back.",
   "exportLimitFiles": "The archive has {count} files, over the limit of {max} per import: it can’t be imported back.",
   "exportLimitHuge": "Notes larger than {max} KB will be skipped on import: {count}.",
-  "exportLimitKeep": "You can still create the file to keep."
+  "exportLimitKeep": "You can still create the file to keep.",
+  "dbWriteFailed": "Couldn't save the change on this device. Please try again."
 }

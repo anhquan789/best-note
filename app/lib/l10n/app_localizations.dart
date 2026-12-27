@@ -23341,6 +23341,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn vẫn tạo được tệp để lưu giữ.'**
   String get exportLimitKeep;
+
+  /// No description provided for @dbWriteFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu được thay đổi vào máy. Hãy thử lại.'**
+  String get dbWriteFailed;
 }
 
 class _AppLocalizationsDelegate

@@ -70,6 +70,18 @@ Future<ProviderContainer> pump(
 }
 
 void main() {
+  // Q356: đánh dấu đã đọc hỏng thì trước đây chỉ lặng lẽ trở lại chưa đọc.
+  for (final (ten, key) in [('tất cả', 'mark-all'), ('một mục', 'dot-n1')]) {
+    testWidgets('đánh dấu đã đọc hỏng ($ten) thì nói rõ', (tester) async {
+      await pump(tester, repo: _FailMark(FakeInboxScenario.normal, t0));
+      await tester.tap(find.byKey(Key(key)));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tester.takeException(), isNull);
+      expect(find.text(lookupAppLocalizations(const Locale('vi')).errActionFailed), findsOneWidget);
+    });
+  }
+
   setUpAll(loadTestFonts);
 
   group('InboxNotifier', () {
