@@ -69,8 +69,7 @@ class _MeetingFindPageState extends ConsumerState<MeetingFindPage> {
     final recent = ref.watch(meetingRecentSearchesProvider);
     final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
     final tags = {for (final g in ref.watch(tagsProvider).asData?.value ?? const <Tag>[]) g.id: g};
-    final now = watchToday(ref);
-    final today = DateTime(now.year, now.month, now.day);
+    final today = watchViewerToday(ref);
     final notes = async.asData?.value;
     final q = _query.text;
     final hits = notes == null ? const <MeetingHit>[] : findMeetingNotes(notes, query: q, filters: _filters, today: today);

@@ -47,12 +47,13 @@ class NowNotifier extends Notifier<DateTime> with WidgetsBindingObserver {
 
 final nowProvider = NotifierProvider<NowNotifier, DateTime>(NowNotifier.new);
 
-/// "Bây giờ" cho lịch (ngày "hôm nay", đường bây giờ) theo giờ tường của người xem. Chỉ khác [nowProvider] khi người dùng tự đặt múi giờ hồ sơ;
-/// không đặt thì múi giờ người xem là của máy. Trả giờ tường (không dùng `toUtc()` trên giá trị này).
-final viewerNowProvider = Provider<DateTime>((ref) {
-  final now = ref.watch(nowProvider);
-  final tz = ref.watch(profileTzProvider);
-  if (tz == null) return now;
-  final w = wallTime(now.toUtc(), tz);
+/// Giờ tường của người xem ứng với giờ đồng hồ [clockNow]: chỉ đổi khi người dùng đặt múi giờ hồ sơ [profileTz]; không đặt thì múi giờ người xem
+/// là của máy. Trả giờ tường (không dùng `toUtc()` trên giá trị này; so thời điểm thật thì lấy `clock().toUtc()`).
+DateTime viewerWall(DateTime clockNow, String? profileTz) {
+  if (profileTz == null) return clockNow;
+  final w = wallTime(clockNow.toUtc(), profileTz);
   return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
-});
+}
+
+/// "Bây giờ" cho lịch (ngày "hôm nay", đường bây giờ) theo giờ tường của người xem (xem [viewerWall]).
+final viewerNowProvider = Provider<DateTime>((ref) => viewerWall(ref.watch(nowProvider), ref.watch(profileTzProvider)));

@@ -1,3 +1,4 @@
+import '../../core/state/today.dart';
 import '../../core/widgets/route_guard.dart';
 import '../../data/errors/err_code.dart';
 import 'dart:async';
@@ -255,7 +256,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     final members = await ref.read(membersProvider.future);
     if (!mounted) return;
     final tz = ref.read(viewerTzProvider);
-    final today = ref.read(clockProvider)();
+    final today = readViewerToday(ref);
     final r = await showAssignTaskSheet(
       context,
       taskTitle: b.text.trim().isEmpty ? context.l10n.edPageTodo : b.text.trim(),
