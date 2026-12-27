@@ -39,6 +39,15 @@ void main() {
     });
   }
 
+  // Rà nút "chỉ hiện thông báo": app chưa có plugin mở Cài đặt hệ thống hay trình duyệt/email, nên chữ không được hứa mở chúng.
+  for (final lang in ['vi', 'en', 'ja']) {
+    test('app_$lang.arb: không hứa mở Cài đặt hệ thống / xác nhận mở liên kết khi app không làm', () {
+      final arb = jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
+      expect(arb.values.whereType<String>(), isNot(anyOf(contains('Mở Cài đặt'), contains('Open Settings'), contains('設定を開く'))));
+      expect(arb['calLocationNote'], isNot(matches(RegExp('xác nhận|confirmation|確認'))));
+    });
+  }
+
   Future<void> pump(WidgetTester tester, Widget page, {required String lang, bool dark = false, bool real = true, AppEnv? env}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
