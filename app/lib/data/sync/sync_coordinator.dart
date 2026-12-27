@@ -145,6 +145,9 @@ class SyncCoordinator {
     } catch (_) {}
   }
 
+  /// Lượt đẩy ở không gian khác (hub) cũng làm số chờ giảm dần trên màn đồng bộ.
+  Future<void> reportProgress() => _progress();
+
   /// Đọc lại số đếm từ hàng đợi và đặt trạng thái nghỉ (ngoại tuyến / chờ xử lý / đã đồng bộ).
   Future<void> refresh() async {
     final OutboxCounts c;
