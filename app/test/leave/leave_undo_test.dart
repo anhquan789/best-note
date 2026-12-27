@@ -170,13 +170,13 @@ void main() {
     expect(tester.widget<TextField>(find.byType(TextField).first).controller!.text, 'chữ sắp xóa');
   });
 
-  testWidgets('thẻ: nút Chọn màu sau khi rời trang không lỗi', (tester) async {
+  testWidgets('thẻ: rời trang thì cất thông báo có nút Chọn màu', (tester) async {
     final router = await openPage(tester, (_) => const TagsPage());
     await tester.enterText(find.byType(TextField).first, 'dự-án');
     await tester.pump();
     await press(tester, find.text(vi.tagsCreateTag('dự-án')));
     await leave(tester, router);
-    final action = find.widgetWithText(SnackBarAction, vi.tagsPickColor);
-    if (action.evaluate().isNotEmpty) await tapAction(tester, vi.tagsPickColor);
+    expect(find.widgetWithText(SnackBarAction, vi.tagsPickColor), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 }
