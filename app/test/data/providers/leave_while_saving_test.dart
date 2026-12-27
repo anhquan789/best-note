@@ -2,13 +2,25 @@ import 'dart:async';
 
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/data/comments/comments.dart';
+import 'package:best_note/data/models/note_attachment.dart';
+import 'package:best_note/data/models/share_link.dart';
+import 'package:best_note/data/share/share_links.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/fake/fake_attachments_repository.dart';
+import 'package:best_note/data/fake/fake_comments_repository.dart';
+import 'package:best_note/data/fake/fake_share_link_gateway.dart';
+import 'package:best_note/data/fake/fake_share_repository.dart';
 import 'package:best_note/data/meeting/meeting_notes.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/models/note_template.dart';
+import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/data/providers/comments_providers.dart';
+import 'package:best_note/data/providers/share_link_providers.dart';
+import 'package:best_note/data/providers/share_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/event_notes_providers.dart';
 import 'package:best_note/data/providers/folders_providers.dart';
@@ -21,6 +33,42 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:flutter_test/flutter_test.dart';
+
+final _gate = <Completer<void>>[];
+Future<void> _wait() => _gate.isEmpty ? Future<void>.value() : _gate.last.future;
+
+class _Comments extends FakeCommentsRepository {
+  @override
+  Future<void> save(CommentThread thread) async {
+    await _wait();
+    await super.save(thread);
+  }
+}
+
+class _Files extends FakeAttachmentsRepository {
+  _Files() : super(seed: false);
+  @override
+  Future<NoteAttachment> add(String noteId, {required String name, required int sizeBytes, String localPath = ''}) async {
+    await _wait();
+    return super.add(noteId, name: name, sizeBytes: sizeBytes, localPath: localPath);
+  }
+}
+
+class _Share extends FakeShareRepository {
+  @override
+  Future<ShareLink> enablePublic(String noteId) async {
+    await _wait();
+    return super.enablePublic(noteId);
+  }
+}
+
+class _Links extends FakeShareLinkGateway {
+  @override
+  Future<IssuedLink> issue({required LinkKind kind, required String targetId, WorkspaceRole? role, Duration? ttl, int? maxUses, DateTime? occurrenceUtc}) async {
+    await _wait();
+    return super.issue(kind: kind, targetId: targetId, role: role, ttl: ttl, maxUses: maxUses, occurrenceUtc: occurrenceUtc);
+  }
+}
 
 class _Owner extends CurrentRoleNotifier {
   @override
@@ -132,4 +180,67 @@ void main() {
     await leaveWhile(eventNotesProvider, () => c.read(eventNotesProvider.future), () => c.read(eventNotesProvider.notifier).unlinkNote('n'));
     expect(await count('SELECT event_id FROM event_notes'), 0);
   });
+  group('kho ngoài máy (bình luận, tệp, chia sẻ, mời)', () {
+    late ProviderContainer r;
+    late _Comments comments;
+    late _Files files;
+
+    setUp(() {
+      _gate.clear();
+      comments = _Comments();
+      files = _Files();
+      r = ProviderContainer(overrides: [
+        currentRoleProvider.overrideWith(_Owner.new),
+        clockProvider.overrideWithValue(() => now),
+        commentsRepositoryProvider.overrideWithValue(comments),
+        attachmentsRepositoryProvider.overrideWithValue(files),
+        shareRepositoryProvider.overrideWithValue(_Share()),
+        inviteLinkGatewayProvider.overrideWithValue(_Links()),
+      ]);
+      addTearDown(r.dispose);
+    });
+
+    Future<void> leave<T>(ProviderListenable<AsyncValue<T>> provider, Future<T> Function() loaded, Future<Object?> Function() write) async {
+      final screen = r.listen(provider, (_, _) {});
+      await loaded();
+      final gate = Completer<void>();
+      _gate.add(gate);
+      Object? error;
+      final done = () async {
+        try {
+          await write();
+        } catch (e) {
+          error = e;
+        }
+      }();
+      screen.close();
+      await r.pump();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      gate.complete();
+      await done;
+      expect(error, isNull);
+    }
+
+    test('bình luận: thêm', () async {
+      final p = commentThreadsProvider('n');
+      await leave(p, () => r.read(p.future), () => r.read(p.notifier).addThread(const DocBlock(id: 'b', kind: DocBlockKind.paragraph, text: 'chữ'), 'hay'));
+      expect(await comments.load('n'), hasLength(1));
+    });
+
+    test('tệp đính kèm: thêm', () async {
+      final p = attachmentsProvider('n');
+      await leave(p, () => r.read(p.future), () => r.read(p.notifier).add(name: 'a.png', sizeBytes: 10));
+      expect(await files.list('n'), hasLength(1));
+    });
+
+    test('đổi quyền: bật liên kết công khai', () async {
+      final p = shareProvider('n');
+      await leave(p, () => r.read(p.future), () => r.read(p.notifier).enablePublic());
+    });
+
+    test('đổi quyền: tạo liên kết mời', () async {
+      await leave(inviteLinksProvider, () => r.read(inviteLinksProvider.future), () => r.read(inviteLinksProvider.notifier).create(role: WorkspaceRole.editor, ttl: LinkTtl.values.first));
+    });
+  });
+
 }
