@@ -194,6 +194,22 @@ void main() {
       expect(gw.sent.map((o) => pl(o)['title']), ['A', 'B']);
       expect(await db.outbox.counts().then((c) => c.total), 0);
     });
+
+    test('không gian chung: màn hình và bộ đồng bộ dùng hai khung nhìn khác nhau thì bản gõ thêm lúc đang gửi vẫn tới nơi', () async {
+      final screen = AppDatabase.view(db, 'w1'), hub = AppDatabase.view(db, 'w1'); // như appDatabaseProvider và WorkspaceHub
+      final typing = OutboxRecorder(screen, now: () => t0, newOpId: () => 's${++n}');
+      Future<void> type(String title) => typing.record(entity: 'note', entityId: 'n1', kind: OutboxKind.update, payload: {'title': title}, baseRevision: -1);
+      final gw = _SlowGateway();
+      final engine = SyncEngine(db: hub, gateway: gw, now: () => DateTime.utc(2026, 12, 1), jitter: () => 0.5);
+      await type('A');
+      final running = engine.syncOnce();
+      await gw.started.future;
+      await type('B');
+      gw.release.complete();
+      await running;
+      await engine.syncOnce();
+      expect(gw.sent.map((o) => pl(o)['title']), ['A', 'B'], reason: 'B không được gộp vào bản đang bay rồi bị xóa theo nó');
+    });
   });
 }
 

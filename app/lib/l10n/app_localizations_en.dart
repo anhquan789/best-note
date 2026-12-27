@@ -4345,8 +4345,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importUndo => 'Undo';
 
   @override
-  String get importUndone =>
-      'Import undone: notes moved to the trash; the events, tasks and templates it created were deleted.';
+  String get importUndoneAll =>
+      'Import undone: everything it created was deleted. Your original file is untouched.';
+
+  @override
+  String importUndoneTrash(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Import undone: $count notes moved to the trash, the rest deleted.',
+      one: 'Import undone: 1 note moved to the trash, the rest deleted.',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get importErrTooLarge =>
