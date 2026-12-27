@@ -44,8 +44,6 @@ class _Txn implements DocTxn {
 
   @override
   void set(String path, Map<String, Object?> data, {bool merge = true}) => inner.set(path, data, merge: merge);
-  @override
-  void delete(String path) => inner.delete(path);
 }
 
 /// Q313: một thao tác hỏng ở không gian chung không được chặn thay đổi của người khác trong không gian đó.
