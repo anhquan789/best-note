@@ -70,9 +70,6 @@ class PullEngine {
   String get _base => 'workspaces/${workspaceIdOverride ?? personalWorkspaceId(uid)}';
 
   /// Các bộ sưu tập kéo về, theo thứ tự áp dụng.
-  /// Khóa trong danh sách hoãn cho ghi chú đã ghi nhưng thiếu thẻ hay thư mục chưa kéo về (Q370).
-  static const noteRefs = 'noteRefs';
-
   static const collections = ['folders', 'tags', 'templates', 'notes', 'events', 'tasks', 'eventNotes'];
 
   /// Tên thực thể trong outbox của từng bộ sưu tập (liên kết sự kiện–ghi chú dùng khóa riêng nên kiểm thao tác chờ ngay trong [_eventNote]).
@@ -106,6 +103,7 @@ class PullEngine {
           throw const RemoteUnavailable();
         }
         if (page.isEmpty) break;
+        if (entity == 'folders' || entity == 'tags') _purgedRefs.addAll([for (final d in page) if (d.data['purged'] == true) d.id]);
         final last = page.last;
         final next = DocCursor(last.data['updatedAt']! as DateTime, last.id);
         await db.transaction(() async {
@@ -121,7 +119,7 @@ class PullEngine {
                   applied++;
                 case _Outcome.partial:
                   applied++;
-                  await db.syncDeferred.add(noteRefs, d.id);
+                  await db.syncDeferred.add(SyncDeferredDao.noteRefs, d.id);
                 case _Outcome.removed:
                   removed++;
                 case _Outcome.skipped:
@@ -280,7 +278,7 @@ class PullEngine {
   Future<({int applied, int removed})> _retryDeferred(String entity) async {
     var applied = 0, removed = 0;
     final waiting = [
-      for (final key in [entity, if (entity == 'notes') noteRefs])
+      for (final key in [entity, if (entity == 'notes') SyncDeferredDao.noteRefs])
         for (final id in await db.syncDeferred.all(key)) (key, id),
     ];
     for (final (key, id) in waiting) {
@@ -301,7 +299,13 @@ class PullEngine {
         _checkCancelled();
         try {
           final o = await _apply(entity, DocSnap(path: path, data: data!), force: true);
-          if (o == _Outcome.applied) applied++;
+          if (o == _Outcome.applied || o == _Outcome.partial) applied++;
+          if (o == _Outcome.partial) {
+            // Lại có bản mới hơn mà vẫn thiếu: nhớ tiếp cho lượt sau.
+            await db.syncDeferred.add(SyncDeferredDao.noteRefs, id);
+            if (key != SyncDeferredDao.noteRefs) await db.syncDeferred.remove(key, id);
+            return;
+          }
           if (o == _Outcome.removed) removed++;
           if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(key, id);
         } on Exception catch (e) {
@@ -333,12 +337,18 @@ class PullEngine {
     final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
     await db.notes.upsert(_noteRecord(id, data, rev, existing: existing, folderIds: {if (folderOk) folderId}, tagIds: haveTags));
     // Thẻ, thư mục tạo trên máy khác giữa lúc kéo: ghi chú giữ số revision này nên không nhớ thì không bao giờ gắn lại (Q370).
-    // Chỉ tải lại một lần: tham chiếu tới thứ đã xóa thật thì thôi.
-    return !force && _missingRefs(data, {if (folderOk) folderId}, haveTags) ? _Outcome.partial : _Outcome.applied;
+    // Mỗi bản chỉ tải lại một lần: tham chiếu tới thứ đã xóa thật thì thôi.
+    return (!force || existing?.doc.revision != rev) && _missingRefs(data, {if (folderOk) folderId}, haveTags) ? _Outcome.partial : _Outcome.applied;
   }
 
-  bool _missingRefs(Map<String, Object?> data, Set<String> folders, Set<String> tags) =>
-      (data['folderId'] is String && data['folderId'] != '' && !folders.contains(data['folderId'])) || (data['tagIds'] is List && (data['tagIds']! as List).any((t) => t is String && !tags.contains(t)));
+  /// Thư mục, thẻ mà lượt kéo này thấy đã xóa hẳn: ghi chú còn trỏ tới chúng thì không cần chờ (máy mới kéo lần đầu khỏi đọc lại từng ghi chú).
+  final _purgedRefs = <String>{};
+
+  bool _missingRefs(Map<String, Object?> data, Set<String> folders, Set<String> tags) {
+    bool missing(Object? id, Set<String> have) => id is String && id.isNotEmpty && !have.contains(id) && !_purgedRefs.contains(id);
+    final wanted = data['tagIds'];
+    return missing(data['folderId'], folders) || wanted is List && wanted.any((t) => missing(t, tags));
+  }
 
   Future<_Outcome> _tag(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;

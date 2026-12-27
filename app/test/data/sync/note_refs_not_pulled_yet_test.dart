@@ -135,6 +135,6 @@ void main() {
     await put('tags/t', {'purged': true});
     await put('notes/n', doc(2, tags: ['t']));
     await d.sync();
-    expect(await d.db.syncDeferred.all(PullEngine.noteRefs), isEmpty);
+    expect(await d.db.syncDeferred.all(SyncDeferredDao.noteRefs), isEmpty);
   });
 }
