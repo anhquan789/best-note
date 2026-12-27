@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -118,5 +120,39 @@ void main() {
   testWidgets('cả chuỗi: hỏng lúc hoàn tất thì không để lại gì', (tester) async {
     final db = await open(tester, rrule: 'FREQ=WEEKLY', occurrence: true);
     await expectFailsCleanly(tester, db, 'event-note-create-series', await real(tester, () => failCommit(db)));
+  });
+
+  /// Bấm nút khi DB đang bận, rời trang, rồi mới cho DB chạy tiếp: việc ghi diễn ra sau khi trang đã đóng.
+  Future<void> leaveWhileSaving(WidgetTester tester, AppDatabase db) async {
+    final gate = Completer<void>();
+    final busy = db.transaction(() => gate.future);
+    await settle(tester);
+    final router = GoRouter.of(tester.element(find.byType(CalendarEventPage)));
+    await tester.tap(find.byKey(const Key('event-note-create')));
+    router.go('/notes/edit/khac');
+    await settle(tester);
+    expect(find.byType(CalendarEventPage), findsNothing);
+    gate.complete();
+    await real(tester, () => busy);
+    await settle(tester);
+    expect(tester.takeException(), isNull);
+  }
+
+  testWidgets('rời trang trong lúc lưu: ghi chú vẫn được tạo và gắn trọn vẹn', (tester) async {
+    final db = await open(tester);
+    await leaveWhileSaving(tester, db);
+    final s = await real(tester, () => state(db));
+    expect((s.$1, s.$4.isNotEmpty), (1, true));
+    expect(find.byType(SnackBar), findsNothing);
+  });
+
+  testWidgets('rời trang rồi mới hỏng: báo ở trang đang mở, không lỗi ngầm, không để lại gì', (tester) async {
+    final db = await open(tester);
+    for (final t in await real(tester, () => failCommit(db))) {
+      await real(tester, () => db.customStatement(t));
+    }
+    await leaveWhileSaving(tester, db);
+    expect(find.byType(SnackBar), findsOneWidget);
+    expect((await real(tester, () => state(db))).$1, 0);
   });
 }
