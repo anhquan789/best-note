@@ -2440,6 +2440,8 @@
   "attachmentActionFailed": "Couldn't do that. Try again later.",
   "imageDeleteFailed": "Couldn't remove the image. Try again later.",
   "authChooseSignedIn": "Signed in",
+  "authChooseSignedInTrial": "Using this device only (not signed in to an account)",
+  "authChooseJoinHintTrial": "The trial build has no server yet, so invitations cannot be opened. You can still create a workspace on this device.",
   "authChooseTitle": "How do you want to start?",
   "authChooseLead": "You need a workspace to keep calendars and notes together with your team.",
   "authChooseLater": "Later — go to the app first",
@@ -3983,5 +3985,6 @@
   "exportLimitKeep": "You can still create the file to keep.",
   "exportLimitUnzipped": "The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back.",
   "dbWriteFailed": "Couldn't save the change on this device. Please try again.",
+  "errDiskFull": "This device is out of storage. Free up some space, then try again. Your data is untouched.",
   "syncQueueMore": "{count} more changes"
 }

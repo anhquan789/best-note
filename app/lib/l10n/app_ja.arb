@@ -2440,6 +2440,8 @@
   "attachmentActionFailed": "実行できませんでした。後でもう一度お試しください。",
   "imageDeleteFailed": "画像を削除できませんでした。後でもう一度お試しください。",
   "authChooseSignedIn": "ログインしました",
+  "authChooseSignedInTrial": "この端末のみで利用中（アカウント未ログイン）",
+  "authChooseJoinHintTrial": "試用版にはまだサーバーがないため、招待は開けません。この端末上でワークスペースを作成することはできます。",
   "authChooseTitle": "どのように始めますか？",
   "authChooseLead": "チームでカレンダーとノートを共有するには、ワークスペースが必要です。",
   "authChooseLater": "あとで — まずアプリへ",
@@ -3983,5 +3985,6 @@
   "exportLimitKeep": "保管用のファイルは作成できます。",
   "exportLimitUnzipped": "展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。",
   "dbWriteFailed": "この端末に変更を保存できませんでした。もう一度お試しください。",
+  "errDiskFull": "端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。",
   "syncQueueMore": "ほか{count}件の変更"
 }

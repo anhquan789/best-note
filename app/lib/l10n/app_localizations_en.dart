@@ -8289,6 +8289,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authChooseSignedIn => 'Signed in';
 
   @override
+  String get authChooseSignedInTrial =>
+      'Using this device only (not signed in to an account)';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      'The trial build has no server yet, so invitations cannot be opened. You can still create a workspace on this device.';
+
+  @override
   String get authChooseTitle => 'How do you want to start?';
 
   @override
@@ -13749,6 +13757,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dbWriteFailed =>
       'Couldn\'t save the change on this device. Please try again.';
+
+  @override
+  String get errDiskFull =>
+      'This device is out of storage. Free up some space, then try again. Your data is untouched.';
 
   @override
   String syncQueueMore(int count) {

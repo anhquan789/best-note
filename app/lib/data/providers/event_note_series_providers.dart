@@ -58,7 +58,7 @@ Future<T> noteLinkTransaction<T>(Ref ref, Future<T> Function() body) async {
   } catch (e) {
     ref.invalidate(eventNotesProvider);
     ref.read(localWriteTickProvider.notifier).bump(); // lịch đọc lại lặng lẽ, không nháy
-    throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+    throw e is CalendarException ? e : CalendarException(failCode(e, ErrCode.noteLinkFailed).msg);
   } finally {
     release();
   }
@@ -102,8 +102,8 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
       final NoteDocument saved;
       try {
         saved = await docs.create(record.doc.copyWith(revision: 0));
-      } catch (_) {
-        throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
+      } catch (e) {
+        throw CalendarException(failCode(e, ErrCode.noteSaveRetryOnline).msg);
       }
       try {
         await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: occurrence, noteId: saved.id));
@@ -111,7 +111,7 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
         try {
           await docs.discard(saved.id);
         } catch (_) {}
-        throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+        throw e is CalendarException ? e : CalendarException(failCode(e, ErrCode.noteLinkFailed).msg);
       }
       return saved.id;
     });
