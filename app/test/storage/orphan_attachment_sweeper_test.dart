@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/storage/orphan_attachment_sweeper.dart';
+import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
-import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -116,7 +116,7 @@ void main() {
   });
 
   group('lịch chạy khi mở app', () {
-    test('không chạy ngay lúc mở app; chạy một lần sau độ trễ; xong thì không chạy lại', () async {
+    testWidgets('không chạy ngay lúc mở app; chạy một lần sau độ trễ; xong thì không chạy lại', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       var calls = 0;
@@ -125,40 +125,31 @@ void main() {
         return (done: true, removed: 3);
       }
 
-      fakeAsync((async) {
-        scheduleOrphanSweep(prefs, run, delay: const Duration(seconds: 30));
-        async.elapse(const Duration(seconds: 29));
-        expect(calls, 0, reason: 'không làm chậm lúc mở app');
-        async.elapse(const Duration(seconds: 2));
-        async.flushMicrotasks();
-        expect(calls, 1);
-      });
-      await Future<void>.delayed(Duration.zero);
-      fakeAsync((async) {
-        scheduleOrphanSweep(prefs, run, delay: const Duration(seconds: 30));
-        async.elapse(const Duration(minutes: 5));
-        expect(calls, 1, reason: 'đã dọn xong một lần thì thôi');
-      });
+      scheduleOrphanSweep(prefs, run, delay: const Duration(seconds: 30));
+      await tester.pump(const Duration(seconds: 29));
+      expect(calls, 0, reason: 'không làm chậm lúc mở app');
+      await tester.pump(const Duration(seconds: 2));
+      expect(calls, 1);
+      await tester.runAsync(() => Future<void>.delayed(Duration.zero));
+      scheduleOrphanSweep(prefs, run, delay: const Duration(seconds: 30));
+      await tester.pump(const Duration(minutes: 5));
+      expect(calls, 1, reason: 'đã dọn xong một lần thì thôi');
     });
 
-    test('chưa xong (lỗi đọc) thì lần mở sau thử lại', () async {
+    testWidgets('chưa xong hoặc lỗi thì lần mở sau thử lại', (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       var calls = 0;
-      fakeAsync((async) {
-        scheduleOrphanSweep(prefs, () async {
-          calls++;
-          return (done: false, removed: 0);
-        }, delay: Duration.zero);
-        async.elapse(const Duration(seconds: 1));
-      });
-      fakeAsync((async) {
-        scheduleOrphanSweep(prefs, () async {
-          calls++;
-          throw StateError('x');
-        }, delay: Duration.zero);
-        async.elapse(const Duration(seconds: 1));
-      });
+      scheduleOrphanSweep(prefs, () async {
+        calls++;
+        return (done: false, removed: 0);
+      }, delay: Duration.zero);
+      await tester.pump(const Duration(seconds: 1));
+      scheduleOrphanSweep(prefs, () async {
+        calls++;
+        throw StateError('x');
+      }, delay: Duration.zero);
+      await tester.pump(const Duration(seconds: 1));
       expect(calls, 2);
     });
   });
