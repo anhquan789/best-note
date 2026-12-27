@@ -8,6 +8,7 @@ import '../export/json_export.dart';
 import '../export/note_export.dart';
 import '../export/workspace_archive.dart';
 import '../export/zip_store.dart';
+import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import '../models/calendar_event.dart';
 import '../models/day_task.dart';
 import '../models/folder.dart';
@@ -114,7 +115,7 @@ class _Reader {
       unreadable += lost.length;
       final data = WorkspaceExport(
         // Không đưa mã không gian vào đường dẫn: mã không gian cá nhân chứa mã tài khoản.
-        workspaceName: wid.startsWith('p_') ? 'ca-nhan' : 'khong-gian-chung-${++shared}',
+        workspaceName: isPersonalWorkspaceId(wid) ? 'ca-nhan' : 'khong-gian-chung-${++shared}',
         exportedAt: now,
         folders: await _list<Folder>(view.folders.all),
         tags: await _list<Tag>(view.tags.all),
