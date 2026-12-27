@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 /// Q339: lời trên màn "Trước khi xóa" và màn xong phải khớp với mã: xóa tài khoản KHÔNG đụng dữ liệu trên máy
 /// (`AccountDeleter`), chỉ Apple được thu hồi quyền, và không có đẩy thông báo/lịch Google bị ngắt ở luồng này.
 void main() {
-  const erase = r'dữ liệu trên máy bị xóa|erased|data on the device is erased|端末内のデータが消去|端末から削除|removed from this device|đã bị xóa khỏi thiết bị';
+  const erase = r'dữ liệu trên máy bị xóa|data on the device is erased|erased from|端末内のデータが消去|端末から削除|removed from this device|đã bị xóa khỏi thiết bị';
   for (final lang in ['vi', 'en', 'ja']) {
     final l = lookupAppLocalizations(Locale(lang));
     test('$lang: màn thông tin không nói dữ liệu trên máy bị xóa (mâu thuẫn với màn xong)', () {

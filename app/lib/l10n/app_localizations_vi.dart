@@ -8159,11 +8159,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelDone1 =>
-      'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này';
+      'Bản thử: chưa xóa gì thật, bạn chỉ bị đăng xuất khỏi thiết bị này';
 
   @override
   String get authDelDone2 =>
-      'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn';
+      'Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ';
 
   @override
   String get authDelDone3 =>
@@ -8214,14 +8214,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelInfo4Text =>
-      'Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau.';
+      'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa. (Nội dung chờ duyệt.)';
 
   @override
-  String get authDelInfo5Title => 'Thiết bị này ngừng nhận thông báo';
+  String get authDelInfo5Title => 'Bạn bị đăng xuất, dữ liệu trên máy được giữ';
 
   @override
   String get authDelInfo5Text =>
-      'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.';
+      'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. (Nội dung chờ duyệt.)';
 
   @override
   String get authDelInfoTitle => 'Xóa tài khoản';

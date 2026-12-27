@@ -14610,13 +14610,13 @@ abstract class AppLocalizations {
   /// No description provided for @authDelDone1.
   ///
   /// In vi, this message translates to:
-  /// **'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này'**
+  /// **'Bản thử: chưa xóa gì thật, bạn chỉ bị đăng xuất khỏi thiết bị này'**
   String get authDelDone1;
 
   /// No description provided for @authDelDone2.
   ///
   /// In vi, this message translates to:
-  /// **'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn'**
+  /// **'Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ'**
   String get authDelDone2;
 
   /// No description provided for @authDelDone3.
@@ -14700,19 +14700,19 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo4Text.
   ///
   /// In vi, this message translates to:
-  /// **'Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau.'**
+  /// **'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa. (Nội dung chờ duyệt.)'**
   String get authDelInfo4Text;
 
   /// No description provided for @authDelInfo5Title.
   ///
   /// In vi, this message translates to:
-  /// **'Thiết bị này ngừng nhận thông báo'**
+  /// **'Bạn bị đăng xuất, dữ liệu trên máy được giữ'**
   String get authDelInfo5Title;
 
   /// No description provided for @authDelInfo5Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.'**
+  /// **'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. (Nội dung chờ duyệt.)'**
   String get authDelInfo5Text;
 
   /// No description provided for @authDelInfoTitle.

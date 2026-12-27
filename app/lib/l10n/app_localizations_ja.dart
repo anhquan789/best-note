@@ -7836,10 +7836,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelHoldLabel => '長押ししてアカウントを削除';
 
   @override
-  String get authDelDone1 => 'プロフィールと個人データをこの端末から削除しました';
+  String get authDelDone1 => '試用版：実際には何も削除されず、この端末からログアウトしただけです';
 
   @override
-  String get authDelDone2 => 'Googleログインの権限を取り消しました — アプリにあなたのトークンは残っていません';
+  String get authDelDone2 => 'このビルドにはサーバーがないため、ログイン権限は取り消されていません';
 
   @override
   String get authDelDone3 => 'ワークスペースから退出しました。あなたが書いた内容はチームに残ります';
@@ -7887,14 +7887,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authDelInfo4Text =>
-      'アプリに付与したGoogle/Appleログインの権限は取り消され、Googleカレンダー（連携している場合）も切断されます。取り消しに失敗した場合は、後で再試行します。';
+      'Appleでログインしている場合、アプリに付与したAppleでサインインの権限は取り消されます。取り消しに失敗すると削除は中断され、再試行できます。Googleログインはアカウント削除により使えなくなるだけです。（レビュー待ち）';
 
   @override
-  String get authDelInfo5Title => 'この端末への通知が停止します';
+  String get authDelInfo5Title => 'ログアウトされますが、端末のデータは残ります';
 
   @override
   String get authDelInfo5Text =>
-      'ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います。';
+      'この端末からログアウトされます。端末にあるデータは消去されません。削除されるのはサーバー上のデータだけです。サーバーでの完全削除はプライバシーポリシーに従います。（レビュー待ち）';
 
   @override
   String get authDelInfoTitle => 'アカウントを削除';

@@ -119,7 +119,7 @@ function off(){return TCN.params.offline==='1'}
 function render(){
   clean=TCN.params.state==='clean';var n=clean?0:pend;
   $1('#loPend').classList.toggle('hide',clean);
-  $1('#loLead').textContent=clean?L('Mọi thay đổi đã được đồng bộ. Dữ liệu trên máy sẽ được xóa khỏi thiết bị này.','Everything is synced. Data on this device will be removed.','すべて同期済みです。この端末のデータは削除されます。'):
+  $1('#loLead').textContent=clean?L('Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy.','Everything is synced. Data of the account stays on this device; sign in again to see it.','すべて同期済みです。アカウントのデータはこの端末に残ります。再ログインすれば表示されます。'):
     off()?L('Bạn đang ngoại tuyến nên chưa gửi được thay đổi. Bạn vẫn đăng xuất được, nhưng các thay đổi này sẽ mất.','You’re offline, so changes can’t be sent. You can still sign out, but they will be lost.','オフラインのため変更を送信できません。ログアウトはできますが、これらの変更は失われます。'):L('Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.','Some changes haven’t reached the server. Sync first so nothing is lost.','サーバーに未送信の変更があります。失わないよう、先に同期してください。');
   $1('#loNum').textContent=n;$1('#loCntT').textContent=n?L(n+' thay đổi chưa đồng bộ',n+' unsynced changes',n+'件の未同期の変更'):L('Đã đồng bộ hết','All synced','すべて同期済み');
   $1('.lo-count').classList.toggle('clear',!n);$1('#loBar').style.width=(n?0:100)+'%';
