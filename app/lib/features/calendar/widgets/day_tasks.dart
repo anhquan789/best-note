@@ -1,3 +1,4 @@
+import '../../../core/widgets/busy_lock.dart';
 import '../../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/error_l10n.dart';
@@ -201,7 +202,7 @@ class _AddTaskSheet extends ConsumerStatefulWidget {
   ConsumerState<_AddTaskSheet> createState() => _AddTaskSheetState();
 }
 
-class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
+class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> with CloseWhenShown {
   final _ctrl = TextEditingController();
   // Một mã cho mỗi lần soạn: bấm Thêm lại sau lỗi mạng gửi cùng mã nên không tạo trùng.
   late final String _id = ref.read(taskIdProvider)();
@@ -236,7 +237,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
     try {
       await ref.read(tasksProvider.notifier).create(_ctrl.text, widget.day, id: _id, timeMinutes: _time);
       ref.read(hapticsProvider).success();
-      if (mounted && isOnTop(context)) Navigator.of(context).pop();
+      closeWhenShown();
     } on TaskException catch (e) {
       if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
@@ -257,7 +258,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Semantics(header: true, child: Text(context.l10n.dayAddTaskTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
@@ -271,7 +272,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
             alignment: Alignment.centerLeft,
             child: TextField(
               controller: _ctrl,
-              enabled: !_busy,
+              readOnly: _busy,
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submit(),
               style: ts(t.ink, AppTokens.tBody),
@@ -297,7 +298,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
           ]),
           const SizedBox(height: AppTokens.s4),
           PillButton(label: _busy ? '…' : context.l10n.dayAdd, leading: _busy ? null : 'plus', onTap: _busy ? null : _submit),
-        ]),
+        ])),
       ),
     );
   }

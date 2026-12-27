@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/route_guard.dart';
 import '../../l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -58,11 +59,12 @@ class QuickEventSheet extends ConsumerStatefulWidget {
 
 String _repeatCaption(AppLocalizations l, String rrule) => rrule.contains('DAILY') ? l.calQuickRepeatDaily : rrule.contains('MONTHLY') ? l.calQuickRepeatMonthly : rrule.contains('YEARLY') ? l.calQuickRepeatYearly : l.calQuickRepeatWeekly;
 
-class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
+class _QuickEventSheetState extends ConsumerState<QuickEventSheet> with CloseWhenShown {
   static const _baseDurations = [15, 30, 60, 120];
   late final List<int> _durations;
 
   final _ctrl = TextEditingController();
+  final _focus = FocusNode();
   late DateTime _baseDay;
   late final int _baseStart;
   int _duration = 60;
@@ -91,6 +93,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   @override
   void dispose() {
     _ctrl.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -168,6 +171,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     final tz = ref.read(viewerTzProvider);
     final startUtc = _startUtc(tz);
     final offline = ref.read(offlineProvider);
+    final typing = _focus.hasFocus;
     setState(() {
       _busy = true;
       _error = null;
@@ -178,7 +182,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       widget.messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calQuickCreated(saved.title))));
-      if (mounted && isOnTop(context)) Navigator.of(context).pop();
+      closeWhenShown();
     } on CalendarException catch (e) {
       if (!mounted || isClosed(context)) {
         widget.messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
@@ -187,6 +191,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
           _busy = false;
           _error = context.l10n.errMsg(e.message);
         });
+        if (typing) WidgetsBinding.instance.addPostFrameCallback((_) { if (mounted) _focus.requestFocus(); }); // ô bị tắt lúc lưu nên mất con trỏ: trả lại
       }
     }
   }
@@ -225,7 +230,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Text(context.l10n.calQuickTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25)),
@@ -248,6 +253,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
               child: TextField(
                 controller: _ctrl,
                 enabled: !_busy,
+                focusNode: _focus,
                 autofocus: false,
                 textInputAction: TextInputAction.done,
                 onSubmitted: (_) => _save(),
@@ -310,7 +316,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
             Expanded(child: PillButton(label: context.l10n.calQuickMore, kind: BtnKind.outline, onTap: canEdit && !_busy ? _moreDetails : null)),
             if (canEdit) ...[const SizedBox(width: AppTokens.s3), Expanded(child: PillButton(label: _busy ? '…' : context.l10n.calQuickSave, leading: _busy ? null : 'check', onTap: _busy ? null : _save))],
           ]),
-        ]),
+        ])),
       ),
     );
   }

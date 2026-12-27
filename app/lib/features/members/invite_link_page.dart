@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../l10n/role_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -107,28 +108,33 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
         Text(workspace, style: ts(t.ink3, AppTokens.tSm, w: FontWeight.w700)),
         Semantics(header: true, child: Text(code ? context.l10n.inviteCodeHeadline : context.l10n.linkShareInviteHeadline, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
         const SizedBox(height: AppTokens.s4),
-        Text(context.l10n.linkShareRoleLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
-        const SizedBox(height: AppTokens.s2),
-        Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          for (final r in inviteLinkRoles) KeyedSubtree(key: Key('role-${r.name}'), child: RoleFilterChip(label: context.l10n.roleName(r), selected: _role == r, onTap: () => setState(() => _role = r))),
-        ]),
-        const SizedBox(height: AppTokens.s2),
-        Text(code ? context.l10n.linkShareRoleNoAdminCode : context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
-        const SizedBox(height: AppTokens.s4),
-        Text(context.l10n.linkShareTtlLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
-        const SizedBox(height: AppTokens.s2),
-        Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
-          for (final l in LinkTtl.values) KeyedSubtree(key: Key('ttl-${l.name}'), child: RoleFilterChip(label: ttlLabels[l]!, selected: _ttl == l, onTap: () => setState(() => _ttl = l))),
-        ]),
-        const SizedBox(height: AppTokens.s4),
-        Text(context.l10n.linkShareMessageLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
-        const SizedBox(height: AppTokens.s1),
-        Container(
-          constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
-          alignment: Alignment.centerLeft,
-          padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
-          decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
-          child: TextField(key: const Key('invite-message'), controller: _msg, maxLength: 140, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.linkShareMessageHint)),
+        BusyLock(
+          busy: _busy,
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(context.l10n.linkShareRoleLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+          const SizedBox(height: AppTokens.s2),
+          Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+            for (final r in inviteLinkRoles) KeyedSubtree(key: Key('role-${r.name}'), child: RoleFilterChip(label: context.l10n.roleName(r), selected: _role == r, onTap: () => setState(() => _role = r))),
+          ]),
+          const SizedBox(height: AppTokens.s2),
+          Text(code ? context.l10n.linkShareRoleNoAdminCode : context.l10n.linkShareRoleNoAdmin, key: const Key('no-admin-note'), style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+          const SizedBox(height: AppTokens.s4),
+          Text(context.l10n.linkShareTtlLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+          const SizedBox(height: AppTokens.s2),
+          Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s2, children: [
+            for (final l in LinkTtl.values) KeyedSubtree(key: Key('ttl-${l.name}'), child: RoleFilterChip(label: ttlLabels[l]!, selected: _ttl == l, onTap: () => setState(() => _ttl = l))),
+          ]),
+          const SizedBox(height: AppTokens.s4),
+          Text(context.l10n.linkShareMessageLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+          const SizedBox(height: AppTokens.s1),
+          Container(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+            decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
+            child: TextField(key: const Key('invite-message'), readOnly: _busy, controller: _msg, maxLength: 140, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.linkShareMessageHint)),
+          ),
+          ]),
         ),
         const SizedBox(height: AppTokens.s1),
         Text(code ? context.l10n.linkShareMessageNoNameCode : context.l10n.linkShareMessageNoName, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),

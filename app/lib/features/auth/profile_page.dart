@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import 'package:best_note/l10n/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -173,7 +174,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s6),
-                children: [
+                children: [BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   Row(children: [
                     SizedBox(
                       width: AppTokens.d96,
@@ -221,7 +222,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                     child: TextField(
                       key: const Key('profile-name'),
                       controller: _name,
-                      enabled: _seeded && !_busy,
+                      enabled: _seeded,
+                      readOnly: _busy,
                       inputFormatters: [LengthLimitingTextInputFormatter(profileNameMax)],
                       style: ts(t.ink, AppTokens.tBody),
                       decoration: const InputDecoration.collapsed(hintText: ''),
@@ -312,7 +314,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   PillButton(label: context.l10n.authProfileLogout, kind: BtnKind.outline, onTap: () => showLogoutSheet(context)),
                   const SizedBox(height: AppTokens.s3),
                   PillButton(label: context.l10n.authDelInfoTitle, kind: BtnKind.dangerSoft, onTap: () => context.push('/delete/info')),
-                ],
+                ]))],
               ),
             ),
             Container(
