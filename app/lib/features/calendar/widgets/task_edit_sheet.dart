@@ -1,3 +1,4 @@
+import '../../../core/widgets/busy_lock.dart';
 import '../../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -44,7 +45,7 @@ class _TaskEditSheet extends ConsumerStatefulWidget {
   ConsumerState<_TaskEditSheet> createState() => _TaskEditSheetState();
 }
 
-class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
+class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> with CloseWhenShown {
   late final _ctrl = TextEditingController(text: widget.task.title);
   late final String _tz = ref.read(viewerTzProvider);
   late final DateTime _openedDay = widget.task.dayIn(_tz);
@@ -75,7 +76,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
     final l10n = context.l10n;
     try {
       await op();
-      if (mounted && isOnTop(context)) Navigator.of(context).pop();
+      closeWhenShown();
     } on TaskException catch (e) {
       if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
@@ -191,7 +192,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
         Flexible(
           child: SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4),
-            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           const SheetGrabber(),
           const SizedBox(height: AppTokens.s3),
           Semantics(header: true, child: Text(l.dayEditTaskTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
@@ -213,7 +214,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rLg), border: Border.all(color: t.line, width: AppTokens.d1p5)),
-              child: TextField(key: const Key('task-title-field'), controller: _ctrl, style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
+              child: TextField(key: const Key('task-title-field'), controller: _ctrl, readOnly: _busy, style: ts(t.ink, AppTokens.tBody), decoration: const InputDecoration.collapsed(hintText: '')),
             ),
           ],
           label(l.dayTaskDate),
@@ -253,14 +254,14 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
               remindChip('60', l.sheetRemind60, 60),
             ]),
           ],
-            ]),
+            ])),
           ),
         ),
         // Lỗi và nút thao tác ghim ở đáy: luôn thấy dù lưới giờ dài.
         Container(
           decoration: BoxDecoration(border: Border(top: BorderSide(color: t.line))),
           padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s3, AppTokens.s5, AppTokens.s4 + MediaQuery.paddingOf(context).bottom),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: _error!)),
             if (_gone) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: PillButton(key: const Key('task-recreate'), label: l.dayRecreateTask, kind: BtnKind.tonal, leading: 'plus', onTap: _busy ? null : _recreate)),
             Row(children: [
@@ -268,7 +269,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
               const SizedBox(width: AppTokens.s2),
               Expanded(child: PillButton(key: const Key('task-save'), label: l.daySaveTask, leading: 'check', onTap: _busy ? null : _save)),
             ]),
-          ]),
+          ])),
         ),
       ]),
     );

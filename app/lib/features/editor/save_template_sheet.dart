@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -33,7 +34,7 @@ class _SaveTemplateBody extends ConsumerStatefulWidget {
   ConsumerState<_SaveTemplateBody> createState() => _SaveTemplateBodyState();
 }
 
-class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
+class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> with CloseWhenShown {
   final _name = TextEditingController();
   String? _error;
   var _busy = false;
@@ -69,7 +70,7 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
     try {
       await ref.read(templatesProvider.future); // để kiểm trùng tên với danh sách đã tải
       await ref.read(templatesProvider.notifier).create(_name.text, templateBlocksOf(doc));
-      if (mounted && isOnTop(context)) Navigator.of(context).pop(true);
+      closeWhenShown(true);
     } on TemplateException catch (e) {
       failed(l10n.errMsg(e.message));
     } catch (_) {
@@ -92,7 +93,7 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
     return SafeArea(
       child: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Semantics(header: true, child: Text(context.l10n.tplSaveTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s3),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(key: const Key('tpl-error'), tone: NoteTone.danger, icon: 'alert', text: _error!)),
@@ -101,7 +102,7 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
             alignment: Alignment.centerLeft,
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
             decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.stroke)),
-            child: TextField(
+            child: TextField(readOnly: _busy, 
               key: const Key('tpl-name'),
               controller: _name,
               onSubmitted: (_) => _save(),
@@ -113,7 +114,7 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
           Text(context.l10n.tplSaveDropped, style: ts(t.ink3, AppTokens.tSm, h: 1.4)),
           const SizedBox(height: AppTokens.s3),
           PillButton(key: const Key('tpl-save'), label: context.l10n.tplSaveAction, leading: 'star', onTap: _busy ? null : _save),
-        ]),
+        ])),
       ),
     );
   }

@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
@@ -161,7 +162,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
   Widget _form(AppTokens t, String name) {
     final err = _error;
     final palette = t.eventColors;
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(
         width: double.infinity,
         padding: const EdgeInsets.all(AppTokens.s5),
@@ -207,7 +208,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
           border: Border.all(color: err == null ? t.line : t.danger, width: 1.5),
         ),
         alignment: Alignment.centerLeft,
-        child: TextField(
+        child: TextField(readOnly: _busy, 
           controller: _ctrl,
           style: ts(t.ink, AppTokens.tBody),
           decoration: InputDecoration.collapsed(hintText: context.l10n.wsfNameHint, hintStyle: ts(t.ink3, AppTokens.tBody)),
@@ -238,7 +239,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
       ]),
       const SizedBox(height: AppTokens.s4),
       Text(context.l10n.wsfOwnerNote, style: ts(t.ink3, AppTokens.tXs, h: 1.5)),
-    ]);
+    ]));
   }
 
   Widget _section(String s) {

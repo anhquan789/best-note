@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -91,7 +92,7 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
       final len = _c.text.runes.length;
       body = ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s6),
-        children: [
+        children: [BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (block != null) ...[
             QuoteCard(text: quoteOf(block)),
             const SizedBox(height: AppTokens.s2),
@@ -99,12 +100,12 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
           ] else
             PillButton(key: const Key('cmt-choose-block'), label: context.l10n.commentsPickBlock, kind: BtnKind.tonal, leading: 'note', onTap: _busy ? null : () => _pick(blocks)),
           const SizedBox(height: AppTokens.s3),
-          CommentField(fieldKey: const Key('cmt-new-field'), controller: _c, hint: context.l10n.commentsBodyHint, enabled: !_busy, onChanged: (_) => setState(() {})),
+          CommentField(fieldKey: const Key('cmt-new-field'), controller: _c, hint: context.l10n.commentsBodyHint, readOnly: _busy, onChanged: (_) => setState(() {})),
           Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Align(alignment: Alignment.centerRight, child: Text(commentsCounter(len > commentBodyMax ? commentBodyMax : len, commentBodyMax), key: const Key('cmt-new-counter'), style: ts(t.ink3, AppTokens.tXs)))),
           if (_error != null) ...[const SizedBox(height: AppTokens.s2), NoteBox(key: const Key('cmt-new-error'), icon: 'alert', tone: NoteTone.warn, text: _error!)],
           const SizedBox(height: AppTokens.s3),
           PillButton(key: const Key('cmt-send'), label: _busy ? context.l10n.commentsSending : context.l10n.commentsSend, leading: 'check', onTap: _busy || block == null || normalizeCommentBody(_c.text) == null ? null : () => _send(block)),
-        ],
+        ]))],
       );
     }
     return Scaffold(
