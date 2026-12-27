@@ -13742,6 +13742,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportLimitKeep => 'You can still create the file to keep.';
 
   @override
+  String exportLimitUnzipped(int count, int max) {
+    return 'The data in this file is $count MB unpacked, over the $max MB limit: it can’t be imported back.';
+  }
+
+  @override
   String get dbWriteFailed =>
       'Couldn\'t save the change on this device. Please try again.';
 

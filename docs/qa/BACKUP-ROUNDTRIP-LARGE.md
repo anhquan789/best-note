@@ -18,6 +18,8 @@ Một lượt trên máy Linux 4 nhân, DB trong bộ nhớ (máy thật ghi đ�
 Tệp: 20,3 MB (mức bộ nhập nhận: 50 MB).
 
 ## Trần nào chặn trước
+Từ Q359 gói xuất được nén: bộ này còn 3,3 MB (trước 20,3 MB), nên trần 50 MB hiếm khi chặn; trần chặn trước với ghi chú dài là 100 MB sau giải nén. Đoạn dưới là số đo trước khi nén.
+
 Với bộ này (ghi chú ngắn) tệp 20,3 MB, dưới trần 50 MB. Còn khoảng 32 MB, tức mỗi ghi chú chỉ được thêm chừng 3,2 KB trong tệp. Định dạng "Cả hai" chứa chữ hai lần (Markdown và JSON) nên đó là khoảng 1,6 KB chữ mỗi ghi chú (khoảng 500 ký tự tiếng Nhật). Vậy **người có nhiều ghi chú dài sẽ vượt 50 MB trước khi tới 10.000 ghi chú**. Đây là số suy ra từ cỡ tệp đo được, chưa chạy thử một bộ trên 50 MB. Màn xuất đã cảnh báo khi vượt 50 MB. Trần 100 MB sau giải nén không chặn trước, vì bộ nhập chỉ giải nén `du-lieu.json`.
 
 Chưa đổi trần: nâng 50 MB là đổi giới hạn bộ nhớ trên điện thoại, cần Tech Lead quyết.
@@ -55,3 +57,18 @@ Kho Drift nhận cả lô 200 mục (ghi chú, sự kiện, việc, tờ họp),
 | Nhập hỏng gần cuối rồi hoàn lại | 96 giây | 9,5 giây |
 
 Đo trên máy Linux 4 nhân, DB trong bộ nhớ. Trên điện thoại DB chạy ở isolate riêng nên số thật sẽ khác.
+
+## Đồng bộ sau lượt nhập lớn (Q357)
+Test: `app/test/data/sync/sync_after_large_import_test.dart` (khoảng 7.000 thao tác, đứt mạng giữa chừng, mất phản hồi sau khi máy chủ đã ghi).
+
+Đo phần cục bộ của việc đẩy (kho giả trong bộ nhớ, không có mạng): 2.000 thao tác 0,8 giây, 8.000 thao tác 2,6 giây, 30.000 thao tác 19 giây. Tăng nhanh hơn tuyến tính vì mỗi đợt tìm thao tác sẵn sàng trên cả hàng đợi, nhưng nhỏ so với thời gian mạng thật. Chưa đo trên Firestore thật hay emulator.
+
+### Lượt ghi so với hạn mức
+Mỗi mục nhập là đúng một lượt ghi; ghi chú, sự kiện và việc thêm một lượt đọc (test đếm). Con số này chưa gồm lượt đọc do Rules kiểm quyền và lượt chạy Functions.
+
+| Lượt nhập | Lượt ghi | So với mức miễn phí 20.000 lượt ghi mỗi ngày của cả project |
+|---|---|---|
+| 10.000 ghi chú và 10.000 sự kiện | khoảng 20.000 (thêm một lượt cho mỗi tờ họp) | dùng hết |
+| Bộ Q351 (khoảng 50.000 mục) | hơn 50.000 | gấp hơn 2,5 lần |
+
+Project ở gói Blaze nên vượt mức không bị dừng mà tính tiền theo mức dùng; chủ dự án nên đặt cảnh báo ngân sách trước khi mở đồng bộ cho người dùng.
