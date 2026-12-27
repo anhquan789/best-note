@@ -1,10 +1,10 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:isolate';
 
-import 'package:drift/drift.dart' show QueryExecutor, QueryExecutorUser, OpeningDetails;
-import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 
 /// Kết quả một lần dọn: [done] false = chưa dọn được (lỗi đọc, DB hỏng đang giữ lại) nên KHÔNG xóa gì và lần mở sau thử lại.
 typedef SweepResult = ({bool done, int removed});
@@ -46,16 +46,18 @@ class OrphanAttachmentSweeper {
     }
   }
 
-  Future<Set<String>> _referencedNames(File dbFile) async {
-    final QueryExecutor db = NativeDatabase(dbFile);
-    try {
-      if (!await db.ensureOpen(_User())) throw StateError('không mở được');
-      await db.runCustom('PRAGMA query_only = ON');
-      final rows = await db.runSelect("SELECT local_path FROM note_attachments WHERE local_path <> ''", const []);
-      return {for (final r in rows) p.basename('${r['local_path']}')};
-    } finally {
-      await db.close();
-    }
+  /// Mở CHỈ ĐỌC bằng SQLite trực tiếp, không qua drift: drift tự ghi lại `user_version` lúc mở, làm lần mở app sau chạy lại mọi bước nâng cấp.
+  /// Chạy ở isolate khác để không khựng giao diện.
+  Future<Set<String>> _referencedNames(File dbFile) {
+    final path = dbFile.path;
+    return Isolate.run(() {
+      final db = sqlite3.open(path, mode: OpenMode.readOnly);
+      try {
+        return {for (final r in db.select("SELECT local_path FROM note_attachments WHERE local_path <> ''")) p.basename('${r['local_path']}')};
+      } finally {
+        db.close();
+      }
+    });
   }
 }
 
@@ -70,11 +72,4 @@ void scheduleOrphanSweep(SharedPreferences prefs, Future<SweepResult> Function()
       if (r.done) await prefs.setBool(_doneKey, true);
     } catch (_) {}
   });
-}
-
-class _User extends QueryExecutorUser {
-  @override
-  int get schemaVersion => 1;
-  @override
-  Future<void> beforeOpen(QueryExecutor executor, OpeningDetails details) async {}
 }
