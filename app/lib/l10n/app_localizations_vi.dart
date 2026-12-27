@@ -12996,7 +12996,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsPrefsExportReimport =>
-      'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.';
+      'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. Ghim và ngày sửa chỉ giữ trên máy nhập lại; máy khác thấy ngày nhập.';
 
   @override
   String settingsPrefsExportTooBig(int mb) {

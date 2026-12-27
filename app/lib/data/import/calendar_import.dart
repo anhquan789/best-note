@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../core/utils/note_style.dart';
 import '../../core/utils/rrule.dart';
 import '../../core/utils/zoned_time.dart';
 import '../calendar/event_fields.dart';
@@ -14,7 +15,7 @@ import '../reminders/event_reminders.dart';
 import '../sync/payloads.dart';
 
 /// Làm sạch sự kiện, việc, mẫu đọc từ tệp (dữ liệu KHÔNG TIN CẬY). Trả null nếu mục không dùng được (tên rỗng, ngày vô lý).
-const _maxRuleLength = 500, _maxExdates = 1000, _maxAttendees = 50, _maxTemplateBlocks = 200, _maxBlockText = 10000, _maxSpanDays = 366;
+const _maxTemplateDescription = 500, _maxRuleLength = 500, _maxExdates = 1000, _maxAttendees = 50, _maxTemplateBlocks = 200, _maxBlockText = 10000, _maxSpanDays = 366;
 
 String _cut(String raw, int max) => String.fromCharCodes(raw.trim().runes.take(max)).trim();
 bool _saneDate(DateTime d) => d.year >= 1970 && d.year <= 2200;
@@ -63,7 +64,8 @@ NoteTemplate? cleanTemplate(NoteTemplate t) {
       b.text.length <= _maxBlockText ? b : TemplateBlock(b.kind, b.text.substring(0, _maxBlockText), style: b.style, highlight: b.highlight, cells: b.cells, headerRow: b.headerRow),
   ];
   if (name.isEmpty || blocks.isEmpty) return null;
-  final clean = NoteTemplate(id: t.id, name: name, description: '', icon: 'star', colorIndex: 3, blocks: blocks, custom: true);
+  // Giữ mô tả, biểu tượng, màu của tệp (Q353); giá trị lạ về mặc định của mẫu team.
+  final clean = NoteTemplate(id: t.id, name: name, description: _cut(t.description, _maxTemplateDescription), icon: noteIcons.contains(t.icon) ? t.icon : 'star', colorIndex: t.colorIndex >= 0 && t.colorIndex < 8 ? t.colorIndex : 3, blocks: blocks, custom: true);
   // Lớn hơn mức máy chủ nhận thì thao tác gửi sẽ bị từ chối mãi.
   return utf8.encode(jsonEncode(templatePayload(clean))).length <= FirestoreRemoteGateway.noteMaxBytes ? clean : null;
 }

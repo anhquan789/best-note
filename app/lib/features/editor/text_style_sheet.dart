@@ -56,7 +56,7 @@ class TextStyleSheet extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
             alignment: Alignment.centerLeft,
             decoration: BoxDecoration(color: on ? t.primarySoft : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: on ? Border.all(color: t.primary, width: AppTokens.strokeStrong) : null),
-            child: Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: style),
+            child: Text(label, style: style),
           ),
         ),
       );
@@ -98,15 +98,18 @@ class TextStyleSheet extends ConsumerWidget {
         const SizedBox(height: AppTokens.s3),
         Text(context.edFmt.styleSection, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),
-        GridView.count(
-          crossAxisCount: 2,
-          mainAxisSpacing: AppTokens.s2,
-          crossAxisSpacing: AppTokens.s2,
-          childAspectRatio: 3,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [for (final (k, label) in _styles(context)) option(k, label)],
-        ),
+        // Hai cột, mỗi hàng cao theo ô cao nhất: chữ to thì ô cao lên, không cắt (Q350).
+        for (var i = 0; i < _styles(context).length; i += 2) ...[
+          if (i > 0) const SizedBox(height: AppTokens.s2),
+          IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (var j = i; j < i + 2; j++) ...[
+                if (j > i) const SizedBox(width: AppTokens.s2),
+                Expanded(child: j < _styles(context).length ? option(_styles(context)[j].$1, _styles(context)[j].$2) : const SizedBox.shrink()),
+              ],
+            ]),
+          ),
+        ],
         const SizedBox(height: AppTokens.s3),
         Text(context.edFmt.highlightSection, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         const SizedBox(height: AppTokens.s2),

@@ -47,7 +47,7 @@ class GcalOverlayPage extends ConsumerWidget {
       return SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
-          child: Column(
+          child: SingleChildScrollView(primary: false, child: Column(
             key: const Key('gcal-ev-detail'),
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -90,7 +90,7 @@ class GcalOverlayPage extends ConsumerWidget {
                 onTap: () => Navigator.of(ctx).pop(),
               ),
             ],
-          ),
+          )),
         ),
       );
     });

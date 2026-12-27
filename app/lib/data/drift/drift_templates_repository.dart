@@ -10,7 +10,7 @@ import '../sync/payloads.dart';
 import 'record_id.dart';
 
 /// Mẫu của team lưu trong Drift (mẫu có sẵn nằm trong mã, không lưu ở đây).
-class DriftTemplatesRepository implements TemplatesRepository {
+class DriftTemplatesRepository implements TemplatesRepository, TemplateStyler {
   DriftTemplatesRepository(this.db, {this.actorName = _anon, this.newId = newRecordId, this.outbox, StoredTexts Function()? texts}) : texts = texts ?? (() => StoredTexts.vi);
   static String _anon() => '';
   final AppDatabase db;
@@ -39,6 +39,12 @@ class DriftTemplatesRepository implements TemplatesRepository {
         if (!(await db.templates.all()).any((t) => t.id == id)) return;
         await db.templates.rename(id, name);
         await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.update, payload: {'id': id, 'name': name}, baseRevision: -1);
+      });
+
+  @override
+  Future<void> restyle(String id, {required String description, required String icon, required int colorIndex}) => db.transaction(() async {
+        await db.templates.restyle(id, description: description, icon: icon, colorIndex: colorIndex);
+        await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.update, payload: {'id': id, 'description': description, 'icon': icon, 'colorIndex': colorIndex}, baseRevision: -1);
       });
 
   @override

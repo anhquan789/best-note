@@ -298,6 +298,7 @@
 - auth-google: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-providers: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - backlog-lint: nhánh `chore/backlog-lint` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- clipped-text-sheets: nhánh `test/clipped-text-sheets` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - clipped-text-sweep: nhánh `test/clipped-text-sweep` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-1: nhánh `chore/container-size-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - container-size-burndown-2: nhánh `chore/container-size-burndown-2` là việc nội bộ (test/chore), không đưa vào Có gì mới
