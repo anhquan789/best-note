@@ -231,6 +231,7 @@ String _limitLine(AppLocalizations l, ImportLimitIssue i) => switch (i.limit) {
       ImportLimit.templates => l.exportLimitTemplates(i.count, i.max),
       ImportLimit.zipEntries => l.exportLimitFiles(i.count, i.max),
       ImportLimit.hugeNotes => l.exportLimitHuge(i.count, i.max),
+      ImportLimit.unzipped => l.exportLimitUnzipped(i.count, i.max),
     };
 
 /// Khối "Dung lượng ước tính" (SCR-SET-EXPORT): "~ 1,9 MB" theo lựa chọn; "Chưa chọn gì" khi không chọn mục nào.

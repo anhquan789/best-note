@@ -47,6 +47,7 @@
 | [comments-filters-counts](comments-filters-counts/README.md) | Danh sách bình luận: số đếm, bộ lọc và thẻ luồng đầy đủ hơn | WP-19 | `SCR-CMT-LIST` |
 | [comments-paging](comments-paging/README.md) | Tải bình luận theo con trỏ và báo mất quyền |  |  |
 | [comments-ui](comments-ui/README.md) | Bình luận neo đoạn (lát 1) | WP-07 | `SCR-CMT-LIST`, `SCR-CMT-NEW`, `SCR-CMT-THREAD`, `SCR-CMT-ORPHAN` |
+| [compressed-backup](compressed-backup/README.md) | Gói xuất được nén (Q359) |  |  |
 | [container-size-burndown-1](container-size-burndown-1/README.md) | Giảm `Container(width/height)` số cứng, đợt 1 | WP-19 |  |
 | [container-size-burndown-2](container-size-burndown-2/README.md) | Giảm `Container(width/height)` số cứng, đợt 2 | WP-19 |  |
 | [container-size-burndown-3](container-size-burndown-3/README.md) | Dọn Container(width/height) cứng: đợt 3 (Q117) |  |  |
