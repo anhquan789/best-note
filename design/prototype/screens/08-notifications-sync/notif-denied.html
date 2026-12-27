@@ -112,10 +112,10 @@ var t=N8.t,plat='ios',cur=0,page=0,on=false;
 function steps(){
  var S=plat==='ios'?[
   [t('Mở Cài đặt của máy','Open the Settings app','端末の「設定」を開く'),t('Biểu tượng bánh răng ở màn hình chính','The gear icon on your Home Screen','ホーム画面の歯車アイコン')],
-  [t('Chọn Thông báo › Team Notes','Tap Notifications › Team Notes','「通知」› Team Notes を選ぶ'),t('Cuộn xuống tìm Team Notes trong danh sách app','Scroll to find Team Notes in the app list','アプリ一覧から Team Notes を探す')],
+  [t('Chọn Thông báo › Best Note','Tap Notifications › Best Note','「通知」› Best Note を選ぶ'),t('Cuộn xuống tìm Best Note trong danh sách app','Scroll to find Best Note in the app list','アプリ一覧から Best Note を探す')],
   [t('Bật “Cho phép thông báo”','Turn on “Allow Notifications”','「通知を許可」をオン'),t('Công tắc chuyển sang màu xanh là xong','When the switch is green, you’re done','スイッチが緑になれば完了')]
  ]:[
-  [t('Mở Cài đặt › Ứng dụng','Open Settings › Apps','「設定」›「アプリ」を開く'),t('Chọn Team Notes trong danh sách','Choose Team Notes in the list','一覧から Team Notes を選ぶ')],
+  [t('Mở Cài đặt › Ứng dụng','Open Settings › Apps','「設定」›「アプリ」を開く'),t('Chọn Best Note trong danh sách','Choose Best Note in the list','一覧から Best Note を選ぶ')],
   [t('Chạm Thông báo','Tap Notifications','「通知」をタップ'),t('Có thể nằm trong mục “Thông báo ứng dụng”','It may be under “App notifications”','「アプリの通知」内にある場合があります')],
   [t('Bật “Hiện thông báo”','Turn on “Show notifications”','「通知を表示」をオン'),t('Công tắc đổi màu là xong','When the switch changes color, you’re done','スイッチの色が変われば完了')]
  ];
@@ -125,12 +125,12 @@ function fake(){
  var h='';
  var row=function(label,pulse,go,color){return '<button class="fk-row'+(pulse?' fk-pulse':'')+'" data-fk="'+go+'"><span class="dot" style="background:'+color+'"></span><span class="grow">'+label+'</span>'+(go?'<span style="color:var(--ink-3)">'+TCN.icon('chevron_r','sm')+'</span>':'')+'</button>'};
  if(page===0){document.getElementById('fkTitle').textContent=plat==='ios'?t('Cài đặt','Settings','設定'):t('Ứng dụng','Apps','アプリ');
-  h='<div class="fk-list">'+row(t('Lịch','Calendar','カレンダー'),0,'x','var(--danger)')+row('Team Notes',1,'1','var(--primary)')+row('Zalo',0,'x','var(--brand-zalo)')+row('LINE',0,'x','var(--brand-line)')+'</div>'}
- else if(page===1){document.getElementById('fkTitle').textContent='Team Notes';
+  h='<div class="fk-list">'+row(t('Lịch','Calendar','カレンダー'),0,'x','var(--danger)')+row('Best Note',1,'1','var(--primary)')+row('Zalo',0,'x','var(--brand-zalo)')+row('LINE',0,'x','var(--brand-line)')+'</div>'}
+ else if(page===1){document.getElementById('fkTitle').textContent='Best Note';
   h='<div class="fk-list">'+row(t('Thông báo','Notifications','通知'),1,'2','var(--danger)')+row(t('Làm mới nền','Background refresh','Appのバックグラウンド更新'),0,'x','var(--brand-ios-gray)')+row(t('Dữ liệu di động','Mobile data','モバイル通信'),0,'x','var(--brand-ios-green)')+'</div>'}
  else{document.getElementById('fkTitle').textContent=t('Thông báo','Notifications','通知');
   h='<div class="fk-list"><div class="fk-row'+(on?'':' fk-pulse')+'"><span class="grow bold">'+(plat==='ios'?t('Cho phép thông báo','Allow Notifications','通知を許可'):t('Hiện thông báo','Show notifications','通知を表示'))+'</span><span class="switch-hit"><span class="switch'+(on?' on':'')+'" id="fkSw" role="switch" aria-checked="'+on+'"></span></span></div></div>'
-   +(on?'<div class="fk-ok">'+TCN.icon('check','lg')+'<span>'+t('Đã bật! Team Notes sẽ nhắn bạn khi có việc.','Done! Team Notes can notify you again.','オンになりました。通知が届きます。')+'</span><button class="btn primary" id="fkBack" style="margin-top:var(--s3)">'+t('Quay lại Team Notes','Back to Team Notes','Team Notes に戻る')+'</button></div>':'<p class="tc t-sm muted" style="padding:0 var(--s5) var(--s4)">'+t('Chạm công tắc để bật','Tap the switch to turn it on','スイッチをタップしてオン')+'</p>')}
+   +(on?'<div class="fk-ok">'+TCN.icon('check','lg')+'<span>'+t('Đã bật! Best Note sẽ nhắn bạn khi có việc.','Done! Best Note can notify you again.','オンになりました。通知が届きます。')+'</span><button class="btn primary" id="fkBack" style="margin-top:var(--s3)">'+t('Quay lại Best Note','Back to Best Note','Best Note に戻る')+'</button></div>':'<p class="tc t-sm muted" style="padding:0 var(--s5) var(--s4)">'+t('Chạm công tắc để bật','Tap the switch to turn it on','スイッチをタップしてオン')+'</p>')}
  TCN.render('#fkBody',h);cur=page;steps()}
 document.addEventListener('click',function(e){
  var s=e.target.closest('#dnSeg button');if(s){plat=s.getAttribute('data-p');cur=0;steps();return}

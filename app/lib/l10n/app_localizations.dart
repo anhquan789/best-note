@@ -23365,6 +23365,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa lưu được thay đổi vào máy. Hãy thử lại.'**
   String get dbWriteFailed;
+
+  /// No description provided for @syncQueueMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {count} thay đổi nữa'**
+  String syncQueueMore(int count);
 }
 
 class _AppLocalizationsDelegate

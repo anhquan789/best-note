@@ -1,4 +1,4 @@
-# Kiến trúc & hạ tầng — Best Note (Team Calendar Notes)
+# Kiến trúc & hạ tầng — Best Note
 
 > Trạng thái: **ĐỀ XUẤT v0.1** để thảo luận. Đã chốt: **Flutter + Firebase**. Các mục đánh dấu ⚠ là giả định, cần xác nhận.
 > Giao diện tham chiếu: `design/prototype/` (131 màn hình, chỉ là tham chiếu hình ảnh, không phải đặc tả).

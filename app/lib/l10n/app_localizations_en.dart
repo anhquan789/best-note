@@ -13757,4 +13757,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dbWriteFailed =>
       'Couldn\'t save the change on this device. Please try again.';
+
+  @override
+  String syncQueueMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return '$countString more changes';
+  }
 }

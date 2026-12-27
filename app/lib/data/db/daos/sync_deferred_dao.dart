@@ -9,6 +9,10 @@ class SyncDeferredDao {
 
   Future<void> add(String entity, String docId) => _db.into(_db.syncDeferredRows).insertOnConflictUpdate(SyncDeferredRowsCompanion.insert(workspaceId: _db.workspaceId, entity: entity, docId: docId));
 
+  /// Như [remove] cho cả lô, một câu lệnh.
+  Future<void> removeAll(String entity, List<String> ids) =>
+      (_db.delete(_db.syncDeferredRows)..where((t) => t.entity.equals(entity) & t.docId.isIn(ids) & t.workspaceId.equals(_db.workspaceId))).go();
+
   Future<void> remove(String entity, String docId) => (_db.delete(_db.syncDeferredRows)..where((t) => t.workspaceId.equals(_db.workspaceId) & t.entity.equals(entity) & t.docId.equals(docId))).go();
 
   Future<List<String>> all(String entity) async => [for (final r in await (_db.select(_db.syncDeferredRows)..where((t) => t.workspaceId.equals(_db.workspaceId) & t.entity.equals(entity))).get()) r.docId];

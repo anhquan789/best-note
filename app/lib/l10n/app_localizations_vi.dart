@@ -13212,4 +13212,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dbWriteFailed => 'Chưa lưu được thay đổi vào máy. Hãy thử lại.';
+
+  @override
+  String syncQueueMore(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Còn $countString thay đổi nữa';
+  }
 }
