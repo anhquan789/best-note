@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import '../../../core/utils/inline_spans.dart';
 import '../../../core/utils/note_table.dart';
 import '../../models/note_document.dart';
+import '../../sync/note_merge.dart' show blockFromPayload;
 import '../app_database.dart';
 import '../note_record.dart';
 
@@ -125,12 +126,14 @@ class NotesDao {
     if (r.kind == -1) {
       try {
         final m = jsonDecode(r.body);
-        if (m is Map<String, Object?>) return DocBlock(id: r.blockId, kind: DocBlockKind.paragraph, text: m['text'] is String ? m['text']! as String : '', foreign: m);
+        // Đọc lại từ đầu: app đã cập nhật và biết kiểu này thì thành khối thường, sửa được.
+        final b = m is Map ? blockFromPayload({...m, 'id': r.blockId}) : null;
+        if (b != null) return b;
       } on FormatException {
         // thân hỏng: rơi xuống nhánh giữ nguyên chỉ số và thân
       }
     }
-    return DocBlock(id: r.blockId, kind: DocBlockKind.paragraph, text: r.body, foreign: {'kind': 'unknown', 'kindIndex': r.kind, 'text': r.body, 'done': r.done});
+    return DocBlock(id: r.blockId, kind: DocBlockKind.paragraph, text: r.body, done: r.done, highlight: r.highlight, spans: decodeSpans(r.spans, r.body.length), foreign: {'kind': 'unknown', 'kindIndex': r.kind, 'text': r.body, 'done': r.done});
   }
 
   Future<void> _writeChildren(NoteRecord n) async {
