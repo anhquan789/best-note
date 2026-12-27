@@ -55,17 +55,22 @@ class WorkspaceIdCollision implements Exception {
 class AppDatabase extends _$AppDatabase {
   /// [workspaceId] = không gian đang chọn: mọi DAO chỉ đọc/ghi hàng của không gian này (R3-DESIGN 6.3). Hiện luôn là không gian cá nhân `p_<uid>`
   /// (`p_local` khi chưa đăng nhập); khi nâng cấp từ v14, mọi hàng cũ được gán giá trị này.
-  AppDatabase(super.executor, {this.workspaceId = 'p_local'}) : _isView = false, opsInFlight = {};
+  AppDatabase(super.executor, {this.workspaceId = 'p_local'}) : _isView = false, opsInFlight = {}, _purges = {};
 
   /// Khung nhìn của một không gian KHÁC trên cùng kết nối với [base] (đồng bộ nhiều không gian, R3 lát A2): cùng tệp, DAO lọc theo [workspaceId].
   /// Đóng khung nhìn không đóng kết nối chung (chỉ đóng [base]).
-  AppDatabase.view(AppDatabase base, this.workspaceId) : _isView = true, opsInFlight = base.opsInFlight, super(base.executor);
+  AppDatabase.view(AppDatabase base, this.workspaceId) : _isView = true, opsInFlight = base.opsInFlight, _purges = base._purges, super(base.executor);
 
   final String workspaceId;
   final bool _isView;
 
   /// Mã các thao tác outbox đang được gửi; [OutboxDao] đọc và ghi, mọi khung nhìn trên cùng kết nối dùng chung.
   final Set<String> opsInFlight;
+
+  /// Số lần dữ liệu máy của từng không gian đã bị xóa trong phiên này (dùng chung mọi khung nhìn): lượt kéo đang chạy so lại trước khi ghi,
+  /// để không ghi ngược dữ liệu của nơi vừa rời hay vừa bị gỡ (Q365).
+  final Map<String, int> _purges;
+  int purgeCount(String wid) => _purges[wid] ?? 0;
 
   @override
   Future<void> close() => _isView ? Future<void>.value() : super.close();
@@ -85,6 +90,7 @@ class AppDatabase extends _$AppDatabase {
   Future<int> purgeWorkspace(String wid, {LocalFileRemover? removeFiles}) async {
     var unsent = 0;
     final orphaned = await transaction(() async {
+      _purges[wid] = purgeCount(wid) + 1; // trong giao dịch: trang đang kéo hoặc ghi xong trước khi xóa, hoặc thấy số mới và bỏ
       final w = [Variable<String>(wid)];
       unsent = (await customSelect('SELECT COUNT(*) AS n FROM outbox WHERE workspace_id = ?', variables: w).getSingle()).read<int>('n');
       const mine = 'note_id IN (SELECT id FROM notes WHERE workspace_id = ?)';
