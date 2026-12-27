@@ -8,6 +8,7 @@ import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/storage/attachment_files.dart';
 import 'package:best_note/data/storage/attachment_references.dart';
 import 'package:best_note/features/attachments/note_images_page.dart';
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -82,11 +83,13 @@ void main() {
       expect(f.existsSync(), isFalse);
     });
 
-    test('tệp đang dùng (bản ghi khác, đường dẫn cũ khác) không bị xóa nhầm', () async {
+    test('tệp đang dùng (một cơ sở dữ liệu khác trên máy còn trỏ tới, đường dẫn cũ khác): không bị xóa nhầm', () async {
       final f = put('u1_a.png');
-      await db.attachments.insert(row('a1', '$stale/u1_a.png'));
-      await db.attachments.insert(row('a2', '/khac/OLD2/attachments/u1_a.png'));
-      // ghi ra tệp cơ sở dữ liệu thật để hàm đọc mọi DB trên máy thấy bản ghi còn lại
+      final other = AppDatabase(NativeDatabase(File(p.join(docs.path, 'best_note_other.sqlite'))), workspaceId: 'p_o');
+      await other.customStatement('PRAGMA foreign_keys = OFF');
+      await other.attachments.insert(row('b1', '/khac/OLD2/attachments/u1_a.png'));
+      await other.close();
+      await deleteUnreferencedFiles(() async => docs, ['$stale/u1_a.png']);
       expect(f.existsSync(), isTrue);
     });
   });
