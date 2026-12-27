@@ -96,22 +96,24 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
     final container = ProviderScope.containerOf(context, listen: false);
     final hold = container.listen(list, (_, _) {}); // rời màn giữa chừng vẫn thêm đủ các ảnh đã chọn
     String? problem;
-    for (final f in files) {
-      if (!isImageName(cleanAttachmentName(f.name))) {
-        problem = l10n.imageNotImage(f.name);
-        continue;
+    try {
+      for (final f in files) {
+        if (!isImageName(cleanAttachmentName(f.name))) {
+          problem = l10n.imageNotImage(f.name);
+          continue;
+        }
+        try {
+          await container.read(list.notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
+        } on AttachmentException catch (e) {
+          problem = l10n.attachmentProblemText(e.problem, f.name);
+        } on AttachmentDeniedException catch (e) {
+          mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
+          return;
+        }
       }
-      try {
-        await container.read(list.notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
-      } on AttachmentException catch (e) {
-        problem = l10n.attachmentProblemText(e.problem, f.name);
-      } on AttachmentDeniedException catch (e) {
-        hold.close();
-        mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
-        return;
-      }
+    } finally {
+      hold.close();
     }
-    hold.close();
     if (mounted) {
       setState(() => _problem = problem);
     } else if (problem != null) {

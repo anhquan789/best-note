@@ -2,9 +2,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 
-/// Đọc lại một danh sách từ DB cục bộ MỘT CÁCH LẶNG LẼ khi có ghi mới (`localWriteTickProvider`): thay dữ liệu bằng [apply] mà không đổi sang trạng thái
-/// "đang tải" (không nháy khung xương, không mất vị trí cuộn). Không bao giờ đè lên thao tác đang chạy của chính notifier (cập nhật lạc quan còn dang dở):
-/// trong lúc [track] còn thao tác, yêu cầu chỉ được nhớ và chạy một lần ngay sau khi thao tác cuối xong. Lỗi đọc lại bị bỏ qua (giữ dữ liệu đang hiện).
 /// Chạy [op] mà vẫn giữ notifier tự hủy sống: người dùng rời màn giữa chừng thì việc ghi vẫn xong (Q338).
 Future<T> stayAlive<T>(Ref ref, Future<T> Function() op) async {
   final link = ref.keepAlive();
@@ -15,6 +12,9 @@ Future<T> stayAlive<T>(Ref ref, Future<T> Function() op) async {
   }
 }
 
+/// Đọc lại một danh sách từ DB cục bộ MỘT CÁCH LẶNG LẼ khi có ghi mới (`localWriteTickProvider`): thay dữ liệu bằng [apply] mà không đổi sang trạng thái
+/// "đang tải" (không nháy khung xương, không mất vị trí cuộn). Không bao giờ đè lên thao tác đang chạy của chính notifier (cập nhật lạc quan còn dang dở):
+/// trong lúc [track] còn thao tác, yêu cầu chỉ được nhớ và chạy một lần ngay sau khi thao tác cuối xong. Lỗi đọc lại bị bỏ qua (giữ dữ liệu đang hiện).
 class SilentReload<T> {
   SilentReload({required this.load, required this.apply, this.hold});
   final Future<T> Function() load;
