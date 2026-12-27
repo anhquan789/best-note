@@ -12939,6 +12939,14 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get edSizeNear =>
+      'Ghi chú sắp quá mức đồng bộ được (khoảng 900 KB). Hãy tách bớt sang ghi chú khác.';
+
+  @override
+  String get edSizeOver =>
+      'Ghi chú quá lớn nên chưa đồng bộ được. Chữ vẫn còn đủ trên máy này; cắt bớt hoặc tách ghi chú để đồng bộ lại.';
+
+  @override
   String get dbFailTitle => 'Chưa mở được dữ liệu trên máy';
 
   @override
