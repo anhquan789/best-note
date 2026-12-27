@@ -8159,19 +8159,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authDelDone1 =>
-      'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này';
+      'Bản thử: chưa xóa gì thật, bạn chỉ bị đăng xuất khỏi thiết bị này';
 
   @override
   String get authDelDone2 =>
-      'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn';
-
-  @override
-  String get authDelDone3 =>
-      'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team';
-
-  @override
-  String get authDelDone4 =>
-      'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư';
+      'Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ';
 
   @override
   String get authDelDoneTitle => 'Tài khoản đã được xóa';
@@ -8210,18 +8202,18 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Thành viên cũ”.';
 
   @override
-  String get authDelInfo4Title => 'Liên kết đăng nhập bị thu hồi';
+  String get authDelInfo4Title => 'Cách đăng nhập của bạn mất hiệu lực';
 
   @override
   String get authDelInfo4Text =>
-      'Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau.';
+      'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa.';
 
   @override
-  String get authDelInfo5Title => 'Thiết bị này ngừng nhận thông báo';
+  String get authDelInfo5Title => 'Bạn bị đăng xuất, dữ liệu trên máy được giữ';
 
   @override
   String get authDelInfo5Text =>
-      'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.';
+      'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.';
 
   @override
   String get authDelInfoTitle => 'Xóa tài khoản';
@@ -13080,4 +13072,35 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get dbFreshFail =>
       'Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại.';
+
+  @override
+  String get keptHead => 'Bản dữ liệu hỏng đang giữ lại';
+
+  @override
+  String get keptInfo =>
+      'Những bản này còn nằm trên máy cho tới khi bạn xóa. App không tự xóa.';
+
+  @override
+  String get keptDelete => 'Xóa bản này';
+
+  @override
+  String get keptDeleteTitle => 'Xóa hẳn bản này?';
+
+  @override
+  String get keptDeleteText =>
+      'Không lấy lại được. Nếu còn cần, hãy lưu phần còn đọc được trước.';
+
+  @override
+  String get keptDeleteYes => 'Xóa hẳn';
+
+  @override
+  String get keptDeleteNo => 'Giữ lại';
+
+  @override
+  String get keptDeleteFail =>
+      'Chưa xóa được. Bản này còn trên máy, hãy thử lại.';
+
+  @override
+  String get keptMoving =>
+      'Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được.';
 }

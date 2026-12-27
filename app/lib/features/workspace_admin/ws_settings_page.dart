@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -54,13 +55,14 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _save(WorkspaceSummary w) async {
+    final gone = LateToast(context);
     setState(() => _busy = true);
     try {
       await ref.read(workspacesProvider.notifier).updateInfo(name: _name.text, colorIndex: _color ?? w.colorIndex);
       if (!mounted) return;
       _toast(context.l10n.wsAdminSaved);
     } on WorkspaceAdminException catch (e) {
-      if (mounted) _toast(context.l10n.wsAdminErrorText(e.error));
+      mounted ? _toast(context.l10n.wsAdminErrorText(e.error)) : gone.show(gone.l10n.wsAdminErrorText(e.error));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

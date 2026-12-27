@@ -101,7 +101,7 @@ function $a(s,r){return Array.prototype.slice.call((r||document).querySelectorAl
 function render(){
   var st=TCN.params.state,ap=st==='apple',pend=st==='pending';
   var rows=[
-   {ok:true,t:L('Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này','Profile and personal data erased from this device','プロフィールと個人データをこの端末から削除しました')},
+   {ok:true,t:L('Hồ sơ và dữ liệu trên máy chủ đã bị xóa; dữ liệu đang có trên máy này được giữ nguyên','Profile and server data deleted; data currently on this device is kept','プロフィールとサーバー上のデータを削除しました。この端末にあるデータはそのまま残ります')},
    {ok:!pend,t:pend?L('Thu hồi Sign in with Apple chưa xong — app sẽ thử lại khi có mạng và báo kết quả cho bạn','Revoking Sign in with Apple isn’t finished — we’ll retry when you’re online and tell you the result','Appleでサインインの解除が未完了です。接続後に再試行し、結果をお知らせします'):(ap?L('Đã thu hồi Sign in with Apple. Mục app này sẽ biến mất khỏi danh sách trong cài đặt Apple ID','Sign in with Apple revoked. This app will vanish from your Apple ID settings list','Appleでサインインを解除しました。Apple IDの設定の一覧からこのアプリが消えます'):L('Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn','Google sign-in access removed — the app keeps no token of yours','Googleのログイン許可を解除しました。トークンは保持されません'))},
    {ok:true,t:L('Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team','You were removed from workspaces; what you wrote stays with the team','ワークスペースから退出しました。書いた内容はチームに残ります')},
    {ok:true,t:L('Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư','Full server-side deletion finishes within the period in the Privacy Policy','サーバー側の完全削除は、プライバシーポリシーの期間内に完了します')}];

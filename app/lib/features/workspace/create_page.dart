@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
@@ -78,10 +79,12 @@ class _CreatePageState extends ConsumerState<CreatePage> {
       _failure = null;
     });
     if (_len == 0 || _len > maxName) return;
+    final gone = LateToast(context);
+    final container = ProviderScope.containerOf(context, listen: false);
     setState(() => _busy = true);
     try {
       await ref.read(workspaceRepositoryProvider).createWorkspace(name: _ctrl.text.trim(), colorIndex: _color, icon: _icon);
-      ref.invalidate(workspacesProvider); // danh sách không gian đọc lại để đầu danh sách ghi đúng tên
+      container.invalidate(workspacesProvider); // danh sách không gian đọc lại để đầu danh sách ghi đúng tên
       if (!mounted) return;
       ref.read(hapticsProvider).success();
       setState(() {
@@ -89,12 +92,11 @@ class _CreatePageState extends ConsumerState<CreatePage> {
         _done = true;
       });
     } on WorkspaceException catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _failure = context.l10n.errMsg(e.message);
-        });
-      }
+      if (!mounted) return gone.show(gone.l10n.errMsg(e.message));
+      setState(() {
+        _busy = false;
+        _failure = context.l10n.errMsg(e.message);
+      });
     }
   }
 

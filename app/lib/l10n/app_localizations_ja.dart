@@ -7836,16 +7836,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelHoldLabel => '長押ししてアカウントを削除';
 
   @override
-  String get authDelDone1 => 'プロフィールと個人データをこの端末から削除しました';
+  String get authDelDone1 => '試用版：実際には何も削除されず、この端末からログアウトしただけです';
 
   @override
-  String get authDelDone2 => 'Googleログインの権限を取り消しました — アプリにあなたのトークンは残っていません';
-
-  @override
-  String get authDelDone3 => 'ワークスペースから退出しました。あなたが書いた内容はチームに残ります';
-
-  @override
-  String get authDelDone4 => 'サーバーでの完全な削除は、プライバシーポリシーに定める期間内に完了します';
+  String get authDelDone2 => 'このビルドにはサーバーがないため、ログイン権限は取り消されていません';
 
   @override
   String get authDelDoneTitle => 'アカウントを削除しました';
@@ -7883,18 +7877,18 @@ class AppLocalizationsJa extends AppLocalizations {
       '共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「元メンバー」と表示されます。';
 
   @override
-  String get authDelInfo4Title => 'ログイン連携が取り消されます';
+  String get authDelInfo4Title => 'このログイン方法は使えなくなります';
 
   @override
   String get authDelInfo4Text =>
-      'アプリに付与したGoogle/Appleログインの権限は取り消され、Googleカレンダー（連携している場合）も切断されます。取り消しに失敗した場合は、後で再試行します。';
+      'Appleでログインしている場合、アプリに付与したAppleでサインインの権限は取り消されます。取り消しに失敗すると削除は中断され、再試行できます。Googleログインはアカウント削除により使えなくなるだけです。';
 
   @override
-  String get authDelInfo5Title => 'この端末への通知が停止します';
+  String get authDelInfo5Title => 'ログアウトされますが、端末のデータは残ります';
 
   @override
   String get authDelInfo5Text =>
-      'ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います。';
+      'この端末からログアウトされます。端末にあるデータは消去されません。削除されるのはサーバー上のデータだけです。サーバーでの完全削除はプライバシーポリシーに従います。';
 
   @override
   String get authDelInfoTitle => 'アカウントを削除';
@@ -12547,4 +12541,31 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbFreshFail => '新しいデータを作成できませんでした。古いファイルはそのままです。もう一度お試しください。';
+
+  @override
+  String get keptHead => '保管している破損データ';
+
+  @override
+  String get keptInfo => '削除するまでこの端末に残ります。アプリが自動で削除することはありません。';
+
+  @override
+  String get keptDelete => 'この控えを削除';
+
+  @override
+  String get keptDeleteTitle => 'この控えを完全に削除しますか？';
+
+  @override
+  String get keptDeleteText => '元に戻せません。必要な場合は、先に読み取れる部分を保存してください。';
+
+  @override
+  String get keptDeleteYes => '完全に削除';
+
+  @override
+  String get keptDeleteNo => '残す';
+
+  @override
+  String get keptDeleteFail => '削除できませんでした。控えは端末に残っています。もう一度お試しください。';
+
+  @override
+  String get keptMoving => 'この控えは移動の途中です。アプリを開き直して完了させると削除できます。';
 }

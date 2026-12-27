@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +14,8 @@ import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
+import '../../data/errors/err_code.dart';
+import '../../l10n/error_l10n.dart';
 
 /// SCR-SET-REPORT — báo cáo nội dung lạm dụng. Chỉ gửi mã nội dung, mã không gian, loại, lý do và ghi chú do người báo gõ.
 /// Không bao giờ gửi tiêu đề hay nội dung. Cần mạng; cổng thật chờ M4 (release báo "chưa khả dụng").
@@ -59,6 +62,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
   Future<void> _send() async {
     if (_sending || !canSubmitReport(_report)) return;
     final m = ScaffoldMessenger.of(context);
+    final gone = LateToast(context);
     setState(() {
       _sending = true;
       _failed = false;
@@ -67,7 +71,7 @@ class _ReportPageState extends ConsumerState<ReportPage> {
       final code = await ref.read(reportSenderProvider)(_report);
       if (mounted) setState(() => _doneCode = code);
     } on ReportActionException catch (e) {
-      if (!mounted) return;
+      if (!mounted) return gone.show(e.error == ReportError.needsNetwork ? gone.l10n.settingsSecReportOffline : gone.l10n.errMsg(ErrCode.actionFailed.msg));
       setState(() => _failed = e.error == ReportError.failed);
       if (e.error == ReportError.needsNetwork) {
         m

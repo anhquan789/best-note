@@ -14610,26 +14610,14 @@ abstract class AppLocalizations {
   /// No description provided for @authDelDone1.
   ///
   /// In vi, this message translates to:
-  /// **'Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này'**
+  /// **'Bản thử: chưa xóa gì thật, bạn chỉ bị đăng xuất khỏi thiết bị này'**
   String get authDelDone1;
 
   /// No description provided for @authDelDone2.
   ///
   /// In vi, this message translates to:
-  /// **'Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn'**
+  /// **'Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ'**
   String get authDelDone2;
-
-  /// No description provided for @authDelDone3.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team'**
-  String get authDelDone3;
-
-  /// No description provided for @authDelDone4.
-  ///
-  /// In vi, this message translates to:
-  /// **'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư'**
-  String get authDelDone4;
 
   /// No description provided for @authDelDoneTitle.
   ///
@@ -14694,25 +14682,25 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo4Title.
   ///
   /// In vi, this message translates to:
-  /// **'Liên kết đăng nhập bị thu hồi'**
+  /// **'Cách đăng nhập của bạn mất hiệu lực'**
   String get authDelInfo4Title;
 
   /// No description provided for @authDelInfo4Text.
   ///
   /// In vi, this message translates to:
-  /// **'Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau.'**
+  /// **'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa.'**
   String get authDelInfo4Text;
 
   /// No description provided for @authDelInfo5Title.
   ///
   /// In vi, this message translates to:
-  /// **'Thiết bị này ngừng nhận thông báo'**
+  /// **'Bạn bị đăng xuất, dữ liệu trên máy được giữ'**
   String get authDelInfo5Title;
 
   /// No description provided for @authDelInfo5Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.'**
+  /// **'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.'**
   String get authDelInfo5Text;
 
   /// No description provided for @authDelInfoTitle.
@@ -23239,6 +23227,60 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại.'**
   String get dbFreshFail;
+
+  /// No description provided for @keptHead.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản dữ liệu hỏng đang giữ lại'**
+  String get keptHead;
+
+  /// No description provided for @keptInfo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Những bản này còn nằm trên máy cho tới khi bạn xóa. App không tự xóa.'**
+  String get keptInfo;
+
+  /// No description provided for @keptDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa bản này'**
+  String get keptDelete;
+
+  /// No description provided for @keptDeleteTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa hẳn bản này?'**
+  String get keptDeleteTitle;
+
+  /// No description provided for @keptDeleteText.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không lấy lại được. Nếu còn cần, hãy lưu phần còn đọc được trước.'**
+  String get keptDeleteText;
+
+  /// No description provided for @keptDeleteYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa hẳn'**
+  String get keptDeleteYes;
+
+  /// No description provided for @keptDeleteNo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại'**
+  String get keptDeleteNo;
+
+  /// No description provided for @keptDeleteFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa xóa được. Bản này còn trên máy, hãy thử lại.'**
+  String get keptDeleteFail;
+
+  /// No description provided for @keptMoving.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được.'**
+  String get keptMoving;
 }
 
 class _AppLocalizationsDelegate

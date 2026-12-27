@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import '../../l10n/role_l10n.dart';
 import 'package:flutter/material.dart';
@@ -19,6 +20,7 @@ import '../../data/providers/share_providers.dart';
 import '../../data/share/share_links.dart';
 import '../../l10n/l10n.dart';
 import '../../core/widgets/send_button.dart';
+import '../../l10n/app_localizations.dart';
 
 /// SCR-SHARE-INVITE — gửi liên kết mời qua Zalo/LINE: vai trò khi vào (không có Quản trị viên), hạn dùng, lời nhắn không nêu tên không gian,
 /// sao chép/gửi, thẻ xem trước chung, quản lý và thu hồi. Chỉ Chủ sở hữu/Quản trị viên; cần mạng. Liên kết chỉ hiện MỘT LẦN lúc tạo.
@@ -46,14 +48,14 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(m)));
 
-  String _errorText(ShareLinkError e) => switch (e) {
-        ShareLinkError.unavailable => context.l10n.linkShareUnavailable,
-        ShareLinkError.forbidden => context.l10n.linkShareForbidden,
-        ShareLinkError.needsNetwork => context.l10n.linkShareNeedNet,
-        ShareLinkError.messageLeaks => context.l10n.linkShareMessageLeaks,
-        ShareLinkError.failed => context.l10n.linkShareFailed,
-        ShareLinkError.limitReached => context.l10n.linkShareLimit,
-        ShareLinkError.pendingDeletion => context.l10n.wsAdminErrPendingDeletion,
+  String _errorText(ShareLinkError e, [AppLocalizations? strings]) => switch (e) {
+        ShareLinkError.unavailable => (strings ?? context.l10n).linkShareUnavailable,
+        ShareLinkError.forbidden => (strings ?? context.l10n).linkShareForbidden,
+        ShareLinkError.needsNetwork => (strings ?? context.l10n).linkShareNeedNet,
+        ShareLinkError.messageLeaks => (strings ?? context.l10n).linkShareMessageLeaks,
+        ShareLinkError.failed => (strings ?? context.l10n).linkShareFailed,
+        ShareLinkError.limitReached => (strings ?? context.l10n).linkShareLimit,
+        ShareLinkError.pendingDeletion => (strings ?? context.l10n).wsAdminErrPendingDeletion,
       };
 
   Future<void> _create() async {
@@ -64,11 +66,13 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
       _busy = true;
       _error = null;
     });
+    final gone = LateToast(context);
     try {
       final issued = await ref.read(inviteLinksProvider.notifier).create(role: _role, ttl: _ttl, message: _msg.text);
       if (mounted) setState(() => _url = code ? issued.token : linkUrl(LinkKind.invite, host!, issued.token));
     } on ShareLinkException catch (e) {
-      if (mounted) setState(() => _error = _errorText(e.error));
+      if (!mounted) return gone.show(_errorText(e.error, gone.l10n));
+      setState(() => _error = _errorText(e.error));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -230,10 +234,11 @@ class _InviteLinkPageState extends ConsumerState<InviteLinkPage> {
                       expand: false,
                       small: true,
                       onTap: () async {
+                        final gone = LateToast(context);
                         try {
                           await ref.read(inviteLinksProvider.notifier).revoke(r.id);
                         } on ShareLinkException catch (e) {
-                          if (mounted) _toast(_errorText(e.error));
+                          mounted ? _toast(_errorText(e.error)) : gone.show(_errorText(e.error, gone.l10n));
                         }
                       },
                     ),
