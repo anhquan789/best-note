@@ -90,7 +90,10 @@ void main() {
 
     test('bản kéo về có trường sai kiểu không làm đổ việc kéo', () {
       final e = eventFromPayload({'id': 'x', 'title': 't', 'startUtc': '2026-11-02T01:00:00Z', 'endUtc': '2026-11-02T02:00:00Z', 'tz': hanoi, 'exdates': 'x', 'attendees': 5, 'reminders': {'a': 1}, 'rrule': 7}, revision: 1);
-      expect((e.exdates, e.attendees, e.reminders, e.rrule), (const <DateTime>[], const <String>[], const <int>[], null));
+      expect(e.exdates, isEmpty);
+      expect(e.attendees, isEmpty);
+      expect(e.reminders, isEmpty);
+      expect(e.rrule, isNull);
     });
   });
 
