@@ -6384,5 +6384,19 @@
   "settingsPrefsExportReimport": "Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.",
   "settingsPrefsExportTooBig": "Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.",
   "@importProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
-  "@settingsPrefsExportTooBig": {"placeholders": {"mb": {"type": "int"}}}
+  "@settingsPrefsExportTooBig": {"placeholders": {"mb": {"type": "int"}}},
+  "dbRescue": "Lưu phần còn đọc được",
+  "dbRescueBusy": "Đang đọc dữ liệu…",
+  "dbRescueDone": "Đã đóng gói {notes} ghi chú, {events} sự kiện, {tasks} việc. Tệp đính kèm không có trong bản này.",
+  "@dbRescueDone": {"placeholders": {"notes": {"type": "int"}, "events": {"type": "int"}, "tasks": {"type": "int"}}},
+  "dbRescueLost": "{count} mục không đọc được.",
+  "@dbRescueLost": {"placeholders": {"count": {"type": "int"}}},
+  "dbRescueLostUnknown": "Có phần không đọc được, không rõ bao nhiêu.",
+  "dbRescuePartial": "{count} ghi chú chỉ lấy được một phần.",
+  "@dbRescuePartial": {"placeholders": {"count": {"type": "int"}}},
+  "dbRescueLocked": "{count} mục của ghi chú đang khóa không được đưa vào.",
+  "@dbRescueLocked": {"placeholders": {"count": {"type": "int"}}},
+  "dbRescueNothing": "Không đọc được mục nào từ tệp này.",
+  "dbRescueCancelled": "Chưa lưu. Bấm lại để chọn nơi lưu.",
+  "dbRescueFail": "Không tạo được tệp. Có thể máy không còn đủ chỗ trống."
 }

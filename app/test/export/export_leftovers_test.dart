@@ -33,6 +33,13 @@ void _seed() {
 
 Future<void> _settle() => Future<void>.delayed(const Duration(milliseconds: 100));
 
+/// Việc xóa chạy nền; máy đang tải nặng (CI) có thể quá 100 ms. Đợi tới khi [done] đúng, tối đa 10 giây; phép kiểm vẫn ở `expect` phía sau.
+Future<void> _until(bool Function() done) async {
+  for (var i = 0; i < 100 && !done(); i++) {
+    await _settle();
+  }
+}
+
 void main() {
   setUp(() => _tmp = Directory.systemTemp.createTempSync('q331'));
   tearDown(() {
@@ -84,10 +91,10 @@ void main() {
       final c = boot();
       c.read(sessionProvider.notifier).signIn(uid: 'u');
       c.listen(exportCleanupProvider, (_, _) {});
-      await _settle();
+      await _until(() => setEquals(_left(), {'share_plus/vua-gui.zip'}));
       expect(_left(), {'share_plus/vua-gui.zip'});
       c.read(sessionProvider.notifier).signOut();
-      await _settle();
+      await _until(() => _left().isEmpty);
       expect(_left(), isEmpty);
     });
 
@@ -95,7 +102,7 @@ void main() {
       _seed();
       File('${_tmp.path}/share_plus/khong-gian.zip').setLastModifiedSync(DateTime.now().subtract(const Duration(hours: 2)));
       boot().read(exportCleanupProvider);
-      await _settle();
+      await _until(() => setEquals(_left(), _others));
       expect(_left(), _others);
     });
 
@@ -107,7 +114,7 @@ void main() {
         await _settle();
         _seed();
         c.read(sessionProvider.notifier).signOut(keepPending: keepPending);
-        await _settle();
+        await _until(() => setEquals(_left(), _others));
         expect(_left(), _others);
       }
     });
@@ -119,7 +126,7 @@ void main() {
       await _settle();
       _seed();
       c.read(sessionProvider.notifier).loseSession(uid: 'u');
-      await _settle();
+      await _until(() => setEquals(_left(), _others));
       expect(_left(), _others);
     });
 

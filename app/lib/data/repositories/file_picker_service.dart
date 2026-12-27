@@ -25,3 +25,17 @@ class PickerDeniedException implements Exception {
   @override
   String toString() => 'PickerDeniedException';
 }
+
+/// Đường dẫn các bản chép mà bộ chọn vừa tạo và app còn đang đọc: việc dọn thư mục tạm phải chừa ra (Q334).
+final pickerCopiesInUse = <String>{};
+
+/// Bộ chọn gốc biết bỏ bản chép do chính nó tạo. Đường dẫn không phải bản chép (tệp thật của người dùng) thì không làm gì.
+abstract class RawPickRelease {
+  Future<void> release(String path);
+}
+
+/// Chọn một tệp chỉ để ĐỌC một lần (nhập dữ liệu): không chép vào kho đính kèm. Đọc xong phải gọi [release].
+abstract class TransientFilePicker {
+  Future<PickedFile?> pickTransient();
+  Future<void> release(PickedFile file);
+}

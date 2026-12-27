@@ -37,6 +37,37 @@ class NotesDao {
     return r == null ? null : (await _hydrate([r])).single;
   }
 
+  /// Cứu ghi chú mà [byId] không đọc nổi (trang hỏng ở khối hoặc thẻ, Q329): lấy hàng ghi chú rồi từng khối một, khối hỏng thì bỏ.
+  Future<NoteRecord?> salvage(String id) async {
+    final r = await (_db.select(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).getSingleOrNull();
+    if (r == null) return null;
+    final blocks = <NoteBlockRow>[];
+    try {
+      final b = _db.noteBlockRows;
+      final ids = await (_db.selectOnly(b)
+            ..addColumns([b.blockId])
+            ..where(b.noteId.equals(id)))
+          .map((row) => row.read(b.blockId)!)
+          .get();
+      for (final blockId in ids) {
+        try {
+          blocks.add(await (_db.select(b)..where((t) => t.noteId.equals(id) & t.blockId.equals(blockId))).getSingle());
+        } catch (_) {}
+      }
+    } catch (_) {}
+    blocks.sort((x, y) => x.position.compareTo(y.position));
+    return NoteRecord(
+      doc: NoteDocument(id: r.id, title: r.title, folderId: r.folderId ?? '', revision: r.revision, blocks: [for (final b in blocks) _blockFromRow(b)]),
+      updatedAt: r.updatedAt.toUtc(),
+      pinned: r.pinned,
+      colorIndex: r.colorIndex,
+      icon: r.icon,
+      authorId: r.authorId,
+      deletedAt: r.deletedAt?.toUtc(),
+      deletedBy: r.deletedBy,
+    );
+  }
+
   /// Còn hoạt động: ghim trước, rồi sửa gần nhất trước, rồi theo id.
   Future<List<NoteRecord>> listActive() async {
     final rows = await (_db.select(_db.noteRows)

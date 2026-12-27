@@ -23119,6 +23119,66 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.'**
   String settingsPrefsExportTooBig(int mb);
+
+  /// No description provided for @dbRescue.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu phần còn đọc được'**
+  String get dbRescue;
+
+  /// No description provided for @dbRescueBusy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đọc dữ liệu…'**
+  String get dbRescueBusy;
+
+  /// No description provided for @dbRescueDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đóng gói {notes} ghi chú, {events} sự kiện, {tasks} việc. Tệp đính kèm không có trong bản này.'**
+  String dbRescueDone(int notes, int events, int tasks);
+
+  /// No description provided for @dbRescueLost.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} mục không đọc được.'**
+  String dbRescueLost(int count);
+
+  /// No description provided for @dbRescueLostUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có phần không đọc được, không rõ bao nhiêu.'**
+  String get dbRescueLostUnknown;
+
+  /// No description provided for @dbRescuePartial.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú chỉ lấy được một phần.'**
+  String dbRescuePartial(int count);
+
+  /// No description provided for @dbRescueLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} mục của ghi chú đang khóa không được đưa vào.'**
+  String dbRescueLocked(int count);
+
+  /// No description provided for @dbRescueNothing.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được mục nào từ tệp này.'**
+  String get dbRescueNothing;
+
+  /// No description provided for @dbRescueCancelled.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa lưu. Bấm lại để chọn nơi lưu.'**
+  String get dbRescueCancelled;
+
+  /// No description provided for @dbRescueFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tạo được tệp. Có thể máy không còn đủ chỗ trống.'**
+  String get dbRescueFail;
 }
 
 class _AppLocalizationsDelegate
