@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../core/error/write_failure.dart';
 import 'dart:math';
 import 'dart:ui' show Locale;
 
@@ -195,6 +196,7 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
   DateTime now() => DateTime.now().toUtc();
   final lastSyncedKey = lastSyncedUidKey(ref.read(currentUserIdProvider));
   late final SyncCoordinator coordinator;
+  final diskFull = OncePerStreak();
   coordinator = SyncCoordinator(
     engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) async => await ref.read(baseConflictResolverProvider).tryAutoMerge(opId) || await ref.read(baseFieldConflictResolverProvider).tryAutoMerge(opId)),
     db: db,
@@ -208,13 +210,14 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     pull: () => _pullAll(ref, db, coordinator.reportProgress),
     gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
     onFinished: (ok) {
+      if (ok) diskFull.reset();
       if (ref.mounted) ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'});
     },
     // Lỗi thật: nhật ký cục bộ (chỉ kiểu lỗi) và console (đầy đủ nhưng chỉ ở debug/profile, release không in vì có uid).
     onError: (e, st) {
       final line = syncErrorLogLine(e);
       if (line != null) debugPrint(line);
-      if (ref.mounted) ref.read(crashReporterProvider).record(ErrorSource.platform, e, st); // bộ điều phối cũ có thể báo lỗi sau khi provider đã bị hủy
+      if (ref.mounted && diskFull.allow(e)) ref.read(crashReporterProvider).record(ErrorSource.platform, e, st); // bộ điều phối cũ có thể báo lỗi sau khi provider đã bị hủy
     },
   );
   // Nhớ giờ đồng bộ xong gần nhất để lần mở app sau không báo "chưa từng đồng bộ".

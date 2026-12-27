@@ -1,7 +1,11 @@
 import 'dart:ui' show Locale;
 
+import '../db/db_health.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/error_l10n.dart';
+
+/// Lỗi ghi vì máy hết chỗ thì nói hết chỗ, không đổ cho mạng (Q361).
+ErrCode failCode(Object error, ErrCode otherwise) => isDiskFull(error) ? ErrCode.diskFull : otherwise;
 
 /// Mã lỗi hiển thị cho người dùng của tầng dữ liệu. Chữ nằm ở ARB (`err*`); tầng dữ liệu chỉ nêu MÃ, không có chuỗi có dấu.
 /// `*Exception.message` của mã là bản tiếng Việt lấy từ ARB ([msg]) để ghi log và để test cũ so sánh; nơi hiển thị đổi sang
@@ -39,6 +43,7 @@ enum ErrCode {
   noPermEditTemplate,
   onlyTeamTemplates,
   actionFailed,
+  diskFull,
   cannotShareNote,
   publicLinkOnPerm,
   publicLinkOnNet,
