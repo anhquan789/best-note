@@ -4,11 +4,13 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/drift/attachment_cleanup.dart' show LocalFileRemover;
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/drift/drift_attachments_repository.dart';
 import 'package:best_note/data/fake/fake_attachments_repository.dart';
 import 'package:best_note/data/models/note_attachment.dart';
 import 'package:best_note/data/providers/attachments_providers.dart';
+import 'package:best_note/data/repositories/attachments_repository.dart';
 import 'package:best_note/data/repositories/file_picker_service.dart';
 import 'package:best_note/data/storage/local_files.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
@@ -21,11 +23,10 @@ import 'package:flutter_test/flutter_test.dart';
 import '../data/db/db_helper.dart';
 
 class _FailOnAttachment extends OutboxRecorder {
-  _FailOnAttachment(super.db, {this.failDelete = true, this.failCreate = true}) : super(now: () => t0, newOpId: () => 'bad-${DateTime.now().microsecondsSinceEpoch}');
-  final bool failDelete, failCreate;
+  _FailOnAttachment(super.db) : super(now: () => t0, newOpId: () => 'bad-${DateTime.now().microsecondsSinceEpoch}');
   @override
   Future<void> record({required String entity, required String entityId, required OutboxKind kind, required Map<String, Object?> payload, required int baseRevision, Map<String, Object?>? baseDoc}) {
-    if (entity == 'attachment' && ((kind == OutboxKind.delete && failDelete) || (kind == OutboxKind.create && failCreate))) throw StateError('hỏng giữa chừng');
+    if (entity == 'attachment' && (kind == OutboxKind.delete || kind == OutboxKind.create)) throw StateError('hỏng giữa chừng');
     return super.record(entity: entity, entityId: entityId, kind: kind, payload: payload, baseRevision: baseRevision);
   }
 }

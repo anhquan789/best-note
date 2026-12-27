@@ -91,18 +91,27 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
     if (!mounted || files.isEmpty) return;
     final l10n = context.l10n; // lấy trước các await bên dưới
     String? problem;
-    for (final f in files) {
+    final notifier = ref.read(attachmentsProvider(widget.noteId).notifier);
+    for (var i = 0; i < files.length; i++) {
+      final f = files[i];
       if (!isImageName(cleanAttachmentName(f.name))) {
         problem = l10n.imageNotImage(f.name);
+        await notifier.discard(f.path);
         continue;
       }
       try {
-        await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
+        await notifier.add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
       } on AttachmentException catch (e) {
         problem = l10n.attachmentProblemText(e.problem, f.name);
       } on AttachmentDeniedException catch (e) {
+        // Không đủ quyền: các ảnh còn lại cũng không thêm được, dọn bản chép của chúng.
+        for (final rest in files.skip(i + 1)) {
+          await notifier.discard(rest.path);
+        }
         if (mounted) _toast(context.l10n.errMsg(e.message));
         return;
+      } catch (_) {
+        problem = l10n.attachmentActionFailed; // một ảnh hỏng không làm mất các ảnh khác
       }
     }
     if (mounted) setState(() => _problem = problem);
