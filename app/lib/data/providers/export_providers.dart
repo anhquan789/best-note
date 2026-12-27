@@ -1,6 +1,11 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart' show getTemporaryDirectory;
 
+import '../../core/router/guards.dart' show sessionProvider;
+import '../export/export_leftovers.dart';
 import '../export/json_export.dart';
 import '../export/note_export.dart';
 import '../export/local_note_file_sink.dart';
@@ -23,6 +28,17 @@ final exportTempDirProvider = Provider<TempDirProvider>((_) => getTemporaryDirec
 
 /// Nơi chia sẻ tệp xuất: release dùng bản thật (ghi tệp tạm rồi mở bảng chia sẻ/lưu), debug/test dùng bản giả.
 final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseModeProvider) ? LocalNoteFileSink(ref.watch(fileShareGatewayProvider), tempDir: ref.watch(exportTempDirProvider)) : FakeNoteFileSink());
+
+/// Dọn tệp xuất còn sót (Q331): lúc mở app, và mỗi khi phiên chuyển sang đã thoát (đăng xuất, xóa tài khoản, hết phiên). Chỉ trên bản phát
+/// hành của Android/iOS: ở đó thư mục tạm là của riêng app, còn máy để bàn thì chung với chương trình khác.
+final exportCleanupProvider = Provider<void>((ref) {
+  if (!ref.watch(releaseModeProvider) || kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
+  final tempDir = ref.watch(exportTempDirProvider);
+  unawaited(cleanExportLeftovers(tempDir));
+  ref.listen(sessionProvider.select((s) => s.signedIn), (prev, next) {
+    if (prev == true && !next) unawaited(cleanExportLeftovers(tempDir));
+  });
+});
 
 /// Tạo tệp zip xuất không gian đang mở từ DB trên máy. Ghi chú khóa + ẩn xem trước bị che nội dung. Ghi đè được trong test.
 typedef WorkspaceArchiveRunner = Future<ExportedNote> Function(ExportInclude include, ExportFormat format);
