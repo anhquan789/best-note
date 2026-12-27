@@ -19,4 +19,4 @@ Số lượt đọc bằng số tài liệu: gói Spark cho 50.000 mỗi ngày c
 ## Chưa làm, chưa đo
 - Chưa chạy với emulator hay Firestore thật, chưa đo trên điện thoại.
 - Chưa đo chi phí đọc lại danh sách ở mỗi mốc trên màn thật.
-- Đường nhanh chỉ áp dụng cho không gian cá nhân ở phần báo danh sách đọc lại; không gian chung vẫn đọc lại sau khi kéo xong.
+- Đọc lại dần chỉ có ở không gian cá nhân; không gian chung cũng ghi theo lô nhưng danh sách đọc lại sau khi kéo xong.
