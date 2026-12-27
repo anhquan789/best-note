@@ -14,14 +14,14 @@ Người đã gỡ app hoặc mất thiết bị vẫn phải có cách xóa tà
 6. Trang kết quả chỉ nói "đã xóa" **sau khi** hàm trả thành công; lỗi thì nói rõ và cho thử lại. Không mã yêu cầu giả, không hứa số ngày khi chưa chốt.
 
 ## Ràng buộc kỹ thuật
-- Hiện app xóa dữ liệu đám mây **ở máy khách** (gói Spark không có Cloud Functions, `docs/SYNC-DESIGN.md` §5). Làm bản web cần Cloud Functions, nghĩa là gói Blaze: **chủ dự án quyết**.
+- Hiện app xóa dữ liệu đám mây **ở máy khách** (`docs/SYNC-DESIGN.md` §5, viết khi còn ở gói Spark). Project nay đã ở gói Blaze và đã có Cloud Functions, nên hàm phía máy chủ làm được; mỗi lượt xóa tốn thêm lượt đọc và ghi theo số tài liệu.
 - Hosting `web/public` hiện chung với trang giữ chỗ `index.html`; `firebase deploy` không kèm `--only` sẽ đưa mọi thứ lên. Luôn dùng `--only` đúng đích.
 - Web cần thêm cấu hình Auth cho miền web (miền được phép, nhà cung cấp Google/Apple cho web).
 
 ## Việc chủ dự án phải làm trong Console / quyết định
 | Việc | Ai | Ghi chú |
 |---|---|---|
-| Chọn gói Blaze (để dùng Cloud Functions) | Chủ dự án | Ảnh hưởng chi phí |
+| Đặt cảnh báo ngân sách trước khi mở hàm xóa cho web | Chủ dự án | Project đã ở gói Blaze |
 | Bật Google và Apple cho Web trong Firebase Auth, thêm miền web vào danh sách được phép | Chủ dự án | Apple cần Services ID và khóa `.p8` (không đưa vào kho mã) |
 | Chốt số ngày xóa hoàn toàn trên máy chủ và ghi vào Chính sách quyền riêng tư | Chủ dự án | Trang hiện không hứa số ngày |
 | Chốt tên miền chính thức (hiện chỉ có `teamnotes.example`, chưa đổi) | Chủ dự án | Đường dẫn Play phải là tên miền thật |
