@@ -143,7 +143,7 @@ class BestNoteApp extends ConsumerWidget {
       locale: ref.watch(effectiveLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-      builder: (context, child) => DayWatcher(child: TrashAutoPurge(child: AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: DatabaseGate(child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink())))))))),
+      builder: (context, child) => DayWatcher(child: TrashAutoPurge(child: AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: DatabaseGate(onImport: () => ref.read(routerProvider).go('/settings/import'), child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink())))))))),
       routerConfig: ref.watch(routerProvider),
     );
   }

@@ -20,7 +20,7 @@ import 'note_record.dart';
 
 /// Kết quả cứu dữ liệu từ tệp hỏng (Q329). [file] null = không đọc được mục nào.
 class Rescue {
-  const Rescue({this.file, this.notes = 0, this.events = 0, this.tasks = 0, this.unreadable = 0, this.unknownLost = false, this.partial = 0, this.locked = 0});
+  const Rescue({this.file, this.notes = 0, this.events = 0, this.tasks = 0, this.unreadable = 0, this.unknownLost = false, this.partial = 0, this.locked = 0, this.unsent});
   final ExportedNote? file;
   final int notes, events, tasks;
 
@@ -35,6 +35,9 @@ class Rescue {
 
   /// Ghi chú đang khóa và việc sinh từ chúng: không đưa vào tệp.
   final int locked;
+
+  /// Số thay đổi còn trong hàng đợi gửi (mọi không gian, mọi trạng thái); null = không đọc được.
+  final int? unsent;
 }
 
 /// Đọc từng mục còn đọc được của MỌI không gian trong [source] và đóng gói zip. Chỉ làm việc trên bản chép trong [tempDir]
@@ -133,7 +136,9 @@ class _Reader {
         files.add(ArchiveFile('${data.workspaceName}/${f.path}', f.bytes));
       }
     }
+    final unsent = await _try(() async => (await db.customSelect('SELECT COUNT(*) AS n FROM outbox').getSingle()).read<int>('n'));
     return Rescue(
+      unsent: unsent,
       file: files.isEmpty ? null : ExportedNote(fileName: archiveName('best-note-data', now), bytes: zipStore(files), mimeType: 'application/zip'),
       notes: notes,
       events: events,
