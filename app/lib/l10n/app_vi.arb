@@ -4075,7 +4075,7 @@
   "authLegalOpenWebToast": "Mở bản web trong trình duyệt (giả lập)",
   "authLegalDraftNote": "Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn.",
   "authLegalUpdated": "Cập nhật lần cuối: 25/10/2026 (bản nháp)",
-  "authLegalAddressNote": "Địa chỉ thử — chờ tên miền thật (O-04)",
+  "authLegalAddressNote": "Địa chỉ thử — chờ tên miền thật",
   "authLegalSendEmail": "Gửi email",
   "authLegalSendEmailToast": "Mở ứng dụng email (giả lập)",
   "authLegalCopyVersion": "Sao chép phiên bản: v1.0.0 (100)",

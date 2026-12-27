@@ -2582,7 +2582,7 @@
   "authLegalOpenWebToast": "Opening the web version in the browser (simulated)",
   "authLegalDraftNote": "This is a draft, not the official text yet. When the official version is ready, this content will be replaced. The page opens in your interface language.",
   "authLegalUpdated": "Last updated: 25/10/2026 (draft)",
-  "authLegalAddressNote": "Test address — waiting for the real domain (O-04)",
+  "authLegalAddressNote": "Test address — waiting for the real domain",
   "authLegalSendEmail": "Send email",
   "authLegalSendEmailToast": "Opening the email app (simulated)",
   "authLegalCopyVersion": "Copy version: v1.0.0 (100)",

@@ -18,4 +18,4 @@ Rà mọi chuỗi vi/en/ja và mã Dart: không còn địa chỉ web hay email 
 ## Việc khác đang chờ (ghi để khỏi sót)
 - Chữ pháp lý chính thức: màn điều khoản hiện là bản nháp (đã ghi rõ trong app). Cần bộ phận pháp lý soạn.
 - Tên miền thật cho web và liên kết (teamnotes.example giữ nguyên, chưa đổi, theo Q358).
-- Số ngày xóa hoàn toàn trên máy chủ, gói Blaze, Auth Web, đường dẫn xóa tài khoản cho Google Play: xem `docs/WEB-DELETE-DESIGN.md` (nếu đã merge).
+- Số ngày xóa hoàn toàn trên máy chủ, Auth Web, đường dẫn xóa tài khoản cho Google Play: xem `docs/WEB-DELETE-DESIGN.md`.

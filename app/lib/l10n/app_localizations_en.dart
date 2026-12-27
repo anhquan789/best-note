@@ -8758,7 +8758,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authLegalAddressNote =>
-      'Test address — waiting for the real domain (O-04)';
+      'Test address — waiting for the real domain';
 
   @override
   String get authLegalSendEmail => 'Send email';

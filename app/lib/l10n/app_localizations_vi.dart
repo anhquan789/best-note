@@ -8462,7 +8462,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authLegalUpdated => 'Cập nhật lần cuối: 25/10/2026 (bản nháp)';
 
   @override
-  String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật (O-04)';
+  String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật';
 
   @override
   String get authLegalSendEmail => 'Gửi email';

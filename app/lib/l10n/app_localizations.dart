@@ -15150,7 +15150,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalAddressNote.
   ///
   /// In vi, this message translates to:
-  /// **'Địa chỉ thử — chờ tên miền thật (O-04)'**
+  /// **'Địa chỉ thử — chờ tên miền thật'**
   String get authLegalAddressNote;
 
   /// No description provided for @authLegalSendEmail.

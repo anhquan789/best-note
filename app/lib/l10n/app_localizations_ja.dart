@@ -8130,7 +8130,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authLegalUpdated => '最終更新：2026年10月25日（草案）';
 
   @override
-  String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち（O-04）';
+  String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち';
 
   @override
   String get authLegalSendEmail => 'メールを送る';
