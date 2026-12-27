@@ -101,4 +101,3 @@ Uint8List _zip(List<ArchiveFile> files, List<int>? Function(Uint8List) pack) {
   u16(out, 0);
   return out.toBytes();
 }
-

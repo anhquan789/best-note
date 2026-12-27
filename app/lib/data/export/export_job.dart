@@ -24,7 +24,7 @@ ExportAnalysis analyzeExport(ExportJob j) {
     bytes: zipCompressed(files).length,
     issues: [
       ...importLimitIssues(j.data, include: j.include, format: j.format, hiddenNoteIds: j.hidden),
-      if (unzipped > maxImportUnzippedBytes) ImportLimitIssue(ImportLimit.unzipped, unzipped ~/ (1024 * 1024), maxImportUnzippedBytes ~/ (1024 * 1024)),
+      if (unzipped > maxImportUnzippedBytes) ImportLimitIssue(ImportLimit.unzipped, (unzipped / (1024 * 1024)).ceil(), maxImportUnzippedBytes ~/ (1024 * 1024)),
     ],
   );
 }

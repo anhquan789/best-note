@@ -95,8 +95,6 @@ String archiveName(String workspaceName, DateTime now) {
   return '${_slug(workspaceName, 'khong-gian', max: 40)}-${d.year}-${two(d.month)}-${two(d.day)}.zip';
 }
 
-int estimateArchiveBytes(List<ArchiveFile> files) => files.fold<int>(0, (s, f) => s + f.bytes.length);
-
 /// Dung lượng dễ đọc, dấu phẩy thập phân kiểu Việt.
 String formatSize(int bytes) {
   String one(double v) => v.toStringAsFixed(1).replaceAll('.', ',');

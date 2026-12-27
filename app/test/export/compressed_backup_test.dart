@@ -62,7 +62,7 @@ void main() {
   test('phần giải nén vượt 100 MB thì báo trước, đúng như bộ nhập sẽ từ chối', () {
     const perNote = FirestoreRemoteGateway.noteMaxBytes - 4096;
     for (final (notes, over) in [(maxImportUnzippedBytes ~/ perNote - 1, false), (maxImportUnzippedBytes ~/ perNote + 2, true)]) {
-      for (final format in ExportFormat.values) {
+      for (final format in over ? ExportFormat.values : [ExportFormat.both]) { // dưới trần: một định dạng là đủ, mỗi lượt giải 100 MB mất nhiều giây
         final data = _data(notes, perNote * 4 ~/ 6); // "họp " là 6 byte cho 4 ký tự
         final job = _job(data, format: format);
         final issues = analyzeExport(job).issues;

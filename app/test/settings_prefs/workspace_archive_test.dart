@@ -99,10 +99,6 @@ void main() {
       expect(archiveName('Studio Hoa Mai', DateTime.utc(2026, 12, 7)), 'studio-hoa-mai-2026-12-07.zip');
       expect(archiveName('???', DateTime.utc(2026, 1, 2)), 'khong-gian-2026-01-02.zip');
     });
-    test('ước lượng = tổng byte các tệp', () {
-      final f = buildArchive(export, include: const ExportInclude(), format: ExportFormat.both);
-      expect(estimateArchiveBytes(f), f.fold<int>(0, (s, x) => s + x.bytes.length));
-    });
     test('formatSize', () {
       expect(formatSize(500), '500 B');
       expect(formatSize(2048), '2,0 KB');
