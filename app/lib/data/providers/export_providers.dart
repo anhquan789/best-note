@@ -34,7 +34,8 @@ final noteFileSinkProvider = Provider<NoteFileSink?>((ref) => ref.watch(releaseM
 final exportCleanupProvider = Provider<void>((ref) {
   if (!ref.watch(releaseModeProvider) || kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
   final tempDir = ref.watch(exportTempDirProvider);
-  unawaited(cleanExportLeftovers(tempDir));
+  // Vừa chia sẻ xong mà app bị hệ thống tắt rồi mở lại: app nhận có thể chưa đọc xong, để lần mở sau dọn.
+  unawaited(cleanExportLeftovers(tempDir, keepCopiesFor: const Duration(hours: 1)));
   ref.listen(sessionProvider.select((s) => s.signedIn), (prev, next) {
     if (prev == true && !next) unawaited(cleanExportLeftovers(tempDir));
   });
