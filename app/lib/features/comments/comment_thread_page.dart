@@ -157,7 +157,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
               decoration: BoxDecoration(color: t.surface, border: Border(top: BorderSide(color: t.line))),
               child: canReply
                   ? BusyLock(busy: _busy, child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                      Expanded(child: CommentField(fieldKey: const Key('cmt-reply-field'), readOnly: _busy, controller: _reply, hint: context.l10n.commentsReplyHint, enabled: !_busy, maxLines: 4, onChanged: (_) => setState(() {}))),
+                      Expanded(child: CommentField(fieldKey: const Key('cmt-reply-field'), readOnly: _busy, controller: _reply, hint: context.l10n.commentsReplyHint, maxLines: 4, onChanged: (_) => setState(() {}))),
                       const SizedBox(width: AppTokens.s2),
                       Semantics(
                         button: true,

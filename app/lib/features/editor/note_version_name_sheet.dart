@@ -84,7 +84,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> with CloseWhenShown {
               const SizedBox(height: AppTokens.s3),
               KeyedSubtree(key: const Key('vname-close'), child: PillButton(label: context.edVer.back, kind: BtnKind.tonal, onTap: () => Navigator.of(context).pop())),
             ] else ...[
-              SheetField(fieldKey: const Key('vname-field'), readOnly: _busy, controller: _c, hint: context.edVer.nameHint, icon: 'star', label: context.edVer.nameHint, enabled: !_busy, onChanged: (_) => setState(() {})),
+              SheetField(fieldKey: const Key('vname-field'), readOnly: _busy, controller: _c, hint: context.edVer.nameHint, icon: 'star', label: context.edVer.nameHint, onChanged: (_) => setState(() {})),
               Padding(
                 padding: const EdgeInsets.only(top: AppTokens.s1),
                 child: Align(alignment: Alignment.centerRight, child: Text(context.edVer.counter(len > versionNameMax ? versionNameMax : len), key: const Key('vname-counter'), style: ts(t.ink3, AppTokens.tXs))),
