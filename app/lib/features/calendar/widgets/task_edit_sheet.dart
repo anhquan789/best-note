@@ -1,3 +1,4 @@
+import '../../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,11 +71,16 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
       _busy = true;
       _error = null;
     });
+    final messenger = widget.messenger;
+    final l10n = context.l10n;
     try {
       await op();
-      if (mounted) Navigator.of(context).pop();
+      if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on TaskException catch (e) {
-      if (!mounted) return;
+      if (!mounted || !isOnTop(context)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+        return;
+      }
       setState(() {
         _busy = false;
         _gone = e.isGone;

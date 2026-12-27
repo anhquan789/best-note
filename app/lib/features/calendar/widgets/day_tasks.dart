@@ -1,3 +1,4 @@
+import '../../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import '../../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -230,12 +231,16 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       _busy = true;
       _error = null;
     });
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await ref.read(tasksProvider.notifier).create(_ctrl.text, widget.day, id: _id, timeMinutes: _time);
       ref.read(hapticsProvider).success();
-      if (mounted) Navigator.of(context).pop();
+      if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on TaskException catch (e) {
-      if (mounted) {
+      if (!mounted || !isOnTop(context)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+      } else {
         setState(() {
           _busy = false;
           _error = context.l10n.errMsg(e.message);

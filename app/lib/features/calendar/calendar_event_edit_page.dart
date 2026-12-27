@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import '../../core/widgets/min_height.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
@@ -328,12 +329,15 @@ class _EditFormState extends ConsumerState<_EditForm> {
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : (widget.isNew ? l10n.calQuickCreated(_title.text.trim()) : l10n.calSavedChanges))));
-      if (mounted) {
+      if (mounted && isOnTop(context)) {
         _snapshotSaved = true;
         context.pop();
       }
     } on CalendarException catch (e) {
-      if (!mounted) return;
+      if (!mounted || !isOnTop(context)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+        return;
+      }
       setState(() {
         _busy = false;
         _gone = !widget.isNew && e.isGone;
@@ -404,7 +408,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
     } else {
       _snapshotSaved = true;
       setState(() {});
-      context.pop();
+      if (isOnTop(context)) context.pop();
     }
   }
 
@@ -485,7 +489,7 @@ class _EditFormState extends ConsumerState<_EditForm> {
         if (await _confirmDiscard() && context.mounted) {
           _snapshotSaved = true;
           setState(() {});
-          context.pop();
+          if (isOnTop(context)) context.pop();
         }
       },
       child: Scaffold(

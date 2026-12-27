@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -40,18 +41,23 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
       _busy = true;
       _error = null;
     });
+    final messenger = ScaffoldMessenger.of(context);
+    final strings = context.edVer;
+    String reason(VersionError e) => switch (e) {
+          VersionError.needsNetwork => strings.nameNeedsNetwork,
+          VersionError.forbidden => strings.nameForbidden,
+          _ => strings.nameFailed,
+        };
     try {
       await ref.read(versionRenameProvider)(widget.noteId, widget.version.id, name);
-      if (mounted) Navigator.of(context).pop();
+      if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on VersionException catch (e) {
-      if (mounted) {
+      if (!mounted || !isOnTop(context)) {
+        messenger.showSnackBar(SnackBar(content: Text(reason(e.error))));
+      } else {
         setState(() {
           _busy = false;
-          _error = switch (e.error) {
-            VersionError.needsNetwork => context.edVer.nameNeedsNetwork,
-            VersionError.forbidden => context.edVer.nameForbidden,
-            _ => context.edVer.nameFailed,
-          };
+          _error = reason(e.error);
         });
       }
     }

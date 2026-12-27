@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -66,7 +67,7 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
     if (!mounted) return;
     final rest = _images;
     if (rest.isEmpty) {
-      Navigator.of(context).pop();
+      if (isOnTop(context)) Navigator.of(context).pop();
     } else {
       setState(() => _id = rest[i.clamp(0, rest.length - 1)].id);
       _setZoom(0);

@@ -1,3 +1,4 @@
+import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
@@ -74,13 +75,16 @@ class WsMemberDetailPage extends ConsumerWidget {
       );
     });
     if (ok != true || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await ref.read(membersProvider.notifier).remove(m.id);
       if (!context.mounted) return;
       _toast(context, context.l10n.withMember(m.name, context.l10n.wsAdminRemoved));
-      context.canPop() ? context.pop() : context.go('/settings/members');
+      if (isOnTop(context)) context.canPop() ? context.pop() : context.go('/settings/members');
     } on MemberException catch (e) {
-      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
+      // Người dùng đã rời màn giữa chừng thì vẫn phải biết là chưa gỡ được.
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
     }
   }
 

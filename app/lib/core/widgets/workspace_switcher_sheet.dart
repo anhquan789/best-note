@@ -1,3 +1,4 @@
+import 'route_guard.dart';
 import 'sheet_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,11 +25,11 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
   const WorkspaceSwitcherBody({super.key});
 
   Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
-    final nav = Navigator.of(context), messenger = ScaffoldMessenger.of(context), sheet = ModalRoute.of(context);
+    final nav = Navigator.of(context), messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n; // lấy trước await: không dùng BuildContext sau khoảng trống bất đồng bộ
     try {
       await ref.read(workspacesProvider.notifier).switchTo(w.id);
-      if (sheet?.isCurrent ?? true) nav.pop(); // người dùng đã tự đóng bảng thì không đóng nhầm màn phía dưới
+      if (context.mounted && isOnTop(context)) nav.pop(); // người dùng đã tự đóng bảng thì không đóng nhầm màn phía dưới
     } on WorkspaceAdminException catch (e) {
       final text = l10n.wsAdminErrorText(e.error);
       if (context.mounted) return showSheetMessage(context, text);
@@ -192,11 +193,15 @@ class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
       _busy = true;
       _error = null;
     });
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
     try {
       await ref.read(workspacesProvider.notifier).createShared(_name.text);
-      if (mounted) Navigator.of(context).pop(true);
+      if (mounted && isOnTop(context)) Navigator.of(context).pop(true);
     } on WorkspaceAdminException catch (e) {
-      if (mounted) {
+      if (!mounted || !isOnTop(context)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
+      } else {
         setState(() {
           _busy = false;
           _error = e.error;

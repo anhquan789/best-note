@@ -1,3 +1,4 @@
+import 'route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -225,7 +226,7 @@ class _NotifDeniedPageState extends ConsumerState<NotifDeniedPage> {
     final outcome = await ref.read(reminderCoordinatorProvider)?.openSettings();
     if (!mounted) return;
     if (outcome == GateOutcome.granted) {
-      Navigator.of(context).pop(true);
+      if (isOnTop(context)) Navigator.of(context).pop(true);
     } else {
       setState(() {
         _busy = false;

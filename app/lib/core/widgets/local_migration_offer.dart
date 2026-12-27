@@ -1,3 +1,4 @@
+import 'route_guard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -101,9 +102,8 @@ class _MigrationSheetState extends State<_MigrationSheet> {
   }
 
   Future<void> _never() async {
-    final nav = Navigator.of(context);
     await widget.migrator.decline();
-    nav.pop();
+    if (mounted && isOnTop(context)) Navigator.of(context).pop();
   }
 
   @override
