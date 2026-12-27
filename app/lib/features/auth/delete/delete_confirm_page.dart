@@ -167,6 +167,12 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
       body: ListView(
         padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s5),
         children: [
+          // Bản dùng thử (chưa nối Firebase) không xóa gì thật: nói rõ ngay từ đầu (Q355).
+          if (ref.watch(accountDeleterProvider) == null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppTokens.s3),
+              child: NoteBox(key: const Key('del-trial-banner'), tone: NoteTone.warn, icon: 'info', text: context.l10n.authDelDone1),
+            ),
           _Stepper(verified: _verified),
           const SizedBox(height: AppTokens.d14),
           if (impact != null && impact.blocking.isNotEmpty)

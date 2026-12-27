@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
@@ -10,6 +13,7 @@ import 'package:best_note/features/auth/delete/delete_info_page.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -73,6 +77,25 @@ void main() {
         await show(tester, const DeleteConfirmPage(), lang: lang, dark: dark, real: true);
         expect(find.byKey(const Key('del-trial-banner')), findsNothing);
       });
+    }
+  }
+
+  // Ảnh cho docs/features/trial-delete-wording/screenshots (chỉ khi có SHOTS_DIR).
+  final dir = Platform.environment['SHOTS_DIR'];
+  for (final dark in [false, true]) {
+    final m = dark ? 'dark' : 'light';
+    for (final (name, page, real) in [('done-trial', const DeleteDonePage(), false), ('done-real', const DeleteDonePage(cloud: true), true), ('info-trial', const DeleteInfoPage(), false)]) {
+      testWidgets('ảnh $name $m', (tester) async {
+        await show(tester, page, lang: 'vi', dark: dark, real: real);
+        final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+        await tester.runAsync(() async {
+          final image = await boundary.toImage(pixelRatio: 2);
+          final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+          File('$dir/$name-$m.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(bytes.buffer.asUint8List());
+        });
+      }, skip: dir == null);
     }
   }
 }

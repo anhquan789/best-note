@@ -7850,6 +7850,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get authDelDoneTitleTrial => 'ログアウトしました（試用版）';
+
+  @override
+  String authDelDoneLeadTrial(String app) {
+    return '試用版にはサーバーがないため、アカウントは削除されていません。この端末からログアウトしただけです。$app をご利用いただきありがとうございました。';
+  }
+
+  @override
   String get authDelDoneNote => '気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。';
 
   @override
