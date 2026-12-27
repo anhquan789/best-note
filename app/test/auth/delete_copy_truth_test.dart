@@ -17,6 +17,11 @@ void main() {
       expect(l.authDelDone1, isNot(matches(RegExp(erase, caseSensitive: false))));
       expect(l.authDelDone2, isNot(matches(RegExp('Google'))));
     });
+    test('$lang: ghi chú nội bộ "chờ duyệt" không lọt vào chữ người dùng đọc', () {
+      for (final text in [l.authDelInfo4Text, l.authDelInfo5Text, l.authDelDone1, l.authDelDone2]) {
+        expect(text, isNot(matches(RegExp('chờ duyệt|awaiting review|レビュー待ち', caseSensitive: false))));
+      }
+    });
     test('$lang: không hứa thu hồi Google hay ngắt Lịch Google khi chỉ Apple được thu hồi', () {
       expect(l.authDelInfo4Text, isNot(matches(RegExp('Lịch Google|Google Calendar|Googleカレンダー'))));
       expect(l.authDelInfo4Text, isNot(matches(RegExp('Google/Apple|Google・Apple|Google/Apple'))));
