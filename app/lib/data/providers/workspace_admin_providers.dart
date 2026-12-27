@@ -198,7 +198,8 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     final cur = await future;
     final until = cur.where((x) => x.id == id).firstOrNull?.deletionUndoUntilUtc;
     if (until == null) throw const WorkspaceAdminException(WorkspaceAdminError.notFound);
-    if (!ref.read(clockProvider)().toUtc().isBefore(until)) throw const WorkspaceAdminException(WorkspaceAdminError.undoExpired);
+    // Máy chủ tự kiểm hạn theo giờ của nó: giờ máy chạy nhanh không được chặn việc hoàn tác (Q321). Bản giả trong máy thì tự kiểm.
+    if (repo is! SharedWorkspaceCreator && !ref.read(clockProvider)().toUtc().isBefore(until)) throw const WorkspaceAdminException(WorkspaceAdminError.undoExpired);
     await _call(() => repo.undoDelete(id));
     state = AsyncData([for (final x in state.asData?.value ?? cur) x.id == id ? x.copyWith(clearDeletion: true) : x]);
   }

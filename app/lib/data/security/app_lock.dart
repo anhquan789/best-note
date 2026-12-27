@@ -72,7 +72,9 @@ class AppLockController {
   }
 
   Future<UnlockResult> _auth(AuthReason reason) async {
-    final until = _retryAfter;
+    var until = _retryAfter;
+    // Giờ máy bị chỉnh lùi: không chờ lâu hơn mức phạt tối đa (Q321).
+    if (until != null && until.difference(now()) > _maxCooldown) until = _retryAfter = now().add(_maxCooldown);
     if (until != null && now().isBefore(until)) return UnlockResult.tooManyAttempts;
     AuthOutcome out;
     try {

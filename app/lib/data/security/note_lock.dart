@@ -81,7 +81,9 @@ class NoteLockSession {
 
   Future<UnlockResult> unlock(String noteId, NoteLockSettings s, {AuthReason reason = AuthReason.openNote}) async {
     if (!s.enabled) return UnlockResult.success;
-    final until = _retryAfter[noteId];
+    var until = _retryAfter[noteId];
+    // Giờ máy bị chỉnh lùi: không chờ lâu hơn mức phạt (Q321).
+    if (until != null && until.difference(now()) > cooldown) until = _retryAfter[noteId] = now().add(cooldown);
     if (until != null && now().isBefore(until)) return UnlockResult.tooManyAttempts;
     AuthOutcome out;
     try {

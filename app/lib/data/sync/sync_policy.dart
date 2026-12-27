@@ -11,6 +11,8 @@ enum PayloadKind { text, attachment }
 enum SyncGate { allow, waitOnline, waitWifi, paused }
 
 /// Cài đặt đồng bộ (SCR-SET-SYNC). Bất biến.
+const pauseLength = Duration(hours: 1);
+
 class SyncSettings {
   const SyncSettings({this.wifiOnly = false, this.lowData = false, this.pausedUntil});
   final bool wifiOnly, lowData;
@@ -21,7 +23,8 @@ class SyncSettings {
   SyncSettings copyWith({bool? wifiOnly, bool? lowData, DateTime? pausedUntil, bool clearPause = false}) =>
       SyncSettings(wifiOnly: wifiOnly ?? this.wifiOnly, lowData: lowData ?? this.lowData, pausedUntil: clearPause ? null : (pausedUntil ?? this.pausedUntil));
 
-  bool isPaused(DateTime now) => pausedUntil != null && now.isBefore(pausedUntil!);
+  /// Chỉ có nút "tạm dừng một giờ": mốc xa hơn thế là do giờ máy lúc bấm chạy nhanh, coi như không tạm dừng (Q321).
+  bool isPaused(DateTime now) => pausedUntil != null && now.isBefore(pausedUntil!) && pausedUntil!.difference(now) <= pauseLength + const Duration(minutes: 1);
 
   String toJsonString() => jsonEncode({'wifiOnly': wifiOnly, 'lowData': lowData, 'pausedUntil': pausedUntil?.toUtc().toIso8601String()});
 
