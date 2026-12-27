@@ -1,3 +1,4 @@
+import '../../core/utils/paste_split.dart';
 import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_find.dart' show FindMatch;
 import '../../core/utils/note_replace.dart';
@@ -241,7 +242,26 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
 
   /// [composing]: bộ gõ đang soạn dở (có gạch chân) nên hoãn lưu tự động tới khi soạn xong (hoặc quá [composeMaxDefer]).
   /// [spans]: định dạng chữ trong dòng sau khi sửa (do ô nhập tính theo chữ); không nêu thì định dạng cũ được cắt cho vừa chữ mới.
-  void setText(String blockId, String v, {bool composing = false, List<StyleSpan>? spans}) => _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v, spans: spans) : b]), defer: composing);
+  void setText(String blockId, String v, {bool composing = false, List<StyleSpan>? spans}) {
+    final old = _s.doc.blocks.where((b) => b.id == blockId).firstOrNull;
+    if (old != null && !composing && !old.isTable && isHugePaste(old.text, v)) return _splitPaste(old, v, spans ?? old.spans);
+    _change(_s.doc.copyWith(blocks: [for (final b in _s.doc.blocks) b.id == blockId ? b.copyWith(text: v, spans: spans) : b]), defer: composing);
+  }
+
+  /// Dán rất nhiều dòng: tách thành khối theo dòng (không mất chữ) để trình soạn chỉ dựng phần đang thấy (Q326).
+  void _splitPaste(DocBlock old, String v, List<StyleSpan> spans) {
+    final parts = splitPasted(v, spans);
+    // Tiêu đề và việc chỉ là dòng đầu: không biến phần dán thành hàng nghìn mục dàn ý hay việc phải làm.
+    final rest = old.kind == DocBlockKind.mono ? DocBlockKind.mono : DocBlockKind.paragraph;
+    _change(_s.doc.copyWith(blocks: [
+      for (final b in _s.doc.blocks)
+        if (b.id != old.id)
+          b
+        else
+          for (var i = 0; i < parts.length; i++)
+            DocBlock(id: i == 0 ? old.id : _newId(), kind: i == 0 ? old.kind : rest, text: parts[i].text, spans: normalizeSpans(parts[i].spans, parts[i].text.length), done: i == 0 && old.done, highlight: old.highlight),
+    ]));
+  }
 
   /// Đặt định dạng chữ trong dòng của khối (đậm/nghiêng/gạch chân); bảng không có định dạng này.
   void setSpans(String blockId, List<StyleSpan> spans) => _editBlock(blockId, (b) => b.isTable ? b : b.copyWith(spans: normalizeSpans(spans, b.text.length)));

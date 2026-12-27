@@ -27,6 +27,7 @@ class OutboxDao {
   /// Trả true nếu đã gộp (khi đó KHÔNG xếp thao tác mới).
   Future<bool> coalesceUpdate(OutboxOp op) async {
     if (op.kind != OutboxKind.update) return false;
+    if (await _replaceTooLarge(op)) return true;
     final last = await (_db.select(_t)
           ..where(_ws)
           ..orderBy([(r) => OrderingTerm.desc(r.seq)])
@@ -41,6 +42,27 @@ class OutboxDao {
     return true;
   }
 
+  /// Thao tác bị từ chối vì QUÁ LỚN chưa hề tới máy chủ và đang chặn mọi thao tác sau của bản ghi (Q326): gộp các lần sửa đã xếp sau nó
+  /// cùng [op] vào chính nó rồi cho gửi lại (giữ mã, `baseRevision`, `seq`). Vẫn quá lớn thì cổng đẩy lại từ chối.
+  Future<bool> _replaceTooLarge(OutboxOp op) async {
+    final rows = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(op.entity) & r.entityId.equals(op.entityId))
+          ..orderBy([(r) => OrderingTerm.asc(r.seq)]))
+        .get();
+    if (rows.isEmpty) return false;
+    final stuck = rows.first, later = rows.skip(1).toList();
+    if (stuck.status != OutboxStatus.rejected.index || !(stuck.lastError?.endsWith('_too_large') ?? false)) return false;
+    if (later.any((r) => r.kind != OutboxKind.update.index || r.status != OutboxStatus.pending.index || _inFlight.contains(r.opId))) return false;
+    String? payload = stuck.payload;
+    for (final next in [for (final r in later) r.payload, op.payload]) {
+      payload = payload == null ? null : _mergePayload(payload, next);
+    }
+    if (payload == null) return false;
+    await (_db.delete(_t)..where((r) => r.opId.isIn([for (final r in later) r.opId]))).go();
+    await (_db.update(_t)..where((r) => r.opId.equals(stuck.opId))).write(OutboxRowsCompanion(payload: Value(payload), status: Value(OutboxStatus.pending.index), attempts: const Value(0), nextAttemptAt: const Value(null), lastError: const Value(null)));
+    return true;
+  }
+
   /// Khóa dành riêng trong payload ĐÃ LƯU để nhớ số lần sửa đã gộp (không cần đổi lược đồ DB). [_toOp] tách nó ra khỏi payload.
   static const _bumpsKey = '_bumps';
 
@@ -48,7 +70,7 @@ class OutboxDao {
     try {
       final a = jsonDecode(older), b = jsonDecode(newer);
       if (a is Map<String, Object?> && b is Map<String, Object?>) {
-        final bumps = ((a[_bumpsKey] as int?) ?? 1) + 1;
+        final bumps = ((a[_bumpsKey] as int?) ?? 1) + ((b[_bumpsKey] as int?) ?? 1);
         return jsonEncode({...a, ...b, _bumpsKey: bumps});
       }
     } catch (_) {}
