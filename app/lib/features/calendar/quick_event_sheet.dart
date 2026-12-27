@@ -281,7 +281,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> with CloseWhe
             Wrap(spacing: 8, runSpacing: 8, children: [
               chip(p.hasDay && !_dayOverride ? 'sparkle' : 'calendar', '${labels.dayLabel(date)}${rel.isEmpty ? '' : ' · $rel'}', _cycleDay, parsed: p.hasDay && !_dayOverride, label: labels.dayLabel(date)),
               chip(p.hasTime && _time == null ? 'sparkle' : 'clock', '${labels.hm(DateTime(2000, 1, 1, _start ~/ 60, _start % 60))} – ${labels.hm(DateTime(2000, 1, 1, end ~/ 60 % 24, end % 60))}', _pickTime, parsed: p.hasTime && _time == null),
-              chip('globe', _eventTz ?? ref.watch(viewerTzProvider), _pickZone),
+              chip('globe', offsetZoneLabel(_eventTz ?? ref.watch(viewerTzProvider)) ?? _eventTz ?? ref.watch(viewerTzProvider), _pickZone),
             ]),
             const SizedBox(height: AppTokens.s4),
             Text(context.l10n.calQuickEndsAfter, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),

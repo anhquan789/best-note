@@ -13485,4 +13485,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get edSizeOver =>
       'This note is too large to sync. All the text is still on this device; shorten or split the note to sync it again.';
+
+  @override
+  String get dbFailTitle => 'Your data on this device could not be opened';
+
+  @override
+  String get dbFailNewer =>
+      'This data was created by a newer version of the app. Please update the app. Your data is untouched.';
+
+  @override
+  String get dbFailCorrupt =>
+      'The data file is damaged and cannot be read. The app keeps the file and does not delete it. Do not uninstall the app, or the file will be lost.';
+
+  @override
+  String get dbFailFull =>
+      'This device is out of storage. Free up some space, then try again. Your data is untouched.';
+
+  @override
+  String get dbFailOther =>
+      'Something went wrong while opening your data. The app keeps the file and does not delete it. Please try again.';
+
+  @override
+  String get dbFailRetry => 'Try again';
 }

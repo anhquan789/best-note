@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../data/providers/database_providers.dart';
 import '../../data/providers/trash_purge_providers.dart';
 import '../state/today.dart';
 
@@ -16,7 +17,11 @@ class TrashAutoPurge extends ConsumerStatefulWidget {
 }
 
 class _TrashAutoPurgeState extends ConsumerState<TrashAutoPurge> {
-  void _run() => unawaited(ref.read(trashAutoPurgeProvider)());
+  /// Đang soát hoặc chưa mở được cơ sở dữ liệu thì không xóa gì (Q325).
+  void _run() {
+    final db = ref.read(databaseStateProvider);
+    if (!db.checking && db.failure == null) unawaited(ref.read(trashAutoPurgeProvider)());
+  }
 
   @override
   void initState() {
@@ -28,7 +33,9 @@ class _TrashAutoPurgeState extends ConsumerState<TrashAutoPurge> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen(dayProvider, (_, _) => _run());
+    ref
+      ..listen(dayProvider, (_, _) => _run())
+      ..listen(databaseStateProvider, (_, _) => _run());
     return widget.child;
   }
 }

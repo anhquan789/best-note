@@ -39,3 +39,44 @@ bool isKnownZone(String zone) {
   _ensure();
   return zone == 'UTC' || tz.timeZoneDatabase.locations.containsKey(zone);
 }
+
+/// Phút lệch so với UTC của tên dạng "GMT+09:00", "UTC+9", "-0330"; null nếu [name] không phải dạng này.
+int? parseOffsetZone(String name) {
+  final m = RegExp(r'^(?:GMT|UTC)?([+-])(\d{1,2})(?::?(\d{2}))?$').firstMatch(name.trim());
+  if (m == null) return null;
+  final h = int.parse(m[2]!), min = int.parse(m[3] ?? '0');
+  if (h > 14 || min > 59) return null;
+  return (m[1] == '-' ? -1 : 1) * (h * 60 + min);
+}
+
+/// Múi giờ có thật cho các độ lệch lẻ giờ (phút → mã IANA); thử theo thứ tự, lấy mã đang lệch đúng như vậy.
+const _partHourZones = {
+  -570: ['Pacific/Marquesas'],
+  -210: ['America/St_Johns'],
+  -150: ['America/St_Johns'],
+  210: ['Asia/Tehran'],
+  270: ['Asia/Kabul'],
+  330: ['Asia/Kolkata'],
+  345: ['Asia/Kathmandu'],
+  390: ['Asia/Yangon'],
+  525: ['Australia/Eucla'],
+  570: ['Australia/Darwin'],
+  630: ['Australia/Adelaide', 'Australia/Lord_Howe'],
+  765: ['Pacific/Chatham'],
+  825: ['Pacific/Chatham'],
+};
+
+/// Mã IANA đang lệch đúng [offset] tại [utc], dùng khi máy không cho biết tên múi giờ; null nếu không có. Giờ chẵn dùng `Etc/GMT∓h` (dấu trong
+/// mã ngược với độ lệch), không mượn tên một thành phố.
+String? zoneForOffset(Duration offset, DateTime utc) {
+  final m = offset.inMinutes;
+  if (m == 0) return 'UTC';
+  final candidates = m % 60 == 0 ? ['Etc/GMT${m > 0 ? '-' : '+'}${m.abs() ~/ 60}'] : _partHourZones[m] ?? const <String>[];
+  return candidates.where((z) => isKnownZone(z) && zoneOffsetMinutes(z, utc) == m).firstOrNull;
+}
+
+/// Tên cho người đọc của mã `Etc/GMT∓h` ("UTC+9"); mã khác → null.
+String? offsetZoneLabel(String id) {
+  final m = RegExp(r'^Etc/GMT([+-])(\d{1,2})$').firstMatch(id);
+  return m == null ? null : 'UTC${m[1] == '-' ? '+' : '−'}${m[2]}';
+}
