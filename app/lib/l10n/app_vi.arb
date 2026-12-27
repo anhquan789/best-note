@@ -6430,5 +6430,7 @@
   "@exportLimitFiles": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}, "max": {"type": "int", "format": "decimalPattern"}}},
   "exportLimitHuge": "{count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại.",
   "@exportLimitHuge": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}, "max": {"type": "int", "format": "decimalPattern"}}},
-  "exportLimitKeep": "Bạn vẫn tạo được tệp để lưu giữ."
+  "exportLimitKeep": "Bạn vẫn tạo được tệp để lưu giữ.",
+  "exportLimitUnzipped": "Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được.",
+  "@exportLimitUnzipped": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}}
 }

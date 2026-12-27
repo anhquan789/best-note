@@ -12649,4 +12649,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exportLimitKeep => '保管用のファイルは作成できます。';
+
+  @override
+  String exportLimitUnzipped(int count, int max) {
+    return '展開後のデータは$count MBで、上限の$max MBを超えています。このファイルは読み込み直せません。';
+  }
 }

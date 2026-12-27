@@ -23323,6 +23323,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn vẫn tạo được tệp để lưu giữ.'**
   String get exportLimitKeep;
+
+  /// No description provided for @exportLimitUnzipped.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được.'**
+  String exportLimitUnzipped(int count, int max);
 }
 
 class _AppLocalizationsDelegate
