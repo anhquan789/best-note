@@ -8451,19 +8451,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDelDone1 =>
-      'Your profile and personal data were removed from this device';
+      'Trial build: nothing was really deleted; you were only signed out of this device';
 
   @override
   String get authDelDone2 =>
-      'Google sign-in access was revoked — the app no longer holds any of your tokens';
-
-  @override
-  String get authDelDone3 =>
-      'You were removed from the workspaces; what you wrote stays for your team';
-
-  @override
-  String get authDelDone4 =>
-      'Complete deletion on the server finishes within the period set in the Privacy Policy';
+      'No sign-in access was revoked because this build has no server';
 
   @override
   String get authDelDoneTitle => 'Your account was deleted';
@@ -8502,18 +8494,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Former member”.';
 
   @override
-  String get authDelInfo4Title => 'Sign-in links are revoked';
+  String get authDelInfo4Title => 'Your sign-in stops working';
 
   @override
   String get authDelInfo4Text =>
-      'The Google/Apple sign-in access you granted the app is revoked; Google Calendar (if connected) is disconnected too. If revoking fails, the app retries later.';
+      'If you sign in with Apple, the Sign in with Apple access you granted the app is revoked; if revoking fails, deletion stops so you can retry. Google sign-in simply ends because the account is deleted.';
 
   @override
-  String get authDelInfo5Title => 'This device stops getting notifications';
+  String get authDelInfo5Title =>
+      'You\'re signed out; data on this device is kept';
 
   @override
   String get authDelInfo5Text =>
-      'You\'re signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy.';
+      'You\'re signed out of this device. Data currently on the device is NOT erased; only server data is deleted. Complete deletion on the server follows the Privacy Policy.';
 
   @override
   String get authDelInfoTitle => 'Delete account';

@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3431; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3853 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3429; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -23,10 +23,10 @@ Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `authDelInfo2Text` | auth | (nhóm: auth) | Bạn rời mọi không gian chung. Không gian bạn làm chủ phải chuyển quyền hoặc xóa trước (bước tiếp theo). | You leave every shared workspace. Workspaces you own must be transferred or deleted first (next step). | すべての共有ワークスペースから退出します。あなたがオーナーのワークスペースは、先にオーナー権限の移譲か削除が必要です（次のステップ）。 |  |  |
 | `authDelInfo3Title` | auth | (nhóm: auth) | Nội dung bạn tạo ở lại cho team | What you created stays for your team | あなたが作成した内容はチームに残ります |  |  |
 | `authDelInfo3Text` | auth | (nhóm: auth) | Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Thành viên cũ”. | Notes and comments you wrote in shared workspaces stay so your team doesn't lose work. Your name shows as “Former member”. | 共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「元メンバー」と表示されます。 |  |  |
-| `authDelInfo4Title` | auth | (nhóm: auth) | Liên kết đăng nhập bị thu hồi | Sign-in links are revoked | ログイン連携が取り消されます |  |  |
-| `authDelInfo4Text` | auth | (nhóm: auth) | Quyền đăng nhập bằng Google/Apple đã cấp cho app bị thu hồi; Lịch Google (nếu có) cũng ngắt kết nối. Nếu thu hồi lỗi, app sẽ thử lại sau. | The Google/Apple sign-in access you granted the app is revoked; Google Calendar (if connected) is disconnected too. If revoking fails, the app retries later. | アプリに付与したGoogle/Appleログインの権限は取り消され、Googleカレンダー（連携している場合）も切断されます。取り消しに失敗した場合は、後で再試行します。 |  |  |
-| `authDelInfo5Title` | auth | (nhóm: auth) | Thiết bị này ngừng nhận thông báo | This device stops getting notifications | この端末への通知が停止します |  |  |
-| `authDelInfo5Text` | auth | (nhóm: auth) | Bạn bị đăng xuất, dữ liệu trên máy bị xóa và thiết bị ngừng nhận thông báo đẩy. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. | You're signed out, data on the device is erased and the device stops receiving push notifications. Complete deletion on the server follows the Privacy Policy. | ログアウトされ、端末内のデータが消去され、プッシュ通知も届かなくなります。サーバーでの完全削除はプライバシーポリシーに従います。 |  |  |
+| `authDelInfo4Title` | auth | (nhóm: auth) | Cách đăng nhập của bạn mất hiệu lực | Your sign-in stops working | このログイン方法は使えなくなります |  |  |
+| `authDelInfo4Text` | auth | (nhóm: auth) | Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa. | If you sign in with Apple, the Sign in with Apple access you granted the app is revoked; if revoking fails, deletion stops so you can retry. Google sign-in simply ends because the account is deleted. | Appleでログインしている場合、アプリに付与したAppleでサインインの権限は取り消されます。取り消しに失敗すると削除は中断され、再試行できます。Googleログインはアカウント削除により使えなくなるだけです。 |  |  |
+| `authDelInfo5Title` | auth | (nhóm: auth) | Bạn bị đăng xuất, dữ liệu trên máy được giữ | You're signed out; data on this device is kept | ログアウトされますが、端末のデータは残ります |  |  |
+| `authDelInfo5Text` | auth | (nhóm: auth) | Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. | You're signed out of this device. Data currently on the device is NOT erased; only server data is deleted. Complete deletion on the server follows the Privacy Policy. | この端末からログアウトされます。端末にあるデータは消去されません。削除されるのはサーバー上のデータだけです。サーバーでの完全削除はプライバシーポリシーに従います。 |  |  |
 | `authDelInfoTitle` | auth | (nhóm: auth) | Xóa tài khoản | Delete account | アカウントを削除 |  |  |
 | `authDelInfoKeep` | auth | (nhóm: auth) | Giữ tài khoản | Keep my account | アカウントを残す |  |  |
 | `authDelInfoContinue` | auth | (nhóm: auth) | Tiếp tục xóa | Continue deleting | 削除を続ける |  |  |
@@ -446,7 +446,7 @@ Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `dbFreshUnsent` | db | (nhóm: db) | {count} thay đổi chưa gửi sẽ không lên máy chủ. | Changes not yet sent that will not reach the server: {count}. | 未送信の変更{count}件はサーバーに送られません。 | {count} |  |
 | `dbFreshLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại. | Items from locked notes that are not in the saved file and will not come back: {count}. | ロック中のノートの{count}件は保存したファイルに含まれず、元に戻りません。 | {count} |  |
 
-## Còn lại (3431)
+## Còn lại (3429)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -2641,10 +2641,8 @@ Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `authDelStepVerify` | auth | (nhóm: auth) | Xác minh | Verify | 確認 |  |  |
 | `authDelStepHold` | auth | (nhóm: auth) | Giữ để xóa | Hold to delete | 長押しで削除 |  |  |
 | `authDelHoldLabel` | auth | (nhóm: auth) | Giữ để xóa tài khoản | Hold to delete account | 長押ししてアカウントを削除 |  |  |
-| `authDelDone1` | auth | (nhóm: auth) | Hồ sơ và dữ liệu cá nhân đã bị xóa khỏi thiết bị này | Your profile and personal data were removed from this device | プロフィールと個人データをこの端末から削除しました |  |  |
-| `authDelDone2` | auth | (nhóm: auth) | Đã ngắt quyền đăng nhập Google — app không còn giữ token nào của bạn | Google sign-in access was revoked — the app no longer holds any of your tokens | Googleログインの権限を取り消しました — アプリにあなたのトークンは残っていません |  |  |
-| `authDelDone3` | auth | (nhóm: auth) | Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team | You were removed from the workspaces; what you wrote stays for your team | ワークスペースから退出しました。あなたが書いた内容はチームに残ります |  |  |
-| `authDelDone4` | auth | (nhóm: auth) | Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư | Complete deletion on the server finishes within the period set in the Privacy Policy | サーバーでの完全な削除は、プライバシーポリシーに定める期間内に完了します |  |  |
+| `authDelDone1` | auth | (nhóm: auth) | Bản thử: chưa xóa gì thật, bạn chỉ bị đăng xuất khỏi thiết bị này | Trial build: nothing was really deleted; you were only signed out of this device | 試用版：実際には何も削除されず、この端末からログアウトしただけです |  |  |
+| `authDelDone2` | auth | (nhóm: auth) | Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ | No sign-in access was revoked because this build has no server | このビルドにはサーバーがないため、ログイン権限は取り消されていません |  |  |
 | `authDelDoneTitle` | auth | (nhóm: auth) | Tài khoản đã được xóa | Your account was deleted | アカウントを削除しました |  |  |
 | `authDelDoneNote` | auth | (nhóm: auth) | Nếu đổi ý, bạn có thể đăng ký lại — nhưng đó sẽ là tài khoản mới, dữ liệu cũ không khôi phục được. | If you change your mind you can sign up again — but it will be a new account and the old data can't be restored. | 気が変わった場合は再登録できますが、新しいアカウントになり、以前のデータは復元できません。 |  |  |
 | `authDelDoneBack` | auth | (nhóm: auth) | Về màn hình đăng nhập | Back to sign in | ログイン画面へ戻る |  |  |
