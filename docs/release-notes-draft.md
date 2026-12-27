@@ -220,6 +220,7 @@
 - Đang tải lần đầu hoặc tải lỗi thì app chưa biết gì, nên không khẳng định đã đồng bộ và không đếm "0 ghi chú". _(nguồn: docs/features/notes-loading-status)_
 - Không ghi "Đã đồng bộ" khi ghi chú thật ra chỉ nằm trên máy. _(nguồn: docs/features/notes-sync-pill-truth)_
 - Chế độ thư viện và Thư mục thông minh. _(nguồn: docs/features/notes-views)_
+- Câu báo không bị bảng đang mở che. _(nguồn: docs/features/notice-under-sheet)_
 - Đồng bộ mặc định tắt, nên câu "sẽ đồng bộ khi có mạng" là hứa sai với đa số người dùng mới. _(nguồn: docs/features/offline-copy-truth)_
 - **Lỗi:** màn cho chọn không gian giữ sẵn và số tháng lịch, nhưng không nơi nào dùng lựa chọn đó. _(nguồn: docs/features/offline-prefs-honest)_
 - **Kiểm trước:** thanh công cụ soạn thảo vốn đã ở đáy màn; lựa chọn "một tay" chỉ màn Vùng với tới đọc, không đổi gì ở trình soạn. _(nguồn: docs/features/one-hand-effect)_

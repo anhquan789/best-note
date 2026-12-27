@@ -177,6 +177,7 @@
 | [notes-loading-status](notes-loading-status/README.md) | Màn Ghi chú không báo "Đã đồng bộ" khi chưa tải được |  |  |
 | [notes-sync-pill-truth](notes-sync-pill-truth/README.md) | Viên đồng bộ nói đúng trạng thái |  |  |
 | [notes-views](notes-views/README.md) | Chế độ thư viện và Thư mục thông minh |  |  |
+| [notice-under-sheet](notice-under-sheet/README.md) | Câu báo không bị bảng đang mở che (Q324) |  |  |
 | [notif-filter-chips](notif-filter-chips/README.md) | Thông báo: chip lọc "Tất cả" và "Chưa đọc · N" | WP-19 | `SCR-NOTIF-LIST` |
 | [notif-more](notif-more/README.md) | Thông báo: giờ yên lặng cho lời nhắc, hộp Thông báo |  |  |
 | [notif-permission-flow](notif-permission-flow/README.md) | Luồng xin quyền thông báo (lát 1) | WP-11 | `SCR-NOTIF-PRIMER`, `SCR-NOTIF-OSPROMPT`, `SCR-NOTIF-DENIED`, `SCR-NOTIF-SETTINGS` |
