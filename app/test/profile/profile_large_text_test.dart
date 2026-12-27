@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_auth_repository.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
@@ -5,6 +8,7 @@ import 'package:best_note/data/repositories/auth_repository.dart';
 import 'package:best_note/features/auth/profile_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -65,4 +69,21 @@ void main() {
     expect(tester.getSize(find.byKey(const Key('profile-email'))).height, 46);
     expect(tester.getSize(find.byKey(const Key('profile-tz'))).height, 46);
   });
+
+  // Ảnh cho docs/features/large-text-profile/screenshots (chỉ khi có SHOTS_DIR).
+  final dir = Platform.environment['SHOTS_DIR'];
+  for (final dark in [false, true]) {
+    testWidgets('ảnh 200% ${dark ? 'tối' : 'sáng'}', (tester) async {
+      await boot(tester, const Size(402, 874), 2, 'vi', dark: dark);
+      await Scrollable.ensureVisible(tester.element(find.byKey(const Key('profile-lang-vi'))), alignment: .3);
+      await tester.pumpAndSettle();
+      final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+      await tester.runAsync(() async {
+        final bytes = (await (await boundary.toImage(pixelRatio: 2)).toByteData(format: ui.ImageByteFormat.png))!;
+        File('$dir/profile-200-${dark ? 'dark' : 'light'}.png')
+          ..createSync(recursive: true)
+          ..writeAsBytesSync(bytes.buffer.asUint8List());
+      });
+    }, skip: dir == null);
+  }
 }
