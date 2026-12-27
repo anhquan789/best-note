@@ -70,7 +70,7 @@ void main() {
   });
 
   testWidgets('màn lịch ngoại tuyến: danh sách bị cắt thì số đang chờ vẫn là số thật và ghi số còn lại', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(402, 874));
+    await tester.binding.setSurfaceSize(const Size(402, 40000));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final ops = [for (var i = 0; i < syncQueueShown; i++) OutboxOp(seq: i, opId: '$i', entity: 'event', entityId: 'e$i', kind: OutboxKind.create, payload: '{"title":"S $i"}', baseRevision: 0, createdAt: DateTime.utc(2026, 12, 20))];
     await tester.pumpWidget(ProviderScope(
