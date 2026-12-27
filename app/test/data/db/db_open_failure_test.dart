@@ -3,10 +3,12 @@ import 'dart:typed_data';
 
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/database_gate.dart';
+import 'package:best_note/core/widgets/trash_auto_purge.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/db_health.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/providers/trash_purge_providers.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
@@ -71,6 +73,17 @@ void main() {
     expect(await checkUntouched(f), DbFailure.corrupt);
   });
 
+  test('một dòng trái ràng buộc không phải tệp hỏng: không khóa cả app', () async {
+    final f = await healthy(notes: 50);
+    final db = AppDatabase(NativeDatabase(f), workspaceId: 'p_u1');
+    await db.customStatement('PRAGMA ignore_check_constraints = ON');
+    await db.customStatement("UPDATE notes SET pinned = 7 WHERE id = 'n3'");
+    final rows = await db.customSelect('PRAGMA quick_check(1)').get();
+    expect(rows.single.data.values.first, isNot('ok'), reason: 'SQLite có báo dòng này');
+    await db.close();
+    expect(await check(f), isNull);
+  });
+
   test('dữ liệu do bản app mới hơn tạo ra', () async {
     final f = await healthy();
     final db = AppDatabase(NativeDatabase(f), workspaceId: 'p_u1');
@@ -133,6 +146,36 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('HOME'), findsOneWidget);
     expect(c.read(syncEligibleProvider), isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('chưa mở được dữ liệu thì không tự dọn thùng rác; mở được rồi mới dọn', (tester) async {
+    late File f;
+    late Uint8List good;
+    await tester.runAsync(() async {
+      f = await healthy();
+      good = f.readAsBytesSync();
+      damage(f, 0, 100);
+    });
+    var runs = 0;
+    final c = ProviderContainer(overrides: [
+      useLocalDataProvider.overrideWithValue(true),
+      dbOnDiskProvider.overrideWithValue(true),
+      appDatabaseOpenerProvider.overrideWithValue((_) => NativeDatabase(f)),
+      trashAutoPurgeProvider.overrideWithValue(() async {
+        runs++;
+        return 0;
+      }),
+    ]);
+    addTearDown(c.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: c, child: const TrashAutoPurge(child: SizedBox())));
+    await tester.pumpAndSettle();
+    expect(c.read(databaseStateProvider).failure, DbFailure.corrupt);
+    expect(runs, 0);
+    f.writeAsBytesSync(good);
+    c.read(databaseStateProvider.notifier).retry();
+    await tester.pumpAndSettle();
+    expect(runs, 1);
     await tester.pumpWidget(const SizedBox());
   });
 }
