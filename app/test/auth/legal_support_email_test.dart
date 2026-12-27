@@ -24,14 +24,14 @@ void main() {
     for (final env in [AppEnv.dev, AppEnv.staging]) {
       await open(tester, env);
       expect(find.text(env.supportEmail!), findsOneWidget, reason: env.flavor.name);
-      expect(find.text('Gửi email'), findsOneWidget);
+      expect(find.text('Sao chép email'), findsOneWidget);
     }
   });
 
   testWidgets('prod chưa có email thật: không hiện địa chỉ giữ chỗ, không có nút gửi email; vẫn sao chép được phiên bản', (tester) async {
     await open(tester, AppEnv.prod);
     expect(find.textContaining('teamnotes.example'), findsNothing);
-    expect(find.text('Gửi email'), findsNothing);
+    expect(find.text('Sao chép email'), findsNothing);
     expect(find.textContaining('Sao chép phiên bản'), findsOneWidget);
   });
 }

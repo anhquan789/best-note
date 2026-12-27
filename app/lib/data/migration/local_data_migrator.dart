@@ -324,9 +324,9 @@ class LocalDataMigrator {
     }
   }
 
-  /// Bản chưa gửi (còn thao tác tạo chờ) thì hủy thao tác; đã gửi thì xếp lệnh xóa. [send] false: bản chỉ ở máy này (ghi chú khóa), không có gì để xóa ở máy chủ.
+  /// Bản chắc chắn chưa gửi thì hủy thao tác; đã gửi, kể cả gửi mà mất phản hồi (Q370), thì xếp lệnh xóa. [send] false: bản chỉ ở máy này (ghi chú khóa), không có gì để xóa ở máy chủ.
   Future<void> _forget(String entity, String id, int baseRevision, {bool send = true}) async {
-    if (await target.outbox.hasUnsentCreate(entity, id)) {
+    if (await target.outbox.neverSent(entity, id)) {
       await target.outbox.removeForEntity(entity, id);
     } else if (send) {
       await outbox.record(entity: entity, entityId: id, kind: OutboxKind.delete, payload: const {}, baseRevision: baseRevision);

@@ -95,6 +95,7 @@ class SyncEngine {
           final window = ops.sublist(i, end);
           i = end;
           // Chờ cả đợt rồi mới ghi kết quả: cái đã tới máy chủ phải được ghi nhận dù cái khác lỗi mạng.
+          await db.outbox.markSending([for (final op in window) op.opId]);
           final sent = await Future.wait([for (final op in window) _send(op)]);
           var offline = false;
           for (var k = 0; k < window.length; k++) {
