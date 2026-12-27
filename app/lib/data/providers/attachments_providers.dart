@@ -1,9 +1,12 @@
+import 'dart:io' show Directory;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../drift/attachment_cleanup.dart';
 import '../drift/drift_attachments_repository.dart';
+import '../storage/attachment_files.dart';
 import '../storage/attachment_references.dart';
 import '../fake/fake_attachments_repository.dart';
 import '../fake/fake_file_picker.dart';
@@ -25,6 +28,12 @@ final attachmentsRepositoryProvider = Provider<AttachmentsRepository>((ref) {
   }
   return FakeAttachmentsRepository();
 });
+
+/// Thư mục kho tệp đính kèm hiện tại (đổi được trong test).
+final attachmentStoreDirProvider = Provider<Future<Directory> Function()>((_) => attachmentsStoreDir);
+
+/// Đường dẫn thật của tệp đính kèm [localPath] trên máy này (tìm theo tên khi thư mục app đã đổi chỗ, Q346).
+final attachmentFilePathProvider = FutureProvider.family<String, String>((ref, localPath) async => resolveAttachmentPath(localPath, await ref.read(attachmentStoreDirProvider)()));
 
 /// Xóa tệp cục bộ trong kho đính kèm (tệp bị gỡ, ghi chú xóa hẳn, bản chép của lần thêm lỗi), trừ tệp mà tài khoản khác trên máy còn dùng.
 /// Đường dẫn rỗng/không có thì bỏ qua; không bao giờ ném lỗi. Mọi nơi xóa tệp đính kèm phải đi qua đây.
