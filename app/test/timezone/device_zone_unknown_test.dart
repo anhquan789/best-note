@@ -2,6 +2,7 @@ import 'package:best_note/core/services/device_time_zone.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
+import 'package:best_note/core/utils/calendar_labels.dart';
 import 'package:best_note/core/utils/zoned_time.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/models/calendar_event.dart';
@@ -14,6 +15,7 @@ import 'package:best_note/data/reminders/reminder_coordinator.dart';
 import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/features/auth/profile_page.dart';
+import 'package:best_note/features/calendar/timezone_sheet.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -143,6 +145,20 @@ void main() {
     expect(find.textContaining('Etc/'), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('bảng múi giờ: cả hai phía hiện UTC+9, không lộ mã Etc, không thừa dấu chấm giữa', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(MaterialApp(
+      theme: buildTheme(Brightness.light),
+      home: Scaffold(body: TimeZoneSheet(current: 'Etc/GMT-9', viewerTz: 'Etc/GMT-9', atUtc: _now, canEdit: true, labels: const CalendarLabels(Locale('vi')))),
+    ));
+    await tester.pump(const Duration(milliseconds: 400));
+    final card = find.byKey(const Key('tz-card'));
+    expect(find.descendant(of: card, matching: find.textContaining('Etc/')), findsNothing);
+    expect(find.descendant(of: card, matching: find.textContaining('UTC+9')), findsNWidgets(2));
+    expect(find.descendant(of: card, matching: find.text('UTC+9')), findsOneWidget);
   });
 }
 
