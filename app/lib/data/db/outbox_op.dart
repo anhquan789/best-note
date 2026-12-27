@@ -50,3 +50,9 @@ class OutboxCounts {
   final int pending, conflict, rejected;
   int get total => pending + conflict + rejected;
 }
+
+/// Hẹn gửi lại lâu nhất. Mốc hẹn xa hơn thế này chỉ có thể do giờ máy lúc đặt bị sai (Q321).
+const maxRetryDelayMs = 15 * 60 * 1000;
+
+/// Mốc hẹn [retryAt] còn tin được so với giờ máy hiện tại hay không (thừa một phút cho làm tròn giây).
+const retryHorizon = Duration(milliseconds: maxRetryDelayMs + 60 * 1000);

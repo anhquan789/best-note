@@ -19,7 +19,7 @@ class SyncSettingsNotifier extends Notifier<SyncSettings> {
 
   void setWifiOnly(bool v) => _set(state.copyWith(wifiOnly: v));
   void setLowData(bool v) => _set(state.copyWith(lowData: v));
-  void pauseForOneHour() => _set(state.copyWith(pausedUntil: ref.read(clockProvider)().toUtc().add(const Duration(hours: 1))));
+  void pauseForOneHour() => _set(state.copyWith(pausedUntil: ref.read(clockProvider)().toUtc().add(pauseLength)));
   void resume() => _set(state.copyWith(clearPause: true));
 
   void _set(SyncSettings s) {

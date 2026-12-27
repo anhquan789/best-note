@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 
 import '../db/app_database.dart';
-import '../db/outbox_op.dart' show OutboxCounts;
+import '../db/outbox_op.dart' show OutboxCounts, retryHorizon;
 import '../firebase/doc_store.dart' show DocPermissionDenied;
 import 'sync_engine.dart';
 import 'sync_policy.dart';
@@ -291,7 +291,9 @@ class SyncCoordinator {
       } catch (e, st) {
         fail(e, st);
       }
-      if (!failed && pull != null && (_forcePull || _lastPull == null || now().difference(_lastPull!) >= pullEvery)) {
+      // Giờ máy bị chỉnh lùi thì khoảng cách âm: kéo luôn, không chờ giờ đuổi kịp mốc cũ (Q321).
+      final since = _lastPull == null ? null : now().difference(_lastPull!);
+      if (!failed && pull != null && (_forcePull || since == null || since.isNegative || since >= pullEvery)) {
         _forcePull = false;
         if (_lastPull == null && _status.lastSyncedAt == null) {
           _set(SyncStatus(mode: SyncMode.syncing, pending: _status.pending, conflicts: _status.conflicts, rejected: _status.rejected, firstDownload: true));
@@ -331,7 +333,8 @@ class SyncCoordinator {
 
     var shared = false;
     if (next != null) {
-      atMost(next.difference(now()));
+      final d = next.difference(now());
+      atMost(d > retryHorizon ? Duration.zero : d);
     } else if (_elsewhere > 0 && _eligible()) {
       // Hub nuốt lỗi từng không gian và `nextRetryAt` chỉ đọc DB gốc: còn thao tác chờ ở không gian chung thì tự thử lại (30 giây, gấp đôi mỗi lần, tối đa 10 phút).
       atMost(Duration(seconds: (30 << _sharedAttempts.clamp(0, 5)).clamp(30, 600)));
