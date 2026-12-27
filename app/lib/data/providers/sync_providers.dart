@@ -256,7 +256,8 @@ const syncQueueShown = 200;
 /// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
 final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
   ref.watch(syncStatusProvider);
-  return [for (final r in await ref.watch(baseDatabaseProvider).outbox.byStatusEverywhere(OutboxStatus.pending)) r.op]; // mọi không gian: khớp số đếm
+  // Không đọc cả hàng: sau lượt nhập lớn có hàng chục nghìn thao tác, mà provider này đọc lại sau mỗi đợt đẩy.
+  return ref.watch(baseDatabaseProvider).outbox.pendingShown(syncQueueShown); // mọi không gian
 });
 
 /// Mã thao tác theo trạng thái của mọi không gian, nơi đang mở xếp trước (danh sách khớp số đếm).
