@@ -38,8 +38,8 @@ final pickerSpoolDirProvider = Provider<TempDirProvider>((_) => () async => Dire
 final exportCleanupProvider = Provider<void>((ref) {
   if (!ref.watch(releaseModeProvider) || kIsWeb || (defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS)) return;
   final tempDir = ref.watch(exportTempDirProvider);
-  // Vừa chia sẻ xong mà app bị hệ thống tắt rồi mở lại: app nhận có thể chưa đọc xong, để lần mở sau dọn.
   final spoolDir = ref.watch(pickerSpoolDirProvider);
+  // Vừa chia sẻ xong mà app bị hệ thống tắt rồi mở lại: app nhận có thể chưa đọc xong, để lần mở sau dọn.
   unawaited(cleanExportLeftovers(tempDir, keepCopiesFor: const Duration(hours: 1)));
   unawaited(cleanPickerLeftovers(tempDir, spoolDir)); // bản chép của tệp đã chọn (Q334)
   ref.listen(sessionProvider.select((s) => s.signedIn), (prev, next) {

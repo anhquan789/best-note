@@ -46,12 +46,15 @@ class LocalFilePickerService implements FilePickerService, TransientFilePicker {
   Future<List<PickedFile>> _pickMany({required bool images, required bool multiple}) async {
     final picked = await raw.pick(images: images, multiple: multiple);
     final out = <PickedFile>[];
-    for (final r in picked) {
-      try {
+    try {
+      for (final r in picked) {
         final f = await _copy(r);
         if (f != null) out.add(f);
-      } finally {
-        await _releaseRaw(r.path); // đã có bản trong kho: bản chép của bộ chọn không còn cần
+      }
+    } finally {
+      // Đã có bản trong kho (hoặc cả lượt hỏng): bản chép của bộ chọn không còn cần.
+      for (final r in picked) {
+        await _releaseRaw(r.path);
       }
     }
     return out;
@@ -67,8 +70,14 @@ class LocalFilePickerService implements FilePickerService, TransientFilePicker {
     final r = (await raw.pick(images: false, multiple: false)).firstOrNull;
     if (r == null) return null;
     final src = File(r.path);
-    if (!await src.exists()) return null;
-    return PickedFile(name: r.name, sizeBytes: await src.length(), path: r.path);
+    try {
+      if (await src.exists()) return PickedFile(name: r.name, sizeBytes: await src.length(), path: r.path);
+    } catch (_) {
+      await _releaseRaw(r.path);
+      rethrow;
+    }
+    await _releaseRaw(r.path);
+    return null;
   }
 
   @override

@@ -32,10 +32,17 @@ class FilePickerPlugin implements RawFilePicker, RawPickRelease {
     try {
       final files = await _native(images: images, multiple: multiple);
       final out = <RawPick>[];
-      for (final f in multiple ? files : files.take(1)) {
-        final path = f.path ?? await _spool(f);
-        pickerCopiesInUse.add(path);
-        out.add(RawPick(name: f.name, path: path));
+      final chosen = [...multiple ? files : files.take(1)];
+      pickerCopiesInUse.addAll([for (final f in chosen) ?f.path]); // cả lô, trước khi ghi tệp nào: lượt dọn không được chen vào giữa
+      try {
+        for (final f in chosen) {
+          out.add(RawPick(name: f.name, path: f.path ?? await _spool(f)));
+        }
+      } catch (_) {
+        for (final path in {for (final f in chosen) ?f.path, for (final r in out) r.path}) {
+          await release(path);
+        }
+        rethrow;
       }
       return out;
     } on PlatformException catch (e) {
