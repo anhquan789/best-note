@@ -12,6 +12,7 @@ import '../repositories/note_documents_repository.dart';
 import '../repositories/tags_repository.dart';
 import '../repositories/tasks_repository.dart';
 import '../repositories/templates_repository.dart';
+import '../sync/payloads.dart' show eventNoteKey;
 import 'note_import.dart';
 
 /// Kết quả một lượt nhập, đủ để hoàn tác.
@@ -118,31 +119,45 @@ class NoteImporter {
       });
 
   /// Đưa đúng những ghi chú vừa nhập vào thùng rác (khôi phục được nếu bấm nhầm); gỡ thẻ và thư mục do lượt nhập tạo mà không ghi chú nào khác dùng.
+  /// Thứ nào máy chủ chắc chắn chưa nhận thì bỏ hẳn khỏi máy cùng thao tác đang chờ: hoàn tác trước khi gửi thì không gửi gì lên (Q332).
   Future<void> undo(ImportResult result) => db.transaction(() async {
+        Future<void> drop(String entity, String id, Future<void> Function() remove) async {
+          final unsent = await db.outbox.neverSent(entity, id);
+          await remove();
+          if (unsent) await db.outbox.removeForEntity(entity, id);
+        }
+
         for (final id in result.eventIds) {
           final cur = await db.events.byId(id);
-          if (cur != null) await calendar.deleteEvent(id, revision: cur.revision); // gỡ luôn liên kết tờ họp
+          if (cur == null) continue;
+          final links = [for (final l in await db.eventNotes.all()) if (l.eventId == id) l];
+          final unsentLinks = [for (final l in links) if (await db.outbox.neverSent('event_note', eventNoteKey(l))) eventNoteKey(l)];
+          await drop('event', id, () async => calendar.deleteEvent(id, revision: cur.revision)); // gỡ luôn liên kết tờ họp
+          for (final key in unsentLinks) {
+            await db.outbox.removeForEntity('event_note', key);
+          }
         }
         if (tasks case final TaskRemover remover) {
           for (final id in result.taskIds) {
-            await remover.remove(id);
+            await drop('task', id, () => remover.remove(id));
           }
         }
         for (final id in result.templateIds) {
-          await templates.delete(id);
+          await drop('template', id, () => templates.delete(id));
         }
         for (final id in result.noteIds) {
-          await actions.trash(id);
+          // `discard` tự hủy thao tác chờ của ghi chú chưa từng gửi.
+          await (await db.outbox.neverSent('note', id) ? documents.discard(id) : actions.trash(id));
         }
         final used = {for (final n in await db.notes.listActive()) ...n.tagIds};
         for (final id in result.createdTagIds) {
-          if (!used.contains(id)) await tags.delete(id);
+          if (!used.contains(id)) await drop('tag', id, () => tags.delete(id));
         }
         // Ghi chú khác đã vào thư mục mới (kể cả đang ở thùng rác) thì giữ thư mục để khôi phục không mất chỗ.
         final imported = result.noteIds.toSet();
         final occupied = {for (final n in [...await db.notes.listActive(), ...await db.notes.listTrashed()]) if (!imported.contains(n.id)) n.doc.folderId};
         for (final id in result.createdFolderIds) {
-          if (!occupied.contains(id)) await folders.delete(id, notesToTrash: false);
+          if (!occupied.contains(id)) await drop('folder', id, () => folders.delete(id, notesToTrash: false));
         }
       });
 }
