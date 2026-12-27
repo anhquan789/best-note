@@ -209,7 +209,7 @@ class _DeleteDialogState extends ConsumerState<_DeleteDialog> {
       }
       if (mounted && isOnTop(context)) Navigator.of(context).pop(done);
     } on CalendarException catch (e) {
-      if (!mounted || !isOnTop(context)) {
+      if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
       } else {
         setState(() {

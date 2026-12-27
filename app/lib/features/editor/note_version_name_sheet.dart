@@ -52,7 +52,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
       await ref.read(versionRenameProvider)(widget.noteId, widget.version.id, name);
       if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on VersionException catch (e) {
-      if (!mounted || !isOnTop(context)) {
+      if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(reason(e.error))));
       } else {
         setState(() {

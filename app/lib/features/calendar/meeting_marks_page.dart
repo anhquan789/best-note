@@ -397,7 +397,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.meetingSaved(widget.entry.event.title))));
     } on CalendarException catch (e) {
-      if (!mounted || !isOnTop(context)) {
+      if (!mounted || isClosed(context)) {
         widget.messenger // bảng đã đóng: báo ở trang phía dưới
           ..hideCurrentSnackBar()
           ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));

@@ -238,7 +238,7 @@ class _AddTaskSheetState extends ConsumerState<_AddTaskSheet> {
       ref.read(hapticsProvider).success();
       if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on TaskException catch (e) {
-      if (!mounted || !isOnTop(context)) {
+      if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
       } else {
         setState(() {

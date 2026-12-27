@@ -199,7 +199,7 @@ class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
       await ref.read(workspacesProvider.notifier).createShared(_name.text);
       if (mounted && isOnTop(context)) Navigator.of(context).pop(true);
     } on WorkspaceAdminException catch (e) {
-      if (!mounted || !isOnTop(context)) {
+      if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
       } else {
         setState(() {

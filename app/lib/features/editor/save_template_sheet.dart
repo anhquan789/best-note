@@ -62,7 +62,7 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     void failed(String message) {
-      if (mounted && isOnTop(context)) return _fail(message);
+      if (mounted && !isClosed(context)) return _fail(message);
       messenger.showSnackBar(SnackBar(content: Text(message)));
     }
 

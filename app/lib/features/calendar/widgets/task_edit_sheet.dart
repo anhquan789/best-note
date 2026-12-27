@@ -77,7 +77,7 @@ class _TaskEditSheetState extends ConsumerState<_TaskEditSheet> {
       await op();
       if (mounted && isOnTop(context)) Navigator.of(context).pop();
     } on TaskException catch (e) {
-      if (!mounted || !isOnTop(context)) {
+      if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
         return;
       }
