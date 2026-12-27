@@ -82,7 +82,7 @@ void main() {
 
     Future<void> analyze() async {
       final (bytes, issues) = await (c.read(workspaceExportSizeProvider)(include, ExportFormat.both), c.read(workspaceImportLimitsProvider)(include, ExportFormat.both)).wait;
-      expect(bytes, estimateArchiveBytes(files));
+      expect(bytes, zipCompressed(files).length);
       expect(issues, isEmpty);
     }
 
@@ -95,7 +95,7 @@ void main() {
     expect(reads.notes, oneRead);
 
     final file = await c.read(workspaceArchiveRunnerProvider)(include, ExportFormat.both);
-    expect(file.bytes, zipStore(files), reason: 'giống hệt từng byte');
+    expect(file.bytes, zipCompressed(files), reason: 'giống hệt từng byte'); // nén từ Q359
 
     final a = [for (var i = 0; i < 3; i++) await _measure(analyze)];
     final x = [for (var i = 0; i < 3; i++) await _measure(() async => c.read(workspaceArchiveRunnerProvider)(include, ExportFormat.both))];
