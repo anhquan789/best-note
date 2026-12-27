@@ -341,6 +341,7 @@
 - perf-startup: nhánh `chore/perf-startup` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - prototype-token-burndown: nhánh `chore/prototype-token-burndown` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - prototype-token-guard: nhánh `test/prototype-token-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
+- provider-reason-contrast: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - real-data-in-debug-flavors: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - regen-generated: nhánh `test/pr-ci-merge-ref-check` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - release-boot-smoke: nhánh `test/release-boot-smoke` là việc nội bộ (test/chore), không đưa vào Có gì mới
