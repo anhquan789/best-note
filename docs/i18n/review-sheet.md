@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3431; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3864 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3440; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -446,7 +446,7 @@ Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `dbFreshUnsent` | db | (nhóm: db) | {count} thay đổi chưa gửi sẽ không lên máy chủ. | Changes not yet sent that will not reach the server: {count}. | 未送信の変更{count}件はサーバーに送られません。 | {count} |  |
 | `dbFreshLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại. | Items from locked notes that are not in the saved file and will not come back: {count}. | ロック中のノートの{count}件は保存したファイルに含まれず、元に戻りません。 | {count} |  |
 
-## Còn lại (3431)
+## Còn lại (3440)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3881,3 +3881,12 @@ Tổng: 3855 chuỗi; pháp lý 53; có tham số/số nhiều 371; còn lại 3
 | `dbFreshYes` | db | (nhóm: db) | Tạo dữ liệu trống | Create empty data | 空のデータを作成 |  |  |
 | `dbFreshNo` | db | (nhóm: db) | Hủy | Cancel | キャンセル |  |  |
 | `dbFreshFail` | db | (nhóm: db) | Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại. | Could not create new data. The old file is untouched; please try again. | 新しいデータを作成できませんでした。古いファイルはそのままです。もう一度お試しください。 |  |  |
+| `keptHead` | kept | (nhóm: kept) | Bản dữ liệu hỏng đang giữ lại | Damaged copies kept on this device | 保管している破損データ |  |  |
+| `keptInfo` | kept | (nhóm: kept) | Những bản này còn nằm trên máy cho tới khi bạn xóa. App không tự xóa. | They stay on this device until you delete them. The app never deletes them on its own. | 削除するまでこの端末に残ります。アプリが自動で削除することはありません。 |  |  |
+| `keptDelete` | kept | (nhóm: kept) | Xóa bản này | Delete this copy | この控えを削除 |  |  |
+| `keptDeleteTitle` | kept | (nhóm: kept) | Xóa hẳn bản này? | Delete this copy for good? | この控えを完全に削除しますか？ |  |  |
+| `keptDeleteText` | kept | (nhóm: kept) | Không lấy lại được. Nếu còn cần, hãy lưu phần còn đọc được trước. | This cannot be undone. If you still need it, save the readable part first. | 元に戻せません。必要な場合は、先に読み取れる部分を保存してください。 |  |  |
+| `keptDeleteYes` | kept | (nhóm: kept) | Xóa hẳn | Delete for good | 完全に削除 |  |  |
+| `keptDeleteNo` | kept | (nhóm: kept) | Giữ lại | Keep | 残す |  |  |
+| `keptDeleteFail` | kept | (nhóm: kept) | Chưa xóa được. Bản này còn trên máy, hãy thử lại. | Could not delete it. The copy is still on this device, so try again. | 削除できませんでした。控えは端末に残っています。もう一度お試しください。 |  |  |
+| `keptMoving` | kept | (nhóm: kept) | Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được. | This copy is only partly moved. Reopen the app to finish, then you can delete it. | この控えは移動の途中です。アプリを開き直して完了させると削除できます。 |  |  |
