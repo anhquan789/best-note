@@ -11,7 +11,7 @@ Bản dùng thử (chưa nối Firebase, `accountDeleterProvider == null`) khôn
 | Xong: "Cảm ơn bạn đã dùng…" kèm "đăng xuất khỏi thiết bị" | Nửa đúng | Bản thử: "chưa có tài khoản nào bị xóa, chỉ đăng xuất" (`authDelDoneLeadTrial`) |
 | Xong: "đăng ký lại sẽ là tài khoản mới, dữ liệu cũ không khôi phục" | Sai (chưa xóa gì) | Ẩn ở bản thử |
 | Xong: hai dòng "Bản thử: chưa xóa gì thật…" | Đúng | Giữ |
-| "Trước khi xóa" (5 mục: hồ sơ bị xóa, bị loại khỏi không gian…) | Mô tả bản thật | Thêm dòng cảnh báo bản thử ở đầu (dùng lại `authDelDone1`) |
+| "Trước khi xóa" (5 mục: hồ sơ bị xóa, bị loại khỏi không gian…) | Mô tả bản thật | Thêm dòng cảnh báo bản thử ở đầu (`authDelTrialBefore`: nói điều sẽ xảy ra) |
 | Xác nhận xóa ("Xóa tài khoản vĩnh viễn") | Nút nói quá | Thêm cùng dòng cảnh báo ở đầu |
 | Đăng xuất (sheet): "không xóa dữ liệu trên máy" | Đúng | Giữ |
 

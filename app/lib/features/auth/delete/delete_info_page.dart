@@ -70,7 +70,7 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
           if (ref.watch(accountDeleterProvider) == null)
             Padding(
               padding: const EdgeInsets.only(bottom: AppTokens.s3),
-              child: NoteBox(key: const Key('del-trial-banner'), tone: NoteTone.warn, icon: 'info', text: context.l10n.authDelDone1),
+              child: NoteBox(key: const Key('del-trial-banner'), tone: NoteTone.warn, icon: 'info', text: context.l10n.authDelTrialBefore),
             ),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Container(
