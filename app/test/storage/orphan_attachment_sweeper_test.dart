@@ -1,12 +1,15 @@
 import 'dart:io';
 
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/db_health.dart';
 import 'package:best_note/data/storage/orphan_attachment_sweeper.dart';
 import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sqlite3/sqlite3.dart' show OpenMode, sqlite3;
 
 /// Q232: dọn một lần khi mở app các tệp đính kèm mồ côi (ghi chú bị xóa hẳn trước #597): chỉ xóa tệp trong kho đính kèm của app
 /// mà không bản ghi nào (mọi không gian, mọi tài khoản trên máy) trỏ tới; tệp dưới 24 giờ giữ; lỗi đọc DB thì không xóa gì.
@@ -58,6 +61,29 @@ void main() {
     expect((r.done, r.removed), (true, 2));
     expect([mine, other, shared].every((f) => f.existsSync()), isTrue);
     expect([orphan, orphan2].any((f) => f.existsSync()), isFalse);
+  });
+
+  test('đọc cơ sở dữ liệu thật mà không đổi gì trong đó: số phiên bản cấu trúc còn nguyên, app mở lại được', () async {
+    put('u1_orphan.png');
+    await account('best_note_a.sqlite', []);
+    final file = File(p.join(docs.path, 'best_note_a.sqlite'));
+    int version() {
+      final raw = sqlite3.open(file.path, mode: OpenMode.readOnly);
+      try {
+        return raw.userVersion;
+      } finally {
+        raw.close();
+      }
+    }
+
+    final before = file.readAsBytesSync(), was = version();
+    expect(was, greaterThan(1));
+    expect((await sweeper().sweep()).removed, 1);
+    expect(version(), was, reason: 'ghi đè user_version thì lần mở sau chạy lại mọi bước nâng cấp');
+    expect(listEquals(file.readAsBytesSync(), before), isTrue, reason: 'không ghi gì vào tệp');
+    final again = AppDatabase(NativeDatabase(file), workspaceId: 'p_a');
+    addTearDown(again.close);
+    expect(await checkDatabase(again), isNull);
   });
 
   test('bản ghi lưu đường dẫn kho cũ (đổi thư mục app): so theo tên tệp, vẫn giữ', () async {
