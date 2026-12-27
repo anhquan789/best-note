@@ -20,6 +20,9 @@ DbFailure classifyDbError(Object error) {
   return DbFailure.other;
 }
 
+/// Máy hết chỗ: SQLite (13) hoặc ghi tệp (errno 28).
+bool isDiskFull(Object error) => classifyDbError(error) == DbFailure.full || '$error'.contains('errno = 28');
+
 /// Câu của `quick_check` không nói tệp hỏng: "ok", hoặc một dòng trái ràng buộc (vẫn đọc được, không đáng khóa cả app).
 final _readable = RegExp(r'^(ok$|NULL value in |CHECK constraint failed in )');
 

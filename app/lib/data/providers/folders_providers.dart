@@ -72,9 +72,9 @@ class FoldersNotifier extends AsyncNotifier<List<Folder>> {
         } on FolderException {
           state = AsyncData(rollback);
           rethrow;
-        } catch (_) {
+        } catch (e) {
           state = AsyncData(rollback);
-          throw FolderException(ErrCode.actionFailed.msg);
+          throw FolderException(failCode(e, ErrCode.actionFailed).msg);
         }
       });
 

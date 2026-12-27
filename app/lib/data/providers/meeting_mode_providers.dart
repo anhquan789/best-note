@@ -39,8 +39,8 @@ final meetingNoteEditProvider = Provider<MeetingNoteEdit>((ref) => (noteId, edit
     throw MeetingModeException(ErrCode.noteEditedElsewhereRetry.msg);
   } on MeetingModeException {
     rethrow;
-  } catch (_) {
-    throw MeetingModeException(ErrCode.saveRetryOnline.msg);
+  } catch (e) {
+    throw MeetingModeException(failCode(e, ErrCode.saveRetryOnline).msg);
   }
 });
 

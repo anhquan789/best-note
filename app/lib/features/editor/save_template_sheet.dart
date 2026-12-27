@@ -75,8 +75,8 @@ class _SaveTemplateBodyState extends ConsumerState<_SaveTemplateBody> with Close
       closeWhenShown(true);
     } on TemplateException catch (e) {
       failed(l10n.errMsg(e.message));
-    } catch (_) {
-      failed(l10n.errMsg(ErrCode.actionFailed.msg));
+    } catch (e) {
+      failed(l10n.errMsg(failCode(e, ErrCode.actionFailed).msg));
     } finally {
       hold.close();
     }

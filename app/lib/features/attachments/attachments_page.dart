@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/db/db_health.dart';
 import '../../core/widgets/late_toast.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -75,8 +76,9 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
       await op();
     } on AttachmentDeniedException catch (e) {
       mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
-    } catch (_) {
-      mounted ? _toast(context.l10n.attachmentActionFailed) : gone.show(gone.l10n.attachmentActionFailed);
+    } catch (e) {
+      final text = isDiskFull(e) ? gone.l10n.dbFailFull : gone.l10n.attachmentActionFailed;
+      mounted ? _toast(text) : gone.show(text);
     }
   }
 

@@ -70,9 +70,9 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
       } on TrashException {
         state = AsyncData(_byNewest([..._items, ...targets.skip(i)]));
         rethrow;
-      } catch (_) {
+      } catch (e) {
         state = AsyncData(_byNewest([..._items, ...targets.skip(i)]));
-        throw TrashException(ErrCode.actionFailed.msg);
+        throw TrashException(failCode(e, ErrCode.actionFailed).msg);
       }
     }
   }
@@ -109,8 +109,8 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
         await _repo.undoRestore(n.id);
       } on TrashException {
         rethrow;
-      } catch (_) {
-        throw TrashException(ErrCode.undoFailed.msg);
+      } catch (e) {
+        throw TrashException(failCode(e, ErrCode.undoFailed).msg);
       }
       state = AsyncData(_byNewest([..._items, n]));
     }
