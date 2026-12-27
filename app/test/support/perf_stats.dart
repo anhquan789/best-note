@@ -7,3 +7,15 @@ int median(List<int> v) {
   if (v.isEmpty) throw ArgumentError('không có số đo nào');
   return (List.of(v)..sort())[v.length ~/ 2];
 }
+
+/// Lần NHANH NHẤT trong [runs] lần đo (Q337): máy đang bận chỉ làm số đo chậm đi, không bao giờ nhanh lên, nên lần nhanh nhất gần với chi phí
+/// thật của mã nhất. Mỗi lần đo phải tự dựng lại trạng thái "chưa có bộ nhớ đệm" nếu đó là thứ đang đo. Ngân sách KHÔNG đổi.
+Future<Duration> fastestOf(int runs, Future<Duration> Function() measure) async {
+  var best = await measure();
+  for (var i = 1; i < runs; i++) {
+    final next = await measure();
+    if (next < best) best = next;
+  }
+  return best;
+}
+

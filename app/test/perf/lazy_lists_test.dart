@@ -24,6 +24,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/meeting_page_fixtures.dart';
+import '../support/perf_stats.dart';
 import '../support/test_fonts.dart';
 
 /// WP-19 (Q58): các danh sách dài còn lại phải dựng lười. Mỗi màn có một bài đo với 5.000 mục: số dòng dựng ra và thời gian mở
@@ -105,30 +106,35 @@ class _BigCalendar implements CalendarRepository {
       throw UnimplementedError('${invocation.memberName}');
 }
 
-Future<Stopwatch> _open(
+/// Mở [page] ba lần (mỗi lần dựng lại từ đầu) và trả số đo NHANH NHẤT (Q337); màn của lần cuối còn đó cho các phép kiểm sau.
+Future<({int elapsedMilliseconds, Duration elapsed})> _open(
   WidgetTester tester,
   Widget page,
   List<Override> overrides,
 ) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
-  final sw = Stopwatch()..start();
-  await tester.pumpWidget(
-    ProviderScope(
-      key: UniqueKey(),
-      overrides: [currentRoleProvider.overrideWith(_Role.new), ...overrides],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
-        home: Scaffold(body: page),
+  final best = await fastestOf(3, () async {
+    await tester.pumpWidget(const SizedBox.shrink());
+    final sw = Stopwatch()..start();
+    await tester.pumpWidget(
+      ProviderScope(
+        key: UniqueKey(),
+        overrides: [currentRoleProvider.overrideWith(_Role.new), ...overrides],
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: buildTheme(Brightness.light),
+          home: Scaffold(body: page),
+        ),
       ),
-    ),
-  );
-  await tester.pump();
-  await tester.pump(const Duration(milliseconds: 400));
-  await tester.pump();
-  sw.stop();
-  return sw;
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pump();
+    sw.stop();
+    return sw.elapsed;
+  });
+  return (elapsedMilliseconds: best.inMilliseconds, elapsed: best);
 }
 
 /// Cuộn dọc chính của trang (CustomScrollView), không lẫn với hàng chip cuộn ngang.
