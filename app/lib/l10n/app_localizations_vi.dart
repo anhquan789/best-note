@@ -13196,4 +13196,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get exportLimitKeep => 'Bạn vẫn tạo được tệp để lưu giữ.';
+
+  @override
+  String syncQueueMore(int count) {
+    return 'Còn $count thay đổi nữa';
+  }
 }

@@ -250,6 +250,9 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
   yield* coordinator.changes;
 });
 
+/// Số thao tác đầu hàng đợi mà màn hình đọc và hiện (Q357).
+const syncQueueShown = 200;
+
 /// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
 final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
   ref.watch(syncStatusProvider);

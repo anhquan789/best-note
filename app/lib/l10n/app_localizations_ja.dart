@@ -12660,4 +12660,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exportLimitKeep => '保管用のファイルは作成できます。';
+
+  @override
+  String syncQueueMore(int count) {
+    return 'ほか$count件の変更';
+  }
 }

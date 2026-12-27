@@ -3980,5 +3980,6 @@
   "exportLimitTemplates": "テンプレートが{count}件あり、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。",
   "exportLimitFiles": "ファイル数が{count}件で、1回の読み込み上限{max}件を超えています。このファイルは読み込み直せません。",
   "exportLimitHuge": "{max} KBを超えるノート{count}件は、読み込み直すときに除外されます。",
-  "exportLimitKeep": "保管用のファイルは作成できます。"
+  "exportLimitKeep": "保管用のファイルは作成できます。",
+  "syncQueueMore": "ほか{count}件の変更"
 }

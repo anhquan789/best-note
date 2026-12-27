@@ -13740,4 +13740,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportLimitKeep => 'You can still create the file to keep.';
+
+  @override
+  String syncQueueMore(int count) {
+    return '$count more changes';
+  }
 }

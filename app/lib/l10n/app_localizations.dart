@@ -23341,6 +23341,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn vẫn tạo được tệp để lưu giữ.'**
   String get exportLimitKeep;
+
+  /// No description provided for @syncQueueMore.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn {count} thay đổi nữa'**
+  String syncQueueMore(int count);
 }
 
 class _AppLocalizationsDelegate
