@@ -37,30 +37,39 @@ class _Owner extends CurrentRoleNotifier {
 class _Calendar extends FakeCalendarRepository {
   final gate = Completer<void>();
 
+  /// Lần ghi đã thật sự bắt đầu (không thì test chẳng kiểm được gì).
+  var started = false;
+  Future<void> _wait() {
+    started = true;
+    return gate.future;
+  }
+
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) async {
-    await gate.future;
+    await _wait();
     return super.createEvent(draft);
   }
 
   @override
   Future<CalendarEvent> updateEvent(CalendarEvent event) async {
-    await gate.future;
+    await _wait();
     return super.updateEvent(event);
   }
 
   @override
   Future<void> deleteEvent(String id, {required int revision}) async {
-    await gate.future;
+    await _wait();
     return super.deleteEvent(id, revision: revision);
   }
 }
 
 class _Tasks extends FakeTasksRepository {
   final gate = Completer<void>();
+  var started = false;
 
   @override
   Future<DayTask> create(DayTask task) async {
+    started = true;
     await gate.future;
     return super.create(task);
   }
@@ -79,10 +88,10 @@ Future<(BuildContext, GoRouter)> _pump(WidgetTester tester, {required _Calendar 
   late BuildContext context;
   final router = GoRouter(routes: [
     GoRoute(path: '/', builder: (_, _) => const Scaffold(body: Text('MÀN GỐC'))),
-    GoRoute(path: '/second', builder: (_, _) => Scaffold(body: Stack(children: [Builder(builder: (c) {
+    GoRoute(path: '/second', builder: (_, _) => Scaffold(body: Builder(builder: (c) {
       context = c;
-      return const Text('MÀN HAI');
-    }), ?second]))),
+      return second ?? const Text('MÀN HAI');
+    }))),
   ]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
@@ -104,7 +113,8 @@ Future<(BuildContext, GoRouter)> _pump(WidgetTester tester, {required _Calendar 
 Finder _primary(Type within) => find.descendant(of: find.byType(within), matching: find.byWidgetPredicate((w) => w is PillButton && (w.kind == BtnKind.primary || w.kind == BtnKind.danger)));
 
 /// Người dùng tự đóng lớp trên cùng; thao tác chờ xong khi lớp đó còn đang trượt đi.
-Future<void> _closeThenFinish(WidgetTester tester, Completer<void> gate, {Object? error}) async {
+Future<void> _closeThenFinish(WidgetTester tester, Completer<void> gate, {required bool Function() started, Object? error}) async {
+  expect(started(), isTrue, reason: 'lần ghi phải đang chạy');
   await tester.binding.handlePopRoute();
   await tester.pump(const Duration(milliseconds: 30));
   error == null ? gate.complete() : gate.completeError(error);
@@ -126,15 +136,18 @@ void main() {
     testWidgets('bảng tạo nhanh sự kiện: đóng giữa chừng rồi $how', (tester) async {
       final repo = _Calendar();
       final (context, _) = await _pump(tester, calendar: repo);
+      final calendarSub = ProviderScope.containerOf(context).listen(calendarProvider, (_, _) {});
+      await _settle(tester);
       showQuickEvent(context, day: DateTime(2026, 10, 28)).ignore();
       await _settle(tester);
       await tester.enterText(find.byType(TextField).first, 'Họp nhóm');
       await tester.pump();
       await tester.tap(_primary(BottomSheet));
       await tester.pump();
-      await _closeThenFinish(tester, repo.gate, error: fail ? CalendarException(message) : null);
+      await _closeThenFinish(tester, repo.gate, started: () => repo.started, error: fail ? CalendarException(message) : null);
       expect(find.text('MÀN HAI'), findsOneWidget, reason: 'không được đóng màn phía dưới');
       if (fail) expect(find.text(message), findsOneWidget, reason: 'hỏng vẫn phải báo');
+      calendarSub.close();
       await _finish(tester);
     });
 
@@ -149,7 +162,7 @@ void main() {
       await tester.pump();
       await tester.tap(_primary(BottomSheet));
       await tester.pump();
-      await _closeThenFinish(tester, repo.gate, error: fail ? const TaskException(message) : null);
+      await _closeThenFinish(tester, repo.gate, started: () => repo.started, error: fail ? const TaskException(message) : null);
       expect(find.text('MÀN HAI'), findsOneWidget);
       if (fail) expect(find.text(message), findsOneWidget);
       sub.close();
@@ -158,13 +171,13 @@ void main() {
 
     testWidgets('hộp xóa sự kiện: đóng giữa chừng rồi $how', (tester) async {
       final repo = _Calendar();
-      await _pump(tester, calendar: repo, second: const Positioned.fill(child: CalendarEventPage(eventId: 'e1')));
+      await _pump(tester, calendar: repo, second: const CalendarEventPage(eventId: 'e1'));
       await tester.ensureVisible(find.text(vi.calDelete).first);
       await tester.tap(find.text(vi.calDelete).first);
       await _settle(tester);
       await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.text(vi.calDelete)));
       await tester.pump();
-      await _closeThenFinish(tester, repo.gate, error: fail ? CalendarException(message) : null);
+      await _closeThenFinish(tester, repo.gate, started: () => repo.started, error: fail ? CalendarException(message) : null);
       expect(find.byType(CalendarEventPage), findsOneWidget, reason: 'đóng hộp thoại không được kéo theo cả màn sự kiện');
       if (fail) expect(find.text(message), findsOneWidget);
       await _finish(tester);
@@ -184,7 +197,7 @@ void main() {
         await tester.tap(find.descendant(of: find.byType(Dialog), matching: find.byType(PillButton)).first);
         await tester.pump();
       }
-      await _closeThenFinish(tester, repo.gate, error: fail ? CalendarException(message) : null);
+      await _closeThenFinish(tester, repo.gate, started: () => repo.started, error: fail ? CalendarException(message) : null);
       expect(find.text('MÀN HAI'), findsOneWidget);
       expect(router.routerDelegate.currentConfiguration.matches.length, 2);
       if (fail) expect(find.text(message), findsOneWidget);
