@@ -2,6 +2,11 @@
 // Chỉ khai báo giao diện (không có mã chạy lúc runtime); hành vi được kiểm bằng bộ hợp đồng chạy trên bản giả và bản Drift.
 import '../meeting/meeting_notes.dart';
 
+/// Kho gắn được cả lô tờ họp của các sự kiện VỪA TẠO trong một lượt (Q354).
+abstract class BulkEventNoteImport {
+  Future<void> linkImported(List<EventNoteLink> links);
+}
+
 /// Liên kết sự kiện ⇄ ghi chú (tờ họp), theo từng lần xảy ra hoặc cho cả chuỗi (`occurrenceStartUtc == null`).
 abstract class EventNotesRepository {
   /// Mọi liên kết, thứ tự ổn định: theo sự kiện, tờ cả chuỗi trước rồi các lần theo thời gian.

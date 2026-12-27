@@ -12,7 +12,7 @@ import '../models/calendar_event.dart';
 import '../repositories/calendar_repository.dart';
 
 /// Lịch lưu trong Drift. Cửa sổ tải quanh [around] giống bản giả: từ đầu tháng -2 đến cuối tháng +2, tính theo múi giờ người xem [timeZone].
-class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource {
+class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource, BulkEventImport {
   DriftCalendarRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
@@ -39,6 +39,13 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
   Future<CalendarEvent?> ofNote(String noteId) => db.events.ofNote(noteId);
 
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
+  @override
+  Future<void> createImportedEvents(List<CalendarEvent> events) => db.transaction(() async {
+        final saved = [for (final e in events) e.copyWith(revision: e.revision + 1)];
+        await db.events.insertAll(saved);
+        await outbox?.recordCreates('event', [for (final e in saved) (id: e.id, payload: eventSyncPayload(e), baseRevision: e.revision - 1)]);
+      });
+
   @override
   Future<CalendarEvent> createEvent(CalendarEvent draft) => db.transaction(() async {
         final cur = await db.events.byId(draft.id);

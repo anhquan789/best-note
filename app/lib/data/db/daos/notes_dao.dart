@@ -22,6 +22,19 @@ class NotesDao {
         await _writeChildren(n);
       });
 
+  /// Thêm cả lô ghi chú mới (mã chưa có) trong một lượt ghi; lỗi bất kỳ → không để lại gì.
+  Future<void> insertAll(List<NoteRecord> notes) => _db.batch((b) {
+        b.insertAll(_db.noteRows, [for (final n in notes) _row(n)]);
+        b.insertAll(_db.noteBlockRows, [
+          for (final n in notes)
+            for (var i = 0; i < n.doc.blocks.length; i++) _blockRow(n.id, i, n.doc.blocks[i]),
+        ]);
+        b.insertAll(_db.noteTagRows, [
+          for (final n in notes)
+            for (final t in n.tagIds.toSet()) NoteTagRowsCompanion.insert(noteId: n.id, tagId: t),
+        ]);
+      });
+
   /// Ghi đè toàn bộ ghi chú (siêu dữ liệu, khối, thẻ) trong một giao dịch; chưa có thì thêm.
   Future<void> upsert(NoteRecord n) => _db.transaction(() async {
         final foreign = await (_db.select(_db.noteRows)..where((t) => t.id.equals(n.id) & t.workspaceId.equals(_db.workspaceId).not())).getSingleOrNull();

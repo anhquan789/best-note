@@ -10,7 +10,7 @@ import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Việc lưu trong Drift. Khoảng ngày tính theo múi giờ người xem [timeZone] (cùng quy ước với lịch).
-class DriftTasksRepository implements TasksRepository, TaskRemover, TaskRangeSource {
+class DriftTasksRepository implements TasksRepository, TaskRemover, TaskRangeSource, BulkTaskImport {
   DriftTasksRepository(this.db, {required this.timeZone, this.outbox});
   final AppDatabase db;
   final String Function() timeZone;
@@ -35,6 +35,13 @@ class DriftTasksRepository implements TasksRepository, TaskRemover, TaskRangeSou
   }
 
   /// Idempotent thật sự: id đã có thì KHÔNG ghi đè, trả về bản đang lưu (lệnh tạo phát lại không làm mất thay đổi về sau).
+  @override
+  Future<void> createImportedTasks(List<DayTask> tasks) => db.transaction(() async {
+        final saved = [for (final t in tasks) t.copyWith(revision: t.revision + 1)];
+        await db.tasks.insertAll(saved);
+        await outbox?.recordCreates('task', [for (final t in saved) (id: t.id, payload: taskSyncPayload(t), baseRevision: t.revision - 1)]);
+      });
+
   @override
   Future<DayTask> create(DayTask task) => db.transaction(() async {
         final cur = await db.tasks.byId(task.id);

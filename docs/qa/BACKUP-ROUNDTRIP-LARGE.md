@@ -34,5 +34,24 @@ Vẫn không mang theo:
 - Ghi chú trong thùng rác (màn nhập có nói).
 - Bình luận, tệp đính kèm (màn xuất có nói).
 
-## Cần xem tiếp
-Nhập 93 giây cho gần 50.000 mục là lâu; trên điện thoại sẽ lâu hơn. Chưa đo phần nào chiếm thời gian.
+## Thời gian nhập (Q354)
+### Tốn ở đâu (trước khi sửa)
+Đo ở 1/5 quy mô (2.000 ghi chú, 4.000 sự kiện, 4.000 việc), tổng 30 giây:
+
+| Phần | Thời gian | Mỗi mục |
+|---|---|---|
+| Ghi chú | khoảng 16 giây | 8 ms |
+| Sự kiện | khoảng 7 giây | 1,6 ms |
+| Việc | khoảng 6 giây | 1,6 ms |
+
+Trong đó chạy SQL chỉ khoảng 8 giây, phần còn lại là phí của từng lượt gọi DB: mỗi ghi chú bị ghi ba lần (tạo, đặt màu, gắn thẻ), mỗi mục đọc kiểm trùng rồi mới ghi, và xếp hàng đồng bộ đọc lại dòng vừa ghi. Với 1.350 mục là 15.031 lượt gọi.
+
+### Sửa
+Kho Drift nhận cả lô 200 mục (ghi chú, sự kiện, việc, tờ họp), mã mới nên không cần đọc kiểm, mỗi mục vẫn xếp một thao tác tạo. Vẫn một giao dịch, vẫn báo tiến độ từng mục (theo đợt), dừng giữa chừng không còn gì.
+
+| Toàn bộ dữ liệu | Trước | Sau |
+|---|---|---|
+| Nhập | 95 giây | 8,9 giây |
+| Nhập hỏng gần cuối rồi hoàn lại | 96 giây | 9,5 giây |
+
+Đo trên máy Linux 4 nhân, DB trong bộ nhớ. Trên điện thoại DB chạy ở isolate riêng nên số thật sẽ khác.

@@ -12,7 +12,7 @@ import '../models/note_document.dart';
 import '../repositories/note_documents_repository.dart';
 
 /// Nội dung ghi chú lưu trong Drift. Giờ qua [now], người thao tác qua [actorId], id mới qua [newId] (không gọi đồng hồ/ngẫu nhiên trực tiếp).
-class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateSource {
+class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateSource, BulkNoteImport {
   DriftNoteDocumentsRepository(this.db, {required this.now, required this.actorId, required this.newId, this.outbox, this.removeFiles});
   final AppDatabase db;
   final DateTime Function() now;
@@ -38,6 +38,16 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateS
 
   @override
   Future<void> restore(String id) => DriftTrashRepository(db, now: now, actorId: actorId, outbox: outbox).restore(id);
+
+  @override
+  Future<void> createImported(List<NoteRecord> notes) => db.transaction(() async {
+        final author = actorId();
+        final records = [
+          for (final n in notes) NoteRecord(doc: n.doc.copyWith(revision: 1), updatedAt: n.updatedAt, pinned: n.pinned, colorIndex: n.colorIndex, icon: n.icon, tagIds: n.tagIds, authorId: author),
+        ];
+        await db.notes.insertAll(records);
+        await outbox?.recordCreates('note', [for (final r in records) (id: r.id, payload: noteCreatePayload(r), baseRevision: 0)]);
+      });
 
   /// Id rỗng thì cấp id mới. Id đã có thì KHÔNG ghi đè, trả về bản đang lưu (idempotent thật sự: lệnh tạo phát lại không làm mất thay đổi).
   @override
