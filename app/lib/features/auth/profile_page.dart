@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/utils/zoned_time.dart';
 import '../../core/widgets/busy_lock.dart';
 import 'package:best_note/l10n/l10n.dart';
@@ -63,6 +64,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _save() async {
+    final gone = LateToast(context);
+    final device = ref.read(deviceTzProvider);
+    final tzPref = ref.read(profileTzProvider.notifier);
     setState(() => _busy = true);
     try {
       final name = _name.text.trim();
@@ -71,9 +75,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       final publish = ref.read(publishProfileNameProvider);
       if (renamed) await ref.read(membersProvider.notifier).renameMe(name);
       if (_tz != _origTz) {
-        final tzPref = ref.read(profileTzProvider.notifier);
         // Múi giờ của máy không nằm trong danh sách cố định: chọn nó nghĩa là theo máy.
-        !profileTimeZones.contains(_tz) && _tz == ref.read(deviceTzProvider) ? tzPref.followDevice() : tzPref.set(_tz);
+        !profileTimeZones.contains(_tz) && _tz == device ? tzPref.followDevice() : tzPref.set(_tz);
       }
       var shared = true;
       if (renamed && publish != null) {
@@ -92,7 +95,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
       });
       _toast(shared ? context.l10n.authProfileSaved : context.l10n.authProfileNotShared);
     } on MemberException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -218,8 +221,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   const SizedBox(height: AppTokens.d22),
                   label(context.l10n.authProfileName),
                   Container(
-                    height: AppTokens.d46,
-                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                    constraints: const BoxConstraints(minHeight: AppTokens.d46),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                     decoration: field(t.surface, border: err == null ? null : t.danger),
                     alignment: Alignment.centerLeft,
                     child: TextField(
@@ -240,8 +243,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   label('Email'),
                   Container(
                     key: const Key('profile-email'),
-                    height: AppTokens.d46,
-                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                    constraints: const BoxConstraints(minHeight: AppTokens.d46),
+                    padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                     decoration: field(t.surface2),
                     child: Row(children: [
                       AppIcon.sm('mail', color: t.ink2),
@@ -260,10 +263,11 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   const SizedBox(height: AppTokens.d14),
                   label(context.l10n.authProfileLanguage),
                   Container(
-                    height: AppTokens.d52,
+                    constraints: const BoxConstraints(minHeight: AppTokens.d52),
                     padding: const EdgeInsets.all(AppTokens.d3),
                     decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-                    child: Row(children: [
+                    // Chữ lớn: tên ngôn ngữ xuống dòng và thanh cao lên, các nút bằng nhau (không cắt chữ).
+                    child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                       for (final (code, name, choice) in [('vi', 'Tiếng Việt', LanguageChoice.vi), ('en', 'English', LanguageChoice.en), ('ja', '日本語', LanguageChoice.ja)])
                         Expanded(
                           child: Semantics(
@@ -277,17 +281,18 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                               onTap: () => ref.read(languageChoiceProvider.notifier).set(choice),
                               child: Container(
                                 alignment: Alignment.center,
+                                padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                                 decoration: BoxDecoration(
                                   color: langCode == code ? t.surface : Colors.transparent,
                                   borderRadius: BorderRadius.circular(AppTokens.rPill),
                                   boxShadow: langCode == code ? t.elev1 : null,
                                 ),
-                                child: Text(name, style: ts(langCode == code ? t.ink : t.ink2, AppTokens.tLead, w: FontWeight.w700)),
+                                child: Text(name, textAlign: TextAlign.center, style: ts(langCode == code ? t.ink : t.ink2, AppTokens.tLead, w: FontWeight.w700)),
                               ),
                             ),
                           ),
                         ),
-                    ]),
+                    ])),
                   ),
                   help(context.l10n.authProfileLanguageHelp),
                   const SizedBox(height: AppTokens.d14),
@@ -301,8 +306,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => setState(() => _tz = zones[(tzIndex + 1) % zones.length]),
                       child: Container(
-                        height: AppTokens.d46,
-                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                        constraints: const BoxConstraints(minHeight: AppTokens.d46),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                         decoration: field(t.surface),
                         child: Row(children: [
                           Expanded(child: Text(tzName, style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
@@ -351,7 +356,7 @@ class _Badge extends StatelessWidget {
         decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rPill)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[AppIcon.sm(icon!, color: fg), const SizedBox(width: AppTokens.s1)],
-          Text(text, style: ts(fg, AppTokens.tCaption, w: FontWeight.w700)),
+          Flexible(child: Text(text, style: ts(fg, AppTokens.tCaption, w: FontWeight.w700))),
         ]),
       );
 }

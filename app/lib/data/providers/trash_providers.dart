@@ -35,6 +35,7 @@ class TrashNotifier extends AsyncNotifier<List<TrashedNote>> {
   Future<List<TrashedNote>> build() {
     // Ghi chú bị xóa ở máy khác tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
     _reload = SilentReload(
+      hold: () => ref.keepAlive().close,
       load: () async {
         await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
         return _load(watch: false);

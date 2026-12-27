@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import 'dart:async';
 
@@ -34,15 +35,19 @@ class QuickNotePage extends ConsumerStatefulWidget {
 
 class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindingObserver {
   late final TextEditingController _ctl;
+  late final _prefs = ref.read(sharedPreferencesProvider); // giữ sẵn: lưu xong sau khi rời màn vẫn phải xóa được nháp
+  late final _docs = ref.read(noteDocumentsRepositoryProvider); // nút "Hoàn tác" còn hiện sau khi rời màn
+  late LateToast _late;
   Timer? _debounce;
   bool _saved = true, _done = false, _busy = false, _closing = false;
-  String _first = '', _lastText = '', _lastId = '';
+  String _first = '', _lastText = '', _lastId = '', _kept = '';
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _ctl = TextEditingController(text: ref.read(sharedPreferencesProvider)?.getString(_draftKey) ?? '');
+    _kept = _prefs?.getString(_draftKey) ?? '';
+    _ctl = TextEditingController(text: _kept);
   }
 
   @override
@@ -64,8 +69,11 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
   /// false = không ghi được nháp (chữ vẫn còn trên màn nhưng chưa an toàn).
   Future<bool> _store(String? v) async {
     try {
-      final p = ref.read(sharedPreferencesProvider);
+      final p = _prefs;
       if (p == null) return true;
+      // Màn đã đóng: người dùng có thể đã mở lại và gõ nháp khác, chỉ đụng tới nháp do chính lần mở này để lại (Q338).
+      if (!mounted && (p.getString(_draftKey) ?? '') != _kept) return true;
+      _kept = v ?? '';
       return v == null || v.trim().isEmpty ? await p.remove(_draftKey) : await p.setString(_draftKey, v);
     } catch (_) {
       return false;
@@ -122,10 +130,12 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
   Future<void> _save() async {
     final text = _ctl.text;
     if (text.trim().isEmpty || _busy) return;
+    final gone = _late = LateToast(context);
+    final analytics = ref.read(analyticsSinkProvider);
     setState(() => _busy = true);
     try {
-      final doc = await ref.read(noteDocumentsRepositoryProvider).create(quickDocument(text, newUuid));
-      ref.read(analyticsSinkProvider).log('note_created', {'source': 'quick'});
+      final doc = await _docs.create(quickDocument(text, newUuid));
+      analytics.log('note_created', {'source': 'quick'});
       _debounce?.cancel();
       await _store(null);
       if (!mounted) return;
@@ -138,21 +148,23 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
       });
       _toast(context.l10n.quickDoneToast, action: SnackBarAction(label: context.l10n.noteActUndo, onPressed: _undoSave));
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted) return gone.show(gone.l10n.quickSaveFailed);
       setState(() => _busy = false);
       _toast(context.l10n.quickSaveFailed);
     }
   }
 
   Future<void> _undoSave() async {
-    final l10n = context.l10n;
     try {
-      await ref.read(noteDocumentsRepositoryProvider).discard(_lastId);
+      await _docs.discard(_lastId);
     } catch (_) {
-      _toast(l10n.quickSaveFailed);
+      _late.show(_late.l10n.quickSaveFailed);
       return;
     }
-    if (!mounted) return;
+    if (!mounted) {
+      await _store(_lastText); // đã rời màn: chữ quay lại nháp để lần mở sau thấy
+      return;
+    }
     setState(() => _done = false);
     _setText(_lastText);
   }

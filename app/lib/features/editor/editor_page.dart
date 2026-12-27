@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../data/sync/note_size.dart';
 import '../../core/utils/paste_split.dart';
 import '../../core/state/today.dart';
@@ -273,10 +274,11 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
       initialRemind: existing?.remindMinutes,
     );
     if (r == null || !mounted) return;
+    final gone = LateToast(context);
     try {
       await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
     } on TaskException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
   }
 

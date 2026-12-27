@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -31,11 +32,12 @@ class FoldersPage extends ConsumerWidget {
   }
 
   Future<bool> _run(BuildContext context, Future<void> Function() op) async {
+    final gone = LateToast(context);
     try {
       await op();
       return true;
     } on FolderException catch (e) {
-      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
+      context.mounted ? _toast(context, context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
       return false;
     }
   }

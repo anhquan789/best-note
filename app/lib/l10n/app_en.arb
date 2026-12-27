@@ -3952,5 +3952,15 @@
   "dbRescueLocked": "Items from locked notes left out: {count}.",
   "dbRescueNothing": "Nothing in this file could be read.",
   "dbRescueCancelled": "Not saved yet. Tap again to choose where to save it.",
-  "dbRescueFail": "Could not create the file. The device may be out of storage."
+  "dbRescueFail": "Could not create the file. The device may be out of storage.",
+  "dbFresh": "Start with empty data",
+  "dbFreshConfirm": "The damaged file is renamed and kept on this device; the app does not delete it. A new, empty data file will be created.",
+  "dbFreshUnsent": "Changes not yet sent that will not reach the server: {count}.",
+  "dbFreshUnsentUnknown": "It is not known how many changes are not yet sent. They will not reach the server.",
+  "dbFreshLocked": "Items from locked notes that are not in the saved file and will not come back: {count}.",
+  "dbFreshThenSync": "Your data will then be downloaded from the server again.",
+  "dbFreshThenImport": "The app will then open Import so you can bring back the file you saved.",
+  "dbFreshYes": "Create empty data",
+  "dbFreshNo": "Cancel",
+  "dbFreshFail": "Could not create new data. The old file is untouched; please try again."
 }

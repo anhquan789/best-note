@@ -36,7 +36,7 @@ import 'data/repositories/auth_repository.dart' show AuthProviderKind;
 import 'data/firebase/firebase_init.dart';
 import 'data/providers/analytics_providers.dart';
 import 'data/providers/auth_providers.dart' show LocalModeRoleNotifier, authControllerProvider, firebaseInitErrorProvider, firebaseReadyProvider, providerSignInsProvider;
-import 'data/providers/database_providers.dart' show dataModeOverrides;
+import 'data/providers/database_providers.dart' show dataModeOverrides, dbOnDiskProvider;
 import 'data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider, profileNameRetryProvider;
 import 'data/sync/sync_coordinator.dart' show describeSyncError;
 import 'data/providers/error_providers.dart';
@@ -48,6 +48,9 @@ import 'data/providers/reminder_providers.dart' show reminderAutoSyncProvider;
 import 'data/providers/app_link_providers.dart';
 import 'data/providers/reminder_tap_providers.dart';
 import 'l10n/formats.dart';
+import 'package:path_provider/path_provider.dart' show getApplicationDocumentsDirectory;
+import 'data/storage/local_file_picker.dart' show attachmentsStoreDir;
+import 'data/storage/orphan_attachment_sweeper.dart';
 
 /// Điểm vào chung của mọi flavor (`main.dart`, `main_dev.dart`, `main_staging.dart`, `main_prod.dart`).
 Future<void> bootstrap(AppEnv env) async {
@@ -94,6 +97,11 @@ Future<void> bootstrap(AppEnv env) async {
     // Đọc múi giờ máy trước khung đầu tiên để giờ không nhảy sau khi mở.
     await container.read(deviceTzProvider.notifier).refreshForBoot();
     runApp(UncontrolledProviderScope(container: container, child: const BestNoteApp()));
+    // Dọn một lần tệp đính kèm mồ côi (Q232), hẹn sau khi mở app để không làm chậm khung đầu. Chỉ khi dùng dữ liệu thật trên đĩa.
+    if (container.read(dbOnDiskProvider)) {
+      final docs = await getApplicationDocumentsDirectory();
+      scheduleOrphanSweep(prefs, () async => OrphanAttachmentSweeper(docsDir: docs, storeDir: await attachmentsStoreDir()).sweep());
+    }
   });
 }
 
@@ -143,7 +151,7 @@ class BestNoteApp extends ConsumerWidget {
       locale: ref.watch(effectiveLocaleProvider),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
-      builder: (context, child) => DayWatcher(child: TrashAutoPurge(child: AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: DatabaseGate(child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink())))))))),
+      builder: (context, child) => DayWatcher(child: TrashAutoPurge(child: AppShortcutsHost(router: () => ref.read(routerProvider), child: A11yScope(child: TextScaleScope(child: AppLockGate(child: DatabaseGate(onImport: () => ref.read(routerProvider).go('/settings/import'), child: WorkspaceNoticeHost(child: child ?? const SizedBox.shrink())))))))),
       routerConfig: ref.watch(routerProvider),
     );
   }

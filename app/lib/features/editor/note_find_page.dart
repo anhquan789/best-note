@@ -95,13 +95,14 @@ class _NoteFindPageState extends ConsumerState<NoteFindPage> {
     final hold = ref.listenManual(provider, (_, _) {});
     final messenger = ScaffoldMessenger.of(context);
     final failed = context.l10n.findReplaceFailed;
+    final container = ProviderScope.containerOf(context, listen: false);
     setState(() => _busy = true);
     try {
-      final state = await ref.read(provider.future);
-      final n = ref.read(provider.notifier);
+      final state = await container.read(provider.future);
+      final n = container.read(provider.notifier);
       final result = op(n, state.doc);
       await n.flush();
-      final save = ref.read(provider).asData?.value.save;
+      final save = container.read(provider).asData?.value.save;
       if (save == SaveStatus.failed || save == SaveStatus.conflict) throw DocumentException(failed);
       return result;
     } catch (_) {

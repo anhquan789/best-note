@@ -8,6 +8,7 @@ import '../fake/fake_comments_repository.dart';
 import '../models/note_document.dart';
 import '../repositories/comments_repository.dart';
 import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
+import 'silent_reload.dart' show stayAlive;
 import 'cloud_workspace_providers.dart';
 import 'database_providers.dart';
 import 'members_providers.dart';
@@ -87,7 +88,9 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
   }
 
   /// Bình luận mới vào [block]. Cần quyền bình luận; nội dung trống → invalid.
-  Future<CommentThread> addThread(DocBlock block, String body) async {
+  Future<CommentThread> addThread(DocBlock block, String body) => stayAlive(ref, () => _addThread(block, body));
+
+  Future<CommentThread> _addThread(DocBlock block, String body) async {
     _need(canAddComment(ref.read(currentRoleProvider)));
     final id = newUuid(); // bình luận gốc mang mã của luồng (CloudCommentsRepository dựa vào đó)
     final t = newThread(noteId: noteId, block: block, threadId: id, commentId: id, authorId: _me, body: body, now: _now);
@@ -95,19 +98,25 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
     return await _commit(t);
   }
 
-  Future<CommentThread> reply(String threadId, String body) async {
+  Future<CommentThread> reply(String threadId, String body) => stayAlive(ref, () => _reply(threadId, body));
+
+  Future<CommentThread> _reply(String threadId, String body) async {
     _need(canAddComment(ref.read(currentRoleProvider)));
     final t = addReply(_thread(await future, threadId), commentId: newUuid(), authorId: _me, body: body, now: _now);
     if (t == null) throw const CommentException(CommentError.invalid);
     return await _commit(t);
   }
 
-  Future<CommentThread> setThreadResolved(String threadId, bool resolved) async {
+  Future<CommentThread> setThreadResolved(String threadId, bool resolved) => stayAlive(ref, () => _setThreadResolved(threadId, resolved));
+
+  Future<CommentThread> _setThreadResolved(String threadId, bool resolved) async {
     _need(canResolveThread(ref.read(currentRoleProvider)));
     return await _commit(setResolved(_thread(await future, threadId), resolved, by: _me, now: _now));
   }
 
-  Future<CommentThread> edit(String threadId, String commentId, String body) async {
+  Future<CommentThread> edit(String threadId, String commentId, String body) => stayAlive(ref, () => _edit(threadId, commentId, body));
+
+  Future<CommentThread> _edit(String threadId, String commentId, String body) async {
     final t = _thread(await future, threadId);
     final c = t.comments.where((x) => x.id == commentId).firstOrNull ?? (throw const CommentException(CommentError.notFound));
     _need(canEditComment(ref.read(currentRoleProvider), c, _me));
@@ -116,7 +125,9 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
     return await _commit(n);
   }
 
-  Future<CommentThread> remove(String threadId, String commentId) async {
+  Future<CommentThread> remove(String threadId, String commentId) => stayAlive(ref, () => _remove(threadId, commentId));
+
+  Future<CommentThread> _remove(String threadId, String commentId) async {
     final t = _thread(await future, threadId);
     final c = t.comments.where((x) => x.id == commentId).firstOrNull ?? (throw const CommentException(CommentError.notFound));
     _need(canDeleteComment(ref.read(currentRoleProvider), c, _me));
@@ -124,7 +135,9 @@ class CommentThreadsNotifier extends AsyncNotifier<List<CommentThread>> {
   }
 
   /// Gắn lại luồng (thường là luồng mồ côi) vào [block] khác.
-  Future<CommentThread> moveTo(String threadId, DocBlock block) async {
+  Future<CommentThread> moveTo(String threadId, DocBlock block) => stayAlive(ref, () => _moveTo(threadId, block));
+
+  Future<CommentThread> _moveTo(String threadId, DocBlock block) async {
     _need(canAddComment(ref.read(currentRoleProvider)));
     return await _commit(reattach(_thread(await future, threadId), block));
   }

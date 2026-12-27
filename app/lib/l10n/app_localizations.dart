@@ -23179,6 +23179,66 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Không tạo được tệp. Có thể máy không còn đủ chỗ trống.'**
   String get dbRescueFail;
+
+  /// No description provided for @dbFresh.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu với dữ liệu trống'**
+  String get dbFresh;
+
+  /// No description provided for @dbFreshConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp hỏng được đổi tên và giữ lại trên máy, app không xóa. App sẽ tạo tệp dữ liệu mới, trống.'**
+  String get dbFreshConfirm;
+
+  /// No description provided for @dbFreshUnsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} thay đổi chưa gửi sẽ không lên máy chủ.'**
+  String dbFreshUnsent(int count);
+
+  /// No description provided for @dbFreshUnsentUnknown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không rõ còn bao nhiêu thay đổi chưa gửi. Chúng sẽ không lên máy chủ.'**
+  String get dbFreshUnsentUnknown;
+
+  /// No description provided for @dbFreshLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} mục của ghi chú đang khóa không có trong tệp đã lưu và sẽ không hiện lại.'**
+  String dbFreshLocked(int count);
+
+  /// No description provided for @dbFreshThenSync.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau đó dữ liệu được tải lại từ máy chủ.'**
+  String get dbFreshThenSync;
+
+  /// No description provided for @dbFreshThenImport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau đó app mở màn Nhập để bạn nhập lại tệp vừa lưu.'**
+  String get dbFreshThenImport;
+
+  /// No description provided for @dbFreshYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo dữ liệu trống'**
+  String get dbFreshYes;
+
+  /// No description provided for @dbFreshNo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hủy'**
+  String get dbFreshNo;
+
+  /// No description provided for @dbFreshFail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tạo được dữ liệu mới. Tệp cũ còn nguyên, hãy thử lại.'**
+  String get dbFreshFail;
 }
 
 class _AppLocalizationsDelegate
