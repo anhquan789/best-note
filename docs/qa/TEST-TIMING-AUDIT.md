@@ -125,3 +125,6 @@ Test khẳng định "không có gì xảy ra" giữ khoảng chờ qua `settleF
 | `test/editor/editor_style_table_page_test.dart:110` | chú thích | Giữ |
 | `test/editor/attach_event_picker_test.dart:42` | runAsync + chờ thật | Chưa đổi: chờ future có độ trễ giả; cần điều kiện riêng từng chỗ (đợt sau) |
 | `test/editor/attach_event_picker_test.dart:79` | runAsync + chờ thật | Chưa đổi: chờ future có độ trễ giả; cần điều kiện riêng từng chỗ (đợt sau) |
+
+## Đo hiệu năng dưới tải (review)
+`test/perf/search_full_text_perf_test.dart` không qua hai lần khi chạy cả bộ (`-j 4`, Linux): 200,99 ms và 205 ms, ngưỡng 200 ms; chạy riêng thì qua 6/6. Đã đổi thành đo ba lượt và lấy lượt nhanh nhất của từng truy vấn, mỗi lượt dựng lại `NoteBodies` để vẫn đo lần đầu chưa bỏ dấu sẵn. Ngưỡng giữ nguyên.
