@@ -418,7 +418,7 @@ class _Body extends ConsumerWidget {
                     child: Row(children: [
                       AppIcon.sm('globe', color: t.info),
                       const SizedBox(width: AppTokens.s2),
-                      Expanded(child: Text('${context.l10n.calOriginalZone}${event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, AppTokens.tSm, w: FontWeight.w600))),
+                      Expanded(child: Text('${context.l10n.calOriginalZone}${offsetZoneLabel(event.tz!) ?? event.tz} · ${labels.hm(wallTime(event.startUtc!, event.tz!))} – ${labels.hm(wallTime(event.endUtc!, event.tz!))}', style: ts(t.info, AppTokens.tSm, w: FontWeight.w600))),
                     ]),
                   ),
                 if (!event.allDay && dayEvents.isNotEmpty)

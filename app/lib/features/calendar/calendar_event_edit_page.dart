@@ -422,7 +422,7 @@ class _EditFormState extends ConsumerState<_EditForm> with CloseWhenShown {
 
   String _tzName(String id) {
     final z = kTimeZones.where((x) => x.id == id).firstOrNull;
-    if (z == null) return id;
+    if (z == null) return offsetZoneLabel(id) ?? id;
     return switch (ref.read(calendarLabelsProvider).locale.languageCode) {
       'en' => z.en,
       'ja' => z.ja,
