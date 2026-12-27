@@ -1,3 +1,4 @@
+import 'data/providers/export_providers.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform, debugPrint, defaultTargetPlatform, kDebugMode, kIsWeb, kReleaseMode;
 import 'data/providers/recent_notes_providers.dart';
 import 'data/providers/privacy_center_providers.dart';
@@ -126,6 +127,7 @@ class BestNoteApp extends ConsumerWidget {
     ref.watch(appLinkBootProvider); // liên kết mời (scheme riêng) → màn xem trước /join/<mã> (chỉ release)
     ref.watch(reminderTapBootProvider); // chạm thông báo nhắc → mở đúng màn (chỉ release)
     ref.watch(recentNotesCleanupProvider); // đăng xuất thì xóa danh sách "Mở gần đây"
+    ref.watch(exportCleanupProvider); // mở app, đăng xuất: xóa tệp xuất còn sót trong thư mục tạm
     ref.watch(analyticsBootProvider); // đo lường: chỉ ghi khi đã đồng ý (xem AnalyticsSink)
     final highContrast = ref.watch(highContrastProvider);
     return MaterialApp.router(

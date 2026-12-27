@@ -18,6 +18,9 @@ typedef FileWriter = Future<void> Function(File file, Uint8List bytes);
 
 Future<void> _defaultWriter(File f, Uint8List bytes) => f.writeAsBytes(bytes, flush: true);
 
+/// Đầu tên thư mục tạm của mỗi lần chia sẻ (xem `cleanExportLeftovers`).
+const exportDirPrefix = 'export_';
+
 /// Nơi chia sẻ tệp xuất cho bản release: ghi tệp vào một thư mục tạm RIÊNG của mỗi lần chia sẻ (tên an toàn, hai lần cùng tên không đè nhau),
 /// mở bảng chia sẻ/lưu của hệ điều hành, rồi xóa thư mục tạm (không để nội dung ghi chú nằm lại trên máy).
 /// Ghi theo kiểu `.part` rồi đổi tên nên không bao giờ chia sẻ tệp dở; lỗi ghi/chia sẻ → [ExportFileException] (mã `exportWriteFailed`).
@@ -27,12 +30,16 @@ class LocalNoteFileSink implements NoteFileSink {
   final TempDirProvider tempDir;
   final FileWriter writer;
 
+  /// Thư mục của các lần đang chia sẻ: việc dọn phải chừa ra.
+  static final sharing = <String>{};
+
   @override
   Future<bool> share(ExportedNote file, {Rect? origin}) async {
     Directory? work;
     try {
       final base = await tempDir();
-      work = await base.createTemp('export_');
+      work = await base.createTemp(exportDirPrefix);
+      sharing.add(work.path);
       final name = safeExportFileName(file.fileName);
       final part = File('${work.path}${Platform.pathSeparator}$name.part');
       final target = File('${work.path}${Platform.pathSeparator}$name');
@@ -47,6 +54,7 @@ class LocalNoteFileSink implements NoteFileSink {
       try {
         await work?.delete(recursive: true);
       } catch (_) {}
+      sharing.remove(work?.path);
     }
   }
 }
