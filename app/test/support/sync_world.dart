@@ -453,7 +453,12 @@ class World {
           }
         }
       }
-      final state = jsonEncode([for (final d in devices) for (final s in [false, true]) await shape(d.view(s))]);
+      // Kể cả máy chủ: bản gộp vừa gửi lên mà máy khác chưa kéo thì màn hình các máy chưa đổi.
+      final state = jsonEncode([
+        for (final d in devices) for (final s in [false, true]) await shape(d.view(s)),
+        for (final wid in ['p_u1', 'p_u2', shared])
+          for (final c in PullEngine.collections) [for (final d in await server.list('workspaces/$wid/$c', limit: maxQueryLimit)) '${d.id} ${d.data}'],
+      ]);
       if (state == last) return;
       last = state;
     }
