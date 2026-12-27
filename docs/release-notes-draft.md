@@ -213,6 +213,7 @@
 - Bản dữ liệu hỏng được giữ lại. _(nguồn: docs/features/kept-damaged-files)_
 - Quét bốn chỗ ghi ở (chiều cao cố định) và sửa những chỗ thật sự cắt chữ hoặc tràn ở cỡ chữ 200%. _(nguồn: docs/features/large-text-auth)_
 - Ở cỡ chữ 200%, màn Hồ sơ không cắt "Tiếng Việt" thành "Tiếng" và chữ trong ô nhập không sát mép. _(nguồn: docs/features/large-text-profile)_
+- "Trước khi xóa" nói đủ, điều khoản không còn nút giả. _(nguồn: docs/features/legal-delete-truth)_
 - Màn điều khoản: bỏ mã nội bộ, ghi chú bản nháp đúng. _(nguồn: docs/features/legal-draft-wording)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_

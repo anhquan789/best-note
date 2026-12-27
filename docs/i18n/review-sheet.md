@@ -10,13 +10,15 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3445; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3877 chuỗi; pháp lý 52; có tham số/số nhiều 380; còn lại 3445; cần nhìn kỹ (có ghi chú) 46.
 
-## Văn bản pháp lý (cần chuyên gia) (53)
+## Văn bản pháp lý (cần chuyên gia) (52)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
 | `privacyLegal` | privacy | (nhóm: privacy) | Chính sách riêng tư và điều khoản | Privacy policy and terms | プライバシーポリシーと利用規約 |  |  |
+| `authDelInfo0Title` | auth | (nhóm: auth) | Ghi chú, lịch và việc của riêng bạn bị xóa | Your own notes, calendar and tasks are deleted | あなた個人のノート、予定、タスクが削除されます |  |  |
+| `authDelInfo0Text` | auth | (nhóm: auth) | Ghi chú, sự kiện, việc, thẻ, mẫu và thư mục trong không gian cá nhân của bạn trên máy chủ bị xóa vĩnh viễn, không khôi phục được. Muốn giữ bản sao, hãy chọn “Xuất dữ liệu trước” bên dưới. | Notes, events, tasks, tags, templates and folders in your personal workspace on the server are permanently deleted and cannot be restored. To keep a copy, choose “Export data first” below. | サーバー上の個人ワークスペースにあるノート、予定、タスク、タグ、テンプレート、フォルダは完全に削除され、元に戻せません。コピーを残すには、下の「先にデータをエクスポート」を選んでください。 |  |  |
 | `authDelInfo1Title` | auth | (nhóm: auth) | Hồ sơ, ảnh và email của bạn bị xóa | Your profile, photo and email are deleted | プロフィール、写真、メールが削除されます |  |  |
 | `authDelInfo1Text` | auth | (nhóm: auth) | Tên, ảnh đại diện, email và cài đặt cá nhân bị xóa khỏi hệ thống. Bạn không đăng nhập lại được bằng tài khoản này. | Your name, avatar, email and personal settings are removed from the system. You can't sign in with this account again. | 名前、アイコン、メール、個人設定がシステムから削除されます。このアカウントで再ログインすることはできません。 |  |  |
 | `authDelInfo2Title` | auth | (nhóm: auth) | Bạn bị loại khỏi mọi không gian làm việc | You're removed from every workspace | すべてのワークスペースから外されます |  |  |
@@ -58,17 +60,14 @@ Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `authLegalS1Text` | auth | (nhóm: auth) | Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc). | Email us and include the version number below so we can help faster. Support in Tiếng Việt, English and 日本語 (business hours). | 下記のバージョン番号を添えてメールをお送りください。対応が早くなります。ベトナム語、英語、日本語に対応（営業時間内）。 |  |  |
 | `authLegalS2Title` | auth | (nhóm: auth) | Báo cáo nội dung lạm dụng | Report abusive content | 不適切なコンテンツの報告 |  |  |
 | `authLegalS2Text` | auth | (nhóm: auth) | Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ. | Seen abusive content or users? Use Settings › Report in the app to send it to support. | 不適切なコンテンツやユーザーを見つけましたか？アプリの設定 › 報告からサポートに送信してください。 |  |  |
-| `authLegalS3Text` | auth | (nhóm: auth) | Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị. | Delete in the app (Profile › Delete account) or on the website if you no longer have the device. | アプリ（プロフィール › アカウントを削除）で削除するか、端末がない場合はWebサイトから削除してください。 |  |  |
+| `authLegalS3Text` | auth | (nhóm: auth) | Xóa trong app (Hồ sơ › Xóa tài khoản). Nếu không còn thiết bị, cài lại app trên máy khác, đăng nhập rồi xóa; gửi yêu cầu xóa qua web chưa mở. | Delete in the app (Profile › Delete account). If you no longer have the device, reinstall the app on another one, sign in, then delete; sending a deletion request on the web is not available yet. | アプリ（プロフィール › アカウントを削除）で削除します。端末がない場合は、別の端末にアプリを入れ直してログインしてから削除してください。Webからの削除リクエストはまだ利用できません。 |  |  |
 | `authLegalTitle` | auth | (nhóm: auth) | Pháp lý và hỗ trợ | Legal and support | 法務とサポート |  |  |
-| `authLegalOpenWeb` | auth | (nhóm: auth) | Mở bản web | Open web version | Web版を開く |  |  |
-| `authLegalOpenWebToast` | auth | (nhóm: auth) | Mở bản web trong trình duyệt (giả lập) | Opening the web version in the browser (simulated) | ブラウザでWeb版を開きます（シミュレーション） |  |  |
 | `authLegalDraftNote` | auth | (nhóm: auth) | Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn. | This is a draft, not the official text yet. When the official version is ready, this content will be replaced. The page opens in your interface language. | これは草案であり、正式な文書ではありません。正式版ができたら、この内容は差し替えられます。ページはアプリの表示言語で開きます。 |  |  |
 | `authLegalUpdated` | auth | (nhóm: auth) | Cập nhật lần cuối: 25/10/2026 (bản nháp) | Last updated: 25/10/2026 (draft) | 最終更新：2026年10月25日（草案） |  |  |
 | `authLegalAddressNote` | auth | (nhóm: auth) | Địa chỉ thử — chờ tên miền thật | Test address — waiting for the real domain | テスト用アドレス — 本番ドメイン待ち |  |  |
-| `authLegalSendEmail` | auth | (nhóm: auth) | Gửi email | Send email | メールを送る |  |  |
-| `authLegalSendEmailToast` | auth | (nhóm: auth) | Mở ứng dụng email (giả lập) | Opening the email app (simulated) | メールアプリを開きます（シミュレーション） |  |  |
-| `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
-| `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
+| `authLegalCopyEmail` | auth | (nhóm: auth) | Sao chép email | Copy email | メールアドレスをコピー |  |  |
+| `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: {v} | Copy version: {v} | バージョンをコピー：{v} | {v} |  |
+| `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản {v} | Copied version {v} | バージョン {v} をコピーしました | {v} |  |
 
 ## Chuỗi có tham số hoặc số nhiều (380)
 
@@ -802,7 +801,7 @@ Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `calLocationTitle` | cal | (nhóm: cal) | Địa điểm | Location | 場所 |  |  |
 | `calLocationHint` | cal | (nhóm: cal) | Phòng họp, địa chỉ hoặc liên kết họp | Meeting room, address or meeting link | 会議室、住所、または会議リンク |  |  |
 | `calLocationLocked` | cal | (nhóm: cal) | Bạn xem được địa điểm nhưng không sửa. | You can see the location but not edit it. | 場所は閲覧のみで、編集はできません。 |  |  |
-| `calLocationNote` | cal | (nhóm: cal) | Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở. | The location is plain text (no map yet). Web links ask for confirmation before opening. | 場所はテキストのみです（地図は未対応）。Webリンクは開く前に確認します。 |  |  |
+| `calLocationNote` | cal | (nhóm: cal) | Địa điểm chỉ là chữ (chưa có bản đồ). App chưa mở được liên kết web, nên liên kết chỉ được lưu lại. | The location is plain text (no map yet). The app cannot open web links yet, so a link is only saved. | 場所はテキストのみです（地図は未対応）。アプリはまだWebリンクを開けないため、リンクは保存されるだけです。 |  |  |
 | `calLocationLink` | cal | (nhóm: cal) | Liên kết họp trực tuyến | Online meeting link | オンライン会議のリンク |  |  |
 | `calClear` | cal | (nhóm: cal) | Xóa | Clear | 消去 |  |  |
 | `calInviteesTitle` | cal | (nhóm: cal) | Người tham gia | Attendees | 参加者 |  |  |
@@ -2586,7 +2585,7 @@ Tổng: 3878 chuỗi; pháp lý 53; có tham số/số nhiều 380; còn lại 3
 | `imageErrorTitle` | image | (nhóm: image) | Chưa tải được ảnh | Couldn't load images | 画像を読み込めませんでした |  |  |
 | `imagePermTitle` | image | (nhóm: image) | Cần quyền truy cập máy ảnh và ảnh | Camera and photos access needed | カメラと写真へのアクセスが必要です |  |  |
 | `imageLater` | image | (nhóm: image) | Để sau | Later | あとで |  |  |
-| `imageOpenSettings` | image | (nhóm: image) | Mở Cài đặt | Open Settings | 設定を開く |  |  |
+| `imageHowToEnable` | image | (nhóm: image) | Xem cách bật | How to turn on | 有効にする方法 |  |  |
 | `imageSettingsHint` | image | (nhóm: image) | Hãy bật quyền máy ảnh và ảnh trong Cài đặt hệ thống. | Please turn on camera and photos access in system Settings. | システム設定でカメラと写真へのアクセスをオンにしてください。 |  |  |
 | `imagePickerUnavailable` | image | (nhóm: image) | Chọn ảnh chưa khả dụng trên bản này. | Picking images isn't available in this version. | このバージョンでは画像の選択は利用できません。 |  |  |
 | `imageDeleted` | image | (nhóm: image) | Đã xóa ảnh khỏi ghi chú | Image removed from the note | ノートから画像を削除しました |  |  |
