@@ -19,7 +19,7 @@ Số lượt đọc bằng số tài liệu: gói Spark cho 50.000 mỗi ngày c
 ## Không gian chung (Q365)
 - Cũng hiện dần trong lúc kéo; đang mở một không gian chung thì nó được kéo trước không gian cá nhân và các nơi khác.
 - Tự rời giữa lúc kéo: lượt kéo kiểm trong giao dịch ghi mỗi trang xem dữ liệu máy của nơi đó đã bị xóa chưa, đã xóa thì bỏ, nên không ghi ngược lại.
-- Bị gỡ giữa lúc kéo: Rules từ chối trang sau, app xác nhận không còn là thành viên rồi xóa ngay trong lượt đó.
+- Bị gỡ giữa lúc kéo: Rules từ chối trang sau, app đọc lại danh sách không gian và xác nhận không còn là thành viên rồi xóa ngay trong lượt đó. Bị từ chối mà danh sách vẫn còn không gian (Rules hỏng, phiên hết hạn) thì giữ nguyên dữ liệu.
 
 ## Chưa làm, chưa đo
 - Chưa chạy với emulator hay Firestore thật, chưa đo trên điện thoại.

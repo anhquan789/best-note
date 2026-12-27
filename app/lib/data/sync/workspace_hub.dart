@@ -29,6 +29,9 @@ class WorkspaceSyncReport {
   /// Không đọc được danh sách `memberships` (mạng, quyền): lượt này không thêm cũng không xóa gì.
   bool listFailed = false;
 
+  /// Lỗi của việc chen giữa (`afterFirst`): giữ lại để nơi gọi xử lý xong báo cáo này rồi mới ném.
+  ({Object error, StackTrace stack})? afterFirstError;
+
   /// Lỗi khi đọc danh sách, khi [listFailed].
   Object? listError;
 
@@ -86,6 +89,14 @@ class WorkspaceSyncHub {
     final report = WorkspaceSyncReport();
     final List<String> ids;
     final purgesAtStart = <String, int>{};
+    Future<void> runAfterFirst() async {
+      try {
+        await afterFirst?.call();
+      } catch (e, st) {
+        report.afterFirstError = (error: e, stack: st);
+      }
+    }
+
     int before(String wid) => purgesAtStart[wid] ?? 0;
     for (final wid in await base.knownWorkspaceIds()) {
       purgesAtStart[wid] = base.purgeCount(wid);
@@ -95,7 +106,7 @@ class WorkspaceSyncHub {
     } catch (e) {
       report.listFailed = true;
       report.listError = e;
-      await afterFirst?.call(); // việc chen giữa (kéo không gian cá nhân) không phụ thuộc danh sách này
+      await runAfterFirst(); // việc chen giữa (kéo không gian cá nhân) không phụ thuộc danh sách này
       return report;
     }
     final personal = personalWorkspaceId(uid);
@@ -105,7 +116,7 @@ class WorkspaceSyncHub {
       purgesAtStart.putIfAbsent(wid, () => base.purgeCount(wid));
     }
     final opened = first != null && shared.contains(first);
-    if (!opened) await afterFirst?.call();
+    if (!opened) await runAfterFirst();
     for (final wid in [if (opened) first, for (final w in shared) if (w != first) w]) {
       try {
         // Đã rời trước khi tới lượt: không kéo nữa.
@@ -116,7 +127,8 @@ class WorkspaceSyncHub {
         // rời giữa chừng: dữ liệu máy đã xóa, không phải lỗi
       } on DocPermissionDenied catch (e) {
         // Bị gỡ giữa chừng: xóa ngay, không để phần vừa kéo nằm lại tới lượt sau.
-        if (await _confirmedLost(wid)) {
+        // Danh sách đọc đầu lượt còn ghi là thành viên nên phải đọc lại: bị từ chối không thôi (Rules hỏng, phiên hết hạn) thì không được xóa.
+        if (await _gone(wid) && await _confirmedLost(wid)) {
           await _purge(wid, report);
         } else {
           report.failed[wid] = e;
@@ -124,7 +136,7 @@ class WorkspaceSyncHub {
       } catch (e) {
         report.failed[wid] = e;
       }
-      if (opened && wid == first) await afterFirst?.call();
+      if (opened && wid == first) await runAfterFirst();
     }
     // Chỉ xét xóa những không gian CHUNG (không phải p_*): p_local và p_<mã khác> không bao giờ bị xóa ở đây.
     final known = [for (final w in await base.knownWorkspaceIds()) if (!isPersonalCloudId(w)) w];
@@ -164,6 +176,15 @@ class WorkspaceSyncHub {
     await PullEngine(db: view, store: store, uid: uid, workspaceIdOverride: wid, isSyncExcluded: isSyncExcluded, onData: onData, isCancelled: left).pull();
     report.pulled.add(wid);
     if (stuck != null) throw stuck;
+  }
+
+  /// Đọc lại được danh sách và không gian đã vắng mặt; không đọc được thì coi như còn.
+  Future<bool> _gone(String wid) async {
+    try {
+      return (await store.list('users/$uid/memberships', limit: _limit)).every((d) => d.id != wid);
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<bool> _confirmedLost(String wid) async {

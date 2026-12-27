@@ -29,6 +29,11 @@ class PullReport {
   final int skipped;
 }
 
+/// Lượt kéo bị bỏ giữa chừng vì dữ liệu máy của không gian đó vừa bị xóa (rời, bị gỡ).
+class PullCancelled implements Exception {
+  const PullCancelled();
+}
+
 /// Kéo dữ liệu từ không gian cá nhân `workspaces/p_<uid>` về DB cục bộ theo con trỏ (SYNC-DESIGN §3.1).
 ///
 /// Thứ tự kéo theo khóa ngoại: thư mục, thẻ và mẫu trước; rồi ghi chú (mang thẻ, nằm trong thư mục); rồi sự kiện và việc; liên kết sự kiện–ghi chú
@@ -37,11 +42,6 @@ class PullReport {
 /// Bản ghi cục bộ còn thao tác trong outbox KHÔNG bị ghi đè: để thao tác đó đẩy lên và để so sánh-và-đặt quyết định.
 ///
 /// Đây là phần "kéo theo con trỏ"; trình lắng nghe thời gian thực (plugin) chỉ là một cách khác để đưa tài liệu tới cùng đường áp dụng này.
-/// Lượt kéo bị bỏ giữa chừng vì dữ liệu máy của không gian đó vừa bị xóa (rời, bị gỡ).
-class PullCancelled implements Exception {
-  const PullCancelled();
-}
-
 class PullEngine {
   PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData, this.isCancelled});
   final AppDatabase db;

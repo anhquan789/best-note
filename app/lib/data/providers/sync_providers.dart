@@ -184,6 +184,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgres
   if (r.unsentLost > 0) ref.read(lostUnsentProvider.notifier).add(r.unsentLost);
   if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
   // Ném SAU khi phần đã tải được hiện ra: nơi khác và dữ liệu cá nhân không bị ảnh hưởng.
+  if (r.afterFirstError case final e?) Error.throwWithStackTrace(e.error, e.stack);
   if (r.retryableError case final e?) throw SharedSyncFailed(e);
 }
 
