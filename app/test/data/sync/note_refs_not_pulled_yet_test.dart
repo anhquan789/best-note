@@ -97,4 +97,44 @@ void main() {
       expect([n.tagIds, n.doc.folderId], [['t'], 'f']);
     });
   }
+
+  Future<void> put(String path, Map<String, Object?> data) => store.commit([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp}, merge: false)]);
+  Map<String, Object?> doc(int rev, {List<String> tags = const [], String folder = ''}) =>
+      {'title': 'G', 'revision': rev, 'blocks': [{'id': 'b', 'kind': 'paragraph', 'text': 'một'}], 'tagIds': tags, 'folderId': folder};
+
+  test('sửa chữ khi thư mục chưa về máy: không đưa ghi chú ra khỏi thư mục trên máy chủ', () async {
+    final d = device();
+    await put('notes/n', doc(2, tags: ['t'], folder: 'f'));
+    await d.sync();
+    await put('tags/t', {'name': 'việc', 'colorIndex': 1});
+    await put('folders/f', {'name': 'Nhà', 'colorIndex': 1, 'order': 0});
+    final cur = await d.notes.load('n');
+    await d.notes.save(cur.copyWith(title: 'Mới'));
+    await d.sync(); // gửi trước, kéo sau
+    await d.sync();
+    final server = (await store.get('workspaces/p_u1/notes/n'))!;
+    expect([server['title'], server['folderId'], server['tagIds']], ['Mới', 'f', ['t']]);
+    final n = await note(d.db, 'n');
+    expect([n.doc.title, n.doc.folderId, n.tagIds], ['Mới', 'f', ['t']]);
+  });
+
+  test('lượt tải lại gặp bản mới hơn có thêm thẻ chưa về: vẫn nhớ để tải tiếp', () async {
+    final d = device();
+    await put('notes/n', doc(2, tags: ['t']));
+    await d.sync();
+    await put('tags/t', {'name': 'việc', 'colorIndex': 1});
+    await put('notes/n', doc(3, tags: ['t', 't2']));
+    await d.sync();
+    await put('tags/t2', {'name': 'gấp', 'colorIndex': 2});
+    await d.sync();
+    expect((await note(d.db, 'n')).tagIds, unorderedEquals(['t', 't2']));
+  });
+
+  test('thẻ đã xóa thật mà máy vừa thấy dấu xóa: không tải lại từng ghi chú', () async {
+    final d = device();
+    await put('tags/t', {'purged': true});
+    await put('notes/n', doc(2, tags: ['t']));
+    await d.sync();
+    expect(await d.db.syncDeferred.all(PullEngine.noteRefs), isEmpty);
+  });
 }
