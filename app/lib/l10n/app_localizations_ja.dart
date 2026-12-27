@@ -7842,12 +7842,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelDone2 => 'このビルドにはサーバーがないため、ログイン権限は取り消されていません';
 
   @override
-  String get authDelDone3 => 'ワークスペースから退出しました。あなたが書いた内容はチームに残ります';
-
-  @override
-  String get authDelDone4 => 'サーバーでの完全な削除は、プライバシーポリシーに定める期間内に完了します';
-
-  @override
   String get authDelDoneTitle => 'アカウントを削除しました';
 
   @override
@@ -7883,18 +7877,18 @@ class AppLocalizationsJa extends AppLocalizations {
       '共有ワークスペースで書いたノートとコメントは、チームの作業が失われないよう残ります。あなたの名前は「元メンバー」と表示されます。';
 
   @override
-  String get authDelInfo4Title => 'ログイン連携が取り消されます';
+  String get authDelInfo4Title => 'このログイン方法は使えなくなります';
 
   @override
   String get authDelInfo4Text =>
-      'Appleでログインしている場合、アプリに付与したAppleでサインインの権限は取り消されます。取り消しに失敗すると削除は中断され、再試行できます。Googleログインはアカウント削除により使えなくなるだけです。（レビュー待ち）';
+      'Appleでログインしている場合、アプリに付与したAppleでサインインの権限は取り消されます。取り消しに失敗すると削除は中断され、再試行できます。Googleログインはアカウント削除により使えなくなるだけです。';
 
   @override
   String get authDelInfo5Title => 'ログアウトされますが、端末のデータは残ります';
 
   @override
   String get authDelInfo5Text =>
-      'この端末からログアウトされます。端末にあるデータは消去されません。削除されるのはサーバー上のデータだけです。サーバーでの完全削除はプライバシーポリシーに従います。（レビュー待ち）';
+      'この端末からログアウトされます。端末にあるデータは消去されません。削除されるのはサーバー上のデータだけです。サーバーでの完全削除はプライバシーポリシーに従います。';
 
   @override
   String get authDelInfoTitle => 'アカウントを削除';

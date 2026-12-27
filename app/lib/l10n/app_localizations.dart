@@ -14619,18 +14619,6 @@ abstract class AppLocalizations {
   /// **'Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ'**
   String get authDelDone2;
 
-  /// No description provided for @authDelDone3.
-  ///
-  /// In vi, this message translates to:
-  /// **'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team'**
-  String get authDelDone3;
-
-  /// No description provided for @authDelDone4.
-  ///
-  /// In vi, this message translates to:
-  /// **'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư'**
-  String get authDelDone4;
-
   /// No description provided for @authDelDoneTitle.
   ///
   /// In vi, this message translates to:
@@ -14694,13 +14682,13 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo4Title.
   ///
   /// In vi, this message translates to:
-  /// **'Liên kết đăng nhập bị thu hồi'**
+  /// **'Cách đăng nhập của bạn mất hiệu lực'**
   String get authDelInfo4Title;
 
   /// No description provided for @authDelInfo4Text.
   ///
   /// In vi, this message translates to:
-  /// **'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa. (Nội dung chờ duyệt.)'**
+  /// **'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa.'**
   String get authDelInfo4Text;
 
   /// No description provided for @authDelInfo5Title.
@@ -14712,7 +14700,7 @@ abstract class AppLocalizations {
   /// No description provided for @authDelInfo5Text.
   ///
   /// In vi, this message translates to:
-  /// **'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. (Nội dung chờ duyệt.)'**
+  /// **'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.'**
   String get authDelInfo5Text;
 
   /// No description provided for @authDelInfoTitle.

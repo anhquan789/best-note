@@ -8458,14 +8458,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No sign-in access was revoked because this build has no server';
 
   @override
-  String get authDelDone3 =>
-      'You were removed from the workspaces; what you wrote stays for your team';
-
-  @override
-  String get authDelDone4 =>
-      'Complete deletion on the server finishes within the period set in the Privacy Policy';
-
-  @override
   String get authDelDoneTitle => 'Your account was deleted';
 
   @override
@@ -8502,11 +8494,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notes and comments you wrote in shared workspaces stay so your team doesn\'t lose work. Your name shows as “Former member”.';
 
   @override
-  String get authDelInfo4Title => 'Sign-in links are revoked';
+  String get authDelInfo4Title => 'Your sign-in stops working';
 
   @override
   String get authDelInfo4Text =>
-      'If you sign in with Apple, the Sign in with Apple access you granted the app is revoked; if revoking fails, deletion stops so you can retry. Google sign-in simply ends because the account is deleted. (Awaiting review.)';
+      'If you sign in with Apple, the Sign in with Apple access you granted the app is revoked; if revoking fails, deletion stops so you can retry. Google sign-in simply ends because the account is deleted.';
 
   @override
   String get authDelInfo5Title =>
@@ -8514,7 +8506,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authDelInfo5Text =>
-      'You\'re signed out of this device. Data currently on the device is NOT erased; only server data is deleted. Complete deletion on the server follows the Privacy Policy. (Awaiting review.)';
+      'You\'re signed out of this device. Data currently on the device is NOT erased; only server data is deleted. Complete deletion on the server follows the Privacy Policy.';
 
   @override
   String get authDelInfoTitle => 'Delete account';

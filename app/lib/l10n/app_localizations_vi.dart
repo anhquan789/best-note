@@ -8166,14 +8166,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chưa thu hồi quyền đăng nhập nào vì đây là bản không có máy chủ';
 
   @override
-  String get authDelDone3 =>
-      'Bạn đã bị loại khỏi các không gian; nội dung bạn viết ở lại cho team';
-
-  @override
-  String get authDelDone4 =>
-      'Việc xóa hoàn toàn trên máy chủ hoàn tất theo thời hạn trong Chính sách quyền riêng tư';
-
-  @override
   String get authDelDoneTitle => 'Tài khoản đã được xóa';
 
   @override
@@ -8210,18 +8202,18 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ghi chú, bình luận bạn đã viết trong không gian chung vẫn ở lại để team không mất việc. Tên bạn hiển thị là “Thành viên cũ”.';
 
   @override
-  String get authDelInfo4Title => 'Liên kết đăng nhập bị thu hồi';
+  String get authDelInfo4Title => 'Cách đăng nhập của bạn mất hiệu lực';
 
   @override
   String get authDelInfo4Text =>
-      'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa. (Nội dung chờ duyệt.)';
+      'Nếu bạn đăng nhập bằng Apple, quyền Sign in with Apple đã cấp cho app bị thu hồi; nếu thu hồi lỗi, việc xóa dừng lại để bạn thử lại. Đăng nhập Google chỉ mất vì tài khoản bị xóa.';
 
   @override
   String get authDelInfo5Title => 'Bạn bị đăng xuất, dữ liệu trên máy được giữ';
 
   @override
   String get authDelInfo5Text =>
-      'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư. (Nội dung chờ duyệt.)';
+      'Bạn bị đăng xuất khỏi thiết bị này. Dữ liệu đang có trên máy KHÔNG bị xóa; chỉ dữ liệu trên máy chủ bị xóa. Thời hạn xóa hoàn toàn trên máy chủ theo Chính sách quyền riêng tư.';
 
   @override
   String get authDelInfoTitle => 'Xóa tài khoản';

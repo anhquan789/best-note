@@ -94,7 +94,7 @@
   <div id="loPend">
    <div class="lo-count"><div class="lo-num" id="loNum">3</div><div class="grow"><div class="bold" id="loCntT"></div><div class="progress mt2"><i id="loBar" style="width:0"></i></div></div></div>
    <ul class="lo-list" id="loList"></ul>
-   <label class="row lo-ack" id="loAckRow" style="gap:var(--s2)"><span class="check-hit"><span class="check" id="loAck" role="checkbox" aria-checked="false" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="t-sm"><span data-vi="Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất" data-en="I understand unsent changes will be lost on sign-out" data-ja="未送信の変更はログアウトで失われることを理解しました">Tôi hiểu các thay đổi chưa gửi sẽ mất khi đăng xuất</span></span></label>
+   <label class="row lo-ack" id="loAckRow" style="gap:var(--s2)"><span class="check-hit"><span class="check" id="loAck" role="checkbox" aria-checked="false" tabindex="0"><i data-icon="check" data-c="sm"></i></span></span><span class="t-sm"><span data-vi="Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại" data-en="I understand unsent changes stay on this device and will be sent when I sign in again" data-ja="未送信の変更はこの端末に残り、再度サインインすると送信されることを理解しました">Tôi hiểu các thay đổi chưa gửi vẫn ở trên máy này và sẽ gửi khi đăng nhập lại</span></span></label>
   </div>
   <div class="col mt4" style="gap:var(--s2)">
    <button class="btn primary block" id="loSync"><i data-icon="cloud_sync" data-c="sm"></i><span id="loSyncT"></span></button>
@@ -120,7 +120,7 @@ function render(){
   clean=TCN.params.state==='clean';var n=clean?0:pend;
   $1('#loPend').classList.toggle('hide',clean);
   $1('#loLead').textContent=clean?L('Mọi thay đổi đã được đồng bộ. Dữ liệu của tài khoản vẫn nằm trên máy này; đăng nhập lại là thấy.','Everything is synced. Data of the account stays on this device; sign in again to see it.','すべて同期済みです。アカウントのデータはこの端末に残ります。再ログインすれば表示されます。'):
-    off()?L('Bạn đang ngoại tuyến nên chưa gửi được thay đổi. Bạn vẫn đăng xuất được, nhưng các thay đổi này sẽ mất.','You’re offline, so changes can’t be sent. You can still sign out, but they will be lost.','オフラインのため変更を送信できません。ログアウトはできますが、これらの変更は失われます。'):L('Còn thay đổi chưa gửi lên máy chủ. Hãy đồng bộ trước để không mất.','Some changes haven’t reached the server. Sync first so nothing is lost.','サーバーに未送信の変更があります。失わないよう、先に同期してください。');
+    off()?L('Bạn đang ngoại tuyến nên chưa gửi được thay đổi. Đăng xuất không xóa chúng; chúng nằm trên máy này cho tới khi gửi được.','You’re offline, so changes can’t be sent. Signing out keeps them on this device until they can be sent.','オフラインのため変更を送信できません。ログアウトしても削除されず、送信できるまでこの端末に残ります。'):L('Còn thay đổi chưa gửi lên máy chủ. Đăng xuất không xóa chúng, nhưng chúng chỉ nằm trên máy này cho tới khi gửi được.','Some changes haven’t reached the server. Signing out keeps them, but only on this device until they are sent.','サーバーに未送信の変更があります。ログアウトしても削除されませんが、送信されるまでこの端末にのみ残ります。');
   $1('#loNum').textContent=n;$1('#loCntT').textContent=n?L(n+' thay đổi chưa đồng bộ',n+' unsynced changes',n+'件の未同期の変更'):L('Đã đồng bộ hết','All synced','すべて同期済み');
   $1('.lo-count').classList.toggle('clear',!n);$1('#loBar').style.width=(n?0:100)+'%';
   TCN.render('#loList',ITEMS.slice(0,n).map(function(x){return '<li><span class="lead" style="width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface-2);flex:none">'+TCN.icon(x.i,'sm')+'</span><span class="ellipsis">'+x.t+'</span></li>'}).join(''));
