@@ -109,6 +109,7 @@ class ProviderButton extends StatelessWidget {
     final label = google ? context.l10n.authSignInGoogle : context.l10n.authSignInApple;
     final hex = '#${(fg.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0')}';
     final why = reason;
+    final disabledMark = onTap == null ? .55 : 1.0;
     return Semantics(
       button: true,
       enabled: onTap != null,
@@ -117,26 +118,24 @@ class ProviderButton extends StatelessWidget {
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
-        child: Opacity(
-          opacity: onTap == null ? .55 : 1,
-          child: Container(
+        child: Container(
           constraints: const BoxConstraints(minHeight: 54),
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s1h),
           decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTokens.rLg), border: border, boxShadow: shadow),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20),
+              // Chỉ dấu và nhãn mờ khi nút khóa; dòng lý do giữ nguyên màu để đọc được (Q211).
+              Opacity(opacity: disabledMark, child: SvgPicture.string(google ? BrandPalette.googleMarkSvg : _apple(hex), width: 20, height: 20)),
               const SizedBox(width: AppTokens.s3),
               Flexible(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text(label, textAlign: TextAlign.center, style: ts(fg, AppTokens.tBody, w: FontWeight.w700)),
+                  Opacity(opacity: disabledMark, child: Text(label, textAlign: TextAlign.center, style: ts(fg, AppTokens.tBody, w: FontWeight.w700))),
                   if (why != null) Text(why, key: reasonKey, textAlign: TextAlign.center, style: ts(fg, AppTokens.tXs)),
                 ]),
               ),
             ],
           ),
-        ),
         ),
       ),
     );
