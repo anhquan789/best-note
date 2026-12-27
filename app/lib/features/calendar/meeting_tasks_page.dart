@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/providers/with_loaded.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
@@ -46,6 +47,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
   Future<void> _toggle(MeetingTask t) async {
     final messenger = ScaffoldMessenger.of(context);
     final notifier = ref.read(tasksProvider.notifier);
+    final container = ProviderScope.containerOf(context, listen: false);
     final l10n = context.l10n;
     void say(String m, {VoidCallback? undo}) => showAppSnackBar(messenger..hideCurrentSnackBar(), m, action: undo == null ? null : SnackBarAction(label: l10n.meetTasksUndo, onPressed: undo));
     if (!ref.read(currentRoleProvider).canEdit) return say(l10n.meetTasksViewOnly);
@@ -54,7 +56,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
       final saved = await notifier.toggleDone(t.task.id);
       say(saved.done ? l10n.meetTasksDoneToast(t.source.title) : l10n.meetTasksReopened, undo: () async {
         try {
-          await notifier.toggleDone(t.task.id);
+          await withLoaded(container, tasksProvider, (n) => n.toggleDone(t.task.id));
         } on TaskException catch (e) {
           say(l10n.errMsg(e.message));
         }
