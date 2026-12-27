@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/min_height.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/note_time_text.dart';
@@ -56,11 +57,12 @@ class _TagsPageState extends ConsumerState<TagsPage> {
   }
 
   Future<bool> _run(Future<void> Function() op) async {
+    final gone = LateToast(context);
     try {
       await op();
       return true;
     } on TagException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
       return false;
     }
   }

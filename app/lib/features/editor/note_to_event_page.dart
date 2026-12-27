@@ -63,9 +63,10 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     final router = GoRouter.of(context);
     final strings = context.edMeet;
     final l10n = context.l10n;
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       final e = await ref.read(eventFromHitProvider)(title: input.title, hit: hit, minute: input.minute, length: input.length, colorIndex: input.colorIndex);
-      showAppSnackBar(messenger..hideCurrentSnackBar(), offline ? offlineCopy(l10n, ref.read(syncBlockProvider), strings.savedOffline, saved: true) : strings.createdEvent(e.title), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id))));
+      showAppSnackBar(messenger..hideCurrentSnackBar(), offline ? offlineCopy(l10n, container.read(syncBlockProvider), strings.savedOffline, saved: true) : strings.createdEvent(e.title), action: SnackBarAction(label: strings.view, onPressed: () => router.push(eventPath(e.id))));
     } on CalendarException catch (e) {
       messenger
         ..hideCurrentSnackBar()

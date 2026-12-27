@@ -63,8 +63,9 @@ class _LocalDataPageState extends ConsumerState<LocalDataPage> {
       },
     );
     if (ok != true || !mounted) return;
+    final tick = ref.read(localWriteTickProvider.notifier);
     final r = await m.undo();
-    ref.read(localWriteTickProvider.notifier).bump();
+    tick.bump();
     if (!mounted) return;
     _undone = r;
     _reload();

@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../l10n/note_text_l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,6 +42,7 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
 
   Future<void> _run(Future<void> Function() f) async {
     if (_busy) return;
+    final gone = LateToast(context);
     setState(() {
       _busy = true;
       _error = null;
@@ -48,7 +50,8 @@ class _WsDeletePageState extends ConsumerState<WsDeletePage> {
     try {
       await f();
     } on WorkspaceAdminException catch (e) {
-      if (mounted) setState(() => _error = e.error);
+      if (!mounted) return gone.show(gone.l10n.wsAdminErrorText(e.error));
+      setState(() => _error = e.error);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

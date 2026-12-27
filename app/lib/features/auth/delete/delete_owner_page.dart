@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/late_toast.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/skeleton.dart';
 import '../../../data/providers/account_deletion_providers.dart';
@@ -28,6 +29,7 @@ class _DeleteOwnerPageState extends ConsumerState<DeleteOwnerPage> {
 
   Future<void> _open(String id, String location) async {
     if (_opening) return;
+    final gone = LateToast(context);
     setState(() {
       _opening = true;
       _error = null;
@@ -39,7 +41,8 @@ class _DeleteOwnerPageState extends ConsumerState<DeleteOwnerPage> {
       if (!mounted) return;
       await context.push(location);
     } on WorkspaceAdminException catch (e) {
-      if (mounted) setState(() => _error = e.error);
+      if (!mounted) return gone.show(gone.l10n.wsAdminErrorText(e.error));
+      setState(() => _error = e.error);
     } catch (_) {
       if (mounted) setState(() => _error = WorkspaceAdminError.needsNetwork);
     } finally {
