@@ -20,11 +20,14 @@ DbFailure classifyDbError(Object error) {
   return DbFailure.other;
 }
 
+/// Câu của `quick_check` không nói tệp hỏng: "ok", hoặc một dòng trái ràng buộc (vẫn đọc được, không đáng khóa cả app).
+final _readable = RegExp(r'^(ok$|NULL value in |CHECK constraint failed in )');
+
 /// Mở (và nâng cấp nếu cần) rồi soát nhanh toàn tệp: trang hỏng ở giữa chỉ lộ khi đọc tới, không soát thì thành màn trống khó hiểu.
 Future<DbFailure?> checkDatabase(AppDatabase db) async {
   try {
-    final rows = await db.customSelect('PRAGMA quick_check(1)').get();
-    return rows.length == 1 && rows.single.data.values.first == 'ok' ? null : DbFailure.corrupt;
+    final rows = await db.customSelect('PRAGMA quick_check').get();
+    return rows.every((r) => _readable.hasMatch('${r.data.values.first}')) ? null : DbFailure.corrupt;
   } catch (e) {
     return classifyDbError(e);
   }
