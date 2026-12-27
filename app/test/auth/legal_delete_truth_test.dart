@@ -13,7 +13,10 @@ import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/features/auth/delete/delete_info_page.dart';
 import 'package:best_note/features/auth/legal_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -43,7 +46,9 @@ void main() {
   for (final lang in ['vi', 'en', 'ja']) {
     test('app_$lang.arb: không hứa mở Cài đặt hệ thống / xác nhận mở liên kết khi app không làm', () {
       final arb = jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
-      expect(arb.values.whereType<String>(), isNot(anyOf(contains('Mở Cài đặt'), contains('Open Settings'), contains('設定を開く'))));
+      expect(arb.containsKey('imageOpenSettings'), isFalse, reason: 'nút chỉ hiện gợi ý, không mở Cài đặt hệ thống');
+      expect(arb['imageHowToEnable'], isNot(matches(RegExp('Mở Cài đặt|Open Settings|設定を開く'))));
+      expect(arb['authLegalS3Text'], isNot(matches(RegExp('trang web|website|Webサイト'))), reason: 'xóa qua web chưa mở (Q366)');
       expect(arb['calLocationNote'], isNot(matches(RegExp('xác nhận|confirmation|確認'))));
     });
   }
@@ -60,6 +65,7 @@ void main() {
       overrides.addAll([authRepositoryProvider.overrideWithValue(auth), docStoreProvider.overrideWithValue(InMemoryDocStore())]);
     }
     await tester.pumpWidget(ProviderScope(
+      key: UniqueKey(),
       overrides: overrides,
       child: MaterialApp(
         theme: buildTheme(dark ? Brightness.dark : Brightness.light),
@@ -115,4 +121,31 @@ void main() {
     expect(copied.last, info.label);
     expect(copied.last, isNot('v1.0.0 (100)'));
   });
+
+  // Ảnh cho docs/features/legal-delete-truth/screenshots (chỉ khi có SHOTS_DIR).
+  final dir = Platform.environment['SHOTS_DIR'];
+  Future<void> shot(WidgetTester tester, String name) async {
+    final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+    await tester.runAsync(() async {
+      final image = await boundary.toImage(pixelRatio: 2);
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+      File('$dir/$name.png')
+        ..createSync(recursive: true)
+        ..writeAsBytesSync(bytes.buffer.asUint8List());
+    });
+  }
+
+  for (final dark in [false, true]) {
+    final m = dark ? 'dark' : 'light';
+    testWidgets('ảnh $m', (tester) async {
+      final l = lookupAppLocalizations(const Locale('vi'));
+      await pump(tester, const DeleteInfoPage(), lang: 'vi', dark: dark);
+      await tester.tap(find.text(l.authDelInfo0Title));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await shot(tester, 'delete-info-$m');
+      await pump(tester, const LegalPage(initialTab: 'support'), lang: 'vi', dark: dark, real: false, env: AppEnv.dev);
+      await shot(tester, 'legal-support-$m');
+    }, skip: dir == null);
+  }
 }
