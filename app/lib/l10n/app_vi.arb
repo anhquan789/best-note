@@ -6360,5 +6360,11 @@
   "imagePanLeft": "Xem phần bên trái",
   "imagePanRight": "Xem phần bên phải",
   "imagePanUp": "Xem phần phía trên",
-  "imagePanDown": "Xem phần phía dưới"
+  "imagePanDown": "Xem phần phía dưới",
+  "wsLostNoticeUnsent": "Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại.",
+  "@wsLostNoticeUnsent": {"placeholders": {"name": {"type": "String"}, "n": {"type": "int"}}},
+  "wsLostNoticeUnknownUnsent": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại.",
+  "@wsLostNoticeUnknownUnsent": {"placeholders": {"n": {"type": "int"}}},
+  "wsLostUnsentElsewhere": "Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.",
+  "@wsLostUnsentElsewhere": {"placeholders": {"n": {"type": "int"}}}
 }

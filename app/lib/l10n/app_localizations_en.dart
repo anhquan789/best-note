@@ -13444,4 +13444,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imagePanDown => 'Move view down';
+
+  @override
+  String wsLostNoticeUnsent(String name, int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unsent changes were not kept.',
+      one: '1 unsent change was not kept.',
+    );
+    return 'You are no longer in “$name”, so you are back in your personal space. $_temp0';
+  }
+
+  @override
+  String wsLostNoticeUnknownUnsent(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unsent changes were not kept.',
+      one: '1 unsent change was not kept.',
+    );
+    return 'You are no longer in the space you had open, so you are back in your personal space. $_temp0';
+  }
+
+  @override
+  String wsLostUnsentElsewhere(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n unsent changes there were not kept.',
+      one: '1 unsent change there was not kept.',
+    );
+    return 'You are no longer in a shared space. $_temp0';
+  }
 }

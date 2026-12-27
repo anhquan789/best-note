@@ -12922,4 +12922,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get imagePanDown => 'Xem phần phía dưới';
+
+  @override
+  String wsLostNoticeUnsent(String name, int n) {
+    return 'Bạn không còn ở “$name” nên đã chuyển về không gian cá nhân. $n thay đổi chưa gửi không được giữ lại.';
+  }
+
+  @override
+  String wsLostNoticeUnknownUnsent(int n) {
+    return 'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. $n thay đổi chưa gửi không được giữ lại.';
+  }
+
+  @override
+  String wsLostUnsentElsewhere(int n) {
+    return 'Bạn không còn ở một không gian chung. $n thay đổi chưa gửi ở đó không được giữ lại.';
+  }
 }

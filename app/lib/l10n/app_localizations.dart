@@ -23011,6 +23011,24 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Xem phần phía dưới'**
   String get imagePanDown;
+
+  /// No description provided for @wsLostNoticeUnsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại.'**
+  String wsLostNoticeUnsent(String name, int n);
+
+  /// No description provided for @wsLostNoticeUnknownUnsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại.'**
+  String wsLostNoticeUnknownUnsent(int n);
+
+  /// No description provided for @wsLostUnsentElsewhere.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.'**
+  String wsLostUnsentElsewhere(int n);
 }
 
 class _AppLocalizationsDelegate

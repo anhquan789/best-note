@@ -17,8 +17,16 @@ class WorkspaceNoticeHost extends ConsumerWidget {
     ref.listen(workspaceNoticeProvider, (_, name) {
       if (name == null) return;
       final l = AppLocalizations.of(context);
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(name.isEmpty ? l.wsLostNoticeUnknown : l.wsLostNotice(name))));
+      final unsent = ref.read(lostUnsentProvider);
+      final text = unsent == 0 ? (name.isEmpty ? l.wsLostNoticeUnknown : l.wsLostNotice(name)) : (name.isEmpty ? l.wsLostNoticeUnknownUnsent(unsent) : l.wsLostNoticeUnsent(name, unsent));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+      if (unsent > 0) ref.read(lostUnsentProvider.notifier).clear();
       ref.read(workspaceNoticeProvider.notifier).clear();
+    });
+    ref.listen(lostUnsentElsewhereProvider, (_, unsent) {
+      if (unsent == 0) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).wsLostUnsentElsewhere(unsent))));
+      ref.read(lostUnsentElsewhereProvider.notifier).set(0);
     });
     ref.listen(prefsFailureProvider, (_, _) => _say(context, AppLocalizations.of(context).prefsSaveFailed));
     ref.listen(reminderFailureProvider, (_, failed) {

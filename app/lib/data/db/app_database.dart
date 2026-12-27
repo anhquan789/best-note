@@ -77,9 +77,12 @@ class AppDatabase extends _$AppDatabase {
   /// Xóa MỌI dữ liệu của không gian [wid] trên máy (ghi chú và con của chúng, thư mục, thẻ, mẫu, sự kiện, việc, outbox, con trỏ, hàng trì hoãn),
   /// rồi (sau khi giao dịch đã ghi) xóa bằng [removeFiles] các tệp đính kèm không còn ghi chú nào dùng.
   /// Chỉ dùng khi đã chắc chắn mất quyền; không đụng không gian khác.
-  Future<void> purgeWorkspace(String wid, {LocalFileRemover? removeFiles}) async {
+  /// Trả số thao tác chưa lên máy chủ (chờ gửi, xung đột, bị từ chối) bị xóa theo, đếm trong cùng giao dịch ngay trước khi xóa.
+  Future<int> purgeWorkspace(String wid, {LocalFileRemover? removeFiles}) async {
+    var unsent = 0;
     final orphaned = await transaction(() async {
       final w = [Variable<String>(wid)];
+      unsent = (await customSelect('SELECT COUNT(*) AS n FROM outbox WHERE workspace_id = ?', variables: w).getSingle()).read<int>('n');
       const mine = 'note_id IN (SELECT id FROM notes WHERE workspace_id = ?)';
       final paths = {for (final r in await customSelect("SELECT local_path AS p FROM note_attachments WHERE local_path <> '' AND $mine", variables: w).get()) r.read<String>('p')};
       await customUpdate('DELETE FROM note_attachments WHERE $mine', variables: w, updates: {noteAttachmentRows});
@@ -90,6 +93,7 @@ class AppDatabase extends _$AppDatabase {
       return paths.difference(await attachments.pathsInUse(paths)).toList();
     });
     await AttachmentCleanup.removeAfterCommit(removeFiles, orphaned);
+    return unsent;
   }
 
   @override

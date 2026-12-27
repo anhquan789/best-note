@@ -3924,5 +3924,8 @@
   "imagePanLeft": "Move view left",
   "imagePanRight": "Move view right",
   "imagePanUp": "Move view up",
-  "imagePanDown": "Move view down"
+  "imagePanDown": "Move view down",
+  "wsLostNoticeUnsent": "You are no longer in “{name}”, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}}",
+  "wsLostNoticeUnknownUnsent": "You are no longer in the space you had open, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}}",
+  "wsLostUnsentElsewhere": "You are no longer in a shared space. {n, plural, one{1 unsent change there was not kept.} other{{n} unsent changes there were not kept.}}"
 }
