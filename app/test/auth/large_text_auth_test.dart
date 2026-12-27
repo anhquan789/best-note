@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/auth/choose_page.dart';
 import 'package:best_note/features/auth/delete/delete_info_page.dart';
@@ -63,6 +66,38 @@ void main() {
           });
         }
       }
+    }
+  }
+
+  // Ảnh trước/sau cho docs/features/large-text-auth/screenshots (chỉ khi có SHOTS_DIR; SHOTS_PREFIX = before|after).
+  final dir = Platform.environment['SHOTS_DIR'], prefix = Platform.environment['SHOTS_PREFIX'] ?? 'after';
+  for (final name in ['legal', 'choose']) {
+    for (final dark in [false, true]) {
+      testWidgets('ảnh $name ${dark ? 'tối' : 'sáng'}', (tester) async {
+        await tester.binding.setSurfaceSize(const Size(300, 640));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => pages[name]!())]);
+        addTearDown(router.dispose);
+        await tester.pumpWidget(ProviderScope(
+          child: MaterialApp.router(
+            theme: buildTheme(dark ? Brightness.dark : Brightness.light),
+            locale: const Locale('vi'),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            routerConfig: router,
+            builder: (context, c) => MediaQuery(data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(2)), child: c!),
+          ),
+        ));
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pump(const Duration(seconds: 1));
+        final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+        await tester.runAsync(() async {
+          final bytes = (await (await boundary.toImage(pixelRatio: 2)).toByteData(format: ui.ImageByteFormat.png))!;
+          File('$dir/$name-200-$prefix-${dark ? 'dark' : 'light'}.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(bytes.buffer.asUint8List());
+        });
+      }, skip: dir == null);
     }
   }
 }

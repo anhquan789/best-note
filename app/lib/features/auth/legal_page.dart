@@ -133,8 +133,8 @@ class _LegalPageState extends ConsumerState<LegalPage> {
       backgroundColor: t.bg,
       body: SafeArea(
         child: Column(children: [
-          SizedBox(
-            height: AppTokens.touchLg,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -163,7 +163,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
             child: Container(
               padding: const EdgeInsets.all(AppTokens.d3),
               decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rPill)),
-              child: Row(children: [
+              child: IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 for (final (k, label) in _tabs(context.l10n)) ...[
                   if (k != _tabIds.first) const SizedBox(width: AppTokens.sHalf),
                   Expanded(
@@ -171,19 +171,20 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                       behavior: HitTestBehavior.opaque,
                       onTap: () => _setTab(k),
                       child: Container(
-                        height: AppTokens.touchMin,
+                        constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
+                        padding: const EdgeInsets.symmetric(vertical: AppTokens.s1),
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           color: k == _tab ? t.surface : Colors.transparent,
                           borderRadius: BorderRadius.circular(AppTokens.rPill),
                           boxShadow: k == _tab ? t.elev1 : null,
                         ),
-                        child: Text(label, style: ts(k == _tab ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+                        child: Text(label, textAlign: TextAlign.center, style: ts(k == _tab ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700)),
                       ),
                     ),
                   ),
                 ],
-              ]),
+              ])),
             ),
           ),
           Container(
