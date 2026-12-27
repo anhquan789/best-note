@@ -1,6 +1,7 @@
 import '../drift/attachment_cleanup.dart';
 import 'package:drift/drift.dart';
 
+import 'db_health.dart';
 import 'daos/event_notes_dao.dart';
 import 'daos/attachments_dao.dart';
 import 'daos/events_dao.dart';
@@ -123,12 +124,19 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) => m.createAll(),
+        // Trọn trong một giao dịch, kể cả số phiên bản: dừng giữa chừng (lỗi, hết chỗ, bị tắt máy) thì tệp còn nguyên bản cũ và lần mở sau làm lại được (Q325).
+        onCreate: (m) => transaction(() async {
+          await m.createAll();
+          await customStatement('PRAGMA user_version = $schemaVersion');
+        }),
         onUpgrade: (m, from, to) async {
           if (from > to) {
             // DB do bản app MỚI HƠN tạo ra: không đoán, không sửa (người dùng hạ cấp app).
-            throw StateError('Cơ sở dữ liệu phiên bản $from mới hơn app (phiên bản $to). Hãy cập nhật app.');
+            throw DatabaseTooNew(from, to);
           }
+          // Phải tắt TRƯỚC giao dịch (trong giao dịch lệnh này không có tác dụng): dựng lại bảng cha mà khóa ngoài còn bật sẽ xóa dây chuyền bảng con.
+          await customStatement('PRAGMA foreign_keys = OFF');
+          await transaction(() async {
           await stepByStep(
             from1To2: (m, schema) async {
               await m.addColumn(schema.events, schema.events.rrule);
@@ -195,13 +203,13 @@ class AppDatabase extends _$AppDatabase {
               await m.create(schema.commentCache);
             },
           )(m, from, to);
+          final broken = await customSelect('PRAGMA foreign_key_check').get();
+          if (broken.isNotEmpty) throw StateError('Dữ liệu vi phạm khóa ngoài sau khi nâng cấp (${broken.length} dòng).');
+          await customStatement('PRAGMA user_version = $to');
+          });
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
-          if (details.hadUpgrade) {
-            final broken = await customSelect('PRAGMA foreign_key_check').get();
-            if (broken.isNotEmpty) throw StateError('Dữ liệu vi phạm khóa ngoài sau khi nâng cấp (${broken.length} dòng).');
-          }
         },
       );
 }

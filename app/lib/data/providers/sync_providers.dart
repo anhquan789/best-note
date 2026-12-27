@@ -125,7 +125,11 @@ final syncBlockProvider = Provider<SyncBlock>((ref) {
   return SyncBlock.none;
 });
 
-final syncEligibleProvider = Provider<bool>((ref) => ref.watch(syncBlockProvider) == SyncBlock.none);
+final syncEligibleProvider = Provider<bool>((ref) {
+  // Chưa mở được cơ sở dữ liệu thì không đồng bộ (Q325).
+  final db = ref.watch(databaseStateProvider);
+  return !db.checking && db.failure == null && ref.watch(syncBlockProvider) == SyncBlock.none;
+});
 
 /// Giữ bộ điều phối sống (và dựng lại ngay khi điều kiện đổi) CHỈ khi đủ điều kiện đồng bộ; chưa đủ thì không dựng gì, không hẹn giờ.
 /// `BestNoteApp` theo dõi provider này.

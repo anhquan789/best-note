@@ -174,6 +174,7 @@
 - Trước đây "Ghi chú hằng ngày" ở lịch ngày chỉ báo "sẽ có ở bước sau" và ô luôn "chưa có". _(nguồn: docs/features/daily-note)_
 - Ghi chú ngày và chế độ họp khi ghi chú vào thùng rác. _(nguồn: docs/features/daily-note-trashed)_
 - Người xem và người bình luận không còn thấy lệnh bấm không được. _(nguồn: docs/features/date-page-viewer-commands)_
+- Không mở được dữ liệu trên máy. _(nguồn: docs/features/db-open-failure)_
 - Hai người dùng đăng nhập lần lượt trên cùng một máy **không bao giờ thấy dữ liệu của nhau**. _(nguồn: docs/features/db-per-user)_
 - Cài đặt › Lịch › Sự kiện mới có "Lời nhắc mặc định", chọn riêng cho sự kiện có giờ và cả ngày (cả ngày tính từ mốc 9:00). _(nguồn: docs/features/default-reminder)_
 - Bước "chuyển quyền hoặc xóa không gian" trước đây là màn mẫu: không gian bịa, nút không làm gì. _(nguồn: docs/features/delete-account-real-steps)_
