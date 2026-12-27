@@ -203,14 +203,18 @@ class PullEngine {
 
   Future<Set<String>> _newLinks(List<DocSnap> docs) async {
     final links = <String, ({String doc, EventNoteLink link})>{};
+    final repeated = <String>{}; // hai tài liệu cùng khóa: để đường từng mục ghi theo thứ tự, bản sau thắng
     for (final d in docs) {
       final eventId = d.data['eventId'], occ = d.data['occurrenceUtc'], noteId = d.data['noteId'];
       if (eventId is! String || eventId.isEmpty || noteId is! String || noteId.isEmpty || (occ != null && occ is! String)) continue;
       final at = occ == null ? null : DateTime.tryParse(occ as String)?.toUtc();
       if (occ != null && at == null) continue;
       final link = EventNoteLink(eventId: eventId, occurrenceStartUtc: at, noteId: noteId);
-      links[eventNoteKey(link)] = (doc: d.id, link: link);
+      final key = eventNoteKey(link);
+      if (links.containsKey(key)) repeated.add(key);
+      links[key] = (doc: d.id, link: link);
     }
+    links.removeWhere((key, _) => repeated.contains(key));
     if (links.isEmpty) return const {};
     final eventIds = [for (final x in links.values) x.link.eventId];
     final noteIds = [for (final x in links.values) x.link.noteId];
