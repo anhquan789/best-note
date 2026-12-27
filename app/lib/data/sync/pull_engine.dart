@@ -38,7 +38,7 @@ class PullReport {
 ///
 /// Đây là phần "kéo theo con trỏ"; trình lắng nghe thời gian thực (plugin) chỉ là một cách khác để đưa tài liệu tới cùng đường áp dụng này.
 class PullEngine {
-  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride});
+  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData});
   final AppDatabase db;
   final DocStore store;
   final String uid;
@@ -46,6 +46,9 @@ class PullEngine {
 
   /// "Bản ghi này có bị loại khỏi đồng bộ không" (ghi chú đang khóa): không bao giờ bị ghi đè bởi bản từ xa.
   final bool Function(String entity, String id)? isSyncExcluded;
+
+  /// Gọi trong lúc kéo khi có thêm đáng kể dữ liệu đã vào máy, để màn hình đọc lại (Q362).
+  final Future<void> Function()? onData;
 
   /// Không gian kéo về: mặc định `p_<uid>`; không gian chung (R3) truyền mã riêng.
   final String? workspaceIdOverride;
