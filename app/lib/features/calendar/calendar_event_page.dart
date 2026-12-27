@@ -21,11 +21,7 @@ import '../../data/models/calendar_event.dart';
 import '../../core/utils/ids.dart';
 import '../../data/meeting/meeting_notes.dart';
 import '../../data/providers/calendar_providers.dart';
-import '../../data/providers/editor_providers.dart';
 import '../../data/providers/event_notes_providers.dart';
-import '../../data/models/note_document.dart';
-import '../../data/providers/members_providers.dart';
-import '../../data/repositories/note_documents_repository.dart';
 import '../../data/repositories/calendar_repository.dart';
 import '../../data/calendar/recurrence_edit.dart';
 import 'event_paths.dart';
@@ -33,6 +29,7 @@ import 'scope_chooser.dart';
 import '../../l10n/l10n.dart';
 import 'calendar_l10n.dart';
 import '../../data/providers/entry_providers.dart';
+import '../../data/providers/event_note_series_providers.dart';
 
 /// SCR-CAL-EVENT — chi tiết sự kiện: tiêu đề + màu, đếm ngược trong ngày, ngày giờ (kèm múi giờ gốc nếu khác), dải ngày, ghi chú,
 /// thanh Sửa/Xóa (editor+), xóa có Hoàn tác. Trạng thái: loading, không tìm thấy, ngoại tuyến, chỉ xem.
@@ -554,37 +551,10 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
     final router = GoRouter.of(context);
     setState(() => _busy = true);
     try {
-      final docs = ref.read(noteDocumentsRepositoryProvider);
-      NoteDocument? previous;
-      if (occurrence != null) {
-        final prevId = previousOccurrenceNote(ref.read(eventNotesProvider).value ?? const [], series.id, occurrence);
-        if (prevId != null) {
-          try {
-            previous = await docs.load(prevId);
-          } catch (_) {
-            previous = null; // không đọc được buổi trước thì vẫn tạo tờ mới, chỉ không mang việc sang
-          }
-        }
-      }
-      final record = buildMeetingNote(series, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
-      final saved = await docs.create(record.doc.copyWith(revision: 0));
-      try {
-        if (occurrence != null) {
-          await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: series.id, occurrenceStartUtc: occurrence, noteId: saved.id));
-        } else {
-          await ref.read(calendarProvider.notifier).edit(series.copyWith(noteId: saved.id));
-        }
-      } catch (_) {
-        // Bước gắn lỗi: bỏ ghi chú vừa tạo để không còn ghi chú mồ côi (bấm lại sẽ tạo lại từ đầu, chỉ còn một).
-        try {
-          await docs.discard(saved.id);
-        } catch (_) {}
-        rethrow;
-      }
+      // Cả hai việc ghi (tạo ghi chú, gắn) nằm trong một giao dịch ở lớp provider (Q333).
+      final id = occurrence != null ? await ref.read(createSessionNoteProvider)(series.id, occurrence) : await ref.read(createEventNoteProvider)(series.id);
       if (!mounted) return;
-      router.push('/notes/edit/${saved.id}');
-    } on DocumentException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
+      router.push('/notes/edit/$id');
     } on CalendarException catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
     } catch (_) {
