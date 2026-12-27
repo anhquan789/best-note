@@ -156,6 +156,9 @@ ImportPreview _fromZip(Uint8List bytes) {
 
   final json = entries.where((e) => e.name == '${wrapper}du-lieu.json').firstOrNull;
   if (json != null) return _fromJson(read(json));
+  // Gói cứu dữ liệu (Q329): mỗi không gian một thư mục, mỗi thư mục một `du-lieu.json`; gộp hết vào một lượt nhập.
+  final many = [for (final e in entries) if (e.name.split('/') case [_, 'du-lieu.json']) e];
+  if (many.isNotEmpty) return _merge([for (final e in many) _fromJson(read(e))]);
 
   final notes = <ImportNote>[];
   var trashed = 0, locked = 0, tooLarge = 0, images = 0;
@@ -179,6 +182,25 @@ ImportPreview _fromZip(Uint8List bytes) {
     if (notes.length > maxImportNotes) throw const ImportException(ImportError.tooMany);
   }
   return ImportPreview(notes: notes, trashed: trashed, locked: locked, tooLarge: tooLarge, images: images);
+}
+
+ImportPreview _merge(List<ImportPreview> parts) {
+  int sum(int Function(ImportPreview) of) => parts.fold(0, (n, p) => n + of(p));
+  final all = ImportPreview(
+    notes: [for (final p in parts) ...p.notes],
+    trashed: sum((p) => p.trashed),
+    locked: sum((p) => p.locked),
+    tooLarge: sum((p) => p.tooLarge),
+    badBlocks: sum((p) => p.badBlocks),
+    badItems: sum((p) => p.badItems),
+    events: [for (final p in parts) ...p.events],
+    tasks: [for (final p in parts) ...p.tasks],
+    templates: [for (final p in parts) ...p.templates],
+    links: [for (final p in parts) ...p.links],
+  );
+  if (all.notes.length > maxImportNotes) throw const ImportException(ImportError.tooMany);
+  if (all.events.length > maxImportEvents || all.tasks.length > maxImportTasks || all.templates.length > maxImportTemplates) throw const ImportException(ImportError.tooManyItems);
+  return all;
 }
 
 bool _fits(ImportNote n) => utf8.encode(jsonEncode(documentPayload(NoteDocument(id: '', title: n.title, blocks: n.blocks)))).length <= FirestoreRemoteGateway.noteMaxBytes;
