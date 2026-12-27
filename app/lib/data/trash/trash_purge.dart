@@ -20,7 +20,7 @@ const _slack = Duration(hours: 1);
 /// Mỗi lần mở chỉ tính tối đa ngần này là "đã thật sự trôi qua", nên một lần giờ máy nhảy xa chỉ góp được một ngày (Q321).
 const _creditPerRun = Duration(days: 1);
 
-/// Ghi chú từng được thấy CÒN HẠN thì phải tích đủ chừng này (hoặc số hạn còn lại nếu ít hơn) mới được tự xóa hẳn.
+/// Tính từ lần CUỐI thấy ghi chú còn hạn: phải tích đủ chừng này (hoặc số hạn còn lại lúc đó nếu ít hơn) mới được tự xóa hẳn.
 const _freshHold = Duration(days: 7);
 
 /// Sổ chống xóa vĩnh viễn chỉ dựa vào giờ máy (Q321). [ledger] là sổ lần trước (null = chưa có), [last] là lần mở trước.
@@ -41,7 +41,7 @@ const _freshHold = Duration(days: 7);
     final old = seen[n.id];
     var need = old is List && old.length == 2 && old[0] == at ? old[1] as int : null;
     final left = n.expiresAt.difference(now);
-    if (need == null && left > Duration.zero) need = credit + (left < _freshHold ? left : _freshHold).inMilliseconds;
+    if (left > Duration.zero) need = credit + (left < _freshHold ? left : _freshHold).inMilliseconds;
     if (need == null) continue;
     next[n.id] = [at, need];
     if (credit < need) held.add(n.id);

@@ -10,9 +10,10 @@ enum PayloadKind { text, attachment }
 /// Kết quả quyết định: gửi ngay, hay chờ (mọi thay đổi vẫn được giữ trên máy, không bao giờ mất).
 enum SyncGate { allow, waitOnline, waitWifi, paused }
 
-/// Cài đặt đồng bộ (SCR-SET-SYNC). Bất biến.
+/// Thời gian của nút "tạm dừng".
 const pauseLength = Duration(hours: 1);
 
+/// Cài đặt đồng bộ (SCR-SET-SYNC). Bất biến.
 class SyncSettings {
   const SyncSettings({this.wifiOnly = false, this.lowData = false, this.pausedUntil});
   final bool wifiOnly, lowData;
