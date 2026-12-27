@@ -69,6 +69,8 @@ void main() {
     const allowed = <String, String>{
       'lib/core/state/today.dart': 'DayNotifier theo dõi cả ngày máy lẫn ngày người xem',
       'lib/data/providers/export_providers.dart': 'ngày trong tên tệp xuất trên máy',
+      'lib/data/providers/trash_providers.dart': 'thời hạn thùng rác tính theo thời điểm thật (không đổi)',
+      'lib/data/providers/privacy_center_providers.dart': 'gửi báo lỗi: thời điểm thật, không phải ngày của người xem',
     };
     final date = RegExp(r'dayOf\(ref\.(read|watch)\(clockProvider\)|DateTime\((n|now)\.year, (n|now)\.month, (n|now)\.day|utcFromWall\([^;]*clockProvider|ref\.(read|watch)\(clockProvider\)\(\)\.year|(today|day:)[^;]*ref\.(read|watch)\(clockProvider\)\(\)|final now = ref\.read\(clockProvider\)\(\);$');
     final bad = <String>[];
