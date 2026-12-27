@@ -4,6 +4,7 @@ import 'package:best_note/data/drift/drift_event_notes_repository.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
 import 'package:best_note/data/drift/drift_templates_repository.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
+import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/import/note_import.dart';
 import 'package:best_note/data/import/note_importer.dart';
@@ -50,6 +51,22 @@ class _Flaky implements RemoteGateway {
 
   @override
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
+}
+
+/// Đếm lượt đọc và ghi tài liệu như Firestore tính tiền (không gồm lượt đọc của Rules).
+class _Counting extends InMemoryDocStore {
+  var reads = 0, writes = 0;
+  @override
+  Future<Map<String, Object?>?> get(String path) {
+    reads++;
+    return super.get(path);
+  }
+
+  @override
+  Future<void> commit(List<DocWrite> writes) {
+    this.writes += writes.length;
+    return super.commit(writes);
+  }
 }
 
 ImportPreview _preview() => ImportPreview(
@@ -166,5 +183,20 @@ void main() {
     await b.pull.pull();
     expect((await b.db.notes.byId(target.id))!.isTrashed, isTrue);
     expect(await b.db.notes.listActive(), hasLength(_notes - 1));
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  test('mỗi mục nhập tốn đúng một lượt ghi, và nhiều nhất một lượt đọc', () async {
+    final counting = _Counting();
+    final real = FirestoreRemoteGateway(store: counting, uid: 'u1');
+    await real.ensurePersonalWorkspace('Nhà');
+    final d = Device('A', counting, gatewayOverride: real);
+    await _import(d);
+    final total = (await d.db.outbox.counts()).pending;
+    counting
+      ..reads = 0
+      ..writes = 0;
+    await _drain(d);
+    expect(counting.writes, total);
+    expect(counting.reads, _notes + _events + _tasks, reason: 'ghi chú, sự kiện, việc đọc một lần để so revision; loại khác không đọc');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

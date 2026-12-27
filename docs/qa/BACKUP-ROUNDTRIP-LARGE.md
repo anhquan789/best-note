@@ -63,3 +63,12 @@ Test: `app/test/data/sync/sync_after_large_import_test.dart` (khoảng 7.000 tha
 
 Đo phần cục bộ của việc đẩy (kho giả trong bộ nhớ, không có mạng): 2.000 thao tác 0,8 giây, 8.000 thao tác 2,6 giây, 30.000 thao tác 19 giây. Tăng nhanh hơn tuyến tính vì mỗi đợt tìm thao tác sẵn sàng trên cả hàng đợi, nhưng nhỏ so với thời gian mạng thật. Chưa đo trên Firestore thật hay emulator.
 
+### Lượt ghi so với hạn mức
+Mỗi mục nhập là đúng một lượt ghi; ghi chú, sự kiện và việc thêm một lượt đọc (test đếm). Con số này chưa gồm lượt đọc do Rules kiểm quyền và lượt chạy Functions.
+
+| Lượt nhập | Lượt ghi | So với mức miễn phí 20.000 lượt ghi mỗi ngày của cả project |
+|---|---|---|
+| 10.000 ghi chú và 10.000 sự kiện | khoảng 20.000 (thêm một lượt cho mỗi tờ họp) | dùng hết |
+| Bộ Q351 (khoảng 50.000 mục) | hơn 50.000 | gấp hơn 2,5 lần |
+
+Project ở gói Blaze nên vượt mức không bị dừng mà tính tiền theo mức dùng; chủ dự án nên đặt cảnh báo ngân sách trước khi mở đồng bộ cho người dùng.
