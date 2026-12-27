@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3442; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3875 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3443; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -454,7 +454,7 @@ Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `exportLimitHuge` | export | (nhóm: export) | {count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại. | Notes larger than {max} KB will be skipped on import: {count}. | {max} KBを超えるノート{count}件は、読み込み直すときに除外されます。 | {count}, {max} |  |
 | `exportLimitUnzipped` | export | (nhóm: export) | Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được. | The data in this file is {count} MB unpacked, over the {max} MB limit: it can’t be imported back. | 展開後のデータは{count} MBで、上限の{max} MBを超えています。このファイルは読み込み直せません。 | {count}, {max} |  |
 
-## Còn lại (3442)
+## Còn lại (3443)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3900,3 +3900,4 @@ Tổng: 3874 chuỗi; pháp lý 53; có tham số/số nhiều 379; còn lại 3
 | `keptMoving` | kept | (nhóm: kept) | Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được. | This copy is only partly moved. Reopen the app to finish, then you can delete it. | この控えは移動の途中です。アプリを開き直して完了させると削除できます。 |  |  |
 | `exportLimitKeep` | export | (nhóm: export) | Bạn vẫn tạo được tệp để lưu giữ. | You can still create the file to keep. | 保管用のファイルは作成できます。 |  |  |
 | `dbWriteFailed` | db | (nhóm: db) | Chưa lưu được thay đổi vào máy. Hãy thử lại. | Couldn't save the change on this device. Please try again. | この端末に変更を保存できませんでした。もう一度お試しください。 |  |  |
+| `errDiskFull` | err | (nhóm: err) | Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên. | This device is out of storage. Free up some space, then try again. Your data is untouched. | 端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。 |  |  |
