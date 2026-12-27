@@ -273,7 +273,8 @@ class AttachmentImage extends ConsumerWidget {
     final t = context.tokens;
     if (a.localPath.isEmpty) return _placeholder(t);
     // Thư mục app có thể đã đổi chỗ sau khi cập nhật: tìm tệp theo tên trong kho hiện tại (Q346).
-    final path = ref.watch(attachmentFilePathProvider(a.localPath)).asData?.value;
+    // Đường dẫn còn đúng thì hiện ngay, không chờ dò để khỏi nháy ô trống.
+    final path = File(a.localPath).existsSync() ? a.localPath : ref.watch(attachmentFilePathProvider(a.localPath)).asData?.value;
     if (path != null && File(path).existsSync()) return Image.file(File(path), fit: fit, errorBuilder: (_, _, _) => _placeholder(t));
     return _placeholder(t);
   }
