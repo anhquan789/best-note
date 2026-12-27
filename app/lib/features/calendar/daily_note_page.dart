@@ -162,6 +162,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
   var _fate = NoteFate.active; // khác active: còn chữ chưa lưu mà ghi chú đã vào thùng rác hay bị xóa hẳn (Q291)
   late final String _wid = ref.read(currentWorkspaceIdProvider);
   Timer? _timer;
+  late LateToast _toastAfterLeave; // chụp sẵn: lưu nốt lúc rời trang mà hỏng thì vẫn báo
   Future<void> _chain = Future<void>.value();
 
   @override
@@ -169,6 +170,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     _wid; // chốt không gian lúc mở
+    _newBlockId; // lần lưu nốt chạy sau khi trang đã đóng, lúc đó không còn đọc được `ref` (Q338)
     _repo.findNote(_id).then((found) async {
       // Có trong kho nhưng provider nói không có: đang ở thùng rác. Không mở ô soạn, chữ gõ vào sẽ lặng lẽ vào thùng rác.
       final d = found == null || !mounted || await ref.read(dailyNoteProvider(_key).future) == null ? null : found;
@@ -180,6 +182,12 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
         if (d != null) _ctl.text = dailyNoteText(d);
       });
     });
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _toastAfterLeave = LateToast(context);
   }
 
   @override
@@ -279,7 +287,6 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
 
   Future<void> _save(String text) async {
     var doc = _doc;
-    final gone = mounted ? LateToast(context) : null;
     try {
       if (doc == null) {
         if (text.trim().isEmpty) return;
@@ -300,7 +307,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
         _done(await _repo.save(edited(remote))); // xung đột: ghi đè lên bản mới nhất bằng văn bản đang soạn
       }
     } catch (_) {
-      if (!mounted) return gone?.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      if (!mounted) return _toastAfterLeave.show(_toastAfterLeave.l10n.errMsg(ErrCode.actionFailed.msg));
       setState(() => _status = _Status.failed);
       await _checkFate();
     }
