@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/busy_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -49,20 +50,21 @@ class _CommentNewPageState extends ConsumerState<CommentNewPage> {
       _busy = true;
       _error = null;
     });
+    final gone = LateToast(context);
     try {
       final t = await ref.read(commentThreadsProvider(widget.noteId).notifier).addThread(block, _c.text);
       if (mounted) context.pushReplacement('/notes/edit/${widget.noteId}/comments/${t.id}');
     } on CommentException catch (e) {
-      if (mounted) {
-        setState(() {
-          _busy = false;
-          _error = switch (e.error) {
-            CommentError.invalid => context.l10n.commentsInvalid,
-            CommentError.forbidden => context.l10n.commentsForbidden,
-            _ => context.l10n.commentsFailed,
-          };
-        });
-      }
+      final text = switch (e.error) {
+        CommentError.invalid => gone.l10n.commentsInvalid,
+        CommentError.forbidden => gone.l10n.commentsForbidden,
+        _ => gone.l10n.commentsFailed,
+      };
+      if (!mounted) return gone.show(text);
+      setState(() {
+        _busy = false;
+        _error = text;
+      });
     }
   }
 

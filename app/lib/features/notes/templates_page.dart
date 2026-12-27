@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../core/widgets/app_snack_bar.dart';
@@ -45,11 +46,12 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
   }
 
   Future<bool> _run(Future<void> Function() op) async {
+    final gone = LateToast(context);
     try {
       await op();
       return true;
     } on TemplateException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
       return false;
     }
   }

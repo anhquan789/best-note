@@ -40,9 +40,10 @@ class _NoteStylePageState extends ConsumerState<NoteStylePage> {
     if (s == _initial(n) && n.icon.isNotEmpty) return _close();
     setState(() => _saving = true);
     final messenger = ScaffoldMessenger.of(context);
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref.read(noteActionsRepositoryProvider).setStyle(n.id, colorIndex: s.colorIndex, icon: s.icon);
-      ref.invalidate(notesProvider);
+      container.invalidate(notesProvider);
       messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.noteStyleApplied)));

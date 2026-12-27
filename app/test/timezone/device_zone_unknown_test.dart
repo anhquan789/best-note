@@ -24,6 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
+import '../support/wait_until.dart';
 
 /// Q323: máy không cho biết tên múi giờ thì theo độ lệch hiện tại của máy, không rơi về Hà Nội.
 final _now = DateTime.utc(2026, 11, 1);
@@ -129,7 +130,7 @@ void main() {
     addTearDown(c.dispose);
     c.listen(reminderAutoSyncProvider, (_, _) {});
     await c.read(deviceTzProvider.notifier).refresh();
-    await Future<void>.delayed(const Duration(milliseconds: 400));
+    await waitUntil(() => s.scheduledReminders.single.fireAtUtc == DateTime.utc(2026, 11, 3, 0));
     expect(s.scheduledReminders.single.fireAtUtc, DateTime.utc(2026, 11, 3, 0));
   });
 

@@ -44,6 +44,7 @@ class TagsNotifier extends AsyncNotifier<List<Tag>> {
   Future<List<Tag>> build() {
     // Ghi cục bộ hay kéo từ máy chủ: đọc lại lặng lẽ (không dựng lại provider nên không quay về trạng thái đang tải).
     _reload = SilentReload(
+      hold: () => ref.keepAlive().close,
       load: () async {
         await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
         return _repo.load();

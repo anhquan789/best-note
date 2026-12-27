@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
@@ -33,6 +34,8 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
   void _back() => context.canPop() ? context.pop() : context.go('/notes/edit/${widget.noteId}/versions');
 
   Future<void> _restore(DateTime currentAt) async {
+    final gone = LateToast(context);
+    final strings = context.edVer;
     setState(() => _busy = true);
     try {
       final v = await ref.read(versionRestoreProvider)(widget.noteId, widget.versionId);
@@ -44,11 +47,8 @@ class _NoteVersionRestorePageState extends ConsumerState<NoteVersionRestorePage>
         });
       }
     } on VersionException catch (e) {
-      if (!mounted) return;
-      setState(() => _busy = false);
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(e.error == VersionError.needsNetwork ? context.edVer.needsNetwork : context.edVer.failed)));
+      if (mounted) setState(() => _busy = false);
+      gone.show(e.error == VersionError.needsNetwork ? strings.needsNetwork : strings.failed);
     }
   }
 

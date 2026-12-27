@@ -18,12 +18,7 @@ class DeleteDonePage extends ConsumerWidget {
 
   static List<String> _lines(BuildContext context, bool cloud) => cloud
       ? [context.l10n.authDelDoneCloud1, context.l10n.authDelDoneCloud2, context.l10n.authDelDoneCloud3]
-      : [
-    context.l10n.authDelDone1,
-    context.l10n.authDelDone2,
-    context.l10n.authDelDone3,
-    context.l10n.authDelDone4,
-  ];
+      : [context.l10n.authDelDone1, context.l10n.authDelDone2];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

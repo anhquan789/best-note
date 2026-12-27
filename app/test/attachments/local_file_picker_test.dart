@@ -85,6 +85,13 @@ void main() {
       expect(fs[0].path, isNot(fs[1].path));
       expect((raw.lastImages, raw.lastMultiple), (true, true));
     });
+    test('ảnh chụp từ lâu: bản sao mang giờ LÚC CHỌN (iOS chép cả giờ cũ), để bộ dọn tệp mồ côi không xóa nhầm', () async {
+      final src = await makeFile('cu.jpg', 3);
+      File(src).setLastModifiedSync(DateTime.now().subtract(const Duration(days: 400)));
+      final f = (await svc(_Raw([RawPick(name: 'cu.jpg', path: src)])).pickFile())!;
+      expect(File(f.path).lastModifiedSync().isAfter(DateTime.now().subtract(const Duration(hours: 1))), isTrue);
+    });
+
     test('trùng tên giữa các lần chọn không ghi đè nhau (tiền tố id)', () async {
       final src = await makeFile('x.txt', 5);
       var n = 0;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/widgets/late_toast.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../data/firebase/doc_store.dart' show DocPermissionDenied;
@@ -16,6 +17,8 @@ import '../widgets/email_auth_form.dart' show authErrorMessage;
 import 'delete_widgets.dart';
 import '../../../core/theme/app_motion.dart';
 import '../../../core/state/haptics.dart';
+import '../../../data/errors/err_code.dart';
+import '../../../l10n/error_l10n.dart';
 
 /// SCR-AUTH-DELETE-CONFIRM — 1) đăng nhập lại để xác minh, 2) giữ nút 2 giây (hoặc gõ "XÓA").
 /// Tài khoản Firebase thật: xác minh bằng mật khẩu (reauthenticate) rồi xóa dữ liệu đám mây ở máy khách và tài khoản đăng nhập (Q163,
@@ -110,6 +113,7 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
       return;
     }
     if (_busy) return;
+    final gone = LateToast(context);
     final router = GoRouter.of(context); // phiên mất ngay khi tài khoản bị xóa nên trang này có thể đã bị đóng khi xong
     setState(() {
       _busy = true;
@@ -122,6 +126,7 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
       router.go('/delete/done?cloud=1');
       return;
     } on WorkspaceAdminException catch (e) {
+      if (!mounted) return gone.show(gone.l10n.wsAdminErrorText(e.error));
       if (mounted) {
         setState(() {
           if (e.error == WorkspaceAdminError.needsNetwork) {
@@ -133,9 +138,11 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
         });
       }
     } on DocPermissionDenied {
-      if (mounted) setState(() => _cloudNetworkError = false);
+      if (!mounted) return gone.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _cloudNetworkError = false);
     } on AuthException catch (e) {
       // Cần đăng nhập lại gần đây: đám mây đã xóa xong, chỉ còn tài khoản; xác minh lại rồi thử tiếp.
+      if (!mounted) return gone.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
       if (mounted) {
         setState(() {
           _authError = e.code;
@@ -143,7 +150,8 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
         });
       }
     } catch (_) {
-      if (mounted) setState(() => _cloudNetworkError = true);
+      if (!mounted) return gone.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _cloudNetworkError = true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

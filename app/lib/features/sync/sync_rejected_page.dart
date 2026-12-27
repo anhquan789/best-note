@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../l10n/l10n.dart';
 import 'reject_reason.dart';
 import '../../core/models/workspace_role.dart';
@@ -16,6 +17,8 @@ import '../../data/providers/sync_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import '../../data/sync/rejected_resolver.dart';
 import '../../data/firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
+import '../../data/errors/err_code.dart';
+import '../../l10n/error_l10n.dart';
 
 enum _Done { none, kept, discarded }
 
@@ -50,6 +53,7 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
   /// Chạy một hành động một lần (chạm đúp không chạy hai lần); lỗi hiện thông báo và giữ nguyên màn.
   Future<void> _run(Future<void> Function() op) async {
     if (_busy || _done != _Done.none) return;
+    final gone = LateToast(context);
     setState(() {
       _busy = true;
       _failed = false;
@@ -57,7 +61,8 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
     try {
       await op();
     } catch (_) {
-      if (mounted) setState(() => _failed = true);
+      if (!mounted) return gone.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

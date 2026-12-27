@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_widgets.dart';
@@ -32,19 +33,19 @@ class _PlanUpgradePageState extends ConsumerState<PlanUpgradePage> {
     ..showSnackBar(SnackBar(content: Text(m)));
 
   Future<void> _choose() async {
+    final gone = LateToast(context);
     setState(() => _busy = true);
     try {
       await ref.read(planProvider.notifier).change(PlanId.team);
       if (mounted) _toast(context.l10n.planSwitched);
     } on PlanException catch (e) {
-      if (mounted) {
-        _toast(switch (e.error) {
-          PlanError.needsNetwork => context.l10n.planUpgradeOffline,
-          PlanError.forbidden => context.l10n.planUpgradeOwnerOnly,
-          PlanError.unavailable => context.l10n.planUpgradeUnavailable,
-          PlanError.failed => context.l10n.planErrorText,
-        });
-      }
+      final text = switch (e.error) {
+        PlanError.needsNetwork => gone.l10n.planUpgradeOffline,
+        PlanError.forbidden => gone.l10n.planUpgradeOwnerOnly,
+        PlanError.unavailable => gone.l10n.planUpgradeUnavailable,
+        PlanError.failed => gone.l10n.planErrorText,
+      };
+      mounted ? _toast(text) : gone.show(text);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

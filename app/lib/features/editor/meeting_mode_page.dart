@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/today.dart';
 import 'dart:async';
 
@@ -99,12 +100,14 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
     if (!mounted) return;
     final item = (edit: f, onSaved: onSaved);
     if (_fate != NoteFate.active) return setState(() => _pending.add(item));
+    final gone = LateToast(context);
     try {
       final saved = await ref.read(meetingNoteEditProvider)(widget.noteId, f);
       if (!mounted) return;
       setState(() => _doc = saved);
       onSaved();
     } on MeetingModeException catch (e) {
+      if (!mounted) return gone.show(gone.l10n.errMsg(e.message));
       await _checkFate();
       if (!mounted) return;
       if (_fate != NoteFate.active) return setState(() => _pending.add(item));
