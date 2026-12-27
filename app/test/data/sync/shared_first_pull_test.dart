@@ -15,8 +15,17 @@ class _NoList extends BigWorkspaceStore {
   Future<List<DocSnap>> list(String collectionPath, {required int limit}) async => throw const DocUnavailable();
 }
 
-Future<BigWorkspaceStore> _store(List<String> wids) async {
-  final store = BigWorkspaceStore();
+/// Máy chủ từ chối mọi thứ trong không gian (Rules vừa đổi hoặc hỏng, phiên hết hạn) nhưng chỉ mục của người dùng vẫn còn ghi là thành viên.
+class _DeniedStore extends BigWorkspaceStore {
+  var denied = false, listDown = false;
+  @override
+  Future<Map<String, Object?>?> get(String path) async => denied && path.startsWith('workspaces/') ? throw const DocPermissionDenied() : super.get(path);
+  @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async => listDown ? throw const DocUnavailable() : super.list(collectionPath, limit: limit);
+}
+
+Future<BigWorkspaceStore> _store(List<String> wids, {BigWorkspaceStore? into}) async {
+  final store = into ?? BigWorkspaceStore();
   await store.commit([
     for (final w in wids) ...[
       DocWrite.set('users/u1/memberships/$w', {'wid': w, 'role': 'editor'}, merge: false),
@@ -126,5 +135,39 @@ void main() {
     expect(report.purged, isEmpty);
     expect(report.failed.keys, ['wA']);
     expect(await _count(db, 'wA'), 400);
+  });
+
+  for (final listDown in [false, true]) {
+    test('máy chủ từ chối cả tài liệu thành viên ${listDown ? 'và không đọc lại được danh sách' : 'nhưng danh sách vẫn còn không gian'}: không xóa gì trên máy', () async {
+      final db = _db(), store = _DeniedStore();
+      await _store(['wA'], into: store);
+      var pages = 0;
+      store.beforePage = (path) async {
+        if (path == 'workspaces/wA/notes' && ++pages == 3) {
+          store
+            ..denied = true
+            ..listDown = listDown;
+          throw const DocPermissionDenied();
+        }
+      };
+      final report = await _hub(db, store).syncAll();
+      expect(report.purged, isEmpty);
+      expect(report.failed.keys, ['wA']);
+      expect(await _count(db, 'wA'), 400);
+    });
+  }
+
+  test('nơi đang mở vừa bị gỡ, rồi việc chen giữa lỗi: vẫn báo nơi đã xóa, các nơi khác vẫn kéo, lỗi không mất', () async {
+    final db = _db(), store = await _store(['wA', 'wB']);
+    store.beforePage = (path) async {
+      if (path == 'workspaces/wA/notes') {
+        await store.commit([DocWrite.delete('workspaces/wA/members/u1'), DocWrite.delete('users/u1/memberships/wA')]);
+        throw const DocPermissionDenied();
+      }
+    };
+    final report = await _hub(db, store).syncAll(first: 'wA', afterFirst: () async => throw const DocUnavailable());
+    expect(report.purged, ['wA']);
+    expect(await _count(db, 'wB'), _n);
+    expect(report.afterFirstError?.error, isA<DocUnavailable>());
   });
 }
