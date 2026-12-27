@@ -77,7 +77,8 @@ void main() {
     final first = c.read(editorProvider(args)).value!.doc.blocks.firstWhere((b) => b.kind == DocBlockKind.paragraph);
     final ed = c.read(editorProvider(args).notifier);
     Future<void> set(int bytes) async {
-      ed.setText(first.id, 'a' * bytes);
+      // Chữ 3 byte: cùng số byte mà ít ký tự hơn, đỡ phải dàn chữ lâu trong test.
+      ed.setText(first.id, '会' * (bytes ~/ 3));
       await settle(tester);
     }
 
@@ -85,9 +86,9 @@ void main() {
     await set(FirestoreRemoteGateway.noteMaxBytes * 95 ~/ 100);
     expect(find.byKey(const Key('note-size-near')), findsOneWidget);
     expect(find.byKey(const Key('note-size-over')), findsNothing);
-    await set(FirestoreRemoteGateway.noteMaxBytes + 1);
+    await set(FirestoreRemoteGateway.noteMaxBytes + 3);
     expect(find.byKey(const Key('note-size-over')), findsOneWidget);
-    expect(c.read(editorProvider(args)).value!.doc.blocks.firstWhere((b) => b.id == first.id).text.length, FirestoreRemoteGateway.noteMaxBytes + 1, reason: 'không tự cắt');
+    expect(c.read(editorProvider(args)).value!.doc.blocks.firstWhere((b) => b.id == first.id).text.length, (FirestoreRemoteGateway.noteMaxBytes + 3) ~/ 3, reason: 'không tự cắt');
     await set(10);
     expect(find.byKey(const Key('note-size-near')), findsNothing);
     expect(find.byKey(const Key('note-size-over')), findsNothing);
