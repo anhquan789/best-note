@@ -2,10 +2,12 @@ import 'package:best_note/core/error/write_failure.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/db_health.dart';
 import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/migration/local_data_migrator.dart';
 import 'package:best_note/data/migration/local_migration_store.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/models/note_template.dart';
 import 'package:best_note/data/providers/attachments_providers.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
@@ -23,6 +25,7 @@ import 'package:drift/native.dart';
 import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../data/sync/pull_engine_test.dart' show Device, titles;
 import '../support/disk_full.dart';
 
 /// Q361: các luồng ghi với SQLite hết chỗ thật: câu báo nói hết chỗ, dữ liệu đã lưu còn nguyên, dọn chỗ xong thử lại được ngay.
@@ -91,7 +94,7 @@ void main() {
           c.listen(templatesProvider, (_, _) {});
           await c.read(templatesProvider.future);
         },
-        write: (c, i) async => c.read(templatesProvider.notifier).create('Mẫu $i ${'x' * 50}', const []),
+        write: (c, i) async => c.read(templatesProvider.notifier).create('Mẫu $i', [TemplateBlock(TemplateBlockKind.values.first, 'x' * 200)]),
         count: (c) => rows(c, 'templates'),
       ));
 
@@ -126,7 +129,8 @@ void main() {
     final c = realContainer();
     addTearDown(c.dispose);
     final db = c.read(appDatabaseProvider);
-    final list = attachmentsProvider('n1');
+    await c.read(noteDocumentsRepositoryProvider).create(const NoteDocument(id: 'n1', title: 't', folderId: '', revision: 0, blocks: []));
+    final list = attachmentsProvider((await c.read(appDatabaseProvider).customSelect('SELECT id FROM notes').get()).single.read<String>('id'));
     c.listen(list, (_, _) {});
     await c.read(list.future);
     await fillDisk(db);
@@ -157,4 +161,29 @@ void main() {
     expect(report.broken, isEmpty);
     expect((await target.customSelect('SELECT COUNT(*) AS n FROM notes').get()).single.read<int>('n'), 5);
   });
+  test('kéo đồng bộ: hết chỗ thì lỗi nhận ra được, dọn chỗ kéo lại thì đủ, không mất bản nào', () async {
+    final store = InMemoryDocStore();
+    final a = Device('a', store), b = Device('b', store);
+    addTearDown(a.db.close);
+    addTearDown(b.db.close);
+    for (var i = 0; i < 5; i++) {
+      await a.create('ghi chú $i', text: 'x' * 50000);
+    }
+    await a.sync();
+    await b.db.customSelect('SELECT 1').get();
+    await fillDisk(b.db);
+    await expectLater(b.pull.pull(), throwsA(predicate((Object e) => isDiskFull(e))));
+    await freeDisk(b.db);
+    await b.pull.pull();
+    expect(await titles(b.db), hasLength(5));
+  });
+
+  test('việc nền hỏng liên tiếp vì hết chỗ chỉ báo một lần cho tới lượt chạy xong', () {
+    final once = OncePerStreak();
+    final full = Exception('SqliteException(13)');
+    expect([once.allow(full), once.allow(full), once.allow(Exception('mạng')), once.allow(full)], [true, false, true, false]);
+    once.reset();
+    expect(once.allow(full), isTrue);
+  });
+
 }
