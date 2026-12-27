@@ -262,6 +262,9 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               ],
             ),
             const SizedBox(height: AppTokens.s4),
+            // Nhãn là chữ riêng (xuống dòng được), không phải nhãn trong ô: nhãn trong ô bị cắt ở chữ lớn (Q347).
+            Text(context.l10n.settingsSecNoteLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+            const SizedBox(height: AppTokens.s1),
             TextField(
  readOnly: _sending,
               key: const Key('report-note'),
@@ -271,7 +274,6 @@ class _ReportPageState extends ConsumerState<ReportPage> {
               minLines: 3,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                labelText: context.l10n.settingsSecNoteLabel,
                 hintText: context.l10n.settingsSecNoteHint,
               ),
             ),

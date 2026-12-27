@@ -133,8 +133,8 @@ class _NotificationsPageState extends ConsumerState<NotificationsPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SizedBox(
-            height: AppTokens.touchLg,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -252,9 +252,9 @@ class _Row extends StatelessWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(d.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(item.read ? t.ink2 : t.ink, AppTokens.tBody, w: item.read ? FontWeight.w500 : FontWeight.w700, h: 1.3)),
+                Text(d.title, style: ts(item.read ? t.ink2 : t.ink, AppTokens.tBody, w: item.read ? FontWeight.w500 : FontWeight.w700, h: 1.3)),
                 const SizedBox(height: AppTokens.s1),
-                Text(d.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
+                Text(d.body, style: ts(t.ink2, AppTokens.tSm, h: 1.4)),
                 const SizedBox(height: AppTokens.s1),
                 Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   Text(time, style: ts(t.ink3, AppTokens.tXs)),

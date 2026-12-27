@@ -162,8 +162,8 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
         bottom: false,
         child: Column(
           children: [
-            SizedBox(
-              height: AppTokens.touchLg,
+            ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
               child: Row(children: [
                 Semantics(
                   button: true,
@@ -249,7 +249,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                     child: Row(children: [
                       AppIcon.sm('mail', color: t.ink2),
                       const SizedBox(width: AppTokens.s3),
-                      Expanded(child: Text(email, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink2, AppTokens.tBody))),
+                      Expanded(child: Text(email, style: ts(t.ink2, AppTokens.tBody))),
                       AppIcon.sm('lock', color: t.ink3),
                     ]),
                   ),
@@ -310,7 +310,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                         padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                         decoration: field(t.surface),
                         child: Row(children: [
-                          Expanded(child: Text(tzName, style: ts(t.ink, AppTokens.tBody), overflow: TextOverflow.ellipsis)),
+                          Expanded(child: Text(tzName, style: ts(t.ink, AppTokens.tBody))),
                           AppIcon.sm('chevron_d', color: t.ink2),
                         ]),
                       ),

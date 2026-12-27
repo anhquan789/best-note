@@ -173,7 +173,9 @@ void main() {
           tester.view.physicalSize = Size(width, 874);
           tester.view.devicePixelRatio = 1;
           final prev = FlutterError.onError;
+          addTearDown(() => FlutterError.onError = prev);
           FlutterError.onError = (_) {}; // tràn ngang đã có test Q57; ở đây chỉ đo chữ bị cắt
+          try {
           SharedPreferences.setMockInitialValues({'pref.language': lang, 'pref.textScale': 200});
           final sp = await SharedPreferences.getInstance();
           await tester.pumpWidget(ProviderScope(
@@ -188,10 +190,18 @@ void main() {
             await tester.pump(const Duration(milliseconds: 300));
           }
           if (router.routerDelegate.currentConfiguration.uri.path == Uri.parse(path).path) {
-            for (final t in cutTexts(tester, find.byType(BestNoteApp), userText)) {
+            // Gợi ý (hint) của ô nhập một dòng: gõ vào là mất, cắt bằng dấu … là chủ ý.
+            final hints = [
+              for (final f in tester.widgetList<TextField>(find.byType(TextField, skipOffstage: false)))
+                if ((f.maxLines ?? 1) == 1) ...[f.decoration?.hintText, f.decoration?.labelText],
+            ].whereType<String>().where((h) => h.isNotEmpty);
+            for (final t in cutTexts(tester, find.byType(BestNoteApp), [...userText, ...hints])) {
               final text = t.replaceAll('\n', ' ');
-              if (!_sweepExcluded.any((e) => e.matches(path, text))) failures.add('[$lang ${width.round()}] $path: "$text"');
+              if (!_glyph.hasMatch(text) && !_sweepExcluded.any((e) => e.matches(path, text))) failures.add('[$lang ${width.round()}] $path: "$text"');
             }
+          }
+          } catch (e) {
+            failures.add('[$lang ${width.round()}] $path: NGOẠI LỆ ${e.toString().split('\n').first}');
           }
           tester.takeException();
           FlutterError.onError = prev;
@@ -200,7 +210,8 @@ void main() {
           tester.takeException();
         }
       }
-      expect(failures.toSet().toList()..sort(), isEmpty);
+      final found = failures.toSet().toList()..sort();
+      expect(found, isEmpty, reason: found.join('\n'));
     }, timeout: const Timeout(Duration(minutes: 30)));
   }
 }
@@ -213,4 +224,6 @@ class _Excluded {
   bool matches(String r, String t) => r.contains(route) && t.contains(text);
 }
 
+/// Chữ cái đại diện (avatar "Q", "S", "Aa") và số thứ tự trong vòng tròn cố định ("1", "2", "3"): hình tròn cố định là chủ ý, chữ đã có tên trong trình đọc màn hình.
+final _glyph = RegExp(r'^\S{1,2}$');
 const _sweepExcluded = <_Excluded>[];

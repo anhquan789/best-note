@@ -79,7 +79,7 @@ class SettingsProfileCard extends ConsumerWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(caption, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w600)),
-                      Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                      Text(value, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                     ]),
                   ),
                   trailing ?? AppIcon.sm('chevron_r', color: t.ink3),

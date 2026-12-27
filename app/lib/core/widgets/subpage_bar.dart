@@ -27,7 +27,7 @@ class SubpageBar extends StatelessWidget {
             child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink))),
           ),
         ),
-        Expanded(child: Semantics(header: true, child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
+        Expanded(child: Semantics(header: true, child: Text(title, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
       ]),
     );
   }

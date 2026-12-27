@@ -23,8 +23,9 @@ class SubpageScaffold extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: Column(children: [
-          SizedBox(
-            height: AppTokens.touchLg,
+          // Chữ lớn: tiêu đề xuống dòng, thanh cao lên (không cắt chữ, Q347).
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             child: Row(children: [
               Semantics(
                 button: true,

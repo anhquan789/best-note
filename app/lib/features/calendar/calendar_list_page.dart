@@ -374,7 +374,7 @@ class _Group extends StatelessWidget {
               child: Row(children: [
                 Container(width: AppTokens.d34, height: AppTokens.d34, alignment: Alignment.center, decoration: BoxDecoration(color: isToday ? t.accent : t.surface, shape: BoxShape.circle), child: Text('${day.day}', style: ts(isToday ? t.onAccent : t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1))),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(child: Text(labels.agendaDay(day), maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(isToday ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
+                Expanded(child: Text(labels.agendaDay(day), style: ts(isToday ? t.ink : t.ink2, AppTokens.tSm, w: FontWeight.w700))),
                 if (rel.isNotEmpty)
                   Container(
                     margin: const EdgeInsets.only(left: AppTokens.s2),

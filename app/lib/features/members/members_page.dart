@@ -177,8 +177,8 @@ class _MembersPageState extends ConsumerState<MembersPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SizedBox(
-            height: AppTokens.touchLg,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             child: Row(children: [
               Semantics(
                 button: true,
