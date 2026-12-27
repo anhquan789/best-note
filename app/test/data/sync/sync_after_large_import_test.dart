@@ -1,3 +1,5 @@
+import 'dart:io' show ProcessInfo;
+
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/drift/drift_event_notes_repository.dart';
@@ -21,6 +23,9 @@ import 'pull_engine_test.dart' show Device;
 /// Q357: sau một lượt nhập lớn (hàng nghìn thao tác chờ), đồng bộ phải đẩy hết kể cả khi mạng đứt giữa chừng hay mất phản hồi, không
 /// tạo trùng, lần sửa mới không kẹt sau cả hàng đợi, và máy khác kéo về giống hệt.
 const _notes = 1500, _events = 700, _tasks = 700;
+
+/// Cỡ của tiêu chí Q357, dùng cho bài đứt mạng và đo số lượt ghi.
+const _big = (notes: 10000, events: 10000, tasks: 700);
 final _day = DateTime.utc(2026, 12, 20);
 
 /// Cổng thật trên kho trong bộ nhớ, thêm hai kiểu hỏng: mất mạng trước khi gửi, và máy chủ đã ghi nhưng phản hồi không về.
@@ -52,23 +57,23 @@ class _Flaky implements RemoteGateway {
   dynamic noSuchMethod(Invocation i) => throw UnimplementedError('${i.memberName}');
 }
 
-ImportPreview _preview() => ImportPreview(
+ImportPreview _preview(int nNotes, int nEvents, int nTasks) => ImportPreview(
       folders: const [(name: 'Dự án', colorIndex: 2), (name: 'Trống', colorIndex: 3)],
       tags: const [(name: 'nhập', colorIndex: 1)],
       templates: [const NoteTemplate(id: 'm', name: 'Họp', description: 'mô tả', icon: 'calendar', colorIndex: 4, custom: true, blocks: [TemplateBlock(TemplateBlockKind.heading, 'Đầu')])],
       notes: [
-        for (var i = 0; i < _notes; i++)
+        for (var i = 0; i < nNotes; i++)
           ImportNote(sourceId: 's$i', title: 'G $i', colorIndex: i % 4, icon: i.isEven ? 'star' : '', tags: [if (i % 3 == 0) (name: 'nhập', colorIndex: 1)], folder: i % 2 == 0 ? (name: 'Dự án', colorIndex: 2) : null, blocks: [DocBlock(id: 'k', kind: DocBlockKind.task, text: 'việc $i')]),
       ],
-      events: [for (var i = 0; i < _events; i++) CalendarEvent.allDay(id: 'e$i', title: 'S $i', startDate: _day, noteId: 's$i')],
-      tasks: [for (var i = 0; i < _tasks; i++) DayTask.dated(id: 'v$i', title: 'V $i', dueDate: _day, noteId: 's$i', blockId: 'k')],
-      links: [for (var i = 0; i < _events; i++) EventNoteLink(eventId: 'e$i', occurrenceStartUtc: null, noteId: 's$i')],
+      events: [for (var i = 0; i < nEvents; i++) CalendarEvent.allDay(id: 'e$i', title: 'S $i', startDate: _day, noteId: 's$i')],
+      tasks: [for (var i = 0; i < nTasks; i++) DayTask.dated(id: 'v$i', title: 'V $i', dueDate: _day, noteId: 's$i', blockId: 'k')],
+      links: [for (var i = 0; i < nEvents; i++) EventNoteLink(eventId: 'e$i', occurrenceStartUtc: null, noteId: 's$i')],
     );
 
-Future<void> _import(Device d) async {
+Future<void> _import(Device d, {int notes = _notes, int events = _events, int tasks = _tasks}) async {
   var i = 0;
   final importer = NoteImporter(db: d.db, documents: d.notes, actions: d.actions, tags: DriftTagsRepository(d.db, outbox: d.rec), folders: d.folders, calendar: d.calendar, tasks: d.tasks, templates: DriftTemplatesRepository(d.db, outbox: d.rec), eventNotes: DriftEventNotesRepository(d.db, outbox: d.rec), newId: () => 'm${i++}');
-  await importer.run(_preview());
+  await importer.run(_preview(notes, events, tasks));
 }
 
 /// Đẩy tới khi hết hàng đợi; bỏ giờ hẹn lùi giữa các lượt (thay cho việc chờ thật).
@@ -112,9 +117,11 @@ void main() {
   });
 
   test('đứt mạng giữa chừng và mất phản hồi: chạy tiếp thì lên đủ, không trùng, máy khác kéo về giống hệt', () async {
-    await _import(a);
+    await _import(a, notes: _big.notes, events: _big.events, tasks: _big.tasks);
     final total = (await a.db.outbox.counts()).pending;
-    expect(total, greaterThan(_notes + _events * 2 + _tasks));
+    expect(total, greaterThan(_big.notes + _big.events * 2 + _big.tasks));
+    final clock = Stopwatch()..start();
+    final rssBefore = ProcessInfo.currentRss;
 
     net.cutAfter = total ~/ 3;
     await a.sync();
@@ -124,21 +131,25 @@ void main() {
     net
       ..online = true
       ..cutAfter = -1
-      ..lose = 97;
+      ..lose = 997;
     await a.db.outbox.clearBackoff();
-    await _drain(a);
+    final passes = await _drain(a);
+    final drainMs = clock.elapsedMilliseconds;
     expect((await a.db.outbox.counts()).pending, 0);
+    // ignore: avoid_print
+    print('PERF sync-after-import: $total thao tác | gửi (kể cả gửi lại) ${net.sent.length} lần thành công, $passes lượt | $drainMs ms | RSS thêm ${(ProcessInfo.currentRss - rssBefore) ~/ (1024 * 1024)} MB');
+    expect({for (final o in net.sent) o.opId}, hasLength(total), reason: 'mỗi thao tác tới máy chủ, không thiếu cái nào');
 
     final b = Device('B', store);
     await b.pull.pull();
     final want = await _shape(a.db);
     expect(await _shape(b.db), want);
-    expect(want.where((s) => s.startsWith('G|')), hasLength(_notes), reason: 'gửi lại không tạo trùng');
+    expect(want.where((s) => s.startsWith('G|')), hasLength(_big.notes), reason: 'gửi lại không tạo trùng');
 
     // Kéo về chính máy nhập không đổi gì.
     await a.pull.pull();
     expect(await _shape(a.db), want);
-  }, timeout: const Timeout(Duration(minutes: 5)));
+  }, timeout: const Timeout(Duration(minutes: 9)));
 
   test('sửa và tạo ghi chú giữa lúc hàng đợi còn hàng nghìn thao tác thì lên ngay trong những lượt đầu', () async {
     final mine = await a.create('Của tôi');
