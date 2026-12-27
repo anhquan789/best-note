@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/db/db_health.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -56,8 +57,8 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       }
     } on ImportCancelled {
       if (mounted) setState(() => _stopped = true);
-    } catch (_) {
-      if (mounted) setState(() => _error = context.l10n.importErrFailed);
+    } catch (e) {
+      if (mounted) setState(() => _error = isDiskFull(e) ? context.l10n.dbFailFull : context.l10n.importErrFailed);
     } finally {
       if (mounted) {
         setState(() {

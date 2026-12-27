@@ -7684,6 +7684,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authChooseSignedIn => 'ログインしました';
 
   @override
+  String get authChooseSignedInTrial => 'この端末のみで利用中（アカウント未ログイン）';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      '試用版にはまだサーバーがないため、招待は開けません。この端末上でワークスペースを作成することはできます。';
+
+  @override
   String get authChooseTitle => 'どのように始めますか？';
 
   @override
@@ -8059,7 +8066,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'データのエクスポートとアカウント削除は、アプリまたはWebサイトで行えます。削除完了までの期間はプライバシーポリシーに従います。';
+      'データのエクスポートとアカウント削除は、アプリで行えます。削除完了までの期間はプライバシーポリシーに従います。';
 
   @override
   String get authLegalT1Title => '規約への同意';
@@ -8117,13 +8124,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authLegalDraftNote =>
-      'レイアウト確認用のイメージ草案です。正式な法的文書は法務部門が作成します（T701/T702）。ページはアプリの表示言語で開きます。';
+      'これは草案であり、正式な文書ではありません。正式版ができたら、この内容は差し替えられます。ページはアプリの表示言語で開きます。';
 
   @override
   String get authLegalUpdated => '最終更新：2026年10月25日（草案）';
 
   @override
-  String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち（O-04）';
+  String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち';
 
   @override
   String get authLegalSendEmail => 'メールを送る';
@@ -12668,6 +12675,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dbWriteFailed => 'この端末に変更を保存できませんでした。もう一度お試しください。';
+
+  @override
+  String get errDiskFull =>
+      '端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。';
 
   @override
   String syncQueueMore(int count) {

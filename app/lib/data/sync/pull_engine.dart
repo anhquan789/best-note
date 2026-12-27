@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show BooleanExpressionOperators, GeneratedColumn, Table, TableInfo, Value;
 
+import '../db/db_health.dart';
 import '../db/app_database.dart';
 import '../db/note_record.dart';
 import '../firebase/doc_store.dart';
@@ -29,6 +30,11 @@ class PullReport {
   final int skipped;
 }
 
+/// Lượt kéo bị bỏ giữa chừng vì dữ liệu máy của không gian đó vừa bị xóa (rời, bị gỡ).
+class PullCancelled implements Exception {
+  const PullCancelled();
+}
+
 /// Kéo dữ liệu từ không gian cá nhân `workspaces/p_<uid>` về DB cục bộ theo con trỏ (SYNC-DESIGN §3.1).
 ///
 /// Thứ tự kéo theo khóa ngoại: thư mục, thẻ và mẫu trước; rồi ghi chú (mang thẻ, nằm trong thư mục); rồi sự kiện và việc; liên kết sự kiện–ghi chú
@@ -38,7 +44,7 @@ class PullReport {
 ///
 /// Đây là phần "kéo theo con trỏ"; trình lắng nghe thời gian thực (plugin) chỉ là một cách khác để đưa tài liệu tới cùng đường áp dụng này.
 class PullEngine {
-  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData});
+  PullEngine({required this.db, required this.store, required this.uid, this.pageSize = 200, this.isSyncExcluded, this.workspaceIdOverride, this.onData, this.isCancelled});
   final AppDatabase db;
   final DocStore store;
   final String uid;
@@ -49,6 +55,13 @@ class PullEngine {
 
   /// Gọi trong lúc kéo khi có thêm đáng kể dữ liệu đã vào máy, để màn hình đọc lại (Q362).
   final Future<void> Function()? onData;
+
+  /// Hỏi TRONG giao dịch ghi mỗi trang: true thì bỏ trang và ném [PullCancelled].
+  final bool Function()? isCancelled;
+
+  void _checkCancelled() {
+    if (isCancelled?.call() ?? false) throw const PullCancelled();
+  }
 
   /// Không gian kéo về: mặc định `p_<uid>`; không gian chung (R3) truyền mã riêng.
   final String? workspaceIdOverride;
@@ -91,6 +104,7 @@ class PullEngine {
         final last = page.last;
         final next = DocCursor(last.data['updatedAt']! as DateTime, last.id);
         await db.transaction(() async {
+          _checkCancelled();
           final fresh = await _applyNew(entity, page);
           applied += fresh.length;
           for (final d in page) {
@@ -111,7 +125,9 @@ class PullEngine {
                   break;
               }
               if (outcome == _Outcome.applied || outcome == _Outcome.removed || outcome == _Outcome.unchanged) await db.syncDeferred.remove(entity, d.id);
-            } on Exception {
+            } on Exception catch (e) {
+              // Hết chỗ không phải tài liệu hỏng: SQLite đã tự hủy giao dịch, đi tiếp là ghi lẻ và đẩy con trỏ qua bản chưa lưu (Q361).
+              if (isDiskFull(e)) rethrow;
               skipped++; // tài liệu hỏng không làm hỏng cả trang
             }
           }
@@ -145,7 +161,9 @@ class PullEngine {
           });
       if (done.isNotEmpty) await db.syncDeferred.removeAll(entity, done.toList());
       return done;
-    } on Exception {
+    } on Exception catch (e) {
+      // Hết chỗ: SQLite đã hủy cả giao dịch của trang, ghi từng mục tiếp là ghi lẻ ngoài giao dịch.
+      if (isDiskFull(e)) rethrow;
       return const {};
     }
   }
@@ -267,12 +285,14 @@ class PullEngine {
         continue;
       }
       await db.transaction(() async {
+        _checkCancelled();
         try {
           final o = await _apply(entity, DocSnap(path: path, data: data!), force: true);
           if (o == _Outcome.applied) applied++;
           if (o == _Outcome.removed) removed++;
           if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(entity, id);
-        } on Exception {
+        } on Exception catch (e) {
+          if (isDiskFull(e)) rethrow;
           await db.syncDeferred.remove(entity, id); // tài liệu hỏng: không thử lại mãi
         }
       });

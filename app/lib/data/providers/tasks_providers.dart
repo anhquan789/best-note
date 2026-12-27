@@ -142,9 +142,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     } on TaskException {
       _swap(draft, null);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _swap(draft, null);
-      throw TaskException(ErrCode.taskSaveFailed.msg);
+      throw TaskException(failCode(e, ErrCode.taskSaveFailed).msg);
     } finally {
       _reload.end();
     }
@@ -220,9 +220,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     } on TaskException {
       _swap(draft, null);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _swap(draft, null);
-      throw TaskException(ErrCode.taskSaveFailed.msg);
+      throw TaskException(failCode(e, ErrCode.taskSaveFailed).msg);
     } finally {
       _reload.end();
     }
@@ -273,9 +273,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
     try {
       await (repo as TaskRemover).remove(id);
       return before;
-    } catch (_) {
+    } catch (e) {
       if (_items.every((t) => t.id != id)) _set([..._items, before]);
-      throw TaskException(ErrCode.taskSaveFailed.msg);
+      throw TaskException(failCode(e, ErrCode.taskSaveFailed).msg);
     } finally {
       _reload.end();
     }
@@ -309,9 +309,9 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
       // Xung đột: danh sách quay về bản mới; lỗi thường: về bản cũ. Chỉ khi chưa có thay đổi nào khác lên việc này.
       _swap(next, e.remote ?? before);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _swap(next, before);
-      throw TaskException(ErrCode.taskSaveFailed.msg);
+      throw TaskException(failCode(e, ErrCode.taskSaveFailed).msg);
     } finally {
       saving.end(id);
       _reload.end();

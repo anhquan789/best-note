@@ -8001,6 +8001,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authChooseSignedIn => 'Đăng nhập thành công';
 
   @override
+  String get authChooseSignedInTrial =>
+      'Đang dùng trên máy này (chưa đăng nhập tài khoản)';
+
+  @override
+  String get authChooseJoinHintTrial =>
+      'Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.';
+
+  @override
   String get authChooseTitle => 'Bắt đầu thế nào?';
 
   @override
@@ -8389,7 +8397,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authLegalP4Text =>
-      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app hoặc qua trang web. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.';
+      'Bạn có thể xuất dữ liệu và xóa tài khoản ngay trong app. Thời hạn xóa hoàn tất theo Chính sách quyền riêng tư.';
 
   @override
   String get authLegalT1Title => 'Chấp nhận điều khoản';
@@ -8448,13 +8456,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authLegalDraftNote =>
-      'Bản nháp minh họa để thử bố cục. Nội dung pháp lý chính thức do bộ phận pháp lý soạn (T701/T702). Trang mở theo ngôn ngữ giao diện của bạn.';
+      'Đây là bản nháp, chưa phải văn bản chính thức. Khi có bản chính thức, nội dung này sẽ được thay. Trang mở theo ngôn ngữ giao diện của bạn.';
 
   @override
   String get authLegalUpdated => 'Cập nhật lần cuối: 25/10/2026 (bản nháp)';
 
   @override
-  String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật (O-04)';
+  String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật';
 
   @override
   String get authLegalSendEmail => 'Gửi email';
@@ -13204,6 +13212,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get dbWriteFailed => 'Chưa lưu được thay đổi vào máy. Hãy thử lại.';
+
+  @override
+  String get errDiskFull =>
+      'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.';
 
   @override
   String syncQueueMore(int count) {

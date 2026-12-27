@@ -306,8 +306,8 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
         if (remote == null) rethrow;
         _done(await _repo.save(edited(remote))); // xung đột: ghi đè lên bản mới nhất bằng văn bản đang soạn
       }
-    } catch (_) {
-      if (!mounted) return _toastAfterLeave.show(_toastAfterLeave.l10n.errMsg(ErrCode.actionFailed.msg));
+    } catch (e) {
+      if (!mounted) return _toastAfterLeave.show(_toastAfterLeave.l10n.errMsg(failCode(e, ErrCode.actionFailed).msg));
       setState(() => _status = _Status.failed);
       await _checkFate();
     }

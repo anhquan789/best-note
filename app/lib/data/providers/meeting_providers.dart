@@ -79,8 +79,8 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
       final NoteDocument saved;
       try {
         saved = await docs.create(record.doc.copyWith(blocks: blocks, revision: 0));
-      } catch (_) {
-        throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
+      } catch (e) {
+        throw CalendarException(failCode(e, ErrCode.noteSaveRetryOnline).msg);
       }
       try {
         if (occurrence != null) {
@@ -92,7 +92,7 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
         try {
           await docs.discard(saved.id);
         } catch (_) {}
-        throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+        throw e is CalendarException ? e : CalendarException(failCode(e, ErrCode.noteLinkFailed).msg);
       }
       return saved.id;
     });
