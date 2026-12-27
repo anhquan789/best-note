@@ -162,7 +162,7 @@ document.getElementById('nsTest').addEventListener('click',function(){
  if(denied()){TCN.toast({vi:'Chưa đẩy được: thông báo đang tắt trên máy',en:'Not delivered: notifications are off on this device',ja:'配信できません：この端末では通知がオフです'});return}
  if(val(g[0])!=='1'){TCN.toast({vi:'Loại “'+g[3]+'” đang tắt → không có thông báo',en:'“'+g[3]+'” is off → no notification',ja:'「'+g[3]+'」はオフ → 通知なし'});return}
  var q=inQuiet();
- document.getElementById('nsDemoIn').innerHTML='<span class="n8-ico">'+TCN.icon(g[1])+'</span><div class="grow"><div class="a"><span>Team Notes</span><span>'+(q?TCN.icon('moon','sm'):t('bây giờ','now','今'))+'</span></div><div class="b">'+cfg[0]+'</div><div class="c">'+cfg[1]+'</div></div>';
+ document.getElementById('nsDemoIn').innerHTML='<span class="n8-ico">'+TCN.icon(g[1])+'</span><div class="grow"><div class="a"><span>Best Note</span><span>'+(q?TCN.icon('moon','sm'):t('bây giờ','now','今'))+'</span></div><div class="b">'+cfg[0]+'</div><div class="c">'+cfg[1]+'</div></div>';
  var d=document.getElementById('nsDemo');d.classList.add('show');clearTimeout(demoT);demoT=setTimeout(function(){d.classList.remove('show')},3600);
  if(q)setTimeout(function(){TCN.toast({vi:'Đang trong giờ yên lặng: đến im lặng, không âm thanh',en:'Quiet hours: delivered silently',ja:'おやすみ時間：無音で届きます'})},500)});
 window.addEventListener('tcn:params',draw);draw();
