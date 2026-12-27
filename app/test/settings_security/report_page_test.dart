@@ -6,6 +6,7 @@ import 'package:best_note/data/providers/reminder_providers.dart' show releaseMo
 import 'package:best_note/data/security/abuse_report.dart';
 import 'package:best_note/features/settings/report_page.dart';
 import 'package:best_note/features/settings/settings_catalog.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -126,5 +127,17 @@ void main() {
   testWidgets('chữ 200% và giao diện tối không tràn', (tester) async {
     await open(tester, scale: 2, b: Brightness.dark);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('trình đọc màn hình đọc được tên ô ghi chú (nhãn nằm ngoài ô, Q347)', (tester) async {
+    final handle = tester.ensureSemantics();
+    await open(tester);
+    final field = find.byKey(const Key('report-note'));
+    await tester.ensureVisible(field);
+    await tester.pump();
+    final data = tester.getSemantics(field).getSemanticsData();
+    expect(data.flagsCollection.isTextField, isTrue);
+    expect(data.label, contains(lookupAppLocalizations(const Locale('vi')).settingsSecNoteLabel));
+    handle.dispose();
   });
 }
