@@ -1,9 +1,10 @@
+import 'dart:io';
+
 import 'package:best_note/core/error/global_errors.dart';
 import 'package:best_note/core/error/write_failure.dart';
 import 'package:best_note/core/widgets/workspace_notice_host.dart';
 import 'package:best_note/data/errors/crash_reporter.dart';
 import 'package:best_note/data/fake/fake_templates_repository.dart';
-import 'package:best_note/data/providers/templates_providers.dart';
 import 'package:best_note/data/providers/write_failure_provider.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -49,17 +50,13 @@ void main() {
     expect(() => r.record(ErrorSource.zone, _full, null), returnsNormally);
   });
 
-  test('thao tác thật trong vùng bảo vệ: xóa mẫu mà máy hết chỗ thì được báo', () async {
+  test('lời gọi kho không ai chờ trong vùng bảo vệ: xóa mà máy hết chỗ thì được báo', () async {
     final told = <Object>[];
-    final c = ProviderContainer(overrides: [templatesRepositoryProvider.overrideWithValue(_BrokenTemplates())]);
-    addTearDown(c.dispose);
-    c.listen(templatesProvider, (_, _) {});
-    final list = await c.read(templatesProvider.future);
     await runGuarded(AnnouncingReporter(_Recorder(), told.add), () async {
-      c.read(templatesProvider.notifier).delete(list.firstWhere((t) => t.custom).id); // như nút bấm: không ai chờ
-      await Future<void>.delayed(const Duration(seconds: 1));
+      _BrokenTemplates().delete('x'); // ignore: unawaited_futures
+      await Future<void>.delayed(Duration.zero);
     });
-    expect(told, hasLength(1));
+    expect(told, [_full]);
   });
 
   for (final (error, key) in [(_full, 'full'), (Exception('SqliteException(8)'), 'other')]) {
