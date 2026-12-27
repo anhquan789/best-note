@@ -55,3 +55,9 @@ Kho Drift nhận cả lô 200 mục (ghi chú, sự kiện, việc, tờ họp),
 | Nhập hỏng gần cuối rồi hoàn lại | 96 giây | 9,5 giây |
 
 Đo trên máy Linux 4 nhân, DB trong bộ nhớ. Trên điện thoại DB chạy ở isolate riêng nên số thật sẽ khác.
+
+## Đồng bộ sau lượt nhập lớn (Q357)
+Test: `app/test/data/sync/sync_after_large_import_test.dart` (khoảng 7.000 thao tác, đứt mạng giữa chừng, mất phản hồi sau khi máy chủ đã ghi).
+
+Đo phần cục bộ của việc đẩy (kho giả trong bộ nhớ, không có mạng): 2.000 thao tác 0,8 giây, 8.000 thao tác 2,6 giây, 30.000 thao tác 19 giây. Tăng nhanh hơn tuyến tính vì mỗi đợt tìm thao tác sẵn sàng trên cả hàng đợi, nhưng nhỏ so với thời gian mạng thật. Chưa đo trên Firestore thật hay emulator.
+

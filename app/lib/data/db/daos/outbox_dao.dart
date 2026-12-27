@@ -129,8 +129,9 @@ class OutboxDao {
           ..limit(limit + 1))
         .get();
     if (rows.length > limit) {
-      // Hàng đợi dài hơn một đợt (thường là nhập hàng loạt, Q332): thao tác TẠO ghi chú cũ nhường cho mọi thao tác khác, để sửa đổi vừa làm
-      // không phải chờ cả lô. Thư mục, thẻ và mọi thứ khác giữ thứ tự `seq` với nhau nên vẫn tới trước ghi chú cần chúng.
+      // Hàng đợi dài hơn một đợt (thường là nhập hàng loạt, Q332): thao tác TẠO cũ của ghi chú, sự kiện, việc và tờ họp nhường cho mọi thao
+      // tác khác, để sửa đổi vừa làm không phải chờ cả lô (Q357: lô nhập có hàng nghìn sự kiện và việc chứ không chỉ ghi chú). Bốn loại này
+      // giữ thứ tự `seq` với nhau; thư mục, thẻ và mọi thứ khác vẫn tới trước chúng.
       final newest = await (_db.selectOnly(_t)
             ..addColumns([_t.seq.max()])
             ..where(_t.workspaceId.equals(_db.workspaceId)))
@@ -139,7 +140,7 @@ class OutboxDao {
       rows = await (_db.select(_t)
             ..where(sendable)
             ..orderBy([
-              (r) => OrderingTerm.asc(CustomExpression<int>("CASE WHEN outbox.entity = 'note' AND outbox.kind = ${OutboxKind.create.index} AND outbox.seq <= ${newest - _recentOps} THEN 1 ELSE 0 END")),
+              (r) => OrderingTerm.asc(CustomExpression<int>("CASE WHEN outbox.entity IN ('note', 'event', 'task', 'event_note') AND outbox.kind = ${OutboxKind.create.index} AND outbox.seq <= ${newest - _recentOps} THEN 1 ELSE 0 END")),
               (r) => OrderingTerm.asc(r.seq),
             ])
             ..limit(limit))
@@ -148,7 +149,7 @@ class OutboxDao {
     return [for (final r in rows) _toOp(r)];
   }
 
-  /// Chừng này thao tác xếp sau cùng không bị xếp lùi dù là tạo ghi chú (ghi chú người dùng vừa tạo giữa lúc đang gửi cả lô).
+  /// Chừng này thao tác xếp sau cùng không bị xếp lùi dù là thao tác tạo (ghi chú, sự kiện người dùng vừa tạo giữa lúc đang gửi cả lô).
   static const _recentOps = 20;
 
   /// Bản ghi mới tạo mà chắc chắn máy chủ chưa nhận: thao tác tạo còn đó, chưa thử gửi lần nào và không nằm trong đợt đang gửi.
