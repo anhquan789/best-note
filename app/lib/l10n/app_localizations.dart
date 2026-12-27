@@ -7674,7 +7674,7 @@ abstract class AppLocalizations {
   /// No description provided for @importErrTooLarge.
   ///
   /// In vi, this message translates to:
-  /// **'Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén).'**
+  /// **'Tệp quá lớn nên không nhập được (tối đa 50 MB, gói zip tối đa 100 MB sau khi giải nén).'**
   String get importErrTooLarge;
 
   /// No description provided for @importErrTooMany.
@@ -23083,6 +23083,36 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.'**
   String get edBlockNewer;
+
+  /// No description provided for @importProgress.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nhập {done}/{total}'**
+  String importProgress(int done, int total);
+
+  /// No description provided for @importStop.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dừng nhập'**
+  String get importStop;
+
+  /// No description provided for @importStopped.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã dừng. Chưa có gì được nhập.'**
+  String get importStopped;
+
+  /// No description provided for @settingsPrefsExportReimport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.'**
+  String get settingsPrefsExportReimport;
+
+  /// No description provided for @settingsPrefsExportTooBig.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.'**
+  String settingsPrefsExportTooBig(int mb);
 }
 
 class _AppLocalizationsDelegate

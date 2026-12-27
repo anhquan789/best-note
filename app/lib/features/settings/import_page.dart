@@ -27,13 +27,15 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   ImportResult? _result;
   String? _error;
   int _newFolders = 0;
-  bool _busy = false, _undone = false;
+  bool _busy = false, _undone = false, _stop = false, _stopped = false;
+  (int, int)? _progress;
 
   Future<void> _guard(Future<void> Function() op) async {
     if (_busy) return;
     setState(() {
       _busy = true;
       _error = null;
+      _stopped = false;
     });
     try {
       await op();
@@ -49,10 +51,17 @@ class _ImportPageState extends ConsumerState<ImportPage> {
               ImportError.encrypted => context.l10n.importErrEncrypted,
             });
       }
+    } on ImportCancelled {
+      if (mounted) setState(() => _stopped = true);
     } catch (_) {
       if (mounted) setState(() => _error = context.l10n.importErrFailed);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _progress = null;
+        });
+      }
     }
   }
 
@@ -82,7 +91,13 @@ class _ImportPageState extends ConsumerState<ImportPage> {
           // Tệp có người tham gia mà chưa tải được thành viên thì dừng (nhập tiếp là mất người tham gia mà không ai biết).
           if (_preview!.events.any((e) => e.attendees.isNotEmpty)) rethrow;
         }
-        final result = await ref.read(noteImporterProvider).run(_preview!, members: members);
+        _stop = false;
+        // Rời màn này thì lượt nhập cũng dừng (được hoàn lại), không chạy ngầm không ai biết.
+        final result = await ref.read(noteImporterProvider).run(_preview!, members: members, isCancelled: () => _stop || !mounted, onProgress: (done, total) {
+          final last = _progress;
+          // Vẽ lại khi phần trăm đổi, không phải sau mỗi mục.
+          if (mounted && (last == null || last.$2 != total || last.$1 * 100 ~/ total != done * 100 ~/ total)) setState(() => _progress = (done, total));
+        });
         if (mounted) {
           setState(() {
             _result = result;
@@ -140,6 +155,23 @@ class _ImportPageState extends ConsumerState<ImportPage> {
               for (final line in skipped) Padding(padding: const EdgeInsets.only(top: AppTokens.s1), child: Text(line, style: ts(t.ink2, AppTokens.tSm, h: 1.4))),
             ],
             const SizedBox(height: AppTokens.s4),
+            if (_progress case (final done, final total)) ...[
+              // Vùng tự đọc chỉ đổi theo từng phần mười: nhập hàng nghìn mục mà đọc từng mục thì không nghe được gì khác.
+              Semantics(
+                key: const Key('import-progress'),
+                container: true,
+                liveRegion: true,
+                label: l.importProgress(total == 0 ? 0 : (done * 10 ~/ total) * total ~/ 10, total),
+                excludeSemantics: true,
+                child: Text(l.importProgress(done, total), style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
+              ),
+              const SizedBox(height: AppTokens.s1),
+              LinearProgressIndicator(value: total == 0 ? null : done / total, color: t.primary, backgroundColor: t.surface2),
+              const SizedBox(height: AppTokens.s2),
+              PillButton(key: const Key('import-stop'), label: l.importStop, kind: BtnKind.outline, onTap: () => _stop = true),
+              const SizedBox(height: AppTokens.s2),
+            ],
+            if (_stopped) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: Semantics(liveRegion: true, child: NoteBox(tone: NoteTone.neutral, icon: 'info', text: l.importStopped))),
             PillButton(key: const Key('import-confirm'), label: preview.events.isEmpty && preview.tasks.isEmpty && preview.templates.isEmpty ? l.importConfirm(preview.notes.length) : l.importConfirmItems, onTap: _busy ? null : _confirm),
             const SizedBox(height: AppTokens.s2),
             PillButton(label: l.importCancel, kind: BtnKind.text, onTap: _busy ? null : () => setState(() => _preview = null)),
