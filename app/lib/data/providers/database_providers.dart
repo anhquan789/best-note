@@ -100,3 +100,7 @@ OutboxRecorder _recorderFor(Ref ref, AppDatabase db, {required bool shared}) => 
       ref.read(localWriteTickProvider.notifier).bump();
       ref.read(syncCoordinatorProvider).onLocalWrite(shared: shared);
     }));
+
+/// Chạy [body] (nhiều lần ghi qua các kho cục bộ) trong MỘT giao dịch: đứt hoặc lỗi ở lần ghi sau thì lần trước không ở lại (Q327).
+/// Các provider mà [body] dùng phải đã được dựng và nạp xong trước đó. Bản giả thì chạy thẳng.
+Future<T> inLocalTransaction<T>(Ref ref, Future<T> Function() body) => ref.read(useLocalDataProvider) ? ref.read(appDatabaseProvider).transaction(body) : body();

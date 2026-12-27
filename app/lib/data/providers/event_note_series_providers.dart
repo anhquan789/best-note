@@ -15,6 +15,7 @@ import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/note_document.dart';
 import '../repositories/calendar_repository.dart' show CalendarException;
+import 'database_providers.dart' show inLocalTransaction;
 import 'calendar_providers.dart';
 import 'editor_providers.dart';
 import 'event_notes_providers.dart';
@@ -69,21 +70,23 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
       }
     }
     final record = buildMeetingNote(base, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
-    final NoteDocument saved;
-    try {
-      saved = await docs.create(record.doc.copyWith(revision: 0));
-    } catch (_) {
-      throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
-    }
-    try {
-      await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: occurrence, noteId: saved.id));
-    } catch (e) {
+    return inLocalTransaction(ref, () async {
+      final NoteDocument saved;
       try {
-        await docs.discard(saved.id);
-      } catch (_) {}
-      throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
-    }
-    return saved.id;
+        saved = await docs.create(record.doc.copyWith(revision: 0));
+      } catch (_) {
+        throw CalendarException(ErrCode.noteSaveRetryOnline.msg);
+      }
+      try {
+        await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: occurrence, noteId: saved.id));
+      } catch (e) {
+        try {
+          await docs.discard(saved.id);
+        } catch (_) {}
+        throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+      }
+      return saved.id;
+    });
   },
   dependencies: [calendarProvider, eventNotesProvider],
 );
@@ -130,11 +133,19 @@ final attachNoteToEventProvider = Provider<AttachNoteToEvent>(
     final links = ref.read(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final taken = base.isRecurring ? seriesNoteFor(links, eventId) != null : base.noteId.isNotEmpty;
     if (taken) throw CalendarException(ErrCode.eventHasNote.msg);
-    await ref.read(eventNotesProvider.notifier).unlinkNote(noteId);
-    if (base.isRecurring) {
-      await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: null, noteId: noteId));
-    } else {
-      await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: noteId));
+    // Gỡ rồi gắn là một việc: không gắn được thì liên kết cũ phải còn (Q327).
+    try {
+      await inLocalTransaction(ref, () async {
+        await ref.read(eventNotesProvider.notifier).unlinkNote(noteId);
+        if (base.isRecurring) {
+          await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: null, noteId: noteId));
+        } else {
+          await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: noteId));
+        }
+      });
+    } catch (_) {
+      ref.invalidate(eventNotesProvider); // bước gỡ đã hiện lên màn hình rồi mới bị hoàn lại
+      rethrow;
     }
   },
   dependencies: [calendarProvider, eventNotesProvider],
