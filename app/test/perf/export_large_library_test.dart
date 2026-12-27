@@ -80,9 +80,10 @@ void main() {
     final oneRead = reads.notes;
     final files = buildArchive(data, include: include, format: ExportFormat.both);
 
+    final expected = zipCompressed(files).length; // tính sẵn để không lẫn vào phép đo
     Future<void> analyze() async {
       final (bytes, issues) = await (c.read(workspaceExportSizeProvider)(include, ExportFormat.both), c.read(workspaceImportLimitsProvider)(include, ExportFormat.both)).wait;
-      expect(bytes, zipCompressed(files).length);
+      expect(bytes, expected);
       expect(issues, isEmpty);
     }
 
