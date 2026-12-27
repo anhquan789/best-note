@@ -1,12 +1,12 @@
 import '../models/note_template.dart';
 
-/// Mẫu CỦA TEAM trong không gian hiện tại (mẫu có sẵn nằm trong `builtin_templates.dart`, notifier tự ghép). M2: bản thật đọc/ghi Firestore.
-/// Quyền (lưu/đổi tên/xóa mẫu của team: editor+) PHẢI do Security Rules thực thi.
 /// Kho đặt được mô tả, biểu tượng, màu của một mẫu team (dùng khi nhập bản sao lưu, Q353).
 abstract class TemplateStyler {
   Future<void> restyle(String id, {required String description, required String icon, required int colorIndex});
 }
 
+/// Mẫu CỦA TEAM trong không gian hiện tại (mẫu có sẵn nằm trong `builtin_templates.dart`, notifier tự ghép). M2: bản thật đọc/ghi Firestore.
+/// Quyền (lưu/đổi tên/xóa mẫu của team: editor+) PHẢI do Security Rules thực thi.
 abstract class TemplatesRepository {
   Future<List<NoteTemplate>> load();
 

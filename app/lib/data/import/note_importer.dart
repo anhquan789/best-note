@@ -96,7 +96,7 @@ class NoteImporter {
         final byName = {for (final t in await tags.load()) t.name.toLowerCase(): t.id};
         final folderByName = {for (final f in await folders.load()) f.name.trim().toLowerCase(): f.id};
         final noteIds = <String>[], createdTags = <String>[], createdFolders = <String>[];
-        // Ghim tính cả ghi chú đang ghim sẵn; ngày sửa không muộn hơn giờ nhập. Cả hai chỉ ở máy này nên không vào thao tác đồng bộ.
+        // Ghim tính cả ghi chú đang ghim sẵn. Ghim và ngày sửa chỉ ở máy này nên không vào thao tác đồng bộ.
         var pinned = (await db.notes.listActive()).where((n) => n.pinned).length;
         final latest = now().toUtc();
         bool takePin(bool want) {
@@ -105,7 +105,8 @@ class NoteImporter {
           return true;
         }
 
-        DateTime? clamp(DateTime? at) => at == null ? null : (at.isAfter(latest) ? latest : at);
+        // Tệp là dữ liệu không tin cậy: ngày ở tương lai hoặc trước 1970 thì lấy giờ lúc nhập.
+        DateTime? clamp(DateTime? at) => at == null ? null : (at.isAfter(latest) || at.toUtc().year < 1970 ? latest : at);
         final drafts = <_Draft>[];
         // Thư mục và thẻ có trong bản sao lưu, kể cả cái không ghi chú nào dùng. Trùng tên thì dùng cái đang có.
         for (final tag in preview.tags) {

@@ -83,6 +83,11 @@ void main() {
     expect((await db.notes.listActive()).single.updatedAt, _now);
   });
 
+  test('ngày sửa vô lý trong tệp lạ (trước 1970) thì lấy giờ lúc nhập', () async {
+    final (_, db, _) = await _import(_preview(notes: [_note('a', updatedAt: DateTime.utc(1)), _note('b', updatedAt: DateTime.utc(1969, 12, 31))]));
+    expect({for (final n in await db.notes.listActive()) n.updatedAt}, {_now});
+  });
+
   test('không ghim quá mức cho phép, tính cả ghi chú đang ghim sẵn', () async {
     final (_, db, _) = await _import(
       _preview(notes: [for (var i = 0; i < 7; i++) _note('$i', pinned: true)]),
