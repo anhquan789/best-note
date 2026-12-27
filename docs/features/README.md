@@ -60,6 +60,7 @@
 | [daily-note-trashed](daily-note-trashed/README.md) | Q291: ghi chú ngày và chế độ họp khi ghi chú vào thùng rác |  |  |
 | [date-page-viewer-commands](date-page-viewer-commands/README.md) | Trang ngày cho người chỉ đọc |  |  |
 | [day-done-sync](day-done-sync/README.md) | Hoàn thành công việc ở Lịch và Ghi chú |  |  |
+| [db-open-failure](db-open-failure/README.md) | Không mở được dữ liệu trên máy (Q325) |  |  |
 | [db-per-user](db-per-user/README.md) | DB cục bộ tách theo người dùng |  |  |
 | [dead-code-allow-guard](dead-code-allow-guard/README.md) | Q100: bảo vệ danh sách ngoại lệ mã chết | WP-19 |  |
 | [dead-code-sweep](dead-code-sweep/README.md) | Q69: quét mã chết trong app/lib | WP-19 |  |

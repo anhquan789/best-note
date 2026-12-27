@@ -11,7 +11,9 @@ void _ensure() {
 
 tz.Location _loc(String zone) {
   _ensure();
-  return zone == 'UTC' ? tz.UTC : tz.getLocation(zone);
+  // Múi giờ máy này chưa có (bản app / dữ liệu mới hơn ghi) thì tính theo UTC thay vì ném: một sự kiện lạ không được làm đổ cả lịch
+  // (Q328). Tên múi giờ trong bản ghi giữ nguyên; chỗ cần biết có hiểu được không thì hỏi [isKnownZone].
+  return zone != 'UTC' && tz.timeZoneDatabase.locations.containsKey(zone) ? tz.getLocation(zone) : tz.UTC;
 }
 
 /// Giờ trên đồng hồ tường (không mang múi giờ) tại múi giờ IANA [zone] của thời điểm [utc].

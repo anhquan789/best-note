@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:drift/drift.dart';
 
 import '../../../core/utils/inline_spans.dart';
 import '../../../core/utils/note_table.dart';
 import '../../models/note_document.dart';
+import '../../sync/note_merge.dart' show blockFromPayload;
 import '../app_database.dart';
 import '../note_record.dart';
 
@@ -100,21 +103,37 @@ class NotesDao {
         noteId: noteId,
         position: position,
         blockId: b.id,
-        kind: b.kind.index,
-        body: Value(b.isTable ? encodeTable(b.cells, header: b.headerRow) : b.text),
+        kind: b.foreign == null ? b.kind.index : (b.foreign!['kindIndex'] is int ? b.foreign!['kindIndex']! as int : -1),
+        body: Value(b.isTable ? encodeTable(b.cells, header: b.headerRow) : (b.foreign != null && b.foreign!['kindIndex'] is! int ? encodeForeignBlock(b.foreign) : b.text)),
         done: Value(b.done),
         highlight: Value(b.isTable ? 0 : b.highlight),
         spans: Value(b.isTable ? '' : encodeSpans(b.spans)),
       );
 
   DocBlock _blockFromRow(NoteBlockRow r) {
-    // Chỉ số kiểu lạ (DB do bản app mới hơn ghi) về đoạn văn thay vì sập.
-    final kind = r.kind >= 0 && r.kind < DocBlockKind.values.length ? DocBlockKind.values[r.kind] : DocBlockKind.paragraph;
+    // Kiểu lạ (bản app mới hơn ghi): hiện như đoạn văn nhưng giữ nguyên để ghi lại không mất (Q328).
+    if (r.kind < 0 || r.kind >= DocBlockKind.values.length) return _foreignFromRow(r);
+    final kind = DocBlockKind.values[r.kind];
     if (kind == DocBlockKind.table) {
       final t = decodeTable(r.body);
       return DocBlock(id: r.blockId, kind: kind, cells: t.cells, headerRow: t.header);
     }
     return DocBlock(id: r.blockId, kind: kind, text: r.body, done: r.done, highlight: r.highlight.clamp(0, highlightColors), spans: decodeSpans(r.spans, r.body.length));
+  }
+
+  /// `kind = -1`: thân là nguyên JSON của khối (kéo từ máy chủ). Chỉ số khác: DB của bản mới hơn, giữ chỉ số và thân.
+  DocBlock _foreignFromRow(NoteBlockRow r) {
+    if (r.kind == -1) {
+      try {
+        final m = jsonDecode(r.body);
+        // Đọc lại từ đầu: app đã cập nhật và biết kiểu này thì thành khối thường, sửa được.
+        final b = m is Map ? blockFromPayload({...m, 'id': r.blockId}) : null;
+        if (b != null) return b;
+      } on FormatException {
+        // thân hỏng: rơi xuống nhánh giữ nguyên chỉ số và thân
+      }
+    }
+    return DocBlock(id: r.blockId, kind: DocBlockKind.paragraph, text: r.body, done: r.done, highlight: r.highlight, spans: decodeSpans(r.spans, r.body.length), foreign: {'kind': 'unknown', 'kindIndex': r.kind, 'text': r.body, 'done': r.done});
   }
 
   Future<void> _writeChildren(NoteRecord n) async {

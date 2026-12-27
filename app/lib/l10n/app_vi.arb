@@ -6366,5 +6366,14 @@
   "wsLostNoticeUnknownUnsent": "Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại.",
   "@wsLostNoticeUnknownUnsent": {"placeholders": {"n": {"type": "int"}}},
   "wsLostUnsentElsewhere": "Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.",
-  "@wsLostUnsentElsewhere": {"placeholders": {"n": {"type": "int"}}}
+  "@wsLostUnsentElsewhere": {"placeholders": {"n": {"type": "int"}}},
+  "edSizeNear": "Ghi chú sắp quá mức đồng bộ được (khoảng 900 KB). Hãy tách bớt sang ghi chú khác.",
+  "edSizeOver": "Ghi chú quá lớn nên chưa đồng bộ được. Chữ vẫn còn đủ trên máy này; cắt bớt hoặc tách ghi chú để đồng bộ lại.",
+  "dbFailTitle": "Chưa mở được dữ liệu trên máy",
+  "dbFailNewer": "Dữ liệu này do bản app mới hơn tạo ra. Hãy cập nhật app. Dữ liệu vẫn còn nguyên.",
+  "dbFailCorrupt": "Tệp dữ liệu bị hỏng nên chưa đọc được. App giữ nguyên tệp, không xóa. Đừng gỡ app vì gỡ là mất tệp này.",
+  "dbFailFull": "Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.",
+  "dbFailOther": "Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại.",
+  "dbFailRetry": "Thử lại",
+  "edBlockNewer": "Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa."
 }

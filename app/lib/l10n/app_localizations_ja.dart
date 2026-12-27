@@ -12417,4 +12417,37 @@ class AppLocalizationsJa extends AppLocalizations {
   String wsLostUnsentElsewhere(int n) {
     return '共有スペースのメンバーではなくなりました。そのスペースの未送信の変更$n件は保存されませんでした。';
   }
+
+  @override
+  String get edSizeNear => 'このノートは同期できる上限（約900KB）に近づいています。一部を別のノートに移してください。';
+
+  @override
+  String get edSizeOver =>
+      'このノートは大きすぎて同期できません。文章はこの端末にすべて残っています。短くするか分割すると再び同期できます。';
+
+  @override
+  String get dbFailTitle => 'この端末のデータを開けませんでした';
+
+  @override
+  String get dbFailNewer =>
+      'このデータは新しいバージョンのアプリで作成されています。アプリを更新してください。データはそのまま残っています。';
+
+  @override
+  String get dbFailCorrupt =>
+      'データファイルが壊れているため読み込めません。ファイルは削除せずに保持しています。アプリを削除するとファイルも失われるので、削除しないでください。';
+
+  @override
+  String get dbFailFull =>
+      '端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。';
+
+  @override
+  String get dbFailOther =>
+      'データを開くときにエラーが発生しました。ファイルは削除せずに保持しています。もう一度お試しください。';
+
+  @override
+  String get dbFailRetry => '再試行';
+
+  @override
+  String get edBlockNewer =>
+      '新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。';
 }

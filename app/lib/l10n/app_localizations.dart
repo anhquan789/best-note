@@ -23029,6 +23029,60 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại.'**
   String wsLostUnsentElsewhere(int n);
+
+  /// No description provided for @edSizeNear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú sắp quá mức đồng bộ được (khoảng 900 KB). Hãy tách bớt sang ghi chú khác.'**
+  String get edSizeNear;
+
+  /// No description provided for @edSizeOver.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú quá lớn nên chưa đồng bộ được. Chữ vẫn còn đủ trên máy này; cắt bớt hoặc tách ghi chú để đồng bộ lại.'**
+  String get edSizeOver;
+
+  /// No description provided for @dbFailTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở được dữ liệu trên máy'**
+  String get dbFailTitle;
+
+  /// No description provided for @dbFailNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu này do bản app mới hơn tạo ra. Hãy cập nhật app. Dữ liệu vẫn còn nguyên.'**
+  String get dbFailNewer;
+
+  /// No description provided for @dbFailCorrupt.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp dữ liệu bị hỏng nên chưa đọc được. App giữ nguyên tệp, không xóa. Đừng gỡ app vì gỡ là mất tệp này.'**
+  String get dbFailCorrupt;
+
+  /// No description provided for @dbFailFull.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.'**
+  String get dbFailFull;
+
+  /// No description provided for @dbFailOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại.'**
+  String get dbFailOther;
+
+  /// No description provided for @dbFailRetry.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get dbFailRetry;
+
+  /// No description provided for @edBlockNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.'**
+  String get edBlockNewer;
 }
 
 class _AppLocalizationsDelegate

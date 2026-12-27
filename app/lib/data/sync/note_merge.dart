@@ -37,6 +37,23 @@ class MergeResult {
   int get autoMerged => segments.whereType<AutoBlock>().where((s) => s.fromOneSide).length;
 }
 
+/// Một khối từ JSON của nó; null khi không có id. Kiểu chưa biết thì giữ nguyên mọi trường trong [DocBlock.foreign] (Q328).
+DocBlock? blockFromPayload(Map<Object?, Object?> e) {
+  String str(Object? v) => v is String ? v : '';
+  final id = e['id'];
+  if (id is! String || id.isEmpty) return null;
+  final known = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull;
+  if (known == null && e['kind'] is String) {
+    return DocBlock(id: id, kind: DocBlockKind.paragraph, text: str(e['text']), foreign: {for (final f in e.entries) '${f.key}': f.value});
+  }
+  final kind = known ?? DocBlockKind.paragraph;
+  final h = e['highlight'];
+  final highlight = h is int && h >= 0 && h <= highlightColors ? h : 0;
+  return kind == DocBlockKind.table
+      ? DocBlock(id: id, kind: kind, cells: tableCellsFromJson(e['cells']), headerRow: e['header'] is bool ? e['header'] as bool : true)
+      : DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true, highlight: highlight, spans: decodeSpans(str(e['spans']), str(e['text']).length));
+}
+
 /// Dựng tài liệu từ JSON của thao tác/bản máy chủ (xem `documentPayload`). Dữ liệu sai kiểu không làm sập: khối không hợp lệ bị bỏ, giá trị thiếu dùng mặc định.
 NoteDocument documentFromPayload(Map<String, Object?> payload, {required int revision}) {
   String str(Object? v) => v is String ? v : '';
@@ -44,15 +61,9 @@ NoteDocument documentFromPayload(Map<String, Object?> payload, {required int rev
   final raw = payload['blocks'];
   if (raw is List) {
     for (final e in raw) {
-      if (e is! Map) continue;
-      final id = e['id'];
-      if (id is! String || id.isEmpty) continue;
-      final kind = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull ?? DocBlockKind.paragraph;
-      final h = e['highlight'];
-      final highlight = h is int && h >= 0 && h <= highlightColors ? h : 0;
-      blocks.add(kind == DocBlockKind.table
-          ? DocBlock(id: id, kind: kind, cells: tableCellsFromJson(e['cells']), headerRow: e['header'] is bool ? e['header'] as bool : true)
-          : DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true, highlight: highlight, spans: decodeSpans(str(e['spans']), str(e['text']).length)));
+      if (e is Map) {
+        if (blockFromPayload(e) case final b?) blocks.add(b);
+      }
     }
   }
   return NoteDocument(id: str(payload['id']), title: str(payload['title']), folderId: str(payload['folderId']), blocks: blocks, revision: revision);

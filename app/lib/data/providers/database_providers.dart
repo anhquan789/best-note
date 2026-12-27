@@ -1,4 +1,4 @@
-import 'dart:async' show Zone;
+import 'dart:async';
 
 import 'package:drift/drift.dart' show QueryExecutor;
 import 'package:drift/native.dart';
@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/router/guards.dart' show sessionProvider;
 import '../../core/utils/ids.dart';
 import '../db/app_database.dart';
+import '../db/db_health.dart';
 import '../sync/outbox_recorder.dart';
 import 'auth_providers.dart' show authRepositoryProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
@@ -60,9 +61,30 @@ final appDatabaseOpenerProvider = Provider<QueryExecutor Function(String uid)>((
 final baseDatabaseProvider = Provider<AppDatabase>((ref) {
   final uid = ref.watch(currentUserIdProvider);
   final db = AppDatabase(ref.watch(appDatabaseOpenerProvider)(uid), workspaceId: personalWorkspaceId(uid));
-  ref.onDispose(db.close);
+  ref.onDispose(() => unawaited(db.close().catchError((Object _) {}))); // tệp chưa mở được thì đóng cũng ném
   return db;
 });
+
+typedef DatabaseState = ({bool checking, DbFailure? failure});
+
+/// Cơ sở dữ liệu trên máy đã mở được chưa (Q325). Chỉ kiểm khi dùng tệp thật; DB trong bộ nhớ coi như luôn được.
+class DatabaseStateNotifier extends Notifier<DatabaseState> {
+  @override
+  DatabaseState build() {
+    if (!(ref.watch(useLocalDataProvider) && ref.watch(dbOnDiskProvider))) return (checking: false, failure: null);
+    final db = ref.watch(baseDatabaseProvider);
+    unawaited(checkDatabase(db).then((failure) {
+      // Đổi tài khoản hoặc thử lại trong lúc kiểm: kết quả của tệp cũ bỏ đi.
+      if (ref.mounted && identical(ref.read(baseDatabaseProvider), db)) state = (checking: false, failure: failure);
+    }));
+    return (checking: true, failure: null);
+  }
+
+  /// Đóng và mở lại tệp (không xóa, không ghi đè).
+  void retry() => ref.invalidate(baseDatabaseProvider);
+}
+
+final databaseStateProvider = NotifierProvider<DatabaseStateNotifier, DatabaseState>(DatabaseStateNotifier.new);
 
 /// DB của KHÔNG GIAN ĐANG MỞ cho mọi màn nội dung (ghi chú, thư mục, thẻ, mẫu, lịch, việc, tìm kiếm, thùng rác) và outbox (Q189).
 /// Không gian cá nhân (`p_<uid>`, `local-ws`) hoặc chưa chạy quản trị trên máy chủ thì là chính DB gốc; không gian chung `w…` là
