@@ -100,7 +100,7 @@ button.n8-row:active{background:var(--surface-2)}
   <div class="lk-scroll"><div class="lk-in">
     <div class="lk-clock"><div class="d" id="lkDate"></div><div class="t">14:32</div></div>
     <div class="lk-status" id="lkStatus"></div>
-    <div class="lk-grp"><span>Team Notes</span><span id="lkCnt"></span></div>
+    <div class="lk-grp"><span>Best Note</span><span id="lkCnt"></span></div>
     <div id="lkTray"></div>
     <div class="lk-clear" id="lkClr"><button id="lkClear"><span data-vi="Xóa tất cả" data-en="Clear all" data-ja="すべて消去">Xóa tất cả</span></button></div>
   </div></div>
@@ -165,7 +165,7 @@ function draw(){
  document.getElementById('lkDate').textContent=N8.date();
  v.forEach(function(x,i){var u=TCN.user(x.who);
   var red=out;var bt=red?t('Thông báo','Notification','通知'):x.b,ct=red?t('Nội dung ẩn — đăng nhập để xem','Content hidden — sign in to view','内容は非表示です。ログインして確認してください'):x.c;
-  h+='<div class="lk-wrap" data-id="'+x.id+'"><div class="lk-n os-card'+(red?' lk-red':'')+'" role="button" tabindex="0" style="animation-delay:'+(i*90)+'ms" aria-label="'+bt+'"><span class="ic0">'+TCN.icon(red?'lock':x.ic)+'</span><div class="grow"><div class="a"><span>Team Notes</span><span>'+x.tm+'</span></div><div class="b">'+bt+'</div><div class="c">'+ct+'</div>'+(red?'':'<div class="go">'+TCN.icon('arrow_r','sm')+x.d+'</div>')+'</div></div></div>'});
+  h+='<div class="lk-wrap" data-id="'+x.id+'"><div class="lk-n os-card'+(red?' lk-red':'')+'" role="button" tabindex="0" style="animation-delay:'+(i*90)+'ms" aria-label="'+bt+'"><span class="ic0">'+TCN.icon(red?'lock':x.ic)+'</span><div class="grow"><div class="a"><span>Best Note</span><span>'+x.tm+'</span></div><div class="b">'+bt+'</div><div class="c">'+ct+'</div>'+(red?'':'<div class="go">'+TCN.icon('arrow_r','sm')+x.d+'</div>')+'</div></div></div>'});
  if(!v.length)h='<div class="lk-empty">'+TCN.icon('bell_off','lg')+'<div style="margin-top:var(--s2)">'+t('Không có thông báo','No notifications','通知はありません')+'</div></div>';
  document.getElementById('lkTray').innerHTML=h;TCN.icons(document.getElementById('lkTray'));
  document.getElementById('lkClr').style.display=v.length?'flex':'none';
@@ -178,7 +178,7 @@ function launch(el,x){
  if(out){TCN.toast({vi:'Cần đăng nhập — chưa hiện nội dung nào',en:'Sign-in required — nothing is shown yet',ja:'ログインが必要です。内容はまだ表示されません'});setTimeout(function(){TCN.go('SCR-AUTH-LOGIN','up')},N8.ms(700));return}
  if(N8.off()&&x.k==='rpl'){TCN.toast({vi:'Chưa có trên máy — cần mạng để mở bình luận này',en:'Not on this device yet — a connection is needed to open this thread',ja:'端末に未保存です。このスレッドを開くには接続が必要です'});return}
  var L=document.getElementById('lkL'),r=el.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight;
- document.getElementById('lkLT').textContent=x.lost?t('Mục này không còn','This is no longer available','この項目は存在しません'):t('Đang mở Team Notes…','Opening Team Notes…','Team Notes を開いています…');
+ document.getElementById('lkLT').textContent=x.lost?t('Mục này không còn','This is no longer available','この項目は存在しません'):t('Đang mở Best Note…','Opening Best Note…','Best Note を開いています…');
  document.getElementById('lkLD').innerHTML=x.lost?TCN.icon('lock','sm')+t('Không còn hoặc không có quyền → về màn hình chính','Gone or no access → back to home','削除済みまたは権限なし → ホームへ'):TCN.icon('arrow_r','sm')+x.d;
  L.style.transition='none';L.style.clipPath='inset('+r.top+'px '+(W-r.right)+'px '+(H-r.bottom)+'px '+r.left+'px round 22px)';void L.offsetWidth;L.classList.add('show');
  L.style.transition='';L.style.clipPath='inset(0 0 0 0 round 0px)';

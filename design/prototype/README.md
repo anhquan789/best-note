@@ -2,7 +2,7 @@
 
 > **TRẠNG THÁI: NHÁP THAM CHIẾU — KHÔNG PHẢI ĐẶC TẢ.** Đặc tả chính thức: `docs/ux/SCREENS.md` (mã SCR-…), `docs/ux/screens/*.md`, `docs/ux/FLOWS.md`, stories, PERMISSIONS, NFR. **Khi prototype mâu thuẫn với tài liệu thì tài liệu thắng.** Mã màn hình của prototype (`SCR-AUTH-…`, `SCR-CAL-MONTH`…) là mã cũ chỉ để tra cứu; bảng ánh xạ sang mã chính thức ở [`MAPPING.md`](MAPPING.md). Prototype chứa giả định chưa duyệt (xem `UX-FINDINGS.md`) và cả tính năng ngoài 1.0 theo D-73 (họp trực tiếp/bảng vẽ, cài đặt mở rộng). Dùng để: xem hành vi và thử thao tác trên nhiều cỡ máy, làm đầu vào cho T205f (prototype Flutter), T206, T207. **Logic phân quyền trong prototype chỉ minh họa; nguồn quy tắc là PERMISSIONS.md, thực thi ở Security Rules.**
 
-Bộ màn hình bấm được của toàn bộ app Team Calendar Notes, để **thử thao tác có khó không** trên nhiều cỡ máy trước khi viết Flutter. Thiết kế tham chiếu, đóng băng từ Gate G2 (D-145): chỉ làm tham chiếu hình ảnh theo PROTOTYPE-FIDELITY (PF-1); đặc tả chính thức vẫn thắng về chức năng.
+Bộ màn hình bấm được của toàn bộ app Best Note, để **thử thao tác có khó không** trên nhiều cỡ máy trước khi viết Flutter. Thiết kế tham chiếu, đóng băng từ Gate G2 (D-145): chỉ làm tham chiếu hình ảnh theo PROTOTYPE-FIDELITY (PF-1); đặc tả chính thức vẫn thắng về chức năng.
 
 ## Chạy
 ```bash
