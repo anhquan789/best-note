@@ -22,7 +22,12 @@ class ProviderSignInSection extends ConsumerStatefulWidget {
 }
 
 class _ProviderSignInSectionState extends ConsumerState<ProviderSignInSection> {
-  AuthErrorCode? _error;
+  AuthErrorCode? get _error {
+    final f = ref.read(loginFailureProvider);
+    return f != null && !f.fromEmail ? f.code : null;
+  }
+
+  set _error(AuthErrorCode? v) => v == null ? ref.read(loginFailureProvider.notifier).clear() : ref.read(loginFailureProvider.notifier).show(false, v);
 
   Future<void> _signIn(AuthProviderKind kind) async {
     setState(() => _error = null);
@@ -41,6 +46,7 @@ class _ProviderSignInSectionState extends ConsumerState<ProviderSignInSection> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(loginFailureProvider);
     final t = context.tokens;
     final busy = ref.watch(authControllerProvider).busy;
     Widget button(AuthProviderKind kind) {

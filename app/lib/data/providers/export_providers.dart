@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart' show getTemporaryDirectory;
 
 import '../../core/router/guards.dart' show sessionProvider;
 import '../export/export_leftovers.dart';
+import '../export/import_limits.dart';
 import '../export/json_export.dart';
 import '../export/note_export.dart';
 import '../export/local_note_file_sink.dart';
@@ -62,6 +63,16 @@ final workspaceExportSizeProvider = Provider<WorkspaceSizeEstimator>((ref) => (i
       final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: now);
       final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
       return estimateArchiveBytes(buildArchive(data, include: include, format: format, hiddenNoteIds: hidden));
+    });
+
+/// Phần nào của gói sắp xuất mà bộ nhập không nhận (Q345). Ghi đè được trong test.
+typedef WorkspaceLimitChecker = Future<List<ImportLimitIssue>> Function(ExportInclude include, ExportFormat format);
+
+final workspaceImportLimitsProvider = Provider<WorkspaceLimitChecker>((ref) => (include, format) async {
+      final name = ref.read(currentWorkspaceProvider)?.name ?? 'Không gian';
+      final data = await exportWorkspace(ref.read(appDatabaseProvider), workspaceName: name, now: ref.read(clockProvider)());
+      final hidden = {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.hidesContent) e.key};
+      return importLimitIssues(data, include: include, format: format, hiddenNoteIds: hidden);
     });
 
 final workspaceArchiveRunnerProvider = Provider<WorkspaceArchiveRunner>((ref) => (include, format) async {

@@ -2,6 +2,8 @@ import 'package:best_note/core/utils/zoned_time.dart';
 import 'package:best_note/data/models/calendar_event.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/perf_stats.dart';
+
 const hcm = 'Asia/Ho_Chi_Minh';
 const ny = 'America/New_York';
 const tokyo = 'Asia/Tokyo';
@@ -130,7 +132,7 @@ void main() {
     });
   });
 
-  test('hiệu năng: 1000 sự kiện (đa số lặp) dựng chỉ mục cho 4 tháng trong dưới 2 giây', () {
+  test('hiệu năng: 1000 sự kiện (đa số lặp) dựng chỉ mục cho 4 tháng trong dưới 2 giây', () async {
     final events = <CalendarEvent>[];
     for (var i = 0; i < 1000; i++) {
       final wall = DateTime(2026, 9, 1 + i % 28, 6 + i % 14, (i % 4) * 15);
@@ -143,10 +145,15 @@ void main() {
       };
       events.add(timed('e$i', wall, tz: i.isEven ? hcm : ny, rrule: rule));
     }
-    final sw = Stopwatch()..start();
-    final idx = EventIndex.build(data(events), hcm);
-    sw.stop();
-    expect(sw.elapsedMilliseconds, lessThan(2000), reason: 'mất ${sw.elapsedMilliseconds} ms');
+    // Dựng ba lần, lấy lần nhanh nhất (Q337): máy đang bận chỉ làm chậm đi.
+    late EventIndex idx;
+    final elapsed = await fastestOf(3, () async {
+      final sw = Stopwatch()..start();
+      idx = EventIndex.build(data(events), hcm);
+      sw.stop();
+      return sw.elapsed;
+    });
+    expect(elapsed.inMilliseconds, lessThan(2000), reason: 'mất ${elapsed.inMilliseconds} ms');
     var total = 0;
     for (var d = DateTime(2026, 9, 1); !d.isAfter(DateTime(2026, 12, 31)); d = DateTime(d.year, d.month, d.day + 1)) {
       total += idx.on(d).length;

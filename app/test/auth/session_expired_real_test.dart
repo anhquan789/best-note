@@ -143,6 +143,26 @@ void main() {
     expect(find.byKey(const Key('expired-error')), findsOneWidget);
   });
 
+  // Q348: đăng nhập lại hỏng vì nhà cung cấp chưa bật / tài khoản bị khóa / đăng nhập nhầm tài khoản / lỗi lạ: nói rõ, không mã thô, thử lại được.
+  for (final c in [('operation-not-allowed', 'chưa được cấu hình'), ('user-disabled', 'khóa'), ('internal-error', 'chưa thành công')]) {
+    testWidgets('đăng nhập lại hỏng (${c.$1}): báo rõ, không mã thô, nút bấm lại được', (tester) async {
+      final r = await boot(tester, signedWith: AuthProviderKind.google);
+      gw.failNext(c.$1);
+      await tester.tap(find.byKey(const Key('expired-continue-google')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(r.state.uri.path, '/session-expired');
+      final text = tester.widget<Text>(find.byKey(const Key('expired-error'))).data!;
+      expect(text, contains(c.$2));
+      expect(RegExp(r'operation-not-allowed|user-disabled|internal-error|Exception').hasMatch(text), isFalse, reason: text);
+      final before = google.calls;
+      await tester.tap(find.byKey(const Key('expired-continue-google')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(google.calls, greaterThan(before));
+    });
+  }
+
   testWidgets('tài khoản mật khẩu hoặc chưa biết tài khoản nào: không có nút nhà cung cấp, chỉ "Dùng tài khoản khác"', (tester) async {
     await boot(tester, signedWith: AuthProviderKind.password);
     expect(find.byKey(const Key('expired-continue-google')), findsNothing);

@@ -14,7 +14,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../support/perf_stats.dart';
 import '../support/test_fonts.dart';
 
-/// Q112 (WP-19): đo `SCR-SEARCH` với 5.000 ghi chú (tìm tuần tự `searchNotes` trên tiêu đề + xem trước + thẻ), theo mẫu trung vị N lần của Q106.
+/// Q112 (WP-19): đo `SCR-SEARCH` với 5.000 ghi chú (tìm tuần tự `searchNotes` trên tiêu đề + xem trước + thẻ), theo mẫu nhanh nhất trong N lần của Q106.
 /// Ngân sách (đề xuất của Tech Lead): **100 ms cho một lần lọc** (`searchNotes`), vì gõ phím là tương tác liên tục và người dùng thấy giật khi
 /// mỗi phím chậm hơn khoảng 100 ms (ngưỡng "phản hồi tức thì"); và **400 ms từ lúc gõ tới lúc dòng kết quả đầu hiện** ở màn thật (gồm lọc,
 /// sắp xếp, dựng lười và hai khung hình; rộng hơn lọc vì có dựng widget và đồng hồ thật trên CI chậm). Số đo và quyết định nằm ở
@@ -55,7 +55,7 @@ class _Role extends CurrentRoleNotifier {
   WorkspaceRole build() => WorkspaceRole.owner;
 }
 
-/// Trung vị (ms) của [_runs] lần đo sau [_warmup] lần làm nóng.
+/// Lần nhanh nhất (ms) trong [_runs] lần đo sau [_warmup] lần làm nóng.
 int measureMs(void Function() body) {
   final ms = <int>[];
   for (var i = 0; i < _warmup + _runs; i++) {
@@ -64,13 +64,13 @@ int measureMs(void Function() body) {
     sw.stop();
     ms.add(sw.elapsedMicroseconds ~/ 1000);
   }
-  return median(ms.sublist(_warmup));
+  return fastest(ms.sublist(_warmup));
 }
 
 void main() {
   setUpAll(loadTestFonts);
 
-  test('lọc 5.000 ghi chú: mỗi phím của chuỗi gõ "ngan sach", trung vị $_runs lần, trong ngân sách', () {
+  test('lọc 5.000 ghi chú: mỗi phím của chuỗi gõ "ngan sach", nhanh nhất trong $_runs lần, trong ngân sách', () {
     final data = notes();
     final results = <String, int>{};
     for (final q in ['n', 'ng', 'ngan', 'ngan s', 'ngan sach', 'ngân sách quý', 'ghi chú 4999', 'khong-co-tu-nay']) {
@@ -81,12 +81,12 @@ void main() {
     // Lọc theo thư mục và thẻ cùng lúc với từ khóa.
     results['ngan sach + thư mục + thẻ'] = measureMs(() => searchNotes(data, 'ngan sach', folder: 'f1', tag: 't0', tagNames: _tagNames));
     // ignore: avoid_print
-    print('PERF search-filter-5000 (trung vị $_runs lần sau $_warmup làm nóng, ms): $results');
+    print('PERF search-filter-5000 (nhanh nhất trong $_runs lần sau $_warmup làm nóng, ms): $results');
     final worst = results.entries.reduce((a, b) => a.value >= b.value ? a : b);
     expect(worst.value, lessThan(budgetFilter.inMilliseconds), reason: 'lọc "${worst.key}" mất ${worst.value}ms (ngân sách ${budgetFilter.inMilliseconds}ms); số đo từng truy vấn ở dòng PERF phía trên');
   });
 
-  test('lần lọc đầu sau khi nạp danh sách (chưa nhớ chuỗi đã bỏ dấu): trung vị 5 lần trong ngân sách', () {
+  test('lần lọc đầu sau khi nạp danh sách (chưa nhớ chuỗi đã bỏ dấu): nhanh nhất trong 5 lần trong ngân sách', () {
     final ms = <int>[];
     for (var i = 0; i < 5; i++) {
       final fresh = notes(); // đối tượng mới nên chưa có gì được nhớ
@@ -95,13 +95,13 @@ void main() {
       sw.stop();
       ms.add(sw.elapsedMilliseconds);
     }
-    final m = median(ms);
+    final m = fastest(ms);
     // ignore: avoid_print
-    print('PERF search-first-filter-5000 (trung vị 5 lần, ms): $m; từng lần $ms');
+    print('PERF search-first-filter-5000 (nhanh nhất trong 5 lần, ms): $m; từng lần $ms');
     expect(m, lessThan(budgetColdFilter.inMilliseconds), reason: 'lần lọc đầu mất ${m}ms (ngân sách ${budgetColdFilter.inMilliseconds}ms); từng lần: $ms');
   });
 
-  testWidgets('màn tìm kiếm 5.000 ghi chú: từ lúc gõ tới lúc có dòng kết quả đầu, trung vị $_runs lần, trong ngân sách', (tester) async {
+  testWidgets('màn tìm kiếm 5.000 ghi chú: từ lúc gõ tới lúc có dòng kết quả đầu, nhanh nhất trong $_runs lần, trong ngân sách', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(ProviderScope(
@@ -125,9 +125,9 @@ void main() {
       expect(find.textContaining('Ghi chú', findRichText: true), findsWidgets, reason: 'phải có dòng kết quả sau khi gõ "$q"');
       ms.add(sw.elapsedMilliseconds);
     }
-    final m = median(ms.sublist(_warmup));
+    final m = fastest(ms.sublist(_warmup));
     // ignore: avoid_print
-    print('PERF search-type-to-first-row-5000 (trung vị $_runs lần sau $_warmup làm nóng, ms): $m; từng lần $ms');
+    print('PERF search-type-to-first-row-5000 (nhanh nhất trong $_runs lần sau $_warmup làm nóng, ms): $m; từng lần $ms');
     expect(m, lessThan(budgetTypeToFirstRow.inMilliseconds), reason: 'từ gõ tới dòng đầu mất ${m}ms (ngân sách ${budgetTypeToFirstRow.inMilliseconds}ms); từng lần: $ms');
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));

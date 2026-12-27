@@ -11,6 +11,7 @@ import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
 import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/state_block.dart';
+import '../../data/export/import_limits.dart';
 import '../../data/export/note_export.dart';
 import '../../data/export/note_file_sink.dart' show ExportFileException;
 import '../../l10n/error_l10n.dart';
@@ -20,6 +21,7 @@ import '../../data/providers/workspace_admin_providers.dart';
 import 'prefs_widgets.dart';
 import 'settings_more_widgets.dart';
 import 'subpage_scaffold.dart';
+import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n.dart';
 import 'settings_l10n.dart';
 
@@ -41,6 +43,7 @@ class _ExportPageState extends ConsumerState<ExportPage> {
   ExportedNote? _file;
   String? _msg;
   Future<int>? _estimate;
+  Future<List<ImportLimitIssue>>? _limits;
 
   @override
   void initState() {
@@ -50,7 +53,9 @@ class _ExportPageState extends ConsumerState<ExportPage> {
 
   /// Tính lại dung lượng ước tính khi lựa chọn hoặc định dạng đổi; không chọn gì thì khỏi tính.
   void _refreshEstimate() {
-    _estimate = (_include.notes || _include.events) ? ref.read(workspaceExportSizeProvider)(_include, _format) : null;
+    final any = _include.notes || _include.events;
+    _estimate = any ? ref.read(workspaceExportSizeProvider)(_include, _format) : null;
+    _limits = any ? ref.read(workspaceImportLimitsProvider)(_include, _format) : null;
   }
 
   Future<void> _create() async {
@@ -146,6 +151,17 @@ class _ExportPageState extends ConsumerState<ExportPage> {
                   ? const SizedBox.shrink()
                   : Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: NoteBox(tone: NoteTone.warn, icon: 'alert', text: context.l10n.settingsPrefsExportTooBig(maxImportBytes ~/ (1024 * 1024)))),
             ),
+            // Phần bộ nhập không nhận (Q345): nói trước, vẫn cho xuất.
+            FutureBuilder<List<ImportLimitIssue>>(
+              future: _limits,
+              builder: (context, s) {
+                final issues = s.data ?? const <ImportLimitIssue>[];
+                if (issues.isEmpty) return const SizedBox.shrink();
+                final l = context.l10n;
+                final text = [for (final i in issues) _limitLine(l, i), l.exportLimitKeep].join('\n');
+                return Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: NoteBox(key: const Key('export-limits'), tone: NoteTone.warn, icon: 'alert', text: text));
+              },
+            ),
             const SizedBox(height: AppTokens.s4),
             NoteBox(key: Key('export-locked-note'), tone: NoteTone.info, icon: 'lock', text: context.l10n.settingsPrefsExportLocked),
             const SizedBox(height: AppTokens.s2),
@@ -206,6 +222,15 @@ class _ExportPageState extends ConsumerState<ExportPage> {
     );
   }
 }
+
+String _limitLine(AppLocalizations l, ImportLimitIssue i) => switch (i.limit) {
+      ImportLimit.notes => l.exportLimitNotes(i.count, i.max),
+      ImportLimit.events => l.exportLimitEvents(i.count, i.max),
+      ImportLimit.tasks => l.exportLimitTasks(i.count, i.max),
+      ImportLimit.templates => l.exportLimitTemplates(i.count, i.max),
+      ImportLimit.zipEntries => l.exportLimitFiles(i.count, i.max),
+      ImportLimit.hugeNotes => l.exportLimitHuge(i.count, i.max),
+    };
 
 /// Khối "Dung lượng ước tính" (SCR-SET-EXPORT): "~ 1,9 MB" theo lựa chọn; "Chưa chọn gì" khi không chọn mục nào.
 class _EstimateCard extends StatelessWidget {
