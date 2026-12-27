@@ -147,6 +147,7 @@
 | [invite-deep-link](invite-deep-link/README.md) | Liên kết mời dạng scheme riêng của app (Q194, phần còn lại của A4) |  |  |
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
 | [keep-rejected-personal](keep-rejected-personal/README.md) | Không còn quyền sửa: giữ bản của mình ở không gian cá nhân |  |  |
+| [kept-damaged-files](kept-damaged-files/README.md) | Bản dữ liệu hỏng được giữ lại (Q340) |  |  |
 | [large-text-profile](large-text-profile/README.md) | Hồ sơ ở cỡ chữ lớn (200%) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |

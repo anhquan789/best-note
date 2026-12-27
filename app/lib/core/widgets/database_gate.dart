@@ -10,6 +10,7 @@ import '../../data/providers/rescue_providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../theme/tokens.dart';
 import 'app_widgets.dart';
+import 'rescue_share.dart';
 import 'state_block.dart';
 
 /// Chưa mở được cơ sở dữ liệu trên máy thì thay cả app bằng màn nói rõ lý do và nút thử lại (Q325): không để hiện màn trắng hay thư viện
@@ -86,31 +87,7 @@ class _RescueBlockState extends ConsumerState<_RescueBlock> {
       _lines = [l.dbRescueBusy];
       _confirm = false;
     });
-    List<String> lines;
-    Rescue? done;
-    var saved = false;
-    try {
-      final r = await run();
-      final file = r.file;
-      final lost = [
-        if (r.unreadable > 0) l.dbRescueLost(r.unreadable),
-        if (r.unknownLost) l.dbRescueLostUnknown,
-        if (r.partial > 0) l.dbRescuePartial(r.partial),
-        if (r.locked > 0) l.dbRescueLocked(r.locked),
-      ];
-      if (file == null) {
-        lines = [l.dbRescueNothing, ...lost];
-        done = r;
-      } else if (sink != null && await sink.share(file, origin: origin)) {
-        lines = [l.dbRescueDone(r.notes, r.events, r.tasks), ...lost];
-        done = r;
-        saved = true;
-      } else {
-        lines = [l.dbRescueCancelled];
-      }
-    } catch (_) {
-      lines = [l.dbRescueFail];
-    }
+    final (:lines, :done, :saved) = await rescueAndShare(run, sink, l, origin: origin);
     if (mounted) {
       setState(() {
         _busy = false;
