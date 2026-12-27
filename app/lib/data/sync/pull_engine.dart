@@ -8,6 +8,7 @@ import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/folder.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
+import '../providers/tags_providers.dart' show maxTagName;
 import 'note_merge.dart' show documentFromPayload;
 import 'payloads.dart' show eventFromPayload, eventNoteKey, taskFromPayload;
 import 'remote_gateway.dart' show RemoteUnavailable;
@@ -314,14 +315,32 @@ class PullEngine {
     final name = data['name'];
     if (name is! String || name.isEmpty) throw const FormatException('tag');
     final color = data['colorIndex'] is int ? data['colorIndex']! as int : 0;
+    final shown = await _tagName(id, name);
     if (existing == null) {
-      await db.tags.insert(Tag(id: id, name: name, colorIndex: color, count: 0));
-    } else if (!force && existing.name == name && existing.colorIndex == color) {
+      await db.tags.insert(Tag(id: id, name: shown, colorIndex: color, count: 0));
+    } else if (!force && existing.name == shown && existing.colorIndex == color) {
       return _Outcome.unchanged;
     } else {
-      await db.tags.update(id, name: name, colorIndex: color);
+      await db.tags.update(id, name: shown, colorIndex: color);
     }
     return _Outcome.applied;
+  }
+
+  /// Tên để lưu cho thẻ [id] có tên [name] trên máy chủ. Trên máy tên thẻ là duy nhất, mà hai máy có thể cùng tạo một tên khi chưa đồng bộ:
+  /// giữ cả hai (bỏ một là ghi chú mất thẻ), thẻ có mã nhỏ hơn giữ tên gốc, thẻ kia kèm đuôi lấy từ mã nên máy nào cũng ra như nhau.
+  /// Đuôi chỉ là cách hiện trên máy, không gửi đi (Q370).
+  Future<String> _tagName(String id, String name) async {
+    Future<TagRow?> holder(String n) => (db.select(db.tagRows)..where((t) => t.workspaceId.equals(db.workspaceId) & t.name.equals(n) & t.id.equals(id).not())).getSingleOrNull();
+    final other = await holder(name);
+    if (other == null) return name;
+    String suffixed(String of) {
+      final tail = ' (${of.length <= 4 ? of : of.substring(of.length - 4)})';
+      return '${String.fromCharCodes(name.runes.take(maxTagName - tail.length))}$tail';
+    }
+
+    if (other.id.compareTo(id) < 0) return suffixed(id);
+    await db.tags.update(other.id, name: suffixed(other.id));
+    return name;
   }
 
   Future<_Outcome> _template(DocSnap d, {bool force = false}) async {
