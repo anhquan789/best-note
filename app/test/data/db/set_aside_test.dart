@@ -112,6 +112,36 @@ void main() {
     expect(entries(), [name, '$name.damaged-20261227-030405']);
   });
 
+  test('chỉ còn việc bỏ đuôi mà không đổi được tên thư mục: vẫn mở được app, tệp mới còn nguyên', () async {
+    final bytes = damaged();
+    Future<void> cut(FileSystemEntity from, String to) async {
+      if (from is Directory) throw const FileSystemException('busy');
+      await from.rename(to);
+    }
+
+    await setAsideDatabase(dir, name, now: now, rename: cut);
+    file(name).writeAsStringSync('tep-moi');
+    await finishSetAside(dir, name, rename: cut); // không ném: mọi tệp cũ đã ở chỗ giữ lại
+    expect(file(name).readAsStringSync(), 'tep-moi');
+    expectKept(kept().single, bytes);
+  });
+
+  test('nhật ký cũ chưa chuyển được thì KHÔNG mở tệp mới cạnh nó', () async {
+    final bytes = damaged();
+    var i = 0;
+    await expectLater(
+      setAsideDatabase(dir, name, now: now, rename: (from, to) async {
+        if (i++ == 1) throw StateError('killed');
+        await from.rename(to);
+      }),
+      throwsStateError,
+    );
+    await expectLater(finishSetAside(dir, name, rename: (_, _) async => throw const FileSystemException('busy')), throwsA(isA<FileSystemException>()));
+    expect(file(name).readAsBytesSync(), bytes);
+    await finishSetAside(dir, name);
+    expectKept(kept().single, bytes);
+  });
+
   test('phần cứu đếm số thay đổi chưa gửi; không đọc được thì để trống', () async {
     final temp = Directory('${dir.path}/tmp')..createSync();
     final f = file('a.sqlite');

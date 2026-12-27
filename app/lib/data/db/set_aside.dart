@@ -46,7 +46,7 @@ Future<void> setAsideDatabase(Directory dir, String name, {required DateTime now
 }
 
 /// Làm nốt lần đổi chỗ bị tắt giữa chừng. Gọi TRƯỚC khi mở tệp [name].
-Future<void> finishSetAside(Directory dir, String name) async {
+Future<void> finishSetAside(Directory dir, String name, {Rename rename = _defaultRename}) async {
   if (!await dir.exists()) return;
   final prefix = '$name.damaged-';
   final pending = [
@@ -62,9 +62,9 @@ Future<void> finishSetAside(Directory dir, String name) async {
     if (!await File(_path(work, name)).exists()) {
       for (final s in _suffixes) {
         final from = File(_path(dir, '$name$s')), to = _path(work, '$name$s');
-        if (await from.exists() && !await File(to).exists()) await from.rename(to);
+        if (await from.exists() && !await File(to).exists()) await rename(from, to);
       }
     }
-    await work.rename(work.path.substring(0, work.path.length - _moving.length));
+    await rename(work, work.path.substring(0, work.path.length - _moving.length));
   }
 }
