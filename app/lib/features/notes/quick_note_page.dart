@@ -172,7 +172,7 @@ class _QuickNotePageState extends ConsumerState<QuickNotePage> with WidgetsBindi
   void _clear() {
     final old = _ctl.text;
     _setText('');
-    _toast(context.l10n.quickCleared, action: SnackBarAction(label: context.l10n.noteActUndo, onPressed: () => _setText(old)));
+    _toast(context.l10n.quickCleared, action: SnackBarAction(label: context.l10n.noteActUndo, onPressed: () => mounted ? _setText(old) : _store(old))); // đã rời màn: chữ quay lại nháp
   }
 
   @override

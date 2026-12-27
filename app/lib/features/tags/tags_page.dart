@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/min_height.dart';
 import '../../core/widgets/app_snack_bar.dart';
@@ -34,6 +36,8 @@ class TagsPage extends ConsumerStatefulWidget {
 }
 
 class _TagsPageState extends ConsumerState<TagsPage> {
+  ScaffoldMessengerState? _pickColorAt; // nơi đang hiện thông báo mang nút "Chọn màu"; null khi không hiện
+  Object? _pickColorBar;
   final _q = TextEditingController();
   bool _cloud = false;
   String _open = '';
@@ -47,13 +51,20 @@ class _TagsPageState extends ConsumerState<TagsPage> {
   @override
   void dispose() {
     _q.dispose();
+    // Nút "Chọn màu" mở bảng ngay trên trang này: rời trang thì cất thông báo, không để lại nút bấm không làm gì.
+    final at = _pickColorAt;
+    if (at != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (at.mounted) at.hideCurrentSnackBar();
+      });
+    }
     super.dispose();
   }
 
-  void _toast(String m, {SnackBarAction? action}) {
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason> _toast(String m, {SnackBarAction? action}) {
     final bar = ScaffoldMessenger.of(context);
     bar.hideCurrentSnackBar();
-    showAppSnackBar(bar, m, action: action);
+    return showAppSnackBar(bar, m, action: action);
   }
 
   Future<bool> _run(Future<void> Function() op) async {
@@ -74,7 +85,14 @@ class _TagsPageState extends ConsumerState<TagsPage> {
     if (!ok || !mounted || created == null) return;
     _q.clear();
     final tag = created!;
-    _toast(context.l10n.tagsCreated(tag.name), action: SnackBarAction(label: context.l10n.tagsPickColor, onPressed: () => _edit(tag)));
+    final bar = _toast(context.l10n.tagsCreated(tag.name), action: SnackBarAction(label: context.l10n.tagsPickColor, onPressed: () {
+      if (mounted) _edit(tag);
+    }));
+    _pickColorAt = ScaffoldMessenger.of(context);
+    _pickColorBar = bar;
+    unawaited(bar.closed.then((_) {
+      if (identical(_pickColorBar, bar)) _pickColorAt = null;
+    }));
   }
 
   Future<void> _edit(Tag tag) async {

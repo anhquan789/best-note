@@ -105,7 +105,7 @@ class _FolderRow extends ConsumerWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(context.l10n.smartFolderName(folder), style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
-                  Text(summary, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+                  Text(summary, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                 ]),
               ),
               const SizedBox(width: AppTokens.s2),

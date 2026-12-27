@@ -10,7 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../meeting/event_note_series.dart';
 
-import '../storage/local_files.dart';
+import 'attachments_providers.dart' show localFileRemoverProvider;
 import '../../core/utils/note_links.dart' show linkToken;
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
@@ -31,7 +31,7 @@ import 'workspace_guard_providers.dart' show lostWorkspaceIdsProvider;
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider), removeFiles: deleteLocalFiles);
+    return DriftNoteDocumentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider), removeFiles: ref.read(localFileRemoverProvider));
   }
   return FakeNoteDocumentsRepository();
 });

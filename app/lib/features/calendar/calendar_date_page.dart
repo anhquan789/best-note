@@ -155,7 +155,7 @@ class _DateViewState extends ConsumerState<_DateView> {
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
-                    child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.2))),
+                    child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.2))),
                   ),
                 ),
                 _IconButton(icon: 'chevron_l', label: context.l10n.dayPrevDay, onTap: () => _shift(-1)),
@@ -228,7 +228,8 @@ class _Week extends StatelessWidget {
     final start = weekStart(day, firstDay: firstDay);
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppTokens.s3, AppTokens.sHalf, AppTokens.s3, AppTokens.s2),
-      child: Row(children: [
+      // Dải 7 ngày dày đặc, giống lưới tháng: chữ trong ô không phóng quá 1.3 lần (Q347).
+      child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: Row(children: [
         for (var i = 0; i < 7; i++)
           Builder(builder: (_) {
             final d = addDays(start, i);
@@ -264,7 +265,7 @@ class _Week extends StatelessWidget {
               ),
             );
           }),
-      ]),
+      ])),
     );
   }
 }
@@ -389,7 +390,7 @@ class _Main extends ConsumerWidget {
               child: Row(children: [
                 AppIcon(preview.isEmpty && canEdit ? 'plus' : 'note', color: t.ink3),
                 const SizedBox(width: AppTokens.s3),
-                Expanded(child: Text(preview.isEmpty ? none : preview, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(preview.isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w700))),
+                Expanded(child: Text(preview.isEmpty ? none : preview, style: ts(preview.isEmpty ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w700))),
               ]),
             ),
           ),

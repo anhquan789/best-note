@@ -32,7 +32,8 @@ class WelcomePage extends ConsumerWidget {
                     const SizedBox(height: AppTokens.s2),
                     Text(context.l10n.authWelcomeLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                     const SizedBox(height: AppTokens.s5),
-                    const Center(child: _PhonePreview()),
+                    // Hình mô phỏng màn Ghi chú: là tranh minh họa nên không phóng chữ theo cỡ chữ hệ thống (Q342).
+                    Center(child: MediaQuery.withNoTextScaling(child: const _PhonePreview())),
                     const SizedBox(height: AppTokens.s3),
                     Center(
                       child: Row(
@@ -40,31 +41,31 @@ class WelcomePage extends ConsumerWidget {
                         children: [
                           AppIcon.sm('clock', color: t.ink2),
                           const SizedBox(width: AppTokens.s1h),
-                          Flexible(child: Text(context.l10n.authWelcomeDate, style: ts(t.ink2, AppTokens.tSm), overflow: TextOverflow.ellipsis)),
+                          Flexible(child: Text(context.l10n.authWelcomeDate, style: ts(t.ink2, AppTokens.tSm))),
                         ],
                       ),
                     ),
                     const SizedBox(height: AppTokens.d18),
                     Container(
-                      height: AppTokens.d56,
+                      constraints: const BoxConstraints(minHeight: AppTokens.d56),
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
                       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Row(
                         children: [
                           AppIcon('globe', color: t.primary),
                           const SizedBox(width: AppTokens.s3),
+                          // Đủ chỗ thì nằm một hàng; chữ lớn thì "Đổi ngôn ngữ" xuống hàng dưới, không cắt chữ (Q347).
                           Expanded(
-                            child: Text.rich(
-                              TextSpan(children: [
-                                TextSpan(text: context.l10n.authWelcomeLangLabel, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
-                                TextSpan(text: 'Tiếng Việt', style: ts(t.primary, AppTokens.tBody, w: FontWeight.w800)),
-                              ]),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
+                            child: Wrap(alignment: WrapAlignment.spaceBetween, spacing: AppTokens.s2, children: [
+                              Text.rich(
+                                TextSpan(children: [
+                                  TextSpan(text: context.l10n.authWelcomeLangLabel, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
+                                  TextSpan(text: 'Tiếng Việt', style: ts(t.primary, AppTokens.tBody, w: FontWeight.w800)),
+                                ]),
+                              ),
+                              Text(context.l10n.authWelcomeChangeLang, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
+                            ]),
                           ),
-                          const SizedBox(width: AppTokens.s2),
-                          Text(context.l10n.authWelcomeChangeLang, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
                         ],
                       ),
                     ),

@@ -1,4 +1,7 @@
+import 'package:best_note/bootstrap.dart';
 import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/router/app_router.dart';
+import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -30,6 +33,7 @@ import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/cut_texts.dart';
+import '../support/route_sweep.dart';
 import '../support/test_fonts.dart';
 
 /// Q310: các màn đầy đủ ở 320 px, chữ 200%, tiếng Việt và Nhật: không tràn, câu cảnh báo/lỗi/nút không bị cắt. Tên người dùng đặt được rút gọn.
@@ -150,4 +154,76 @@ void main() {
   screen('cài đặt', () => const SettingsPage());
   screen('đồng bộ', () => const SyncStatusPage());
   screen('đồng bộ: mục chờ gửi', () => const SyncPendingPage());
+
+  // Q347: duyệt MỌI route của app ở 200%, 300 px và 402 px: chữ không bị ép thấp hơn chiều cao cần / không bị cắt số dòng.
+  // Màn nào cắt chữ thì test đỏ và liệt kê màn + chữ. Chỗ cố ý không sửa nằm trong [_sweepExcluded] kèm lý do.
+  for (final lang in ['vi', 'en', 'ja']) {
+    testWidgets('mọi route ở $lang, 200%, 300 và 402 px: không có chữ bị cắt', (tester) async {
+      final userText = (await tester.runAsync(_userTexts))!;
+      SharedPreferences.setMockInitialValues({});
+      final probeSp = await SharedPreferences.getInstance();
+      final probe = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(probeSp)]);
+      addTearDown(probe.dispose);
+      final paths = {for (final p in routePaths(probe.read(routerProvider).configuration.routes)) fillRoute(p)}.toList()..sort();
+      expect(paths.length, greaterThan(100));
+      final failures = <String>[];
+      for (final width in [300.0, 402.0]) {
+        for (final path in paths) {
+          final session = routeSweepSessions.firstWhere((s) => guardRedirect(s, Uri.parse(path)) == null, orElse: () => routeSweepSessions.first);
+          tester.view.physicalSize = Size(width, 874);
+          tester.view.devicePixelRatio = 1;
+          final prev = FlutterError.onError;
+          addTearDown(() => FlutterError.onError = prev);
+          FlutterError.onError = (_) {}; // tràn ngang đã có test Q57; ở đây chỉ đo chữ bị cắt
+          try {
+          SharedPreferences.setMockInitialValues({'pref.language': lang, 'pref.textScale': 200});
+          final sp = await SharedPreferences.getInstance();
+          await tester.pumpWidget(ProviderScope(
+            retry: (_, _) => null,
+            overrides: [sharedPreferencesProvider.overrideWithValue(sp), sessionProvider.overrideWith(() => FixedSession(session))],
+            child: const BestNoteApp(),
+          ));
+          await tester.pump(const Duration(milliseconds: 500));
+          final router = ProviderScope.containerOf(tester.element(find.byType(BestNoteApp))).read(routerProvider);
+          router.go(path);
+          for (var i = 0; i < 5; i++) {
+            await tester.pump(const Duration(milliseconds: 300));
+          }
+          if (router.routerDelegate.currentConfiguration.uri.path == Uri.parse(path).path) {
+            // Gợi ý (hint) của ô nhập một dòng: gõ vào là mất, cắt bằng dấu … là chủ ý.
+            final hints = [
+              for (final f in tester.widgetList<TextField>(find.byType(TextField, skipOffstage: false)))
+                if ((f.maxLines ?? 1) == 1) ...[f.decoration?.hintText, f.decoration?.labelText],
+            ].whereType<String>().where((h) => h.isNotEmpty);
+            for (final t in cutTexts(tester, find.byType(BestNoteApp), [...userText, ...hints])) {
+              final text = t.replaceAll('\n', ' ');
+              if (!_glyph.hasMatch(text) && !_sweepExcluded.any((e) => e.matches(path, text))) failures.add('[$lang ${width.round()}] $path: "$text"');
+            }
+          }
+          } catch (e) {
+            failures.add('[$lang ${width.round()}] $path: NGOẠI LỆ ${e.toString().split('\n').first}');
+          }
+          tester.takeException();
+          FlutterError.onError = prev;
+          await tester.pumpWidget(const SizedBox());
+          await tester.pump(const Duration(seconds: 3));
+          tester.takeException();
+        }
+      }
+      final found = failures.toSet().toList()..sort();
+      expect(found, isEmpty, reason: found.join('\n'));
+    }, timeout: const Timeout(Duration(minutes: 30)));
+  }
 }
+
+/// Chữ cố ý không sửa: tranh minh họa, chữ cái đại diện... Mỗi mục có LÝ DO.
+class _Excluded {
+  const _Excluded(this.route, this.text, this.reason);
+  final Pattern route, text;
+  final String reason;
+  bool matches(String r, String t) => r.contains(route) && t.contains(text);
+}
+
+/// Chữ cái đại diện (avatar "Q", "S", "Aa") và số thứ tự trong vòng tròn cố định ("1", "2", "3"): hình tròn cố định là chủ ý, chữ đã có tên trong trình đọc màn hình.
+final _glyph = RegExp(r'^\S{1,2}$');
+const _sweepExcluded = <_Excluded>[];

@@ -94,7 +94,7 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppTokens.s2),
-                  child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.2))),
+                  child: Semantics(header: true, child: Text('${labels.dayLabel(_day)}${isToday ? ' · ${context.l10n.dayToday}' : ''}', style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.2))),
                 ),
               ),
               _IconBtn(icon: 'chevron_l', label: context.l10n.dayPrevDay, onTap: () => _shift(-1)),

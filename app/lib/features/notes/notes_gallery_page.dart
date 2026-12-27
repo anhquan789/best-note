@@ -69,8 +69,8 @@ class NotesGalleryPage extends ConsumerWidget {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SizedBox(
-            height: AppTokens.touchLg,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             child: Row(children: [
               Semantics(
                 button: true,
@@ -217,7 +217,7 @@ class _Card extends StatelessWidget {
                 const SizedBox(height: AppTokens.s1),
                 Row(children: [
                   if (note.pinned) Padding(key: Key('gallery-pin-${note.id}'), padding: const EdgeInsets.only(right: AppTokens.s1), child: AppIcon.sm('pin', color: t.accent)),
-                  Expanded(child: NoteTimeLabel(note: note, builder: (context, label) => Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs)))),
+                  Expanded(child: NoteTimeLabel(note: note, builder: (context, label) => Text(label, style: ts(t.ink3, AppTokens.tXs)))),
                 ]),
               ]),
             ),

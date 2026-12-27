@@ -1,12 +1,18 @@
+import 'dart:io' show Directory;
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
+import '../drift/attachment_cleanup.dart';
 import '../drift/drift_attachments_repository.dart';
+import '../storage/attachment_files.dart';
+import '../storage/attachment_references.dart';
 import '../fake/fake_attachments_repository.dart';
 import '../fake/fake_file_picker.dart';
 import '../models/note_attachment.dart';
 import '../repositories/attachments_repository.dart';
+import 'rescue_providers.dart' show databaseDirProvider;
 import '../repositories/file_picker_service.dart';
 import '../storage/file_picker_plugin.dart';
 import '../storage/local_file_picker.dart';
@@ -18,10 +24,20 @@ import '../../core/utils/ids.dart';
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final attachmentsRepositoryProvider = Provider<AttachmentsRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
-    return DriftAttachmentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider));
+    return DriftAttachmentsRepository(ref.watch(appDatabaseProvider), now: () => DateTime.now().toUtc(), actorId: () => ref.read(currentUserIdProvider), newId: newUuid, outbox: ref.watch(outboxRecorderProvider), removeFiles: ref.watch(localFileRemoverProvider));
   }
   return FakeAttachmentsRepository();
 });
+
+/// Thư mục kho tệp đính kèm hiện tại (đổi được trong test).
+final attachmentStoreDirProvider = Provider<Future<Directory> Function()>((_) => attachmentsStoreDir);
+
+/// Đường dẫn thật của tệp đính kèm [localPath] trên máy này (tìm theo tên khi thư mục app đã đổi chỗ, Q346).
+final attachmentFilePathProvider = FutureProvider.family<String, String>((ref, localPath) async => resolveAttachmentPath(localPath, await ref.read(attachmentStoreDirProvider)()));
+
+/// Xóa tệp cục bộ trong kho đính kèm (tệp bị gỡ, ghi chú xóa hẳn, bản chép của lần thêm lỗi), trừ tệp mà tài khoản khác trên máy còn dùng.
+/// Đường dẫn rỗng/không có thì bỏ qua; không bao giờ ném lỗi. Mọi nơi xóa tệp đính kèm phải đi qua đây.
+final localFileRemoverProvider = Provider<LocalFileRemover?>((ref) => (paths) => deleteUnreferencedFiles(ref.read(databaseDirProvider), paths));
 
 /// Bộ chọn tệp/ảnh của hệ điều hành. Release dùng bản thật (`file_picker`, sao chép tệp vào kho cục bộ `attachments/` của app);
 /// debug/test dùng `FakeFilePicker`. Không bao giờ null: không còn nút "chưa khả dụng" ở bản thật.
@@ -61,10 +77,21 @@ class AttachmentsNotifier extends AsyncNotifier<List<NoteAttachment>> {
   Future<NoteAttachment> add({required String name, required int sizeBytes, String localPath = ''}) => stayAlive(ref, () => _add(name: name, sizeBytes: sizeBytes, localPath: localPath));
 
   Future<NoteAttachment> _add({required String name, required int sizeBytes, String localPath = ''}) async {
-    _requireEdit();
-    final a = await _repo.add(noteId, name: name, sizeBytes: sizeBytes, localPath: localPath);
-    state = AsyncData([..._items, a]);
-    return a;
+    try {
+      _requireEdit();
+      final a = await _repo.add(noteId, name: name, sizeBytes: sizeBytes, localPath: localPath);
+      state = AsyncData([..._items, a]);
+      return a;
+    } catch (_) {
+      await discard(localPath); // không có bản ghi thì bản chép trong kho không còn ai dùng (Q341)
+      rethrow;
+    }
+  }
+
+  /// Bỏ bản chép trong kho của một tệp vừa chọn mà không được thêm (không phải ảnh, không đủ quyền, thêm lỗi). Lỗi xóa tệp bị nuốt.
+  Future<void> discard(String localPath) async {
+    if (localPath.isEmpty) return;
+    await AttachmentCleanup.removeAfterCommit(ref.read(localFileRemoverProvider), [localPath]);
   }
 
   /// Gỡ ngay (lạc quan); repository lỗi thì đặt tệp lại đúng vị trí cũ rồi ném lại lỗi.

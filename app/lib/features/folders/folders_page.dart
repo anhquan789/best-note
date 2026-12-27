@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../data/providers/with_loaded.dart';
 import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
@@ -31,8 +32,9 @@ class FoldersPage extends ConsumerWidget {
     showAppSnackBar(bar, m, action: action);
   }
 
-  Future<bool> _run(BuildContext context, Future<void> Function() op) async {
-    final gone = LateToast(context);
+  /// [late] dành cho nút trên thông báo: lấy sẵn lúc trang còn mở, vì bấm nút có thể là sau khi đã rời trang.
+  Future<bool> _run(BuildContext context, Future<void> Function() op, [LateToast? late]) async {
+    final gone = late ?? LateToast(context);
     try {
       await op();
       return true;
@@ -40,6 +42,12 @@ class FoldersPage extends ConsumerWidget {
       context.mounted ? _toast(context, context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
       return false;
     }
+  }
+
+  SnackBarAction _undoOrder(BuildContext context, List<String> before) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    final gone = LateToast(context);
+    return SnackBarAction(label: context.l10n.foldersUndo, onPressed: () => _run(context, () => withLoaded(container, foldersProvider, (n) => n.restoreOrder(before)), gone));
   }
 
   @override
@@ -80,7 +88,7 @@ class FoldersPage extends ConsumerWidget {
         final done = await notifier.move(f.id, delta);
         if (!done && context.mounted) _toast(context, (delta < 0 ? context.l10n.foldersAtTop : context.l10n.foldersAtBottom));
         if (done && context.mounted) {
-          _toast(context, context.l10n.foldersReordered, action: SnackBarAction(label: context.l10n.foldersUndo, onPressed: () => _run(context, () => notifier.restoreOrder(before))));
+          _toast(context, context.l10n.foldersReordered, action: _undoOrder(context, before));
         }
       });
       if (!moved) return;
@@ -91,7 +99,7 @@ class FoldersPage extends ConsumerWidget {
       final before = list.map((x) => x.id).toList();
       await _run(context, () async {
         if (await notifier.moveTo(before[from], to) && context.mounted) {
-          _toast(context, context.l10n.foldersReordered, action: SnackBarAction(label: context.l10n.foldersUndo, onPressed: () => _run(context, () => notifier.restoreOrder(before))));
+          _toast(context, context.l10n.foldersReordered, action: _undoOrder(context, before));
         }
       });
     }

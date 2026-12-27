@@ -59,17 +59,18 @@ class _MembersPageState extends ConsumerState<MembersPage> {
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!mounted) return;
-      _toast(context.l10n.withMember(m.name, (n) => context.l10n.membersPageRoleChanged(n, context.l10n.roleName(picked))), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(m.id, old, picked)));
+      final container = ProviderScope.containerOf(context, listen: false);
+      final late = LateToast(context);
+      _toast(context.l10n.withMember(m.name, (n) => context.l10n.membersPageRoleChanged(n, context.l10n.roleName(picked))), action: SnackBarAction(label: context.l10n.membersPageUndo, onPressed: () => _undo(container, late, m.id, old, picked)));
     } on MemberException catch (e) {
       mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
   }
 
   /// Hoàn tác chỉ khi vai trò vẫn là [applied] (vai trò mình vừa đặt); đã bị người khác đổi thì báo xung đột, không đè.
-  Future<void> _undo(String id, WorkspaceRole old, WorkspaceRole applied) async {
-    final gone = LateToast(context);
+  Future<void> _undo(ProviderContainer container, LateToast gone, String id, WorkspaceRole old, WorkspaceRole applied) async {
     try {
-      await ref.read(membersProvider.notifier).setRole(id, old, expected: applied);
+      await container.read(membersProvider.notifier).setRole(id, old, expected: applied);
     } on MemberException catch (e) {
       mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
@@ -177,8 +178,8 @@ class _MembersPageState extends ConsumerState<MembersPage> {
       body: SafeArea(
         bottom: false,
         child: Column(children: [
-          SizedBox(
-            height: AppTokens.touchLg,
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
             child: Row(children: [
               Semantics(
                 button: true,

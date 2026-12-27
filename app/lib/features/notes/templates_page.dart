@@ -1,4 +1,5 @@
 import '../../core/widgets/late_toast.dart';
+import '../../data/providers/with_loaded.dart';
 import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../core/widgets/app_snack_bar.dart';
@@ -45,8 +46,9 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
     showAppSnackBar(bar, m, action: action);
   }
 
-  Future<bool> _run(Future<void> Function() op) async {
-    final gone = LateToast(context);
+  /// [late] dành cho nút trên thông báo: lấy sẵn lúc trang còn mở, vì bấm nút có thể là sau khi đã rời trang.
+  Future<bool> _run(Future<void> Function() op, [LateToast? late]) async {
+    final gone = late ?? LateToast(context);
     try {
       await op();
       return true;
@@ -117,7 +119,9 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
         final ok = await _run(() async => removed = await notifier.delete(tp.id));
         if (ok && mounted && removed != null) {
           final r = removed!;
-          _toast(l10n.tplDeleted(r.template.name), action: SnackBarAction(label: l10n.noteActUndo, onPressed: () => _run(() => notifier.undoDelete(r.template, r.index))));
+          final container = ProviderScope.containerOf(this.context, listen: false);
+          final gone = LateToast(this.context);
+          _toast(l10n.tplDeleted(r.template.name), action: SnackBarAction(label: l10n.noteActUndo, onPressed: () => _run(() => withLoaded(container, templatesProvider, (n) => n.undoDelete(r.template, r.index)), gone)));
         }
       }
     }
@@ -205,8 +209,8 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                 child: Row(children: [
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(cur.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-                      Text(cur.description, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
+                      Text(cur.name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                      Text(cur.description, style: ts(t.ink3, AppTokens.tXs, h: 1.4)),
                     ]),
                   ),
                   const SizedBox(width: AppTokens.s3),
@@ -268,7 +272,7 @@ class _TemplateCard extends StatelessWidget {
             const SizedBox(width: AppTokens.s3),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(template.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
+                Text(template.name, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
                 Text(template.custom ? context.l10n.tplTeam : context.l10n.tplBuiltin, style: ts(t.ink3, AppTokens.tXs)),
               ]),
             ),

@@ -265,8 +265,8 @@ class _DeleteConfirmPageState extends ConsumerState<DeleteConfirmPage> with Sing
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: _verified ? () => setState(() => _typing = !_typing) : null,
-                child: SizedBox(
-                  height: AppTokens.touchMin,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: AppTokens.touchMin),
                   child: Center(child: Text(context.l10n.authDelConfirmTypeInstead, style: ts(t.primary, AppTokens.tLead, w: FontWeight.w700))),
                 ),
               ),

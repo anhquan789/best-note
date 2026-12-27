@@ -208,7 +208,8 @@ class _Strip extends StatelessWidget {
     final start = weekStart(selected, firstDay: firstDay);
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppTokens.s2, 0, AppTokens.s2, AppTokens.s2),
-      child: Row(children: [
+      // Dải 7 ngày dày đặc: chữ trong ô không phóng quá 1.3 lần (Q347).
+      child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: Row(children: [
         for (var i = 0; i < 7; i++)
           Builder(builder: (_) {
             final d = addDays(start, i);
@@ -236,7 +237,7 @@ class _Strip extends StatelessWidget {
               ),
             );
           }),
-      ]),
+      ])),
     );
   }
 }
