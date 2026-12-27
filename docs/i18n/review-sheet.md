@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3828 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3413; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3833 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3416; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3828 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (362)
+## Chuỗi có tham số hoặc số nhiều (364)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -436,8 +436,10 @@ Tổng: 3828 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `wsLostNoticeUnsent` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại. | You are no longer in “{name}”, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}} | 「{name}」のメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。 | {name}, {n} |  |
 | `wsLostNoticeUnknownUnsent` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại. | You are no longer in the space you had open, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}} | 開いていたスペースのメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。 | {n} |  |
 | `wsLostUnsentElsewhere` | ws | (nhóm: ws) | Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại. | You are no longer in a shared space. {n, plural, one{1 unsent change there was not kept.} other{{n} unsent changes there were not kept.}} | 共有スペースのメンバーではなくなりました。そのスペースの未送信の変更{n}件は保存されませんでした。 | {n} |  |
+| `importProgress` | import | (nhóm: import) | Đang nhập {done}/{total} | Importing {done}/{total} | インポート中 {done}/{total} | {done}, {total} |  |
+| `settingsPrefsExportTooBig` | settings | (nhóm: settings) | Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu. | This export is larger than {mb} MB, so the app cannot import it back yet. Leave some data out. | この書き出しは{mb}MBを超えるため、アプリに再インポートできません。一部のデータを除いてください。 | {mb} |  |
 
-## Còn lại (3413)
+## Còn lại (3416)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -1575,7 +1577,7 @@ Tổng: 3828 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `importCancel` | import | (nhóm: import) | Hủy | Cancel | キャンセル |  |  |
 | `importUndo` | import | (nhóm: import) | Hoàn tác | Undo | 元に戻す |  |  |
 | `importUndone` | import | (nhóm: import) | Đã hoàn tác lượt nhập: ghi chú vào thùng rác, sự kiện, việc và mẫu vừa tạo đã xóa. | Import undone: notes moved to the trash; the events, tasks and templates it created were deleted. | 読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。 |  |  |
-| `importErrTooLarge` | import | (nhóm: import) | Tệp quá lớn nên không nhập được (tối đa 5 MB, gói zip tối đa 20 MB sau khi giải nén). | The file is too large to import (up to 5 MB, or 20 MB once a zip is unpacked). | ファイルが大きすぎるため読み込めません（最大5MB、zipは解凍後20MBまで）。 |  |  |
+| `importErrTooLarge` | import | (nhóm: import) | Tệp quá lớn nên không nhập được (tối đa 50 MB, gói zip tối đa 100 MB sau khi giải nén). | The file is too large to import (50 MB at most, or 100 MB after unzipping a zip). | ファイルが大きすぎてインポートできません（最大50MB、ZIPは展開後100MBまで）。 |  |  |
 | `importErrType` | import | (nhóm: import) | Chỉ nhập được tệp .zip, .md, .markdown hoặc .json. | Only .zip, .md, .markdown or .json files can be imported. | 読み込めるのは .zip、.md、.markdown、.json ファイルのみです。 |  |  |
 | `importErrBroken` | import | (nhóm: import) | Không đọc được tệp này (bị hỏng hoặc không phải tệp do ứng dụng xuất). Chưa có gì được tạo. | This file could not be read (damaged, or not exported by this app). Nothing was created. | このファイルを読み取れません（破損しているか、このアプリの書き出しではありません）。何も作成されていません。 |  |  |
 | `importErrEncrypted` | import | (nhóm: import) | Gói zip có mật khẩu nên không đọc được. Chưa có gì được tạo. | This zip is password protected, so it cannot be read. Nothing was created. | パスワード付きのzipは読み取れません。何も作成されていません。 |  |  |
@@ -3854,3 +3856,6 @@ Tổng: 3828 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `dbFailFull` | db | (nhóm: db) | Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên. | This device is out of storage. Free up some space, then try again. Your data is untouched. | 端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。 |  |  |
 | `dbFailOther` | db | (nhóm: db) | Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại. | Something went wrong while opening your data. The app keeps the file and does not delete it. Please try again. | データを開くときにエラーが発生しました。ファイルは削除せずに保持しています。もう一度お試しください。 |  |  |
 | `dbFailRetry` | db | (nhóm: db) | Thử lại | Try again | 再試行 |  |  |
+| `importStop` | import | (nhóm: import) | Dừng nhập | Stop import | インポートを中止 |  |  |
+| `importStopped` | import | (nhóm: import) | Đã dừng. Chưa có gì được nhập. | Stopped. Nothing was imported. | 中止しました。何もインポートされていません。 |  |  |
+| `settingsPrefsExportReimport` | settings | (nhóm: settings) | Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. | To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back. | アプリに再インポートするには、JSONデータを含む形式を選んでください。コメント、添付ファイル、版の履歴、ごみ箱のノート、900KBを超えるノートは再インポートされません。 |  |  |
