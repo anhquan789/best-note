@@ -203,7 +203,10 @@ ImportPreview _merge(List<ImportPreview> parts) {
   return all;
 }
 
-bool _fits(ImportNote n) => utf8.encode(jsonEncode(documentPayload(NoteDocument(id: '', title: n.title, blocks: n.blocks)))).length <= FirestoreRemoteGateway.noteMaxBytes;
+/// Dung lượng một ghi chú như bộ nhập đo (byte); màn xuất dùng chung để cảnh báo trước (Q345).
+int importedNoteBytes(String title, List<DocBlock> blocks) => utf8.encode(jsonEncode(documentPayload(NoteDocument(id: '', title: title, blocks: blocks)))).length;
+
+bool _fits(ImportNote n) => importedNoteBytes(n.title, n.blocks) <= FirestoreRemoteGateway.noteMaxBytes;
 
 ImportPreview _fromMarkdown(String text, String fileTitle) {
   if (text.trim().isEmpty) return const ImportPreview(notes: []);

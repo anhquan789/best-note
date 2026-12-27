@@ -23281,6 +23281,48 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Bản này đang chuyển dở. Mở lại app để làm nốt rồi mới xóa được.'**
   String get keptMoving;
+
+  /// No description provided for @exportLimitNotes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có {count} ghi chú, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được.'**
+  String exportLimitNotes(int count, int max);
+
+  /// No description provided for @exportLimitEvents.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có {count} sự kiện, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được.'**
+  String exportLimitEvents(int count, int max);
+
+  /// No description provided for @exportLimitTasks.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có {count} việc, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được.'**
+  String exportLimitTasks(int count, int max);
+
+  /// No description provided for @exportLimitTemplates.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có {count} mẫu, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được.'**
+  String exportLimitTemplates(int count, int max);
+
+  /// No description provided for @exportLimitFiles.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gói có {count} tệp, quá mức {max} mỗi lần nhập: tệp này sẽ không nhập lại được.'**
+  String exportLimitFiles(int count, int max);
+
+  /// No description provided for @exportLimitHuge.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ghi chú lớn hơn {max} KB sẽ bị bỏ qua khi nhập lại.'**
+  String exportLimitHuge(int count, int max);
+
+  /// No description provided for @exportLimitKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn vẫn tạo được tệp để lưu giữ.'**
+  String get exportLimitKeep;
 }
 
 class _AppLocalizationsDelegate

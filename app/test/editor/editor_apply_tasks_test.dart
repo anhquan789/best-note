@@ -7,6 +7,8 @@ import 'package:best_note/data/repositories/note_documents_repository.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../support/wait_until.dart';
+
 class Repo implements NoteDocumentsRepository {
   final docs = <String, NoteDocument>{
     'n1': const NoteDocument(id: 'n1', revision: 1, title: 'Họp', blocks: [
@@ -62,7 +64,8 @@ void main() {
     expect(n.applyLinkedTasks([task('t1', done: true, title: 'Gửi báo giá')]), 1);
     expect(st(c).doc.blocks.firstWhere((b) => b.id == 't1').done, isTrue);
     expect(st(c).save, SaveStatus.saving);
-    await wait();
+    await settleFor(const Duration(milliseconds: 900));
+    await waitUntil(() => repo.saved.isNotEmpty && st(c).save == SaveStatus.saved);
     expect(repo.saved.single.blocks.firstWhere((b) => b.id == 't1').done, isTrue);
     expect(st(c).save, SaveStatus.saved);
   });

@@ -16,4 +16,13 @@ void main() {
     expect(v, [3, 1, 2]);
     expect(() => median(const []), throwsArgumentError);
   });
+  test('lần nhanh nhất: của danh sách và của nhiều lượt đo; không đổi danh sách gốc, từ chối danh sách rỗng', () async {
+    final v = [5, 2, 9];
+    expect(fastest(v), 2);
+    expect(v, [5, 2, 9]);
+    expect(() => fastest(const []), throwsArgumentError);
+    var run = 0;
+    expect(await fastestOf(3, () async => Duration(milliseconds: [30, 10, 20][run++])), const Duration(milliseconds: 10));
+    expect(run, 3);
+  });
 }
