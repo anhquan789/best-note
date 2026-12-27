@@ -1,3 +1,5 @@
+import '../../core/state/prefs.dart';
+import '../../core/state/now.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../core/utils/quick_parse.dart' show QuickLang;
 import 'package:flutter/material.dart';
@@ -100,7 +102,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
     }
     final doc = _doc;
     if (doc == null) return const Center(child: CircularProgressIndicator());
-    final now = ref.read(clockProvider)();
+    final now = viewerWall(ref.read(clockProvider)(), ref.read(profileTzProvider));
     var n = 0;
     final rows = <Widget>[];
     for (final b in doc.blocks) {

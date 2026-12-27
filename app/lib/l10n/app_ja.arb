@@ -3924,5 +3924,8 @@
   "imagePanLeft": "左側を表示",
   "imagePanRight": "右側を表示",
   "imagePanUp": "上側を表示",
-  "imagePanDown": "下側を表示"
+  "imagePanDown": "下側を表示",
+  "wsLostNoticeUnsent": "「{name}」のメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。",
+  "wsLostNoticeUnknownUnsent": "開いていたスペースのメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。",
+  "wsLostUnsentElsewhere": "共有スペースのメンバーではなくなりました。そのスペースの未送信の変更{n}件は保存されませんでした。"
 }

@@ -1,3 +1,4 @@
+import '../../core/state/today.dart';
 import '../../core/widgets/min_height.dart';
 import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
@@ -209,7 +210,7 @@ class _SearchPageState extends ConsumerState<SearchPage> {
   }
 
   String _whenLabel(CalendarEvent e, CalendarLabels labels, String tz) {
-    final year = ref.watch(clockProvider)().year;
+    final year = watchViewerToday(ref).year;
     if (e.allDay) return '${labels.dayInYear(e.startDate!, year)} · ${context.l10n.calAllDayLabel}';
     final s = e.startIn(tz);
     return '${labels.dayInYear(s, year)} · ${labels.hm(s)}';

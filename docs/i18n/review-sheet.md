@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3817 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3405; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3820 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3405; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3817 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (359)
+## Chuỗi có tham số hoặc số nhiều (362)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -433,6 +433,9 @@ Tổng: 3817 chuỗi; pháp lý 53; có tham số/số nhiều 359; còn lại 3
 | `inviteLinkShareText` | invite | (nhóm: invite) | Lời mời vào không gian trong {app} | Invitation to a workspace in {app} | {app} のスペースへの招待 | {app} |  |
 | `findReplaced` | find | (nhóm: find) | Đã thay {n} chỗ | Replaced {n} | {n}件置換しました | {n} |  |
 | `trashDeletedAt` | trash | (nhóm: trash) | Đã xóa · {when} | Deleted · {when} | 削除済み · {when} | {when} |  |
+| `wsLostNoticeUnsent` | ws | (nhóm: ws) | Bạn không còn ở “{name}” nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại. | You are no longer in “{name}”, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}} | 「{name}」のメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。 | {name}, {n} |  |
+| `wsLostNoticeUnknownUnsent` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại. | You are no longer in the space you had open, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}} | 開いていたスペースのメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。 | {n} |  |
+| `wsLostUnsentElsewhere` | ws | (nhóm: ws) | Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại. | You are no longer in a shared space. {n, plural, one{1 unsent change there was not kept.} other{{n} unsent changes there were not kept.}} | 共有スペースのメンバーではなくなりました。そのスペースの未送信の変更{n}件は保存されませんでした。 | {n} |  |
 
 ## Còn lại (3405)
 

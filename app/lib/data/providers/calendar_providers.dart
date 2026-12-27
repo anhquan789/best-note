@@ -1,3 +1,4 @@
+import '../../core/state/now.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'dart:ui' show Locale;
 
@@ -414,7 +415,7 @@ final nearestOccurrencesProvider = Provider.autoDispose<Map<String, CalendarEven
   final events = ref.watch(searchableEventsProvider).asData?.value ?? ref.watch(calendarProvider).asData?.value.events ?? const <CalendarEvent>[];
   final tz = ref.watch(viewerTzProvider);
   ref.watch(dayProvider); // sang ngày mới thì tính lại
-  final today = dayOf(ref.read(clockProvider)());
+  final today = dayOf(viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider)));
   nearestOccurrenceBuilds++;
   return {for (final e in events) if (e.isRecurring) e.id: nearestOccurrence(e, today, tz)};
 }, dependencies: [searchableEventsProvider, calendarProvider, viewerTzProvider]);
@@ -430,7 +431,7 @@ final eventDaysAwayProvider = Provider.autoDispose<Map<String, int>>((ref) {
   final nearest = ref.watch(nearestOccurrencesProvider);
   final tz = ref.watch(viewerTzProvider);
   ref.watch(dayProvider); // sang ngày mới thì tính lại
-  final today = dayOf(ref.read(clockProvider)());
+  final today = dayOf(viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider)));
   eventDaysAwayBuilds++;
   return {for (final e in events) e.id: daysBetween(today, occurrenceDay(nearest[e.id] ?? e, tz)).abs()};
 }, dependencies: [searchableEventsProvider, calendarProvider, nearestOccurrencesProvider, viewerTzProvider]);

@@ -1,3 +1,4 @@
+import '../../core/state/today.dart';
 import '../../l10n/formats.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -122,7 +123,7 @@ class CalendarOfflinePage extends ConsumerWidget {
               ],
               const SizedBox(height: AppTokens.s4),
               if (canEdit) ...[
-                PillButton(label: context.l10n.calOfflineCreate, kind: BtnKind.tonal, leading: 'plus', onTap: () => showQuickEvent(context, day: DateUtils.dateOnly(ref.read(clockProvider)()))),
+                PillButton(label: context.l10n.calOfflineCreate, kind: BtnKind.tonal, leading: 'plus', onTap: () => showQuickEvent(context, day: readViewerToday(ref))),
                 const SizedBox(height: AppTokens.s3),
               ],
               syncButton(),
