@@ -174,9 +174,8 @@ class _RepeatSheetState extends State<RepeatSheet> {
                       padding: const EdgeInsets.all(AppTokens.s4),
                       decoration: BoxDecoration(color: t.surface2, borderRadius: BorderRadius.circular(AppTokens.rLg)),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Row(children: [
+                        Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: AppTokens.s2, children: [
                           Text(context.l10n.calRepeatEvery, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700)),
-                          const SizedBox(width: AppTokens.s2),
                           stepper(
                             minusKey: 'repeat-interval-minus',
                             plusKey: 'repeat-interval-plus',

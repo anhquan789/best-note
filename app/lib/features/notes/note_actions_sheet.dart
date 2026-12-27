@@ -161,7 +161,7 @@ class _Item extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(title, style: ts(fg, AppTokens.tBody, w: FontWeight.w700, h: 1.3)),
-                  Text(sub, maxLines: 2, overflow: TextOverflow.ellipsis, style: ts(t.ink3, AppTokens.tSm, h: 1.35)),
+                  Text(sub, style: ts(t.ink3, AppTokens.tSm, h: 1.35)),
                 ]),
               ),
               if (chevron) AppIcon.sm('chevron_r', color: t.ink3),

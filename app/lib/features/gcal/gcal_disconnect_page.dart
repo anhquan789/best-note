@@ -24,7 +24,7 @@ class GcalDisconnectPage extends ConsumerWidget {
       return SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
-          child: Column(
+          child: SingleChildScrollView(primary: false, child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -59,7 +59,7 @@ class GcalDisconnectPage extends ConsumerWidget {
                 ),
               ),
             ],
-          ),
+          )),
         ),
       );
     });
