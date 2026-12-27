@@ -156,6 +156,7 @@
 | [kept-damaged-files](kept-damaged-files/README.md) | Bản dữ liệu hỏng được giữ lại (Q340) |  |  |
 | [large-text-auth](large-text-auth/README.md) | Màn đăng nhập/pháp lý ở cỡ chữ 200% |  |  |
 | [large-text-profile](large-text-profile/README.md) | Hồ sơ ở cỡ chữ lớn (200%) |  |  |
+| [legal-draft-wording](legal-draft-wording/README.md) | Màn điều khoản: bỏ mã nội bộ, ghi chú bản nháp đúng (Q367) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |
 | [local-migration-settings](local-migration-settings/README.md) | Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức |  |  |

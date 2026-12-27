@@ -10,6 +10,8 @@ echo "== old_app_name_test.py (tên cũ Team Calendar Notes/Team Notes không qu
 python3 old_app_name_test.py || rc=1
 echo "== web_delete_honest_test.py (trang xóa tài khoản trên web không giả vờ nhận yêu cầu)"
 python3 web_delete_honest_test.py || rc=1
+echo "== sample_addresses_test.py (địa chỉ mẫu .example đều có trong docs/OWNER-DECISIONS.md)"
+python3 sample_addresses_test.py || rc=1
 echo "== prototype_token_test.py (prototype không hardcode màu ngoài token)"
 python3 prototype_token_test.py || rc=1
 echo "== golden_legacy_guard_test.py (bánh cóc danh sách golden cũ)"
