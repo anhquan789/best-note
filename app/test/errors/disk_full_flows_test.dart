@@ -185,6 +185,27 @@ void main() {
     expect(await titles(b.db), hasLength(5));
   });
 
+  test('kéo đồng bộ: hết chỗ giữa lô thì cả trang được hoàn lại, không ghi lẻ ngoài giao dịch', () async {
+    final store = InMemoryDocStore();
+    final a = Device('a', store), b = Device('b', store);
+    addTearDown(a.db.close);
+    addTearDown(b.db.close);
+    for (var i = 0; i < 3; i++) {
+      await a.create('nhỏ $i');
+    }
+    await a.create('lớn', text: 'x' * 200000);
+    await a.sync();
+    await b.db.customSelect('SELECT 1').get();
+    final pages = (await b.db.customSelect('PRAGMA page_count').get()).single.data.values.single as int;
+    await b.db.customStatement('PRAGMA max_page_count = ${pages + 12}'); // đủ cho các bản nhỏ, không đủ cho bản lớn
+    await expectLater(b.pull.pull(), throwsA(predicate((Object e) => isDiskFull(e))));
+    expect(await titles(b.db), isEmpty);
+    expect(await b.db.syncCursors.get('notes'), isNull);
+    await freeDisk(b.db);
+    await b.pull.pull();
+    expect(await titles(b.db), hasLength(4));
+  });
+
   test('kéo đồng bộ thử lại bản hoãn: hết chỗ thì vẫn nhớ để thử lại, không bỏ quên', () async {
     final store = InMemoryDocStore();
     final a = Device('a', store), b = Device('b', store);
