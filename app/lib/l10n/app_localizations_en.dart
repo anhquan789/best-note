@@ -13728,4 +13728,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportLimitKeep => 'You can still create the file to keep.';
+
+  @override
+  String get dbWriteFailed =>
+      'Couldn\'t save the change on this device. Please try again.';
 }

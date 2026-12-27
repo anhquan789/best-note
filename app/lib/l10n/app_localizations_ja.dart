@@ -12649,4 +12649,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get exportLimitKeep => '保管用のファイルは作成できます。';
+
+  @override
+  String get dbWriteFailed => 'この端末に変更を保存できませんでした。もう一度お試しください。';
 }

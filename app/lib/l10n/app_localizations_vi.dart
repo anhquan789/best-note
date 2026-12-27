@@ -13184,4 +13184,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get exportLimitKeep => 'Bạn vẫn tạo được tệp để lưu giữ.';
+
+  @override
+  String get dbWriteFailed => 'Chưa lưu được thay đổi vào máy. Hãy thử lại.';
 }

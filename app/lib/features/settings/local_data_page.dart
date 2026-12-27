@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/late_toast.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/theme/tokens.dart';
@@ -65,8 +66,16 @@ class _LocalDataPageState extends ConsumerState<LocalDataPage> {
     );
     if (ok != true || !mounted) return;
     final tick = ref.read(localWriteTickProvider.notifier);
-    final r = await m.undo();
-    tick.bump();
+    final gone = LateToast(context);
+    final LocalMigrationUndoReport r;
+    try {
+      r = await m.undo();
+    } catch (_) {
+      gone.show(gone.l10n.dbWriteFailed); // nút hoàn tác còn đó để thử lại
+      return;
+    } finally {
+      tick.bump(); // có thể đã gỡ được một phần
+    }
     if (!mounted) return;
     _undone = r;
     _reload();
