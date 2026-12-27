@@ -9,6 +9,7 @@ import '../../core/state/app_state.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/text_fold.dart';
+import '../repositories/note_documents_repository.dart';
 import '../meeting/nearest_occurrence.dart';
 import '../meeting/event_note_series.dart';
 import '../meeting/meeting_notes.dart';
@@ -51,13 +52,25 @@ final eventNoteLinkStateProvider = Provider.autoDispose.family<EventNoteLinkStat
 /// Ghi nhiều bước của ghi chú gắn sự kiện trong một giao dịch. Hỏng ở bất kỳ bước nào, kể cả lúc hoàn tất (hết chỗ), thì màn hình đọc lại
 /// dữ liệu thật (các bước trước đã hiện lên rồi mới bị hoàn lại) và lỗi luôn là [CalendarException] để nơi gọi báo được.
 Future<T> noteLinkTransaction<T>(Ref ref, Future<T> Function() body) async {
+  final release = _holdLinkState(ref);
   try {
     return await inLocalTransaction(ref, body);
   } catch (e) {
     ref.invalidate(eventNotesProvider);
     ref.read(localWriteTickProvider.notifier).bump(); // lịch đọc lại lặng lẽ, không nháy
     throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+  } finally {
+    release();
   }
+}
+
+/// Lịch và liên kết tự hủy khi không màn nào xem: giữ sống trong lúc ghi, để người dùng rời trang giữa chừng thì việc ghi vẫn xong.
+void Function() _holdLinkState(Ref ref) {
+  final calendar = ref.listen(calendarProvider, (_, _) {}), links = ref.listen(eventNotesProvider, (_, _) {});
+  return () {
+    calendar.close();
+    links.close();
+  };
 }
 
 /// Tạo ghi chú cho MỘT lần họp [occurrence] của sự kiện [eventId] (mang việc chưa xong của buổi trước sang) và gắn vào đúng lần đó; trả mã ghi chú.
@@ -75,10 +88,13 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
     NoteDocument? previous;
     final prevId = previousOccurrenceNote(links, eventId, occurrence);
     if (prevId != null) {
+      final release = _holdLinkState(ref);
       try {
         previous = await docs.load(prevId);
       } catch (_) {
         previous = null; // không đọc được buổi trước thì vẫn tạo tờ mới, chỉ không mang việc sang
+      } finally {
+        release();
       }
     }
     final record = buildMeetingNote(base, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
@@ -163,4 +179,34 @@ final noteDocumentProvider = FutureProvider.autoDispose.family<NoteDocument, Str
   (ref, id) => ref.read(noteDocumentsRepositoryProvider).load(id),
   retry: (_, _) => null,
   dependencies: [noteDocumentsRepositoryProvider],
+);
+
+/// Tạo "tờ họp" cho cả sự kiện [eventId] (sự kiện lặp: ghi chú của cả chuỗi) và gắn vào sự kiện; trả mã ghi chú. Hai lần ghi nằm trong một giao dịch.
+final createEventNoteProvider = Provider<Future<String> Function(String eventId)>(
+  (ref) => (eventId) async {
+    if (!ref.read(currentRoleProvider).canEdit) throw CalendarException(ErrCode.noPermMeetingNote.msg);
+    final base = ref.read(calendarProvider).asData?.value.eventById(eventId);
+    if (base == null) throw CalendarException(ErrCode.eventNotFoundDeleted.msg);
+    final docs = ref.read(noteDocumentsRepositoryProvider);
+    final record = buildMeetingNote(base, occurrenceStartUtc: null, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
+    return noteLinkTransaction(ref, () async {
+      final NoteDocument saved;
+      try {
+        saved = await docs.create(record.doc.copyWith(revision: 0));
+      } on DocumentException catch (e) {
+        throw CalendarException(e.message); // giữ đúng câu của kho ghi chú
+      }
+      try {
+        await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: saved.id));
+      } catch (_) {
+        // Bản giả không có giao dịch: bỏ ghi chú vừa tạo để không còn ghi chú mồ côi.
+        try {
+          await docs.discard(saved.id);
+        } catch (_) {}
+        rethrow;
+      }
+      return saved.id;
+    });
+  },
+  dependencies: [calendarProvider, eventNotesProvider],
 );
