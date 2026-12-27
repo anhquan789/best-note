@@ -2440,6 +2440,8 @@
   "attachmentActionFailed": "Couldn't do that. Try again later.",
   "imageDeleteFailed": "Couldn't remove the image. Try again later.",
   "authChooseSignedIn": "Signed in",
+  "authChooseSignedInTrial": "Using this device only (not signed in to an account)",
+  "authChooseJoinHintTrial": "The trial build has no server yet, so invitations cannot be opened. You can still create a workspace on this device.",
   "authChooseTitle": "How do you want to start?",
   "authChooseLead": "You need a workspace to keep calendars and notes together with your team.",
   "authChooseLater": "Later — go to the app first",

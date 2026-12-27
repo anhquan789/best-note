@@ -1,3 +1,6 @@
+import 'dart:io';
+import 'dart:ui' as ui;
+
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
@@ -7,6 +10,7 @@ import 'package:best_note/data/providers/reminder_providers.dart' show releaseMo
 import 'package:best_note/features/auth/choose_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -58,6 +62,25 @@ void main() {
         expect(find.text(l.authChooseJoinHint), findsOneWidget);
         expect(find.text(l.authChooseSignedInTrial), findsNothing);
       });
+    }
+  }
+
+  // Ảnh cho docs/features/trial-build-truth/screenshots (chỉ khi có SHOTS_DIR).
+  final dir = Platform.environment['SHOTS_DIR'];
+  for (final dark in [false, true]) {
+    for (final trial in [true, false]) {
+      final name = 'choose-${trial ? 'trial' : 'real'}-${dark ? 'dark' : 'light'}';
+      testWidgets('ảnh $name', (tester) async {
+        await show(tester, const ChoosePage(), lang: 'vi', dark: dark, trial: trial);
+        final boundary = tester.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
+        await tester.runAsync(() async {
+          final image = await boundary.toImage(pixelRatio: 2);
+          final bytes = (await image.toByteData(format: ui.ImageByteFormat.png))!;
+          File('$dir/$name.png')
+            ..createSync(recursive: true)
+            ..writeAsBytesSync(bytes.buffer.asUint8List());
+        });
+      }, skip: dir == null);
     }
   }
 }

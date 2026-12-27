@@ -3933,6 +3933,8 @@
   "attachmentActionFailed": "Chưa thực hiện được. Thử lại sau.",
   "imageDeleteFailed": "Chưa xóa được ảnh. Thử lại sau.",
   "authChooseSignedIn": "Đăng nhập thành công",
+  "authChooseSignedInTrial": "Đang dùng trên máy này (chưa đăng nhập tài khoản)",
+  "authChooseJoinHintTrial": "Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.",
   "authChooseTitle": "Bắt đầu thế nào?",
   "authChooseLead": "Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.",
   "authChooseLater": "Để sau — vào app trước",
