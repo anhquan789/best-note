@@ -3,7 +3,6 @@ import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/models/calendar_event.dart';
-import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/features/calendar/calendar_event_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
