@@ -1,5 +1,4 @@
 import 'package:best_note/core/models/workspace_role.dart';
-import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/workspace_notice_host.dart';
 import 'package:best_note/data/db/app_database.dart';
