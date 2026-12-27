@@ -105,6 +105,19 @@ void main() {
     expect(await m.shouldPrompt(), isFalse, reason: 'hoàn tác không làm hỏi lại ngay');
   });
 
+  test('đã gửi nhưng mất phản hồi (thao tác tạo còn trong hàng đợi) thì hoàn tác vẫn xếp lệnh xóa cho máy chủ', () async {
+    await seed();
+    final m = migrator();
+    await m.run();
+    final create = (await target.outbox.byStatus(OutboxStatus.pending)).firstWhere((o) => o.entityId == 'n1');
+    await target.outbox.markSending([create.opId]);
+
+    await m.undo();
+    final left = await target.outbox.byStatus(OutboxStatus.pending);
+    expect([for (final o in left) if (o.entityId == 'n1') o.kind], [OutboxKind.create, OutboxKind.delete], reason: 'máy chủ có thể đang giữ n1');
+    expect(left.where((o) => o.entityId == 'n2'), isEmpty);
+  });
+
   test('bản ghi đã sửa sau khi đưa thì được giữ; thư mục/thẻ còn được ghi chú giữ lại dùng cũng được giữ', () async {
     await seed();
     final m = migrator();

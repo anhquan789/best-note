@@ -35,13 +35,23 @@ class OutboxDao {
           ..limit(1))
         .getSingleOrNull();
     if (last == null || last.entity != op.entity || last.entityId != op.entityId) return false;
-    if (last.status != OutboxStatus.pending.index || _inFlight.contains(last.opId)) return false;
+    // Đã từng gửi thì có thể máy chủ ĐÃ NHẬN (mất phản hồi, tắt app giữa lượt): gộp thêm vào đó thì lần gửi lại bị coi là trùng và phần
+    // mới mất không dấu vết (Q370). Xếp thành thao tác mới.
+    if (last.status != OutboxStatus.pending.index || _inFlight.contains(last.opId) || _wasSent(last)) return false;
     if (last.kind != OutboxKind.update.index && last.kind != OutboxKind.create.index) return false;
     final merged = _mergePayload(last.payload, op.payload);
     if (merged == null) return false;
     await (_db.update(_t)..where((r) => r.opId.equals(last.opId))).write(OutboxRowsCompanion(payload: Value(merged)));
     return true;
   }
+
+  /// Dấu ghi vào `lastError` ngay TRƯỚC khi gửi, để tắt app giữa lượt vẫn biết thao tác này đã rời máy.
+  static const _sending = 'sending';
+
+  bool _wasSent(OutboxRow r) => r.attempts > 0 || r.lastError != null;
+
+  /// Gọi trước khi gửi [opIds]. Lỗi đã ghi từ lần trước được giữ nguyên.
+  Future<void> markSending(List<String> opIds) => (_db.update(_t)..where((r) => r.opId.isIn(opIds) & r.lastError.isNull())).write(const OutboxRowsCompanion(lastError: Value(_sending)));
 
   /// Thao tác bị từ chối vì QUÁ LỚN chưa hề tới máy chủ và đang chặn mọi thao tác sau của bản ghi (Q326): gộp các lần sửa đã xếp sau nó
   /// cùng [op] vào chính nó rồi cho gửi lại (giữ mã, `baseRevision`, `seq`). Vẫn quá lớn thì cổng đẩy lại từ chối.
@@ -154,7 +164,7 @@ class OutboxDao {
 
   /// Bản ghi mới tạo mà chắc chắn máy chủ chưa nhận: thao tác tạo còn đó, chưa thử gửi lần nào và không nằm trong đợt đang gửi.
   Future<bool> neverSent(String entity, String entityId) async => (await (_db.select(_t)..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get())
-      .any((r) => r.attempts == 0 && !_inFlight.contains(r.opId));
+      .any((r) => !_wasSent(r) && !_inFlight.contains(r.opId));
 
   /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
   Future<void> markDone(String opId) => (_db.delete(_t)..where((r) => r.opId.equals(opId))).go();
