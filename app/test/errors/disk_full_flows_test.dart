@@ -1,0 +1,160 @@
+import 'package:best_note/core/error/write_failure.dart';
+import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/db_health.dart';
+import 'package:best_note/data/db/note_record.dart';
+import 'package:best_note/data/migration/local_data_migrator.dart';
+import 'package:best_note/data/migration/local_migration_store.dart';
+import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/providers/attachments_providers.dart';
+import 'package:best_note/data/providers/calendar_providers.dart';
+import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/editor_providers.dart';
+import 'package:best_note/data/providers/folders_providers.dart';
+import 'package:best_note/data/providers/tags_providers.dart';
+import 'package:best_note/data/providers/tasks_providers.dart';
+import 'package:best_note/data/providers/templates_providers.dart';
+import 'package:best_note/data/providers/write_failure_provider.dart';
+import 'package:best_note/data/sync/outbox_recorder.dart';
+import 'package:best_note/l10n/app_localizations.dart';
+import 'package:best_note/l10n/error_l10n.dart';
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart' show Locale;
+import 'package:flutter_test/flutter_test.dart';
+
+import '../support/disk_full.dart';
+
+/// Q361: các luồng ghi với SQLite hết chỗ thật: câu báo nói hết chỗ, dữ liệu đã lưu còn nguyên, dọn chỗ xong thử lại được ngay.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+  final vi = lookupAppLocalizations(const Locale('vi'));
+
+  Future<void> flow<T>({required Future<void> Function(dynamic c) load, required Future<void> Function(dynamic c, int i) write, required Future<int> Function(dynamic c) count}) async {
+    final c = realContainer();
+    addTearDown(c.dispose);
+    final db = c.read(appDatabaseProvider);
+    await load(c);
+    await write(c, -1);
+    await fillDisk(db);
+    final before = await count(c);
+    final failed = await untilFails((i) => write(c, i));
+    final dynamic error = failed.error;
+    expect(vi.errMsg(error.message as String), vi.dbFailFull, reason: '$error');
+    expect(await count(c), before + failed.done, reason: 'đã lưu thì còn nguyên, lần hỏng không để lại nửa vời');
+    await freeDisk(db);
+    await write(c, 1000);
+    expect(await count(c), before + failed.done + 1);
+  }
+
+  Future<int> rows(dynamic c, String table) async => ((await (c.read(appDatabaseProvider) as AppDatabase).customSelect('SELECT COUNT(*) FROM $table').get()).single.data.values.single as int);
+
+  test('thư mục', () => flow(
+        load: (c) async {
+          c.listen(foldersProvider, (_, _) {});
+          await c.read(foldersProvider.future);
+        },
+        write: (c, i) => c.read(foldersProvider.notifier).create('Thư mục số $i', 0),
+        count: (c) => rows(c, 'folders'),
+      ));
+
+  test('thẻ', () => flow(
+        load: (c) async {
+          c.listen(tagsProvider, (_, _) {});
+          await c.read(tagsProvider.future);
+        },
+        write: (c, i) async => c.read(tagsProvider.notifier).create('the$i'),
+        count: (c) => rows(c, 'tags'),
+      ));
+
+  test('việc', () => flow(
+        load: (c) async {
+          c.listen(tasksProvider, (_, _) {});
+          await c.read(tasksProvider.future);
+        },
+        write: (c, i) async => c.read(tasksProvider.notifier).create('Việc $i ${'x' * 150}', DateTime.utc(2026, 12, 1)),
+        count: (c) => rows(c, 'tasks'),
+      ));
+
+  test('sự kiện', () => flow(
+        load: (c) async {
+          c.listen(calendarProvider, (_, _) {});
+          await c.read(calendarProvider.future);
+        },
+        write: (c, i) async => c.read(calendarProvider.notifier).create(CalendarEvent.allDay(id: 'e$i', title: 'Sự kiện $i ${'x' * 80}', startDate: DateTime.utc(2026, 12, 1))),
+        count: (c) => rows(c, 'events'),
+      ));
+
+  test('mẫu', () => flow(
+        load: (c) async {
+          c.listen(templatesProvider, (_, _) {});
+          await c.read(templatesProvider.future);
+        },
+        write: (c, i) async => c.read(templatesProvider.notifier).create('Mẫu $i ${'x' * 50}', const []),
+        count: (c) => rows(c, 'templates'),
+      ));
+
+  for (final isNew in [true, false]) {
+    test('${isNew ? 'tạo' : 'sửa'} ghi chú: chữ còn trên màn soạn, báo hết chỗ đúng một lần, dọn chỗ rồi bấm lưu lại là được', () async {
+      final c = realContainer();
+      addTearDown(c.dispose);
+      final db = c.read(appDatabaseProvider);
+      var id = '';
+      if (!isNew) id = (await c.read(noteDocumentsRepositoryProvider).create(const NoteDocument(id: 'n1', title: 'cũ', folderId: '', revision: 0, blocks: [DocBlock(id: 'b', kind: DocBlockKind.paragraph, text: 'cũ')]))).id;
+      final ed = editorProvider(EditorArgs(noteId: id));
+      c.listen(ed, (_, _) {});
+      await c.read(ed.future);
+      await fillDisk(db);
+      final long = 'chữ ' * 20000;
+      c.read(ed.notifier).setText(c.read(ed).requireValue.doc.blocks.first.id, long);
+      await c.read(ed.notifier).flush();
+      await c.read(ed.notifier).flush();
+      expect(c.read(ed).requireValue.save, SaveStatus.failed);
+      expect(c.read(ed).requireValue.doc.blocks.first.text, long);
+      expect(c.read(writeFailureProvider).count, 1);
+      expect(writeFailureText(vi, c.read(writeFailureProvider).error!), vi.dbFailFull);
+      if (!isNew) expect((await c.read(noteDocumentsRepositoryProvider).load(id))!.blocks.first.text, 'cũ');
+      await freeDisk(db);
+      await c.read(ed.notifier).retrySave();
+      expect(c.read(ed).requireValue.save, isNot(SaveStatus.failed));
+      expect((await c.read(noteDocumentsRepositoryProvider).load(c.read(ed).requireValue.doc.id))!.blocks.first.text, long);
+    });
+  }
+
+  test('đính kèm: không thêm nửa vời, lỗi nhận ra là hết chỗ', () async {
+    final c = realContainer();
+    addTearDown(c.dispose);
+    final db = c.read(appDatabaseProvider);
+    final list = attachmentsProvider('n1');
+    c.listen(list, (_, _) {});
+    await c.read(list.future);
+    await fillDisk(db);
+    final failed = await untilFails((i) => c.read(list.notifier).add(name: 'anh$i-${'x' * 60}.png', sizeBytes: 10));
+    expect(isDiskFull(failed.error), isTrue, reason: '${failed.error}');
+    expect(c.read(list).requireValue, hasLength(failed.done));
+    await freeDisk(db);
+    await c.read(list.notifier).add(name: 'sau.png', sizeBytes: 10);
+    expect(c.read(list).requireValue, hasLength(failed.done + 1));
+  });
+
+  test('chuyển dữ liệu: hết chỗ thì dừng và nói ra, không coi bản ghi là hỏng; dọn chỗ chạy lại thì đủ', () async {
+    final t0 = DateTime.utc(2026, 5, 1, 9);
+    final source = AppDatabase(NativeDatabase.memory());
+    final target = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
+    addTearDown(source.close);
+    addTearDown(target.close);
+    for (var i = 0; i < 5; i++) {
+      await source.notes.insert(NoteRecord(doc: NoteDocument(id: 'n$i', title: 'T', folderId: '', revision: 1, blocks: [DocBlock(id: 'b', kind: DocBlockKind.paragraph, text: 'x' * 50000)]), updatedAt: t0, pinned: false, colorIndex: 0, icon: '', authorId: 'local', tagIds: const []));
+    }
+    var op = 0;
+    final m = LocalDataMigrator(source: source, target: target, uid: 'u1', outbox: OutboxRecorder(target, now: () => t0, newOpId: () => 'op${++op}'), isLocked: (_) => false, store: InMemoryLocalMigrationStore(), batchSize: 10, pauseWhen: () async => false, now: () => t0);
+    await target.customSelect('SELECT 1').get();
+    await fillDisk(target);
+    await expectLater(m.run(), throwsA(predicate((Object e) => isDiskFull(e))));
+    await freeDisk(target);
+    final report = await m.run();
+    expect(report.broken, isEmpty);
+    expect((await target.customSelect('SELECT COUNT(*) AS n FROM notes').get()).single.read<int>('n'), 5);
+  });
+}
