@@ -15,6 +15,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'sync_coordinator_test.dart' show FakeScheduler;
+import '../../support/wait_until.dart';
 
 DayTask _task(String id) => DayTask.dated(id: id, title: 'Việc $id', dueDate: DateTime.utc(2026, 11, 20));
 
@@ -53,7 +54,8 @@ void main() {
       s.schedule(const Duration(milliseconds: 10), () => fired++);
       final t = s.schedule(const Duration(milliseconds: 10), () => fired += 100);
       t.cancel();
-      await Future<void>.delayed(const Duration(milliseconds: 60));
+      await waitUntil(() => fired >= 1);
+      await settleFor(const Duration(milliseconds: 30)); // hẹn đã hủy có cơ hội chạy nhầm
       expect(fired, 1);
     });
   });

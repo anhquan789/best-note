@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../support/fake_functions_gateway.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import '../support/wait_until.dart';
 
 final vi = lookupAppLocalizations(const Locale('vi'));
 
@@ -59,7 +60,8 @@ void main() {
     return c;
   }
 
-  Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 50));
+  /// Chỉ cho ca khẳng định "không đổi gì"; ca có kết quả dương dùng waitUntil.
+  Future<void> settle() => settleFor(const Duration(milliseconds: 50));
 
   test('đang mở w1 (vai người xem) rồi bị gỡ khỏi w1: về cá nhân, vai là chủ sở hữu (không khóa ghi chú cá nhân), có thông báo tên không gian', () async {
     final c = make();
@@ -70,7 +72,7 @@ void main() {
     repo.items = [repo.items.first, const WorkspaceSummary(id: 'w1', name: 'Studio Hoa Mai', initial: 'S', colorIndex: 1, role: WorkspaceRole.viewer, removed: true)];
     c.invalidate(workspacesProvider);
     await c.read(workspacesProvider.future);
-    await settle();
+    await waitUntil(() => c.read(currentWorkspaceIdProvider) == localWorkspaceId);
     expect(c.read(currentWorkspaceIdProvider), localWorkspaceId);
     expect(c.read(currentRoleProvider), WorkspaceRole.owner);
     expect(c.read(workspaceNoticeProvider), 'Studio Hoa Mai');
@@ -150,12 +152,12 @@ void main() {
     repo.items = [repo.items.first];
     await c.read(workspaceLostHandlerProvider)({'w1'});
     await c.read(workspacesProvider.future);
-    await settle();
+    await waitUntil(() => c.read(lostWorkspaceIdsProvider).contains('w1'));
     expect(c.read(lostWorkspaceIdsProvider), {'w1'});
     repo.items = [repo.items.first, w1];
     c.invalidate(workspacesProvider);
     await c.read(workspacesProvider.future);
-    await settle();
+    await waitUntil(() => c.read(lostWorkspaceIdsProvider).isEmpty);
     expect(c.read(lostWorkspaceIdsProvider), isEmpty);
   });
 
@@ -180,7 +182,7 @@ void main() {
     await c.read(workspaceLostHandlerProvider)({'w9'});
     expect(c.read(currentWorkspaceIdProvider), 'w1');
     await c.read(workspaceLostHandlerProvider)({'w1'});
-    await settle();
+    await waitUntil(() => c.read(currentWorkspaceIdProvider) == localWorkspaceId);
     expect(c.read(currentWorkspaceIdProvider), localWorkspaceId);
     expect(c.read(workspaceNoticeProvider), 'Studio Hoa Mai');
   });
