@@ -37,6 +37,8 @@ import 'package:best_note/data/providers/tags_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../support/wait_until.dart';
+
 void main() {
   outboxWiringTests();
   test('mặc định (debug/test) dùng bản giả', () {
@@ -82,7 +84,8 @@ void main() {
     final db = c.read(appDatabaseProvider);
     await db.raw('select 1'); // mở kết nối
     c.dispose();
-    await Future<void>.delayed(const Duration(milliseconds: 50)); // close() của Drift là bất đồng bộ
+    // close() của Drift là bất đồng bộ: đợi tới khi truy vấn bắt đầu lỗi (Q344).
+    await waitUntil(() => db.raw('select 1').then((_) => false, onError: (Object _) => true));
     await expectLater(db.raw('select 1'), throwsA(anything));
   });
 
