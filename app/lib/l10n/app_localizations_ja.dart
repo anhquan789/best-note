@@ -12390,4 +12390,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reminderScheduleFailed => 'この端末で一部のリマインダーを設定できませんでした。';
+
+  @override
+  String get imagePanLeft => '左側を表示';
+
+  @override
+  String get imagePanRight => '右側を表示';
+
+  @override
+  String get imagePanUp => '上側を表示';
+
+  @override
+  String get imagePanDown => '下側を表示';
 }

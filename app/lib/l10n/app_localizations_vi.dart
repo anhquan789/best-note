@@ -12910,4 +12910,16 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get reminderScheduleFailed =>
       'Một số lời nhắc chưa đặt được trên máy này.';
+
+  @override
+  String get imagePanLeft => 'Xem phần bên trái';
+
+  @override
+  String get imagePanRight => 'Xem phần bên phải';
+
+  @override
+  String get imagePanUp => 'Xem phần phía trên';
+
+  @override
+  String get imagePanDown => 'Xem phần phía dưới';
 }

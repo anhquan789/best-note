@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/state/app_state.dart';
@@ -28,6 +29,7 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
   late String _id = widget.initialId;
   int _zoom = 0;
   final _ctl = TransformationController();
+  final _viewer = GlobalKey();
 
   @override
   void dispose() {
@@ -43,6 +45,26 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
     final s = imageZoomSteps[i];
     _ctl.value = Matrix4.diagonal3Values(s, s, 1);
   }
+
+  /// Dịch ảnh đã phóng to nửa khung theo hướng ([dx], [dy]), không vượt mép: thay cho kéo với trình đọc màn hình và công tắc (Q317).
+  void _pan(double dx, double dy) {
+    final size = _viewer.currentContext?.size;
+    if (size == null) return;
+    final s = imageZoomSteps[_zoom];
+    final at = _ctl.value.getTranslation();
+    final x = (at.x - dx * size.width / 2).clamp(size.width * (1 - s), 0.0);
+    final y = (at.y - dy * size.height / 2).clamp(size.height * (1 - s), 0.0);
+    _ctl.value = Matrix4.diagonal3Values(s, s, 1)..setTranslationRaw(x, y, 0);
+  }
+
+  Map<CustomSemanticsAction, VoidCallback>? _panActions() => _zoom == 0
+      ? null
+      : {
+          CustomSemanticsAction(label: context.l10n.imagePanLeft): () => _pan(-1, 0),
+          CustomSemanticsAction(label: context.l10n.imagePanRight): () => _pan(1, 0),
+          CustomSemanticsAction(label: context.l10n.imagePanUp): () => _pan(0, -1),
+          CustomSemanticsAction(label: context.l10n.imagePanDown): () => _pan(0, 1),
+        };
 
   void _go(int to) {
     final list = _images;
@@ -113,11 +135,18 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
             if (canEdit) btn('iv-del', 'trash', context.l10n.imageDelete, _delete),
           ]),
           Expanded(
-            child: InteractiveViewer(
-              transformationController: _ctl,
-              minScale: 1,
-              maxScale: imageZoomSteps.last,
-              child: Center(child: AspectRatio(aspectRatio: 4 / 3, child: AttachmentImage(a: a, color: t.eventColors[i % t.eventColors.length], fit: BoxFit.contain))),
+            child: Semantics(
+              key: _viewer,
+              container: true,
+              image: true,
+              label: a.name,
+              customSemanticsActions: _panActions(),
+              child: InteractiveViewer(
+                transformationController: _ctl,
+                minScale: 1,
+                maxScale: imageZoomSteps.last,
+                child: Center(child: AspectRatio(aspectRatio: 4 / 3, child: AttachmentImage(a: a, color: t.eventColors[i % t.eventColors.length], fit: BoxFit.contain))),
+              ),
             ),
           ),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
