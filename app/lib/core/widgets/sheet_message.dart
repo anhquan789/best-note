@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_motion.dart';
 import '../theme/tokens.dart';
+import 'app_icon.dart';
 import 'app_widgets.dart';
 
 final _boards = Expando<_Board>();
@@ -107,7 +108,7 @@ class _SheetMessageState extends State<_SheetMessage> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s3),
             child: widget.keep
-                ? Row(mainAxisSize: MainAxisSize.min, spacing: AppTokens.s3, children: [Flexible(child: text), Icon(Icons.close, color: scheme.onInverseSurface)])
+                ? Row(mainAxisSize: MainAxisSize.min, spacing: AppTokens.s3, children: [Flexible(child: text), AppIcon('x', color: scheme.onInverseSurface)])
                 : text,
           ),
         ),
