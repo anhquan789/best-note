@@ -1,24 +1,60 @@
 import 'dart:convert';
 
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart';
+import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/utils/inline_spans.dart';
 import 'package:best_note/core/utils/long_doc.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
+import 'package:best_note/data/fake/fake_note_documents_repository.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
+import 'package:best_note/data/meeting/event_note_series.dart' show EventNoteLinkState;
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
+import 'package:best_note/data/providers/event_note_series_providers.dart';
+import 'package:best_note/data/providers/event_note_source_providers.dart';
 import 'package:best_note/data/sync/note_size.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/sync/payloads.dart';
+import 'package:best_note/features/editor/editor_page.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/test_fonts.dart';
-import 'editor_page_test.dart' show pump, settle;
 
 /// Q326: dán văn bản rất dài không mất chữ, không đứng máy; gần / quá mức đồng bộ thì biết ngay trong trình soạn; cắt bớt xong đồng bộ lại được.
 const args = EditorArgs(noteId: 'n1');
+
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
+Future<void> settle(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 500));
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
+/// Riêng cho tệp này (không mượn của `editor_page_test.dart`: tệp đó có ảnh golden, xem `no_wall_clock_test.dart`).
+Future<(ProviderContainer, FakeNoteDocumentsRepository)> pump(WidgetTester tester) async {
+  await tester.binding.setSurfaceSize(const Size(402, 874));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  final repo = FakeNoteDocumentsRepository(FakeDocumentsScenario.normal);
+  final c = ProviderContainer(overrides: [
+    eventNoteSourceProvider.overrideWith((ref, id) => null),
+    eventNoteLinkStateProvider.overrideWith((ref, id) => EventNoteLinkState.none),
+    noteDocumentsRepositoryProvider.overrideWithValue(repo),
+    currentRoleProvider.overrideWith(_Owner.new),
+  ]);
+  addTearDown(c.dispose);
+  await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: EditorPage(args: args)))));
+  await settle(tester);
+  return (c, repo);
+}
 
 String _lines(int n) => [for (var i = 0; i < n; i++) i % 7 == 0 && i > 0 ? '' : 'Dòng $i 会議の議事録'].join('\n');
 
