@@ -5,7 +5,7 @@ enum DbFailure { newer, corrupt, full, other }
 
 /// Dữ liệu do bản app mới hơn tạo ra.
 class DatabaseTooNew extends StateError {
-  DatabaseTooNew(int from, int to) : super('Cơ sở dữ liệu phiên bản $from mới hơn app (phiên bản $to). Hãy cập nhật app.');
+  DatabaseTooNew(int from, int to) : super('database version $from is newer than app version $to');
 
   @override
   String toString() => 'DatabaseTooNew: $message';
