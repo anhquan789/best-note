@@ -16,6 +16,7 @@ import 'package:best_note/data/repositories/calendar_repository.dart';
 import 'package:best_note/features/auth/profile_page.dart';
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,9 +27,10 @@ import '../support/test_fonts.dart';
 final _now = DateTime.utc(2026, 11, 1);
 
 Future<ProviderContainer> _container(FakeDeviceTimeZone device, {String? saved, DateTime? now}) async {
+  device.at = now ?? _now;
   SharedPreferences.setMockInitialValues({'pref.viewerTz': ?saved});
   final prefs = await SharedPreferences.getInstance();
-  final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), deviceTimeZoneProvider.overrideWithValue(device), clockProvider.overrideWithValue(() => now ?? _now)]);
+  final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), deviceTimeZoneProvider.overrideWithValue(device)]);
   addTearDown(c.dispose);
   c.listen(viewerTzProvider, (_, _) {});
   await Future<void>.delayed(Duration.zero);
@@ -42,8 +44,10 @@ void main() {
 
   test('dạng độ lệch mà máy trả về (GMT+9, UTC+05:30, -0330) được hiểu đúng', () async {
     for (final (name, minutes) in [('GMT+09:00', 540), ('GMT+9', 540), ('GMT+0900', 540), ('UTC+05:30', 330), ('-03:30', -210), ('GMT-05:00', -300), ('GMT+05:45', 345), ('GMT+00:00', 0)]) {
-      final zone = (await _container(FakeDeviceTimeZone(name))).read(viewerTzProvider);
-      expect(zoneOffsetMinutes(zone, _now), minutes, reason: '$name → $zone');
+      // Tháng 12: Newfoundland đã hết giờ mùa hè nên có múi giờ lệch đúng -3:30.
+      final at = DateTime.utc(2026, 12, 1);
+      final zone = (await _container(FakeDeviceTimeZone(name), now: at)).read(viewerTzProvider);
+      expect(zoneOffsetMinutes(zone, at), minutes, reason: '$name → $zone');
     }
   });
 
@@ -54,6 +58,28 @@ void main() {
         expect(zoneOffsetMinutes(zone, _now), minutes, reason: '"$name" lệch $minutes → $zone');
       }
     }
+  });
+
+  test('không có múi giờ nào lệch đúng thì lấy giờ chẵn gần nhất, không về Hà Nội', () async {
+    final zone = (await _container(FakeDeviceTimeZone('GMT-03:30'), now: DateTime.utc(2026, 7, 1))).read(viewerTzProvider);
+    expect((zoneOffsetMinutes(zone, DateTime.utc(2026, 7, 1)) - -210).abs(), lessThanOrEqualTo(30), reason: zone);
+  });
+
+  test('không có plugin (test, nền tảng lạ) thì không đoán độ lệch', () async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    final device = PluginDeviceTimeZone();
+    expect(await device.current(), isNull);
+    expect(device.currentOffset(), isNull);
+  });
+
+  test('plugin có nhưng báo lỗi thì dùng độ lệch của máy', () async {
+    final messenger = TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger;
+    const channel = MethodChannel('flutter_timezone');
+    messenger.setMockMethodCallHandler(channel, (_) async => throw PlatformException(code: 'x'));
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    final device = PluginDeviceTimeZone();
+    expect(await device.current(), isNull);
+    expect(device.currentOffset(), DateTime.now().timeZoneOffset);
   });
 
   test('lệch đúng như Hà Nội thì vẫn gọi là Hà Nội', () async {
@@ -91,7 +117,7 @@ void main() {
     addTearDown(db.close);
     final event = CalendarEvent.allDay(id: 'ngay', title: 'Nghỉ', startDate: DateTime.utc(2026, 11, 3), reminders: const [0]);
     final c = ProviderContainer(overrides: [
-      deviceTimeZoneProvider.overrideWithValue(FakeDeviceTimeZone('GMT+09:00')),
+      deviceTimeZoneProvider.overrideWithValue(FakeDeviceTimeZone('GMT+09:00')..at = _now),
       appDatabaseProvider.overrideWithValue(db),
       baseDatabaseProvider.overrideWithValue(db),
       clockProvider.overrideWithValue(() => _now),
