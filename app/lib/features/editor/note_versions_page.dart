@@ -38,20 +38,22 @@ class _NoteVersionsPageState extends ConsumerState<NoteVersionsPage> {
 
   Future<void> _menu(DocVersion v, {required bool isCurrent, required bool canEdit, required String currentId}) => showEventSheet<void>(context, (ctx) {
         final t = ctx.tokens;
+        VoidCallback? closing(VoidCallback? onTap) => onTap == null
+            ? null
+            : () {
+                Navigator.of(ctx).pop();
+                onTap();
+              };
         Widget item(String key, String icon, String label, VoidCallback? onTap) => Semantics(
               button: true,
               enabled: onTap != null,
               label: label,
               excludeSemantics: true,
+              onTap: closing(onTap),
               child: GestureDetector(
                 key: Key(key),
                 behavior: HitTestBehavior.opaque,
-                onTap: onTap == null
-                    ? null
-                    : () {
-                        Navigator.of(ctx).pop();
-                        onTap();
-                      },
+                onTap: closing(onTap),
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(minHeight: AppTokens.touchLg),
                   child: Padding(padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5), child: Row(children: [AppIcon(icon, color: onTap == null ? t.ink3 : t.ink2), const SizedBox(width: AppTokens.s3), Expanded(child: Text(label, style: ts(onTap == null ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600)))])),
@@ -111,7 +113,7 @@ class _NoteVersionsPageState extends ConsumerState<NoteVersionsPage> {
               button: true,
               selected: on,
               label: label,
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: tap,
               child: GestureDetector(
                 key: Key(key),
                 behavior: HitTestBehavior.opaque,
@@ -232,7 +234,7 @@ class _Row extends StatelessWidget {
                   child: Semantics(
                     button: true,
                     label: context.edVer.rowLabel(when: when, author: author, current: isCurrent, summary: summary),
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: onTap,
                     child: GestureDetector(
                       key: Key('ver-row-$id'),
                       behavior: HitTestBehavior.opaque,
@@ -277,7 +279,7 @@ class _Row extends StatelessWidget {
                 Semantics(
                   button: true,
                   label: context.edVer.menuOptions,
-                  excludeSemantics: true,
+                  excludeSemantics: true, onTap: onMore,
                   child: GestureDetector(
                     key: Key('ver-more-$id'),
                     behavior: HitTestBehavior.opaque,

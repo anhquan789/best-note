@@ -1,3 +1,4 @@
+import 'sheet_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,16 +24,17 @@ class WorkspaceSwitcherBody extends ConsumerWidget {
   const WorkspaceSwitcherBody({super.key});
 
   Future<void> _go(BuildContext context, WidgetRef ref, WorkspaceSummary w) async {
-    final nav = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
+    final nav = Navigator.of(context), messenger = ScaffoldMessenger.of(context), sheet = ModalRoute.of(context);
     final l10n = context.l10n; // lấy trước await: không dùng BuildContext sau khoảng trống bất đồng bộ
     try {
       await ref.read(workspacesProvider.notifier).switchTo(w.id);
-      nav.pop();
+      if (sheet?.isCurrent ?? true) nav.pop(); // người dùng đã tự đóng bảng thì không đóng nhầm màn phía dưới
     } on WorkspaceAdminException catch (e) {
-      messenger
+      final text = l10n.wsAdminErrorText(e.error);
+      if (context.mounted) return showSheetMessage(context, text);
+      messenger // bảng đã đóng: báo ở trang phía dưới
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
+        ..showSnackBar(SnackBar(content: Text(text)));
     }
   }
 
@@ -253,7 +255,7 @@ class _WsRow extends StatelessWidget {
       button: true,
       selected: current,
       label: '${w.name}, ${context.l10n.roleName(w.role)}${w.unread > 0 ? ', ${context.l10n.wsAdminUnreadText(w.unread)}' : ''}${current ? ', ${context.l10n.wsAdminCurrent}' : ''}',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('ws-${w.id}'),
         behavior: HitTestBehavior.opaque,

@@ -213,7 +213,7 @@ class _Row extends StatelessWidget {
           Semantics(
             button: true,
             label: context.l10n.attachmentRetryLabel(a.name),
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: onRetry,
             child: GestureDetector(
               key: Key('att-retry-${a.id}'),
               behavior: HitTestBehavior.opaque,
@@ -225,7 +225,7 @@ class _Row extends StatelessWidget {
           Semantics(
             button: true,
             label: context.l10n.attachmentRemoveLabel(a.name),
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: onRemove,
             child: GestureDetector(
               key: Key('att-rm-${a.id}'),
               behavior: HitTestBehavior.opaque,
@@ -249,7 +249,7 @@ class _IconBtn extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
     );
   }

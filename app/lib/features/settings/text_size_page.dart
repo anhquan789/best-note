@@ -41,6 +41,12 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
     final shown = _drag ?? applied ?? system;
     final offline = ref.watch(offlineProvider);
 
+    void pick(int? p) {
+      setState(() => _drag = null);
+      final scale = ref.read(textScaleProvider.notifier);
+      p == null ? scale.useSystem() : scale.set(p);
+    }
+
     Widget chip(int p) {
       final on = applied == p;
       return Semantics(
@@ -48,13 +54,11 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
         selected: on,
         label: '$p%',
         excludeSemantics: true,
+        onTap: () => pick(p),
         child: GestureDetector(
           key: Key('text-size-preset-$p'),
           behavior: HitTestBehavior.opaque,
-          onTap: () {
-            setState(() => _drag = null);
-            ref.read(textScaleProvider.notifier).set(p);
-          },
+          onTap: () => pick(p),
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
@@ -72,13 +76,11 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
         selected: on,
         label: context.l10n.settingsTextUseSystem,
         excludeSemantics: true,
+        onTap: () => pick(null),
         child: GestureDetector(
           key: const Key('text-size-system'),
           behavior: HitTestBehavior.opaque,
-          onTap: () {
-            setState(() => _drag = null);
-            ref.read(textScaleProvider.notifier).useSystem();
-          },
+          onTap: () => pick(null),
           child: Container(
             constraints: const BoxConstraints(minHeight: 44, minWidth: 56),
             padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
@@ -126,7 +128,8 @@ class _TextSizePageState extends ConsumerState<TextSizePage> {
             Flexible(child: Text(context.l10n.settingsTextMax, textAlign: TextAlign.end, style: ts(t.ink3, AppTokens.tXs))),
           ]),
           const SizedBox(height: AppTokens.s3),
-          Wrap(spacing: 8, runSpacing: 8, children: [systemChip(), for (final p in _presets) chip(p)]),
+          // Gom thành một nhóm để trình đọc màn hình đọc hết hàng trên rồi mới xuống hàng dưới.
+          Semantics(container: true, explicitChildNodes: true, child: Wrap(spacing: 8, runSpacing: 8, children: [systemChip(), for (final p in _presets) chip(p)])),
           const SizedBox(height: AppTokens.s3),
           ClipRRect(
             borderRadius: BorderRadius.circular(AppTokens.rPill),

@@ -90,7 +90,7 @@ class _NameSheetState extends ConsumerState<_NameSheet> {
                   Semantics(
                     button: true,
                     label: context.edVer.nameSuggestions[i],
-                    excludeSemantics: true,
+                    excludeSemantics: true, enabled: !_busy, onTap: _busy ? null : () => setState(() => _c.text = context.edVer.nameSuggestions[i]),
                     child: GestureDetector(
                       key: Key('vname-suggest-$i'),
                       behavior: HitTestBehavior.opaque,

@@ -31,7 +31,7 @@ class SecurityPage extends ConsumerWidget {
     return Semantics(
       button: true,
       label: '$title. $sub',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: () => context.push(route),
       child: InkWell(
         key: key,
         onTap: () => context.push(route),

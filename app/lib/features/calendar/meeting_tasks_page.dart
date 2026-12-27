@@ -91,7 +91,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
           button: true,
           selected: on,
           label: label,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: tap,
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,
@@ -115,7 +115,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
           button: true,
           selected: on,
           label: label,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: () => setState(() => _grouping = g),
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,
@@ -183,7 +183,7 @@ class _MeetingTasksPageState extends ConsumerState<MeetingTasksPage> {
               Semantics(
                 button: true,
                 label: context.l10n.meetTasksBack,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'),
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar/meetings'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
               Expanded(child: Semantics(header: true, child: Text(context.l10n.meetTasksTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
@@ -279,7 +279,7 @@ class _GroupHeader extends StatelessWidget {
       ]),
     );
     if (onOpen == null) return row;
-    return Semantics(button: true, label: context.l10n.meetTasksOpenMeeting(s!.title), excludeSemantics: true, child: GestureDetector(key: Key('mt-open-${s.eventId}'), behavior: HitTestBehavior.opaque, onTap: onOpen, child: row));
+    return Semantics(button: true, label: context.l10n.meetTasksOpenMeeting(s!.title), excludeSemantics: true, onTap: onOpen, child: GestureDetector(key: Key('mt-open-${s.eventId}'), behavior: HitTestBehavior.opaque, onTap: onOpen, child: row));
   }
 }
 
@@ -309,7 +309,7 @@ class _TaskRow extends StatelessWidget {
           button: true,
           checked: done,
           label: context.l10n.tickLabel(task.task.title, done),
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onToggle,
           child: GestureDetector(
             key: Key('mt-tick-${task.task.id}'),
             behavior: HitTestBehavior.opaque,

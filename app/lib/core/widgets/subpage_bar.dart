@@ -19,7 +19,7 @@ class SubpageBar extends StatelessWidget {
         Semantics(
           button: true,
           label: backLabel,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onBack,
           child: GestureDetector(
             key: const Key('subpage-back'),
             behavior: HitTestBehavior.opaque,

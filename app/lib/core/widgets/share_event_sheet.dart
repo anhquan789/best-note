@@ -1,3 +1,4 @@
+import 'sheet_message.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -89,7 +90,7 @@ class _ShareEventBodyState extends ConsumerState<ShareEventBody> {
                 leading: 'copy',
                 onTap: () async {
                   await Clipboard.setData(ClipboardData(text: _url!));
-                  if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.linkShareCopied)));
+                  if (context.mounted) showSheetMessage(context, context.l10n.linkShareCopied);
                 },
               ),
             ),

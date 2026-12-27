@@ -66,7 +66,7 @@ class PrivacyRow extends StatelessWidget {
     return Semantics(
       button: true,
       label: sub == null ? title : '$title. $sub',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: InkWell(
         onTap: onTap,
         child: Container(

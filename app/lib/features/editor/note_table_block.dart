@@ -122,7 +122,7 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
     Widget chip(Key k, String icon, String text, String label, VoidCallback tap, {bool warn = false}) => Semantics(
           button: true,
           label: label,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: tap,
           child: GestureDetector(
             key: k,
             behavior: HitTestBehavior.opaque,
@@ -206,7 +206,7 @@ class _NoteTableBlockState extends State<NoteTableBlock> {
               Semantics(
                 button: true,
                 label: context.edFmt.options,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: _options,
                 child: GestureDetector(
                   key: const Key('table-options'),
                   behavior: HitTestBehavior.opaque,

@@ -119,7 +119,7 @@ class UsagePage extends ConsumerWidget {
           Semantics(
             button: true,
             label: context.l10n.settingsUsagePolicy,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => context.push('/legal?tab=privacy'),
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => context.push('/legal?tab=privacy'),

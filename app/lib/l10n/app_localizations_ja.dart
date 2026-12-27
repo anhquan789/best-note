@@ -12383,6 +12383,9 @@ class AppLocalizationsJa extends AppLocalizations {
       'ノート、カレンダー、タスクをこの端末に取り込んでいます。そのままアプリを使えます。';
 
   @override
+  String get notifMarkRead => '既読にする';
+
+  @override
   String get prefsSaveFailed => 'この端末に設定を保存できませんでした。次にアプリを開くと元に戻る可能性があります。';
 
   @override

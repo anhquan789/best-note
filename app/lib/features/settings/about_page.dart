@@ -36,7 +36,7 @@ class AboutPage extends ConsumerWidget {
     Widget row({required String id, required String icon, required String title, String? sub, VoidCallback? onTap, String? trailIcon = 'chevron_r'}) => Semantics(
           button: onTap != null,
           label: title,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onTap,
           child: GestureDetector(
             key: Key('about-$id'),
             behavior: HitTestBehavior.opaque,

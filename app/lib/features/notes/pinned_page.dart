@@ -72,7 +72,7 @@ class _Bar extends StatelessWidget {
         Semantics(
           button: true,
           label: context.l10n.pinnedBack,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onBack,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onTap: onBack,
@@ -186,7 +186,7 @@ class _Card extends StatelessWidget {
             Semantics(
               button: true,
               label: context.l10n.pinnedOpenLabel(note.title),
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: onOpen,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onTap: onOpen,
@@ -207,7 +207,7 @@ class _Card extends StatelessWidget {
             button: true,
             toggled: note.pinned,
             label: context.l10n.pinLabel(note.pinned, note.title),
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: onToggle,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onToggle,

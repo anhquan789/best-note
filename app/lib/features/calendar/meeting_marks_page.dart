@@ -1,3 +1,4 @@
+import '../../core/widgets/sheet_message.dart';
 import 'package:flutter/material.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
@@ -80,7 +81,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
             button: true,
             selected: _filter == f,
             label: label,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => setState(() => _filter = f),
             child: GestureDetector(
               key: Key(k),
               behavior: HitTestBehavior.opaque,
@@ -131,7 +132,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
                 button: true,
                 toggled: _preview,
                 label: context.l10n.meetingPreview,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => setState(() => _preview = !_preview),
                 child: GestureDetector(key: const Key('mk-preview'), behavior: HitTestBehavior.opaque, onTap: () => setState(() => _preview = !_preview), child: _Chip(label: context.l10n.meetingPreview, on: _preview, check: true)),
               ),
             ]),
@@ -196,20 +197,20 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
               Semantics(
                 button: true,
                 label: context.l10n.meetingBack,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'),
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: () => context.canPop() ? context.pop() : context.go('/calendar'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('arrow_left', color: t.ink)))),
               ),
               Expanded(child: Semantics(header: true, child: Text(context.l10n.meetingTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
               Semantics(
                 button: true,
                 label: context.l10n.meetingFindEntry,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.push('/calendar/meetings/find'),
                 child: GestureDetector(key: const Key('mk-find'), behavior: HitTestBehavior.opaque, onTap: () => context.push('/calendar/meetings/find'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('search', color: t.ink)))),
               ),
               Semantics(
                 button: true,
                 label: context.l10n.meetingTasksEntry,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.push('/calendar/meetings/tasks'),
                 child: GestureDetector(key: const Key('mk-tasks'), behavior: HitTestBehavior.opaque, onTap: () => context.push('/calendar/meetings/tasks'), child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('checklist', color: t.ink)))),
               ),
             ]),
@@ -281,7 +282,7 @@ class _DayCell extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -343,7 +344,7 @@ class _Row extends StatelessWidget {
               Semantics(
                 button: true,
                 label: e.title,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: onOpen,
                 child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onOpen, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touchMin), child: Align(alignment: Alignment.centerLeft, child: Text(e.title, style: ts(t.ink, AppTokens.tBody, w: FontWeight.w700, h: 1.35))))),
               ),
               Wrap(spacing: AppTokens.s2, runSpacing: AppTokens.s1, children: [
@@ -387,6 +388,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
   Future<void> _save() async {
     if (_busy) return;
     setState(() => _busy = true);
+    final l10n = context.l10n; // bảng có thể đóng trước khi lưu xong
     try {
       await ref.read(meetingQuickNoteProvider)(widget.entry, _text.text);
       if (!mounted) return;
@@ -395,10 +397,14 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(context.l10n.meetingSaved(widget.entry.event.title))));
     } on CalendarException catch (e) {
-      if (mounted) setState(() => _busy = false);
-      widget.messenger
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
+      if (!mounted) {
+        widget.messenger // bảng đã đóng: báo ở trang phía dưới
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
+        return;
+      }
+      setState(() => _busy = false);
+      showSheetMessage(context, l10n.errMsg(e.message));
     }
   }
 
