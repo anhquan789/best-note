@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../utils/zoned_time.dart';
 import 'app_state.dart';
+import 'prefs.dart';
 
 /// "Bây giờ" theo đồng hồ [clockProvider], cập nhật mỗi phút (đúng vào đầu phút) cho đường "bây giờ" và "hôm nay" của lịch.
 /// Dừng hẹn giờ khi app ở nền và cập nhật ngay khi quay lại; hủy khi provider bị hủy.
@@ -44,3 +46,13 @@ class NowNotifier extends Notifier<DateTime> with WidgetsBindingObserver {
 }
 
 final nowProvider = NotifierProvider<NowNotifier, DateTime>(NowNotifier.new);
+
+/// "Bây giờ" cho lịch (ngày "hôm nay", đường bây giờ) theo giờ tường của người xem. Chỉ khác [nowProvider] khi người dùng tự đặt múi giờ hồ sơ;
+/// không đặt thì múi giờ người xem là của máy. Trả giờ tường (không dùng `toUtc()` trên giá trị này).
+final viewerNowProvider = Provider<DateTime>((ref) {
+  final now = ref.watch(nowProvider);
+  final tz = ref.watch(profileTzProvider);
+  if (tz == null) return now;
+  final w = wallTime(now.toUtc(), tz);
+  return DateTime(w.year, w.month, w.day, w.hour, w.minute, w.second);
+});

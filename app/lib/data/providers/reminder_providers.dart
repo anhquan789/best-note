@@ -93,6 +93,7 @@ final reminderAutoSyncProvider = Provider<void>((ref) {
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
   ref.watch(noteLockSettingsProvider); // khóa/mở khóa ghi chú thì lập lịch lại để che/hiện nội dung nhắc
+  ref.watch(viewerTzProvider); // đổi múi giờ thì nhắc theo ngày (cả ngày, việc chỉ có ngày, giờ yên lặng) phải đặt lại
   ref.watch(localeProvider); // đổi ngôn ngữ thì lập lịch lại để nội dung thông báo theo ngôn ngữ mới
   ref.watch(notificationPrefsProvider); // đổi giờ yên lặng/loại nhắc thì lập lịch lại
   run(ref.watch(calendarProvider), ref.watch(tasksProvider).asData?.value.tasks ?? const []);

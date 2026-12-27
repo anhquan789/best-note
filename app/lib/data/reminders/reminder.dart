@@ -15,6 +15,10 @@ class Reminder {
 
   Reminder withWorkspace(String? wid) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: idOverride, workspaceId: wid);
 
+  /// Bản mang id theo cả giờ nhắc, dùng khi giờ nhắc đã bị dời (giờ yên lặng): bộ lập lịch chỉ so id nên id phải đổi theo giờ, không thì
+  /// đổi múi giờ hay đổi giờ yên lặng vẫn giữ lịch cũ (Q316).
+  Reminder keyedByFireTime() => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: '$id@q${fireAtUtc.millisecondsSinceEpoch}', workspaceId: workspaceId);
+
   /// Bản đổi giờ nhắc (giữ id đã tính sẵn, không đổi theo giờ mới) — chỉ để test.
   Reminder withFire(DateTime fireUtc) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireUtc, minutesBefore: minutesBefore, idOverride: id, workspaceId: workspaceId);
 
