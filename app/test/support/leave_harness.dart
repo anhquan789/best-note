@@ -42,7 +42,8 @@ Future<void> wait(WidgetTester tester) async {
 }
 
 /// Mở [page] đè lên trang nhà.
-Future<GoRouter> openPage(WidgetTester tester, Widget Function(BuildContext) page, [List<Override> overrides = const []]) async {
+/// [owner] false khi test tự đặt vai trò trong [overrides].
+Future<GoRouter> openPage(WidgetTester tester, Widget Function(BuildContext) page, [List<Override> overrides = const [], bool owner = true]) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final router = GoRouter(initialLocation: '/home', routes: [
@@ -51,7 +52,7 @@ Future<GoRouter> openPage(WidgetTester tester, Widget Function(BuildContext) pag
   ]);
   addTearDown(router.dispose);
   await tester.pumpWidget(ProviderScope(
-    overrides: [currentRoleProvider.overrideWith(Owner.new), ...overrides],
+    overrides: [if (owner) currentRoleProvider.overrideWith(Owner.new), ...overrides],
     child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router),
   ));
   router.push('/page');
