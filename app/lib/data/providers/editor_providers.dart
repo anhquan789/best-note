@@ -251,13 +251,15 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   /// Dán rất nhiều dòng: tách thành khối theo dòng (không mất chữ) để trình soạn chỉ dựng phần đang thấy (Q326).
   void _splitPaste(DocBlock old, String v, List<StyleSpan> spans) {
     final parts = splitPasted(v, spans);
+    // Tiêu đề và việc chỉ là dòng đầu: không biến phần dán thành hàng nghìn mục dàn ý hay việc phải làm.
+    final rest = old.kind == DocBlockKind.mono ? DocBlockKind.mono : DocBlockKind.paragraph;
     _change(_s.doc.copyWith(blocks: [
       for (final b in _s.doc.blocks)
         if (b.id != old.id)
           b
         else
           for (var i = 0; i < parts.length; i++)
-            DocBlock(id: i == 0 ? old.id : _newId(), kind: old.kind, text: parts[i].text, spans: normalizeSpans(parts[i].spans, parts[i].text.length), done: i == 0 && old.done, highlight: old.highlight),
+            DocBlock(id: i == 0 ? old.id : _newId(), kind: i == 0 ? old.kind : rest, text: parts[i].text, spans: normalizeSpans(parts[i].spans, parts[i].text.length), done: i == 0 && old.done, highlight: old.highlight),
     ]));
   }
 
