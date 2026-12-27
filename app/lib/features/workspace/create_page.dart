@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -122,7 +123,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
       backgroundColor: t.bg,
       body: SafeArea(
         bottom: false,
-        child: Column(children: [
+        child: MinHeightPage(child: Column(children: [
           WsAppBar(title: context.l10n.wsfCreateTitle, icon: 'arrow_left', onBack: _back),
           if (offline) Padding(padding: EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0), child: NoteBox(tone: NoteTone.warn, icon: 'cloud_off', text: context.l10n.wsfCreateNeedNet)),
           if (widget.limit)
@@ -152,7 +153,7 @@ class _CreatePageState extends ConsumerState<CreatePage> {
                 ),
               ),
             ),
-        ]),
+        ])),
       ),
     );
   }

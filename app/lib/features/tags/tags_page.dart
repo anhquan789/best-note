@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../core/widgets/note_time_text.dart';
 import 'package:flutter/material.dart';
@@ -147,7 +148,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
       color: t.bg,
       child: SafeArea(
         bottom: false,
-        child: Column(children: [
+        child: MinHeightPage(child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s4, AppTokens.s1),
             child: Row(children: [
@@ -207,7 +208,7 @@ class _TagsPageState extends ConsumerState<TagsPage> {
               ]),
             ),
           ),
-        ]),
+        ])),
       ),
     );
   }
