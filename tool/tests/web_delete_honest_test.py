@@ -48,6 +48,12 @@ class WebDeleteHonestTest(unittest.TestCase):
         for needle in ("Cài đặt", "Settings", "設定", "Thành viên cũ", "Former member", "元メンバー", "chưa mở", "not available yet", "まだ利用できません"):
             self.assertIn(needle, h, needle)
 
+    def test_says_personal_notes_are_deleted(self):
+        """AccountDeletionService xóa cả ghi chú, lịch, việc của không gian cá nhân trên máy chủ: phải nói ra, đó là phần người dùng mất nhiều nhất."""
+        h = page()
+        for needle in ("trong không gian cá nhân", "in your personal workspace", "個人ワークスペースの"):
+            self.assertIn(needle, h, needle)
+
     def test_accessible_and_themed(self):
         h = page()
         self.assertIn("<main", h)
