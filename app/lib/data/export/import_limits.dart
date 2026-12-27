@@ -6,7 +6,7 @@ import 'markdown.dart';
 import 'workspace_archive.dart';
 
 /// Phần của bản xuất vượt mức bộ nhập nhận (Q345).
-enum ImportLimit { notes, events, tasks, templates, zipEntries, hugeNotes }
+enum ImportLimit { notes, events, tasks, templates, zipEntries, hugeNotes, unzipped }
 
 /// [count] mục so với mức [max]; riêng [ImportLimit.hugeNotes] thì [max] là số KB mỗi ghi chú.
 class ImportLimitIssue {

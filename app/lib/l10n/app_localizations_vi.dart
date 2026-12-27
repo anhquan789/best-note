@@ -13196,4 +13196,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get exportLimitKeep => 'Bạn vẫn tạo được tệp để lưu giữ.';
+
+  @override
+  String exportLimitUnzipped(int count, int max) {
+    return 'Dữ liệu trong tệp nặng $count MB khi giải nén, quá mức $max MB: tệp này sẽ không nhập lại được.';
+  }
+
+  @override
+  String get dbWriteFailed => 'Chưa lưu được thay đổi vào máy. Hãy thử lại.';
 }

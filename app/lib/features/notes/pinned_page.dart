@@ -100,14 +100,20 @@ class _Body extends ConsumerWidget {
       container.invalidate(notesProvider);
     }
 
+    String failure(Object e) => e is NoteActionException && e.error == NoteActionError.pinLimit ? l10n.noteActToastPinLimit : l10n.noteActToastFailed;
+
     final pin = !n.pinned;
     try {
       await apply(pin);
-      toast(pin ? l10n.pinnedToastPinned : l10n.noteActToastUnpinned, action: SnackBarAction(label: l10n.noteActUndo, onPressed: () => apply(!pin)));
-    } on NoteActionException catch (e) {
-      toast(e.error == NoteActionError.pinLimit ? l10n.noteActToastPinLimit : l10n.noteActToastFailed);
-    } catch (_) {
-      toast(l10n.noteActToastFailed);
+      toast(pin ? l10n.pinnedToastPinned : l10n.noteActToastUnpinned, action: SnackBarAction(label: l10n.noteActUndo, onPressed: () async {
+        try {
+          await apply(!pin);
+        } catch (e) {
+          toast(failure(e));
+        }
+      }));
+    } catch (e) {
+      toast(failure(e));
     }
   }
 
