@@ -338,9 +338,9 @@ class _Body extends ConsumerWidget {
     // Đếm ngược chỉ cho sự kiện có giờ đang/sắp diễn ra trong ngày hôm nay.
     Widget? countdown;
     if (!event.allDay) {
-      final todayKey = DateTime(now.year, now.month, now.day);
+      final todayKey = dayOf(now);
       if (sameDay(first, todayKey) || (!todayKey.isBefore(first) && !todayKey.isAfter(last))) {
-        final nowInst = ref.read(clockProvider)().toUtc(); // so với thời điểm thật (Q320)
+        final nowInst = utcFromWall(now, tz); // [now] đã là giờ tường của người xem
         final start = event.startUtc!, end = event.endUtc!;
         double p;
         String text;

@@ -1,3 +1,4 @@
+import '../../core/utils/zoned_time.dart';
 import '../../core/state/prefs.dart';
 import '../../core/state/now.dart';
 import 'note_lock_providers.dart';
@@ -46,7 +47,7 @@ final meetingEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingEntry
       data: data,
       tz: tz,
       links: links,
-      nowUtc: ref.read(clockProvider)().toUtc(),
+      nowUtc: utcFromWall(now, tz),
       fromDay: DateTime(today.year, today.month, today.day - meetingWindowDays),
       toDay: DateTime(today.year, today.month, today.day + meetingWindowDays),
       openTasksByNote: open,
@@ -109,6 +110,7 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
     final tz = ref.watch(viewerTzProvider);
     ref.watch(dayProvider); // sang ngày mới thì tính lại
     final now = viewerWall(ref.read(clockProvider)(), ref.watch(profileTzProvider));
+    final today = DateTime(now.year, now.month, now.day);
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     // Phạm vi này rộng hơn khoảng lịch đang nạp nên đọc mọi sự kiện trong máy; chưa đọc xong thì tạm dùng phần đã nạp (Q299).
     final known = data.local ? ref.watch(searchableEventsProvider).value : null;
@@ -116,9 +118,9 @@ final meetingNoteEntriesProvider = Provider.autoDispose<AsyncValue<List<MeetingE
       data: known == null ? data : data.copyWith(events: known),
       tz: tz,
       links: links,
-      nowUtc: ref.read(clockProvider)().toUtc(),
-      fromDay: DateTime(now.year, now.month, now.day - meetingSearchPastDays),
-      toDay: DateTime(now.year, now.month, now.day + meetingSearchFutureDays),
+      nowUtc: utcFromWall(now, tz),
+      fromDay: DateTime(today.year, today.month, today.day - meetingSearchPastDays),
+      toDay: DateTime(today.year, today.month, today.day + meetingSearchFutureDays),
     );
     return AsyncData([for (final e in all) if (e.mark == MeetingMark.hasNote) e]);
   },

@@ -1,3 +1,4 @@
+import '../../core/utils/zoned_time.dart';
 import '../../core/state/prefs.dart';
 import '../../core/state/now.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
@@ -26,7 +27,7 @@ final seriesSessionsProvider = Provider.autoDispose.family<List<SeriesSession>?,
     final links = ref.watch(eventNotesProvider).asData?.value;
     if (event == null || links == null) return null;
     final tz = ref.watch(viewerTzProvider);
-    return seriesSessions(event, links, viewerTz: tz, nowUtc: ref.watch(clockProvider)().toUtc());
+    return seriesSessions(event, links, viewerTz: tz, nowUtc: utcFromWall(viewerWall(ref.watch(clockProvider)(), ref.watch(profileTzProvider)), tz));
   },
   dependencies: [calendarProvider, eventNotesProvider, viewerTzProvider],
 );
