@@ -85,7 +85,6 @@ void main() {
     }
     expect(find.textContaining('10000'), findsWidgets);
     final more = find.text(lookupAppLocalizations(const Locale('vi')).syncQueueMore(10000 - syncQueueShown));
-    await tester.scrollUntilVisible(more, 2000, scrollable: find.byType(Scrollable).first, maxScrolls: 100);
     expect(more, findsOneWidget);
   });
 
@@ -94,6 +93,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
     final ops = [for (var i = 0; i < shown; i++) OutboxOp(opId: '$i', entity: 'note', entityId: '$i', kind: OutboxKind.create, payload: '{"title":"G $i"}', baseRevision: 0, createdAt: DateTime.utc(2026, 12, 20))];
     await tester.pumpWidget(ProviderScope(
+      key: UniqueKey(),
       overrides: [
         syncStatusProvider.overrideWith((ref) => Stream.value(SyncStatus(mode: SyncMode.pending, pending: pending))),
         syncQueueProvider.overrideWith((ref) async => ops),
