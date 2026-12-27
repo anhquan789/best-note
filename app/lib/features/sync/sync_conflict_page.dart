@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/widgets/late_toast.dart';
 import '../../l10n/l10n.dart';
 import '../../core/state/app_state.dart';
 import '../../core/theme/tokens.dart';
@@ -13,6 +14,8 @@ import '../../data/models/note_document.dart';
 import '../../data/providers/sync_providers.dart';
 import '../../data/sync/conflict_resolver.dart';
 import '../../data/sync/note_merge.dart';
+import '../../data/errors/err_code.dart';
+import '../../l10n/error_l10n.dart';
 
 enum _Tab { mine, merge, theirs }
 
@@ -43,6 +46,7 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
 
   Future<void> _save(NoteConflict c) async {
     if (_saving || _done) return; // chạm đúp: lần chạm thứ hai có thể tới khi giao diện chưa kịp dựng lại
+    final gone = LateToast(context);
     setState(() {
       _saving = true;
       _failed = false;
@@ -51,7 +55,8 @@ class _SyncConflictPageState extends ConsumerState<SyncConflictPage> {
       await ref.read(resolveConflictProvider)(widget.opId, {for (final e in _choices.entries) if (e.value != MergeChoice.both) e.key: e.value}, _title);
       if (mounted) setState(() => _done = true);
     } catch (_) {
-      if (mounted) setState(() => _failed = true);
+      if (!mounted) return gone.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _failed = true);
     } finally {
       if (mounted) setState(() => _saving = false);
     }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/widgets/late_toast.dart';
 import '../../core/state/today.dart';
 import '../../l10n/error_l10n.dart';
 import '../../l10n/l10n.dart';
@@ -67,13 +68,14 @@ class _NoteCheckDuePageState extends ConsumerState<NoteCheckDuePage> {
       initialRemind: existing?.remindMinutes,
     );
     if (r == null || !mounted) return;
+    final gone = LateToast(context);
     try {
       await ref.read(tasksProvider.notifier).assignFromBlock(doc, b.id, assigneeId: r.assigneeId, due: r.due, timeMinutes: r.timeMinutes, members: {for (final m in members) m.id}, remindMinutes: r.remindMinutes, setRemind: r.remindChosen);
       if (mounted) _toast(context.edDue.saved);
     } on TaskException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     } on NoteTaskException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
   }
 

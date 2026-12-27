@@ -176,12 +176,14 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> with CloseWhe
       _busy = true;
       _error = null;
     });
+    final haptics = ref.read(hapticsProvider);
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       final saved = await ref.read(calendarProvider.notifier).createTimed(id: _eventId, title: p.title, startUtc: startUtc, endUtc: startUtc.add(Duration(minutes: _dur)), tz: _eventTz ?? tz, rrule: p.rrule);
-      ref.read(hapticsProvider).success();
+      haptics.success();
       widget.messenger
         ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, ref.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calQuickCreated(saved.title))));
+        ..showSnackBar(SnackBar(content: Text(offline ? offlineCopy(l10n, container.read(syncBlockProvider), l10n.calQuickSavedOffline, saved: true) : l10n.calQuickCreated(saved.title))));
       closeWhenShown();
     } on CalendarException catch (e) {
       if (!mounted || isClosed(context)) {

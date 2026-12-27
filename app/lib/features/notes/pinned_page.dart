@@ -92,11 +92,12 @@ class _Body extends ConsumerWidget {
   Future<void> _toggle(BuildContext context, WidgetRef ref, NoteItem n) async {
     final repo = ref.read(noteActionsRepositoryProvider);
     final messenger = ScaffoldMessenger.of(context);
+    final container = ProviderScope.containerOf(context, listen: false);
     void toast(String m, {SnackBarAction? action}) => showAppSnackBar(messenger..hideCurrentSnackBar(), m, action: action);
     final l10n = context.l10n;
     Future<void> apply(bool pin) async {
       await (pin ? repo.pin(n.id) : repo.unpin(n.id));
-      ref.invalidate(notesProvider);
+      container.invalidate(notesProvider);
     }
 
     final pin = !n.pinned;

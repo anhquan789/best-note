@@ -55,6 +55,7 @@ class TemplatesNotifier extends AsyncNotifier<List<NoteTemplate>> {
   Future<List<NoteTemplate>> build() {
     // Mẫu của nhóm kéo về từ máy khác tự hiện: đọc lại lặng lẽ khi DB cục bộ có ghi mới (Q244).
     _reload = SilentReload(
+      hold: () => ref.keepAlive().close,
       load: () async {
         await future; // lần tải đầu còn dở thì chờ xong, tránh bị kết quả cũ đè
         return _load(watch: false);

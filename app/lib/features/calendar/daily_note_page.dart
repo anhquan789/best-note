@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/route_guard.dart';
 import 'dart:async';
 
@@ -30,6 +31,8 @@ import '../../data/providers/tasks_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../l10n/l10n.dart';
 import 'widgets/day_tasks.dart';
+import '../../data/errors/err_code.dart';
+import '../../l10n/error_l10n.dart';
 
 /// SCR-DAY-DAILY — ghi chú hằng ngày (Q168): một ghi chú chung cho cả không gian mỗi ngày (mã cố định theo ngày, xem `data/daily/daily_note.dart`).
 /// Chưa có thì hiện trạng thái trống (tạo khi chạm nút hoặc chèn mẫu); có rồi thì soạn thẳng, tự lưu sau một nhịp ngắn và khi rời màn.
@@ -276,6 +279,7 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
 
   Future<void> _save(String text) async {
     var doc = _doc;
+    final gone = mounted ? LateToast(context) : null;
     try {
       if (doc == null) {
         if (text.trim().isEmpty) return;
@@ -296,8 +300,9 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
         _done(await _repo.save(edited(remote))); // xung đột: ghi đè lên bản mới nhất bằng văn bản đang soạn
       }
     } catch (_) {
-      if (mounted) setState(() => _status = _Status.failed);
-      if (mounted) await _checkFate();
+      if (!mounted) return gone?.show(gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _status = _Status.failed);
+      await _checkFate();
     }
   }
 

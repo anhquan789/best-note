@@ -1,3 +1,4 @@
+import 'late_toast.dart';
 import 'sheet_message.dart';
 import '../../data/errors/err_code.dart';
 import 'dart:async';
@@ -18,6 +19,7 @@ import '../../data/providers/share_link_providers.dart' show sharePortProvider;
 import '../../data/providers/share_providers.dart';
 import '../../data/repositories/share_repository.dart';
 import '../../l10n/l10n.dart';
+import 'route_guard.dart';
 import 'send_button.dart';
 import 'sheet_parts.dart';
 
@@ -63,10 +65,12 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
   Object? _linkError;
 
   Future<void> _ensureLink() async {
+    final gone = LateToast(context);
     try {
       await ref.read(shareProvider(widget.noteId).notifier).ensureMemberLink();
     } catch (e) {
-      if (mounted) setState(() => _linkError = e);
+      if (!mounted) return gone.show(e is ShareException ? gone.l10n.errMsg(e.message) : gone.l10n.errMsg(ErrCode.actionFailed.msg));
+      setState(() => _linkError = e);
     }
   }
 
@@ -76,11 +80,12 @@ class _ShareNoteSheetState extends ConsumerState<ShareNoteSheet> {
   }
 
   Future<void> _run(Future<void> Function() op) async {
+    final gone = LateToast(context);
     setState(() => _busy = true);
     try {
       await op();
     } on ShareException catch (e) {
-      if (mounted) _toast(context.l10n.errMsg(e.message));
+      mounted && !isClosed(context) ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

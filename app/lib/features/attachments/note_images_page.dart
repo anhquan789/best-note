@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/sync_text.dart';
 import '../../core/env/app_env.dart';
 import '../../l10n/error_l10n.dart';
@@ -19,8 +20,8 @@ import '../../data/providers/attachments_providers.dart';
 import '../../data/repositories/attachments_repository.dart';
 import '../../data/repositories/file_picker_service.dart';
 import 'image_viewer_page.dart';
-import '../../l10n/l10n.dart';
 import '../../l10n/collab_l10n.dart';
+import '../../l10n/l10n.dart';
 
 /// SCR-NOTE-IMAGE (Gói WP-02, lát 1) — Ảnh trong ghi chú: lưới ảnh đính kèm, thêm từ thư viện/máy ảnh (editor+), xem toàn màn hình.
 /// Ảnh lưu cục bộ như tệp đính kèm (cùng luật cỡ/loại/tên). Trạng thái: default, rỗng, lỗi, từ chối quyền, ngoại tuyến, chỉ xem.
@@ -89,7 +90,11 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
       return;
     }
     if (!mounted || files.isEmpty) return;
-    final l10n = context.l10n; // lấy trước các await bên dưới
+    final gone = LateToast(context); // lấy trước các await bên dưới
+    final l10n = gone.l10n;
+    final list = attachmentsProvider(widget.noteId);
+    final container = ProviderScope.containerOf(context, listen: false);
+    final hold = container.listen(list, (_, _) {}); // rời màn giữa chừng vẫn thêm đủ các ảnh đã chọn
     String? problem;
     for (final f in files) {
       if (!isImageName(cleanAttachmentName(f.name))) {
@@ -97,15 +102,21 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
         continue;
       }
       try {
-        await ref.read(attachmentsProvider(widget.noteId).notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
+        await container.read(list.notifier).add(name: f.name, sizeBytes: f.sizeBytes, localPath: f.path);
       } on AttachmentException catch (e) {
         problem = l10n.attachmentProblemText(e.problem, f.name);
       } on AttachmentDeniedException catch (e) {
-        if (mounted) _toast(context.l10n.errMsg(e.message));
+        hold.close();
+        mounted ? _toast(context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
         return;
       }
     }
-    if (mounted) setState(() => _problem = problem);
+    hold.close();
+    if (mounted) {
+      setState(() => _problem = problem);
+    } else if (problem != null) {
+      gone.show(problem);
+    }
   }
 
   @override

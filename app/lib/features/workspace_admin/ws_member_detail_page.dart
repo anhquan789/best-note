@@ -1,3 +1,4 @@
+import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/route_guard.dart';
 import 'package:flutter/material.dart';
 import '../../core/widgets/app_snack_bar.dart';
@@ -35,21 +36,23 @@ class WsMemberDetailPage extends ConsumerWidget {
     if (ref.read(offlineProvider)) return _toast(context, context.l10n.wsAdminNeedNet);
     final picked = await showRoleSheet(context, member: m, actor: ref.read(currentRoleProvider));
     if (picked == null || !context.mounted) return;
+    final gone = LateToast(context);
     try {
       final old = await ref.read(membersProvider.notifier).setRole(m.id, picked);
       if (!context.mounted) return;
       _toast(context, '${context.l10n.withMember(m.name, context.l10n.wsAdminRoleOf)}: ${context.l10n.roleName(picked)}', action: SnackBarAction(label: context.l10n.wsAdminUndo, onPressed: () => _undo(context, ref, m.id, old, picked)));
     } on MemberException catch (e) {
-      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
+      context.mounted ? _toast(context, context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
   }
 
   /// Hoàn tác chỉ khi vai trò vẫn là [applied]; đã bị người khác đổi thì báo xung đột, không đè.
   Future<void> _undo(BuildContext context, WidgetRef ref, String id, WorkspaceRole old, WorkspaceRole applied) async {
+    final gone = LateToast(context);
     try {
       await ref.read(membersProvider.notifier).setRole(id, old, expected: applied);
     } on MemberException catch (e) {
-      if (context.mounted) _toast(context, context.l10n.errMsg(e.message));
+      context.mounted ? _toast(context, context.l10n.errMsg(e.message)) : gone.show(gone.l10n.errMsg(e.message));
     }
   }
 
