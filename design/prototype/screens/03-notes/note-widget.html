@@ -135,7 +135,7 @@ function home(){
   var ph=document.getElementById('phone');ph.className='wg-phone'+(os==='android'?' android':'')+(edit?' edit':'');
   var used=0;W.forEach(function(w){var d=dims(w.size);used+=d.c*d.r});
   var free=Math.max(0,24-used),icons='';
-  var list=[['notes',['Team Notes','Team Notes','Team Notes'],'var(--primary)','SCR-NOTE-LIST']].concat(APPS);
+  var list=[['notes',['Best Note','Best Note','Best Note'],'var(--primary)','SCR-NOTE-LIST']].concat(APPS);
   for(var i=0;i<free&&i<list.length+4;i++){var a=list[i%list.length],lab=S(a[1][0],a[1][1],a[1][2]);
     icons+='<button class="wg-app wg-it" '+(a[3]?'data-go="SCR-NOTE-LIST" data-t="fade"':'data-other="1"')+' aria-label="'+esc(lab)+'"><span class="i" style="background:'+a[2]+'">'+TCN.icon(a[0])+'</span><span class="n">'+esc(lab)+'</span></button>'}
   TCN.render('#grid',W.map(function(w){return widget(w)}).join('')+icons);
