@@ -13530,7 +13530,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsPrefsExportReimport =>
-      'To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back. Pins and edit dates are kept only on the device that imports; other devices show the import date.';
+      'To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back. With sync on, other devices don’t get pins and show the import date.';
 
   @override
   String settingsPrefsExportTooBig(int mb) {

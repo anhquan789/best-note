@@ -23099,7 +23099,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsPrefsExportReimport.
   ///
   /// In vi, this message translates to:
-  /// **'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. Ghim và ngày sửa chỉ giữ trên máy nhập lại; máy khác thấy ngày nhập.'**
+  /// **'Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. Khi đồng bộ, máy khác không nhận ghim và thấy ngày nhập.'**
   String get settingsPrefsExportReimport;
 
   /// No description provided for @settingsPrefsExportTooBig.
