@@ -76,7 +76,7 @@ class AppLockPage extends ConsumerWidget {
                 button: true,
                 selected: s.timeout == o,
                 label: context.l10n.settingsLockTimeoutName(o),
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => n.setTimeout(o),
                 child: GestureDetector(
                   key: Key('applock-timeout-${o.name}'),
                   behavior: HitTestBehavior.opaque,

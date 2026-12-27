@@ -45,7 +45,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
           button: true,
           expanded: open,
           label: f.question,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: () => setState(() => _open = open ? null : i),
           child: GestureDetector(
             key: Key('help-q-$i'),
             behavior: HitTestBehavior.opaque,
@@ -81,7 +81,7 @@ class _HelpPageState extends ConsumerState<HelpPage> {
           Semantics(
             button: true,
             label: l.aboutMail,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => _copyMail(email),
             child: GestureDetector(
               key: const Key('help-mail'),
               behavior: HitTestBehavior.opaque,

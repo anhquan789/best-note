@@ -161,7 +161,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
                       Semantics(
                         button: true,
                         label: context.l10n.commentsReply,
-                        excludeSemantics: true,
+                        excludeSemantics: true, enabled: !_busy && normalizeCommentBody(_reply.text) != null, onTap: _busy || normalizeCommentBody(_reply.text) == null ? null : () => _run(() => _n.reply(th.id, _reply.text), ok: () => _reply.clear()),
                         child: GestureDetector(
                           key: const Key('cmt-reply-send'),
                           behavior: HitTestBehavior.opaque,
@@ -227,7 +227,7 @@ class _Link extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

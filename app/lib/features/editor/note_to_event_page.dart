@@ -119,7 +119,7 @@ class _NoteToEventPageState extends ConsumerState<NoteToEventPage> {
           child: Semantics(
             button: canEdit,
             label: context.edMeet.hitLabel(h.text),
-            excludeSemantics: true,
+            excludeSemantics: true, enabled: canEdit, onTap: canEdit ? () => _create(b.text, h, h.start) : null,
             child: GestureDetector(
               key: Key('toevent-hit-$idx'),
               onTap: canEdit ? () => _create(b.text, h, h.start) : null,

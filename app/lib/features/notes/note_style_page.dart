@@ -160,7 +160,7 @@ class _Body extends StatelessWidget {
               selected: i == color,
               enabled: canEdit,
               label: context.l10n.styleColorLabel(i),
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: canEdit ? () => onColor(i) : null,
               child: GestureDetector(
                 key: Key('st-c-$i'),
                 behavior: HitTestBehavior.opaque,
@@ -188,7 +188,7 @@ class _Body extends StatelessWidget {
               selected: name == icon,
               enabled: canEdit,
               label: context.l10n.styleIconLabel(name),
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: canEdit ? () => onIcon(name) : null,
               child: GestureDetector(
                 key: Key('st-i-$name'),
                 behavior: HitTestBehavior.opaque,

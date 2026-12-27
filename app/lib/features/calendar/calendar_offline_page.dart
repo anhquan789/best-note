@@ -189,7 +189,7 @@ class _IconBtn extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon(icon, color: t.ink)))),
     );
   }

@@ -48,7 +48,7 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
                   Semantics(
                     button: true,
                     label: versionWhen(v.createdAt, tz, labels),
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: () => Navigator.of(context).pop(v.id),
                     child: GestureDetector(
                       key: Key('cmp-option-${v.id}'),
                       behavior: HitTestBehavior.opaque,
@@ -99,7 +99,7 @@ class _NoteVersionComparePageState extends ConsumerState<NoteVersionComparePage>
               child: Semantics(
                 button: true,
                 label: '$head: ${versionWhen(v.createdAt, tz, labels)}',
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => _pick(list, first),
                 child: GestureDetector(
                   key: Key(key),
                   behavior: HitTestBehavior.opaque,
@@ -182,7 +182,7 @@ class _Mode extends StatelessWidget {
       button: true,
       selected: on,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

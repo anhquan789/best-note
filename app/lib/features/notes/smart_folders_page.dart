@@ -240,7 +240,7 @@ class _RuleChip extends StatelessWidget {
       button: true,
       selected: on,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key(keyName),
         behavior: HitTestBehavior.opaque,

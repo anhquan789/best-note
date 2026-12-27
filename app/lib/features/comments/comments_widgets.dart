@@ -88,7 +88,7 @@ Future<DocBlock?> pickBlock(BuildContext context, List<DocBlock> blocks, {String
                     button: true,
                     selected: b.id == current,
                     label: quoteOf(b),
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: () => Navigator.of(ctx).pop(b),
                     child: GestureDetector(
                       key: Key('cmt-pick-${b.id}'),
                       behavior: HitTestBehavior.opaque,

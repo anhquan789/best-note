@@ -594,7 +594,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
     Widget card(String key, String label, String icon, VoidCallback? onTap) => Semantics(
           button: true,
           enabled: onTap != null,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onTap,
           label: label,
           child: GestureDetector(
             key: Key(key),

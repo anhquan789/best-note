@@ -201,7 +201,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
                     Semantics(
                       button: true,
                       label: label,
-                      excludeSemantics: true,
+                      excludeSemantics: true, onTap: () => _go(_pages.page!.round() + step),
                       child: GestureDetector(
                         key: Key(key),
                         behavior: HitTestBehavior.opaque,
@@ -439,7 +439,7 @@ class _Drawer extends ConsumerWidget {
             Semantics(
               button: true,
               label: context.l10n.calOpenDay,
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: onOpenDay,
               child: GestureDetector(key: const Key('drawer-open-day'), behavior: HitTestBehavior.opaque, onTap: onOpenDay, child: ConstrainedBox(constraints: const BoxConstraints(minHeight: AppTokens.touch, minWidth: AppTokens.touch), child: Center(child: Text(context.l10n.calOpenDay, style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700))))),
             ),
             if (canEdit) const SizedBox(width: AppTokens.s2),
@@ -447,7 +447,7 @@ class _Drawer extends ConsumerWidget {
               Semantics(
                 button: true,
                 label: context.l10n.calAddEvent,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: onAdd,
                 child: GestureDetector(
                   key: const Key('drawer-add'),
                   behavior: HitTestBehavior.opaque,

@@ -89,7 +89,7 @@ class _ImageViewerPageState extends ConsumerState<ImageViewerPage> {
           button: true,
           enabled: onTap != null,
           label: label,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onTap,
           child: GestureDetector(
             key: Key(key),
             behavior: HitTestBehavior.opaque,

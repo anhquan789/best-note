@@ -140,7 +140,10 @@ void main() {
         expect(ts, isNotEmpty, reason: 'không đọc được nút nào ở $route');
         expect(tooSmall(ts), isEmpty, reason: 'vùng chạm nhỏ hơn ${AppTokens.touchMin} ở $route');
         // Lưới tuần đọc theo từng cột ngày nên chỉ so trong cùng cột.
-        expect(readingJumps(ts, byColumn: route == '/calendar/week'), isEmpty, reason: 'thứ tự đọc nhảy ngược ở $route');
+        // Chú thích nổi trên nút "+" đè lên danh sách nên được đọc sau nội dung dù nằm cao hơn dòng cuối: không tính vào thứ tự đọc.
+        // Nó vẫn được kiểm vùng chạm ở trên. Trước Q304 nút đóng không có thao tác bấm nên bài này không thấy nó.
+        final inFlow = [for (final t in ts) if (t.label != 'Đóng gợi ý') t];
+        expect(readingJumps(inFlow, byColumn: route == '/calendar/week'), isEmpty, reason: 'thứ tự đọc nhảy ngược ở $route');
       });
     }
   }

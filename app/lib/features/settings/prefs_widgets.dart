@@ -20,7 +20,7 @@ class PrefOption extends StatelessWidget {
       selected: selected,
       enabled: !locked,
       label: hint == null ? title : '$title. $hint',
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: locked ? null : onTap,
       child: InkWell(
         onTap: locked ? null : onTap,
         child: Container(

@@ -103,7 +103,7 @@ class _StudioPageState extends ConsumerState<StudioPage> {
                 button: true,
                 selected: p.accent == i,
                 label: context.l10n.settingsM2AccentName(i),
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => withUndo(() => n.set(defLookAccent, i)),
                 child: InkWell(
                   key: Key('studio-accent-$i'),
                   borderRadius: BorderRadius.circular(AppTokens.rPill),

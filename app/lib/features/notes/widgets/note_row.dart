@@ -193,7 +193,7 @@ class _MoreButton extends StatelessWidget {
       container: true,
       button: true,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
