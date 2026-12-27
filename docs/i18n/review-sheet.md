@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3834 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3417; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3844 chuỗi; pháp lý 53; có tham số/số nhiều 368; còn lại 3423; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -70,7 +70,7 @@ Tổng: 3834 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3
 | `authLegalCopyVersion` | auth | (nhóm: auth) | Sao chép phiên bản: v1.0.0 (100) | Copy version: v1.0.0 (100) | バージョンをコピー：v1.0.0 (100) |  |  |
 | `authLegalCopiedVersion` | auth | (nhóm: auth) | Đã sao chép phiên bản v1.0.0 (100) | Copied version v1.0.0 (100) | バージョン v1.0.0 (100) をコピーしました |  |  |
 
-## Chuỗi có tham số hoặc số nhiều (364)
+## Chuỗi có tham số hoặc số nhiều (368)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -438,8 +438,12 @@ Tổng: 3834 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3
 | `wsLostUnsentElsewhere` | ws | (nhóm: ws) | Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại. | You are no longer in a shared space. {n, plural, one{1 unsent change there was not kept.} other{{n} unsent changes there were not kept.}} | 共有スペースのメンバーではなくなりました。そのスペースの未送信の変更{n}件は保存されませんでした。 | {n} |  |
 | `importProgress` | import | (nhóm: import) | Đang nhập {done}/{total} | Importing {done}/{total} | 読み込み中 {done}/{total} | {done}, {total} |  |
 | `settingsPrefsExportTooBig` | settings | (nhóm: settings) | Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu. | This export is larger than {mb} MB, so the app cannot import it back yet. Leave some data out. | このエクスポートは{mb}MBを超えるため、アプリに再び読み込めません。一部のデータを除いてください。 | {mb} |  |
+| `dbRescueDone` | db | (nhóm: db) | Đã đóng gói {notes} ghi chú, {events} sự kiện, {tasks} việc. Tệp đính kèm không có trong bản này. | Packed {notes} notes, {events} events and {tasks} tasks. Attachments are not included. | ノート{notes}件、予定{events}件、タスク{tasks}件をまとめました。添付ファイルは含まれていません。 | {notes}, {events}, {tasks} |  |
+| `dbRescueLost` | db | (nhóm: db) | {count} mục không đọc được. | Items that could not be read: {count}. | 読み取れなかった項目：{count}件。 | {count} |  |
+| `dbRescuePartial` | db | (nhóm: db) | {count} ghi chú chỉ lấy được một phần. | Notes only partly recovered: {count}. | 一部だけ復元できたノート：{count}件。 | {count} |  |
+| `dbRescueLocked` | db | (nhóm: db) | {count} mục của ghi chú đang khóa không được đưa vào. | Items from locked notes left out: {count}. | ロック中のノートの項目は含めていません：{count}件。 | {count} |  |
 
-## Còn lại (3417)
+## Còn lại (3423)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3860,3 +3864,9 @@ Tổng: 3834 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3
 | `importStop` | import | (nhóm: import) | Dừng nhập | Stop import | 読み込みを中止 |  |  |
 | `importStopped` | import | (nhóm: import) | Đã dừng. Chưa có gì được nhập. | Stopped. Nothing was imported. | 中止しました。何も読み込まれていません。 |  |  |
 | `settingsPrefsExportReimport` | settings | (nhóm: settings) | Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. | To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back. | アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。 |  |  |
+| `dbRescue` | db | (nhóm: db) | Lưu phần còn đọc được | Save what can still be read | 読み取れるデータを保存 |  |  |
+| `dbRescueBusy` | db | (nhóm: db) | Đang đọc dữ liệu… | Reading your data… | データを読み取っています… |  |  |
+| `dbRescueLostUnknown` | db | (nhóm: db) | Có phần không đọc được, không rõ bao nhiêu. | Some data could not be read, and it is not known how much. | 読み取れない部分があります。件数は分かりません。 |  |  |
+| `dbRescueNothing` | db | (nhóm: db) | Không đọc được mục nào từ tệp này. | Nothing in this file could be read. | このファイルからは何も読み取れませんでした。 |  |  |
+| `dbRescueCancelled` | db | (nhóm: db) | Chưa lưu. Bấm lại để chọn nơi lưu. | Not saved yet. Tap again to choose where to save it. | まだ保存されていません。もう一度タップして保存先を選んでください。 |  |  |
+| `dbRescueFail` | db | (nhóm: db) | Không tạo được tệp. Có thể máy không còn đủ chỗ trống. | Could not create the file. The device may be out of storage. | ファイルを作成できませんでした。空き容量が不足している可能性があります。 |  |  |
