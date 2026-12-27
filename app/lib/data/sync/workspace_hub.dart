@@ -1,7 +1,11 @@
+import '../../core/utils/ids.dart';
 import '../db/app_database.dart';
 import '../drift/attachment_cleanup.dart';
 import '../firebase/doc_store.dart';
 import '../firebase/firestore_remote_gateway.dart';
+import 'conflict_resolver.dart';
+import 'field_conflict_resolver.dart';
+import 'outbox_recorder.dart';
 import 'pull_engine.dart';
 import 'sync_engine.dart';
 
@@ -52,7 +56,7 @@ class SharedSyncFailed implements Exception {
 /// Mất quyền (bị đuổi, không gian bị xóa): chỉ xóa dữ liệu máy khi (1) đọc được danh sách `memberships` và không gian vắng mặt, VÀ (2) máy chủ xác nhận
 /// không còn là thành viên (`members/{uid}` không có hoặc bị từ chối). Chỉ mục lỗi thời hoặc lỗi mạng thì giữ nguyên dữ liệu.
 class WorkspaceSyncHub {
-  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles, this.beforePurge}) : _jitter = jitter ?? (() => 0.5);
+  WorkspaceSyncHub({required this.base, required this.store, required this.uid, required this.now, double Function()? jitter, this.isSyncExcluded, this.removeFiles, this.beforePurge, this.onProgress}) : _jitter = jitter ?? (() => 0.5);
   final AppDatabase base;
   final DocStore store;
   final String uid;
@@ -65,6 +69,9 @@ class WorkspaceSyncHub {
 
   /// Gọi TRƯỚC khi xóa một không gian đã mất quyền, để trình soạn đang mở ở đó thôi ghi (không ghi ngược lại dữ liệu vừa xóa).
   final void Function(String workspaceId)? beforePurge;
+
+  /// Gọi giữa lượt đẩy của mỗi không gian (màn đồng bộ đếm lùi).
+  final Future<void> Function()? onProgress;
 
   static const _limit = 200;
 
@@ -104,7 +111,12 @@ class WorkspaceSyncHub {
   Future<void> _syncOne(String wid, WorkspaceSyncReport report) async {
     final view = AppDatabase.view(base, wid);
     final gateway = FirestoreRemoteGateway(store: store, uid: uid, workspaceIdOverride: wid, isSyncExcluded: isSyncExcluded);
-    final push = await SyncEngine(db: view, gateway: gateway, now: now, jitter: _jitter).syncOnce();
+    // Tự gộp xung đột như không gian cá nhân (Q335), trên ĐÚNG khung nhìn của không gian đang đẩy: không có thì hai người sửa hai khối khác nhau
+    // cũng phải gỡ tay.
+    final recorder = OutboxRecorder(view, now: now, newOpId: newUuid);
+    final notes = ConflictResolver(view, recorder: recorder, now: now), fields = FieldConflictResolver(view, recorder: recorder, now: now);
+    final engine = SyncEngine(db: view, gateway: gateway, now: now, jitter: _jitter, autoMerge: (id) async => await notes.tryAutoMerge(id) || await fields.tryAutoMerge(id))..onProgress = onProgress;
+    final push = await engine.syncOnce();
     // Mất mạng hoặc mất quyền thì dừng. Lỗi bất ngờ chỉ ở một bản ghi thì vẫn kéo thay đổi của người khác rồi mới báo lỗi (Q313),
     // như không gian cá nhân.
     if (push.stoppedOffline) throw push.error ?? const DocUnavailable();

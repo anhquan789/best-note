@@ -166,13 +166,13 @@ Future<void> _prepareWorkspace(Ref ref) async {
   await FirestoreRemoteGateway(store: store, uid: ref.read(currentUserIdProvider)).ensurePersonalWorkspace(l.wsDefaultName);
 }
 
-Future<void> _pullAll(Ref ref, AppDatabase db) async {
+Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgress) async {
   final store = ref.read(docStoreProvider);
   if (store == null) return;
   final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
   if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
-  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: deleteLocalFiles, beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid)).syncAll();
+  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: deleteLocalFiles, beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress).syncAll();
   if (r.purged.isNotEmpty || r.pulled.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
   if (r.unsentLost > 0) ref.read(lostUnsentProvider.notifier).add(r.unsentLost);
   if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
@@ -186,7 +186,8 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
   final db = ref.watch(baseDatabaseProvider); // luôn DB gốc: đổi không gian đang mở không dựng lại bộ điều phối (hub đồng bộ từng không gian bằng khung nhìn)
   DateTime now() => DateTime.now().toUtc();
   final lastSyncedKey = lastSyncedUidKey(ref.read(currentUserIdProvider));
-  final coordinator = SyncCoordinator(
+  late final SyncCoordinator coordinator;
+  coordinator = SyncCoordinator(
     engine: SyncEngine(db: db, gateway: ref.watch(remoteGatewayProvider), now: now, jitter: ref.watch(syncJitterProvider), autoMerge: (opId) async => await ref.read(baseConflictResolverProvider).tryAutoMerge(opId) || await ref.read(baseFieldConflictResolverProvider).tryAutoMerge(opId)),
     db: db,
     includeOtherWorkspaces: true,
@@ -196,7 +197,7 @@ final Provider<SyncCoordinator> syncCoordinatorProvider = Provider<SyncCoordinat
     online: !ref.read(offlineProvider),
     eligible: () => ref.read(syncEligibleProvider),
     prepare: () => _prepareWorkspace(ref),
-    pull: () => _pullAll(ref, db),
+    pull: () => _pullAll(ref, db, coordinator.reportProgress),
     gate: () => decideSync(ref.read(syncSettingsProvider), ref.read(networkKindProvider), PayloadKind.text, now: now()),
     onFinished: (ok) {
       if (ref.mounted) ref.read(analyticsSinkProvider).log('sync_finished', {'result': ok ? 'ok' : 'error'});
