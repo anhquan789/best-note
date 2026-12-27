@@ -27,6 +27,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../support/test_fonts.dart';
+import '../support/wait_until.dart';
 
 /// Q316: đổi múi giờ (đi Hà Nội ↔ Tokyo) khi app đang mở: lời nhắc đặt lại đúng giờ địa phương mới, "hôm nay" và giờ theo người xem.
 const hanoi = 'Asia/Ho_Chi_Minh', tokyo = 'Asia/Tokyo';
@@ -88,13 +89,12 @@ void main() {
     ]);
     addTearDown(c.dispose);
     c.listen(reminderAutoSyncProvider, (_, _) {});
-    Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 400));
     await c.read(deviceTzProvider.notifier).refresh();
-    await settle();
+    await waitUntil(() => s.scheduledReminders.single.fireAtUtc == utcFromWall(DateTime(2026, 11, 2, 9), hanoi));
     expect(s.scheduledReminders.single.fireAtUtc, utcFromWall(DateTime(2026, 11, 2, 9), hanoi));
     zone.zone = tokyo;
     await c.read(deviceTzProvider.notifier).refresh();
-    await settle();
+    await waitUntil(() => s.scheduledReminders.single.fireAtUtc == utcFromWall(DateTime(2026, 11, 2, 9), tokyo));
     expect(s.scheduledReminders.single.fireAtUtc, utcFromWall(DateTime(2026, 11, 2, 9), tokyo));
   });
 
