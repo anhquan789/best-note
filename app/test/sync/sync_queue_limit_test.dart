@@ -107,6 +107,11 @@ void main() {
 
   final l = lookupAppLocalizations(const Locale('vi'));
 
+  test('số còn lại có dấu phân cách hàng nghìn', () {
+    expect(l.syncQueueMore(19800), contains('19.800'));
+    expect(lookupAppLocalizations(const Locale('en')).syncQueueMore(19800), contains('19,800'));
+  });
+
   for (final (name, page) in [('trạng thái đồng bộ', const SyncStatusPage()), ('đang chờ', const SyncPendingPage())]) {
     testWidgets('màn $name: hàng đợi bị cắt thì ghi số còn lại; đủ hết thì không', (tester) async {
       await pump(tester, page, pending: 20000, shown: syncQueueShown);
