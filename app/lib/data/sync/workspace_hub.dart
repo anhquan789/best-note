@@ -118,7 +118,13 @@ class WorkspaceSyncHub {
     // cũng phải gỡ tay.
     final recorder = OutboxRecorder(view, now: now, newOpId: newUuid);
     final notes = ConflictResolver(view, recorder: recorder, now: now), fields = FieldConflictResolver(view, recorder: recorder, now: now);
-    final engine = SyncEngine(db: view, gateway: gateway, now: now, jitter: _jitter, autoMerge: (id) async => await notes.tryAutoMerge(id) || await fields.tryAutoMerge(id))..onProgress = onProgress;
+    Future<bool> autoMerge(String opId) async {
+      final merged = await notes.tryAutoMerge(opId) || await fields.tryAutoMerge(opId);
+      if (merged) onMerged?.call();
+      return merged;
+    }
+
+    final engine = SyncEngine(db: view, gateway: gateway, now: now, jitter: _jitter, autoMerge: autoMerge)..onProgress = onProgress;
     final push = await engine.syncOnce();
     // Mất mạng hoặc mất quyền thì dừng. Lỗi bất ngờ chỉ ở một bản ghi thì vẫn kéo thay đổi của người khác rồi mới báo lỗi (Q313),
     // như không gian cá nhân.

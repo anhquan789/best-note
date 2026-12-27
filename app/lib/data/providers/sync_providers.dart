@@ -172,7 +172,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgres
   final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
   if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
-  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: deleteLocalFiles, beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress).syncAll();
+  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: deleteLocalFiles, beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump).syncAll();
   if (r.purged.isNotEmpty || r.pulled.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
   if (r.unsentLost > 0) ref.read(lostUnsentProvider.notifier).add(r.unsentLost);
   if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
