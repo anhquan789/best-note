@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -177,7 +178,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
           alignment: Alignment.centerLeft,
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
           decoration: BoxDecoration(color: canEdit ? t.surface : t.surface2, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.strokeStrong)),
-          child: TextField(key: const Key('ws-name'), controller: _name, enabled: canEdit && !_busy, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.wsAdminNameLabel)),
+          child: TextField(key: const Key('ws-name'), controller: _name, enabled: canEdit, readOnly: _busy, style: ts(t.ink, AppTokens.tBody), decoration: InputDecoration.collapsed(hintText: context.l10n.wsAdminNameLabel)),
         ),
         const SizedBox(height: AppTokens.s3),
         Text(context.l10n.wsAdminColorLabel, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w700)),
@@ -221,7 +222,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
 
     return Material(
       type: MaterialType.transparency,
-      child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings/workspace', title: context.l10n.wsAdminSettingsTitle, children: [
+      child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings/workspace', title: context.l10n.wsAdminSettingsTitle, children: [BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(kind: BannerKind.offline, message: context.l10n.wsAdminOfflineSettings, margin: EdgeInsets.zero)),
         if (noOwner) ...[
           Container(
@@ -255,7 +256,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
             Text(context.l10n.wsAdminNoOwnerRows, key: const Key('owner-only-note'), style: ts(t.ink3, AppTokens.tSm, h: 1.45)),
           row('leave', 'logout', context.l10n.wsAdminLeave, canTransferOwnership(role) ? context.l10n.wsAdminLeaveSub : context.l10n.wsAdminLeaveMemberSub, danger: true, onTap: () => context.push('/settings/workspace/leave')),
         ]),
-      ]),
+      ]))]),
     );
   }
 }

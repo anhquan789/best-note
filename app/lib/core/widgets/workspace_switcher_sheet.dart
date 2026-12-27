@@ -1,3 +1,4 @@
+import 'busy_lock.dart';
 import 'route_guard.dart';
 import 'sheet_message.dart';
 import 'package:flutter/material.dart';
@@ -176,7 +177,7 @@ class _CreateSharedSheet extends ConsumerStatefulWidget {
   ConsumerState<_CreateSharedSheet> createState() => _CreateSharedSheetState();
 }
 
-class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
+class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> with CloseWhenShown {
   final _name = TextEditingController();
   WorkspaceAdminError? _error;
   bool _busy = false;
@@ -197,7 +198,7 @@ class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
     final l10n = context.l10n;
     try {
       await ref.read(workspacesProvider.notifier).createShared(_name.text);
-      if (mounted && isOnTop(context)) Navigator.of(context).pop(true);
+      closeWhenShown(true);
     } on WorkspaceAdminException catch (e) {
       if (!mounted || isClosed(context)) {
         messenger.showSnackBar(SnackBar(content: Text(l10n.wsAdminErrorText(e.error))));
@@ -216,7 +217,7 @@ class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
     return SafeArea(
       child: Padding(
         padding: EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.s2, AppTokens.s5, AppTokens.s4 + MediaQuery.viewInsetsOf(context).bottom),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        child: BusyLock(busy: _busy, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Semantics(header: true, child: Text(context.l10n.wsAdminCreateTitle, style: ts(t.ink, AppTokens.tTitle, w: FontWeight.w800, h: 1.25))),
           const SizedBox(height: AppTokens.s3),
           if (_error != null) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: NoteBox(tone: NoteTone.danger, icon: 'alert', text: context.l10n.wsAdminErrorText(_error!))),
@@ -228,7 +229,7 @@ class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
               alignment: Alignment.centerLeft,
               padding: const EdgeInsets.symmetric(horizontal: AppTokens.s3),
               decoration: BoxDecoration(color: t.surface, borderRadius: BorderRadius.circular(AppTokens.rMd), border: Border.all(color: t.line, width: AppTokens.stroke)),
-              child: TextField(
+              child: TextField(readOnly: _busy, 
                 key: const Key('create-name'),
                 controller: _name,
                 autofocus: true,
@@ -240,7 +241,7 @@ class _CreateSharedSheetState extends ConsumerState<_CreateSharedSheet> {
           ),
           const SizedBox(height: AppTokens.s3),
           PillButton(key: const Key('create-submit'), label: context.l10n.wsAdminCreate, leading: 'plus', onTap: _busy ? null : _submit),
-        ]),
+        ])),
       ),
     );
   }

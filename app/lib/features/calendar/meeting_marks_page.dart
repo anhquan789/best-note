@@ -1,3 +1,4 @@
+import '../../core/widgets/busy_lock.dart';
 import '../../core/widgets/route_guard.dart';
 import '../../core/widgets/sheet_message.dart';
 import 'package:flutter/material.dart';
@@ -375,7 +376,7 @@ class _QuickSheet extends ConsumerStatefulWidget {
   ConsumerState<_QuickSheet> createState() => _QuickSheetState();
 }
 
-class _QuickSheetState extends ConsumerState<_QuickSheet> {
+class _QuickSheetState extends ConsumerState<_QuickSheet> with CloseWhenShown {
   final _text = TextEditingController();
   var _busy = false;
 
@@ -391,7 +392,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
     final l10n = context.l10n; // bảng có thể đóng trước khi lưu xong
     try {
       await ref.read(meetingQuickNoteProvider)(widget.entry, _text.text);
-      if (mounted && isOnTop(context)) Navigator.of(context).pop();
+      if (mounted) closeWhenShown();
       widget.messenger
         ..hideCurrentSnackBar()
         ..showSnackBar(SnackBar(content: Text(l10n.meetingSaved(widget.entry.event.title))));
@@ -416,7 +417,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
     final s = wallTime(e.startUtc!, tz);
     return SheetFrame(
       title: context.l10n.meetingQuickTitle,
-      body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      body: BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text('${e.title} · ${labels.dayLabel(s)} ${labels.hm(s)}', style: ts(t.ink2, AppTokens.tSm)),
         const SizedBox(height: AppTokens.s3),
         Semantics(
@@ -424,6 +425,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
           textField: true,
           child: TextField(
             key: const Key('mk-quick-text'),
+            readOnly: _busy,
             controller: _text,
             autofocus: true,
             minLines: 4,
@@ -438,7 +440,7 @@ class _QuickSheetState extends ConsumerState<_QuickSheet> {
             ),
           ),
         ),
-      ]),
+      ])),
       actions: Row(children: [
         Expanded(child: PillButton(label: context.l10n.meetingLater, kind: BtnKind.outline, onTap: _busy ? null : () => Navigator.of(context).pop())),
         const SizedBox(width: AppTokens.s2),
