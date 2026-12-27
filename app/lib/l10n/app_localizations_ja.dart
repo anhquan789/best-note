@@ -4097,8 +4097,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get importUndo => '元に戻す';
 
   @override
-  String get importUndone =>
-      '読み込みを取り消しました。ノートはゴミ箱に移し、作成した予定・タスク・テンプレートは削除しました。';
+  String get importUndoneAll => '読み込みを取り消しました。読み込んだものはすべて削除しました。元のファイルは残っています。';
+
+  @override
+  String importUndoneTrash(int count) {
+    return '読み込みを取り消しました。$count件のノートをゴミ箱に移し、残りは削除しました。';
+  }
 
   @override
   String get importErrTooLarge => 'ファイルが大きすぎるため読み込めません（最大50MB、zipは解凍後100MBまで）。';

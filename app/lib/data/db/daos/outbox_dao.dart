@@ -16,8 +16,9 @@ class OutboxDao {
   Expression<bool> _ws($OutboxRowsTable r) => r.workspaceId.equals(_db.workspaceId);
 
   /// Mã các thao tác đang được bộ đồng bộ gửi (hoặc nằm trong lượt đang gửi): KHÔNG được gộp thêm vào, nếu không bản đang bay bị đổi
-  /// giữa chừng rồi bị xóa khi gửi xong và mất lần sửa mới.
-  final _inFlight = <String>{};
+  /// giữa chừng rồi bị xóa khi gửi xong và mất lần sửa mới. Dùng chung cho mọi khung nhìn của một DB: ở không gian chung, màn hình và bộ
+  /// đồng bộ là hai khung nhìn khác nhau.
+  Set<String> get _inFlight => _db.opsInFlight;
   void beginPush(Iterable<String> opIds) => _inFlight.addAll(opIds);
   void endPush(Iterable<String> opIds) => _inFlight.removeAll(opIds);
 

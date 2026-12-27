@@ -27,8 +27,11 @@ class _ImportPageState extends ConsumerState<ImportPage> {
   ImportResult? _result;
   String? _error;
   int _newFolders = 0;
-  bool _busy = false, _undone = false, _stop = false, _stopped = false;
+  bool _busy = false, _stop = false, _stopped = false;
   (int, int)? _progress;
+
+  /// Đã hoàn tác: số ghi chú vào thùng rác (0: xóa hết).
+  int? _undone;
 
   Future<void> _guard(Future<void> Function() op) async {
     if (_busy) return;
@@ -71,7 +74,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
         setState(() {
           _preview = null;
           _result = null;
-          _undone = false;
+          _undone = null;
         });
         final preview = await readNoteImport(file.name, file.bytes);
         final folders = await ref.read(noteImporterProvider).newFolderCount(preview);
@@ -107,11 +110,11 @@ class _ImportPageState extends ConsumerState<ImportPage> {
       });
 
   Future<void> _undo() => _guard(() async {
-        await ref.read(noteImporterProvider).undo(_result!);
+        final trashed = await ref.read(noteImporterProvider).undo(_result!);
         if (mounted) {
           setState(() {
             _result = null;
-            _undone = true;
+            _undone = trashed;
           });
         }
       });
@@ -182,7 +185,7 @@ class _ImportPageState extends ConsumerState<ImportPage> {
               PillButton(key: const Key('import-undo'), label: l.importUndo, kind: BtnKind.tonal, onTap: _busy ? null : _undo),
               const SizedBox(height: AppTokens.s2),
             ],
-            if (_undone) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: Semantics(liveRegion: true, child: NoteBox(tone: NoteTone.neutral, icon: 'info', text: l.importUndone))),
+            if (_undone case final trashed?) Padding(padding: const EdgeInsets.only(bottom: AppTokens.s3), child: Semantics(liveRegion: true, child: NoteBox(tone: NoteTone.neutral, icon: 'info', text: trashed == 0 ? l.importUndoneAll : l.importUndoneTrash(trashed)))),
             PillButton(key: const Key('import-pick'), label: l.importPick, leading: 'file', onTap: _busy ? null : _pick),
           ],
         ],
