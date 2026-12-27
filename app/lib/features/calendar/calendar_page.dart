@@ -182,12 +182,7 @@ class _CalendarViewState extends ConsumerState<_CalendarView> {
         child: Stack(children: [
           Column(children: [
             CalendarHeader(canEdit: canEdit, onSearch: () => openCalendarSearch(context), onMore: () => showCalendarMore(context)),
-            // Chữ lớn làm dải ngoại tuyến cao: giới hạn lại và cho cuộn để lịch còn chỗ, không tràn (Q350).
-            if (offline)
-              ConstrainedBox(
-                constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .2),
-                child: SingleChildScrollView(child: CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline'))),
-              ),
+            if (offline) CalendarOfflineBanner(onDetails: () => context.push('/calendar/offline')),
             if (state != null) Expanded(child: SingleChildScrollView(child: state)),
             if (state == null) ...[
               CalendarSwitch(active: 2, onSelect: _onSwitch),

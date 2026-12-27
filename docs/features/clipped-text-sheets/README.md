@@ -17,3 +17,4 @@
 
 ## Ghi chú
 - Ảnh chuẩn 100% giữ nguyên (không đổi bố cục ở cỡ chữ thường).
+- Review: phép đo chỉ bỏ qua một ký tự, hoặc hai ký tự không phải chữ Nhật; nhãn hai chữ như 保存 vẫn được kiểm. Giới hạn dải ngoại tuyến nằm trong `CalendarOfflineBanner`, áp dụng cho cả năm màn lịch.

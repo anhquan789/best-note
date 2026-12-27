@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-final _glyph = RegExp(r'^\S{1,2}$');
+/// Hai chữ Nhật (kana, kanji) là một nhãn thật như 保存, 削除: vẫn phải hiện đủ, không được coi là hình vẽ.
+final _glyph = RegExp(r'^(\S|[^\s\u3040-\u30FF\u4E00-\u9FFF]{2})$');
 
 /// Mọi đoạn chữ trong [root] không hiện đủ (quá số dòng, hoặc bị ép thấp hơn chữ), trừ chữ người dùng đặt trong [userText] (được rút gọn)
 /// , chữ 1–2 ký tự (số trong bánh xe chọn giờ, chữ cái đại diện, hình ●▲ trong ô tròn/ô vuông cố định: hình vẽ, đã có tên cho trình đọc màn hình)

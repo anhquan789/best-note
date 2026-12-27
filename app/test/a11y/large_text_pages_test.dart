@@ -248,5 +248,5 @@ class _Excluded {
 }
 
 /// Chữ cái đại diện (avatar "Q", "S", "Aa") và số thứ tự trong vòng tròn cố định ("1", "2", "3"): hình tròn cố định là chủ ý, chữ đã có tên trong trình đọc màn hình.
-final _glyph = RegExp(r'^\S{1,2}$');
+final _glyph = RegExp(r'^(\S|[^\s\u3040-\u30FF\u4E00-\u9FFF]{2})$');
 const _sweepExcluded = <_Excluded>[];
