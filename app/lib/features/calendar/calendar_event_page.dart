@@ -548,6 +548,7 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
     final series = ref.read(calendarProvider).asData?.value.eventById(widget.eventId);
     if (series == null) return;
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n; // trang có thể đóng trước khi lưu xong
     final router = GoRouter.of(context);
     setState(() => _busy = true);
     try {
@@ -556,9 +557,9 @@ class _NoteSectionState extends ConsumerState<_NoteSection> {
       if (!mounted) return;
       router.push('/notes/edit/$id');
     } on CalendarException catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(context.l10n.errMsg(e.message))));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errMsg(e.message))));
     } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(context.l10n.calNoteCreateFailed)));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.calNoteCreateFailed)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

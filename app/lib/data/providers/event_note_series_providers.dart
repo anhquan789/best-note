@@ -52,13 +52,25 @@ final eventNoteLinkStateProvider = Provider.autoDispose.family<EventNoteLinkStat
 /// Ghi nhiều bước của ghi chú gắn sự kiện trong một giao dịch. Hỏng ở bất kỳ bước nào, kể cả lúc hoàn tất (hết chỗ), thì màn hình đọc lại
 /// dữ liệu thật (các bước trước đã hiện lên rồi mới bị hoàn lại) và lỗi luôn là [CalendarException] để nơi gọi báo được.
 Future<T> noteLinkTransaction<T>(Ref ref, Future<T> Function() body) async {
+  final release = _holdLinkState(ref);
   try {
     return await inLocalTransaction(ref, body);
   } catch (e) {
     ref.invalidate(eventNotesProvider);
     ref.read(localWriteTickProvider.notifier).bump(); // lịch đọc lại lặng lẽ, không nháy
     throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+  } finally {
+    release();
   }
+}
+
+/// Lịch và liên kết tự hủy khi không màn nào xem: giữ sống trong lúc ghi, để người dùng rời trang giữa chừng thì việc ghi vẫn xong.
+void Function() _holdLinkState(Ref ref) {
+  final calendar = ref.listen(calendarProvider, (_, _) {}), links = ref.listen(eventNotesProvider, (_, _) {});
+  return () {
+    calendar.close();
+    links.close();
+  };
 }
 
 /// Tạo ghi chú cho MỘT lần họp [occurrence] của sự kiện [eventId] (mang việc chưa xong của buổi trước sang) và gắn vào đúng lần đó; trả mã ghi chú.
@@ -76,10 +88,13 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
     NoteDocument? previous;
     final prevId = previousOccurrenceNote(links, eventId, occurrence);
     if (prevId != null) {
+      final release = _holdLinkState(ref);
       try {
         previous = await docs.load(prevId);
       } catch (_) {
         previous = null; // không đọc được buổi trước thì vẫn tạo tờ mới, chỉ không mang việc sang
+      } finally {
+        release();
       }
     }
     final record = buildMeetingNote(base, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
