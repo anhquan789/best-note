@@ -70,7 +70,7 @@ class _DailyNotePageState extends ConsumerState<DailyNotePage> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     final labels = ref.watch(calendarLabelsProvider);
-    final today = dayOf(ref.watch(nowProvider));
+    final today = dayOf(ref.watch(viewerNowProvider));
     final isToday = sameDay(_day, today);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     return PopScope(

@@ -322,7 +322,7 @@ class _Body extends ConsumerWidget {
     final t = context.tokens;
     final palette = t.eventColors;
     final color = palette[event.colorIndex % palette.length];
-    final now = ref.watch(nowProvider);
+    final now = ref.watch(viewerNowProvider);
     final (first, last) = event.daySpan(tz);
     final multiDay = last.isAfter(first);
     final soft = Color.alphaBlend(color.withValues(alpha: .16), t.surface);

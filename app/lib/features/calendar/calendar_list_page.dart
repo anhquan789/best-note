@@ -74,7 +74,7 @@ class _ListViewState extends ConsumerState<_ListView> {
   @override
   void initState() {
     super.initState();
-    final today = dayOf(ref.read(nowProvider));
+    final today = dayOf(ref.read(viewerNowProvider));
     _selected = dayOf(widget.initialDay ?? today);
     _from = _selected.isBefore(today) ? _selected : today;
     _to = addDays(_selected.isAfter(today) ? _selected : today, 21);
@@ -87,7 +87,7 @@ class _ListViewState extends ConsumerState<_ListView> {
     super.dispose();
   }
 
-  DateTime get _today => dayOf(ref.read(nowProvider));
+  DateTime get _today => dayOf(ref.read(viewerNowProvider));
 
   GlobalKey _keyOf(DateTime d) => _groupKeys.putIfAbsent(dateKey(d), GlobalKey.new);
 
@@ -193,7 +193,7 @@ class _ListViewState extends ConsumerState<_ListView> {
   Widget build(BuildContext context) {
     final t = context.tokens;
     // Chỉ theo dõi NGÀY hôm nay (đổi một lần mỗi ngày), không theo từng phút: danh sách không dựng lại theo tick phút.
-    final today = ref.watch(nowProvider.select((n) => dayOf(n)));
+    final today = ref.watch(viewerNowProvider.select((n) => dayOf(n)));
     final data = ref.watch(calendarProvider);
     final index = ref.watch(eventIndexProvider);
     final tz = ref.watch(viewerTzProvider);
