@@ -3920,5 +3920,9 @@
   "syncHeadFirstDownloadText": "Your notes, calendar and tasks are being downloaded to this device. You can keep using the app.",
   "notifMarkRead": "Mark as read",
   "prefsSaveFailed": "Couldn't save this setting on the device. It may revert the next time you open the app.",
-  "reminderScheduleFailed": "Some reminders couldn't be set on this device."
+  "reminderScheduleFailed": "Some reminders couldn't be set on this device.",
+  "imagePanLeft": "Move view left",
+  "imagePanRight": "Move view right",
+  "imagePanUp": "Move view up",
+  "imagePanDown": "Move view down"
 }
