@@ -3933,6 +3933,8 @@
   "attachmentActionFailed": "Chưa thực hiện được. Thử lại sau.",
   "imageDeleteFailed": "Chưa xóa được ảnh. Thử lại sau.",
   "authChooseSignedIn": "Đăng nhập thành công",
+  "authChooseSignedInTrial": "Đang dùng trên máy này (chưa đăng nhập tài khoản)",
+  "authChooseJoinHintTrial": "Bản thử chưa có máy chủ nên chưa mở được lời mời. Bạn vẫn tạo được không gian trên máy này.",
   "authChooseTitle": "Bắt đầu thế nào?",
   "authChooseLead": "Bạn cần một không gian làm việc để lưu lịch và ghi chú cùng team.",
   "authChooseLater": "Để sau — vào app trước",
@@ -6437,5 +6439,8 @@
   "exportLimitKeep": "Bạn vẫn tạo được tệp để lưu giữ.",
   "exportLimitUnzipped": "Dữ liệu trong tệp nặng {count} MB khi giải nén, quá mức {max} MB: tệp này sẽ không nhập lại được.",
   "@exportLimitUnzipped": {"placeholders": {"count": {"type": "int"}, "max": {"type": "int"}}},
-  "dbWriteFailed": "Chưa lưu được thay đổi vào máy. Hãy thử lại."
+  "dbWriteFailed": "Chưa lưu được thay đổi vào máy. Hãy thử lại.",
+  "errDiskFull": "Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên.",
+  "syncQueueMore": "Còn {count} thay đổi nữa",
+  "@syncQueueMore": {"placeholders": {"count": {"type": "int", "format": "decimalPattern"}}}
 }

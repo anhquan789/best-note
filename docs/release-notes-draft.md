@@ -369,6 +369,7 @@
 - sync-merge-no-loss: nhánh `test/sync-merge-no-loss` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - test-only-code-triage: nhánh `chore/test-only-code-triage` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - time-format: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- trial-build-truth: nhánh `test/trial-build-truth` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - version-consistency-guard: nhánh `test/version-consistency-guard` là việc nội bộ (test/chore), không đưa vào Có gì mới
 - wire-keyboard-shortcuts: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - wire-member-remove-check: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại

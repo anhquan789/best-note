@@ -11,9 +11,12 @@ class BigWorkspaceStore extends InMemoryDocStore {
   var failAtPage = 0;
   var pages = 0;
 
-  /// Thêm [count] tài liệu vào `workspaces/p_u1/[name]`.
-  void fill(String name, int count, Map<String, Object?> Function(int i) data, {String Function(int i)? id}) {
-    final base = 'workspaces/p_u1/$name';
+  /// Gọi trước khi trả mỗi trang (đường dẫn bộ sưu tập): để test chen một việc vào giữa lượt kéo.
+  Future<void> Function(String path)? beforePage;
+
+  /// Thêm [count] tài liệu vào `workspaces/[wid]/[name]`.
+  void fill(String name, int count, Map<String, Object?> Function(int i) data, {String Function(int i)? id, String wid = 'p_u1'}) {
+    final base = 'workspaces/$wid/$name';
     final list = collections[base] ??= [];
     final start = list.length;
     for (var i = 0; i < count; i++) {
@@ -23,6 +26,7 @@ class BigWorkspaceStore extends InMemoryDocStore {
 
   @override
   Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    await beforePage?.call(collectionPath);
     final list = collections[collectionPath] ?? const [];
     var from = 0;
     if (after != null) {

@@ -72,7 +72,7 @@ button.n8-row:active{background:var(--surface-2)}
   <div class="content">
     <div class="n8-page">
       <h1 class="n8-title" style="padding-top:var(--s2)"><span data-vi="Để bạn không lỡ cuộc họp" data-en="Never miss a meeting" data-ja="会議を見逃さないために">Để bạn không lỡ cuộc họp</span></h1>
-      <p class="n8-lead"><span data-vi="Team Notes chỉ nhắn khi có việc thật sự cần bạn. Bạn chọn loại nào được báo, và tắt được bất cứ lúc nào." data-en="Team Notes only pings you when something truly needs you. You pick what to get, and can turn it off anytime." data-ja="本当に必要なときだけお知らせします。受け取る種類は選べて、いつでもオフにできます。">Team Notes chỉ nhắn khi có việc thật sự cần bạn. Bạn chọn loại nào được báo, và tắt được bất cứ lúc nào.</span></p>
+      <p class="n8-lead"><span data-vi="Best Note chỉ nhắn khi có việc thật sự cần bạn. Bạn chọn loại nào được báo, và tắt được bất cứ lúc nào." data-en="Best Note only pings you when something truly needs you. You pick what to get, and can turn it off anytime." data-ja="本当に必要なときだけお知らせします。受け取る種類は選べて、いつでもオフにできます。">Best Note chỉ nhắn khi có việc thật sự cần bạn. Bạn chọn loại nào được báo, và tắt được bất cứ lúc nào.</span></p>
 
       <div class="pr-lock lock-bg mt4" id="prLock" aria-live="polite">
         <div class="pr-time">14:32</div>
@@ -125,7 +125,7 @@ var X;function mkX(){X=[
 ];}
 function card(){var x=X[sel];var c=document.getElementById('prCard');
  c.classList.remove('pr-card');void c.offsetWidth;c.classList.add('pr-card');
- c.innerHTML='<div class="pr-n"><span class="n8-ico">'+TCN.icon('notes')+'</span><div class="grow"><div class="a"><span>Team Notes</span><span>'+t('bây giờ','now','今')+'</span></div><div class="b">'+x.b+'</div><div class="c">'+x.c+'</div></div></div>'}
+ c.innerHTML='<div class="pr-n"><span class="n8-ico">'+TCN.icon('notes')+'</span><div class="grow"><div class="a"><span>Best Note</span><span>'+t('bây giờ','now','今')+'</span></div><div class="b">'+x.b+'</div><div class="c">'+x.c+'</div></div></div>'}
 function opts(){var h='';X.forEach(function(x,i){h+='<button class="n8-row pr-opt'+(i===sel?' sel':'')+'" data-i="'+i+'" role="radio" aria-checked="'+(i===sel)+'"><span class="n8-ico '+x.tone+'">'+TCN.icon(x.ic)+'</span><span class="txt"><span class="t1" style="display:block">'+x.h+'</span><span class="t2" style="display:block">'+x.s+'</span></span><span class="check-ico">'+TCN.icon('check')+'</span></button>'});
  TCN.render('#prOpts',h)}
 function draw(){mkX();document.getElementById('prDate').textContent=N8.date();opts();card()}

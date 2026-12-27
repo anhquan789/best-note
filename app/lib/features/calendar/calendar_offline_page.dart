@@ -32,7 +32,10 @@ class CalendarOfflinePage extends ConsumerWidget {
     final calendar = ref.watch(calendarProvider).asData?.value;
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
     final items = offlineItems(queue, titleOf: (id) => calendar?.eventById(id)?.title ?? '', fallbackTitle: context.l10n.calOfflineDeletedFallback);
-    final waiting = items.where((i) => i.state == OfflineItemState.waiting).length;
+    final shown = items.where((i) => i.state == OfflineItemState.waiting).length;
+    // Danh sách có thể bị cắt (Q363): khi đó số đang chờ lấy từ phép đếm trên cả hàng đợi.
+    final total = shown >= syncQueueShown ? ref.watch(syncPendingEventsProvider).asData?.value ?? shown : shown;
+    final waiting = total > shown ? total : shown;
     final rejected = items.where((i) => i.state == OfflineItemState.rejected).firstOrNull;
     final syncing = status?.mode == SyncMode.syncing;
 
@@ -117,6 +120,8 @@ class CalendarOfflinePage extends ConsumerWidget {
                     ],
                   ]),
                 ),
+              if (waiting > shown)
+                Padding(key: const Key('sync-queue-more'), padding: const EdgeInsets.all(AppTokens.s4), child: Text(context.l10n.syncQueueMore(waiting - shown), style: ts(t.ink3, AppTokens.tSm))),
               if (rejected != null) ...[
                 const SizedBox(height: AppTokens.s3),
                 NoteBox(tone: NoteTone.danger, icon: 'alert', text: '${rejected.title}\n${context.l10n.offlineRejected(rejected.error)}'),

@@ -1,4 +1,5 @@
 import '../../core/state/now.dart';
+import '../db/db_health.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'dart:ui' show Locale;
 
@@ -146,9 +147,9 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } on CalendarException {
       _swap(draft, null);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _swap(draft, null);
-      throw CalendarException(ErrCode.eventSaveFailed.msg);
+      throw CalendarException(failCode(e, ErrCode.eventSaveFailed).msg);
     } finally {
       _reload.end();
     }
@@ -177,9 +178,9 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } on CalendarException catch (e) {
       _swap(clean, e.remote ?? before);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _swap(clean, before);
-      throw CalendarException(ErrCode.eventSaveFailed.msg);
+      throw CalendarException(failCode(e, ErrCode.eventSaveFailed).msg);
     } finally {
       _reload.end();
     }
@@ -204,9 +205,9 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } on CalendarException catch (e) {
       _readdIfAbsent(e.remote ?? removed);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _readdIfAbsent(removed);
-      throw CalendarException(ErrCode.eventDeleteFailed.msg);
+      throw CalendarException(failCode(e, ErrCode.eventDeleteFailed).msg);
     } finally {
       _reload.end();
     }
@@ -228,9 +229,9 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } on CalendarException {
       _swap(event, null);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _swap(event, null);
-      throw CalendarException(ErrCode.eventRestoreFailed.msg);
+      throw CalendarException(failCode(e, ErrCode.eventRestoreFailed).msg);
     } finally {
       _reload.end();
     }
@@ -333,9 +334,9 @@ class CalendarNotifier extends AsyncNotifier<CalendarData> {
     } on CalendarException catch (e) {
       _rollbackScoped(before, change, e.remote);
       rethrow;
-    } catch (_) {
+    } catch (e) {
       _rollbackScoped(before, change, null);
-      throw CalendarException(failure);
+      throw CalendarException(isDiskFull(e) ? ErrCode.diskFull.msg : failure);
     } finally {
       _reload.end();
     }
