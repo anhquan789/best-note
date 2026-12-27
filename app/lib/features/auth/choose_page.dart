@@ -60,7 +60,8 @@ class _ChoosePageState extends ConsumerState<ChoosePage> {
                   height: AppTokens.d64,
                   alignment: Alignment.center,
                   decoration: BoxDecoration(color: t.primary, shape: BoxShape.circle),
-                  child: Text(initialOf(account), style: ts(t.primaryInk, AppTokens.tHeading, w: FontWeight.w800)),
+                  // Chữ cái đại diện trong vòng tròn cố định: không phóng quá cỡ vòng (Q342).
+                  child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: Text(initialOf(account), style: ts(t.primaryInk, AppTokens.tHeading, w: FontWeight.w800))),
                 ),
                 const SizedBox(width: AppTokens.d14),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -178,8 +179,8 @@ class _JoinCard extends StatelessWidget {
           Row(children: [
             Expanded(
               child: Container(
-                height: AppTokens.touch,
-                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4),
+                constraints: const BoxConstraints(minHeight: AppTokens.touch),
+                padding: const EdgeInsets.symmetric(horizontal: AppTokens.s4, vertical: AppTokens.s2),
                 decoration: BoxDecoration(
                   color: t.surface,
                   borderRadius: BorderRadius.circular(AppTokens.rPill),
