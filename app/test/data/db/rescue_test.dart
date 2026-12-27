@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/rescue.dart';
+import 'package:best_note/data/import/note_import.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -81,5 +82,16 @@ void main() {
     final r = await run(f);
     expect(r.file, isNull);
     expect(r.notes, 0);
+  });
+
+  test('gói cứu có nhiều không gian nhập lại được: đủ ghi chú, sự kiện, việc; ghi chú trong thùng rác không sống dậy', () async {
+    final f = await build(3);
+    final db = AppDatabase(NativeDatabase(f), workspaceId: 'p_u1');
+    await db.customStatement("INSERT INTO notes (id, title, updated_at, deleted_at, workspace_id) VALUES ('x', 'da-xoa', 1700000000, 1700000000, 'p_u1')");
+    await db.close();
+    final r = await run(f);
+    final back = parseNoteImport(r.file!.fileName, r.file!.bytes);
+    expect([for (final n in back.notes) n.title]..sort(), ['ghi-chu-nhom', 'tieu-de-1', 'tieu-de-2', 'tieu-de-3']);
+    expect(([for (final e in back.events) e.title], [for (final t in back.tasks) t.title], back.trashed), (['hop-quy'], ['viec-cua-n2'], 1));
   });
 }
