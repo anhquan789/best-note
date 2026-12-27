@@ -54,7 +54,8 @@ Future<void> _seed(AppDatabase db) => db.transaction(() async {
         final title = 'Ghi chú $i';
         await db.notes.insert(NoteRecord(
           doc: NoteDocument(id: 'n$i', title: title, folderId: i % 7 == 0 ? '' : 'f${i % _folders}', blocks: i == 0 ? _nearLimit(title) : _blocks(i)),
-          updatedAt: _at,
+          updatedAt: _at.subtract(Duration(minutes: i)),
+          pinned: i > 0 && i <= 5,
           colorIndex: i % 8,
           tagIds: [if (i % 5 != 0) 'g${i % _tags}', if (i % 11 == 0) 'g${(i + 1) % _tags}'],
           deletedAt: i >= _notes ? _at : null,
@@ -74,8 +75,11 @@ Future<void> _seed(AppDatabase db) => db.transaction(() async {
             : DayTask.dated(id: 'v$i', title: 'Việc $i', dueDate: DateTime.utc(2026, 11, 1 + i % 28), done: i % 3 == 0, noteId: linked ? 'n$i' : '', blockId: linked && i > 0 ? 'k$i' : ''));
       }
       for (var i = 0; i < _templates; i++) {
-        await db.templates.insert(NoteTemplate(id: 'm$i', name: 'Mẫu $i', description: 'Mô tả $i', icon: '', colorIndex: i % 8, custom: true, blocks: const [TemplateBlock(TemplateBlockKind.heading, 'Đầu mục'), TemplateBlock(TemplateBlockKind.task, 'Việc mẫu')]));
+        await db.templates.insert(NoteTemplate(id: 'm$i', name: 'Mẫu $i', description: 'Mô tả $i', icon: i.isEven ? 'calendar' : 'flag', colorIndex: i % 8, custom: true, blocks: const [TemplateBlock(TemplateBlockKind.heading, 'Đầu mục'), TemplateBlock(TemplateBlockKind.task, 'Việc mẫu')]));
       }
+      // Thư mục và thẻ không có ghi chú nào cũng phải về đủ (Q353).
+      await db.folders.insert(Folder(id: 'f-trong', name: 'Thư mục trống', count: 0, colorIndex: 4));
+      await db.tags.insert(Tag(id: 'g-trong', name: 'chưadùng', count: 0, colorIndex: 2));
     });
 
 /// Từng loại đưa về danh sách chuỗi đã sắp: bỏ mã (lúc nhập cấp mã mới), liên kết đổi thành TÊN thứ được trỏ tới.
@@ -89,13 +93,13 @@ Future<Map<String, List<String>>> _snapshot(AppDatabase db) async {
   return {
     'ghi chú': [
       for (final n in notes)
-        jsonEncode([noIds(documentPayload(n.doc))..['blocks'] = [for (final b in documentPayload(n.doc)['blocks']! as List) noIds((b as Map).cast())], folders[n.doc.folderId], ([for (final t in n.tagIds) tags[t]!]..sort()), n.colorIndex])
+        jsonEncode([noIds(documentPayload(n.doc))..['blocks'] = [for (final b in documentPayload(n.doc)['blocks']! as List) noIds((b as Map).cast())], folders[n.doc.folderId], ([for (final t in n.tagIds) tags[t]!]..sort()), n.colorIndex, n.pinned, n.updatedAt.toIso8601String()])
     ]..sort(),
     'thư mục': folders.values.toList()..sort(),
     'thẻ': tags.values.toList()..sort(),
     'sự kiện': [for (final e in await db.events.all()) jsonEncode([noIds(eventPayload(e))..remove('noteId'), noteName[e.noteId]])]..sort(),
     'việc': [for (final t in await db.tasks.all()) jsonEncode([noIds(taskPayload(t))..remove('noteId')..remove('blockId'), noteName[t.noteId], blockName['${t.noteId}/${t.blockId}']])]..sort(),
-    'mẫu': [for (final t in await db.templates.all()) jsonEncode([t.name, templatePayload(t)['blocks']])]..sort(),
+    'mẫu': [for (final t in await db.templates.all()) jsonEncode([t.name, t.description, t.icon, t.colorIndex, templatePayload(t)['blocks']])]..sort(),
     'liên kết sự kiện-ghi chú': await () async {
       final events = {for (final e in await db.events.all()) e.id: e.title};
       return [for (final l in await db.eventNotes.all()) '${events[l.eventId]} → ${noteName[l.noteId]}']..sort();
