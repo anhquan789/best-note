@@ -78,4 +78,16 @@ void main() {
       }
     }
   });
+
+  test('vượt trần chỉ một chút thì số báo vẫn lớn hơn mức', () {
+    const perNote = FirestoreRemoteGateway.noteMaxBytes - 4096;
+    final count = maxImportUnzippedBytes ~/ perNote;
+    int size(int chars) => buildArchive(_data(count, chars), include: const ExportInclude(), format: ExportFormat.json).firstWhere((f) => f.path == 'du-lieu.json').bytes.length;
+    // Chỉnh độ dài để vượt trần chưa tới 1 MB.
+    final chars = (perNote * 4 ~/ 6) + (maxImportUnzippedBytes + 300 * 1024 - size(perNote * 4 ~/ 6)) * 4 ~/ (6 * count);
+    final over = size(chars) - maxImportUnzippedBytes;
+    expect(over, inInclusiveRange(1, 1024 * 1024 - 1));
+    final issue = analyzeExport(_job(_data(count, chars), format: ExportFormat.json)).issues.singleWhere((i) => i.limit == ImportLimit.unzipped);
+    expect(issue.count, greaterThan(issue.max));
+  });
 }
