@@ -23,7 +23,7 @@ import 'error_providers.dart' show crashReporterProvider;
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../storage/local_files.dart';
+import 'attachments_providers.dart' show localFileRemoverProvider;
 import '../../core/services/connectivity_service.dart';
 import '../../core/state/app_state.dart';
 import '../../core/utils/ids.dart';
@@ -172,7 +172,7 @@ Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgres
   final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
   if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
-  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: deleteLocalFiles, beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump).syncAll();
+  final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: ref.read(localFileRemoverProvider), beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump).syncAll();
   if (r.purged.isNotEmpty || r.pulled.isNotEmpty) ref.read(localWriteTickProvider.notifier).bump();
   if (r.unsentLost > 0) ref.read(lostUnsentProvider.notifier).add(r.unsentLost);
   if (r.purged.isNotEmpty) await ref.read(workspaceLostHandlerProvider)(r.purged.toSet()); // đang mở nơi vừa mất quyền: về cá nhân có thông báo
@@ -314,7 +314,7 @@ final conflictOpIdsProvider = FutureProvider<List<String>>((ref) async {
 });
 
 final rejectedResolverProvider = Provider<RejectedResolver>(
-  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid, removeFiles: deleteLocalFiles, personal: ref.watch(baseDatabaseProvider), personalRecorder: ref.watch(baseOutboxRecorderProvider)),
+  (ref) => RejectedResolver(ref.watch(appDatabaseProvider), recorder: ref.watch(outboxRecorderProvider), now: () => DateTime.now().toUtc(), newId: newUuid, removeFiles: ref.read(localFileRemoverProvider), personal: ref.watch(baseDatabaseProvider), personalRecorder: ref.watch(baseOutboxRecorderProvider)),
 );
 
 /// Thay đổi bị từ chối đã dựng sẵn để hiển thị; null khi không còn bị từ chối (đã xử lý).

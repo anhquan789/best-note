@@ -4,11 +4,12 @@ import '../errors/err_code.dart';
 import '../../core/state/app_state.dart';
 import '../drift/attachment_cleanup.dart';
 import '../drift/drift_attachments_repository.dart';
-import '../storage/local_files.dart';
+import '../storage/attachment_references.dart';
 import '../fake/fake_attachments_repository.dart';
 import '../fake/fake_file_picker.dart';
 import '../models/note_attachment.dart';
 import '../repositories/attachments_repository.dart';
+import 'rescue_providers.dart' show databaseDirProvider;
 import '../repositories/file_picker_service.dart';
 import '../storage/file_picker_plugin.dart';
 import '../storage/local_file_picker.dart';
@@ -25,8 +26,9 @@ final attachmentsRepositoryProvider = Provider<AttachmentsRepository>((ref) {
   return FakeAttachmentsRepository();
 });
 
-/// Xóa tệp cục bộ trong kho đính kèm (tệp bị gỡ, bản chép của lần thêm lỗi). Đường dẫn rỗng/không có thì bỏ qua; không bao giờ ném lỗi.
-final localFileRemoverProvider = Provider<LocalFileRemover?>((_) => deleteLocalFiles);
+/// Xóa tệp cục bộ trong kho đính kèm (tệp bị gỡ, ghi chú xóa hẳn, bản chép của lần thêm lỗi), trừ tệp mà tài khoản khác trên máy còn dùng.
+/// Đường dẫn rỗng/không có thì bỏ qua; không bao giờ ném lỗi. Mọi nơi xóa tệp đính kèm phải đi qua đây.
+final localFileRemoverProvider = Provider<LocalFileRemover?>((ref) => (paths) => deleteUnreferencedFiles(ref.read(databaseDirProvider), paths));
 
 /// Bộ chọn tệp/ảnh của hệ điều hành. Release dùng bản thật (`file_picker`, sao chép tệp vào kho cục bộ `attachments/` của app);
 /// debug/test dùng `FakeFilePicker`. Không bao giờ null: không còn nút "chưa khả dụng" ở bản thật.

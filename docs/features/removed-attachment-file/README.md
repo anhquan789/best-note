@@ -19,3 +19,8 @@
 
 ## Ghi chú
 - Không có thay đổi giao diện nên không có ảnh. Không thêm tính năng đính kèm mới (chờ mục 12 của `docs/ATTACHMENTS-DESIGN.md`).
+
+## Sửa khi review
+- Tệp mà cơ sở dữ liệu của tài khoản khác trên máy còn trỏ tới thì giữ. Đưa dữ liệu trên máy vào tài khoản sao bản ghi cùng đường dẫn, nên trước đó gỡ ở tài khoản làm mất tệp của bản gốc. Mọi nơi xóa tệp đính kèm (gỡ, xóa hẳn ghi chú, dọn thùng rác, rời không gian) đi qua `localFileRemoverProvider`.
+- Không đọc được một cơ sở dữ liệu thì không xóa.
+- Rời trang lúc đang chọn tệp: bản chép trong kho được dọn.

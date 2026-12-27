@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:best_note/core/models/workspace_role.dart';
@@ -14,6 +15,7 @@ import 'package:best_note/data/repositories/attachments_repository.dart';
 import 'package:best_note/data/repositories/file_picker_service.dart';
 import 'package:best_note/data/storage/local_files.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
+import 'package:best_note/features/attachments/attachments_page.dart';
 import 'package:best_note/features/attachments/note_images_page.dart';
 import 'package:best_note/core/utils/attachment_rules.dart';
 import 'package:flutter/material.dart';
@@ -148,6 +150,44 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   });
+
+  for (final (name, page, button) in [('ảnh', const NoteImagesPage(noteId: 'n1'), 'img-lib'), ('tệp', const AttachmentsPage(noteId: 'n1'), 'att-add')]) {
+    testWidgets('chọn $name xong sau khi đã rời trang: không thêm và bản chép trong kho được dọn', (tester) async {
+      final removed = <String>[];
+      final picker = _Slow();
+      final fake = FakeAttachmentsRepository(seed: false);
+      Widget app(Widget home) => ProviderScope(
+            overrides: [
+              attachmentsRepositoryProvider.overrideWithValue(fake),
+              currentRoleProvider.overrideWith(() => _Owner()),
+              filePickerProvider.overrideWithValue(picker),
+              localFileRemoverProvider.overrideWithValue((paths) async => removed.addAll(paths)),
+            ],
+            child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: home)),
+          );
+      await tester.pumpWidget(app(page));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(Key(button)));
+      await tester.pump();
+      await tester.pumpWidget(app(const SizedBox()));
+      picker.picked.complete(const PickedFile(name: 'a.png', sizeBytes: 1, path: '/kho/u1_a.png'));
+      await tester.pump(const Duration(seconds: 1));
+      expect(removed, ['/kho/u1_a.png']);
+      expect(await fake.list('n1'), isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}
+
+/// Bộ chọn còn mở lúc người dùng đã rời trang.
+class _Slow implements FilePickerService {
+  final picked = Completer<PickedFile>();
+  @override
+  Future<PickedFile?> pickFile() => picked.future;
+  @override
+  Future<List<PickedFile>> pickImages() async => [await picked.future];
+  @override
+  Future<PickedFile?> takePhoto() async => null;
 }
 
 class _Owner extends CurrentRoleNotifier {

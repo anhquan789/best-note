@@ -75,6 +75,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
 
   Future<void> _addFrom(Future<List<PickedFile>> Function(FilePickerService p) pick) async {
     final picker = ref.read(filePickerProvider);
+    final remover = ref.read(localFileRemoverProvider);
     if (picker == null) {
       _toast(context.l10n.imagePickerUnavailable);
       return;
@@ -89,7 +90,8 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
       if (mounted) _toast(context.l10n.imageCameraUnsupported);
       return;
     }
-    if (!mounted || files.isEmpty) return;
+    if (!mounted) return remover?.call([for (final f in files) f.path]); // rời trang lúc đang chọn: không thêm, dọn bản chép trong kho
+    if (files.isEmpty) return;
     final gone = LateToast(context); // lấy trước các await bên dưới
     final l10n = gone.l10n;
     final list = attachmentsProvider(widget.noteId);
