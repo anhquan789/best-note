@@ -38,8 +38,22 @@ class TemplatesDao {
           colorIndex: r.colorIndex,
           createdBy: r.createdBy,
           custom: true,
-          blocks: [for (final b in (jsonDecode(r.blocksJson) as List).cast<Map<String, dynamic>>()) TemplateBlock.fromWire({...b, 'text': b['t']}, kind: TemplateBlockKind.values[b['k'] as int])],
+          blocks: _blocks(r.blocksJson),
         ),
+    ];
+  }
+
+  /// Dữ liệu hỏng thì mẫu rỗng, loại khối lạ thì là đoạn văn: một mẫu lạ không được làm đổ cả danh sách mẫu (Q328).
+  static List<TemplateBlock> _blocks(String json) {
+    Object? raw;
+    try {
+      raw = jsonDecode(json);
+    } on FormatException {
+      return const [];
+    }
+    return [
+      for (final b in raw is List ? raw : const [])
+        if (b is Map) TemplateBlock.fromWire({...b, 'text': b['t']}, kind: b['k'] is int && (b['k'] as int) >= 0 && (b['k'] as int) < TemplateBlockKind.values.length ? TemplateBlockKind.values[b['k'] as int] : TemplateBlockKind.paragraph),
     ];
   }
 

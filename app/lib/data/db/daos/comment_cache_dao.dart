@@ -25,7 +25,12 @@ class CommentCacheDao {
   Future<Map<String, Map<String, Object?>>> load(String noteId) async {
     final out = <String, Map<String, Object?>>{};
     for (final r in await (_db.select(_t)..where((r) => _note(r, noteId))).get()) {
-      final m = jsonDecode(r.data) as Map<String, Object?>;
+      final Map<String, Object?> m;
+      try {
+        m = jsonDecode(r.data) as Map<String, Object?>;
+      } catch (_) {
+        continue; // một dòng lưu tạm hỏng: bỏ qua, lần tải sau ghi lại (Q328)
+      }
       for (final k in _times) {
         final v = m[k];
         if (v is String) m[k] = DateTime.tryParse(v)?.toUtc();

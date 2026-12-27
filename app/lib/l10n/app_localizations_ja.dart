@@ -12449,6 +12449,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dbFailRetry => '再試行';
 
   @override
+  String get edBlockNewer =>
+      '新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。';
+
+  @override
   String importProgress(int done, int total) {
     return 'インポート中 $done/$total';
   }

@@ -37,14 +37,14 @@ class TasksDao {
 
   Future<int> delete(String id) => (_db.delete(_db.taskRows)..where((t) => t.id.equals(id) & _ws(t))).go();
 
-  Future<List<DayTask>> all() async => [for (final r in await (_db.select(_db.taskRows)..where(_ws)..orderBy(_order)).get()) _toModel(r)];
+  Future<List<DayTask>> all() async => _models(await (_db.select(_db.taskRows)..where(_ws)..orderBy(_order)).get());
 
   /// Có giờ: hạn trong [fromUtc, toUtc); chỉ-có-ngày: ngày hạn trong [fromDay, toDay].
   Future<List<DayTask>> inWindow(CalendarWindow w) async {
     final q = _db.select(_db.taskRows)
       ..where((t) => _ws(t) & ((t.dueUtc.isBiggerOrEqualValue(w.fromUtc) & t.dueUtc.isSmallerThanValue(w.toUtc)) | (t.dueDate.isBiggerOrEqualValue(w.fromDay) & t.dueDate.isSmallerOrEqualValue(w.toDay))))
       ..orderBy(_order);
-    return _unhidden([for (final r in await q.get()) _toModel(r)]);
+    return _unhidden(_models(await q.get()));
   }
 
   /// Ứng viên quá hạn (đang được hiện): chưa xong, và hạn trước [dayUtc] (chỉ-có-ngày) hoặc trước [instantUtc] (có giờ).
@@ -53,7 +53,7 @@ class TasksDao {
     final q = _db.select(_db.taskRows)
       ..where((t) => _ws(t) & t.done.equals(false) & (t.dueUtc.isSmallerThanValue(instantUtc) | t.dueDate.isSmallerThanValue(dayUtc)))
       ..orderBy(_order);
-    return _unhidden([for (final r in await q.get()) _toModel(r)]);
+    return _unhidden(_models(await q.get()));
   }
 
   /// Mọi việc đang được hiện và nhắc: bỏ việc của ghi chú đang ở thùng rác (Q296; dữ liệu vẫn giữ, khôi phục thì hiện lại).
@@ -74,7 +74,12 @@ class TasksDao {
 
   List<OrderClauseGenerator<$TaskRowsTable>> get _order => [(t) => OrderingTerm.asc(coalesce([t.dueUtc, t.dueDate])), (t) => OrderingTerm.asc(t.id)];
 
-  DayTask _toModel(TaskRow r) => r.dueUtc != null
-      ? DayTask.timed(id: r.id, title: r.title, dueUtc: r.dueUtc!.toUtc(), tz: r.tz!, done: r.done, revision: r.revision, assigneeId: r.assigneeId, noteId: r.noteId, blockId: r.blockId, remindMinutes: r.remindMinutes)
+  List<DayTask> _models(List<TaskRow> rows) => [for (final r in rows) ?_toModel(r)];
+
+  /// Null khi dòng không có hạn nào (dữ liệu hỏng): bỏ qua, không làm đổ cả danh sách (Q328).
+  DayTask? _toModel(TaskRow r) => r.dueUtc == null && r.dueDate == null
+      ? null
+      : r.dueUtc != null
+      ? DayTask.timed(id: r.id, title: r.title, dueUtc: r.dueUtc!.toUtc(), tz: r.tz ?? 'UTC', done: r.done, revision: r.revision, assigneeId: r.assigneeId, noteId: r.noteId, blockId: r.blockId, remindMinutes: r.remindMinutes)
       : DayTask.dated(id: r.id, title: r.title, dueDate: r.dueDate!.toUtc(), done: r.done, revision: r.revision, assigneeId: r.assigneeId, noteId: r.noteId, blockId: r.blockId, remindMinutes: r.remindMinutes);
 }

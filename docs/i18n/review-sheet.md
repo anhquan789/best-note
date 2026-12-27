@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3833 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3416; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3834 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3417; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -439,7 +439,7 @@ Tổng: 3833 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3
 | `importProgress` | import | (nhóm: import) | Đang nhập {done}/{total} | Importing {done}/{total} | インポート中 {done}/{total} | {done}, {total} |  |
 | `settingsPrefsExportTooBig` | settings | (nhóm: settings) | Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu. | This export is larger than {mb} MB, so the app cannot import it back yet. Leave some data out. | この書き出しは{mb}MBを超えるため、アプリに再インポートできません。一部のデータを除いてください。 | {mb} |  |
 
-## Còn lại (3416)
+## Còn lại (3417)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3856,6 +3856,7 @@ Tổng: 3833 chuỗi; pháp lý 53; có tham số/số nhiều 364; còn lại 3
 | `dbFailFull` | db | (nhóm: db) | Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên. | This device is out of storage. Free up some space, then try again. Your data is untouched. | 端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。 |  |  |
 | `dbFailOther` | db | (nhóm: db) | Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại. | Something went wrong while opening your data. The app keeps the file and does not delete it. Please try again. | データを開くときにエラーが発生しました。ファイルは削除せずに保持しています。もう一度お試しください。 |  |  |
 | `dbFailRetry` | db | (nhóm: db) | Thử lại | Try again | 再試行 |  |  |
+| `edBlockNewer` | ed | (nhóm: ed) | Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa. | Block from a newer app version, read-only. Update the app to edit it. | 新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。 |  |  |
 | `importStop` | import | (nhóm: import) | Dừng nhập | Stop import | インポートを中止 |  |  |
 | `importStopped` | import | (nhóm: import) | Đã dừng. Chưa có gì được nhập. | Stopped. Nothing was imported. | 中止しました。何もインポートされていません。 |  |  |
 | `settingsPrefsExportReimport` | settings | (nhóm: settings) | Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. | To import it back into the app, choose a format with JSON data. Comments, attachments, version history, notes in the trash and notes over 900 KB are not imported back. | アプリに再インポートするには、JSONデータを含む形式を選んでください。コメント、添付ファイル、版の履歴、ごみ箱のノート、900KBを超えるノートは再インポートされません。 |  |  |

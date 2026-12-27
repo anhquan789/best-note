@@ -30,14 +30,7 @@ String? _rule(String? raw) {
 }
 
 /// Múi giờ lạ làm hỏng mọi phép đổi giờ về sau: về UTC.
-String _zone(String raw) {
-  try {
-    wallTime(DateTime.utc(2000), raw);
-    return raw;
-  } catch (_) {
-    return 'UTC';
-  }
-}
+String _zone(String raw) => isKnownZone(raw) ? raw : 'UTC';
 
 CalendarEvent? cleanEvent(CalendarEvent e, {required int colors}) {
   final title = _cut(e.title, maxEventTitle);

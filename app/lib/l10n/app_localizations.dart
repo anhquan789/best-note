@@ -23078,6 +23078,12 @@ abstract class AppLocalizations {
   /// **'Thử lại'**
   String get dbFailRetry;
 
+  /// No description provided for @edBlockNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.'**
+  String get edBlockNewer;
+
   /// No description provided for @importProgress.
   ///
   /// In vi, this message translates to:

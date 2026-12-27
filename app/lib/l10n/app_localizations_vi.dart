@@ -12969,6 +12969,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dbFailRetry => 'Thử lại';
 
   @override
+  String get edBlockNewer =>
+      'Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa.';
+
+  @override
   String importProgress(int done, int total) {
     return 'Đang nhập $done/$total';
   }

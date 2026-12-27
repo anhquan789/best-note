@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../core/utils/inline_spans.dart';
 import '../../core/utils/note_find.dart' show FindBlock;
 import '../../core/utils/note_table.dart';
@@ -11,7 +13,7 @@ enum DocBlockKind { heading, paragraph, task, subheading, mono, table }
 const highlightColors = 5;
 
 class DocBlock {
-  const DocBlock({required this.id, required this.kind, this.text = '', this.done = false, this.highlight = 0, this.cells = const [], this.headerRow = true, this.spans = const []});
+  const DocBlock({required this.id, required this.kind, this.text = '', this.done = false, this.highlight = 0, this.cells = const [], this.headerRow = true, this.spans = const [], this.foreign});
   final String id;
   final DocBlockKind kind;
 
@@ -33,6 +35,12 @@ class DocBlock {
   /// Định dạng chữ trong dòng (đậm, nghiêng, gạch chân) trên [text]; rỗng với ghi chú cũ và với bảng. Luôn ở dạng chuẩn ([normalizeSpans]).
   final List<StyleSpan> spans;
 
+  /// Khối do bản app mới hơn ghi (kiểu chưa biết): giữ NGUYÊN mọi trường để lưu và gửi lại không mất (Q328). Trong trình soạn chỉ đọc;
+  /// [kind] là đoạn văn, [text] là chữ của nó nếu có.
+  final Map<String, Object?>? foreign;
+
+  bool get isForeign => foreign != null;
+
   bool get isTable => kind == DocBlockKind.table;
 
   /// Tiêu đề (cả tiêu đề phụ) dùng cho mục lục, gập/mở mục.
@@ -42,11 +50,11 @@ class DocBlock {
   String get plainText => isTable ? tableToText(cells) : text;
 
   /// Cùng khối với id khác (đổi id khi gộp hai bản trùng id) mà không mất kiểu, tô sáng, bảng.
-  DocBlock withId(String newId) => DocBlock(id: newId, kind: kind, text: text, done: done, highlight: highlight, cells: cells, headerRow: headerRow, spans: spans);
+  DocBlock withId(String newId) => DocBlock(id: newId, kind: kind, text: text, done: done, highlight: highlight, cells: cells, headerRow: headerRow, spans: spans, foreign: foreign);
 
   /// Cùng nội dung và định dạng (bỏ qua id): kiểu, chữ, việc xong, tô sáng, bảng (ô, hàng tiêu đề).
   bool sameContentAs(DocBlock o) {
-    if (kind != o.kind || text != o.text || done != o.done || highlight != o.highlight || headerRow != o.headerRow || cells.length != o.cells.length || !_sameSpans(spans, o.spans)) return false;
+    if (kind != o.kind || text != o.text || done != o.done || highlight != o.highlight || headerRow != o.headerRow || cells.length != o.cells.length || !_sameSpans(spans, o.spans) || encodeForeignBlock(foreign) != encodeForeignBlock(o.foreign)) return false;
     for (var r = 0; r < cells.length; r++) {
       if (cells[r].length != o.cells[r].length) return false;
       for (var c = 0; c < cells[r].length; c++) {
@@ -68,9 +76,13 @@ class DocBlock {
       cells: cells ?? this.cells,
       headerRow: headerRow ?? this.headerRow,
       spans: spans ?? (newText == this.text ? this.spans : normalizeSpans(this.spans, newText.length)),
+      foreign: foreign,
     );
   }
 }
+
+/// JSON của [DocBlock.foreign] (rỗng khi không có). Giá trị JSON không chứa được (mốc giờ từ máy chủ) thành chuỗi.
+String encodeForeignBlock(Map<String, Object?>? m) => m == null ? '' : jsonEncode(m, toEncodable: (v) => v is DateTime ? v.toUtc().toIso8601String() : '$v');
 
 bool _sameSpans(List<StyleSpan> a, List<StyleSpan> b) {
   if (a.length != b.length) return false;
