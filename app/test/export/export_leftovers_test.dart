@@ -78,8 +78,22 @@ void main() {
       return c;
     }
 
+    test('mở lại app ngay sau khi chia sẻ thì chừa bản chép mà app nhận có thể còn đang đọc; đăng xuất thì xóa hết', () async {
+      _put('share_plus/vua-gui.zip');
+      _put('export_cu/b.zip');
+      final c = boot();
+      c.read(sessionProvider.notifier).signIn(uid: 'u');
+      c.listen(exportCleanupProvider, (_, _) {});
+      await _settle();
+      expect(_left(), {'share_plus/vua-gui.zip'});
+      c.read(sessionProvider.notifier).signOut();
+      await _settle();
+      expect(_left(), isEmpty);
+    });
+
     test('mở app thì dọn', () async {
       _seed();
+      File('${_tmp.path}/share_plus/khong-gian.zip').setLastModifiedSync(DateTime.now().subtract(const Duration(hours: 2)));
       boot().read(exportCleanupProvider);
       await _settle();
       expect(_left(), _others);
