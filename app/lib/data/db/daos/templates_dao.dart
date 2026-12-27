@@ -90,6 +90,10 @@ class TemplatesDao {
     ));
   }
 
+  Future<void> restyle(String id, {required String description, required String icon, required int colorIndex}) =>
+      (_db.update(_db.templateRows)..where((t) => t.id.equals(id) & t.workspaceId.equals(_db.workspaceId)))
+          .write(TemplateRowsCompanion(description: Value(description), icon: Value(icon), colorIndex: Value(colorIndex)));
+
   Future<void> rename(String id, String name) => (_db.update(_db.templateRows)..where((t) => t.id.equals(id) & _ws(t))).write(TemplateRowsCompanion(name: Value(name)));
 
   Future<int> delete(String id) => (_db.delete(_db.templateRows)..where((t) => t.id.equals(id) & _ws(t))).go();

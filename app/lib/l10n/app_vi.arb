@@ -6379,7 +6379,7 @@
   "importProgress": "Đang nhập {done}/{total}",
   "importStop": "Dừng nhập",
   "importStopped": "Đã dừng. Chưa có gì được nhập.",
-  "settingsPrefsExportReimport": "Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB.",
+  "settingsPrefsExportReimport": "Muốn nhập lại vào app, chọn định dạng có dữ liệu JSON. Bản nhập lại không gồm bình luận, tệp đính kèm, lịch sử phiên bản, ghi chú trong thùng rác và ghi chú lớn hơn 900 KB. Ghim và ngày sửa chỉ giữ trên máy nhập lại; máy khác thấy ngày nhập.",
   "settingsPrefsExportTooBig": "Bản này lớn hơn {mb} MB nên app chưa nhập lại được. Hãy bỏ bớt phần dữ liệu.",
   "@importProgress": {"placeholders": {"done": {"type": "int"}, "total": {"type": "int"}}},
   "@settingsPrefsExportTooBig": {"placeholders": {"mb": {"type": "int"}}},

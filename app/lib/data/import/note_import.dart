@@ -37,6 +37,9 @@ const maxImportZipEntries = 25000; // mỗi ghi chú một tệp .md, cộng th�
 /// Số mục lịch và mẫu tối đa mỗi lần nhập.
 const maxImportEvents = 20000, maxImportTasks = 20000, maxImportTemplates = 500;
 
+/// Thư mục và thẻ không gắn ghi chú nào: tạo tối đa chừng này mỗi loại (tệp là dữ liệu không tin cậy).
+const maxImportFolders = 2000, maxImportTags = 2000;
+
 /// Số màu chọn được (bảng `eventColors`).
 const _colors = 8;
 
@@ -50,12 +53,16 @@ class ImportException implements Exception {
 }
 
 class ImportNote {
-  const ImportNote({required this.title, required this.blocks, this.colorIndex = 0, this.icon = '', this.tags = const [], this.folder, this.sourceId = ''});
+  const ImportNote({required this.title, required this.blocks, this.colorIndex = 0, this.icon = '', this.tags = const [], this.folder, this.sourceId = '', this.pinned = false, this.updatedAt});
   final String title, icon;
   final List<DocBlock> blocks;
   final int colorIndex;
   final List<({String name, int colorIndex})> tags;
   final ({String name, int colorIndex})? folder;
+
+  /// Ghim và ngày sửa trong tệp (chỉ bản JSON có). Cả hai chỉ giữ trên máy nhập: ghim là của riêng máy, còn máy chủ tự đóng dấu ngày.
+  final bool pinned;
+  final DateTime? updatedAt;
 
   /// Mã trong tệp, chỉ để nối liên kết (không bao giờ dùng làm mã ghi chú mới).
   final String sourceId;
@@ -63,7 +70,7 @@ class ImportNote {
 
 /// Những gì sẽ nhập, và những phần không đọc được / không nhập (hiện ở màn xem trước).
 class ImportPreview {
-  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.badItems = 0, this.events = const [], this.tasks = const [], this.templates = const [], this.links = const []});
+  const ImportPreview({required this.notes, this.trashed = 0, this.locked = 0, this.tooLarge = 0, this.badBlocks = 0, this.images = 0, this.badItems = 0, this.events = const [], this.tasks = const [], this.templates = const [], this.links = const [], this.folders = const [], this.tags = const []});
   final List<ImportNote> notes;
   final int trashed, locked, tooLarge, badBlocks, images;
 
@@ -75,6 +82,9 @@ class ImportPreview {
   final List<DayTask> tasks;
   final List<NoteTemplate> templates;
   final List<EventNoteLink> links;
+
+  /// Mọi thư mục và thẻ trong tệp, kể cả cái không có ghi chú nào (tên không trùng nhau).
+  final List<({String name, int colorIndex})> folders, tags;
 
   bool get isEmpty => notes.isEmpty && events.isEmpty && tasks.isEmpty && templates.isEmpty;
 }
@@ -99,6 +109,12 @@ String _icon(String s) => noteIcons.contains(s) ? s : '';
 List<({String name, int colorIndex})> _tags(Iterable<({String name, int colorIndex})> raw) => [
       for (final t in raw) ?_named(t.name, t.colorIndex, maxTagName),
     ];
+
+/// Bỏ tên trùng (không phân biệt hoa thường), giữ cái đầu.
+List<({String name, int colorIndex})> _unique(Iterable<({String name, int colorIndex})> raw) {
+  final seen = <String>{};
+  return [for (final x in raw) if (seen.add(x.name.toLowerCase())) x];
+}
 
 /// Đọc tệp Markdown, tệp JSON hoặc gói zip do chính app xuất. Lỗi ném [ImportException]; không ghi gì.
 ImportPreview parseNoteImport(String fileName, Uint8List bytes) {
@@ -197,6 +213,8 @@ ImportPreview _merge(List<ImportPreview> parts) {
     tasks: [for (final p in parts) ...p.tasks],
     templates: [for (final p in parts) ...p.templates],
     links: [for (final p in parts) ...p.links],
+    folders: _unique([for (final p in parts) ...p.folders]),
+    tags: _unique([for (final p in parts) ...p.tags]),
   );
   if (all.notes.length > maxImportNotes) throw const ImportException(ImportError.tooMany);
   if (all.events.length > maxImportEvents || all.tasks.length > maxImportTasks || all.templates.length > maxImportTemplates) throw const ImportException(ImportError.tooManyItems);
@@ -234,7 +252,7 @@ ImportPreview _fromJson(String text) {
     } else if (n.doc.title == lockedNoteTitle && n.doc.blocks.isEmpty) {
       locked++;
     } else {
-      final note = ImportNote(title: n.doc.title, blocks: n.doc.blocks, colorIndex: _color(n.colorIndex), icon: _icon(n.icon), tags: _tags([for (final id in n.tagIds) if (tags[id] != null) tags[id]!]), folder: folders[n.doc.folderId], sourceId: n.id);
+      final note = ImportNote(title: n.doc.title, blocks: n.doc.blocks, colorIndex: _color(n.colorIndex), icon: _icon(n.icon), tags: _tags([for (final id in n.tagIds) if (tags[id] != null) tags[id]!]), folder: folders[n.doc.folderId], sourceId: n.id, pinned: n.pinned, updatedAt: n.updatedAt);
       if (!_fits(note)) {
         tooLarge++;
         continue;
@@ -248,13 +266,17 @@ ImportPreview _fromJson(String text) {
   final events = [for (final e in data.events) ?cleanEvent(e, colors: _colors)];
   final tasks = [for (final t in data.tasks) ?cleanTask(t)];
   final templates = [for (final t in data.templates) ?cleanTemplate(t)];
+  final allFolders = _unique(folders.values.nonNulls), allTags = _unique(_tags([for (final t in data.tags) (name: t.name, colorIndex: t.colorIndex)]));
+  final extraDropped = (allFolders.length - maxImportFolders).clamp(0, allFolders.length) + (allTags.length - maxImportTags).clamp(0, allTags.length);
   return ImportPreview(
+    folders: allFolders.take(maxImportFolders).toList(),
+    tags: allTags.take(maxImportTags).toList(),
     notes: notes,
     trashed: trashed,
     locked: locked,
     tooLarge: tooLarge,
     badBlocks: badBlocks,
-    badItems: data.events.length + data.tasks.length + data.templates.length - events.length - tasks.length - templates.length,
+    badItems: data.events.length + data.tasks.length + data.templates.length - events.length - tasks.length - templates.length + extraDropped,
     events: events,
     tasks: tasks,
     templates: templates,

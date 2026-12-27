@@ -31,7 +31,7 @@ class ImportResult {
 
 /// Tạo ghi chú MỚI từ bản xem trước (không bao giờ ghi đè), qua repository của app nên được xếp hàng đồng bộ như thường.
 class NoteImporter {
-  NoteImporter({required this.db, required this.documents, required this.actions, required this.tags, required this.folders, required this.calendar, required this.tasks, required this.templates, required this.eventNotes, required this.newId});
+  NoteImporter({required this.db, required this.documents, required this.actions, required this.tags, required this.folders, required this.calendar, required this.tasks, required this.templates, required this.eventNotes, required this.newId, this.now = DateTime.now});
   final AppDatabase db;
   final NoteDocumentsRepository documents;
   final NoteActionsRepository actions;
@@ -43,10 +43,16 @@ class NoteImporter {
   final EventNotesRepository eventNotes;
   final String Function() newId;
 
+  /// Giờ lúc nhập: ngày sửa trong tệp không được muộn hơn.
+  final DateTime Function() now;
+
   /// Số thư mục sẽ được tạo mới nếu nhập [preview] (hiện ở màn xem trước).
   Future<int> newFolderCount(ImportPreview preview) async {
     final have = {for (final f in await folders.load()) f.name.trim().toLowerCase()};
-    return {for (final n in preview.notes) if (n.folder != null) n.folder!.name.toLowerCase()}.difference(have).length;
+    return {
+      for (final f in preview.folders) f.name.toLowerCase(),
+      for (final n in preview.notes) if (n.folder != null) n.folder!.name.toLowerCase(),
+    }.difference(have).length;
   }
 
   /// Một giao dịch: lỗi giữa chừng thì không tạo gì. Thẻ trùng tên (không phân biệt hoa thường) thì dùng thẻ đang có.
@@ -65,6 +71,20 @@ class NoteImporter {
         final byName = {for (final t in await tags.load()) t.name.toLowerCase(): t.id};
         final folderByName = {for (final f in await folders.load()) f.name.trim().toLowerCase(): f.id};
         final noteIds = <String>[], createdTags = <String>[], createdFolders = <String>[];
+        final stamps = <(String, DateTime?, bool)>[];
+        // Thư mục và thẻ có trong bản sao lưu, kể cả cái không ghi chú nào dùng. Trùng tên thì dùng cái đang có.
+        for (final tag in preview.tags) {
+          if (byName.containsKey(tag.name.toLowerCase())) continue;
+          final id = (await tags.create(tag.name, tag.colorIndex)).id;
+          byName[tag.name.toLowerCase()] = id;
+          createdTags.add(id);
+        }
+        for (final folder in preview.folders) {
+          if (folderByName.containsKey(folder.name.toLowerCase())) continue;
+          final id = (await folders.create(folder.name, folder.colorIndex)).id;
+          folderByName[folder.name.toLowerCase()] = id;
+          createdFolders.add(id);
+        }
         for (final n in preview.notes) {
           final tagIds = <String>[];
           for (final tag in n.tags) {
@@ -95,6 +115,7 @@ class NoteImporter {
           if (n.colorIndex != 0 || n.icon.isNotEmpty) await actions.setStyle(doc.id, colorIndex: n.colorIndex, icon: n.icon);
           if (tagIds.isNotEmpty) await actions.setTags(doc.id, tagIds);
           noteIds.add(doc.id);
+          stamps.add((doc.id, n.updatedAt, n.pinned));
           step();
         }
         final eventMap = <String, String>{};
@@ -128,12 +149,24 @@ class NoteImporter {
             name = '${String.fromCharCodes(t.name.runes.take(maxTemplateName - 5))} ($i)';
           }
           names.add(name.toLowerCase());
-          templateIds.add((await templates.create(name, t.blocks)).id);
+          final made = await templates.create(name, t.blocks);
+          if (templates case final TemplateStyler styler) await styler.restyle(made.id, description: t.description, icon: t.icon, colorIndex: t.colorIndex);
+          templateIds.add(made.id);
           step();
         }
         for (final l in preview.links) {
           final event = eventMap[l.eventId], note = noteMap[l.noteId];
           if (event != null && note != null) await eventNotes.link(EventNoteLink(eventId: event, occurrenceStartUtc: l.occurrenceStartUtc, noteId: note));
+        }
+        // Ghim và ngày sửa đặt SAU CÙNG (các bước trên ghi ngày "bây giờ"). Cả hai chỉ ở máy này nên không xếp hàng đồng bộ.
+        var pinned = (await db.notes.listActive()).where((n) => n.pinned).length;
+        final latest = now().toUtc();
+        for (final (id, at, pin) in stamps) {
+          if (at != null) await db.notes.setUpdatedAt(id, at.isAfter(latest) ? latest : at);
+          if (pin && pinned < NoteActionsRepository.maxPinned) {
+            await db.notes.setPinned(id, true);
+            pinned++;
+          }
         }
         final made = noteIds.toSet();
         final revisions = {
