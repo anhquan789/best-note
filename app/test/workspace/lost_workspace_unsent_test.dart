@@ -82,7 +82,9 @@ void main() {
     await c.read(workspacesProvider.notifier).switchTo('w1');
     await lose(tester, c, 3);
     expect(find.text(vi.wsLostNoticeUnsent('Studio Hoa Mai', 3)), findsOneWidget);
-    expect(find.byType(SnackBar), findsOneWidget);
+    // Chỉ một câu: không kèm câu cũ, cũng không kèm câu của trường hợp "ở nơi khác".
+    expect(find.text(vi.wsLostNotice('Studio Hoa Mai')), findsNothing);
+    expect(find.text(vi.wsLostUnsentElsewhere(3)), findsNothing);
     expect(c.read(lostUnsentProvider), 0);
   });
 
