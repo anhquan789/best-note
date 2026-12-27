@@ -157,6 +157,17 @@ void main() {
       expect(await kept(), isTrue);
     });
 
+    test('ghi chú đã nằm trong thùng rác 10 ngày (còn hạn 20 ngày): giờ nhảy tới một năm và ở đó vài ngày cũng chưa bị xóa hẳn', () async {
+      await trashed(_t);
+      for (var d = 0; d <= 10; d++) {
+        await openAt(_t.add(_day * d));
+      }
+      for (final after in [Duration.zero, const Duration(hours: 25), const Duration(hours: 50)]) {
+        await openAt(_t.add(_day * 10 + _year + after));
+        expect(await kept(), isTrue, reason: '$after');
+      }
+    });
+
     test('mở mỗi ngày thì vẫn xóa đúng hạn 30 ngày', () async {
       await trashed(_t);
       for (var d = 0; d < 30; d++) {
