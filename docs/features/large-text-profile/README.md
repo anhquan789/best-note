@@ -19,4 +19,4 @@
 
 ## Ghi chú / việc còn lại
 - Quét cùng kiểu chiều cao cố định ở màn auth khác (chưa sửa, ngoài phạm vi): `legal_page.dart:191` (thanh mục lục `d52`), `welcome_page.dart:49` (`d56`), `delete_info_page.dart:72` (`d54`), `choose_page.dart` (`touch`).
-- Golden `profile_*_200` đổi theo; cần sinh lại trên Linux (xem PR).
+- Golden `profile_*_200` đã sinh lại trên Linux (đã xem từng ảnh).
