@@ -95,6 +95,8 @@ class SyncPendingPage extends ConsumerWidget {
         SyncGroup(children: [
           for (final op in queue) SyncQueueRow(op: op, mode: s.mode, subtitleSuffixAttempts: true),
         ]),
+        if (queue.length >= syncQueueShown && s.pending > queue.length)
+          Padding(key: const Key('sync-queue-more'), padding: const EdgeInsets.all(AppTokens.s4), child: Text(context.l10n.syncQueueMore(s.pending - queue.length), style: ts(t.ink3, AppTokens.tSm))),
         Padding(padding: const EdgeInsets.all(AppTokens.s4), child: action),
         const _Foot(),
       ]);

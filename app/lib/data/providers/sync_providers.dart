@@ -169,7 +169,8 @@ Future<void> _prepareWorkspace(Ref ref) async {
 Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgress) async {
   final store = ref.read(docStoreProvider);
   if (store == null) return;
-  final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
+  // Kéo lâu (máy mới, không gian lớn) thì danh sách đọc lại dần để dùng được phần đã về (Q362).
+  final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider), onData: () async => ref.read(localWriteTickProvider.notifier).bump()).pull();
   if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
   final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: ref.read(localFileRemoverProvider), beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump).syncAll();
@@ -250,10 +251,20 @@ final syncStatusProvider = StreamProvider<SyncStatus>((ref) async* {
   yield* coordinator.changes;
 });
 
+/// Số thao tác đầu hàng đợi mà màn hình đọc và hiện (Q357).
+const syncQueueShown = 200;
+
 /// Các thao tác đang chờ gửi (theo thứ tự xếp hàng), đọc lại mỗi khi trạng thái đồng bộ đổi.
 final syncQueueProvider = FutureProvider<List<OutboxOp>>((ref) async {
   ref.watch(syncStatusProvider);
-  return [for (final r in await ref.watch(baseDatabaseProvider).outbox.byStatusEverywhere(OutboxStatus.pending)) r.op]; // mọi không gian: khớp số đếm
+  // Không đọc cả hàng: sau lượt nhập lớn có hàng chục nghìn thao tác, mà provider này đọc lại sau mỗi đợt đẩy.
+  return ref.watch(baseDatabaseProvider).outbox.pendingShown(syncQueueShown); // mọi không gian
+});
+
+/// Số thao tác sự kiện đang chờ gửi (số thật trên cả hàng, không phải số dòng màn hình đọc).
+final syncPendingEventsProvider = FutureProvider<int>((ref) async {
+  ref.watch(syncStatusProvider);
+  return ref.watch(baseDatabaseProvider).outbox.pendingEventCount();
 });
 
 /// Mã thao tác theo trạng thái của mọi không gian, nơi đang mở xếp trước (danh sách khớp số đếm).
