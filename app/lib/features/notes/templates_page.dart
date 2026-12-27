@@ -1,3 +1,4 @@
+import '../../core/widgets/min_height.dart';
 import 'package:flutter/material.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/error_l10n.dart';
@@ -172,7 +173,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
       color: t.bg,
       child: SafeArea(
         bottom: false,
-        child: Column(children: [
+        child: MinHeightPage(child: Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s1, AppTokens.s1, AppTokens.s1, AppTokens.s1),
             child: Row(children: [
@@ -215,7 +216,7 @@ class _TemplatesPageState extends ConsumerState<TemplatesPage> {
                 ]),
               ),
             ),
-        ]),
+        ])),
       ),
     );
   }
