@@ -225,6 +225,7 @@
 - Đồng bộ mặc định tắt, nên câu "sẽ đồng bộ khi có mạng" là hứa sai với đa số người dùng mới. _(nguồn: docs/features/offline-copy-truth)_
 - **Lỗi:** màn cho chọn không gian giữ sẵn và số tháng lịch, nhưng không nơi nào dùng lựa chọn đó. _(nguồn: docs/features/offline-prefs-honest)_
 - **Kiểm trước:** thanh công cụ soạn thảo vốn đã ở đáy màn; lựa chọn "một tay" chỉ màn Vùng với tới đọc, không đổi gì ở trình soạn. _(nguồn: docs/features/one-hand-effect)_
+- Ghi chú bị xóa hẳn trước có thể để lại tệp trong kho attachments/ mà không bản ghi nào trỏ tới (tốn chỗ). _(nguồn: docs/features/orphan-attachment-files)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Trước đây mọi lỗi khi gửi đều dừng cả lượt đồng bộ, nên một thay đổi luôn lỗi làm mọi thay đổi khác không lên được và không tải về được. _(nguồn: docs/features/outbox-stuck-op)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
