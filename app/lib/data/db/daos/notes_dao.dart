@@ -86,6 +86,9 @@ class NotesDao {
     return _hydrate(rows);
   }
 
+  /// Chỉ đổi ngày "sửa lần cuối" trên máy này (nhập bản sao lưu, Q353).
+  Future<void> setUpdatedAt(String id, DateTime at) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(NoteRowsCompanion(updatedAt: Value(at.toUtc())));
+
   Future<void> setPinned(String id, bool pinned) => (_db.update(_db.noteRows)..where((t) => t.id.equals(id) & _ws(t))).write(NoteRowsCompanion(pinned: Value(pinned)));
 
   /// [folderId] null hoặc rỗng = bỏ khỏi thư mục. Thư mục không tồn tại → khóa ngoài từ chối.

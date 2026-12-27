@@ -26,12 +26,13 @@ Chưa đổi trần: nâng 50 MB là đổi giới hạn bộ nhớ trên điệ
 - Khớp cả số lượng và nội dung: ghi chú (khối, thẻ, thư mục, màu), thư mục, thẻ, sự kiện, việc, khối của mẫu, liên kết sự kiện với ghi chú, việc với khối.
 - Hỏng ở mẫu thứ 401: không còn bản ghi nào, không còn thao tác chờ gửi.
 
-## Bộ nhập không mang theo (đọc từ mã, test không so)
-- Mô tả, biểu tượng và màu của mẫu: bộ nhập chỉ tạo mẫu với tên và khối.
-- Ghim và ngày sửa của ghi chú.
-- Thư mục và thẻ không có ghi chú nào.
+## Bộ nhập không mang theo
+Từ Q353 bộ nhập giữ thêm: ghim (tối đa 5 ghi chú như khi ghim tay), ngày sửa (không muộn hơn giờ nhập), mô tả, biểu tượng và màu của mẫu, thư mục và thẻ không có ghi chú nào (test so cả các mục này). Ghim và ngày sửa chỉ giữ trên máy nhập: ghim là của riêng máy, còn Rules bắt `updatedAt` bằng giờ máy chủ.
+
+Vẫn không mang theo:
 - Người được mời, người được giao không phải thành viên không gian đích.
 - Ghi chú trong thùng rác (màn nhập có nói).
+- Bình luận, tệp đính kèm (màn xuất có nói).
 
 ## Cần xem tiếp
 Nhập 93 giây cho gần 50.000 mục là lâu; trên điện thoại sẽ lâu hơn. Chưa đo phần nào chiếm thời gian.

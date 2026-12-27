@@ -12462,7 +12462,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsPrefsExportReimport =>
-      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。';
+      'アプリに再び読み込むには、JSONデータを含む形式を選んでください。コメント、添付ファイル、バージョン履歴、ゴミ箱のノート、900KBを超えるノートは読み込まれません。同期した別の端末には、ピン留めは反映されず、日付は読み込んだ日時になります。';
 
   @override
   String settingsPrefsExportTooBig(int mb) {

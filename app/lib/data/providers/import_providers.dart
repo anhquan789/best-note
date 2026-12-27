@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../repositories/file_picker_service.dart';
 import '../import/note_import.dart';
 import '../import/note_importer.dart';
+import '../../core/state/app_state.dart' show clockProvider;
 import '../../core/utils/ids.dart';
 import 'attachments_providers.dart';
 import 'database_providers.dart';
@@ -55,4 +56,5 @@ final noteImporterProvider = Provider<NoteImporter>((ref) => NoteImporter(
       templates: ref.watch(templatesRepositoryProvider),
       eventNotes: ref.watch(eventNotesRepositoryProvider),
       newId: newUuid,
+      now: ref.watch(clockProvider),
     ));
