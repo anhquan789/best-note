@@ -5003,6 +5003,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A device that has never signed in must verify via Google or Apple. You\'ll see it in the device list and can sign it out remotely.';
 
   @override
+  String get settingsSecNewDeviceTextNoList =>
+      'A device that has never signed in must verify via Google or Apple.';
+
+  @override
   String get settingsSecNewDeviceFixed =>
       'Can\'t be turned off — this is the foundation of account security.';
 
@@ -8734,6 +8738,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get authLegalS1Text =>
       'Email us and include the version number below so we can help faster. Support in Tiếng Việt, English and 日本語 (business hours).';
+
+  @override
+  String get authLegalS1TextNoEmail =>
+      'This version doesn\'t have a support email yet. When it does, the address will appear here; include the version number below when you write.';
 
   @override
   String get authLegalS2Title => 'Report abusive content';

@@ -4897,6 +4897,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị và có thể đăng xuất từ xa.';
 
   @override
+  String get settingsSecNewDeviceTextNoList =>
+      'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple.';
+
+  @override
   String get settingsSecNewDeviceFixed =>
       'Không tắt được — đây là nền tảng của bảo mật tài khoản.';
 
@@ -8438,6 +8442,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get authLegalS1Text =>
       'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).';
+
+  @override
+  String get authLegalS1TextNoEmail =>
+      'Bản này chưa có địa chỉ email hỗ trợ. Khi có, địa chỉ sẽ hiện ở đây; hãy gửi kèm số phiên bản bên dưới.';
 
   @override
   String get authLegalS2Title => 'Báo cáo nội dung lạm dụng';

@@ -4712,6 +4712,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。端末の一覧に表示され、リモートでサインアウトできます。';
 
   @override
+  String get settingsSecNewDeviceTextNoList =>
+      '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。';
+
+  @override
   String get settingsSecNewDeviceFixed => 'オフにできません — アカウントのセキュリティの土台です。';
 
   @override
@@ -8109,6 +8113,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get authLegalS1Text =>
       '下記のバージョン番号を添えてメールをお送りください。対応が早くなります。ベトナム語、英語、日本語に対応（営業時間内）。';
+
+  @override
+  String get authLegalS1TextNoEmail =>
+      'このバージョンにはまだサポート用メールアドレスがありません。用意でき次第ここに表示します。ご連絡の際は下記のバージョン番号を添えてください。';
 
   @override
   String get authLegalS2Title => '不適切なコンテンツの報告';

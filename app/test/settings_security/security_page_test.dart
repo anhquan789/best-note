@@ -2,9 +2,11 @@ import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_app_lock_service.dart';
 import 'package:best_note/data/providers/app_lock_providers.dart';
+import 'package:best_note/data/providers/devices_providers.dart';
 import 'package:best_note/data/security/app_lock.dart';
 import 'package:best_note/features/settings/security_page.dart';
 import 'package:best_note/features/settings/settings_catalog.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,13 +14,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/test_fonts.dart';
 
-Future<ProviderContainer> open(WidgetTester tester, {double scale = 1, Brightness b = Brightness.light, bool noService = false}) async {
+Future<ProviderContainer> open(WidgetTester tester, {double scale = 1, Brightness b = Brightness.light, bool noService = false, bool release = false}) async {
   tester.view.physicalSize = const Size(402, 874);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   SharedPreferences.setMockInitialValues({});
   final prefs = await SharedPreferences.getInstance();
-  final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), appLockServiceProvider.overrideWithValue(noService ? null : FakeAppLockService())]);
+  final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(prefs), appLockServiceProvider.overrideWithValue(noService ? null : FakeAppLockService()), if (release) devicesGatewayProvider.overrideWithValue(null)]);
   addTearDown(c.dispose);
   await tester.pumpWidget(UncontrolledProviderScope(
     container: c,
@@ -64,6 +66,14 @@ void main() {
     expect(find.byKey(const Key('security-devices')), findsOneWidget);
     expect(find.byKey(const Key('security-limits')), findsOneWidget);
     expect(find.byKey(const Key('security-newdevice')), findsOneWidget);
+  });
+
+  testWidgets('bản phát hành chưa có danh sách thiết bị: không hứa xem hay đăng xuất từ xa (Q372)', (tester) async {
+    final l = lookupAppLocalizations(const Locale('vi'));
+    await open(tester, release: true);
+    expect(find.byKey(const Key('security-devices')), findsNothing);
+    expect(find.text(l.settingsSecNewDeviceText), findsNothing);
+    expect(find.text(l.settingsSecNewDeviceTextNoList), findsOneWidget);
   });
 
   testWidgets('khóa chưa khả dụng trên bản này: báo rõ', (tester) async {
