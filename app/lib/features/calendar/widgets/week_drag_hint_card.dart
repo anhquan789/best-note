@@ -46,7 +46,7 @@ class WeekDragHintCard extends StatelessWidget {
             Semantics(
               button: true,
               label: l.calWeekDragHintClose,
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: onClose,
               child: InkResponse(
                 key: const Key('week-drag-hint-close'),
                 onTap: onClose,

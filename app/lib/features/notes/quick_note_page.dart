@@ -218,7 +218,7 @@ class _Bar extends StatelessWidget {
         Semantics(
           button: true,
           label: context.l10n.quickClose,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onClose,
           child: GestureDetector(behavior: HitTestBehavior.opaque, onTap: onClose, child: SizedBox(width: AppTokens.touch, height: AppTokens.touch, child: Center(child: AppIcon('x', color: t.ink)))),
         ),
         Expanded(child: Semantics(header: true, child: Text(context.l10n.quickTitle, style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800)))),
@@ -226,7 +226,7 @@ class _Bar extends StatelessWidget {
           Semantics(
             button: true,
             label: context.l10n.quickExpand,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: onExpand,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: onExpand,
@@ -341,7 +341,7 @@ class _Editor extends StatelessWidget {
                   Semantics(
                     button: true,
                     label: context.l10n.quickClear,
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: text.isEmpty ? null : onClear,
                     enabled: text.isNotEmpty,
                     child: PillButton(label: '', kind: BtnKind.outline, leading: 'trash', expand: false, onTap: text.isEmpty ? null : onClear),
                   ),

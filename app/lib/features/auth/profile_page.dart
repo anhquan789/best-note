@@ -265,7 +265,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                             button: true,
                             selected: langCode == code,
                             label: name,
-                            excludeSemantics: true,
+                            excludeSemantics: true, onTap: () => ref.read(languageChoiceProvider.notifier).set(choice),
                             child: GestureDetector(
                               key: Key('profile-lang-$code'),
                               behavior: HitTestBehavior.opaque,
@@ -290,7 +290,7 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                   Semantics(
                     button: true,
                     label: '${context.l10n.authProfileTz}: $tzName',
-                    excludeSemantics: true,
+                    excludeSemantics: true, onTap: () => setState(() => _tz = zones[(tzIndex + 1) % zones.length]),
                     child: GestureDetector(
                       key: const Key('profile-tz'),
                       behavior: HitTestBehavior.opaque,

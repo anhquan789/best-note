@@ -43,7 +43,7 @@ class NoteLockPage extends ConsumerWidget {
           toggled: value,
           enabled: onChanged != null,
           label: title,
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onChanged == null ? null : () => onChanged(!value),
           child: GestureDetector(
             key: Key(key),
             behavior: HitTestBehavior.opaque,
@@ -102,7 +102,7 @@ class NoteLockPage extends ConsumerWidget {
                                 button: true,
                                 selected: s.relock == r,
                                 label: context.l10n.noteRelockLabel(r),
-                                excludeSemantics: true,
+                                excludeSemantics: true, onTap: () => set(s.copyWith(relock: r)),
                                 child: GestureDetector(
                                   key: Key('nl-relock-${r.name}'),
                                   behavior: HitTestBehavior.opaque,

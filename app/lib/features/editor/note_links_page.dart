@@ -133,7 +133,7 @@ class _LinkRow extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.edLinks.open(title),
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -205,7 +205,7 @@ class _BackRow extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.edLinks.backLabel(link.title, link.snippet),
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
@@ -241,7 +241,7 @@ class _Picker extends StatelessWidget {
                 Semantics(
                   button: true,
                   label: c.title,
-                  excludeSemantics: true,
+                  excludeSemantics: true, onTap: () => Navigator.of(context).pop(c),
                   child: GestureDetector(
                     key: Key('lk-pick-${c.id}'),
                     behavior: HitTestBehavior.opaque,

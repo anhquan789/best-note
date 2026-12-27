@@ -1,6 +1,7 @@
 import '../../l10n/formats.dart';
 import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -231,6 +232,9 @@ class _Row extends StatelessWidget {
       button: true,
       label: '${d.title}. ${d.body}. $time${item.read ? '' : '. ${context.l10n.notifNew}'}',
       excludeSemantics: true,
+      onTap: onOpen,
+      // Chấm "đã đọc" là con đã bị loại khỏi cây trợ năng: đưa thành thao tác riêng của dòng.
+      customSemanticsActions: item.read ? null : {CustomSemanticsAction(label: context.l10n.notifMarkRead): onMarkRead},
       child: GestureDetector(
         key: Key('inbox-${item.id}'),
         behavior: HitTestBehavior.opaque,

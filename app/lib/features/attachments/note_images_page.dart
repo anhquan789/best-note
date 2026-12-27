@@ -178,7 +178,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
               Semantics(
                 button: true,
                 label: context.l10n.attachmentBack,
-                excludeSemantics: true,
+                excludeSemantics: true, onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => context.canPop() ? context.pop() : context.go('/notes'),
@@ -223,7 +223,7 @@ class _Tile extends StatelessWidget {
     return Semantics(
       button: true,
       label: context.l10n.imageOpen(a.name),
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('img-${a.id}'),
         behavior: HitTestBehavior.opaque,

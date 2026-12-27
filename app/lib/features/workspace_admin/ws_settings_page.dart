@@ -91,7 +91,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
     Widget row(String id, String icon, String title, String sub, {VoidCallback? onTap, bool danger = false}) => Semantics(
           button: true,
           label: '$title, $sub',
-          excludeSemantics: true,
+          excludeSemantics: true, onTap: onTap,
           child: GestureDetector(
             key: Key('row-$id'),
             behavior: HitTestBehavior.opaque,
@@ -160,7 +160,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
           Semantics(
             button: true,
             label: context.l10n.wsAdminSwitchWs,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => showWorkspaceSwitcher(context),
             child: GestureDetector(
               key: const Key('open-switcher'),
               behavior: HitTestBehavior.opaque,
@@ -188,7 +188,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
               button: true,
               selected: (_color ?? w.colorIndex) == i,
               label: '${context.l10n.wsAdminColorLabel} ${i + 1}',
-              excludeSemantics: true,
+              excludeSemantics: true, enabled: canEdit, onTap: canEdit ? () => setState(() => _color = i) : null,
               child: GestureDetector(
                 key: Key('color-$i'),
                 behavior: HitTestBehavior.opaque,

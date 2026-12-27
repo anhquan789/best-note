@@ -240,7 +240,7 @@ class _Chip extends StatelessWidget {
       button: true,
       selected: selected,
       label: label,
-      excludeSemantics: true,
+      excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,

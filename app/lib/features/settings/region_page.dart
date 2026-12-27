@@ -48,7 +48,7 @@ class RegionPage extends ConsumerWidget {
           child: Semantics(
             button: true,
             label: context.l10n.settingsRegionLanguage,
-            excludeSemantics: true,
+            excludeSemantics: true, onTap: () => context.push('/settings/language'),
             child: GestureDetector(
               key: const Key('region-language'),
               behavior: HitTestBehavior.opaque,
@@ -73,7 +73,7 @@ class RegionPage extends ConsumerWidget {
               button: true,
               selected: choice == o,
               label: _labels(context.l10n)[o],
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: () => ref.read(firstDayChoiceProvider.notifier).set(o),
               child: GestureDetector(
                 key: Key('region-firstday-${o.name}'),
                 behavior: HitTestBehavior.opaque,
@@ -103,7 +103,7 @@ class RegionPage extends ConsumerWidget {
               button: true,
               selected: timeChoice == o,
               label: _timeLabels(context.l10n)[o],
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: () => ref.read(timeFormatChoiceProvider.notifier).set(o),
               child: GestureDetector(
                 key: Key('region-time-${o.name}'),
                 behavior: HitTestBehavior.opaque,

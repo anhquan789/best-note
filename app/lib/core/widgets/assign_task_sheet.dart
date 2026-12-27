@@ -159,7 +159,7 @@ class _AssignTaskSheetState extends State<AssignTaskSheet> {
         selected: on,
         enabled: edit,
         label: label,
-        excludeSemantics: true,
+        excludeSemantics: true, onTap: edit ? () => setState(() => _remind = minutes) : null,
         child: GestureDetector(
           key: Key(key),
           behavior: HitTestBehavior.opaque,

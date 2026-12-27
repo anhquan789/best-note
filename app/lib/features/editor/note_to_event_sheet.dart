@@ -93,7 +93,7 @@ class _ToEventSheetState extends State<_ToEventSheet> {
               button: true,
               selected: _color == i,
               label: '${context.edMeet.color} ${i + 1}',
-              excludeSemantics: true,
+              excludeSemantics: true, onTap: () => setState(() => _color = i),
               child: GestureDetector(
                 key: Key('toevent-color-$i'),
                 behavior: HitTestBehavior.opaque,
