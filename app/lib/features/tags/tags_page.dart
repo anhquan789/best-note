@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import '../../core/widgets/late_toast.dart';
 import '../../core/widgets/min_height.dart';
 import '../../core/widgets/app_snack_bar.dart';
@@ -34,7 +36,8 @@ class TagsPage extends ConsumerStatefulWidget {
 }
 
 class _TagsPageState extends ConsumerState<TagsPage> {
-  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _pickColor; // thông báo đang mang nút "Chọn màu"
+  ScaffoldMessengerState? _pickColorAt; // nơi đang hiện thông báo mang nút "Chọn màu"; null khi không hiện
+  Object? _pickColorBar;
   final _q = TextEditingController();
   bool _cloud = false;
   String _open = '';
@@ -49,8 +52,12 @@ class _TagsPageState extends ConsumerState<TagsPage> {
   void dispose() {
     _q.dispose();
     // Nút "Chọn màu" mở bảng ngay trên trang này: rời trang thì cất thông báo, không để lại nút bấm không làm gì.
-    final bar = _pickColor;
-    if (bar != null) WidgetsBinding.instance.addPostFrameCallback((_) => bar.close());
+    final at = _pickColorAt;
+    if (at != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (at.mounted) at.hideCurrentSnackBar();
+      });
+    }
     super.dispose();
   }
 
@@ -81,7 +88,11 @@ class _TagsPageState extends ConsumerState<TagsPage> {
     final bar = _toast(context.l10n.tagsCreated(tag.name), action: SnackBarAction(label: context.l10n.tagsPickColor, onPressed: () {
       if (mounted) _edit(tag);
     }));
-    _pickColor = bar;
+    _pickColorAt = ScaffoldMessenger.of(context);
+    _pickColorBar = bar;
+    unawaited(bar.closed.then((_) {
+      if (identical(_pickColorBar, bar)) _pickColorAt = null;
+    }));
   }
 
   Future<void> _edit(Tag tag) async {
