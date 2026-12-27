@@ -10,7 +10,7 @@
 4. Chỗ cần sửa: ghi lại khóa và bản đề xuất, rồi gửi bằng PR sửa `app/lib/l10n/app_en.arb` hoặc `app_ja.arb` (hoặc gửi danh sách khóa + bản đề xuất cho dev để tạo PR). Sau khi ARB đổi, chạy lại script để làm mới bảng.
 5. Nhóm **Văn bản pháp lý** (điều khoản, quyền riêng tư, xóa dữ liệu) cần luật sư hoặc người bản ngữ có chuyên môn rà, không chỉ rà ngôn ngữ thường.
 
-Tổng: 3826 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3411; cần nhìn kỹ (có ghi chú) 46.
+Tổng: 3827 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3412; cần nhìn kỹ (có ghi chú) 46.
 
 ## Văn bản pháp lý (cần chuyên gia) (53)
 
@@ -437,7 +437,7 @@ Tổng: 3826 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `wsLostNoticeUnknownUnsent` | ws | (nhóm: ws) | Bạn không còn ở không gian vừa mở nên đã chuyển về không gian cá nhân. {n} thay đổi chưa gửi không được giữ lại. | You are no longer in the space you had open, so you are back in your personal space. {n, plural, one{1 unsent change was not kept.} other{{n} unsent changes were not kept.}} | 開いていたスペースのメンバーではなくなったため、個人スペースに戻りました。未送信の変更{n}件は保存されませんでした。 | {n} |  |
 | `wsLostUnsentElsewhere` | ws | (nhóm: ws) | Bạn không còn ở một không gian chung. {n} thay đổi chưa gửi ở đó không được giữ lại. | You are no longer in a shared space. {n, plural, one{1 unsent change there was not kept.} other{{n} unsent changes there were not kept.}} | 共有スペースのメンバーではなくなりました。そのスペースの未送信の変更{n}件は保存されませんでした。 | {n} |  |
 
-## Còn lại (3411)
+## Còn lại (3412)
 
 | Khóa | Nhóm | Ngữ cảnh | vi | en | ja | Tham số | Ghi chú |
 |---|---|---|---|---|---|---|---|
@@ -3852,3 +3852,4 @@ Tổng: 3826 chuỗi; pháp lý 53; có tham số/số nhiều 362; còn lại 3
 | `dbFailFull` | db | (nhóm: db) | Máy không còn đủ chỗ trống. Hãy giải phóng dung lượng rồi thử lại. Dữ liệu vẫn còn nguyên. | This device is out of storage. Free up some space, then try again. Your data is untouched. | 端末の空き容量が足りません。空き容量を確保してから、もう一度お試しください。データはそのまま残っています。 |  |  |
 | `dbFailOther` | db | (nhóm: db) | Có lỗi khi mở dữ liệu. App giữ nguyên tệp, không xóa. Hãy thử lại. | Something went wrong while opening your data. The app keeps the file and does not delete it. Please try again. | データを開くときにエラーが発生しました。ファイルは削除せずに保持しています。もう一度お試しください。 |  |  |
 | `dbFailRetry` | db | (nhóm: db) | Thử lại | Try again | 再試行 |  |  |
+| `edBlockNewer` | ed | (nhóm: ed) | Khối từ phiên bản app mới hơn, chỉ đọc. Cập nhật app để sửa. | Block from a newer app version, read-only. Update the app to edit it. | 新しいバージョンのアプリで作成されたブロックです（読み取り専用）。編集するにはアプリを更新してください。 |  |  |
