@@ -187,6 +187,19 @@ class AuthController extends Notifier<AuthUiState> {
 
 final authControllerProvider = NotifierProvider<AuthController, AuthUiState>(AuthController.new);
 
+/// Lời báo lỗi đăng nhập đang hiện trên màn đăng nhập: CHỈ MỘT, thuộc về cách vừa thử (biểu mẫu email hoặc nút Google/Apple).
+/// Thử cách khác là lời báo cũ mất, để hai ô không báo lệch nhau (Q348). Rời màn là xóa.
+typedef LoginFailure = ({bool fromEmail, AuthErrorCode code});
+
+class LoginFailureNotifier extends Notifier<LoginFailure?> {
+  @override
+  LoginFailure? build() => null;
+  void show(bool fromEmail, AuthErrorCode code) => state = (fromEmail: fromEmail, code: code);
+  void clear() => state = null;
+}
+
+final loginFailureProvider = NotifierProvider.autoDispose<LoginFailureNotifier, LoginFailure?>(LoginFailureNotifier.new);
+
 /// Người dùng đang đăng nhập để hiện ở màn Tài khoản. Bản release chưa nối Firebase nên repository ném lỗi: coi như chưa có người dùng.
 final currentAccountProvider = Provider<AuthUser?>((ref) {
   try {
