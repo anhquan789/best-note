@@ -448,12 +448,12 @@ class World {
   }
 
   /// Thứ người dùng thấy, mỗi mục một dòng "loại mã nội dung".
-  Future<List<String>> shape(AppDatabase db) async {
+  Future<List<String>> shape(AppDatabase db, {Set<String> hidden = const {}}) async {
     final folders = {for (final f in await db.folders.all()) f.id: f.name};
     final tags = {for (final t in await db.tags.all()) t.id: t.name};
     return [
       for (final n in [...await db.notes.listActive(), ...await db.notes.listTrashed()])
-        'G ${n.id} ${n.isTrashed ? 'thùng rác' : ''} "${n.doc.title}" ${[for (final b in n.doc.blocks) b.text]} @${folders[n.doc.folderId] ?? ''} #${[for (final t in n.tagIds) tags[t]]..sort()}',
+        'G ${n.id} ${n.isTrashed ? 'thùng rác' : ''} "${n.doc.title}" ${[for (final b in n.doc.blocks) b.text]} @${hidden.contains(n.doc.folderId) ? '' : folders[n.doc.folderId] ?? ''} #${[for (final t in n.tagIds) if (!hidden.contains(t)) tags[t]]..sort()}',
       for (final f in folders.entries) 'F ${f.key} ${f.value}',
       for (final t in tags.entries) 'T ${t.key} ${t.value}',
       for (final e in await db.events.all()) 'E ${e.id} ${e.title}',
@@ -501,7 +501,7 @@ class World {
         }
       }
     }
-    Future<List<String>> visible(AppDatabase db) async => [for (final line in await shape(db)) if (!line.split(' ').any(held.contains)) line];
+    Future<List<String>> visible(AppDatabase db) async => [for (final line in await shape(db, hidden: held)) if (!line.split(' ').any(held.contains)) line];
     for (final (x, y, s) in [(0, 1, false), (0, 1, true), (0, 2, true)]) {
       final left = await visible(devices[x].view(s)), right = await visible(devices[y].view(s));
       if (jsonEncode(left) != jsonEncode(right)) {
