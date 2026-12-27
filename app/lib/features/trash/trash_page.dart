@@ -1,4 +1,5 @@
 import '../../core/widgets/late_toast.dart';
+import '../../data/providers/with_loaded.dart';
 import '../../core/widgets/app_snack_bar.dart';
 import '../../l10n/app_localizations.dart';
 import '../../core/state/today.dart';
@@ -39,8 +40,9 @@ class TrashPage extends ConsumerWidget {
   }
 
   /// Chạy một thao tác; lỗi từ notifier (mất mạng, repository) hiện thành thông báo.
-  Future<bool> _run(BuildContext context, Future<void> Function() op) async {
-    final gone = LateToast(context);
+  /// [late] dành cho nút trên thông báo: lấy sẵn lúc trang còn mở, vì bấm nút có thể là sau khi đã rời trang.
+  Future<bool> _run(BuildContext context, Future<void> Function() op, [LateToast? late]) async {
+    final gone = late ?? LateToast(context);
     try {
       await op();
       return true;
@@ -105,9 +107,11 @@ class TrashPage extends ConsumerWidget {
       if (ok && context.mounted) {
         final haptics = ref.read(hapticsProvider);
         haptics.success();
+        final container = ProviderScope.containerOf(context, listen: false);
+        final gone = LateToast(context);
         _toast(context, _restoredText(context.l10n, l, folderNames), action: SnackBarAction(label: context.l10n.trashUndo, onPressed: () {
           haptics.tap();
-          _run(context, () => notifier.undoRestore(l));
+          _run(context, () => withLoaded(container, trashProvider, (n) => n.undoRestore(l)), gone);
         }));
       }
     }
