@@ -53,4 +53,23 @@ void main() {
     expect(names['bbbb2222']!.runes.length, lessThanOrEqualTo(maxTagName));
     expect(names['bbbb2222'], endsWith(' (2222)'));
   });
+
+  test('tên kèm đuôi cũng đã có thẻ dùng: đuôi dài thêm, không bỏ thẻ nào', () async {
+    final store = InMemoryDocStore();
+    final a = Device('A', store), b = Device('B', store), c = Device('C', store);
+    await _tag(a, 'việc', 'aaaa1111');
+    await _tag(a, 'việc (2222)', 'aaaa3333');
+    await _tag(b, 'việc', 'bbbb2222');
+    await _tag(c, 'việc', 'cccc2222');
+    for (final d in [a, b, c]) {
+      await d.sync();
+    }
+    for (final d in [a, b, c]) {
+      await d.pull.pull();
+      final names = await _tags(d.db);
+      expect(names.keys, unorderedEquals(['aaaa1111', 'aaaa3333', 'bbbb2222', 'cccc2222']), reason: d.name);
+      expect(names['aaaa1111'], 'việc', reason: d.name);
+      expect(names.values.toSet(), hasLength(4), reason: d.name);
+    }
+  });
 }

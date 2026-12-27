@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:drift/drift.dart' show BooleanExpressionOperators, GeneratedColumn, Table, TableInfo, Value;
 
 import '../db/db_health.dart';
@@ -353,13 +354,18 @@ class PullEngine {
     Future<TagRow?> holder(String n) => (db.select(db.tagRows)..where((t) => t.workspaceId.equals(db.workspaceId) & t.name.equals(n) & t.id.equals(id).not())).getSingleOrNull();
     final other = await holder(name);
     if (other == null) return name;
-    String suffixed(String of) {
-      final tail = ' (${of.length <= 4 ? of : of.substring(of.length - 4)})';
-      return '${String.fromCharCodes(name.runes.take(maxTagName - tail.length))}$tail';
+    // Tên kèm đuôi có thể cũng đã có người dùng: lấy đuôi dài thêm tới khi trống, không thì chèn vỡ ràng buộc và thẻ bị bỏ qua.
+    Future<String> suffixed(String of) async {
+      for (var n = 4;; n += 4) {
+        final tail = ' (${of.length <= n ? of : of.substring(of.length - n)})';
+        final candidate = '${String.fromCharCodes(name.runes.take(math.max(0, maxTagName - tail.length)))}$tail';
+        final taken = await (db.select(db.tagRows)..where((t) => t.workspaceId.equals(db.workspaceId) & t.name.equals(candidate) & t.id.equals(of).not())).getSingleOrNull();
+        if (taken == null || of.length <= n) return candidate;
+      }
     }
 
     if (other.id.compareTo(id) < 0) return suffixed(id);
-    await db.tags.update(other.id, name: suffixed(other.id));
+    await db.tags.update(other.id, name: await suffixed(other.id));
     return name;
   }
 
