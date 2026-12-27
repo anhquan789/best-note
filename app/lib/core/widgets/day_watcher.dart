@@ -7,7 +7,7 @@ import '../state/app_state.dart';
 import '../state/prefs.dart';
 import '../state/today.dart';
 
-/// Đặt một lần ở gốc app: mỗi đầu phút và khi mở lại từ nền thì kiểm xem đã sang ngày mới chưa.
+/// Đặt một lần ở gốc app: mỗi đầu phút và khi mở lại từ nền thì đọc lại múi giờ máy và kiểm xem đã sang ngày mới chưa.
 /// Hẹn giờ nằm ở widget nên tự hủy cùng cây widget; ở nền thì dừng.
 class DayWatcher extends ConsumerStatefulWidget {
   const DayWatcher({super.key, required this.child});
@@ -40,6 +40,7 @@ class _DayWatcherState extends ConsumerState<DayWatcher> with WidgetsBindingObse
     final n = ref.read(clockProvider)();
     final wait = Duration(milliseconds: (60000 - n.second * 1000 - n.millisecond).clamp(1000, 60000));
     _timer = Timer(wait, () {
+      ref.read(deviceTzProvider.notifier).refresh(); // đang mở app lúc máy đổi múi giờ (đi lại) thì không có sự kiện "quay lại"
       ref.read(dayProvider.notifier).refresh();
       _schedule();
     });

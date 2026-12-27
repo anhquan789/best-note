@@ -78,7 +78,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   void initState() {
     super.initState();
     _baseDay = dayOf(widget.day);
-    final now = ref.read(nowProvider);
+    final now = ref.read(viewerNowProvider);
     // Giờ tròn nửa tiếng kế tiếp nếu đang xem hôm nay, ngược lại 09:00.
     _duration = widget.durationMinutes ?? ref.read(defaultEventDurationProvider);
     // Thời lượng mặc định (vd 45, 90) không nằm trong dãy chip cơ bản thì thêm vào để chip đang chọn luôn hiện.
@@ -94,11 +94,11 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
   }
 
   /// Từ khóa được hiểu theo ngôn ngữ ứng dụng đang chọn (ngôn ngữ lạ thì hiểu cả ba như trước).
-  QuickParse get _parsed => parseQuick(_ctrl.text, lang: QuickLang.fromCode(context.l10n.localeName), today: dayOf(ref.read(nowProvider)));
+  QuickParse get _parsed => parseQuick(_ctrl.text, lang: QuickLang.fromCode(context.l10n.localeName), today: dayOf(ref.read(viewerNowProvider)));
 
   DateTime get _date {
     final p = _parsed;
-    final today = dayOf(ref.read(nowProvider));
+    final today = dayOf(ref.read(viewerNowProvider));
     if (!_dayOverride) {
       if (p.dayOffset != null) return addDays(today, p.dayOffset!);
       if (p.weekday != null) return addDays(today, p.weekOffset > 0 ? (8 - today.weekday) + (p.weekday! - 1) : daysUntilWeekday(today, p.weekday!));
@@ -118,7 +118,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
 
   /// Chạm chip ngày: chuyển lần lượt các ngày kế tiếp trong 7 ngày (như prototype), ghi đè ngày trong câu gõ.
   void _cycleDay() {
-    final today = dayOf(ref.read(nowProvider));
+    final today = dayOf(ref.read(viewerNowProvider));
     var n = _date.difference(today).inDays + 1;
     if (n > 6 || n < 0) n = 0;
     setState(() {
@@ -194,7 +194,7 @@ class _QuickEventSheetState extends ConsumerState<QuickEventSheet> {
     final labels = ref.watch(calendarLabelsProvider);
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
-    final today = dayOf(ref.watch(nowProvider.select(dayOf)));
+    final today = dayOf(ref.watch(viewerNowProvider.select(dayOf)));
     final p = _parsed;
     final date = _date;
     final rel = labels.relativeDay(date.difference(today).inDays);
