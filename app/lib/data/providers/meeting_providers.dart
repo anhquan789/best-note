@@ -1,7 +1,7 @@
 import '../../core/utils/zoned_time.dart';
 import '../../core/state/prefs.dart';
 import '../../core/state/now.dart';
-import 'database_providers.dart' show inLocalTransaction;
+import 'event_note_series_providers.dart' show noteLinkTransaction;
 import 'note_lock_providers.dart';
 import '../../core/state/today.dart';
 import '../errors/err_code.dart';
@@ -75,7 +75,7 @@ final meetingQuickNoteProvider = Provider<MeetingQuickNote>(
     final at = blocks.indexWhere((b) => b.kind == DocBlockKind.heading && b.text == 'Ghi chú');
     if (at >= 0 && at + 1 < blocks.length) blocks[at + 1] = blocks[at + 1].copyWith(text: text.trim());
     final docs = ref.read(noteDocumentsRepositoryProvider);
-    return inLocalTransaction(ref, () async {
+    return noteLinkTransaction(ref, () async {
       final NoteDocument saved;
       try {
         saved = await docs.create(record.doc.copyWith(blocks: blocks, revision: 0));

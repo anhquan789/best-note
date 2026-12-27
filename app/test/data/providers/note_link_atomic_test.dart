@@ -134,6 +134,7 @@ void main() {
     await expectLater(c.read(createSessionNoteProvider)('series', start), throwsA(isA<CalendarException>()));
     expect(await state(), isA<(int, int, List<String>)>().having((s) => (s.$1, s.$2, s.$3.length), 'ghi chú, hàng đợi, liên kết', (0, 0, 0)));
     expect((await c.read(eventNotesProvider.future)), isEmpty, reason: 'màn hình khớp dữ liệu');
+    await Future<void>.delayed(const Duration(milliseconds: 100)); // lịch đọc lại lặng lẽ
     expect(c.read(calendarProvider).requireValue.eventById('single')!.noteId, isEmpty, reason: 'màn hình khớp dữ liệu');
     await db.customStatement('DROP TRIGGER t_commit');
     await quick();

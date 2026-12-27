@@ -15,7 +15,7 @@ import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
 import '../models/note_document.dart';
 import '../repositories/calendar_repository.dart' show CalendarException;
-import 'database_providers.dart' show inLocalTransaction;
+import 'database_providers.dart' show inLocalTransaction, localWriteTickProvider;
 import 'calendar_providers.dart';
 import 'editor_providers.dart';
 import 'event_notes_providers.dart';
@@ -48,6 +48,18 @@ final eventNoteLinkStateProvider = Provider.autoDispose.family<EventNoteLinkStat
   dependencies: [calendarProvider, eventNotesProvider, farNoteEventProvider],
 );
 
+/// Ghi nhiều bước của ghi chú gắn sự kiện trong một giao dịch. Hỏng ở bất kỳ bước nào, kể cả lúc hoàn tất (hết chỗ), thì màn hình đọc lại
+/// dữ liệu thật (các bước trước đã hiện lên rồi mới bị hoàn lại) và lỗi luôn là [CalendarException] để nơi gọi báo được.
+Future<T> noteLinkTransaction<T>(Ref ref, Future<T> Function() body) async {
+  try {
+    return await inLocalTransaction(ref, body);
+  } catch (e) {
+    ref.invalidate(eventNotesProvider);
+    ref.read(localWriteTickProvider.notifier).bump(); // lịch đọc lại lặng lẽ, không nháy
+    throw e is CalendarException ? e : CalendarException(ErrCode.noteLinkFailed.msg);
+  }
+}
+
 /// Tạo ghi chú cho MỘT lần họp [occurrence] của sự kiện [eventId] (mang việc chưa xong của buổi trước sang) và gắn vào đúng lần đó; trả mã ghi chú.
 /// Lỗi lúc gắn thì bỏ ghi chú vừa tạo (không để ghi chú mồ côi). Cần quyền sửa.
 typedef CreateSessionNote = Future<String> Function(String eventId, DateTime occurrence);
@@ -70,7 +82,7 @@ final createSessionNoteProvider = Provider<CreateSessionNote>(
       }
     }
     final record = buildMeetingNote(base, occurrenceStartUtc: occurrence, previous: previous, newId: newUuid, now: ref.read(clockProvider)(), actorId: ref.read(meIdProvider));
-    return inLocalTransaction(ref, () async {
+    return noteLinkTransaction(ref, () async {
       final NoteDocument saved;
       try {
         saved = await docs.create(record.doc.copyWith(revision: 0));
@@ -134,19 +146,14 @@ final attachNoteToEventProvider = Provider<AttachNoteToEvent>(
     final taken = base.isRecurring ? seriesNoteFor(links, eventId) != null : base.noteId.isNotEmpty;
     if (taken) throw CalendarException(ErrCode.eventHasNote.msg);
     // Gỡ rồi gắn là một việc: không gắn được thì liên kết cũ phải còn (Q327).
-    try {
-      await inLocalTransaction(ref, () async {
-        await ref.read(eventNotesProvider.notifier).unlinkNote(noteId);
-        if (base.isRecurring) {
-          await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: null, noteId: noteId));
-        } else {
-          await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: noteId));
-        }
-      });
-    } catch (_) {
-      ref.invalidate(eventNotesProvider); // bước gỡ đã hiện lên màn hình rồi mới bị hoàn lại
-      rethrow;
-    }
+    await noteLinkTransaction(ref, () async {
+      await ref.read(eventNotesProvider.notifier).unlinkNote(noteId);
+      if (base.isRecurring) {
+        await ref.read(eventNotesProvider.notifier).link(EventNoteLink(eventId: eventId, occurrenceStartUtc: null, noteId: noteId));
+      } else {
+        await ref.read(calendarProvider.notifier).edit(base.copyWith(noteId: noteId));
+      }
+    });
   },
   dependencies: [calendarProvider, eventNotesProvider],
 );
