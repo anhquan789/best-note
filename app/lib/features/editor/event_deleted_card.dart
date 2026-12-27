@@ -1,3 +1,4 @@
+import '../../core/state/today.dart';
 import 'package:flutter/material.dart';
 import '../../l10n/error_l10n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -101,7 +102,7 @@ class _EventPickerState extends ConsumerState<_EventPicker> {
     final t = context.tokens;
     final free = ref.watch(attachCandidatesProvider);
     final labels = ref.watch(calendarLabelsProvider);
-    final today = ref.watch(clockProvider)();
+    final today = watchViewerToday(ref);
     // Mọi từ gõ vào phải có trong tên, không phân biệt dấu và hoa thường.
     final words = foldText(_q.text.trim()).text.split(' ').where((w) => w.isNotEmpty).toList();
     final rows = [for (final c in free ?? const <({CalendarEvent event, DateTime day, String folded})>[]) if (words.every(c.folded.contains)) c];

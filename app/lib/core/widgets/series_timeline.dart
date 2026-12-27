@@ -71,7 +71,7 @@ class _SeriesTimelineViewState extends ConsumerState<SeriesTimelineView> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final labels = ref.watch(calendarLabelsProvider);
     final tz = ref.watch(viewerTzProvider);
-    final nowUtc = utcFromWall(ref.watch(clockProvider)(), tz);
+    final nowUtc = ref.watch(clockProvider)().toUtc();
     final held = sessions.where((s) => s.state == SessionState.held).length;
     final dur = event.allDay ? null : event.endUtc!.difference(event.startUtc!);
     return ListView(

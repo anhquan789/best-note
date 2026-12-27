@@ -340,7 +340,7 @@ class _Body extends ConsumerWidget {
     if (!event.allDay) {
       final todayKey = DateTime(now.year, now.month, now.day);
       if (sameDay(first, todayKey) || (!todayKey.isBefore(first) && !todayKey.isAfter(last))) {
-        final nowInst = utcFromWall(DateTime(now.year, now.month, now.day, now.hour, now.minute), tz);
+        final nowInst = ref.read(clockProvider)().toUtc(); // so với thời điểm thật (Q320)
         final start = event.startUtc!, end = event.endUtc!;
         double p;
         String text;

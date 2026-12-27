@@ -1,3 +1,5 @@
+import '../../core/state/prefs.dart';
+import '../../core/state/now.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,7 +8,6 @@ import '../../core/state/app_state.dart';
 import '../../core/utils/calendar_dates.dart';
 import '../../core/utils/ids.dart';
 import '../../core/utils/text_fold.dart';
-import '../../core/utils/zoned_time.dart';
 import '../meeting/nearest_occurrence.dart';
 import '../meeting/event_note_series.dart';
 import '../meeting/meeting_notes.dart';
@@ -25,7 +26,7 @@ final seriesSessionsProvider = Provider.autoDispose.family<List<SeriesSession>?,
     final links = ref.watch(eventNotesProvider).asData?.value;
     if (event == null || links == null) return null;
     final tz = ref.watch(viewerTzProvider);
-    return seriesSessions(event, links, viewerTz: tz, nowUtc: utcFromWall(ref.watch(clockProvider)(), tz));
+    return seriesSessions(event, links, viewerTz: tz, nowUtc: ref.watch(clockProvider)().toUtc());
   },
   dependencies: [calendarProvider, eventNotesProvider, viewerTzProvider],
 );
@@ -105,7 +106,7 @@ final attachCandidatesProvider = Provider.autoDispose<List<({CalendarEvent event
     attachCandidateBuilds++;
     final links = ref.watch(eventNotesProvider).asData?.value ?? const <EventNoteLink>[];
     final tz = ref.watch(viewerTzProvider);
-    final today = dayOf(ref.watch(clockProvider)());
+    final today = dayOf(viewerWall(ref.watch(clockProvider)(), ref.watch(profileTzProvider)));
     return [
       for (final e in events)
         if (e.isRecurring ? seriesNoteFor(links, e.id) == null : e.noteId.isEmpty) (event: e, day: occurrenceDay(nearestOccurrence(e, today, tz), tz), folded: foldText(e.title).text),

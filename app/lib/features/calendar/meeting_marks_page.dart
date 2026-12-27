@@ -55,8 +55,7 @@ class _MeetingMarksPageState extends ConsumerState<MeetingMarksPage> {
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
     final async = ref.watch(meetingEntriesProvider);
-    final now = watchToday(ref);
-    final today = DateTime(now.year, now.month, now.day);
+    final today = watchViewerToday(ref);
 
     Widget body;
     final all = async.asData?.value;

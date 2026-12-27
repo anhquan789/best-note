@@ -1,3 +1,5 @@
+import '../../core/state/prefs.dart';
+import '../../core/state/now.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'dart:ui' show Locale;
 
@@ -68,7 +70,7 @@ class TasksNotifier extends AsyncNotifier<TasksData> {
   late SilentReload<TasksData> _reload;
 
   Future<TasksData> _load({required bool watch}) {
-    final n = (watch ? ref.watch(clockProvider) : ref.read(clockProvider))();
+    final n = viewerWall((watch ? ref.watch(clockProvider) : ref.read(clockProvider))(), watch ? ref.watch(profileTzProvider) : ref.read(profileTzProvider));
     final today = DateTime(n.year, n.month, n.day);
     // Cùng khoảng với lịch: 2 tháng trước tới hết tháng thứ 2 sau.
     final repo = watch ? ref.watch(tasksRepositoryProvider) : ref.read(tasksRepositoryProvider);
