@@ -10,6 +10,11 @@ import '../../support/big_workspace_store.dart';
 /// Q365: không gian chung cũng hiện dần khi kéo lần đầu, nơi đang mở kéo trước; rời hoặc bị gỡ giữa lúc kéo thì dừng và không để sót.
 const _n = 900;
 
+class _NoList extends BigWorkspaceStore {
+  @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async => throw const DocUnavailable();
+}
+
 Future<BigWorkspaceStore> _store(List<String> wids) async {
   final store = BigWorkspaceStore();
   await store.commit([
@@ -63,6 +68,12 @@ void main() {
     var calls = 0;
     await _hub(_db(), await _store(['wA'])).syncAll(first: 'wKhong', afterFirst: () async => calls++);
     expect(calls, 1);
+  });
+
+  test('không lấy được danh sách không gian thì việc chen giữa vẫn chạy', () async {
+    var calls = 0;
+    final report = await _hub(_db(), _NoList()).syncAll(first: 'wA', afterFirst: () async => calls++);
+    expect((report.listFailed, calls), (true, 1));
   });
 
   test('tự rời giữa lúc kéo (dữ liệu máy đã xóa): lượt kéo dừng, không ghi lại gì, nơi khác nguyên vẹn', () async {
