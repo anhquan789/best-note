@@ -1182,7 +1182,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calLocationLocked => '場所は閲覧のみで、編集はできません。';
 
   @override
-  String get calLocationNote => '場所はテキストのみです（地図は未対応）。Webリンクは開く前に確認します。';
+  String get calLocationNote =>
+      '場所はテキストのみです（地図は未対応）。アプリはまだWebリンクを開けないため、リンクは保存されるだけです。';
 
   @override
   String get calLocationLink => 'オンライン会議のリンク';
@@ -7581,7 +7582,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageLater => 'あとで';
 
   @override
-  String get imageOpenSettings => '設定を開く';
+  String get imageHowToEnable => '有効にする方法';
 
   @override
   String get imageSettingsHint => 'システム設定でカメラと写真へのアクセスをオンにしてください。';
@@ -7874,6 +7875,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelDoneBack => 'ログイン画面へ戻る';
 
   @override
+  String get authDelInfo0Title => 'あなた個人のノート、予定、タスクが削除されます';
+
+  @override
+  String get authDelInfo0Text =>
+      'サーバー上の個人ワークスペースにあるノート、予定、タスク、タグ、テンプレート、フォルダは完全に削除され、元に戻せません。コピーを残すには、下の「先にデータをエクスポート」を選んでください。';
+
+  @override
   String get authDelInfo1Title => 'プロフィール、写真、メールが削除されます';
 
   @override
@@ -8111,16 +8119,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get authLegalS3Text =>
-      'アプリ（プロフィール › アカウントを削除）で削除するか、端末がない場合はWebサイトから削除してください。';
+      'アプリ（プロフィール › アカウントを削除）で削除します。端末がない場合は、別の端末にアプリを入れ直してログインしてから削除してください。Webからの削除リクエストはまだ利用できません。';
 
   @override
   String get authLegalTitle => '法務とサポート';
-
-  @override
-  String get authLegalOpenWeb => 'Web版を開く';
-
-  @override
-  String get authLegalOpenWebToast => 'ブラウザでWeb版を開きます（シミュレーション）';
 
   @override
   String get authLegalDraftNote =>
@@ -8133,16 +8135,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち';
 
   @override
-  String get authLegalSendEmail => 'メールを送る';
+  String get authLegalCopyEmail => 'メールアドレスをコピー';
 
   @override
-  String get authLegalSendEmailToast => 'メールアプリを開きます（シミュレーション）';
+  String authLegalCopyVersion(String v) {
+    return 'バージョンをコピー：$v';
+  }
 
   @override
-  String get authLegalCopyVersion => 'バージョンをコピー：v1.0.0 (100)';
-
-  @override
-  String get authLegalCopiedVersion => 'バージョン v1.0.0 (100) をコピーしました';
+  String authLegalCopiedVersion(String v) {
+    return 'バージョン $v をコピーしました';
+  }
 
   @override
   String get authLoginErrNetwork => 'ネットワークに接続されていません。接続を確認してもう一度お試しください。';

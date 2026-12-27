@@ -34,7 +34,11 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
     if (mounted) context.push(needs ? '/delete/owner' : '/delete/confirm');
   }
 
+  /// Bản dùng thử không có máy chủ nên không có phần cá nhân nào bị xóa: không thêm mục này (đã có dòng riêng của Q355).
+  bool get _cloud => ref.watch(accountDeleterProvider) != null;
+
   List<(String, String, String)> get _items => [
+    if (_cloud) ('folder', context.l10n.authDelInfo0Title, context.l10n.authDelInfo0Text),
     ('user', context.l10n.authDelInfo1Title, context.l10n.authDelInfo1Text),
     ('users', context.l10n.authDelInfo2Title, context.l10n.authDelInfo2Text),
     ('note', context.l10n.authDelInfo3Title, context.l10n.authDelInfo3Text),
@@ -45,9 +49,10 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
   int? _open;
   final _seen = <int>{};
 
-  (Color, Color) _tone(AppTokens t, int i) => switch (i) {
-        0 || 3 => (t.dangerSoft, t.danger),
-        1 || 4 => (t.warnSoft, t.warn),
+  /// Màu theo nội dung mục (không theo vị trí, vì bản dùng thử không có mục đầu).
+  (Color, Color) _tone(AppTokens t, int i) => switch (_items[i].$1) {
+        'folder' || 'user' || 'link' => (t.dangerSoft, t.danger),
+        'users' || 'logout' => (t.warnSoft, t.warn),
         _ => (t.successSoft, t.success),
       };
 
@@ -94,11 +99,11 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
             Expanded(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(AppTokens.rPill),
-                child: LinearProgressIndicator(value: _seen.length / 5, minHeight: 8, backgroundColor: t.surface3, color: t.primary),
+                child: LinearProgressIndicator(value: _seen.length / _items.length, minHeight: 8, backgroundColor: t.surface3, color: t.primary),
               ),
             ),
             const SizedBox(width: AppTokens.s3),
-            Text('${_seen.length}/5', style: ts(t.ink3, AppTokens.tXs)),
+            Text('${_seen.length}/${_items.length}', style: ts(t.ink3, AppTokens.tXs)),
           ]),
           const SizedBox(height: AppTokens.d14),
           Container(

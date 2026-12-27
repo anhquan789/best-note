@@ -59,7 +59,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
                   const SizedBox(width: AppTokens.s2),
                   Expanded(
                     child: PillButton(
-                      label: context.l10n.imageOpenSettings,
+                      label: context.l10n.imageHowToEnable,
                       onTap: () {
                         Navigator.of(ctx).pop();
                         _toast(context.l10n.imageSettingsHint);

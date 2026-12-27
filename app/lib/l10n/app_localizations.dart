@@ -2329,7 +2329,7 @@ abstract class AppLocalizations {
   /// No description provided for @calLocationNote.
   ///
   /// In vi, this message translates to:
-  /// **'Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.'**
+  /// **'Địa điểm chỉ là chữ (chưa có bản đồ). App chưa mở được liên kết web, nên liên kết chỉ được lưu lại.'**
   String get calLocationNote;
 
   /// No description provided for @calLocationLink.
@@ -14151,11 +14151,11 @@ abstract class AppLocalizations {
   /// **'Để sau'**
   String get imageLater;
 
-  /// No description provided for @imageOpenSettings.
+  /// No description provided for @imageHowToEnable.
   ///
   /// In vi, this message translates to:
-  /// **'Mở Cài đặt'**
-  String get imageOpenSettings;
+  /// **'Xem cách bật'**
+  String get imageHowToEnable;
 
   /// No description provided for @imageSettingsHint.
   ///
@@ -14673,6 +14673,18 @@ abstract class AppLocalizations {
   /// **'Về màn hình đăng nhập'**
   String get authDelDoneBack;
 
+  /// No description provided for @authDelInfo0Title.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú, lịch và việc của riêng bạn bị xóa'**
+  String get authDelInfo0Title;
+
+  /// No description provided for @authDelInfo0Text.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú, sự kiện, việc, thẻ, mẫu và thư mục trong không gian cá nhân của bạn trên máy chủ bị xóa vĩnh viễn, không khôi phục được. Muốn giữ bản sao, hãy chọn “Xuất dữ liệu trước” bên dưới.'**
+  String get authDelInfo0Text;
+
   /// No description provided for @authDelInfo1Title.
   ///
   /// In vi, this message translates to:
@@ -15114,7 +15126,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalS3Text.
   ///
   /// In vi, this message translates to:
-  /// **'Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.'**
+  /// **'Xóa trong app (Hồ sơ › Xóa tài khoản). Nếu không còn thiết bị, cài lại app trên máy khác, đăng nhập rồi xóa; gửi yêu cầu xóa qua web chưa mở.'**
   String get authLegalS3Text;
 
   /// No description provided for @authLegalTitle.
@@ -15122,18 +15134,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Pháp lý và hỗ trợ'**
   String get authLegalTitle;
-
-  /// No description provided for @authLegalOpenWeb.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở bản web'**
-  String get authLegalOpenWeb;
-
-  /// No description provided for @authLegalOpenWebToast.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở bản web trong trình duyệt (giả lập)'**
-  String get authLegalOpenWebToast;
 
   /// No description provided for @authLegalDraftNote.
   ///
@@ -15153,29 +15153,23 @@ abstract class AppLocalizations {
   /// **'Địa chỉ thử — chờ tên miền thật'**
   String get authLegalAddressNote;
 
-  /// No description provided for @authLegalSendEmail.
+  /// No description provided for @authLegalCopyEmail.
   ///
   /// In vi, this message translates to:
-  /// **'Gửi email'**
-  String get authLegalSendEmail;
-
-  /// No description provided for @authLegalSendEmailToast.
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở ứng dụng email (giả lập)'**
-  String get authLegalSendEmailToast;
+  /// **'Sao chép email'**
+  String get authLegalCopyEmail;
 
   /// No description provided for @authLegalCopyVersion.
   ///
   /// In vi, this message translates to:
-  /// **'Sao chép phiên bản: v1.0.0 (100)'**
-  String get authLegalCopyVersion;
+  /// **'Sao chép phiên bản: {v}'**
+  String authLegalCopyVersion(String v);
 
   /// No description provided for @authLegalCopiedVersion.
   ///
   /// In vi, this message translates to:
-  /// **'Đã sao chép phiên bản v1.0.0 (100)'**
-  String get authLegalCopiedVersion;
+  /// **'Đã sao chép phiên bản {v}'**
+  String authLegalCopiedVersion(String v);
 
   /// No description provided for @authLoginErrNetwork.
   ///
