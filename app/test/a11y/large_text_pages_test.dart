@@ -42,6 +42,11 @@ class _Owner extends CurrentRoleNotifier {
   WorkspaceRole build() => WorkspaceRole.owner;
 }
 
+class _Offline extends OfflineNotifier {
+  @override
+  bool build() => true;
+}
+
 final _now = DateTime(2026, 10, 28, 9);
 
 /// Tên và nội dung người dùng đặt trong dữ liệu mẫu (được rút gọn). Chỉ lấy chuỗi đủ dài để không che nhầm chữ của ứng dụng.
@@ -72,9 +77,14 @@ void main() {
     }
   }
 
-  Future<void> run(WidgetTester tester, String lang, Widget page, {List<Override> overrides = const [], Future<void> Function(WidgetTester t)? act}) async {
+  Future<void> run(WidgetTester tester, String lang, Widget page, {double width = 320, List<Override> overrides = const [], Future<void> Function(WidgetTester t)? act}) async {
     final userText = (await tester.runAsync(_userTexts))!;
-    tester.view.physicalSize = const Size(320, 640);
+    // Giữ lại lỗi tràn kèm chỗ trong mã, để biết sửa ở đâu.
+    final prevOnError = FlutterError.onError;
+    final overflows = <String>[];
+    FlutterError.onError = (d) => overflows.add('tràn: ${d.exceptionAsString().split('\n').first} @ ${RegExp(r'error-causing widget[^\n]*\n[^\n]*app/(lib/[\w/]+\.dart:\d+)').firstMatch(d.toString())?.group(1) ?? RegExp(r'app/(lib/[\w/]+\.dart:\d+)').firstMatch(d.toDiagnosticsNode().toStringDeep())?.group(1)}');
+    addTearDown(() => FlutterError.onError = prevOnError);
+    tester.view.physicalSize = Size(width, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -109,7 +119,8 @@ void main() {
     for (var step = 0; step < 30; step++) {
       final error = tester.takeException();
       if (error != null) problems.add('tràn: ${error.toString().split('\n').first}');
-      final hints = [lookupAppLocalizations(Locale(lang)).searchHint, lookupAppLocalizations(Locale(lang)).membersPageSearchHint];
+      problems.addAll(overflows);
+      final hints = [lookupAppLocalizations(Locale(lang)).searchHint, lookupAppLocalizations(Locale(lang)).membersPageSearchHint, lookupAppLocalizations(Locale(lang)).settingsSearchHint];
       problems.addAll(cutTexts(tester, find.byType(Scaffold).first, [...userText, ...hints]));
       if (vertical.evaluate().isEmpty) break;
       final position = tester.state<ScrollableState>(vertical.first).position;
@@ -117,14 +128,17 @@ void main() {
       position.jumpTo((position.pixels + 300).clamp(0, position.maxScrollExtent).toDouble());
       await settle(tester);
     }
+    FlutterError.onError = prevOnError;
     expect(problems, isEmpty);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(seconds: 30));
   }
 
   void screen(String name, Widget Function() page, {List<Override> Function()? overrides, Future<void> Function(WidgetTester t)? act}) {
-    for (final lang in ['vi', 'ja']) {
-      testWidgets('$lang: $name', (tester) async => run(tester, lang, page(), overrides: overrides?.call() ?? const [], act: act));
+    for (final lang in ['vi', 'en', 'ja']) {
+      for (final width in [300.0, 402.0]) {
+        testWidgets('$lang ${width.round()}: $name', (tester) async => run(tester, lang, page(), width: width, overrides: overrides?.call() ?? const [], act: act));
+      }
     }
   }
 
@@ -151,6 +165,15 @@ void main() {
   for (final s in [FakeMembersScenario.normal, FakeMembersScenario.empty, FakeMembersScenario.error]) {
     screen('thành viên ${s.name}', () => const MembersPage(), overrides: () => [membersRepositoryProvider.overrideWithValue(FakeMembersRepository(s))]);
   }
+  // Q350: trạng thái ngoại tuyến của các màn chính (biểu ngữ, nút bị khóa).
+  screen('danh sách ghi chú ngoại tuyến', () => const NotesPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('lịch tháng ngoại tuyến', () => const CalendarPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('lịch tuần ngoại tuyến', () => const CalendarWeekPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('lịch ngày ngoại tuyến', () => const CalendarDayPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('soạn thảo ngoại tuyến', () => const EditorPage(args: EditorArgs(noteId: 'n1')), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('cài đặt ngoại tuyến', () => const SettingsPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('thành viên ngoại tuyến', () => const MembersPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
+  screen('thùng rác ngoại tuyến', () => const TrashPage(), overrides: () => [offlineProvider.overrideWith(_Offline.new)]);
   screen('cài đặt', () => const SettingsPage());
   screen('đồng bộ', () => const SyncStatusPage());
   screen('đồng bộ: mục chờ gửi', () => const SyncPendingPage());
@@ -225,5 +248,5 @@ class _Excluded {
 }
 
 /// Chữ cái đại diện (avatar "Q", "S", "Aa") và số thứ tự trong vòng tròn cố định ("1", "2", "3"): hình tròn cố định là chủ ý, chữ đã có tên trong trình đọc màn hình.
-final _glyph = RegExp(r'^\S{1,2}$');
+final _glyph = RegExp(r'^(\S|[^\s\u3040-\u30FF\u4E00-\u9FFF]{2})$');
 const _sweepExcluded = <_Excluded>[];

@@ -128,8 +128,8 @@ void main() {
   Future<void> tapKey(WidgetTester tester, String key) => tapOn(tester, find.byKey(Key(key)));
   Finder keyStarting(String prefix) => find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith(prefix));
 
-  Future<void> run(WidgetTester tester, String lang, {Widget? page, required _Open open, List<Override> overrides = const [], List<String> userText = const [], Future<void> Function(AppDatabase db)? seed, bool wholePage = false}) async {
-    tester.view.physicalSize = const Size(320, 640);
+  Future<void> run(WidgetTester tester, String lang, double width, {Widget? page, required _Open open, List<Override> overrides = const [], List<String> userText = const [], Future<void> Function(AppDatabase db)? seed, bool wholePage = false}) async {
+    tester.view.physicalSize = Size(width, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     tester.platformDispatcher.textScaleFactorTestValue = 2;
@@ -168,13 +168,19 @@ void main() {
       ),
     ));
     await settle(tester);
-    expect((MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(10)), (320, 20));
+    expect((MediaQuery.sizeOf(context).width, MediaQuery.textScalerOf(context).scale(10)), (width, 20));
     if (!wholePage) tester.takeException(); // chỉ xét bảng/hộp thoại; màn nền có bộ kiểm riêng
+    // Giữ lại lỗi tràn kèm chỗ trong mã, để biết sửa ở đâu.
+    final prev = FlutterError.onError;
+    final errors = <String>[];
+    FlutterError.onError = (d) => errors.add('${d.exceptionAsString().split('\n').first} @ ${RegExp(r'error-causing widget[^\n]*\n[^\n]*app/(lib/[\w/]+\.dart:\d+)').firstMatch(d.toString())?.group(1) ?? RegExp(r'app/(lib/[\w/]+\.dart:\d+)').firstMatch(d.toDiagnosticsNode().toStringDeep())?.group(1)}');
+    addTearDown(() => FlutterError.onError = prev);
     await open(tester, context, ref, lookupAppLocalizations(Locale(lang)));
     await settle(tester);
+    FlutterError.onError = prev;
     final sheet = find.byType(BottomSheet), dialog = find.byType(Dialog);
     if (!wholePage) expect(sheet.evaluate().length + dialog.evaluate().length, greaterThan(0), reason: 'bảng hoặc hộp thoại phải mở được');
-    expect(tester.takeException(), isNull);
+    expect(errors.toSet(), isEmpty, reason: 'tràn');
     final overlay = wholePage ? find.byType(Scaffold).first : (sheet.evaluate().isNotEmpty ? sheet.last : dialog.last);
     expect(cutTexts(tester, overlay, userText), isEmpty, reason: 'chữ bị cắt');
     // Nút cuối cuộn tới được và bấm được.
@@ -200,8 +206,10 @@ void main() {
   }
 
   void sheetCase(String name, {Widget? page, required _Open open, List<Override> Function()? overrides, List<String> userText = const [], Future<void> Function(AppDatabase db)? seed, bool wholePage = false}) {
-    for (final lang in ['vi', 'ja']) {
-      testWidgets('$lang: $name', (tester) async => run(tester, lang, page: page, open: open, overrides: overrides?.call() ?? const [], userText: userText, seed: seed, wholePage: wholePage));
+    for (final lang in ['vi', 'en', 'ja']) {
+      for (final width in [300.0, 402.0]) {
+      testWidgets('$lang ${width.round()}: $name', (tester) async => run(tester, lang, width, page: page, open: open, overrides: overrides?.call() ?? const [], userText: userText, seed: seed, wholePage: wholePage));
+      }
     }
   }
 

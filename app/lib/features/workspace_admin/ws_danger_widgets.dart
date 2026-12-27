@@ -91,6 +91,7 @@ class _HoldToConfirmButtonState extends State<HoldToConfirmButton> with SingleTi
       context: context,
       builder: (ctx) => AlertDialog(
         key: const Key('hold-alt-dialog'),
+        scrollable: true, // chữ to: nội dung dài cuộn được, không bị cắt (Q350)
         title: Text(widget.altTitle!),
         content: widget.altText == null ? null : Text(widget.altText!),
         actions: [

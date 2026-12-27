@@ -64,7 +64,7 @@ class WsMemberDetailPage extends ConsumerWidget {
       return SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(AppTokens.s5),
-          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child: SingleChildScrollView(primary: false, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Semantics(header: true, child: Text(context.l10n.withMember(m.name, context.l10n.wsAdminRemoveTitle), key: const Key('remove-title'), style: ts(t.ink, AppTokens.tXl, w: FontWeight.w800, h: 1.25))),
             const SizedBox(height: AppTokens.s2),
             Text(context.l10n.withMember(m.name, context.l10n.wsAdminRemoveText), style: ts(t.ink2, AppTokens.tSm, h: 1.45)),
@@ -74,7 +74,7 @@ class WsMemberDetailPage extends ConsumerWidget {
               const SizedBox(width: AppTokens.s2),
               Expanded(child: KeyedSubtree(key: const Key('remove-confirm'), child: PillButton(label: context.l10n.wsAdminRemoveMember, kind: BtnKind.danger, onTap: () => Navigator.of(ctx).pop(true)))),
             ]),
-          ]),
+          ])),
         ),
       );
     });
