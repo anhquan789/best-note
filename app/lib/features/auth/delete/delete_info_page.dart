@@ -117,7 +117,7 @@ class _DeleteInfoPageState extends ConsumerState<DeleteInfoPage> {
               Row(children: [
                 AppIcon.sm('download', color: t.info),
                 const SizedBox(width: AppTokens.s3),
-                Text(context.l10n.authDelInfoExportAsk, style: ts(t.info, AppTokens.tSm)),
+                Expanded(child: Text(context.l10n.authDelInfoExportAsk, style: ts(t.info, AppTokens.tSm))),
               ]),
               Padding(
                 padding: const EdgeInsets.only(left: AppTokens.d30, top: AppTokens.s1),

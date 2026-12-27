@@ -26,6 +26,7 @@
 | [app-workspace-real-admin](app-workspace-real-admin/README.md) | Quản trị không gian chung thật (lát A3 của R3-DESIGN, phần 1) |  |  |
 | [attach-event-picker](attach-event-picker/README.md) | Q302: bảng chọn sự kiện để gắn lại ghi chú |  |  |
 | [attach-file-picker](attach-file-picker/README.md) | Đính kèm tệp/ảnh thật ở bản release |  | `SCR-NOTE-ATTACH`, `SCR-NOTE-IMAGES` |
+| [attachment-path-after-update](attachment-path-after-update/README.md) | Ảnh/tệp đính kèm vẫn tìm thấy sau khi iOS đổi thư mục app |  |  |
 | [auth-apple](auth-apple/README.md) | Đăng nhập Apple thật (iOS) — lát 3: sign_in_with_apple có nonce, entitlements theo flavor |  |  |
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
 | [auth-google](auth-google/README.md) | Đăng nhập Google thật — lát 2: adapter google_sign_in, URL scheme iOS theo flavor, Android |  |  |
@@ -148,6 +149,7 @@
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
 | [keep-rejected-personal](keep-rejected-personal/README.md) | Không còn quyền sửa: giữ bản của mình ở không gian cá nhân |  |  |
 | [kept-damaged-files](kept-damaged-files/README.md) | Bản dữ liệu hỏng được giữ lại (Q340) |  |  |
+| [large-text-auth](large-text-auth/README.md) | Màn đăng nhập/pháp lý ở cỡ chữ 200% |  |  |
 | [large-text-profile](large-text-profile/README.md) | Hồ sơ ở cỡ chữ lớn (200%) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |

@@ -32,7 +32,8 @@ class WelcomePage extends ConsumerWidget {
                     const SizedBox(height: AppTokens.s2),
                     Text(context.l10n.authWelcomeLead, style: ts(t.ink2, AppTokens.tBody, h: 1.5)),
                     const SizedBox(height: AppTokens.s5),
-                    const Center(child: _PhonePreview()),
+                    // Hình mô phỏng màn Ghi chú: là tranh minh họa nên không phóng chữ theo cỡ chữ hệ thống (Q342).
+                    Center(child: MediaQuery.withNoTextScaling(child: const _PhonePreview())),
                     const SizedBox(height: AppTokens.s3),
                     Center(
                       child: Row(
@@ -46,7 +47,7 @@ class WelcomePage extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppTokens.d18),
                     Container(
-                      height: AppTokens.d56,
+                      constraints: const BoxConstraints(minHeight: AppTokens.d56),
                       padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
                       decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
                       child: Row(
@@ -64,7 +65,7 @@ class WelcomePage extends ConsumerWidget {
                             ),
                           ),
                           const SizedBox(width: AppTokens.s2),
-                          Text(context.l10n.authWelcomeChangeLang, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700)),
+                          Flexible(child: Text(context.l10n.authWelcomeChangeLang, maxLines: 1, overflow: TextOverflow.ellipsis, style: ts(t.primary, AppTokens.tBody, w: FontWeight.w700))),
                         ],
                       ),
                     ),

@@ -208,6 +208,7 @@
 - Liên kết mời dạng scheme riêng của app. _(nguồn: docs/features/invite-deep-link)_
 - Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
 - Bản dữ liệu hỏng được giữ lại. _(nguồn: docs/features/kept-damaged-files)_
+- Quét bốn chỗ ghi ở (chiều cao cố định) và sửa những chỗ thật sự cắt chữ hoặc tràn ở cỡ chữ 200%. _(nguồn: docs/features/large-text-auth)_
 - Ở cỡ chữ 200%, màn Hồ sơ không cắt "Tiếng Việt" thành "Tiếng" và chữ trong ô nhập không sát mép. _(nguồn: docs/features/large-text-profile)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
@@ -289,6 +290,7 @@
 - app-icon: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - app-workspace-id-schema: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - attach-file-picker: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
+- attachment-path-after-update: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-apple: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-firebase-email: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
 - auth-google: chỉ còn mô tả kỹ thuật hoặc mã màn hình, chủ dự án quyết có đưa vào không và tự viết lại
