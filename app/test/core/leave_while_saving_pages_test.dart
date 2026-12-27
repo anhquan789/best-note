@@ -63,8 +63,9 @@ class _Docs implements NoteDocumentsRepository {
 
   @override
   Future<NoteDocument> save(NoteDocument d) async => d;
+  final discarded = <String>[];
   @override
-  Future<void> discard(String id) async {}
+  Future<void> discard(String id) async => discarded.add(id);
 }
 
 class _Actions extends FakeNoteActionsRepository {
@@ -157,10 +158,10 @@ void main() {
     _writes = 0;
   });
 
-  Future<(GoRouter, SharedPreferences)> quick(WidgetTester tester) async {
+  Future<(GoRouter, SharedPreferences)> quick(WidgetTester tester, {_Docs? docs}) async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final router = await open(tester, const QuickNotePage(), [noteDocumentsRepositoryProvider.overrideWithValue(_Docs()), sharedPreferencesProvider.overrideWithValue(prefs)]);
+    final router = await open(tester, const QuickNotePage(), [noteDocumentsRepositoryProvider.overrideWithValue(docs ?? _Docs()), sharedPreferencesProvider.overrideWithValue(prefs)]);
     await tester.enterText(find.byKey(const Key('quick-text')), 'mua sữa');
     await wait(tester);
     return (router, prefs);
@@ -171,6 +172,32 @@ void main() {
     await tapAndLeave(tester, router, find.byKey(const Key('quick-save')));
     expect(_writes, 1);
     expect(prefs.getKeys(), isEmpty);
+  });
+
+  testWidgets('tạo (ghi nhanh): rời trang rồi gõ nháp mới, lần lưu cũ xong muộn không xóa nháp mới', (tester) async {
+    final (router, prefs) = await quick(tester);
+    await tester.tap(find.byKey(const Key('quick-save')));
+    await tester.pump();
+    router.go('/home');
+    await wait(tester);
+    await prefs.setString('quick.draft', 'việc khác vừa gõ');
+    _gate.complete();
+    await wait(tester);
+    expect(prefs.getString('quick.draft'), 'việc khác vừa gõ');
+  });
+
+  testWidgets('tạo (ghi nhanh): lưu xong, rời trang rồi bấm Hoàn tác: ghi chú được bỏ, chữ quay lại nháp', (tester) async {
+    final docs = _Docs();
+    final (router, prefs) = await quick(tester, docs: docs);
+    _gate.complete();
+    await tester.tap(find.byKey(const Key('quick-save')));
+    await wait(tester);
+    router.go('/home');
+    await wait(tester);
+    await tester.tap(find.text(l.noteActUndo).last);
+    await wait(tester);
+    expect(docs.discarded, hasLength(1));
+    expect(prefs.getString('quick.draft'), 'mua sữa');
   });
 
   testWidgets('tạo (ghi nhanh): hỏng sau khi rời trang thì báo ở trang đang mở, bản nháp còn nguyên', (tester) async {
