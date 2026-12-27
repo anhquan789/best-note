@@ -65,7 +65,7 @@ void main() {
       expect(gateway.applied.indexWhere((o) => o.entity == kind), lessThan(firstNote), reason: '$kind phải tới trước ghi chú');
     }
     expect((await _queue(a.db)), isEmpty);
-    expect([for (final o in gateway.applied) if (o.entity == 'note') o.entityId].toSet(), hasLength(201));
+    expect({for (final o in gateway.applied) if (o.entity == 'note') o.entityId}, hasLength(201));
   });
 
   test('hoàn tác lượt nhập khi chưa gửi thì không gửi gì lên máy chủ', () async {
@@ -90,7 +90,7 @@ void main() {
     expect(sent, isNotEmpty);
     expect(sent.length, lessThan(20));
     await importer.undo(result);
-    final later = [for (final o in await _queue(a.db)) if (o.entity == 'note') o.entityId].toSet();
+    final later = {for (final o in await _queue(a.db)) if (o.entity == 'note') o.entityId};
     expect(sent.difference(later), isEmpty, reason: 'đã lên máy chủ thì phải gửi việc gỡ');
     expect(await a.db.notes.listActive(), isEmpty);
   });
