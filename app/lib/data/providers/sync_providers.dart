@@ -170,7 +170,8 @@ Future<void> _prepareWorkspace(Ref ref) async {
 Future<void> _pullAll(Ref ref, AppDatabase db, Future<void> Function() onProgress) async {
   final store = ref.read(docStoreProvider);
   if (store == null) return;
-  final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider)).pull();
+  // Kéo lâu (máy mới, không gian lớn) thì danh sách đọc lại dần để dùng được phần đã về (Q362).
+  final mine = await PullEngine(db: db, store: store, uid: ref.read(currentUserIdProvider), isSyncExcluded: ref.read(syncExcludedProvider), onData: () async => ref.read(localWriteTickProvider.notifier).bump()).pull();
   if (mine.applied + mine.removed > 0) ref.read(localWriteTickProvider.notifier).bump(); // các danh sách đọc lại dữ liệu vừa kéo
   // Không gian chung (R3 lát A2): gửi/kéo từng không gian trong `users/{uid}/memberships`; lỗi từng không gian đã được cô lập trong hub.
   final r = await WorkspaceSyncHub(base: db, store: store, uid: ref.read(currentUserIdProvider), now: () => DateTime.now().toUtc(), isSyncExcluded: ref.read(syncExcludedProvider), removeFiles: ref.read(localFileRemoverProvider), beforePurge: (wid) => ref.read(lostWorkspaceIdsProvider.notifier).add(wid), onProgress: onProgress, onMerged: ref.read(localWriteTickProvider.notifier).bump).syncAll();
