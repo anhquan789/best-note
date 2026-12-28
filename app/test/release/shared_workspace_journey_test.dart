@@ -17,6 +17,7 @@ import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart' show currentRoleProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
 import 'package:best_note/data/repositories/workspace_admin_repository.dart' show WorkspaceAdminException;
+import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
 import 'package:best_note/data/models/note_document.dart' show DocBlock, DocBlockKind;
 import 'package:best_note/data/sync/sync_coordinator.dart' show SyncScheduler, SyncTimer;
 import 'package:best_note/data/migration/local_data_migrator.dart';
@@ -271,6 +272,17 @@ void main() {
             'tasks': [for (final w in whos) 'Task $w'],
           };
 
+
+      void clean(String step) {
+        expect(tester.takeException(), isNull, reason: '[$code] $step: ngoại lệ chưa bắt');
+        for (final t in tester.widgetList<Text>(find.byType(Text))) {
+          final s = (t.data ?? '').toLowerCase();
+          for (final bad in ['giả lập', 'simulated', 'シミュレーション', l.commentsUnknownAuthor.toLowerCase(), l.errFeatureUnavailable.toLowerCase()]) {
+            expect(s.contains(bad), isFalse, reason: '[$code] $step: có chữ "$s"');
+          }
+        }
+      }
+
       Future<void> sync(ProviderContainer c) async {
         await T(c.read(syncCoordinatorProvider).syncNow());
         await T(c.read(syncCoordinatorProvider).syncNow());
@@ -345,12 +357,20 @@ void main() {
       await close();
       c = await openShared(devA, gwA, wid);
       expect(await snapshot(c), of(['B']), reason: '[$code] A thấy dữ liệu của B');
+      c.read(routerProvider).go('/notes');
+      await settle(8);
+      expect(find.text('Note B'), findsOneWidget, reason: '[$code] danh sách của A hiện ghi chú của B');
+      clean('A xem danh sách có ghi chú của B');
       await addData(c, 'A');
       await sync(c);
       expect(await snapshot(c), of(['A', 'B']));
       await close();
       c = await openShared(devB, gwB, wid);
       expect(await snapshot(c), of(['A', 'B']), reason: '[$code] B thấy dữ liệu của A');
+      c.read(routerProvider).go('/notes');
+      await settle(8);
+      expect(find.text('Note A'), findsOneWidget, reason: '[$code] danh sách của B hiện ghi chú của A');
+      clean('B xem danh sách có ghi chú của A');
 
       // Dữ liệu chung nằm ở không gian chung trên máy chủ, không lẫn vào không gian cá nhân của ai.
       Future<List<String>> serverTitles(String path, String field) async =>
@@ -442,7 +462,32 @@ void main() {
       await sync(c);
       expect((await snapshot(c))['notes'], containsAll(['Note A', 'Note B']), reason: '[$code] B thấy lại dữ liệu chung');
       await close();
-      debugPrint('OK8');
+
+      // ── 9. B rời không gian (qua màn, xóa bản trên máy); A vẫn đủ dữ liệu, và chủ không rời được khi chưa chuyển quyền.
+      c = await openShared(devB, gwB, wid);
+      c.read(routerProvider).go('/settings/workspace/leave');
+      await settle(8);
+      await tapKey('leave-understand-switch');
+      await tapKey('leave-confirm');
+      await settle(12);
+      expect(await members(wid), [('uid-1', 'owner')], reason: '[$code] B đã rời');
+      expect(await T(store.get('users/uid-2/memberships/$wid')), isNull);
+      expect(loc(c), '/notes', reason: '[$code] rời xong B về danh sách ghi chú');
+      expect((await T(c.read(workspacesProvider.future)))!.map((w) => w.id), isNot(contains(wid)), reason: '[$code] B không còn thấy không gian chung');
+      expect(c.read(currentWorkspaceIdProvider), isNot(wid));
+      await close();
+      c = await openShared(devA, gwA, wid);
+      expect((await snapshot(c))['notes'], ['Note A', 'Note B'], reason: '[$code] B rời đi, dữ liệu chung vẫn còn cho A');
+      c.read(routerProvider).go('/settings/workspace/leave');
+      await settle(8);
+      expect(find.byKey(const Key('leave-blocked')), findsOneWidget, reason: '[$code] chủ duy nhất không rời được, phải chuyển quyền hoặc xóa');
+      expect(await members(wid), [('uid-1', 'owner')]);
+      // Cuối hành trình: không gian cá nhân của A không lẫn dữ liệu chung.
+      await T(c.read(workspacesProvider.notifier).switchTo(localWorkspaceId));
+      await settle(6);
+      expect((await snapshot(c))['notes'], isEmpty, reason: '[$code] không gian cá nhân của A không có ghi chú của không gian chung');
+      await close();
+      debugPrint('OK9');
     });
   }
 }
