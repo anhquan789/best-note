@@ -124,6 +124,30 @@ void main() {
     expect((await server('events'))!['location'], 'Phòng 3', reason: 'hoàn tác không đè sửa đổi của máy khác (Q391)');
   });
 
+  test('xóa rồi nhập lại từ bản sao lưu (lệnh tạo từ revision 0), lệnh xóa bị xung đột: bản nhập thắng, trường máy khác không bị kẹt lại', () async {
+    final one = device(), two = device();
+    await one.events.createEvent(event('Họp'));
+    await one.sync();
+    await two.sync();
+    final before = (await one.db.events.byId('x'))!;
+    await one.events.deleteEvent('x', revision: before.revision);
+    await one.sync(offline: true);
+    final imported = event('Từ bản sao lưu');
+    await one.db.events.upsert(imported);
+    await one.db.outbox.enqueue(OutboxOp(opId: 'nhap', entity: 'event', entityId: 'x', kind: OutboxKind.create, payload: jsonEncode(eventPayload(imported)), baseRevision: 0, createdAt: t0));
+    await two.events.updateEvent((await two.db.events.byId('x'))!.copyWith(title: 'Máy khác đổi'));
+    await two.sync();
+
+    await one.sync();
+    await one.sync();
+
+    expect((await one.db.outbox.counts()).total, 0);
+    final doc = (await server('events'))!;
+    expect([doc['purged'], doc['title']], [false, 'Từ bản sao lưu']);
+    expect((await one.db.events.byId('x'))!.title, 'Từ bản sao lưu');
+    expect((await one.db.events.byId('x'))!.revision, doc['revision']);
+  });
+
   for (final (name, sql) in [
     ('còn bản máy chủ đã lưu', 'UPDATE outbox SET status = ${1}, remote = \'{"revision":1}\''),
     ('thiếu bản máy chủ', 'UPDATE outbox SET status = ${1}, remote = NULL'),
