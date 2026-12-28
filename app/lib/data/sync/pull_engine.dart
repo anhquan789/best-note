@@ -283,9 +283,11 @@ class PullEngine {
       final owner = _outboxEntity[entity];
       if (owner != null && await db.outbox.hasOps(owner, id)) continue;
       final path = '$_base/$entity/$id';
-      final Map<String, Object?>? data;
+      Map<String, Object?>? data;
       try {
         data = await store.get(path);
+        // Liên kết chờ một ghi chú, sự kiện đã xóa hẳn thì không bao giờ gắn được: coi như đã gỡ, không đọc lại ở mọi lượt sau.
+        if (entity == 'eventNotes' && data != null && data['purged'] != true && await _linkIsDead(data)) data = {...data, 'purged': true};
       } on DocUnavailable {
         throw const RemoteUnavailable();
       }
@@ -315,6 +317,14 @@ class PullEngine {
     return (applied: applied, removed: removed);
   }
 
+  /// Đầu liên kết không có ở máy này VÀ máy chủ ghi là đã xóa hẳn. Máy chủ chưa có tài liệu thì có thể sắp tới nên vẫn chờ.
+  Future<bool> _linkIsDead(Map<String, Object?> link) async {
+    Future<bool> purged(String path) async => (await store.get(path))?['purged'] == true;
+    final eventId = link['eventId'], noteId = link['noteId'];
+    if (eventId is! String || eventId.isEmpty || noteId is! String || noteId.isEmpty) return false;
+    return await db.notes.byId(noteId) == null && await purged('$_base/notes/$noteId') || await db.events.byId(eventId) == null && await purged('$_base/events/$eventId');
+  }
+
   /// [force]: thử lại tài liệu đã bỏ qua. Trùng số revision KHÔNG có nghĩa là cùng nội dung (thao tác chờ đã bị bỏ thì bản cục bộ lệch nhưng số có thể trùng) nên luôn áp dụng.
   Future<_Outcome> _note(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;
@@ -324,6 +334,8 @@ class PullEngine {
     if (await db.outbox.hasOps('note', id)) return _Outcome.deferred;
     final existing = await db.notes.byId(id);
     if (data['purged'] == true) {
+      // Máy khác xóa hẳn khi chưa biết liên kết vừa gắn ở máy này thì không gỡ giúp được.
+      await db.eventNotes.deleteForNote(id);
       if (existing == null) return _Outcome.unchanged;
       await db.notes.purge(id);
       return _Outcome.removed;
