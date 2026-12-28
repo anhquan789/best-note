@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
+import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' show Rect;
 import 'dart:typed_data';
 
 import 'package:best_note/core/models/workspace_role.dart';
@@ -31,6 +33,18 @@ class Rig {
       ];
 }
 
+/// Hộp chia sẻ của hệ điều hành mở lâu (người dùng chưa chọn xong): [share] chưa trả về.
+class _HeldSink extends FakeNoteFileSink {
+  final gate = Completer<void>();
+  var opened = 0;
+  @override
+  Future<bool> share(ExportedNote file, {Rect? origin}) async {
+    opened++;
+    await gate.future;
+    return super.share(file, origin: origin);
+  }
+}
+
 /// SCR-SET-EXPORT
 void main() {
   setUpAll(loadTestFonts);
@@ -56,6 +70,20 @@ void main() {
     await tapKey(tester, 'export-share');
     expect(r.sink.shared.single.mimeType, 'application/zip');
     expect(find.byKey(const Key('export-msg')), findsOneWidget);
+  });
+
+  testWidgets('bấm Chia sẻ hai lần khi hộp chia sẻ đang mở: chỉ mở một hộp (Q392)', (tester) async {
+    final r = Rig();
+    final held = _HeldSink();
+    await openPage(tester, const ExportPage(), overrides: [r.overrides.first, noteFileSinkProvider.overrideWithValue(held)]);
+    await tapKey(tester, 'export-create');
+    await tester.pump(const Duration(milliseconds: 100));
+    await tapKey(tester, 'export-share');
+    await tapKey(tester, 'export-share');
+    expect(held.opened, 1, reason: 'lần bấm thứ hai khi hộp chia sẻ còn mở không được mở thêm hộp');
+    held.gate.complete();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(held.shared.length, 1);
   });
 
   testWidgets('xuất lại quay về biểu mẫu', (tester) async {
