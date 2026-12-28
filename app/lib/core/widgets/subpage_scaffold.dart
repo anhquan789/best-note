@@ -18,9 +18,11 @@ class SubpageScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    return ColoredBox(
-      color: t.bg,
-      child: SafeArea(
+    // Có `Scaffold` để thông báo (kết quả, "Hoàn tác", lỗi) của màn con có nơi hiện; không co theo bàn phím như khi chưa có.
+    return Scaffold(
+      backgroundColor: t.bg,
+      resizeToAvoidBottomInset: false,
+      body: SafeArea(
         bottom: false,
         child: Column(children: [
           // Chữ lớn: tiêu đề xuống dòng, thanh cao lên (không cắt chữ, Q347).
