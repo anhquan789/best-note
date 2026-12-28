@@ -166,6 +166,10 @@ class OutboxDao {
   Future<bool> neverSent(String entity, String entityId) async => (await (_db.select(_t)..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get())
       .any((r) => !_wasSent(r) && !_inFlight.contains(r.opId));
 
+  /// Người dùng đã xếp lệnh XÓA cho bản ghi: tự gộp xung đột sẽ bỏ cả hàng đợi của bản ghi, lệnh xóa theo đó mất (Q377).
+  Future<bool> hasDelete(String entity, String entityId) async =>
+      (await (_db.select(_t)..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.delete.index))..limit(1)).get()).isNotEmpty;
+
   /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
   Future<void> markDone(String opId) => (_db.delete(_t)..where((r) => r.opId.equals(opId))).go();
 
