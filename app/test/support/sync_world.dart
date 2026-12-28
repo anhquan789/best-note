@@ -1,0 +1,605 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/outbox_op.dart';
+import 'package:best_note/data/drift/drift_calendar_repository.dart';
+import 'package:best_note/data/drift/drift_event_notes_repository.dart';
+import 'package:best_note/data/drift/drift_folders_repository.dart';
+import 'package:best_note/data/drift/drift_note_actions_repository.dart';
+import 'package:best_note/data/drift/drift_note_documents_repository.dart';
+import 'package:best_note/data/drift/drift_tags_repository.dart';
+import 'package:best_note/data/drift/drift_tasks_repository.dart';
+import 'package:best_note/data/drift/drift_trash_repository.dart';
+import 'package:best_note/data/fake/in_memory_doc_store.dart';
+import 'package:best_note/data/firebase/doc_store.dart';
+import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
+import 'package:best_note/data/meeting/meeting_notes.dart';
+import 'package:best_note/data/models/calendar_event.dart';
+import 'package:best_note/data/models/day_task.dart';
+import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/sync/conflict_resolver.dart';
+import 'package:best_note/data/sync/field_conflict_resolver.dart';
+import 'package:best_note/data/sync/outbox_recorder.dart';
+import 'package:best_note/data/sync/pull_engine.dart';
+import 'package:best_note/data/sync/sync_engine.dart';
+import 'package:best_note/data/sync/workspace_hub.dart';
+import 'package:drift/native.dart';
+
+import 'disk_full.dart';
+
+/// Q370: thế giới nhỏ để chạy ngẫu nhiên: ba máy, hai người (u1 có hai máy), mỗi người một không gian cá nhân, chung một không gian `wS`.
+const shared = 'wS';
+
+/// Một bước của kịch bản: sinh sẵn từ hạt giống, nên bỏ bớt bước để rút gọn mà các bước còn lại không đổi.
+class Step {
+  Step(this.kind, this.device, this.inShared, this.a, this.b);
+  final String kind;
+  final int device, a, b;
+  final bool inShared;
+  @override
+  String toString() => '$kind(máy ${['A1', 'A2', 'B'][device]}${inShared ? ', chung' : ''}, $a, $b)';
+}
+
+const _kinds = {
+  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delFolder': 1,
+  'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
+};
+
+List<Step> script(int seed, {int length = 40}) {
+  final r = Random(seed * 2654435761 % 0x7fffffff);
+  final total = _kinds.values.reduce((x, y) => x + y);
+  return [
+    for (var i = 0; i < length; i++)
+      () {
+        var n = r.nextInt(total);
+        final kind = _kinds.entries.firstWhere((e) => (n -= e.value) < 0).key;
+        return Step(kind, r.nextInt(3), r.nextBool(), r.nextInt(1 << 20), r.nextInt(1 << 20));
+      }(),
+  ];
+}
+
+/// Kho của MỘT máy: kiểm quyền như Rules (rút gọn) và chen lỗi mạng theo lượt gọi.
+class Net implements LiveDocStore, PagedDocStore {
+  Net(this.world, this.uid);
+  final World world;
+  final String uid;
+
+  var calls = 0;
+  int failFrom = -1, loseReplyAt = -1;
+  var denyAll = false;
+
+  /// Chỉ gửi, chưa kéo: lượt đọc theo trang (chỉ bên kéo dùng) đứt.
+  var noPull = false;
+
+  /// Tắt app ngay sau lượt ghi mất phản hồi: chụp hàng đợi đúng lúc đó, mọi lượt gọi sau đều hỏng.
+  var kill = false;
+  Future<List<Map<String, Object?>>>? _atDeath;
+
+  void _die() {
+    if (!kill || _atDeath != null) return;
+    failFrom = calls + 1;
+    _atDeath = device.db.customSelect('SELECT op_id, attempts, last_error, next_attempt_at FROM outbox').get().then((rows) => [for (final r in rows) r.data]);
+  }
+
+  /// Mở lại app: những gì app "ghi thêm" về các thao tác sau khi đã chết thì bỏ; không còn thao tác nào đang bay.
+  Future<void> restart() async {
+    final rows = await _atDeath;
+    _atDeath = null;
+    kill = false;
+    device.db.opsInFlight.clear();
+    for (final r in rows ?? const []) {
+      await device.db.customStatement('UPDATE outbox SET attempts = ?, last_error = ?, next_attempt_at = ? WHERE op_id = ?', [r['attempts'], r['last_error'], r['next_attempt_at'], r['op_id']]);
+    }
+  }
+
+  late final Device device;
+
+  void heal() {
+    failFrom = -1;
+    loseReplyAt = -1;
+    denyAll = false;
+    noPull = false;
+  }
+
+  bool _read(String path) {
+    final s = path.split('/');
+    if (s[0] == 'users') return s[1] == uid;
+    return s[1] == 'p_$uid' || (s[1] == shared && world.roles[uid] != null);
+  }
+
+  bool _write(String path) {
+    final s = path.split('/');
+    if (s[0] == 'users') return false;
+    return s[1] == 'p_$uid' || (s[1] == shared && (world.roles[uid] == 'owner' || world.roles[uid] == 'editor'));
+  }
+
+  /// Trả true nếu lượt này phải "mất phản hồi" sau khi làm xong.
+  bool _call(String path, {bool write = false}) {
+    final n = ++calls;
+    if (failFrom >= 0 && n >= failFrom) throw const DocUnavailable();
+    if (denyAll || !(write ? _write(path) : _read(path))) throw DocPermissionDenied(op: write ? 'write' : 'read', path: path);
+    return n == loseReplyAt;
+  }
+
+  @override
+  Future<Map<String, Object?>?> get(String path) async {
+    _call(path);
+    return world.server.get(path);
+  }
+
+  @override
+  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async {
+    _call(collectionPath);
+    return world.server.where(collectionPath, field, isEqualTo);
+  }
+
+  @override
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async {
+    _call(collectionPath);
+    return world.server.list(collectionPath, limit: limit);
+  }
+
+  @override
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    if (noPull) throw const DocUnavailable();
+    _call(collectionPath);
+    return world.server.pageByUpdated(collectionPath, after: after, limit: limit);
+  }
+
+  @override
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
+    if (noPull) throw const DocUnavailable();
+    _call(collectionPath);
+    return world.server.pageById(collectionPath, afterId: afterId, limit: limit);
+  }
+
+  @override
+  Future<void> commit(List<DocWrite> writes) async {
+    var lose = false;
+    for (final w in writes) {
+      lose |= _call(w.path, write: true);
+    }
+    await world.server.commit(writes);
+    if (lose) {
+      _die();
+      throw const DocUnavailable();
+    }
+  }
+
+  @override
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
+    var lose = false;
+    final out = await world.server.runTransaction((txn) => body(_Txn(txn, this, (l) => lose |= l)));
+    if (lose) {
+      _die();
+      throw const DocUnavailable();
+    }
+    return out;
+  }
+
+  @override
+  Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) => throw UnimplementedError();
+}
+
+class _Txn implements DocTxn {
+  _Txn(this.inner, this.net, this.lost);
+  final DocTxn inner;
+  final Net net;
+  final void Function(bool) lost;
+
+  @override
+  Future<Map<String, Object?>?> get(String path) {
+    net._call(path);
+    return inner.get(path);
+  }
+
+  @override
+  void set(String path, Map<String, Object?> data, {bool merge = true}) {
+    lost(net._call(path, write: true));
+    inner.set(path, data, merge: merge);
+  }
+}
+
+class Device {
+  Device(this.world, this.name, this.uid) : db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_$uid') {
+    net = Net(world, uid)..device = this;
+  }
+  final World world;
+  final String name, uid;
+  final AppDatabase db;
+  late final Net net;
+
+  AppDatabase view(bool inShared) => inShared ? AppDatabase.view(db, shared) : db;
+
+  Future<void> sync() async {
+    net.calls = 0;
+    final now = world.now;
+    OutboxRecorder rec(AppDatabase d) => OutboxRecorder(d, now: now, newOpId: world.id);
+    final notes = ConflictResolver(db, recorder: rec(db), now: now), fields = FieldConflictResolver(db, recorder: rec(db), now: now);
+    // Đúng thứ tự của bộ điều phối: đẩy cá nhân, rồi kéo cá nhân, rồi từng không gian chung qua hub.
+    try {
+      final push = await SyncEngine(db: db, gateway: FirestoreRemoteGateway(store: net, uid: uid), now: now, jitter: () => 0.5, autoMerge: (op) async => await notes.tryAutoMerge(op) || await fields.tryAutoMerge(op)).syncOnce();
+      if (push.stoppedOffline) return;
+      await PullEngine(db: db, store: net, uid: uid).pull();
+    } catch (e) {
+      world.note('$name: cá nhân: $e');
+    }
+    final held = await world.tokensIn(view(true));
+    try {
+      final report = await WorkspaceSyncHub(base: db, store: net, uid: uid, now: now).syncAll();
+      if (report.purged.contains(shared)) {
+        world.excused.addAll(held); // đã báo mất quyền (kèm số thay đổi chưa gửi)
+        world.attrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
+      }
+    } catch (e) {
+      world.note('$name: chung: $e');
+    }
+  }
+}
+
+final _token = RegExp(r'‹\d+›');
+
+class World {
+  final server = InMemoryDocStore();
+  final roles = <String, String?>{'u1': 'owner', 'u2': 'editor'};
+  late final List<Device> devices;
+
+  /// Mọi chữ người dùng đã gõ và ghi được vào máy.
+  final written = <String>{};
+
+  /// Thuộc tính ghi chú người dùng đã đổi (khóa: mã ghi chú và tên trường): những máy nào đổi và giá trị cuối cùng.
+  final attrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
+  void changed(Device d, AppDatabase db, String noteId, String field, Object? value) =>
+      attrs[(noteId, field)] = (devices: {...?attrs[(noteId, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
+
+  /// Chữ nằm trong dữ liệu máy đã bị xóa kèm thông báo mất quyền.
+  final excused = <String>{};
+  final log = <String>[];
+  var _n = 0, _time = DateTime.utc(2026, 1, 1);
+
+  String id() => 'x${_n++}';
+  DateTime now() => _time = _time.add(const Duration(seconds: 1));
+  void note(String line) => log.add(line);
+
+  Future<void> start() async {
+    devices = [Device(this, 'A1', 'u1'), Device(this, 'A2', 'u1'), Device(this, 'B', 'u2')];
+    await server.commit([DocWrite.set('workspaces/$shared', {'name': 'Chung', 'ownerUid': 'u1', 'kind': 'shared', 'updatedAt': serverTimestamp}, merge: false)]);
+    for (final uid in ['u1', 'u2']) {
+      await FirestoreRemoteGateway(store: server, uid: uid).ensurePersonalWorkspace('Nhà');
+      await setRole(uid, roles[uid]);
+    }
+    for (final d in devices) {
+      await d.sync();
+    }
+  }
+
+  Future<void> close() async {
+    for (final d in devices) {
+      await d.db.close();
+    }
+  }
+
+  Future<void> setRole(String uid, String? role) async {
+    roles[uid] = role;
+    await server.commit([
+      if (role == null) ...[DocWrite.delete('workspaces/$shared/members/$uid'), DocWrite.delete('users/$uid/memberships/$shared')] else ...[
+        DocWrite.set('workspaces/$shared/members/$uid', {'role': role}, merge: false),
+        DocWrite.set('users/$uid/memberships/$shared', {'wid': shared, 'role': role}, merge: false),
+      ],
+    ]);
+  }
+
+  /// Mã chữ còn nằm trong ghi chú hay hàng đợi của [db] (đúng không gian đó).
+  Future<Set<String>> tokensIn(AppDatabase db) async {
+    final found = <String>{};
+    void scan(String s) => found.addAll(_token.allMatches(s).map((m) => m[0]!));
+    for (final n in [...await db.notes.listActive(), ...await db.notes.listTrashed()]) {
+      scan(n.doc.title);
+      for (final b in n.doc.blocks) {
+        scan(b.text);
+      }
+    }
+    for (final status in OutboxStatus.values) {
+      for (final o in await db.outbox.byStatus(status)) {
+        scan(o.payload);
+        scan(o.remote ?? '');
+      }
+    }
+    return found;
+  }
+
+  Future<void> run(Step s) async {
+    final d = devices[s.device];
+    log.add('$s');
+    switch (s.kind) {
+      case 'sync':
+        d.net.heal();
+        // Đa phần mạng tốt; thỉnh thoảng đứt từ một lượt gọi, mất một phản hồi, hay bị từ chối cả lượt.
+        switch (s.a % 8) {
+          case 0:
+            d.net.failFrom = 1 + s.b % 12;
+          case 1 || 2:
+            d.net.loseReplyAt = 1 + s.b % 12;
+          case 4:
+            d.net.loseReplyAt = 1 + s.b % 12;
+            d.net.kill = true;
+          case 3:
+            d.net.denyAll = true;
+        }
+        if (s.b % 3 == 0) await d.db.outbox.clearBackoffAll();
+        await d.sync();
+        await d.net.restart();
+        d.net.heal();
+      case 'send':
+        d.net.heal();
+        d.net.noPull = true;
+        await d.sync();
+        d.net.heal();
+        // Người dùng gõ tiếp ngay, trước lượt kéo sau.
+        if (s.b.isEven) await run(Step('edit', s.device, s.inShared, s.a, s.b >> 1));
+      case 'role':
+        if (roles['u2'] != null) await setRole('u2', s.a.isEven ? 'viewer' : 'editor');
+      case 'remove':
+        if (roles['u2'] != null) await setRole('u2', null);
+      case 'invite':
+        if (roles['u2'] == null) await setRole('u2', 'editor');
+      case 'fullWrite' || 'fullSync':
+        await fillDisk(d.db);
+        try {
+          if (s.kind == 'fullSync') {
+            d.net.heal();
+            await d.sync();
+          } else {
+            await _write(d, s, const ['create', 'edit', 'trash', 'event'][s.a % 4]);
+          }
+        } catch (e) {
+          log.add('  hết chỗ: ${e.runtimeType}');
+        } finally {
+          await freeDisk(d.db);
+        }
+      default:
+        try {
+          await _write(d, s, s.kind);
+        } catch (e) {
+          log.add('  không ghi được: ${e.runtimeType}'); // người dùng thấy lỗi (không tìm thấy, đang trong thùng rác...)
+        }
+    }
+  }
+
+  Future<void> _write(Device d, Step s, String kind) async {
+    // Đã bị gỡ mà máy đã biết thì giao diện không còn không gian chung để ghi.
+    final inShared = s.inShared && !(roles[d.uid] == null && (await d.view(true).notes.listActive()).isEmpty);
+    final db = d.view(inShared);
+    final rec = OutboxRecorder(db, now: now, newOpId: id);
+    final documents = DriftNoteDocumentsRepository(db, now: now, actorId: () => d.uid, newId: id, outbox: rec);
+    final actions = DriftNoteActionsRepository(db, newId: id, now: now, actorId: () => d.uid, outbox: rec);
+    final folders = DriftFoldersRepository(db, now: now, actorId: () => d.uid, newId: id, outbox: rec);
+    final active = await db.notes.listActive();
+    T? pick<T>(List<T> l, int n) => l.isEmpty ? null : l[n % l.length];
+    String token() => '‹${_n++}›';
+    switch (kind) {
+      case 'create':
+        final t = token();
+        await documents.create(NoteDocument(id: '', title: 'G', blocks: [DocBlock(id: id(), kind: DocBlockKind.paragraph, text: t)]));
+        written.add(t);
+      case 'edit' || 'addBlock' || 'title':
+        final n = pick(active, s.a);
+        if (n == null) return;
+        final t = token();
+        final blocks = [...n.doc.blocks];
+        if (kind == 'edit' && blocks.isNotEmpty) {
+          final i = s.b % blocks.length;
+          blocks[i] = blocks[i].copyWith(text: '${blocks[i].text} $t');
+        } else if (kind != 'title') {
+          blocks.insert(s.b % (blocks.length + 1), DocBlock(id: id(), kind: DocBlockKind.paragraph, text: t));
+        }
+        await documents.save(n.doc.copyWith(title: kind == 'title' ? 'T${s.b % 9}' : n.doc.title, blocks: blocks));
+        if (kind != 'title') written.add(t);
+      case 'trash':
+        final n = pick(active, s.a);
+        if (n != null) await actions.trash(n.id);
+      case 'restore':
+        final n = pick(await db.notes.listTrashed(), s.a);
+        if (n != null) await DriftTrashRepository(db, now: now, actorId: () => d.uid, outbox: rec).restore(n.id);
+      case 'folder':
+        await folders.create('F${s.a % 5}', s.b % 8);
+      case 'move':
+        final n = pick(active, s.a), f = pick(await db.folders.all(), s.b);
+        if (n != null) {
+          await actions.moveToFolder(n.id, f?.id ?? '');
+          if ((f?.id ?? '') != n.doc.folderId) changed(d, db, n.id, 'folderId', f?.id ?? '');
+        }
+      case 'delFolder':
+        final f = pick(await db.folders.all(), s.a);
+        if (f != null) await folders.delete(f.id, notesToTrash: s.b.isEven);
+      case 'tag':
+        final n = pick(active, s.a);
+        final tag = pick(await db.tags.all(), s.b) ?? await DriftTagsRepository(db, newId: id, outbox: rec).create('t${s.b % 5}', 1);
+        if (n != null) {
+          await actions.setTags(n.id, [tag.id]);
+          if (n.tagIds.join(',') != tag.id) changed(d, db, n.id, 'tagIds', [tag.id]);
+        }
+      case 'color':
+        final n = pick(active, s.a);
+        if (n != null) {
+          final color = 1 + s.b % 5;
+          await actions.setStyle(n.id, colorIndex: color, icon: n.icon);
+          if (color != n.colorIndex) changed(d, db, n.id, 'colorIndex', color);
+        }
+      case 'event':
+        final repo = DriftCalendarRepository(db, outbox: rec, timeZone: () => 'UTC');
+        final e = s.a % 3 == 0 ? null : pick(await db.events.all(), s.b);
+        if (e == null) {
+          await repo.createEvent(CalendarEvent.allDay(id: id(), title: 'S${s.a % 100}', startDate: DateTime.utc(2026, 3, 1 + s.b % 20)));
+        } else if (s.a % 7 == 0) {
+          await repo.deleteEvent(e.id, revision: e.revision);
+        } else {
+          await repo.updateEvent(e.copyWith(title: 'S${s.a % 100}'));
+        }
+      case 'task':
+        final repo = DriftTasksRepository(db, outbox: rec, timeZone: () => 'UTC');
+        final t = s.a % 3 == 0 ? null : pick(await db.tasks.all(), s.b);
+        if (t == null) {
+          await repo.create(DayTask.dated(id: id(), title: 'V${s.a % 100}', dueDate: DateTime.utc(2026, 3, 1 + s.b % 20)));
+        } else if (s.a % 7 == 0) {
+          await repo.remove(t.id);
+        } else {
+          await repo.update(t.copyWith(done: !t.done));
+        }
+      case 'link':
+        final e = pick(await db.events.all(), s.a), n = pick(active, s.b);
+        if (e != null && n != null) await DriftEventNotesRepository(db, outbox: rec).link(EventNoteLink(eventId: e.id, occurrenceStartUtc: null, noteId: n.id));
+    }
+  }
+
+  /// Cho mạng lành, mời lại B làm biên tập, rồi đồng bộ (gỡ xung đột ghi chú bằng "giữ cả hai") tới khi không còn gì đổi.
+  Future<void> settle() async {
+    if (roles['u2'] != 'editor') await setRole('u2', 'editor');
+    var last = '';
+    for (var round = 0; round < 12; round++) {
+      for (final d in devices) {
+        d.net.heal();
+        await d.db.outbox.clearBackoffAll();
+        await d.sync();
+        for (final inShared in [false, true]) {
+          final db = d.view(inShared);
+          final resolver = ConflictResolver(db, recorder: OutboxRecorder(db, now: now, newOpId: id), now: now);
+          for (final o in await db.outbox.byStatus(OutboxStatus.conflict)) {
+            try {
+              if (o.entity == 'note') await resolver.resolve(o.opId);
+            } on StateError {
+              // không còn gộp được (bản chụp đã bị bỏ)
+            }
+          }
+        }
+      }
+      // Kể cả máy chủ: bản gộp vừa gửi lên mà máy khác chưa kéo thì màn hình các máy chưa đổi.
+      final state = jsonEncode([
+        for (final d in devices) for (final s in [false, true]) await shape(d.view(s)),
+        for (final wid in ['p_u1', 'p_u2', shared])
+          for (final c in PullEngine.collections) [for (final d in await server.list('workspaces/$wid/$c', limit: maxQueryLimit)) '${d.id} ${d.data}'],
+      ]);
+      if (state == last) return;
+      last = state;
+    }
+    throw StateError('đồng bộ không yên sau 12 vòng');
+  }
+
+  /// Thứ người dùng thấy, mỗi mục một dòng "loại mã nội dung".
+  Future<List<String>> shape(AppDatabase db, {Set<String> hidden = const {}, Set<String> heldNames = const {}}) async {
+    final folders = {for (final f in await db.folders.all()) f.id: f.name};
+    // Máy đang giữ một thẻ cùng tên chưa lên được máy chủ thì thẻ của máy chủ mang đuôi ở riêng máy đó: so theo tên gốc.
+    String plain(String name) {
+      final base = name.replaceFirst(RegExp(r' \(x\d+\)$'), '');
+      return heldNames.contains(base) ? base : name;
+    }
+
+    final tags = {for (final t in await db.tags.all()) t.id: plain(t.name)};
+    return [
+      for (final n in [...await db.notes.listActive(), ...await db.notes.listTrashed()])
+        'G ${n.id} ${n.isTrashed ? 'thùng rác' : ''} "${n.doc.title}" ${[for (final b in n.doc.blocks) b.text]} @${hidden.contains(n.doc.folderId) ? '' : folders[n.doc.folderId] ?? ''} #${[for (final t in n.tagIds) if (!hidden.contains(t)) tags[t]]..sort()}',
+      for (final f in folders.entries) 'F ${f.key} ${f.value}',
+      for (final t in tags.entries) 'T ${t.key} ${t.value}',
+      for (final e in await db.events.all()) 'E ${e.id} ${e.title}',
+      for (final t in await db.tasks.all()) 'V ${t.id} ${t.title} ${t.done}',
+      for (final l in await db.eventNotes.all()) if (await db.events.byId(l.eventId) != null) 'L ${l.eventId} ${l.noteId}',
+    ]..sort();
+  }
+
+  /// null = đạt; không thì mô tả chỗ sai.
+  Future<String?> check() async {
+    // 1. Không mất chữ trong im lặng.
+    final found = <String>{...excused};
+    for (final wid in ['p_u1', 'p_u2', shared]) {
+      for (final d in await server.list('workspaces/$wid/notes', limit: maxQueryLimit)) {
+        found.addAll(_token.allMatches('${jsonEncode(d.data['blocks'] ?? const [])}${d.data['title']}').map((m) => m[0]!));
+      }
+    }
+    for (final d in devices) {
+      for (final s in [false, true]) {
+        final db = d.view(s);
+        for (final status in OutboxStatus.values) {
+          for (final o in await db.outbox.byStatus(status)) {
+            found.addAll(_token.allMatches('${o.payload}${o.remote}').map((m) => m[0]!));
+          }
+        }
+      }
+    }
+    final lost = written.difference(found);
+    if (lost.isNotEmpty) return 'mất chữ ${lost.join(' ')} mà không có xung đột, bị từ chối hay báo mất quyền';
+
+    // 1b. Thuộc tính chỉ MỘT máy đổi thì máy chủ phải có giá trị cuối của máy đó, trừ khi còn chờ người dùng quyết hay thư mục đã bị xóa.
+    final waiting = <String>{};
+    for (final d in devices) {
+      for (final s in [false, true]) {
+        for (final status in [OutboxStatus.conflict, OutboxStatus.rejected]) {
+          for (final o in await d.view(s).outbox.byStatus(status)) {
+            waiting.addAll(o.entityId.split('|'));
+          }
+        }
+      }
+    }
+    for (final MapEntry(key: (noteId, field), value: change) in attrs.entries) {
+      if (change.devices.length != 1 || waiting.contains(noteId)) continue;
+      final doc = await server.get('workspaces/${change.wid}/notes/$noteId');
+      if (doc == null || doc['purged'] == true) continue;
+      final value = change.value;
+      if (field == 'folderId' && value != '' && (await server.get('workspaces/${change.wid}/folders/$value'))?['purged'] != false) continue;
+      if (value is List && waiting.any(value.contains)) continue;
+      final got = doc[field] ?? (field == 'folderId' ? '' : field == 'tagIds' ? const <Object?>[] : 0);
+      if (jsonEncode(got) != jsonEncode(value)) return '${change.devices.single} đổi $field của $noteId thành $value, không máy nào khác đổi, mà máy chủ là $got';
+    }
+
+    // 2. Hàng đợi rỗng hoặc có lý do; 3. các máy giống nhau (trừ bản ghi còn chờ người dùng quyết).
+    final held = <String>{};
+    for (final d in devices) {
+      for (final s in [false, true]) {
+        // Chờ sau một thao tác bị từ chối hay xung đột của CÙNG bản ghi thì có lý do: phải giữ thứ tự.
+        final stuck = <String>{};
+        for (final status in [OutboxStatus.conflict, OutboxStatus.rejected]) {
+          for (final o in await d.view(s).outbox.byStatus(status)) {
+            stuck.add('${o.entity} ${o.entityId}');
+            held.addAll(o.entityId.split('|'));
+          }
+        }
+        for (final o in await d.view(s).outbox.byStatus(OutboxStatus.pending)) {
+          if (!stuck.contains('${o.entity} ${o.entityId}')) return '${d.name}: còn thao tác chờ không lý do: ${o.entity} ${o.kind.name} ${o.entityId} ${o.lastError ?? ''}';
+        }
+      }
+    }
+    final heldNames = {
+      for (final d in devices)
+        for (final s in [false, true])
+          for (final t in await d.view(s).tags.all())
+            if (held.contains(t.id)) t.name.replaceFirst(RegExp(r' \(x\d+\)$'), ''),
+    };
+    Future<List<String>> visible(AppDatabase db) async => [for (final line in await shape(db, hidden: held, heldNames: heldNames)) if (!line.split(' ').any(held.contains)) line];
+    for (final (x, y, s) in [(0, 1, false), (0, 1, true), (0, 2, true)]) {
+      final left = await visible(devices[x].view(s)), right = await visible(devices[y].view(s));
+      if (jsonEncode(left) != jsonEncode(right)) {
+        final only = left.toSet().difference(right.toSet()), other = right.toSet().difference(left.toSet());
+        return '${devices[x].name} và ${devices[y].name} khác nhau ở ${s ? 'không gian chung' : 'cá nhân'}:\n  chỉ ${devices[x].name}: ${only.take(4).join('\n    ')}\n  chỉ ${devices[y].name}: ${other.take(4).join('\n    ')}';
+      }
+    }
+    return null;
+  }
+}
+
+/// Chạy một kịch bản; trả null nếu đạt.
+Future<String?> play(List<Step> steps, {List<String>? log}) async {
+  final world = World();
+  try {
+    await world.start();
+    for (final s in steps) {
+      await world.run(s);
+    }
+    await world.settle();
+    return await world.check();
+  } catch (e, st) {
+    return 'ném ${e.runtimeType}: $e\n${'$st'.split('\n').take(6).join('\n')}';
+  } finally {
+    log?.addAll(world.log);
+    await world.close();
+  }
+}
