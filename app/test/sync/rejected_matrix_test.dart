@@ -76,7 +76,8 @@ Future<({String opId, String text})> _rejected(AppDatabase db, String entity, St
 void main() {
   for (final entity in _entities) {
     for (final reason in _reasons) {
-      for (final action in ['Sao chép', 'Bỏ', if (entity == 'note') 'Giữ bản của tôi']) {
+      final retryable = !reason.startsWith('_');
+      for (final action in ['Sao chép', 'Bỏ', if (entity == 'note') 'Giữ bản của tôi', if (retryable) 'Thử lại']) {
         testWidgets('$entity × $reason × $action', (tester) async {
           await tester.binding.setSurfaceSize(const Size(402, 874));
           addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -97,6 +98,7 @@ void main() {
               final resolver = ref.watch(rejectedResolverProvider);
               return RejectedActions(
                 keepAsNewNote: resolver.keepAsNewNote,
+                retry: resolver.retry,
                 keepAsPersonalNote: resolver.keepAsPersonalNote,
                 discard: resolver.discard,
                 copy: (id) async {
@@ -109,9 +111,14 @@ void main() {
           addTearDown(container.dispose);
           await tester.pumpWidget(UncontrolledProviderScope(
             container: container,
-            child: MaterialApp(theme: buildTheme(Brightness.light), home: Scaffold(body: SyncRejectedPage(opId: item.opId))),
+            child: MaterialApp(
+              theme: buildTheme(Brightness.light),
+              home: Builder(builder: (ctx) => Scaffold(body: TextButton(onPressed: () => Navigator.of(ctx).push(MaterialPageRoute<void>(builder: (_) => Scaffold(body: SyncRejectedPage(opId: item.opId)))), child: const Text('mở')))),
+            ),
           ));
+          await tester.tap(find.text('mở'));
           await tester.pumpAndSettle();
+          expect(find.text('Thử lại'), retryable ? findsOneWidget : findsNothing);
 
           // Liên kết không có chữ nào để chép nên không có nút (không đè bảng tạm bằng chuỗi rỗng).
           expect(find.text('Sao chép'), item.text.isEmpty ? findsNothing : findsOneWidget);
@@ -128,6 +135,10 @@ void main() {
 
           final left = (await tester.runAsync(() => db.outbox.byStatus(OutboxStatus.rejected)))!;
           switch (action) {
+            case 'Thử lại':
+              expect(left, isEmpty);
+              expect((await tester.runAsync(() => db.outbox.byStatus(OutboxStatus.pending)))!.any((o) => o.opId == item.opId), isTrue);
+              expect(find.text('mở'), findsOneWidget, reason: 'quay về màn trước');
             case 'Sao chép':
               expect(clipboard, startsWith(item.text));
               expect(left, hasLength(1), reason: 'sao chép không đổi hàng đợi');

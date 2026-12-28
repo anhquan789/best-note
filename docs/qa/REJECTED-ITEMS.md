@@ -2,7 +2,7 @@
 
 Màn "Thay đổi bị từ chối". Bài kiểm: `app/test/sync/rejected_matrix_test.dart` (mỗi ô mở trên màn thật, kho và bộ xử lý thật, rồi bấm từng nút).
 
-## Nút theo loại (giống nhau ở mọi lý do)
+## Nút theo loại (giống nhau ở mọi lý do, trừ "Thử lại" bên dưới)
 
 | Loại | Giữ bản của tôi / Lưu vào không gian cá nhân | Sao chép | Bỏ |
 | --- | --- | --- | --- |
@@ -30,8 +30,13 @@ Nội dung sự kiện, việc, mẫu trong cột "Sao chép" và việc đọc 
 | Bị từ chối quyền (`permission_denied`) | mọi loại | ở không gian chung mất quyền sửa: lưu vào không gian cá nhân (được) |
 | Dữ liệu hỏng (`bad_payload`, `invalid_data`) | mọi loại | ghi chú mới dựng lại từ nội dung trên máy |
 
-## Chưa có: thử lại
+## Thử lại (Q401)
 
-Màn này **không có nút "Thử lại"**. Mục bị từ chối đứng đầu hàng đợi của bản ghi nên các lần sửa sau của cùng bản ghi cũng đợi; trừ "quá lớn", sửa thêm không làm nó được gửi lại, dù nguyên nhân đã hết (vd. được cấp lại quyền). Lối duy nhất với sự kiện, việc là "Sao chép", "Bỏ" rồi nhập lại. Câu lý do của `unexpected_error` ("cập nhật ứng dụng rồi thử gửi lại"), `invalid_data` và lý do lạ ("thử sửa lại") đang hứa điều chưa làm được. Tech Lead đã quyết: thêm nút bằng chữ sẵn có "Thử lại" (Q401).
+| Lý do | Nút "Thử lại" |
+| --- | --- |
+| `permission_denied`, `invalid_data`, `bad_payload`, `unsupported_entity`, `unexpected_error`, lý do lạ | **có** (nguyên nhân có thể đã hết: được cấp lại quyền, đã cập nhật app) |
+| `*_purged`, `*_not_found`, `*_too_large`, `note_locked` | **không** (gửi lại chắc chắn hỏng) |
 
-Lỗi còn lại đã biết: "Bỏ" một lần sửa ghi chú làm mất tệp đính kèm chỉ có trên máy và dấu ghim (Q400).
+Bấm thì mục quay về hàng đợi và được gửi cùng các lần sửa sau, đúng thứ tự; bấm hai lần không gửi đôi. Vẫn bị từ chối thì mục hiện lại ở trung tâm đồng bộ với lý do mới. Kiểm ở `rejected_retry_test.dart` và cột "Thử lại" của ma trận.
+
+"Quá lớn" không có nút: sửa ngắn lại thì lần sửa đó gộp vào mục và tự gửi lại (Q326).
