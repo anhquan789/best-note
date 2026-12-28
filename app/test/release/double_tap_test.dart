@@ -17,8 +17,6 @@ import 'package:best_note/data/providers/notes_providers.dart';
 import 'package:best_note/data/providers/editor_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
 import 'package:best_note/data/providers/tags_providers.dart';
-import 'package:best_note/data/providers/tasks_providers.dart';
-import 'package:best_note/data/providers/trash_providers.dart';
 import 'package:best_note/l10n/app_localizations.dart';
 import 'package:best_note/l10n/app_localizations_en.dart';
 import 'package:best_note/l10n/app_localizations_ja.dart';
@@ -117,12 +115,6 @@ void main() {
         await tester.pumpWidget(ProviderScope(key: UniqueKey(), overrides: overrides(), child: const BestNoteApp()));
         await settle();
         return ProviderScope.containerOf(tester.element(find.byType(BestNoteApp)));
-      }
-
-      /// Tắt app: gỡ cây widget (đóng DB), như người dùng vuốt tắt.
-      Future<void> close() async {
-        await tester.pumpWidget(const SizedBox());
-        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
       }
 
       Future<R?> T<R>(Future<R> f) async {
@@ -276,9 +268,11 @@ void main() {
       expect(tester.takeException(), isNull);
 
       // ── S6. Sự kiện: bấm "Lưu" hai lần → một sự kiện.
-      router.go('/calendar/new');
+      router.go('/calendar/day');
       await settle(10);
-      await tester.enterText(find.byType(TextField).first, 'Dup event');
+      await tester.tap(find.bySemanticsLabel(l.calCreateEvent).first);
+      await settle(8);
+      await tester.enterText(find.byType(TextField).last, 'Dup event');
       await settle(3);
       await twice(find.text(l.calQuickSave));
       await settle(12);
