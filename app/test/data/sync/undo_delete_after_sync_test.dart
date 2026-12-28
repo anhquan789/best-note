@@ -129,4 +129,45 @@ void main() {
     await (s.one.events as DriftCalendarRepository).createEvent(s.event);
     await expectBack(s.one, s.two, 'Máy kia');
   });
+
+  test('máy khác mất mạng suốt, còn giữ bản đầu: vẫn nhận nội dung sau khi hoàn tác', () async {
+    final s = await both();
+    final edited = await (s.one.events as DriftCalendarRepository).updateEvent(s.event.copyWith(title: 'Họp mới'));
+    await s.one.sync();
+    await (s.one.events as DriftCalendarRepository).deleteEvent('e', revision: edited.revision);
+    await s.one.sync();
+    await (s.one.events as DriftCalendarRepository).createEvent(edited);
+    await expectBack(s.one, s.two, 'Họp mới');
+  });
+
+  test('lệnh xóa đụng sửa đổi của máy khác, hoàn tác rồi sửa tiếp: còn cả hai sửa đổi', () async {
+    final s = await both();
+    await (s.one.events as DriftCalendarRepository).deleteEvent('e', revision: s.event.revision);
+    s.one.net.offline = true;
+    await s.one.sync();
+    s.one.net.offline = false;
+    await (s.two.events as DriftCalendarRepository).updateEvent((await (s.two.db as AppDatabase).events.byId('e'))!.copyWith(title: 'Máy kia'));
+    await s.two.sync();
+    final back = await (s.one.events as DriftCalendarRepository).createEvent(s.event);
+    await (s.one.events as DriftCalendarRepository).updateEvent(back.copyWith(location: 'Phòng 2'));
+    await s.one.sync();
+    await s.one.sync();
+    await s.two.sync();
+    for (final AppDatabase db in [s.one.db, s.two.db]) {
+      final e = (await db.events.byId('e'))!;
+      expect([e.title, e.location], ['Máy kia', 'Phòng 2']);
+      expect((await db.outbox.counts()).total, 0);
+    }
+  });
+
+  test('sự kiện đã sửa rất nhiều lần: vẫn hoàn tác được trong giới hạn của Rules', () async {
+    final s = await both();
+    final many = s.event.copyWith(revision: 250);
+    await (s.one.db as AppDatabase).events.upsert(many);
+    await (s.one.db as AppDatabase).events.delete('e');
+    final saved = await (s.one.events as DriftCalendarRepository).createEvent(many);
+    final op = (await (s.one.db as AppDatabase).outbox.byStatus(OutboxStatus.pending)).single;
+    expect((op.baseRevision, op.bumps), (0, saved.revision));
+    expect(op.bumps, inInclusiveRange(1, 100));
+  });
 }
