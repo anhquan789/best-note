@@ -231,6 +231,7 @@ class Device {
       if (report.purged.contains(shared)) {
         world.excused.addAll(held); // đã báo mất quyền (kèm số thay đổi chưa gửi)
         world.attrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
+        world.tagAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
       }
     } catch (e) {
       world.note('$name: chung: $e');
@@ -252,6 +253,9 @@ class World {
   final attrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
   void changed(Device d, AppDatabase db, String noteId, String field, Object? value) =>
       attrs[(noteId, field)] = (devices: {...?attrs[(noteId, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
+
+  /// Tên, màu thẻ người dùng đã đổi: như [attrs] nhưng cho thẻ.
+  final tagAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
 
   /// Ghi chú người dùng đã xóa hẳn (mã → không gian): máy chủ phải xóa và không máy nào được có lại.
   final purged = <String, String>{};
@@ -459,7 +463,13 @@ class World {
         if (tag != null) await DriftTagsRepository(db, newId: id, outbox: rec).delete(tag.id);
       case 'renameTag':
         final tag = pick(await db.tags.all(), s.a);
-        if (tag != null) await DriftTagsRepository(db, newId: id, outbox: rec).update(tag.id, name: s.b.isEven ? 't${s.b % 5}' : tag.name, colorIndex: s.b % 3);
+        if (tag != null) {
+          final name = s.b.isEven ? 't${s.b % 5}' : tag.name, color = s.b % 3;
+          await DriftTagsRepository(db, newId: id, outbox: rec).update(tag.id, name: name, colorIndex: color);
+          for (final (field, value, old) in [('name', name as Object, tag.name as Object), ('colorIndex', color, tag.colorIndex)]) {
+            if (value != old) tagAttrs[(tag.id, field)] = (devices: {...?tagAttrs[(tag.id, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
+          }
+        }
       case 'purge':
         final n = pick(await db.notes.listTrashed(), s.a);
         if (n == null) return;
@@ -522,6 +532,8 @@ class World {
       // Kể cả máy chủ: bản gộp vừa gửi lên mà máy khác chưa kéo thì màn hình các máy chưa đổi.
       final state = jsonEncode([
         for (final d in devices) for (final s in [false, true]) await shape(d.view(s)),
+        // Và hàng đợi: bản gộp vừa xếp mà chưa gửi thì chưa yên, dù màn hình chưa đổi.
+        for (final d in devices) for (final s in [false, true]) for (final status in OutboxStatus.values) [for (final o in await d.view(s).outbox.byStatus(status)) o.opId],
         for (final wid in ['p_u1', 'p_u2', shared])
           for (final c in PullEngine.collections) [for (final d in await server.list('workspaces/$wid/$c', limit: maxQueryLimit)) '${d.id} ${d.data}'],
       ]);
@@ -595,6 +607,13 @@ class World {
       if (value is List && value.isNotEmpty && (await server.get('workspaces/${change.wid}/tags/${value.first}'))?['purged'] != false) continue; // thẻ đã xóa
       final got = doc[field] ?? (field == 'folderId' ? '' : field == 'tagIds' ? const <Object?>[] : 0);
       if (jsonEncode(got) != jsonEncode(value)) return '${change.devices.single} đổi $field của $noteId thành $value, không máy nào khác đổi, mà máy chủ là $got';
+    }
+
+    for (final MapEntry(key: (tagId, field), value: change) in tagAttrs.entries) {
+      if (change.devices.length != 1 || waiting.contains(tagId)) continue;
+      final doc = await server.get('workspaces/${change.wid}/tags/$tagId');
+      if (doc == null || doc['purged'] == true) continue;
+      if (doc[field] != change.value) return '${change.devices.single} đổi $field của thẻ $tagId thành ${change.value}, không máy nào khác đổi, mà máy chủ là ${doc[field]}';
     }
 
     // 1c. Đã xóa hẳn thì máy chủ xóa và không máy nào còn (trừ khi lệnh xóa còn chờ người dùng quyết).
