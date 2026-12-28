@@ -22,7 +22,7 @@ Rà mọi chuỗi vi/en/ja và mã Dart: không còn địa chỉ web hay email 
 
 ## Báo cáo và chặn nội dung lạm dụng (Q373)
 Chi tiết ở [`REPORT-BLOCK-DESIGN.md`](REPORT-BLOCK-DESIGN.md). Cần chủ dự án trả lời:
-1. **Phương án nhận báo cáo:** B (Function ghi vào bộ sưu tập, cần Blaze), C (Rules chỉ cho tạo, chạy trước khi có Function) hay A (email)? Đề xuất B, tạm C.
+1. **Phương án nhận báo cáo:** B (Function ghi vào bộ sưu tập), C (Rules chỉ cho tạo) hay A (email)? Đề xuất B; dự án đã ở Blaze.
 2. **Ai đọc báo cáo và trong bao lâu** (Apple đòi "phản hồi kịp thời", Google đòi xử lý khiếu nại): người phụ trách, thời hạn nội bộ, cách khóa tài khoản vi phạm.
 3. **Email hỗ trợ thật** (cũng là thông tin liên hệ công khai Apple 1.2/1.5 đòi): địa chỉ nào? (Hiện prod chưa có.)
 4. **Định nghĩa "chặn"** như mục 4 của thiết kế (ẩn bình luận/@/thông báo, không xóa dữ liệu của họ) có đủ không?

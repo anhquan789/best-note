@@ -42,14 +42,14 @@ Người dùng thấy nội dung của người khác ở: **ghi chú và bình 
 | | A. Email | B. Function ghi vào bộ sưu tập riêng | C. Client ghi trực tiếp, Rules chỉ cho tạo |
 |---|---|---|---|
 | Cách làm | Mở ứng dụng email của người dùng với nội dung đã điền sẵn tới hộp thư hỗ trợ | Callable `submitReport` (cần đăng nhập, kiểm là thành viên không gian đó, giới hạn tần suất) ghi `reports/{id}` bằng Admin SDK; Rules chặn mọi đọc/ghi từ app | App ghi `reports/{id}` qua Rules: chỉ `create`, chỉ người đăng nhập, danh sách trường cố định, giới hạn kích thước, không `read/update/delete` |
-| Chi phí | 0 đồng; cần plugin mở email (đổi `pubspec`, báo Tech Lead trước) và một hộp thư thật | Cần Blaze (đã dự kiến cho Functions, xem `firebase/BLAZE-SETUP.md`); mỗi lần gọi vài đồng/ngàn lần, thực tế gần 0 | 0 thêm; chạy được cả khi chưa có Function |
+| Chi phí | 0 đồng; cần plugin mở email (đổi `pubspec`, báo Tech Lead trước) và một hộp thư thật | Dự án đã ở Blaze và đã có Functions; số báo cáo ít nên chi phí gần 0. Chủ dự án phải deploy Function và Rules | 0 thêm; chạy được cả khi chưa có Function |
 | Riêng tư | Lộ email người báo cho hộp thư hỗ trợ; gói trong email do người dùng sửa được; không kiểm chứng được người báo | Gói tối thiểu như hiện nay (mã, lý do, ghi chú); `reporterUid` lấy từ token chứ không tin client; chủ dự án đọc trong Console | Giống B nhưng `reporterUid` phải đối chiếu với `request.auth.uid` trong Rules |
 | Rules | Không đổi | Thêm `match /reports/{id} { allow read, write: if false; }` (Admin SDK bỏ qua Rules); thêm test Rules | Thêm `allow create` với kiểm trường/độ dài/thành viên; test Rules; **không** `read` |
 | Chống lạm dụng chính hệ thống báo cáo | Yếu (ai cũng gửi được, không giới hạn) | Tốt (giới hạn theo `uid`, theo không gian, dùng chung `users/{uid}/limits`) | Trung bình (Rules không đếm được tần suất) |
 | Báo cho chủ dự án | Có sẵn (email tới) | Phải tự mở Console; muốn email thì thêm Function gửi thư/extension (tốn thêm) | Như B |
 | Phù hợp Apple/Google | Chấp nhận được nhưng người dùng ra khỏi app; Google đòi "trong app" | Đạt: báo cáo trong app | Đạt |
 
-**Đề xuất:** **B** làm đích chính (đã đi cùng Blaze và Functions Dev A đang làm), **C** là cách tạm nếu muốn báo cáo chạy trước khi có Function. Không chọn A làm đường chính vì Google đòi báo cáo trong app.
+**Đề xuất:** **B** làm đích chính (dự án đã ở Blaze). **C** không nên làm tạm: cũng phải deploy Rules, mà không giới hạn được số lần gửi. Không chọn A làm đường chính vì Google đòi báo cáo trong app.
 
 ## 4. "Chặn" nghĩa là gì trong không gian chung
 Không gian chung là tài liệu cùng sửa, nên **không thể ẩn một người khỏi ghi chú họ cùng viết** mà không làm hỏng nội dung của người khác. Đề xuất định nghĩa:
@@ -61,7 +61,7 @@ Lưu chặn ở `users/{uid}/blocks/{blockedUid}` (Rules: chỉ chủ tài kho�
 ## 5. Chia lát triển khai (đề xuất, mỗi lát một PR nhỏ)
 | Lát | Nội dung | Phụ thuộc |
 |---|---|---|
-| L1 | Rules `reports` + test Rules (C), hoặc Function `submitReport` + Rules + test (B) | Chủ dự án chốt phương án; B cần Blaze |
+| L1 | Rules `reports` + test Rules (C), hoặc Function `submitReport` + Rules + test (B) | Chủ dự án chốt phương án, rồi deploy |
 | L2 | Nối `reportGatewayProvider` ở release (bỏ `null`), thông báo thành công chỉ khi máy chủ nhận; mã báo cáo thật | L1 |
 | L3 | Lối vào báo cáo: menu bình luận, hàng thành viên, menu ghi chú; điền sẵn gói (không nội dung) | L2 |
 | L4 | Chặn cục bộ: ẩn bình luận/@/thông báo của người bị chặn; dòng "Người đã chặn" | L3 |
