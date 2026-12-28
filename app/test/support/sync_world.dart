@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:best_note/data/comments/cloud_comments_repository.dart';
+import 'package:best_note/data/comments/comments.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/drift/drift_calendar_repository.dart';
@@ -63,7 +65,7 @@ class Step {
 }
 
 const _kinds = {
-  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'renameFolder': 3, 'newTemplate': 2, 'editTemplate': 2, 'delTemplate': 1, 'undoTemplate': 1, 'delFolder': 1,
+  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'renameFolder': 3, 'newTemplate': 2, 'editTemplate': 2, 'delTemplate': 1, 'undoTemplate': 1, 'comment': 6, 'reply': 6, 'editComment': 6, 'delComment': 4, 'resolveComment': 3, 'delFolder': 1,
   'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
@@ -275,6 +277,7 @@ class Device {
         world.tagAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.folderAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.templateAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
+        world.comments.removeWhere((_, v) => v.devices.contains(name));
         world.deleted.removeWhere((_, v) => v.wid == shared && v.device == name);
       }
     } catch (e) {
@@ -305,6 +308,122 @@ class World {
 
   /// Tên, màu thư mục người dùng đã đổi.
   final folderAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
+
+  /// Bình luận đã ghi được vào máy: mã → ghi chú, người viết, lời của từng lần viết và những máy đã viết.
+  final comments = <String, ({String noteId, String uid, List<String> bodies, Set<String> devices})>{};
+  final deletedComments = <String>{};
+
+  CloudCommentsRepository commentsOf(Device d) {
+    final db = d.view(true);
+    return CloudCommentsRepository(store: d.net, wid: shared, uid: d.uid, db: db, outbox: OutboxRecorder(db, now: now, newOpId: id));
+  }
+
+  void wrote(Device d, String commentId, String noteId, String body) {
+    final old = comments[commentId];
+    comments[commentId] = (noteId: noteId, uid: d.uid, bodies: [...?old?.bodies, body], devices: {...?old?.devices, d.name});
+  }
+
+  Future<void> _comment(Device d, Step s, String kind) async {
+    if (roles[d.uid] == 'viewer' || roles[d.uid] == null) return; // giao diện ẩn nút
+    if ((await d.view(true).notes.listActive()).isEmpty) await _write(d, Step('create', s.device, true, s.a, s.b), 'create');
+    final notes = await d.view(true).notes.listActive();
+    if (notes.isEmpty) return;
+    final repo = commentsOf(d);
+    var note = notes[s.a % notes.length];
+    var threads = await repo.load(note.id);
+    // Sửa, xóa: chọn ghi chú có lời của chính mình.
+    if (kind == 'editComment' || kind == 'delComment') {
+      for (final n in notes) {
+        final found = [for (final t in await repo.load(n.id)) if (t.comments.any((c) => c.authorId == d.uid && !c.deleted)) t];
+        if (found.isNotEmpty) {
+          (note, threads) = (n, found);
+          break;
+        }
+      }
+    }
+    threads.sort((x, y) => x.id.compareTo(y.id));
+    final body = 'bl‹${_n++}›';
+    if (kind == 'comment' || threads.isEmpty) {
+      if (kind != 'comment' && kind != 'reply') return;
+      final tid = id();
+      await repo.save(CommentThread(id: tid, noteId: note.id, blockId: note.doc.blocks.isEmpty ? 'b' : note.doc.blocks.first.id, quote: 'q', createdAt: now(), comments: [Comment(id: tid, authorId: d.uid, body: body, createdAt: now())]));
+      wrote(d, tid, note.id, body);
+      return;
+    }
+    final t = threads[s.b % threads.length];
+    if (kind == 'reply') {
+      final cid = id();
+      await repo.save(t.copyWith(comments: [...t.comments, Comment(id: cid, authorId: d.uid, body: body, createdAt: now())]));
+      wrote(d, cid, note.id, body);
+    } else if (kind == 'resolveComment') {
+      await repo.save(CommentThread(id: t.id, noteId: note.id, blockId: t.blockId, quote: t.quote, createdAt: t.createdAt, comments: t.comments, resolved: !t.resolved));
+    } else {
+      final mine = [for (final c in t.comments) if (c.authorId == d.uid && !c.deleted) c];
+      if (mine.isEmpty) return;
+      final c = mine[(s.a >> 3) % mine.length];
+      final next = kind == 'delComment' ? c.copyWith(body: '', deleted: true) : c.copyWith(body: body);
+      await repo.save(t.copyWith(comments: [for (final x in t.comments) x.id == c.id ? next : x]));
+      if (kind == 'delComment') {
+        deletedComments.add(c.id);
+      } else {
+        wrote(d, c.id, note.id, body);
+      }
+    }
+  }
+
+  /// Luồng bình luận người dùng thấy trên [d] (mạng lành).
+  Future<List<String>> threadsOn(Device d, String noteId) async => [
+        for (final t in await commentsOf(d).load(noteId))
+          '${t.id} ${t.resolved} ${[for (final c in t.comments) '${c.id}:${c.deleted ? '(xóa)' : c.body}']}',
+      ]..sort();
+
+  Future<String?> _checkComments() async {
+    final held = <String>{}; // mã bình luận còn ở mục bị từ chối hay xung đột: có lý do
+    for (final d in devices) {
+      for (final status in [OutboxStatus.rejected, OutboxStatus.conflict]) {
+        for (final o in await d.view(true).outbox.byStatus(status)) {
+          if (o.entity == 'comment') held.add(o.entityId);
+        }
+      }
+    }
+    for (final d in devices) {
+      final stuckNotes = {for (final status in [OutboxStatus.rejected, OutboxStatus.conflict]) for (final o in await d.view(true).outbox.byStatus(status)) if (o.entity == 'note') o.entityId};
+      for (final o in await d.view(true).outbox.byStatus(OutboxStatus.pending)) {
+        if (o.entity == 'comment' && stuckNotes.contains((jsonDecode(o.payload) as Map)['noteId'])) held.add(o.entityId);
+      }
+    }
+    final seen = <String, int>{};
+    for (final MapEntry(key: cid, value: c) in comments.entries) {
+      final doc = await server.get('workspaces/$shared/notes/${c.noteId}/comments/$cid');
+      final note = await server.get('workspaces/$shared/notes/${c.noteId}');
+      if (held.contains(cid) || note == null || note['purged'] == true) continue;
+      // Trả lời của một luồng mà bình luận gốc còn bị giữ thì cũng chờ theo.
+      if (doc == null) {
+        if (held.isNotEmpty) continue;
+        return 'mất bình luận $cid (${c.bodies.last}) của ghi chú ${c.noteId}';
+      }
+      if (deletedComments.contains(cid)) {
+        if (doc['deleted'] != true) return 'bình luận $cid đã xóa mà máy chủ vẫn còn: ${doc['body']}';
+        continue;
+      }
+      if (!c.bodies.contains(doc['body'])) return 'bình luận $cid mang lời lạ: ${doc['body']}';
+      if (c.devices.length == 1 && doc['body'] != c.bodies.last) return 'bình luận $cid mất lần sửa cuối của ${c.devices.single}: ${doc['body']} thay vì ${c.bodies.last}';
+      seen['${doc['body']}'] = (seen['${doc['body']}'] ?? 0) + 1;
+    }
+    final twice = seen.entries.where((e) => e.value > 1);
+    if (twice.isNotEmpty) return 'bình luận bị nhân đôi: ${twice.first.key}';
+    for (final noteId in {for (final c in comments.values) c.noteId}) {
+      List<String>? first;
+      for (final d in devices) {
+        if (roles[d.uid] == null || await d.view(true).notes.byId(noteId) == null) continue;
+        d.net.heal();
+        final mine = [for (final line in await threadsOn(d, noteId)) if (!held.any(line.contains)) line];
+        first ??= mine;
+        if (jsonEncode(mine) != jsonEncode(first)) return 'bình luận của $noteId hiện khác nhau:\n  ${d.name}: $mine\n  máy trước: $first';
+      }
+    }
+    return null;
+  }
 
   /// Mô tả, màu, tên mẫu người dùng đã đổi.
   final templateAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
@@ -425,6 +544,12 @@ class World {
     final d = devices[s.device];
     log.add('$s');
     switch (s.kind) {
+      case 'comment' || 'reply' || 'editComment' || 'delComment' || 'resolveComment':
+        try {
+          await _comment(d, s, s.kind);
+        } catch (e) {
+          log.add('  không bình luận được: $e');
+        }
       case 'sync':
         d.net.heal();
         // Đa phần mạng tốt; thỉnh thoảng đứt từ một lượt gọi, mất một phản hồi, hay bị từ chối cả lượt.
@@ -793,6 +918,9 @@ class World {
       }
     }
 
+    final comment = await _checkComments();
+    if (comment != null) return comment;
+
     // 2. Hàng đợi rỗng hoặc có lý do; 3. các máy giống nhau (trừ bản ghi còn chờ người dùng quyết).
     final held = <String>{};
     for (final d in devices) {
@@ -806,6 +934,11 @@ class World {
           }
         }
         for (final o in await d.view(s).outbox.byStatus(OutboxStatus.pending)) {
+          // Bình luận đợi thao tác tạo ghi chú của nó (vì máy chủ từ chối bình luận của ghi chú chưa có).
+          if (o.entity == 'comment' && stuck.contains('note ${(jsonDecode(o.payload) as Map)['noteId']}')) {
+            held.add(o.entityId);
+            continue;
+          }
           if (!stuck.contains('${o.entity} ${o.entityId}')) return '${d.name}: còn thao tác chờ không lý do: ${o.entity} ${o.kind.name} ${o.entityId} ${o.lastError ?? ''}';
         }
       }
