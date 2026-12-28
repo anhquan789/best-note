@@ -14,7 +14,7 @@ import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspa
 final openRoleRefreshProvider = Provider<void Function(Map<String, String> roles)>((ref) => (roles) {
       final uid = ref.read(cloudAdminUidProvider), wid = ref.read(currentWorkspaceIdProvider);
       if (uid == null || wid.isEmpty || isPersonalWorkspaceId(wid)) return;
-      final role = WorkspaceRole.values.asNameMap()[roles[wid]];
+      final role = WorkspaceRole.fromCloud(roles[wid]);
       if (role == null || ref.read(currentRoleProvider) == role) return;
       ref.read(currentRoleProvider.notifier).set(role);
       final prefs = ref.read(sharedPreferencesProvider);
