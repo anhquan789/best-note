@@ -21,6 +21,8 @@ Bản dùng thử và bản thật (release) có chung các gateway: báo cáo, 
 | Nhóm Hỗ trợ: "Liên hệ… báo cáo lạm dụng" | email hỗ trợ prod là `null` (ẩn), báo cáo chưa gửi được | **Sai** → "Trợ giúp, phiên bản app, điều khoản, có gì mới" |
 | Nhóm Quyền riêng tư: "…dữ liệu của tôi"; mục "Quyền riêng tư và dữ liệu của tôi — Xem, tải về hoặc xóa dữ liệu của bạn" | `privacy_page.dart` chỉ có: chia sẻ dữ liệu sử dụng, báo lỗi, tính năng tắt, chính sách, giới thiệu; xuất dữ liệu ở không gian làm việc, xóa ở Hồ sơ | **Sai** → "Chia sẻ dữ liệu sử dụng, báo lỗi, chính sách", tiêu đề "Quyền riêng tư" |
 | Mục Trợ giúp: "FAQ, liên hệ hỗ trợ" | khối liên hệ chỉ hiện khi có email (dev/staging) | **Sai ở prod** → "Câu hỏi thường gặp" |
+| Điều khoản › Liên hệ: "Gửi email và kèm số phiên bản…" | `AppEnv.prod.supportEmail` = null, không có địa chỉ nào để gửi | **Sai ở prod** → `authLegalS1TextNoEmail` |
+| Bảo mật › Đăng nhập trên máy mới: "thấy nó trong danh sách thiết bị và có thể đăng xuất từ xa" | `devicesGatewayProvider` null ở release, hàng thiết bị ẩn | **Sai** → `settingsSecNewDeviceTextNoList` |
 | Giới thiệu: "Bật đồng bộ là mọi người thấy cùng một bản", "khi đã bật đồng bộ, thay đổi tự gửi" | Có điều kiện "bật đồng bộ" | Đúng có điều kiện, giữ |
 | Điều khoản › Xóa tài khoản, điều khoản P4, ghi chú địa điểm, nút ảnh | Đã sửa ở Q366/Q367/Q371 | Giữ |
 

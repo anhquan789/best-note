@@ -202,7 +202,7 @@ class SecurityPage extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppTokens.s1),
                     Text(
-                      context.l10n.settingsSecNewDeviceText,
+                      ref.watch(entryAvailableProvider(Entry.devices)) ? context.l10n.settingsSecNewDeviceText : context.l10n.settingsSecNewDeviceTextNoList,
                       style: ts(t.ink2, AppTokens.tSm, h: 1.45),
                     ),
                     const SizedBox(height: AppTokens.s1),

@@ -32,7 +32,7 @@ List<(String, String)> _tabs(AppLocalizations l) => [('privacy', l.authLegalTabP
 
 const _secIds = <String, List<String>>{'privacy': ['p1', 'p2', 'p3', 'p4'], 'terms': ['t1', 't2', 't3', 't4'], 'support': ['s1', 's2', 's3']};
 
-Map<String, List<_Sec>> _secs(AppLocalizations l) => {
+Map<String, List<_Sec>> _secs(AppLocalizations l, {required bool hasEmail}) => {
   'privacy': [
     _Sec('p1', l.authLegalP1Title, l.authLegalP1Text),
     _Sec('p2', l.authLegalP2Title, l.authLegalP2Text),
@@ -46,7 +46,7 @@ Map<String, List<_Sec>> _secs(AppLocalizations l) => {
     _Sec('t4', l.authLegalT4Title, l.authLegalT4Text),
   ],
   'support': [
-    _Sec('s1', l.authLegalS1Title, l.authLegalS1Text),
+    _Sec('s1', l.authLegalS1Title, hasEmail ? l.authLegalS1Text : l.authLegalS1TextNoEmail),
     _Sec('s2', l.authLegalS2Title, l.authLegalS2Text),
     _Sec('s3', l.authDelInfoTitle, l.authLegalS3Text),
   ],
@@ -87,7 +87,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
 
   void _spy() {
     if (!_scroll.hasClients) return;
-    final list = _secs(context.l10n)[_tab]!;
+    final list = _secs(context.l10n, hasEmail: ref.read(appEnvProvider).supportEmail != null)[_tab]!;
     final vp = _viewport.currentContext?.findRenderObject() as RenderBox?;
     if (vp == null) return;
     final top = vp.localToGlobal(Offset.zero).dy + 24;
@@ -129,7 +129,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final list = _secs(context.l10n)[_tab]!;
+    final list = _secs(context.l10n, hasEmail: ref.watch(appEnvProvider).supportEmail != null)[_tab]!;
     final cur = _current ?? list.first.id;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_current == null) _spy();
