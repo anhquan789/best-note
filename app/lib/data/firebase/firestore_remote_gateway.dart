@@ -402,7 +402,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
   /// Bản máy chủ dạng JSON cho người dùng gộp (BẮT BUỘC có `revision`); chỉ gồm trường nội dung/thuộc tính, không lộ trường nội bộ.
   String _remoteJson(_Kind k, String id, Map<String, Object?> d) {
     if (k != _Kind.note) {
-      return jsonEncode({'id': id, for (final f in k.remoteFields) if (d.containsKey(f)) f: d[f], 'revision': d['revision'] ?? 0});
+      return jsonEncode({'id': id, for (final f in k.remoteFields) if (d.containsKey(f)) f: d[f], if (d['purged'] == true) 'purged': true, 'revision': d['revision'] ?? 0});
     }
     return jsonEncode({
       'id': id,

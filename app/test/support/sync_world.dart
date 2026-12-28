@@ -990,6 +990,8 @@ class World {
         final stuck = <String>{};
         for (final status in [OutboxStatus.conflict, OutboxStatus.rejected]) {
           for (final o in await d.view(s).outbox.byStatus(status)) {
+            // Sự kiện, việc không có màn gỡ xung đột (Q394): mạng lành thì không được còn mục nào.
+            if (status == OutboxStatus.conflict && (o.entity == 'event' || o.entity == 'task')) return '${d.name}: ${o.entity} ${o.entityId} kẹt ở trạng thái xung đột (${o.kind.name})';
             stuck.add('${o.entity} ${o.entityId}');
             held.addAll(o.entityId.split('|'));
           }

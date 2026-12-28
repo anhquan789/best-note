@@ -246,7 +246,7 @@ void main() {
       expect(a.name, 'A');
     });
 
-    test('thao tác sự kiện không có bản gốc (thao tác cũ): không tự gộp, chờ người dùng — không mất dữ liệu', () async {
+    test('thao tác sự kiện không có bản gốc (thao tác cũ): trường tôi gửi thắng, không kẹt vì không có màn gỡ (Q394)', () async {
       final (a, b, id) = await eventPair();
       await a.calendar.updateEvent((await a.db.events.byId(id))!.copyWith(title: 'A'));
       await a.sync();
@@ -254,9 +254,10 @@ void main() {
       await b.db.events.upsert(eb.copyWith(title: 'B', revision: eb.revision + 1));
       await b.db.outbox.enqueue(OutboxOp(opId: 'cu', entity: 'event', entityId: id, kind: OutboxKind.update, payload: '{"id":"e1","title":"B"}', baseRevision: eb.revision, createdAt: DateTime.utc(2026)));
       final r = await b.sync();
-      expect(r.conflicts, 1);
-      expect((await b.db.outbox.counts()).conflict, 1);
+      expect(r.autoMerged, 1);
+      expect((await b.db.outbox.counts()).total, 0);
       expect((await b.db.events.byId(id))!.title, 'B');
+      expect(serverOf('event', id)['title'], 'B', reason: 'sửa đổi của tôi tới được máy chủ');
     });
   });
 
