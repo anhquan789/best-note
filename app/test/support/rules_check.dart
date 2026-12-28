@@ -7,13 +7,14 @@ import 'package:best_note/data/firebase/doc_store.dart';
 /// quyền theo vai và người dùng (kho không biết ai đang ghi). Danh sách trường ĐỌC THẲNG từ tệp Rules: đổi Rules là phép kiểm đổi theo; Rules
 /// đổi cách viết làm không đọc được thì [load] ném, không lặng lẽ bỏ kiểm.
 class RulesCheck {
-  RulesCheck._(this._shapes, this._comment, this._deletionFlag);
+  RulesCheck._(this._shapes, this._comment, this._deletionFlag, this._writers, this._commenters, this._admins, this._personalFields, this._memberFields);
 
   /// Bộ sưu tập con của không gian → (trường cho phép, trường bắt buộc, có `casMeta`).
   final Map<String, ({Set<String> only, Set<String> all, bool cas, Set<String> strings, Set<String> lists})> _shapes;
   final ({Set<String> create, Set<String> author, Set<String> resolve, Set<String> reattach, int body, int quote, int id}) _comment;
 
   final String _deletionFlag;
+  final Set<String> _writers, _commenters, _admins, _personalFields, _memberFields;
 
   static RulesCheck load([String path = '../firebase/firestore.rules']) => parse(File(path).readAsStringSync());
 
@@ -48,7 +49,11 @@ class RulesCheck {
     int limit(String name) => int.parse(RegExp(r'size\(\) <= (\d+)').firstMatch(function(name))?[1] ?? broken('giới hạn của $name'));
     final quote = RegExp(r'quote\.size\(\) <= (\d+)').firstMatch(function('commentAnchor'))?[1] ?? broken('giới hạn quote');
     final flag = RegExp(r"data\.get\('(\w+)', null\) != null").firstMatch(function('accountDeleting'))?[1] ?? broken('cờ xóa tài khoản');
-    return RulesCheck._(shapes, (create: keys(block, 'hasOnly'), author: affected('authorEdit'), resolve: affected('resolveEdit'), reattach: affected('reattachEdit'), body: limit('commentBody'), quote: int.parse(quote), id: limit('shortId')), flag);
+    Set<String> roles(String name) => quoted(RegExp(r'role\(wid\) in \[([^\]]*)\]').firstMatch(function(name))?[1] ?? broken('vai của $name'));
+    Set<String> created(String match) => keys(RegExp('match $match \\{.*?allow (update|delete)', dotAll: true).firstMatch(rules)?[0] ?? broken('match $match'), 'hasOnly');
+    final personal = created(r'/workspaces/\{wid\}'), member = created(r'/members/\{uid\}');
+    if (personal.isEmpty || member.isEmpty) broken('trường không gian cá nhân');
+    return RulesCheck._(shapes, (create: keys(block, 'hasOnly'), author: affected('authorEdit'), resolve: affected('resolveEdit'), reattach: affected('reattachEdit'), body: limit('commentBody'), quote: int.parse(quote), id: limit('shortId')), flag, roles('canWrite'), roles('canComment'), roles('canAdmin'), personal, member);
   }
 
   /// Dùng làm [InMemoryDocStore.defaultCheck].
@@ -86,6 +91,64 @@ class RulesCheck {
   /// `accountDeleting(wid)` của Rules: không gian cá nhân và hồ sơ chủ đã đặt cờ xóa tài khoản (không kiểm được AI đang xóa).
   bool _accountDeleting(String wid, Map<String, Object?>? Function(String path) read) =>
       wid.startsWith('p_') && read('users/${wid.substring(2)}')?[_deletionFlag] != null;
+
+  static const _data = ['notes', 'events', 'tasks', 'tags', 'templates', 'eventNotes', 'folders'];
+
+  String? _role(String uid, String wid, Map<String, Object?>? Function(String path) read) => read('workspaces/$wid/members/$uid')?['role'] as String?;
+
+  bool _pendingDelete(String uid, String wid, Map<String, Object?>? Function(String path) read) =>
+      wid != 'p_$uid' && (read('workspaces/$wid')?.containsKey('deleteAt') ?? false);
+
+  /// `allow read` của Rules cho tài liệu HOẶC bộ sưu tập [path], người đọc [uid].
+  bool canRead(String uid, String path, Map<String, Object?>? Function(String path) read) {
+    final p = path.split('/');
+    if (p.first == 'users') return p.length >= 2 && p[1] == uid && (p.length == 2 || p[2] == 'memberships');
+    if (p.first != 'workspaces' || p.length < 2) return false;
+    final wid = p[1], role = _role(uid, wid, read);
+    if (p.length == 2) return role != null || wid == 'p_$uid';
+    if (p[2] == 'invites' || p[2] == 'audit') return _admins.contains(role);
+    if (p.length <= 4) return role != null && (p[2] == 'members' || _data.contains(p[2]));
+    return role != null && p[2] == 'notes' && const ['updates', 'snapshots', 'comments'].contains(p[4]);
+  }
+
+  /// `allow write` của Rules theo người ghi [uid] (hình dạng tài liệu do [check] lo). [readAfter]: tài liệu sau cả lô. Trả lý do từ chối.
+  String? denyWrite(String uid, DocWrite w, Map<String, Object?>? before, Map<String, Object?>? after, Map<String, Object?>? Function(String path) read, Map<String, Object?>? Function(String path) readAfter) {
+    final p = w.path.split('/');
+    String? allow(bool ok, String why) => ok ? null : why;
+    if (p.first == 'users') return allow(p.length == 2 && p[1] == uid, 'chỉ ghi hồ sơ của mình');
+    if (p.first != 'workspaces') return 'không ai ghi';
+    final wid = p[1], role = _role(uid, wid, read), mine = wid == 'p_$uid';
+    final writes = _writers.contains(role) && !_pendingDelete(uid, wid, read);
+    final deleting = _accountDeleting(wid, read) && mine;
+    bool exactly(Set<String> fields) => after!.length == fields.length && fields.every(after.containsKey);
+    if (p.length == 2) {
+      if (after == null) return allow(deleting, 'chỉ xóa không gian khi đang xóa tài khoản');
+      if (before != null) return allow(mine && {for (final k in {...before.keys, ...after.keys}) if (before[k] != after[k]) k}.difference(const {'name'}).isEmpty, 'chỉ đổi tên không gian của mình');
+      return allow(mine && exactly(_personalFields) && after['ownerUid'] == uid && after['plan'] == 'free' && after['kind'] == 'personal' && w.data['createdAt'] is ServerTimestamp && readAfter('workspaces/$wid/members/$uid') != null, 'tạo không gian sai');
+    }
+    if (p.length == 4 && p[2] == 'members') {
+      if (after == null) return allow(deleting && p[3] == uid, 'chỉ gỡ chính mình khi xóa tài khoản');
+      return allow(before == null && mine && p[3] == uid && read('workspaces/$wid') == null && readAfter('workspaces/$wid') != null && exactly(_memberFields) && after['role'] == 'owner' && w.data['joinedAt'] is ServerTimestamp, 'không tự thêm, không tự đổi vai');
+    }
+    if (p.length == 4 && _data.contains(p[2])) {
+      if (after == null) return allow(deleting || writes, 'vai ${role ?? 'người ngoài'} không được xóa');
+      if (!writes) return 'vai ${role ?? 'người ngoài'} không được ghi';
+      return allow(p[2] == 'folders' || after['updatedBy'] == uid, 'updatedBy phải là người ghi');
+    }
+    if (p.length == 6 && p[2] == 'notes') {
+      final note = 'workspaces/$wid/notes/${p[3]}';
+      if (after == null) return 'không xóa cứng';
+      if (p[4] == 'updates') return allow(before == null && writes, 'không được ghi updates');
+      if (p[4] == 'snapshots') return allow(writes && read(note)?['purged'] != true && (before != null || after['by'] == uid), 'không được ghi phiên bản');
+      if (p[4] != 'comments') return 'không ai ghi';
+      if (!_commenters.contains(role) || _pendingDelete(uid, wid, read)) return 'vai ${role ?? 'người ngoài'} không được bình luận';
+      if (before == null) return allow(after['by'] == uid, 'by phải là người ghi');
+      if (w.data.containsKey('body') || w.data.containsKey('deleted')) return allow(before['by'] == uid, 'chỉ tác giả sửa lời');
+      if (w.data.containsKey('resolvedBy')) return allow(after['resolvedBy'] == null || after['resolvedBy'] == uid, 'resolvedBy phải là người ghi');
+      return null;
+    }
+    return 'không ai ghi';
+  }
 
   String? format(Map<String, Object?> d) => d.containsKey('format') && d['format'] != 'blocksV1' ? 'format lạ' : null;
 

@@ -3,6 +3,8 @@ import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/workspace/functions_gateway.dart';
 
+import 'rules_user_store.dart';
+
 /// Máy chủ giả của các hàm không gian chung (`functions/src`: createWorkspace, createInvite, previewInvite, acceptInvite, setMemberRole,
 /// removeMember, leaveWorkspace, syncMemberProfile), chạy trên một [DocStore] DÙNG CHUNG cho mọi máy. Mỗi máy lấy một cổng [as] gắn với uid
 /// của người đang đăng nhập (hàm thật đọc uid từ `request.auth`). Luật phân quyền chép từ `roles.ts`; hàm thật được kiểm riêng bằng
@@ -30,11 +32,11 @@ class FakeCloud {
     for (final sub in ['notes', 'folders', 'tags', 'events', 'tasks', 'members', 'invites']) {
       final docs = await store.list('workspaces/$wid/$sub', limit: 1000);
       if (sub == 'members') {
-        await store.commit([for (final d in docs) DocWrite.delete('users/${d.id}/memberships/$wid')]);
+        await store.seed([for (final d in docs) DocWrite.delete('users/${d.id}/memberships/$wid')]);
       }
-      await store.commit([for (final d in docs) DocWrite.delete(d.path)]);
+      await store.seed([for (final d in docs) DocWrite.delete(d.path)]);
     }
-    await store.commit([DocWrite.delete('workspaces/$wid')]);
+    await store.seed([DocWrite.delete('workspaces/$wid')]);
   }
 
   String _id(String prefix) => '$prefix${++_seq}';
@@ -208,123 +210,43 @@ class _Gateway implements FunctionsGateway {
   }
 }
 
-/// Kho của MỘT người: bọc kho chung và chặn như `firestore.rules` cho không gian chung: đọc cần là thành viên; ghi dữ liệu (ghi chú, thư mục,
-/// thẻ, sự kiện, việc...) cần vai owner/admin/editor; thành viên và lời mời chỉ Functions ghi (Functions ghi thẳng vào kho chung nên không
-/// qua lớp này). Không gian cá nhân `p_<uid>` và `users/<uid>` chỉ chính chủ. Bị chặn thì ném [DocPermissionDenied] như Firestore.
+/// Kho của MỘT người đang đăng nhập ở một máy: quyền theo vai của `firestore.rules` ([RulesUserStore]), thêm trạng thái mất mạng.
+/// Functions giả ghi thẳng vào kho chung nên không qua lớp này.
 class RulesDocStore implements LiveDocStore, PagedDocStore {
   RulesDocStore(this._base, this._uid, this._offline);
   final InMemoryDocStore _base;
   final Set<String> _offline;
   final String? Function() _uid;
 
-  static const _writers = {'owner', 'admin', 'editor'};
-  static const _functionsOnly = {'members', 'invites', 'audit'};
-
-  String get _me => _uid() ?? '';
-
-  Future<void> _check(String path, {required bool write}) async {
-    if (_offline.contains(_me)) throw const DocUnavailable();
-    final parts = path.split('/');
-    if (parts.first == 'users') {
-      if (parts.length > 1 && parts[1] == _me && !(write && parts.length > 2 && (parts[2] == 'memberships' || parts[2] == 'limits'))) return;
-      throw DocPermissionDenied(op: write ? 'write' : 'read', path: path);
-    }
-    if (parts.first != 'workspaces' || parts.length < 2) return;
-    final wid = parts[1];
-    if (wid.startsWith('p_')) {
-      if (wid == 'p_$_me') return;
-      throw DocPermissionDenied(op: write ? 'write' : 'read', path: path);
-    }
-    final role = (await _base.get('workspaces/$wid/members/$_me'))?['role'] as String?;
-    if (role == null) throw DocPermissionDenied(op: write ? 'write' : 'read', path: path);
-    if (!write) return;
-    final sub = parts.length > 2 ? parts[2] : '';
-    if (parts.length == 2 || _functionsOnly.contains(sub) || !_writers.contains(role)) throw DocPermissionDenied(op: 'write', path: path);
-  }
-
-  String _coll(String c) => '$c/_';
-
-  @override
-  Future<Map<String, Object?>?> get(String path) async {
-    await _check(path, write: false);
-    return _base.get(path);
+  RulesUserStore get _mine {
+    final me = _uid() ?? '';
+    if (_offline.contains(me)) throw const DocUnavailable();
+    return RulesUserStore(_base, me);
   }
 
   @override
-  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async {
-    await _check(_coll(collectionPath), write: false);
-    return _base.where(collectionPath, field, isEqualTo);
-  }
+  Future<Map<String, Object?>?> get(String path) async => _mine.get(path);
 
   @override
-  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
-    await _check(_coll(collectionPath), write: false);
-    return _base.pageByUpdated(collectionPath, after: after, limit: limit);
-  }
+  Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async => _mine.where(collectionPath, field, isEqualTo);
 
   @override
-  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async {
-    await _check(_coll(collectionPath), write: false);
-    return _base.list(collectionPath, limit: limit);
-  }
+  Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async => _mine.pageByUpdated(collectionPath, after: after, limit: limit);
 
   @override
-  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
-    await _check(_coll(collectionPath), write: false);
-    return _base.pageById(collectionPath, afterId: afterId, limit: limit);
-  }
+  Future<List<DocSnap>> list(String collectionPath, {required int limit}) async => _mine.list(collectionPath, limit: limit);
+
+  @override
+  Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async => _mine.pageById(collectionPath, afterId: afterId, limit: limit);
 
   @override
   Stream<List<DocSnap>> watch(String collectionPath, {required int limit}) async* {
-    await _check(_coll(collectionPath), write: false);
-    yield* _base.watch(collectionPath, limit: limit);
+    yield* _mine.watch(collectionPath, limit: limit);
   }
 
   @override
-  Future<void> commit(List<DocWrite> writes) async {
-    for (final w in writes) {
-      await _check(w.path, write: true);
-    }
-    return _base.commit(writes);
-  }
+  Future<void> commit(List<DocWrite> writes) async => _mine.commit(writes);
 
   @override
-  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
-    // Ghi trong giao dịch kiểm đồng bộ: nạp trước vai của mình ở mọi không gian chung.
-    final roles = <String, String>{
-      for (final m in await _base.list('users/$_me/memberships', limit: 500)) m.id: '${m.data['role']}',
-    };
-    return _base.runTransaction((txn) => body(_Txn(this, txn, roles)));
-  }
-
-  void _checkTxnWrite(String path, Map<String, String> roles) {
-    if (_offline.contains(_me)) throw const DocUnavailable();
-    final parts = path.split('/');
-    if (parts.first != 'workspaces' || parts.length < 3) throw DocPermissionDenied(op: 'write', path: path);
-    final wid = parts[1];
-    if (wid.startsWith('p_')) {
-      if (wid == 'p_$_me') return;
-      throw DocPermissionDenied(op: 'write', path: path);
-    }
-    if (!_writers.contains(roles[wid]) || _functionsOnly.contains(parts[2])) throw DocPermissionDenied(op: 'write', path: path);
-  }
-}
-
-class _Txn implements DocTxn {
-  _Txn(this.s, this.t, this.roles);
-  final RulesDocStore s;
-  final DocTxn t;
-  final Map<String, String> roles;
-
-  @override
-  Future<Map<String, Object?>?> get(String path) async {
-    await s._check(path, write: false);
-    return t.get(path);
-  }
-
-  @override
-  void set(String path, Map<String, Object?> data, {bool merge = true}) {
-    s._checkTxnWrite(path, roles);
-    t.set(path, data, merge: merge);
-  }
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async => _mine.runTransaction(body);
 }
