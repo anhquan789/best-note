@@ -66,6 +66,6 @@ class DriftTemplatesRepository implements TemplatesRepository, TemplateStyler {
         for (var i = 0; i < ids.length; i++) {
           await (db.update(db.templateRows)..where((r) => r.id.equals(ids[i]) & r.workspaceId.equals(db.workspaceId))).write(TemplateRowsCompanion(position: Value(i)));
         }
-        await outbox?.record(entity: 'template', entityId: template.id, kind: OutboxKind.create, payload: templatePayload(template, index: ids.indexOf(template.id)), baseRevision: -1);
+        await outbox?.record(entity: 'template', entityId: template.id, kind: OutboxKind.create, payload: {...templatePayload(template, index: ids.indexOf(template.id)), 'restore': true}, baseRevision: -1);
       });
 }
