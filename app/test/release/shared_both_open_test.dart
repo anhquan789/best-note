@@ -14,8 +14,6 @@ import 'package:best_note/data/providers/cloud_workspace_providers.dart';
 import 'package:best_note/data/providers/local_migration_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
-import 'package:best_note/data/providers/workspace_guard_providers.dart';
-import 'package:best_note/data/providers/database_providers.dart' show appDatabaseProvider;
 import 'package:best_note/core/state/app_state.dart' show currentRoleProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
 import 'package:best_note/data/repositories/workspace_admin_repository.dart' show WorkspaceAdminException;
@@ -353,28 +351,84 @@ void main() {
       expect(await snapshot(c), of([]), reason: '[$code] không gian mới chưa có gì, và không lẫn dữ liệu cá nhân');
 
 
-      // B đang mở app ở không gian chung, đang xem một ghi chú của mình.
+      // B đang mở app ở không gian chung, trên màn sửa một ghi chú của mình; Lan (máy kia, đang mở cùng lúc) là lệnh thẳng lên máy chủ giả.
       await addData(c, 'B');
       await sync(c);
-      final a = cloud.as(() => 'uid-1'); // máy của Lan, đang mở cùng lúc
-      Future<String> roleNow() async => ((await T(store.get('workspaces/$wid/members/uid-2')))?['role'] ?? 'gone') as String;
-      c.read(routerProvider).go('/notes/edit/n-B');
-      await settle(10);
-      debugPrint('S1 loc=${loc(c)} role=${c.read(currentRoleProvider)}');
-      await tester.enterText(find.byType(EditableText).last, 'go truoc khi bi go');
-      await a.call('removeMember', {'workspaceId': wid, 'targetUid': 'uid-2'});
-      for (var k = 0; k < 2; k++) {
-        await sync(c);
-        for (var q = 0; q < 6; q++) {
+      final a = cloud.as(() => 'uid-1'), b = cloud.as(() => 'uid-2');
+      Future<void> pump(int n) async {
+        for (var k = 0; k < n; k++) {
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
           await tester.pump(const Duration(milliseconds: 200));
-          final seen = [for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? ''].where((t) => t.contains(l.wsLostNoticeUnknown) || t.contains(l.wsLostNotice('Team'))).toList();
-          if (seen.isNotEmpty) debugPrint('NOTICE seen: $seen');
         }
-        debugPrint('S4.$k loc=${loc(c)} ws=${c.read(currentWorkspaceIdProvider)} role=${c.read(currentRoleProvider)} notice=${c.read(workspaceNoticeProvider)} lostUnsent=${c.read(lostUnsentProvider)} lost=${c.read(lostWorkspaceIdsProvider)} gone=${find.text(l.edEdRejectedTitle).evaluate().length} exc=${tester.takeException()}');
       }
-      final texts = [for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? ''];
-      debugPrint('S4 texts=${texts.where((t) => t.length > 12).take(12).toList()}');
+
+      List<String> allText() => [for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? ''];
+      bool shows(String s) => allText().any((t) => t.contains(s));
+      c.read(routerProvider).go('/notes/edit/n-B');
+      await settle(10);
+      expect(c.read(currentRoleProvider), WorkspaceRole.editor);
+      expect(find.text(l.edEdBannerViewer), findsNothing);
+
+      // ── S1. B đang gõ; Lan hạ B xuống chỉ xem: vai ở máy theo, màn sửa khóa, chữ đang gõ không mất và được báo.
+      await tester.enterText(find.byType(EditableText).last, 'dang go do');
+      await a.call('setMemberRole', {'workspaceId': wid, 'targetUid': 'uid-2', 'role': 'viewer'});
+      await pump(6); // lưu tự động xong
+      await sync(c);
+      await sync(c);
+      await pump(6);
+      expect(c.read(currentRoleProvider), WorkspaceRole.viewer, reason: '[$code] B thấy mình bị hạ vai khi đang mở app');
+      expect(find.text(l.edEdBannerViewer), findsOneWidget, reason: '[$code] màn sửa báo chỉ xem');
+      for (final e in tester.widgetList<EditableText>(find.byType(EditableText))) {
+        expect(e.readOnly, isTrue, reason: '[$code] ô nhập khóa sau khi bị hạ vai');
+      }
+      final kept = (await T(c.read(noteDocumentsRepositoryProvider).load('n-B')))!;
+      expect(kept.blocks.map((x) => x.text).join(), contains('dang go do'), reason: '[$code] chữ đang gõ còn trên máy');
+      expect('${await T(store.get('workspaces/$wid/notes/n-B'))}', isNot(contains('dang go do')), reason: '[$code] máy chủ không nhận chữ của người chỉ xem');
+      expect((await T(c.read(rejectedOpIdsProvider.future)))!, isNotEmpty, reason: '[$code] thay đổi bị từ chối được giữ để sao chép');
+      expect(find.text(l.edEdRejectedTitle), findsOneWidget, reason: '[$code] người dùng được báo thay đổi bị từ chối');
+      expect(tester.takeException(), isNull);
+
+      // ── S2. Lan nâng B lại làm người sửa rồi chuyển quyền chủ cho B: B thành chủ ngay ở lượt đồng bộ kế tiếp.
+      await a.call('setMemberRole', {'workspaceId': wid, 'targetUid': 'uid-2', 'role': 'editor'});
+      await sync(c);
+      await pump(4);
+      expect(c.read(currentRoleProvider), WorkspaceRole.editor, reason: '[$code] được nâng vai thì sửa được lại');
+      await a.call('transferOwnership', {'workspaceId': wid, 'targetUid': 'uid-2'});
+      await sync(c);
+      await pump(4);
+      expect(c.read(currentRoleProvider), WorkspaceRole.owner, reason: '[$code] B thành chủ sở hữu khi đang mở app');
+      expect((await T(store.get('workspaces/$wid')))!['ownerUid'], 'uid-2');
+      expect(tester.takeException(), isNull);
+      // B chuyển lại cho Lan; vai của B hạ xuống quản trị viên.
+      await b.call('transferOwnership', {'workspaceId': wid, 'targetUid': 'uid-1'});
+      await sync(c);
+      await pump(4);
+      expect(c.read(currentRoleProvider), WorkspaceRole.admin, reason: '[$code] chuyển quyền đi thì B là quản trị viên');
+      await a.call('setMemberRole', {'workspaceId': wid, 'targetUid': 'uid-2', 'role': 'editor'});
+      await sync(c);
+
+      // ── S3. B đang gõ dở ở màn sửa; Lan gỡ B: B được báo, về không gian cá nhân, màn sửa không kẹt, chữ giữ lại được thành ghi chú mới.
+      await tester.enterText(find.byType(EditableText).last, 'chu truoc khi bi go');
+      await a.call('removeMember', {'workspaceId': wid, 'targetUid': 'uid-2'});
+      var told = false;
+      for (var k = 0; k < 3 && !told; k++) {
+        await sync(c);
+        for (var q = 0; q < 6; q++) {
+          await pump(1);
+          told |= shows(l.wsLostNotice('Team'));
+        }
+      }
+      expect(told, isTrue, reason: '[$code] B được báo đã không còn ở không gian');
+      expect(c.read(currentWorkspaceIdProvider), localWorkspaceId, reason: '[$code] B về không gian cá nhân');
+      expect(tester.takeException(), isNull);
+      expect(find.text(l.edGoneKeep), findsOneWidget, reason: '[$code] màn sửa cho giữ chữ thành ghi chú mới');
+      await tester.tap(find.text(l.edGoneKeep));
+      await settle(10);
+      await settle(10);
+      debugPrint('KEEP loc=${loc(c)} ws=${c.read(currentWorkspaceIdProvider)} texts=${allText().where((t) => t.length > 3).take(14).toList()} exc=${tester.takeException()}');
+      final mine = (await T(c.read(notesRepositoryProvider).loadNotes()))!.notes;
+      expect(mine.any((n) => n.preview.contains('chu truoc khi bi go') || n.title.contains('chu truoc khi bi go')), isTrue, reason: '[$code] chữ chưa gửi thành ghi chú mới ở không gian cá nhân: ${mine.map((n) => n.title)}');
+      expect(tester.takeException(), isNull);
       await close();
     });
   }
