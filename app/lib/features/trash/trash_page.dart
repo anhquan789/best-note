@@ -25,7 +25,7 @@ import '../../core/state/haptics.dart';
 import '../../l10n/l10n.dart';
 import '../../data/trash/trash_deleter.dart';
 import '../../data/providers/members_providers.dart';
-import '../../data/models/member.dart';
+import '../../data/providers/workspace_peers.dart' show authorDirectoryProvider;
 
 /// SCR-NOTE-TRASH — thùng rác giữ 30 ngày. Khôi phục: từ Người chỉnh sửa; xóa vĩnh viễn: từ Quản trị viên và cần mạng.
 /// Trạng thái: default, empty, loading, error, ngoại tuyến, chỉ xem.
@@ -97,7 +97,7 @@ class TrashPage extends ConsumerWidget {
     final folderNames = {for (final f in ref.watch(foldersProvider).asData?.value ?? const <Folder>[]) f.id: f.name};
     final now = watchToday(ref);
     final meId = ref.watch(meIdProvider);
-    final members = ref.watch(membersProvider).asData?.value ?? const <Member>[];
+    final members = ref.watch(authorDirectoryProvider).members.values.toList();
     // Mục đã hết hạn (kể cả khi màn hình mở qua nửa đêm) không hiện nữa.
     final items = (trash.asData?.value ?? const <TrashedNote>[]).where((n) => !n.isExpired(now)).toList();
     final notifier = ref.read(trashProvider.notifier);

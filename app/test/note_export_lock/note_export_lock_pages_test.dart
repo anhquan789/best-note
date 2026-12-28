@@ -1,10 +1,12 @@
 import 'package:best_note/core/utils/note_time.dart';
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/export/markdown.dart';
+import 'package:best_note/data/export/note_export.dart';
 import 'package:best_note/data/fake/fake_app_lock_service.dart';
 import 'package:best_note/data/fake/fake_note_file_sink.dart';
 import 'package:best_note/data/models/note.dart';
@@ -43,17 +45,28 @@ class _Notes implements NotesRepository {
   Future<NotesSnapshot> loadNotes() async => NotesSnapshot(notes: [item('n1')]);
 }
 
+/// Bảng chia sẻ mở lâu (người dùng chưa chọn xong).
+class _HeldSink extends FakeNoteFileSink {
+  final gate = Completer<void>();
+  @override
+  Future<bool> share(ExportedNote file, {Rect? origin}) async {
+    final r = await super.share(file, origin: origin);
+    await gate.future;
+    return r;
+  }
+}
+
 late FakeAppLockService svc;
 late FakeNoteFileSink sink;
 late ProviderContainer container;
 
-Future<void> pumpWith(WidgetTester tester, Widget home, {bool release = false, Map<String, Object> prefs = const {}, double scale = 1, Object? docError}) async {
+Future<void> pumpWith(WidgetTester tester, Widget home, {bool release = false, Map<String, Object> prefs = const {}, double scale = 1, Object? docError, FakeNoteFileSink? useSink}) async {
   await tester.binding.setSurfaceSize(const Size(402, 874));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
   svc = FakeAppLockService();
-  sink = FakeNoteFileSink();
+  sink = useSink ?? FakeNoteFileSink();
   container = ProviderContainer(overrides: [
     sharedPreferencesProvider.overrideWithValue(sp),
     notesRepositoryProvider.overrideWithValue(_Notes()),
@@ -137,6 +150,20 @@ void main() {
       expect(find.textContaining('hop-ke-hoach-quy-4.txt'), findsOneWidget);
       await tapKey(tester, 'ex-again');
       expect(find.byKey(const Key('ex-create')), findsOneWidget);
+      await unmount(tester);
+    });
+
+    testWidgets('bấm Chia sẻ hai lần khi bảng chia sẻ đang mở: chỉ mở một bảng (Q392)', (tester) async {
+      final held = _HeldSink();
+      await pumpWith(tester, const NoteExportPage(noteId: 'n1'), useSink: held);
+      await tapKey(tester, 'ex-create');
+      await tapKey(tester, 'ex-share');
+      await tapKey(tester, 'ex-share');
+      expect(held.shared, hasLength(1));
+      held.gate.complete();
+      await tester.pump(const Duration(milliseconds: 100));
+      await tapKey(tester, 'ex-share');
+      expect(held.shared, hasLength(2));
       await unmount(tester);
     });
 

@@ -34,7 +34,7 @@ void main() {
     await auth.signUpWithEmail(email, pw);
     uid = auth.currentUser!.id;
     store = InMemoryDocStore();
-    await store.commit([
+    await store.seed([
       DocWrite.set('users/$uid', {'name': 'Lan'}),
       DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}),
       DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}),
@@ -105,7 +105,7 @@ void main() {
       auth = FirebaseAuthRepository(gw, providers: {AuthProviderKind.apple: apple});
       await auth.signIn(AuthProviderKind.apple);
       uid = auth.currentUser!.id;
-      await store.commit([
+      await store.seed([
         DocWrite.set('users/$uid', {'name': 'Lan'}),
         DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}),
         DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}),

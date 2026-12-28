@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../../core/utils/inline_spans.dart';
 import '../meeting/meeting_notes.dart';
 import '../models/calendar_event.dart';
@@ -48,6 +50,11 @@ Map<String, Object?> eventPayload(CalendarEvent e) => {
 Map<String, Object?> taskSyncPayload(DayTask t) => {'dueDate': null, 'dueUtc': null, 'tz': null, 'remindMinutes': null, ...taskPayload(t)};
 
 Map<String, Object?> eventSyncPayload(CalendarEvent e) => {'startDate': null, 'endDate': null, 'startUtc': null, 'endUtc': null, 'tz': null, 'rrule': null, ...eventPayload(e)};
+
+/// Thao tác SỬA chỉ mang trường người dùng đổi ([after] khác [before]), kèm mã: trường không đổi có thể đang mang giá trị của bản app mới hơn mà máy
+/// này đọc không hết (Q388), gửi lại là ghi đè mất.
+Map<String, Object?> changedFields(Map<String, Object?> after, Map<String, Object?> before) =>
+    {'id': after['id'], for (final e in after.entries) if (jsonEncode(e.value) != jsonEncode(before[e.key])) e.key: e.value};
 
 /// Thao tác TẠO cho bản ghi đã có thuộc tính (nhân bản, giữ thành ghi chú mới): nội dung kèm thẻ, màu, biểu tượng khác mặc định.
 Map<String, Object?> noteCreatePayload(NoteRecord r) => {

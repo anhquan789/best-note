@@ -224,7 +224,7 @@ class _WsSettingsPageState extends ConsumerState<WsSettingsPage> {
 
     return Material(
       type: MaterialType.transparency,
-      child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings/workspace', title: context.l10n.wsAdminSettingsTitle, children: [BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      child: SubpageScaffold(backLabel: context.l10n.wsAdminBack, fallbackRoute: '/settings', title: context.l10n.wsAdminSettingsTitle, children: [BusyLock(busy: _busy, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (offline) Padding(padding: EdgeInsets.only(bottom: AppTokens.s3), child: ConnectivityBanner(kind: BannerKind.offline, message: context.l10n.wsAdminOfflineSettings, margin: EdgeInsets.zero)),
         if (noOwner) ...[
           Container(

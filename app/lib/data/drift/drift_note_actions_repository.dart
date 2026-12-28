@@ -49,27 +49,32 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
   @override
   Future<void> moveToFolder(String id, String folderId) => db.transaction(() async {
         final n = await _active(id);
+        // Giữ nguyên không phải là đổi: gửi đi thì đè mất thay đổi thật của máy khác (Q377). Cũng vậy với thẻ và kiểu bên dưới.
+        if (n.doc.folderId == folderId) return;
         await db.notes.moveToFolder(id, folderId);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'folderId': folderId}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'folderId': folderId}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 
   @override
   Future<void> setTags(String id, List<String> tagIds) => db.transaction(() async {
         final n = await _active(id);
         final tags = tagIds.toSet().toList();
+        if (tags.length == n.tagIds.length && tags.every(n.tagIds.contains)) return;
         await db.notes.setTags(id, tags);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 
   @override
   Future<void> setStyle(String id, {required int colorIndex, required String icon}) => db.transaction(() async {
         final n = await _active(id);
         final s = normalizeNoteStyle(colorIndex, icon);
+        final changed = <String, Object?>{if (s.colorIndex != n.colorIndex) 'colorIndex': s.colorIndex, if (s.icon != n.icon) 'icon': s.icon};
+        if (changed.isEmpty) return;
         await db.notes.setStyle(id, s.colorIndex, s.icon);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': s.colorIndex, 'icon': s.icon}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: changed, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 
   @override
@@ -90,6 +95,6 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         await db.notes.softDelete(id, by: by, at: at);
         await db.notes.setPinned(id, false);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'deletedAt': at.toIso8601String(), 'deletedBy': by}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'deletedAt': at.toIso8601String(), 'deletedBy': by}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 }

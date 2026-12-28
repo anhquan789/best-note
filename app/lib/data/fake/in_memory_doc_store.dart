@@ -2,9 +2,19 @@ import 'dart:async';
 
 import '../firebase/doc_store.dart';
 
+/// Kiểm một lần ghi như Security Rules: [before] là tài liệu đang có (null = chưa có), [write] là lần ghi, [after] là tài liệu sau khi ghi (null =
+/// xóa), [read] đọc tài liệu khác (kể cả lần ghi trước trong cùng lô). Trả lý do từ chối, hoặc null nếu cho ghi.
+typedef DocWriteCheck = String? Function(DocWrite write, Map<String, Object?>? before, Map<String, Object?>? after, Map<String, Object?>? Function(String path) read);
+
 /// Kho tài liệu trong bộ nhớ, cùng hợp đồng với bản Emulator (test chung ở `test/data/firebase/doc_store_contract.dart`).
 class InMemoryDocStore implements LiveDocStore, PagedDocStore {
-  InMemoryDocStore({DateTime Function()? now}) : _now = now ?? (() => DateTime.now().toUtc());
+  InMemoryDocStore({DateTime Function()? now, this.checked = true}) : _now = now ?? (() => DateTime.now().toUtc());
+
+  /// Kiểm như Rules cho mọi kho trong bộ nhớ (test bật ở `flutter_test_config.dart`, Q393). Null = không kiểm.
+  static DocWriteCheck? defaultCheck;
+
+  /// false: kho này không kiểm (bài cố ý dựng dữ liệu sai).
+  final bool checked;
   final DateTime Function() _now;
   final _docs = <String, Map<String, Object?>>{};
 
@@ -120,6 +130,29 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
       if (!w.isDelete && _nested(w.data)) throw DocInvalid(w.path); // như Firestore: cả lô không được ghi
     }
     final stamp = _now();
+    final check = checked ? defaultCheck : null;
+    if (check != null) {
+      // Cả lô được hay cả lô bị từ chối, như Firestore.
+      final staged = <String, Map<String, Object?>?>{};
+      Map<String, Object?>? current(String path) => staged.containsKey(path) ? staged[path] : _docs[path];
+      for (final w in writes) {
+        final before = current(w.path);
+        final data = w.isDelete ? null : <String, Object?>{if (w.merge) ...?before, for (final e in w.data.entries) e.key: e.value is ServerTimestamp ? stamp : e.value};
+        final refusal = check(w, before, data, current);
+        if (refusal != null) throw DocPermissionDenied(op: 'write', path: '${w.path} ($refusal)');
+        staged[w.path] = data;
+      }
+    }
+    _apply(writes, stamp);
+  }
+
+  /// Đọc ngay (không chờ) cho phép kiểm quyền của test: phải xong trước khi lô được ghi.
+  Map<String, Object?>? peek(String path) => _docs[path];
+
+  /// Dựng dữ liệu máy chủ cho test, bỏ qua [defaultCheck] (như "Bearer owner" của Emulator).
+  Future<void> seed(List<DocWrite> writes) async => _apply(writes, _now());
+
+  void _apply(List<DocWrite> writes, DateTime stamp) {
     for (final w in writes) {
       if (w.isDelete) {
         _docs.remove(w.path);

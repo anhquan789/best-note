@@ -192,13 +192,13 @@ void main() {
     test('liên kết tới sự kiện chưa kéo về thì HOÃN (không mất); có sự kiện rồi thì lần kéo sau áp dụng', () async {
       final b = Device('B', store);
       final key = eventNoteKey(const EventNoteLink(eventId: 'e1', occurrenceStartUtc: null, noteId: 'n1'));
-      await store.commit([DocWrite.set('workspaces/p_u1/eventNotes/${encodeEventNoteDocId(key)}', {'eventId': 'e1', 'occurrenceUtc': null, 'noteId': 'n1', 'purged': false, 'updatedAt': serverTimestamp, 'updatedBy': 'u1'})]);
+      await store.seed([DocWrite.set('workspaces/p_u1/eventNotes/${encodeEventNoteDocId(key)}', {'eventId': 'e1', 'occurrenceUtc': null, 'noteId': 'n1', 'purged': false, 'updatedAt': serverTimestamp, 'updatedBy': 'u1'})]);
       final r = await b.pull.pull();
       expect(r.skipped, 1);
       expect(await b.db.eventNotes.all(), isEmpty);
       expect(await b.db.syncDeferred.all('eventNotes'), [encodeEventNoteDocId(key)]);
       // Sự kiện và ghi chú tới sau.
-      await store.commit([
+      await store.seed([
         DocWrite.set('workspaces/p_u1/events/e1', {'title': 'Họp', 'allDay': false, 'startUtc': '2026-12-20T02:00:00.000Z', 'endUtc': '2026-12-20T03:00:00.000Z', 'tz': 'UTC', 'revision': 1, 'lastBumps': 1, 'opIds': <Object?>[], 'updatedAt': serverTimestamp, 'updatedBy': 'u1', 'purged': false}),
         DocWrite.set('workspaces/p_u1/notes/n1', {'title': 'N', 'blocks': <Object?>[], 'revision': 1, 'lastBumps': 1, 'opIds': <Object?>[], 'updatedAt': serverTimestamp, 'updatedBy': 'u1', 'purged': false}),
       ]);
@@ -246,7 +246,7 @@ void main() {
 
     test('tài liệu hỏng (thiếu trường bắt buộc) bị bỏ qua, không làm hỏng cả trang', () async {
       final b = Device('B', store);
-      await store.commit([
+      await store.seed([
         DocWrite.set('workspaces/p_u1/events/hong', {'allDay': false, 'purged': false, 'updatedAt': serverTimestamp}),
         DocWrite.set('workspaces/p_u1/tags/hong', {'purged': false, 'updatedAt': serverTimestamp}),
         DocWrite.set('workspaces/p_u1/tags/tot', {'name': 'tot', 'colorIndex': 1, 'purged': false, 'updatedAt': serverTimestamp}),

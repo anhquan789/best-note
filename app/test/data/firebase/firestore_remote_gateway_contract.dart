@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:best_note/data/db/outbox_op.dart';
+import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/sync/remote_gateway.dart';
@@ -16,6 +17,9 @@ OutboxOp op(String entity, String id, OutboxKind kind, Object payload, {String? 
       baseRevision: base,
       createdAt: DateTime.utc(2026, 12, 16),
     );
+
+/// Dựng dữ liệu máy chủ (tài liệu chỉ có vài trường): kho giả bỏ qua phép kiểm Rules, Emulator ghi bằng "Bearer owner".
+Future<void> _seed(DocStore s, List<DocWrite> writes) => s is InMemoryDocStore ? s.seed(writes) : s.commit(writes);
 
 /// Hợp đồng của [FirestoreRemoteGateway] trên một [DocStore] bất kỳ (bộ nhớ, và Emulator ở job CI `emulator`).
 void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? skip}) {
@@ -90,14 +94,14 @@ void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? sk
       expect(await doc('folders/ghost'), isNull);
     });
 
-    Future<void> seedNotes() => store.commit([
-          DocWrite.set('$base/notes/n1', {'folderId': 'f1', 'revision': 3, 'trashedAt': null}),
-          DocWrite.set('$base/notes/n2', {'folderId': 'f1', 'revision': 0, 'trashedAt': null}),
-          DocWrite.set('$base/notes/n3', {'folderId': 'other', 'revision': 5, 'trashedAt': null}),
+    Future<void> seedNotes() => _seed(store, [
+          DocWrite.set('$base/notes/n1', {'folderId': 'f1', 'revision': 3, 'opIds': <Object?>[], 'trashedAt': null}),
+          DocWrite.set('$base/notes/n2', {'folderId': 'f1', 'revision': 0, 'opIds': <Object?>[], 'trashedAt': null}),
+          DocWrite.set('$base/notes/n3', {'folderId': 'other', 'revision': 5, 'opIds': <Object?>[], 'trashedAt': null}),
         ]);
 
     test('xóa thư mục: mỗi ghi chú được sửa theo đúng quy tắc của Rules (revision mới = cũ + lastBumps), kể cả ghi chú từng gộp nhiều lần sửa (Q234)', () async {
-      await store.commit([
+      await _seed(store, [
         DocWrite.set('$base/notes/g1', {'folderId': 'f1', 'revision': 3, 'lastBumps': 2, 'opIds': ['a'], 'trashedAt': null}),
         DocWrite.set('$base/notes/g2', {'folderId': 'f1', 'revision': 1, 'lastBumps': 1, 'opIds': ['b'], 'trashedAt': null}),
       ]);
@@ -112,7 +116,7 @@ void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? sk
 
     test('giữ (Q234): xóa/gộp thẻ và sắp xếp thư mục chỉ ghi chính bản ghi của chúng, không sửa tài liệu ghi chú nào (kể cả tombstone)', () async {
       await seedNotes();
-      await store.commit([DocWrite.set('$base/notes/gone', {'folderId': 'f1', 'tagIds': ['t1'], 'revision': 2, 'purged': true})]);
+      await _seed(store, [DocWrite.set('$base/notes/gone', {'folderId': 'f1', 'tagIds': ['t1'], 'revision': 2, 'purged': true})]);
       Future<Map<String, Map<String, Object?>?>> notes() async => {for (final id in ['n1', 'n2', 'n3', 'gone']) id: await doc('notes/$id')};
       final before = await notes();
       await gw.push(op('tag', 't1', OutboxKind.create, {'id': 't1', 'name': 'a', 'colorIndex': 0}));
@@ -125,7 +129,7 @@ void gatewayContract(String name, Future<DocStore> Function() fresh, {Object? sk
 
     test('xóa thư mục không đụng tới ghi chú đã xóa hẳn (tombstone): Rules cấm sửa tài liệu purged nên chạm vào sẽ bị từ chối mãi (Q229)', () async {
       await seedNotes();
-      await store.commit([DocWrite.set('$base/notes/gone', {'folderId': 'f1', 'revision': 2, 'purged': true, 'trashedAt': null})]);
+      await _seed(store, [DocWrite.set('$base/notes/gone', {'folderId': 'f1', 'revision': 2, 'purged': true, 'trashedAt': null})]);
       await gw.push(op('folder', 'f1', OutboxKind.create, {'id': 'f1', 'name': 'A', 'colorIndex': 0}));
       expect(await gw.push(op('folder', 'f1', OutboxKind.delete, {'notesToTrash': false})), isA<PushOk>());
       final gone = (await doc('notes/gone'))!;

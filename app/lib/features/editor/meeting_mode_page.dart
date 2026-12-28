@@ -27,7 +27,6 @@ import '../../data/providers/database_providers.dart';
 import '../../data/providers/silent_reload.dart';
 import '../../data/providers/meeting_mode_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
-import '../../data/providers/workspace_guard_providers.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import '../../data/providers/members_providers.dart';
 import 'meeting_mode_sheets.dart';
@@ -144,13 +143,12 @@ class _MeetingModePageState extends ConsumerState<MeetingModePage> {
 
   /// Ghi chú đã bị xóa hẳn: giữ nội dung (kèm phần chưa ghi được) thành ghi chú mới.
   Future<void> _keepAsNew() async {
-    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi.
-    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw const DocumentException('', noAccess: true);
+    final repo = ref.read(keepTextRepositoryProvider)(_wid, _repo);
     var doc = _doc!;
     for (final p in _pending) {
       doc = p.edit(doc);
     }
-    final copy = await _repo.create(doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
+    final copy = await repo.create(doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
     if (!mounted) return;
     _pending.clear();
     setState(() => _allowPop = true);

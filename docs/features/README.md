@@ -31,6 +31,7 @@
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
 | [auth-google](auth-google/README.md) | Đăng nhập Google thật — lát 2: adapter google_sign_in, URL scheme iOS theo flavor, Android |  |  |
 | [auth-providers](auth-providers/README.md) | Đăng nhập Google/Apple — lát 1: cổng nhà cung cấp, lỗi có kiểu, liên kết, nút trên màn đăng nhập |  |  |
+| [author-names-offline](author-names-offline/README.md) | Tên người viết ở không gian chung khi không có mạng (Q385) |  |  |
 | [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
 | [calendar-default-view](calendar-default-view/README.md) | Kiểu xem mặc định của Lịch | WP-19 |  |
 | [calendar-editor-shortcuts](calendar-editor-shortcuts/README.md) | Q89: phím tắt màn Lịch (và phần soạn thảo) | WP-15/WP-08/WP-02 | `SCR-SET-SHORTCUTS`, `SCR-CAL-MONTH` |
@@ -91,6 +92,7 @@
 | [export-estimated-size](export-estimated-size/README.md) | Q74: khối "Dung lượng ước tính" ở màn Xuất dữ liệu | WP-15 | `SCR-SET-EXPORT` |
 | [export-file-sink](export-file-sink/README.md) | Xuất ghi chú ra tệp thật ở bản release |  |  |
 | [export-import-limits](export-import-limits/README.md) | Xuất dữ liệu: báo trước phần không nhập lại được (Q345) |  |  |
+| [export-share-once](export-share-once/README.md) | Bấm "Chia sẻ" hai lần chỉ mở một hộp chia sẻ (Q392) |  |  |
 | [find-replace-tables](find-replace-tables/README.md) | Q271: tìm và thay thế trong ô bảng |  |  |
 | [firebase-config](firebase-config/README.md) | Cấu hình Firebase theo flavor |  |  |
 | [firebase-emulator-rules](firebase-emulator-rules/README.md) | Nền Firebase: .firebaserc đúng project và chạy test Rules bằng Emulator |  |  |
@@ -154,11 +156,13 @@
 | [invite-deep-link](invite-deep-link/README.md) | Liên kết mời dạng scheme riêng của app (Q194, phần còn lại của A4) |  |  |
 | [ios-notifications-share-setup](ios-notifications-share-setup/README.md) | Cấu hình iOS cho thông báo và chia sẻ tệp (+ kiểm tra Android) |  |  |
 | [keep-rejected-personal](keep-rejected-personal/README.md) | Không còn quyền sửa: giữ bản của mình ở không gian cá nhân |  |  |
+| [keep-text-after-removal](keep-text-after-removal/README.md) | "Giữ thành ghi chú mới" sau khi bị gỡ khỏi không gian (Q386) |  |  |
 | [kept-damaged-files](kept-damaged-files/README.md) | Bản dữ liệu hỏng được giữ lại (Q340) |  |  |
 | [large-text-auth](large-text-auth/README.md) | Màn đăng nhập/pháp lý ở cỡ chữ 200% |  |  |
 | [large-text-profile](large-text-profile/README.md) | Hồ sơ ở cỡ chữ lớn (200%) |  |  |
 | [legal-delete-truth](legal-delete-truth/README.md) | "Trước khi xóa" nói đủ, điều khoản không còn nút giả (Q371) |  |  |
 | [legal-draft-wording](legal-draft-wording/README.md) | Màn điều khoản: bỏ mã nội bộ, ghi chú bản nháp đúng (Q367) |  |  |
+| [live-role](live-role/README.md) | Vai của mình theo máy chủ khi app đang mở (Q386) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |
 | [local-migration-settings](local-migration-settings/README.md) | Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức |  |  |
@@ -202,6 +206,7 @@
 | [orphan-attachment-files](orphan-attachment-files/README.md) | Dọn tệp đính kèm mồ côi trên máy |  |  |
 | [outbox-coalesce](outbox-coalesce/README.md) | Gộp thao tác outbox `update` liên tiếp |  |  |
 | [outbox-stuck-op](outbox-stuck-op/README.md) | Q274: một thay đổi lỗi không giữ cả hàng đợi |  |  |
+| [own-note-author](own-note-author/README.md) | Ghi chú của chính mình không còn hiện "Thành viên cũ" |  |  |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
 | [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |
 | [parity-audit-3](parity-audit-3/README.md) | Đối chiếu prototype và app, đợt 3 (soạn thảo cộng tác, lịch gắn ghi chú, Google Calendar, cài đặt mở rộng) | WP-19 |  |
@@ -259,11 +264,13 @@
 | [settings-quick-chips](settings-quick-chips/README.md) | Cài đặt: chip nhanh đúng thứ tự prototype và làm đúng việc | WP-19 | `SCR-SET-HOME` |
 | [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
+| [shared-note-author](shared-note-author/README.md) | Ghi chú của người khác ở không gian chung không hiện "Thành viên cũ" |  |  |
 | [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
 | [small-label-polish](small-label-polish/README.md) | Ba lỗi chữ nhỏ: tên không gian ở màn hẹp, nút liên kết mời, ngày sự kiện |  |  |
 | [start-fresh-after-damage](start-fresh-after-damage/README.md) | Bắt đầu với dữ liệu trống sau khi tệp dữ liệu hỏng (Q336) |  |  |
 | [state-block-center](state-block-center/README.md) | Khối trạng thái nằm giữa màn (Q246) |  |  |
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
+| [subpage-toast](subpage-toast/README.md) | Thông báo ở các màn con hiện ra |  |  |
 | [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
 | [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |
 | [sync-error-log-release](sync-error-log-release/README.md) | Lỗi đồng bộ ở bản release không lộ uid (Q166) |  |  |
@@ -314,5 +321,6 @@
 | [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
 | [workspace-info-real](workspace-info-real/README.md) | Đổi tên, màu không gian chung và đồng bộ tên hiển thị |  |  |
 | [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |
+| [ws-settings-back](ws-settings-back/README.md) | "Quay lại" ở Cài đặt không gian làm việc về đúng chỗ (Q397) |  |  |
 | [ws-settings-header-card](ws-settings-header-card/README.md) | Cài đặt không gian: thẻ đầu trang gộp avatar, tên, số thành viên, vai trò, ô tên và bảng màu | WP-19 | `SCR-WS-SETTINGS` |
 | [ws-settings-rows-wired](ws-settings-rows-wired/README.md) | Cài đặt không gian: nối hai hàng "Liên kết mời" và "Xuất dữ liệu" | WP-19 | `SCR-WS-SETTINGS` |

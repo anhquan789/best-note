@@ -39,8 +39,11 @@ class OutboxDao {
     // mới mất không dấu vết (Q370). Xếp thành thao tác mới.
     if (last.status != OutboxStatus.pending.index || _inFlight.contains(last.opId) || _wasSent(last)) return false;
     if (last.kind != OutboxKind.update.index && last.kind != OutboxKind.create.index) return false;
+    // Lệnh tạo lại sau khi hoàn tác xóa có thể bị bỏ để giữ bản máy khác (Q391): lần sửa sau phải nằm riêng để không mất theo.
+    if (_isRestore(last)) return false;
     final merged = _mergePayload(last.payload, op.payload);
-    if (merged == null) return false;
+    // Rules từ chối một lần ghi gánh quá [maxBumps] lần sửa (gõ lâu khi mất mạng): lần sửa này mở thao tác mới.
+    if (merged == null || _splitBumps(merged).$2 > maxBumps) return false;
     await (_db.update(_t)..where((r) => r.opId.equals(last.opId))).write(OutboxRowsCompanion(payload: Value(merged)));
     return true;
   }
@@ -69,20 +72,47 @@ class OutboxDao {
       payload = payload == null ? null : _mergePayload(payload, next);
     }
     if (payload == null) return false;
+    // Nội dung phải nằm hết trong thao tác đầu mới hết "quá lớn", còn số lần tăng vượt mức Rules nhận thì chia cho các thao tác theo sau.
+    var (clean, left) = _splitBumps(payload);
+    if (left > maxBumps) {
+      payload = jsonEncode({...jsonDecode(clean) as Map<String, Object?>, bumpsKey: maxBumps});
+      left -= maxBumps;
+    } else {
+      left = 0;
+    }
     await (_db.delete(_t)..where((r) => r.opId.isIn([for (final r in later) r.opId]))).go();
     await (_db.update(_t)..where((r) => r.opId.equals(stuck.opId))).write(OutboxRowsCompanion(payload: Value(payload), status: Value(OutboxStatus.pending.index), attempts: const Value(0), nextAttemptAt: const Value(null), lastError: const Value(null)));
+    var base = (stuck.baseRevision < 0 ? 0 : stuck.baseRevision) + maxBumps;
+    for (var part = 0; left > 0; part++) {
+      final bumps = left > maxBumps ? maxBumps : left;
+      await enqueue(OutboxOp(
+        opId: part == 0 ? op.opId : '${op.opId}-$part',
+        entity: op.entity,
+        entityId: op.entityId,
+        kind: OutboxKind.update,
+        payload: jsonEncode({...jsonDecode(_splitBumps(op.payload).$1) as Map<String, Object?>, bumpsKey: bumps}),
+        baseRevision: base,
+        createdAt: op.createdAt,
+        baseDoc: op.baseDoc,
+      ));
+      base += bumps;
+      left -= bumps;
+    }
     return true;
   }
 
   /// Khóa dành riêng trong payload ĐÃ LƯU để nhớ số lần sửa đã gộp (không cần đổi lược đồ DB). [_toOp] tách nó ra khỏi payload.
-  static const _bumpsKey = '_bumps';
+  static const bumpsKey = '_bumps';
+
+  /// Số lần tăng revision lớn nhất Rules nhận trong một lần ghi (`casMeta`).
+  static const maxBumps = 100;
 
   static String? _mergePayload(String older, String newer) {
     try {
       final a = jsonDecode(older), b = jsonDecode(newer);
       if (a is Map<String, Object?> && b is Map<String, Object?>) {
-        final bumps = ((a[_bumpsKey] as int?) ?? 1) + ((b[_bumpsKey] as int?) ?? 1);
-        return jsonEncode({...a, ...b, _bumpsKey: bumps});
+        final bumps = ((a[bumpsKey] as int?) ?? 1) + ((b[bumpsKey] as int?) ?? 1);
+        return jsonEncode({...a, ...b, bumpsKey: bumps});
       }
     } catch (_) {}
     return null;
@@ -92,9 +122,9 @@ class OutboxDao {
   static (String, int) _splitBumps(String stored) {
     try {
       final m = jsonDecode(stored);
-      if (m is Map<String, Object?> && m[_bumpsKey] is int) {
-        final bumps = m[_bumpsKey]! as int;
-        return (jsonEncode({...m}..remove(_bumpsKey)), bumps);
+      if (m is Map<String, Object?> && m[bumpsKey] is int) {
+        final bumps = m[bumpsKey]! as int;
+        return (jsonEncode({...m}..remove(bumpsKey)), bumps);
       }
     } catch (_) {}
     return (stored, 1);
@@ -132,7 +162,13 @@ class OutboxDao {
           // Hẹn xa hơn mức lùi tối đa là do giờ máy lúc đặt chạy nhanh: coi như đã tới hạn, không thì kẹt tới hàng năm (Q321).
           (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc()) | r.nextAttemptAt.isBiggerThanValue(now.toUtc().add(retryHorizon))) &
           CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.workspace_id = outbox.workspace_id AND o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)') &
-          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))");
+          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))") &
+          // Xóa thư mục tăng revision của mọi ghi chú trong đó, nên phải chờ thao tác cũ hơn của các ghi chú còn chưa tới lượt (đang xếp sau thao tác
+          // khác của chính nó, hoặc đang lùi giờ thử lại); gửi trước thì máy tự xung đột với chính mình và ghi chú đã xóa hẳn hiện lại. Ghi chú đang
+          // kẹt chờ người dùng quyết thì không giữ.
+          CustomExpression<bool>("(outbox.entity <> 'folder' OR outbox.kind <> ${OutboxKind.delete.index} OR NOT EXISTS (SELECT 1 FROM outbox o4 WHERE o4.workspace_id = outbox.workspace_id AND o4.entity = 'note' AND o4.seq < outbox.seq "
+              "AND (o4.next_attempt_at IS NOT NULL OR EXISTS (SELECT 1 FROM outbox o5 WHERE o5.workspace_id = o4.workspace_id AND o5.entity = 'note' AND o5.entity_id = o4.entity_id AND o5.seq < o4.seq)) "
+              "AND NOT EXISTS (SELECT 1 FROM outbox o6 WHERE o6.workspace_id = o4.workspace_id AND o6.entity = 'note' AND o6.entity_id = o4.entity_id AND o6.status <> ${OutboxStatus.pending.index})))");
     var rows = await (_db.select(_t)
           ..where(sendable)
           ..orderBy([(r) => OrderingTerm.asc(r.seq)])
@@ -166,6 +202,53 @@ class OutboxDao {
   Future<bool> neverSent(String entity, String entityId) async => (await (_db.select(_t)..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId) & r.kind.equals(OutboxKind.create.index))).get())
       .any((r) => !_wasSent(r) && !_inFlight.contains(r.opId));
 
+  /// Ý cuối của người dùng với bản ghi là XÓA: thao tác xếp sau cùng (chờ gửi hay xung đột) là lệnh xóa. Xóa rồi hoàn tác thì không (Q377).
+  Future<bool> endsWithDelete(String entity, String entityId) async {
+    final last = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    return last?.kind == OutboxKind.delete.index;
+  }
+
+  /// Bỏ lệnh xóa của bản ghi nếu nó CHƯA HỀ rời máy (người dùng hoàn tác kịp): máy chủ còn nguyên bản ghi. Trả true nếu đã bỏ.
+  Future<bool> dropUnsentDelete(String entity, String entityId) async {
+    final last = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (last == null || last.kind != OutboxKind.delete.index || last.status != OutboxStatus.pending.index || _wasSent(last) || _inFlight.contains(last.opId)) return false;
+    await markDone(last.opId);
+    return true;
+  }
+
+  static bool _isRestore(OutboxRow r) {
+    if (r.kind != OutboxKind.create.index) return false;
+    // Bản app trước hoàn tác xóa bằng lệnh tạo mang revision cũ, không có dấu (cổng đẩy cũng coi vậy).
+    if (r.baseRevision > 0) return true;
+    try {
+      final p = jsonDecode(r.payload);
+      return p is Map && p['restore'] == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Bản ghi đã bị xóa rồi được hoàn tác (lệnh tạo lại mang dấu `restore`): các lần sửa xếp SAU lệnh đó, cũ trước. null khi không phải vậy hoặc sau
+  /// đó lại bị xóa.
+  Future<List<OutboxOp>?> editsAfterRestore(String entity, String entityId) async {
+    final rows = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.asc(r.seq)]))
+        .get();
+    final at = rows.lastIndexWhere(_isRestore);
+    if (at < 0) return null;
+    final later = rows.sublist(at + 1);
+    return later.every((r) => r.kind == OutboxKind.update.index) ? [for (final r in later) _toOp(r)] : null;
+  }
+
   /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
   Future<void> markDone(String opId) => (_db.delete(_t)..where((r) => r.opId.equals(opId))).go();
 
@@ -185,6 +268,13 @@ class OutboxDao {
   /// Máy chủ từ chối (mất quyền...): kèm lý do, không tự gửi lại.
   Future<void> markRejected(String opId, {required String reason}) =>
       (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(status: Value(OutboxStatus.rejected.index), lastError: Value(reason)));
+
+  /// Đưa mọi thao tác xung đột của các loại [entities] về hàng đợi để gửi lại và gỡ với bản máy chủ mới nhất (Q394: loại không có màn gỡ).
+  Future<void> requeueConflicts(Set<String> entities) async {
+    for (final op in await byStatus(OutboxStatus.conflict)) {
+      if (entities.contains(op.entity)) await requeue(op.opId, baseRevision: op.baseRevision);
+    }
+  }
 
   /// Đưa lại vào hàng đợi (sau khi người dùng xử lý xung đột) với revision mới nhất đã thấy; số lần thử về 0.
   Future<void> requeue(String opId, {required int baseRevision}) => (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(
@@ -231,7 +321,24 @@ class OutboxDao {
     final rows = {
       for (final r in [...await first((_) => const Constant(true)), ...await first((r) => r.entity.equals('event'))]) r.seq: r,
     };
-    return [for (final seq in rows.keys.toList()..sort()) _toOp(rows[seq]!)];
+    return _named([for (final seq in rows.keys.toList()..sort()) rows[seq]!]);
+  }
+
+  /// Tên trên máy của bản ghi mà thao tác [opId] sửa, khi payload không mang tên (xem [_named]).
+  Future<String?> labelOf(String opId) async => (await _named(await (_db.select(_t)..where((r) => r.opId.equals(opId))).get())).firstOrNull?.label;
+
+  /// Thao tác để HIỆN: thẻ, thư mục, mẫu, sự kiện, việc chỉ đổi một phần không mang tên trong payload nên lấy tên trên máy (mã là duy nhất trong mọi không gian).
+  Future<List<OutboxOp>> _named(List<OutboxRow> rows) async {
+    Set<String> ids(String entity) => {for (final r in rows) if (r.entity == entity && r.kind == OutboxKind.update.index) r.entityId};
+    final tags = ids('tag'), folders = ids('folder'), templates = ids('template'), events = ids('event'), tasks = ids('task');
+    final names = <(String, String), String>{
+      if (tags.isNotEmpty) for (final t in await (_db.select(_db.tagRows)..where((t) => t.id.isIn(tags))).get()) ('tag', t.id): t.name,
+      if (folders.isNotEmpty) for (final f in await (_db.select(_db.folderRows)..where((t) => t.id.isIn(folders))).get()) ('folder', f.id): f.name,
+      if (templates.isNotEmpty) for (final t in await (_db.select(_db.templateRows)..where((t) => t.id.isIn(templates))).get()) ('template', t.id): t.name,
+      if (events.isNotEmpty) for (final e in await (_db.select(_db.eventRows)..where((t) => t.id.isIn(events))).get()) ('event', e.id): e.title,
+      if (tasks.isNotEmpty) for (final k in await (_db.select(_db.taskRows)..where((t) => t.id.isIn(tasks))).get()) ('task', k.id): k.title,
+    };
+    return [for (final r in rows) _toOp(r, label: names[(r.entity, r.entityId)])];
   }
 
   /// Số thao tác SỰ KIỆN đang chờ gửi của mọi không gian (đếm trong SQL, không đọc hàng).
@@ -295,13 +402,10 @@ class OutboxDao {
   }
 
   /// Tối đa [limit] thao tác chưa lên máy chủ của mọi không gian, cũ trước.
-  Future<List<OutboxOp>> unsentAll({required int limit}) async => [
-        for (final r in await (_db.select(_t)
-              ..orderBy([(r) => OrderingTerm.asc(r.seq)])
-              ..limit(limit))
-            .get())
-          _toOp(r),
-      ];
+  Future<List<OutboxOp>> unsentAll({required int limit}) async => _named(await (_db.select(_t)
+            ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+            ..limit(limit))
+          .get());
 
   /// Bỏ thời gian chờ lùi của mọi không gian (người dùng bấm gửi ngay).
   Future<void> clearBackoffAll() => _db.customUpdate('UPDATE outbox SET next_attempt_at = NULL', updates: {_t});
@@ -312,12 +416,13 @@ class OutboxDao {
     return OutboxCounts(pending: of(OutboxStatus.pending), conflict: of(OutboxStatus.conflict), rejected: of(OutboxStatus.rejected));
   }
 
-  OutboxOp _toOp(OutboxRow r) {
+  OutboxOp _toOp(OutboxRow r, {String? label}) {
     final (payload, bumps) = _splitBumps(r.payload);
-    return _build(r, payload, bumps);
+    return _build(r, payload, bumps, label);
   }
 
-  OutboxOp _build(OutboxRow r, String payload, int bumps) => OutboxOp(
+  OutboxOp _build(OutboxRow r, String payload, int bumps, String? label) => OutboxOp(
+        label: label,
         bumps: bumps,
         seq: r.seq,
         opId: r.opId,

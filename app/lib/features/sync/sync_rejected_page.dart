@@ -230,24 +230,27 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
                   ),
                 if (loaded.canKeepAsNote) const SizedBox(height: AppTokens.s2),
                 Row(children: [
-                  Expanded(
-                    child: PillButton(
-                      label: context.l10n.syncCopy,
-                      kind: BtnKind.outline,
-                      leading: 'copy',
-                      onTap: _busy
-                          ? null
-                          : () async {
-                              await actions.copy(widget.opId);
-                              if (context.mounted) {
-                                ScaffoldMessenger.of(context)
-                                  ..hideCurrentSnackBar()
-                                  ..showSnackBar(SnackBar(content: Text(context.l10n.syncCopied)));
-                              }
-                            },
+                  // Không có chữ nào (liên kết, lệnh xóa) thì không có gì để chép: nút sẽ đè bảng tạm bằng chuỗi rỗng.
+                  if (loaded.title.isNotEmpty || loaded.lines.isNotEmpty) ...[
+                    Expanded(
+                      child: PillButton(
+                        label: context.l10n.syncCopy,
+                        kind: BtnKind.outline,
+                        leading: 'copy',
+                        onTap: _busy
+                            ? null
+                            : () async {
+                                await actions.copy(widget.opId);
+                                if (context.mounted) {
+                                  ScaffoldMessenger.of(context)
+                                    ..hideCurrentSnackBar()
+                                    ..showSnackBar(SnackBar(content: Text(context.l10n.syncCopied)));
+                                }
+                              },
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: AppTokens.s3),
+                    const SizedBox(width: AppTokens.s3),
+                  ],
                   Expanded(
                     child: PillButton(
                       label: context.l10n.syncDiscard,

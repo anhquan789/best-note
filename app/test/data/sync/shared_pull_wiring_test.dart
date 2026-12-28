@@ -99,7 +99,7 @@ void main() {
   }
 
   Future<void> seedSharedNote(String uid) async {
-    await store.commit([
+    await store.seed([
       DocWrite.set('workspaces/w1', {'name': 'w1', 'ownerUid': 'u2', 'plan': 'free', 'kind': 'shared', 'createdAt': t0}, merge: false),
       DocWrite.set('workspaces/w1/members/u2', {'role': 'owner', 'joinedAt': t0}, merge: false),
       DocWrite.set('workspaces/w1/members/$uid', {'role': 'editor', 'joinedAt': t0}, merge: false),
@@ -121,7 +121,7 @@ void main() {
     final other = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_$uid');
     addTearDown(other.close);
     final doc = NoteDocument(id: 'xa', title: 'Từ máy khác', folderId: '', revision: 1, blocks: const []);
-    await store.commit([DocWrite.set('workspaces/p_$uid/notes/xa', {...documentPayload(doc), 'revision': 1, 'purged': false, 'updatedAt': t0, 'updatedBy': uid}, merge: false)]);
+    await store.seed([DocWrite.set('workspaces/p_$uid/notes/xa', {...documentPayload(doc), 'revision': 1, 'purged': false, 'updatedAt': t0, 'updatedBy': uid}, merge: false)]);
   }
 
   Future<(ProviderContainer, String)> seeded() async {
@@ -155,7 +155,7 @@ void main() {
     await OutboxRecorder(view, now: () => t0, newOpId: () => 'chua-gui').record(entity: 'note', entityId: 'moi', kind: OutboxKind.create, payload: {'id': 'moi', 'title': 'chưa gửi'}, baseRevision: 0);
   }
 
-  Future<void> kick(String uid) => store.commit([DocWrite.delete('workspaces/w1/members/$uid'), DocWrite.delete('users/$uid/memberships/w1')]);
+  Future<void> kick(String uid) => store.seed([DocWrite.delete('workspaces/w1/members/$uid'), DocWrite.delete('users/$uid/memberships/w1')]);
 
   test('đang mở không gian chung thì nó được kéo trước không gian cá nhân', () async {
     final (c, uid, _) = await openShared();

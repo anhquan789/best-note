@@ -107,6 +107,14 @@ Future<void> tapRow(WidgetTester tester, String key) async {
 void main() {
   setUpAll(loadTestFonts);
 
+  testWidgets('"Quay lại" khi trang là trang duy nhất (mở từ liên kết/khôi phục): về /settings, không đứng yên (Q397)', (tester) async {
+    await pump(tester, start: '/settings/workspace');
+    await settle(tester);
+    await tester.tap(find.bySemanticsLabel(vi.wsAdminBack).first);
+    await settle(tester);
+    expect(find.text('SETTINGS'), findsOneWidget);
+  });
+
   testWidgets('chủ sở hữu: "Liên kết mời" mở /settings/members/invite', (tester) async {
     await pump(tester, start: '/settings/workspace');
     await tapRow(tester, 'row-invite-links');

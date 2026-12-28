@@ -1,3 +1,4 @@
+import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/router/guards.dart';
 import 'package:best_note/core/state/prefs.dart';
 import 'package:best_note/core/theme/app_theme.dart';
@@ -5,9 +6,11 @@ import 'package:best_note/data/fake/fake_firebase_auth_gateway.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firebase_auth_repository.dart';
+import 'package:best_note/data/models/member.dart';
 import 'package:best_note/data/providers/account_deletion_providers.dart';
 import 'package:best_note/data/providers/auth_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/data/providers/workspace_peers.dart';
 import 'package:best_note/features/auth/delete/delete_confirm_page.dart';
 import 'package:best_note/features/auth/delete/delete_done_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -52,7 +55,7 @@ void main() {
     await auth.signUpWithEmail(email, pw);
     uid = auth.currentUser!.id;
     store = _FlakyStore();
-    await store.commit([
+    await store.seed([
       DocWrite.set('users/$uid', {'name': 'Lan'}),
       DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}),
       DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}),
@@ -120,7 +123,14 @@ void main() {
     await boot(tester);
     await verify(tester, pw);
     expect(find.text(vi.authDelConfirmVerified), findsOneWidget);
+    // Tên người khác ở các không gian chung mà máy này đã nhớ (Q385) cũng phải mất; của tài khoản khác thì giữ.
+    const other = Member(id: 'b', name: 'Bình', initial: 'B', colorIndex: 0, role: WorkspaceRole.editor);
+    for (final (u, w) in [(uid, 'ws1'), (uid, 'ws2'), ('$uid-khac', 'ws1')]) {
+      await c.read(peersCacheProvider).save(u, w, const [other]);
+    }
     await typeAndConfirm(tester);
+    expect(c.read(sharedPreferencesProvider)!.getKeys().where((k) => k.startsWith('peers.')), hasLength(1));
+    expect(c.read(peersCacheProvider).load('$uid-khac', 'ws1'), isNotEmpty);
     expect(await store.get('workspaces/p_$uid'), isNull);
     expect(await store.get('users/$uid'), isNull);
     expect(auth.currentUser, isNull);

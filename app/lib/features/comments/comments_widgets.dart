@@ -11,7 +11,14 @@ import '../../data/models/note_document.dart';
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n.dart';
 
-String authorName(AppLocalizations l10n, Map<String, Member> members, String id, String meId) => id == meId ? l10n.commentsMe : (members[id]?.name ?? l10n.commentsUnknownAuthor);
+/// Tên người bình luận: mình thì "Bạn"; thành viên thì tên (chưa đặt tên thì "Chưa đặt tên"); không có trong danh sách thì "Thành viên cũ" CHỈ khi
+/// danh sách đã chắc ([sure]), chưa chắc (không mạng, danh sách nhớ lại) thì để trống, không đoán.
+String authorName(AppLocalizations l10n, Map<String, Member> members, String id, String meId, {bool sure = true}) {
+  if (id == meId) return l10n.commentsMe;
+  final m = members[id];
+  if (m != null) return m.name.trim().isEmpty ? l10n.membersPageNoName : m.name;
+  return sure ? l10n.commentsUnknownAuthor : '';
+}
 
 NoteTime commentWhen(DateTime at, DateTime now, String tz) => noteTimeOf(at, now.toUtc(), tz);
 

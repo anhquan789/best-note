@@ -36,15 +36,20 @@ class DriftTemplatesRepository implements TemplatesRepository, TemplateStyler {
 
   @override
   Future<void> rename(String id, String name) => db.transaction(() async {
-        if (!(await db.templates.all()).any((t) => t.id == id)) return;
+        if (!(await db.templates.all()).any((t) => t.id == id && t.name != name)) return;
         await db.templates.rename(id, name);
         await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.update, payload: {'id': id, 'name': name}, baseRevision: -1);
       });
 
   @override
   Future<void> restyle(String id, {required String description, required String icon, required int colorIndex}) => db.transaction(() async {
+        final found = (await db.templates.all()).where((t) => t.id == id);
+        if (found.isEmpty) return;
+        final cur = found.first;
+        final changed = <String, Object?>{if (description != cur.description) 'description': description, if (icon != cur.icon) 'icon': icon, if (colorIndex != cur.colorIndex) 'colorIndex': colorIndex};
+        if (changed.isEmpty) return;
         await db.templates.restyle(id, description: description, icon: icon, colorIndex: colorIndex);
-        await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.update, payload: {'id': id, 'description': description, 'icon': icon, 'colorIndex': colorIndex}, baseRevision: -1);
+        await outbox?.record(entity: 'template', entityId: id, kind: OutboxKind.update, payload: {'id': id, ...changed}, baseRevision: -1);
       });
 
   @override
@@ -61,6 +66,6 @@ class DriftTemplatesRepository implements TemplatesRepository, TemplateStyler {
         for (var i = 0; i < ids.length; i++) {
           await (db.update(db.templateRows)..where((r) => r.id.equals(ids[i]) & r.workspaceId.equals(db.workspaceId))).write(TemplateRowsCompanion(position: Value(i)));
         }
-        await outbox?.record(entity: 'template', entityId: template.id, kind: OutboxKind.create, payload: templatePayload(template, index: ids.indexOf(template.id)), baseRevision: -1);
+        await outbox?.record(entity: 'template', entityId: template.id, kind: OutboxKind.create, payload: {...templatePayload(template, index: ids.indexOf(template.id)), 'restore': true}, baseRevision: -1);
       });
 }

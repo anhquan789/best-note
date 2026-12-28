@@ -134,7 +134,7 @@ void main() {
     test('450 ghi chú, trang 200: ba trang, mỗi trang một giao dịch, con trỏ lưu sau mỗi trang', () async {
       final a = Device('A', store);
       for (var i = 0; i < 450; i++) {
-        await store.commit([DocWrite.set('workspaces/p_u1/notes/n$i', _remoteNote('n$i', 'Ghi chú $i'))]);
+        await store.seed([DocWrite.set('workspaces/p_u1/notes/n$i', _remoteNote('n$i', 'Ghi chú $i'))]);
       }
       final b = Device('B', store);
       final r = await b.pull.pull();
@@ -145,7 +145,7 @@ void main() {
 
     test('mất mạng giữa trang: các trang đã xong được giữ, lần sau tiếp tục từ con trỏ (không kéo lại trang đầu)', () async {
       for (var i = 0; i < 25; i++) {
-        await store.commit([DocWrite.set('workspaces/p_u1/notes/n${i.toString().padLeft(2, '0')}', _remoteNote('n$i', 'Ghi chú $i'))]);
+        await store.seed([DocWrite.set('workspaces/p_u1/notes/n${i.toString().padLeft(2, '0')}', _remoteNote('n$i', 'Ghi chú $i'))]);
       }
       final flaky = _FlakyStore(store, failOnPage: 2);
       final b = Device('B', flaky, pageSize: 10);
@@ -162,7 +162,7 @@ void main() {
     });
 
     test('một tài liệu hỏng giữa trang không làm hỏng cả trang: bỏ qua tài liệu đó, đếm vào skipped, con trỏ vẫn tiến', () async {
-      await store.commit([
+      await store.seed([
         DocWrite.set('workspaces/p_u1/notes/n1', _remoteNote('n1', 'Tốt 1')),
         DocWrite.set('workspaces/p_u1/notes/n2', {'updatedAt': serverTimestamp, 'revision': 'sai', 'title': 5}),
         DocWrite.set('workspaces/p_u1/notes/n3', _remoteNote('n3', 'Tốt 3')),
@@ -287,7 +287,7 @@ void main() {
     });
 
     test('ghi chú khóa (loại khỏi đồng bộ) không bị ghi đè bởi bản từ xa trùng mã', () async {
-      await store.commit([DocWrite.set('workspaces/p_u1/notes/khoa', _remoteNote('khoa', 'Bản từ xa'))]);
+      await store.seed([DocWrite.set('workspaces/p_u1/notes/khoa', _remoteNote('khoa', 'Bản từ xa'))]);
       final b = Device('B', store, excluded: (e, id) => e == 'note' && id == 'khoa');
       await b.db.notes.upsert(note('khoa', title: 'Riêng tư'));
       final r = await b.pull.pull();
@@ -296,7 +296,7 @@ void main() {
     });
 
     test('thẻ chưa có ở máy này và thư mục chưa kéo không làm hỏng khóa ngoài', () async {
-      await store.commit([DocWrite.set('workspaces/p_u1/notes/n1', {..._remoteNote('n1', 'X'), 'folderId': 'chua-co', 'tagIds': ['chua-co-the']})]);
+      await store.seed([DocWrite.set('workspaces/p_u1/notes/n1', {..._remoteNote('n1', 'X'), 'folderId': 'chua-co', 'tagIds': ['chua-co-the']})]);
       final b = Device('B', store);
       final r = await b.pull.pull();
       expect(r.applied, 1);
@@ -351,7 +351,7 @@ void main() {
   test('kéo lần đầu 5.000 ghi chú: đúng số lượng, 25 trang, trong ngân sách (đo thật, in ra)', () async {
     final writes = [for (var i = 0; i < 5000; i++) DocWrite.set('workspaces/p_u1/notes/n${i.toString().padLeft(4, '0')}', _remoteNote('n$i', 'Kế hoạch số $i'))];
     for (var i = 0; i < writes.length; i += 500) {
-      await store.commit(writes.sublist(i, i + 500));
+      await store.seed(writes.sublist(i, i + 500));
     }
     final b = Device('B', store);
     final sw = Stopwatch()..start();

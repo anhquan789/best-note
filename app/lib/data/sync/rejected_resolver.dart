@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../db/app_database.dart';
 import '../drift/attachment_cleanup.dart';
+import '../firebase/firestore_remote_gateway.dart' show encodeEventNoteDocId;
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note_document.dart';
@@ -73,11 +74,14 @@ class RejectedResolver {
         final v = jsonDecode(op.payload);
         final raw = v is Map ? (v['title'] ?? v['name']) : null;
         if (raw is String) title = raw;
+        // Thao tác sửa chỉ mang trường đã đổi (Q376, Q388): không đổi tên thì lấy tên trên máy.
+        if (raw is! String) title = await db.outbox.labelOf(opId) ?? '';
         // Bình luận: lời nằm ở `set.body`; không hiện ra thì người dùng mất chữ khi bấm Bỏ.
         final set = v is Map ? v['set'] : null;
         final body = op.entity == 'comment' && set is Map ? set['body'] : null;
         if (body is String && body.trim().isNotEmpty) lines = body.split('\n');
       } catch (_) {}
+      lines = [...lines, ...await _typedLines(op)];
     }
     return RejectedChange(
       opId: opId,
@@ -87,6 +91,39 @@ class RejectedResolver {
       canKeepAsNote: doc != null,
       isComment: op.entity == 'comment',
     );
+  }
+
+  /// Những gì người dùng đã nhập cho sự kiện, việc, mẫu (Q396), gộp mọi thao tác của bản ghi vì "Bỏ" bỏ tất cả: ngày giờ, địa điểm,
+  /// mô tả, chữ trong các khối. Tên đã là tiêu đề.
+  Future<List<String>> _typedLines(OutboxOp op) async {
+    if (op.entity != 'event' && op.entity != 'task' && op.entity != 'template') return const [];
+    final queued = [for (final s in OutboxStatus.values) ...await db.outbox.byStatus(s)].where((o) => o.entity == op.entity && o.entityId == op.entityId).toList()..sort((a, b) => a.seq.compareTo(b.seq));
+    final p = <String, Object?>{};
+    for (final o in queued) {
+      try {
+        final v = jsonDecode(o.payload);
+        if (v is Map<String, Object?>) p.addAll(v);
+      } catch (_) {}
+    }
+    String? day(Object? v) => v is String && v.length >= 10 ? v.substring(0, 10) : null;
+    String? time(Object? v) {
+      final t = v is String ? DateTime.tryParse(v)?.toLocal() : null;
+      if (t == null) return null;
+      String two(int n) => '$n'.padLeft(2, '0');
+      return '${t.year}-${two(t.month)}-${two(t.day)} ${two(t.hour)}:${two(t.minute)}';
+    }
+
+    String range(String? from, String? to) => from == null ? (to ?? '') : (to == null || to == from ? from : '$from – $to');
+    final blocks = p['blocks'];
+    return [
+      if (op.entity == 'event') range(time(p['startUtc']) ?? day(p['startDate']), time(p['endUtc']) ?? day(p['endDate'])),
+      if (op.entity == 'task') time(p['dueUtc']) ?? day(p['dueDate']) ?? '',
+      for (final key in ['location', 'description'])
+        if (p[key] case final String s) s,
+      if (op.entity == 'template' && blocks is List)
+        for (final b in blocks)
+          if (b is Map && b['text'] is String) b['text']! as String,
+    ].where((l) => l.trim().isNotEmpty).toList();
   }
 
   /// Văn bản thuần để dán đi nơi khác: tiêu đề rồi từng dòng. null khi thao tác không còn bị từ chối.
@@ -111,6 +148,7 @@ class RejectedResolver {
       // Chuyển đính kèm TRƯỚC khi gỡ ghi chú cũ: khóa ngoài xóa theo sẽ cuốn mất hàng đính kèm.
       await _moveAttachments(op.entityId, fresh.id);
       await db.notes.purge(op.entityId);
+      if (op.kind != OutboxKind.create) await db.syncDeferred.add('notes', op.entityId); // ghi chú của máy chủ về lại
       await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: noteCreatePayload(record), baseRevision: 0);
       return fresh.id;
     });
@@ -151,6 +189,38 @@ class RejectedResolver {
     return fresh.id;
   }
 
+  /// Loại có đường kéo về → bộ sưu tập trên máy chủ.
+  static const _collections = {'note': 'notes', 'event': 'events', 'task': 'tasks', 'tag': 'tags', 'template': 'templates', 'folder': 'folders', 'event_note': 'eventNotes'};
+
+  /// Bỏ THAY ĐỔI chứ không bỏ bản của máy chủ (Q396): ghi chú, và bản máy chủ không có (tạo mới bị từ chối, không tìm thấy), thì gỡ khỏi máy;
+  /// rồi nhớ đọc lại để lượt kéo sau đưa bản máy chủ (nếu có) về, kể cả khi con trỏ đã đi qua nó.
+  Future<void> _backToServer(OutboxOp op) async {
+    final collection = _collections[op.entity];
+    if (collection == null) return;
+    final id = op.entityId;
+    if (op.entity == 'note' || op.kind == OutboxKind.create || (op.lastError?.endsWith('_not_found') ?? false)) {
+      switch (op.entity) {
+        case 'note':
+          await db.notes.purge(id);
+        case 'event':
+          await db.events.delete(id);
+          await db.eventNotes.deleteForEvent(id);
+        case 'task':
+          await db.tasks.delete(id);
+        case 'tag':
+          await db.tags.delete(id);
+        case 'template':
+          await db.templates.delete(id);
+        case 'folder':
+          await db.folders.delete(id);
+        case 'event_note':
+          final [eventId, occurrence] = id.split('|');
+          await db.eventNotes.deleteLink(eventId, occurrence == 'series' ? null : DateTime.fromMillisecondsSinceEpoch(int.parse(occurrence), isUtc: true));
+      }
+    }
+    await db.syncDeferred.add(collection, op.entity == 'event_note' ? encodeEventNoteDocId(id) : id);
+  }
+
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
   Future<void> discard(String opId) async {
     final op = await _op(opId);
@@ -158,7 +228,7 @@ class RejectedResolver {
     final files = await db.transaction(() async {
       final dropped = op.entity == 'note' ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
       await db.outbox.removeForEntity(op.entity, op.entityId);
-      if (op.entity == 'note') await db.notes.purge(op.entityId);
+      await _backToServer(op);
       return dropped;
     });
     await AttachmentCleanup.removeAfterCommit(removeFiles, files);

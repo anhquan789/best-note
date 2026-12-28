@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import '../errors/err_code.dart';
 import '../db/app_database.dart';
 import 'attachment_cleanup.dart';
@@ -71,11 +69,7 @@ class DriftNoteDocumentsRepository implements NoteDocumentsRepository, NoteFateS
         final saved = doc.copyWith(revision: cur.doc.revision + 1);
         await db.notes.upsert(cur.copyWith(doc: saved, updatedAt: now().toUtc()));
         // Bản gốc chung để gộp ba bên: bản ngay trước lần sửa chưa đồng bộ đầu tiên (sửa tiếp thì giữ bản gốc đã lưu ở thao tác chờ trước đó).
-        Map<String, Object?>? base;
-        if (outbox != null) {
-          final prior = await db.outbox.pendingBaseDoc('note', saved.id);
-          base = prior == null ? documentPayload(cur.doc) : jsonDecode(prior) as Map<String, Object?>;
-        }
+        final base = outbox == null ? null : await noteBaseDoc(db, cur.doc);
         final payload = documentPayload(saved);
         // Thư mục của ghi chú chưa kéo về máy này: "không thư mục" chỉ là vì chưa biết, gửi đi thì ghi chú rời thư mục trên mọi máy (Q370).
         if (saved.folderId.isEmpty && cur.doc.folderId.isEmpty && await db.syncDeferred.has(SyncDeferredDao.noteRefs, saved.id)) payload.remove('folderId');

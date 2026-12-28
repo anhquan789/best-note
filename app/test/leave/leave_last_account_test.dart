@@ -85,7 +85,7 @@ void main() {
       final uid = auth.currentUser!.id;
       final gate = Gate();
       final store = _Store(gate);
-      await store.commit([DocWrite.set('users/$uid', {'name': 'Lan'}), DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}), DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}), DocWrite.set('workspaces/p_$uid/notes/n1', {'title': 'x'})]);
+      await store.seed([DocWrite.set('users/$uid', {'name': 'Lan'}), DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}), DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}), DocWrite.set('workspaces/p_$uid/notes/n1', {'title': 'x'})]);
       final router = GoRouter(initialLocation: '/home', routes: [
         GoRoute(path: '/home', builder: (_, _) => const Scaffold(body: Text('HOME'))),
         GoRoute(path: '/delete/confirm', builder: (_, _) => const DeleteConfirmPage()),

@@ -44,7 +44,10 @@ class ConflictResolver {
     final theirs = documentFromPayload(decoded, revision: rev);
     final local = await db.notes.byId(op.entityId);
     final Object? mineJson = local == null ? jsonDecode(op.payload) : null;
-    final mine = local?.doc ?? documentFromPayload(mineJson is Map<String, Object?> ? mineJson : const {}, revision: op.baseRevision);
+    // Máy không còn ghi chú (đã xóa hẳn) và thao tác không mang nội dung (chỉ đổi thuộc tính) thì tôi không đổi nội dung gì: lấy của máy chủ,
+    // không dựng bản rỗng (gộp ba bên sẽ coi là tôi đã xóa tiêu đề, Q377).
+    final mineMap = mineJson is Map<String, Object?> ? mineJson : const <String, Object?>{};
+    final mine = local?.doc ?? (mineMap.containsKey('title') || mineMap.containsKey('blocks') ? documentFromPayload(mineMap, revision: op.baseRevision) : theirs);
     // Có bản gốc chung (lưu lúc sửa) thì gộp ba bên: biết ai sửa, ai xóa. Thao tác cũ không có bản gốc thì gộp hai bên như trước.
     final gathered = await _gather(op.entityId);
     final base = gathered.baseDoc == null ? _baseOf(op) : _decodeBase(gathered.baseDoc!, op.baseRevision);
@@ -68,6 +71,7 @@ class ConflictResolver {
   Future<bool> tryAutoMerge(String opId) async {
     final c = await load(opId);
     if (c == null) return false;
+    // Lệnh xóa hẳn đang xếp sau (hay chính nó xung đột) thì bỏ: máy kia vừa viết chữ mà người xóa chưa thấy, giữ trong thùng rác để xóa lại được (Q377).
     final g = await _gather(c.op.entityId);
     if (g.content && (g.baseDoc == null || c.merge.conflictCount != 0)) return false;
     await resolve(opId);
@@ -77,11 +81,11 @@ class ConflictResolver {
 
   static const _attrKeys = {'tagIds', 'colorIndex', 'icon', 'folderId', 'deletedAt', 'deletedBy'};
 
-  /// Thay đổi của tôi đang chờ gửi cho một ghi chú: có sửa nội dung không, thuộc tính nào đã đổi (bản sau thắng), và bản gốc chung (của lần sửa nội dung đầu).
+  /// Thay đổi của tôi đang chờ gửi cho một ghi chú: có sửa nội dung không, thuộc tính nào đã đổi (bản sau thắng), và bản gốc chung (chỉ của lần sửa nội dung đầu).
   Future<_Mine> _gather(String id) async {
     final ops = [for (final s in [OutboxStatus.pending, OutboxStatus.conflict]) ...await db.outbox.byStatus(s)].where((o) => o.entity == 'note' && o.entityId == id).toList()..sort((a, b) => a.seq.compareTo(b.seq));
     var content = false;
-    String? base;
+    String? base, folder;
     final attrs = <String, Object?>{};
     for (final o in ops) {
       Map<String, Object?> p = const {};
@@ -91,14 +95,17 @@ class ConflictResolver {
       } catch (_) {}
       final isContent = o.kind == OutboxKind.create || p.containsKey('title') || p.containsKey('blocks');
       if (isContent) {
+        // Chỉ bản gốc của lần sửa nội dung ĐẦU, kể cả khi nó không có (lần sửa gộp vào thao tác chuyển thư mục): bản gốc của lần SAU đã chứa
+        // chữ của lần trước, lấy làm gốc chung thì chữ đó bị coi là máy kia đã xóa (Q370). Không có gốc thì gộp hai bên, giữ cả hai.
+        if (!content) base = o.baseDoc;
         content = true;
-        base ??= o.baseDoc;
       }
+      if (p['folderId'] case final String f) folder = f;
       for (final e in p.entries) {
         if (_attrKeys.contains(e.key) && !(isContent && e.key == 'folderId')) attrs[e.key] = e.value;
       }
     }
-    return _Mine(content: content, attrs: attrs, baseDoc: base);
+    return _Mine(content: content, attrs: attrs, baseDoc: base, folder: folder);
   }
 
   Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError(ErrCode.conflictNoLonger.msg));
@@ -142,9 +149,10 @@ class ConflictResolver {
         };
         final attrs = {...mine.attrs};
         if (enqueue && mine.content) {
-          // Nội dung tôi sửa mang theo thư mục của tôi; chỉ coi là "tôi đổi thư mục" khi khác bản gốc (hoặc không có bản gốc).
+          // Nội dung tôi sửa luôn mang theo thư mục; chỉ coi là "tôi đổi thư mục" khi khác bản gốc. Không có bản gốc thì theo máy chủ.
           final base = mine.baseDoc == null ? null : _decodeBase(mine.baseDoc!, rev);
-          if (base == null || merged.folderId != base.folderId) attrs['folderId'] = merged.folderId;
+          final folder = mine.folder;
+          if (folder != null && base != null && folder != base.folderId) attrs['folderId'] = folder;
         }
         if (enqueue) {
           for (final e in attrs.entries) {
@@ -222,8 +230,11 @@ class ConflictResolver {
 
 /// Những gì tôi đã đổi và chưa gửi cho một ghi chú (xem [ConflictResolver._gather]).
 class _Mine {
-  const _Mine({required this.content, required this.attrs, required this.baseDoc});
+  const _Mine({required this.content, required this.attrs, required this.baseDoc, this.folder});
   final bool content;
   final Map<String, Object?> attrs;
   final String? baseDoc;
+
+  /// Thư mục trong lần ghi cuối của tôi (thao tác nội dung nào cũng mang theo, kể cả khi tôi không chuyển).
+  final String? folder;
 }

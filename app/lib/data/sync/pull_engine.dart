@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:drift/drift.dart' show BooleanExpressionOperators, GeneratedColumn, Table, TableInfo, Value;
 
 import '../db/db_health.dart';
@@ -10,7 +9,6 @@ import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/folder.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
-import '../providers/tags_providers.dart' show maxTagName;
 import 'note_merge.dart' show documentFromPayload;
 import 'payloads.dart' show eventFromPayload, eventNoteKey, taskFromPayload;
 import 'remote_gateway.dart' show RemoteUnavailable;
@@ -285,9 +283,11 @@ class PullEngine {
       final owner = _outboxEntity[entity];
       if (owner != null && await db.outbox.hasOps(owner, id)) continue;
       final path = '$_base/$entity/$id';
-      final Map<String, Object?>? data;
+      Map<String, Object?>? data;
       try {
         data = await store.get(path);
+        // Liên kết chờ một ghi chú, sự kiện đã xóa hẳn thì không bao giờ gắn được: coi như đã gỡ, không đọc lại ở mọi lượt sau.
+        if (entity == 'eventNotes' && data != null && data['purged'] != true && await _linkIsDead(data)) data = {...data, 'purged': true};
       } on DocUnavailable {
         throw const RemoteUnavailable();
       }
@@ -317,6 +317,14 @@ class PullEngine {
     return (applied: applied, removed: removed);
   }
 
+  /// Đầu liên kết không có ở máy này VÀ máy chủ ghi là đã xóa hẳn. Máy chủ chưa có tài liệu thì có thể sắp tới nên vẫn chờ.
+  Future<bool> _linkIsDead(Map<String, Object?> link) async {
+    Future<bool> purged(String path) async => (await store.get(path))?['purged'] == true;
+    final eventId = link['eventId'], noteId = link['noteId'];
+    if (eventId is! String || eventId.isEmpty || noteId is! String || noteId.isEmpty) return false;
+    return await db.notes.byId(noteId) == null && await purged('$_base/notes/$noteId') || await db.events.byId(eventId) == null && await purged('$_base/events/$eventId');
+  }
+
   /// [force]: thử lại tài liệu đã bỏ qua. Trùng số revision KHÔNG có nghĩa là cùng nội dung (thao tác chờ đã bị bỏ thì bản cục bộ lệch nhưng số có thể trùng) nên luôn áp dụng.
   Future<_Outcome> _note(DocSnap d, {bool force = false}) async {
     final id = d.id, data = d.data;
@@ -326,6 +334,8 @@ class PullEngine {
     if (await db.outbox.hasOps('note', id)) return _Outcome.deferred;
     final existing = await db.notes.byId(id);
     if (data['purged'] == true) {
+      // Máy khác xóa hẳn khi chưa biết liên kết vừa gắn ở máy này thì không gỡ giúp được.
+      await db.eventNotes.deleteForNote(id);
       if (existing == null) return _Outcome.unchanged;
       await db.notes.purge(id);
       return _Outcome.removed;
@@ -369,6 +379,7 @@ class PullEngine {
       return _Outcome.unchanged;
     } else {
       await db.tags.update(id, name: shown, colorIndex: color);
+      if (existing.name != shown) await db.tags.releaseName(existing.name);
     }
     return _Outcome.applied;
   }
@@ -383,8 +394,7 @@ class PullEngine {
     // Tên kèm đuôi có thể cũng đã có người dùng: lấy đuôi dài thêm tới khi trống, không thì chèn vỡ ràng buộc và thẻ bị bỏ qua.
     Future<String> suffixed(String of) async {
       for (var n = 4;; n += 4) {
-        final tail = ' (${of.length <= n ? of : of.substring(of.length - n)})';
-        final candidate = '${String.fromCharCodes(name.runes.take(math.max(0, maxTagName - tail.length)))}$tail';
+        final candidate = TagsDao.suffixed(name, of, n);
         final taken = await (db.select(db.tagRows)..where((t) => t.workspaceId.equals(db.workspaceId) & t.name.equals(candidate) & t.id.equals(of).not())).getSingleOrNull();
         if (taken == null || of.length <= n) return candidate;
       }

@@ -31,7 +31,7 @@ class CalendarOfflinePage extends ConsumerWidget {
     final status = ref.watch(syncStatusProvider).asData?.value;
     final calendar = ref.watch(calendarProvider).asData?.value;
     final queue = ref.watch(syncQueueProvider).asData?.value ?? const <OutboxOp>[];
-    final items = offlineItems(queue, titleOf: (id) => calendar?.eventById(id)?.title ?? '', fallbackTitle: context.l10n.calOfflineDeletedFallback);
+    final items = offlineItems(queue, titleOf: (id) => calendar?.eventById(id)?.title ?? '', colorOf: (id) => calendar?.eventById(id)?.colorIndex, fallbackTitle: context.l10n.calOfflineDeletedFallback);
     final shown = items.where((i) => i.state == OfflineItemState.waiting).length;
     // Danh sách có thể bị cắt (Q363): khi đó số đang chờ lấy từ phép đếm trên cả hàng đợi.
     final total = shown >= syncQueueShown ? ref.watch(syncPendingEventsProvider).asData?.value ?? shown : shown;

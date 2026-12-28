@@ -50,11 +50,35 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
   Future<CalendarEvent> createEvent(CalendarEvent draft) => db.transaction(() async {
         final cur = await db.events.byId(draft.id);
         if (cur != null) return cur;
-        final saved = draft.copyWith(revision: draft.revision + 1);
-        await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventSyncPayload(saved), baseRevision: draft.revision);
-        return saved;
+        return _insert(draft);
       });
+
+  /// Thêm sự kiện chưa có ở máy. `draft.revision > 0` là tạo LẠI một bản đã lưu (hoàn tác xóa, Q391): lệnh xóa chưa rời máy thì bỏ nó là xong;
+  /// đã rời máy thì xếp lệnh tạo mang dấu `restore` (cổng đẩy gỡ tài liệu đã xóa rồi tạo mới). Revision phải LỚN HƠN mọi bản cũ (bản đã lưu, rồi lệnh xóa):
+  /// máy khác còn giữ bản cũ trùng số thì tưởng là không đổi. Rules nhận bản tạo có revision == số lần tăng, tối đa [OutboxDao.maxBumps].
+  Future<CalendarEvent> _insert(CalendarEvent draft) async {
+    final queue = outbox;
+    if (queue == null) {
+      final saved = draft.copyWith(revision: draft.revision + 1);
+      await db.events.upsert(saved);
+      return saved;
+    }
+    if (draft.revision > 0) {
+      if (await db.outbox.dropUnsentDelete('event', draft.id)) {
+        await db.events.upsert(draft);
+        return draft;
+      }
+      final next = draft.revision + 2, revision = next <= OutboxDao.maxBumps ? next : 1;
+      final saved = draft.copyWith(revision: revision);
+      await db.events.upsert(saved);
+      await queue.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: {...eventSyncPayload(saved), 'restore': true, OutboxDao.bumpsKey: revision}, baseRevision: 0);
+      return saved;
+    }
+    final saved = draft.copyWith(revision: 1);
+    await db.events.upsert(saved);
+    await queue.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: eventSyncPayload(saved), baseRevision: 0);
+    return saved;
+  }
 
   /// So sánh-và-đặt trên revision, nguyên tử trong một giao dịch.
   @override
@@ -64,7 +88,7 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventSyncPayload(saved), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventSyncPayload(cur)));
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: changedFields(eventSyncPayload(saved), eventSyncPayload(cur)), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventSyncPayload(cur)));
         return saved;
       });
 
@@ -96,7 +120,7 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
           if (e.id == sid) {
             final s = e.copyWith(revision: cur!.revision + 1);
             await db.events.upsert(s);
-            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventSyncPayload(s), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventSyncPayload(cur)));
+            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: changedFields(eventSyncPayload(s), eventSyncPayload(cur)), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventSyncPayload(cur)));
             saved.add(s);
             continue;
           }
@@ -105,10 +129,7 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
             saved.add(existing);
             continue;
           }
-          final s = e.copyWith(revision: e.revision + 1);
-          await db.events.upsert(s);
-          await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.create, payload: eventSyncPayload(s), baseRevision: e.revision);
-          saved.add(s);
+          saved.add(await _insert(e));
         }
         for (final id in change.deletes) {
           final old = await db.events.byId(id);

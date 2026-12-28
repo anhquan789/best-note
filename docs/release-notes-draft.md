@@ -165,6 +165,7 @@
 - Xóa tài khoản không để lại hồ sơ trong không gian chung; thay đổi bị máy chủ từ chối ở không gian chung không bị giấu. _(nguồn: docs/features/app-workspace-account-cleanup)_
 - Người đã đăng nhập thật tạo được không gian chung, thấy các không gian mình thuộc và quản trị thành viên qua Cloud Functions. _(nguồn: docs/features/app-workspace-real-admin)_
 - Ghi chú của sự kiện đã xóa → "Gắn vào sự kiện khác". _(nguồn: docs/features/attach-event-picker)_
+- Ở không gian chung, mở app lúc không có mạng thì danh sách thành viên không đọc được, nên bình luận, lịch sử phiên bản và thùng rác đoán mọi người khác là "Thành viên cũ"; danh… _(nguồn: docs/features/author-names-offline)_
 - Trước: chỉ đọc từ tháng -2 đến tháng +2, ngoài đó báo "chưa được tải về máy, cần mạng" dù dữ liệu nằm trong DB máy; sự kiện tạo cho sáu tháng sau không xem lại được; việc quá hạ… _(nguồn: docs/features/calendar-full-range)_
 - Cài đặt lịch (thời lượng mặc định). _(nguồn: docs/features/calendar-settings)_
 - **Lỗi:** nút Tìm, "⋯" và "Chi tiết" (băng ngoại tuyến) ở nhiều màn Lịch chỉ báo "sẽ có ở bước sau" dù màn đích đã có. _(nguồn: docs/features/calendar-soon-buttons)_
@@ -188,6 +189,7 @@
 - Từ Tìm kiếm thấy sự kiện của mọi năm, nên mỗi dòng kết quả phải cho biết đúng ngày. _(nguồn: docs/features/event-search-dates)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
 - Trước khi tạo tệp xuất, người dùng biết phần nào của tệp sẽ không nhập lại được vào Best Note. _(nguồn: docs/features/export-import-limits)_
+- Ở màn "Xuất dữ liệu", khi tệp đã tạo xong, bấm **Chia sẻ** hai lần liền (máy chậm, hộp chia sẻ của hệ điều hành chưa kịp hiện) gọi chia sẻ hai lần: hai hộp chia sẻ nối nhau (hoặ… _(nguồn: docs/features/export-share-once)_
 - Trước đây màn Tìm trong ghi chú bỏ qua ô bảng nên báo "Không có" dù chữ nằm trong bảng. _(nguồn: docs/features/find-replace-tables)_
 - Máy mới cài hoặc máy thứ hai: trong lúc kéo toàn bộ dữ liệu về, Trung tâm đồng bộ và màn hàng đợi ghi "Đang tải dữ liệu lần đầu" thay vì "đang gửi" hay "đã đồng bộ hết". _(nguồn: docs/features/first-download-status)_
 - Màn Thư mục có tay cầm ở cuối mỗi dòng: giữ và kéo để đổi thứ tự; kéo sát mép thì danh sách tự cuộn. _(nguồn: docs/features/folder-drag-order)_
@@ -211,11 +213,13 @@
 - App không báo "đã nhắn" khi chưa gửi gì. _(nguồn: docs/features/invite-ask-honest)_
 - Liên kết mời dạng scheme riêng của app. _(nguồn: docs/features/invite-deep-link)_
 - Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
+- Đang gõ dở ở màn sửa của một không gian chung thì bị gỡ: app báo "Bạn không còn ở …", chuyển về không gian cá nhân, màn sửa báo ghi chú đã xóa hẳn và đưa nút **"Giữ thành ghi ch… _(nguồn: docs/features/keep-text-after-removal)_
 - Bản dữ liệu hỏng được giữ lại. _(nguồn: docs/features/kept-damaged-files)_
 - Quét bốn chỗ ghi ở (chiều cao cố định) và sửa những chỗ thật sự cắt chữ hoặc tràn ở cỡ chữ 200%. _(nguồn: docs/features/large-text-auth)_
 - Ở cỡ chữ 200%, màn Hồ sơ không cắt "Tiếng Việt" thành "Tiếng" và chữ trong ô nhập không sát mép. _(nguồn: docs/features/large-text-profile)_
 - "Trước khi xóa" nói đủ, điều khoản không còn nút giả. _(nguồn: docs/features/legal-delete-truth)_
 - Màn điều khoản: bỏ mã nội bộ, ghi chú bản nháp đúng. _(nguồn: docs/features/legal-draft-wording)_
+- Ở không gian chung, khi người khác **hạ vai** của mình (xuống chỉ xem), **nâng vai** hoặc **chuyển quyền chủ** cho mình lúc app đang mở, vai ở máy không đổi cho tới khi chuyển k… _(nguồn: docs/features/live-role)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
 - Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức. _(nguồn: docs/features/local-migration-settings)_
@@ -237,6 +241,7 @@
 - Ghi chú bị xóa hẳn trước có thể để lại tệp trong kho attachments/ mà không bản ghi nào trỏ tới (tốn chỗ). _(nguồn: docs/features/orphan-attachment-files)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Trước đây mọi lỗi khi gửi đều dừng cả lượt đồng bộ, nên một thay đổi luôn lỗi làm mọi thay đổi khác không lên được và không tải về được. _(nguồn: docs/features/outbox-stuck-op)_
+- Ở danh sách ghi chú, dòng tác giả của ghi chú do **chính người dùng** viết hiện ảnh "?" và chữ **"Thành viên cũ"**, kể cả ở bản dùng thử một người. _(nguồn: docs/features/own-note-author)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - **Lỗi:** chạm giờ, múi giờ, "Thêm chi tiết" ở tạo nhanh và "Nhân bản" sự kiện chỉ báo "sẽ có ở bước sau". _(nguồn: docs/features/quick-event-details)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
@@ -256,10 +261,12 @@
 - Trình soạn thảo › Thêm › "Lưu thành mẫu": đặt tên (gợi ý sẵn tiêu đề ghi chú) rồi lưu vào mẫu của không gian đang mở. _(nguồn: docs/features/save-note-as-template)_
 - **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_
 - Mất phiên ngoài ý muốn → màn "Phiên hết hạn". _(nguồn: docs/features/session-expired-route)_
+- Ở không gian chung, ghi chú do **một thành viên khác** viết hiện ảnh "?" và chữ **"Thành viên cũ"** trên máy mọi người, dù người đó vẫn đang là thành viên. _(nguồn: docs/features/shared-note-author)_
 - Chữ quan trọng đọc được ở máy hẹp; không lệch nút, không lặp thông tin. _(nguồn: docs/features/small-label-polish)_
 - Trên màn báo tệp hỏng, sau khi đã lưu phần còn đọc được, hoặc không có gì để lưu, hiện thêm "Bắt đầu với dữ liệu trống". _(nguồn: docs/features/start-fresh-after-damage)_
 - **Lỗi:** ở Tìm kiếm khi không có kết quả, khối biểu tượng và chữ lệch về bên trái nếu chữ ngắn hơn bề ngang màn. _(nguồn: docs/features/state-block-center)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
+- Thông báo ở các màn con hiện ra. _(nguồn: docs/features/subpage-toast)_
 - Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú. _(nguồn: docs/features/sync-calendar-tasks)_
 - Hai máy sửa cùng một bản ghi khi ngoại tuyến rồi đồng bộ lại thì hội tụ mà **không mất chữ của người dùng**; chỉ khi hai bên sửa CÙNG một khối nội dung mới chờ người dùng chọn. _(nguồn: docs/features/sync-conflicts)_
 - Lỗi đồng bộ ở bản release không lộ uid. _(nguồn: docs/features/sync-error-log-release)_
@@ -287,6 +294,7 @@
 - Người dùng xem danh sách các bản phát hành và thay đổi chính của từng bản; bản đang chạy có nhãn "Bạn đang dùng". _(nguồn: docs/features/whats-new)_
 - Cài đặt → Lịch → "Giờ làm việc": chọn giờ bắt đầu và kết thúc, chỉnh từng 30 phút bằng nút (có nhãn cho trình đọc màn hình). _(nguồn: docs/features/working-hours)_
 - Chủ sở hữu và quản trị viên đổi được tên, màu không gian chung; đổi tên hồ sơ thì thành viên khác thấy tên mới. _(nguồn: docs/features/workspace-info-real)_
+- "Quay lại" ở Cài đặt không gian làm việc về đúng chỗ. _(nguồn: docs/features/ws-settings-back)_
 
 ## Nội bộ (không đưa vào Có gì mới)
 

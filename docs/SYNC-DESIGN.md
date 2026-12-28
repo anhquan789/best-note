@@ -71,10 +71,21 @@ allow create: if canWrite(wid) && coll in [...] && request.resource.data.revisio
 - Thứ tự = `seq` của outbox (đã có). Một thao tác lỗi tạm thời dừng cả lượt (`stoppedOffline`) nên **thứ tự không bị đảo**: thư mục được tạo trước ghi chú tham chiếu nó. Rules không ép toàn vẹn tham chiếu; app đã chịu được ghi chú trỏ tới thư mục chưa có (hiện "không thư mục").
 - **Thùng rác** = `trashedAt` trên ghi chú (đồng bộ như một thuộc tính; mọi máy thấy ghi chú vào thùng rác). Dọn thùng rác 30 ngày: máy khách làm lúc mở app (R2), Function `emptyTrash` để R7.
 - **Xóa hẳn** = tombstone (`purged=true`, nội dung bị xóa). Lý do: máy ngoại tuyến lâu cần biết "đã xóa". Tombstone được dọn bởi máy khách sau 90 ngày (R2) hoặc job (R7).
+- **Xóa gặp sửa đổi vừa tới từ máy khác (Q377):** sự kiện và việc thì lệnh xóa thắng (xếp lại trên revision máy chủ vừa thấy; không có màn gỡ xung đột cho hai loại này). Ghi chú thì giữ bản máy chủ trong thùng rác, vì có thể có chữ mà người xóa chưa từng thấy; xóa hẳn lại được.
 - Xóa thư mục kèm ghi chú (`notesToTrash`): đưa các ghi chú đó vào thùng rác bằng các ghi chú `trashedAt`, thư mục thành tombstone, **cùng một batch** để máy khác không thấy thư mục mất mà ghi chú vẫn trỏ vào.
 
 ### 1.6 Tệp đính kèm: hoãn
 Metadata đính kèm nằm trong Drift (`NoteAttachmentRows`, `localPath`), nội dung trên đĩa máy. Đưa lên cần **Cloud Storage**; theo chính sách Firebase hiện hành bucket mặc định của project mới yêu cầu gói Blaze (**cần chủ dự án xác minh trên Console, tôi không kiểm được**). Vì vậy: lát đồng bộ đính kèm **chờ quyết định Blaze**. Trong lúc chờ, máy thứ hai thấy ghi chú nhưng không thấy tệp; giao diện đã có trạng thái "chưa tải" (`editor-not-downloaded`) nên cần thêm nhãn "Tệp ở máy khác" thay vì lỗi.
+
+### 1.7 Hai bản app khác nhau cùng đồng bộ (Q388)
+
+Rules của ghi chú, sự kiện, việc, thẻ, mẫu và liên kết sự kiện–ghi chú dùng `keys().hasOnly([...])` trên **tài liệu sau khi ghi**. Vì vậy, khi một bản app mới thêm trường:
+
+- **Phải thêm trường vào Rules và deploy TRƯỚC khi phát hành bản app đó.** Không thì bản mới bị từ chối ghi.
+- Sau khi Rules đã nhận trường mới, bản cũ sửa tài liệu vẫn được (ghi gộp, trường lạ còn nguyên và nằm trong danh sách cho phép).
+- Nếu Rules bị hạ về bản không biết trường đó, mọi lần sửa tài liệu đang mang trường ấy bị từ chối, kể cả từ bản cũ.
+
+Thư mục dùng luật chung nên không bị ràng buộc trường. Bản app chỉ gửi trường người dùng đã đổi, để giá trị nó đọc không hết không bị ghi đè.
 
 ## 2. Khởi tạo không gian cá nhân
 

@@ -159,16 +159,19 @@ class _Meta extends StatelessWidget {
     final palette = t.eventColors;
     return Row(
       children: [
-        Container(
-          width: AppTokens.d22,
-          height: AppTokens.d22,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
-          child: FittedBox(fit: BoxFit.scaleDown, child: Text(note.by.short, style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh))),
-        ),
-        const SizedBox(width: AppTokens.s1h),
-        Text(context.l10n.noteAuthorName(note.by), style: style),
-        if (folderName.isNotEmpty) ...[const SizedBox(width: AppTokens.s1h), Flexible(child: Text('· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
+        // Chưa biết người viết là ai (không gian chung, chưa hỏi được máy chủ): giữ chiều cao dòng, không đoán tên.
+        if (note.by.isUnknown) const SizedBox(height: AppTokens.d22) else ...[
+          Container(
+            width: AppTokens.d22,
+            height: AppTokens.d22,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: palette[note.by.colorIndex % palette.length], shape: BoxShape.circle),
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(context.l10n.noteAuthorInitial(note.by), style: TextStyle(color: t.onColor, fontSize: AppTokens.tNano, fontWeight: FontWeight.w800, height: _lh))),
+          ),
+          const SizedBox(width: AppTokens.s1h),
+          Text(context.l10n.noteAuthorName(note.by), style: style),
+        ],
+        if (folderName.isNotEmpty) ...[if (!note.by.isUnknown) const SizedBox(width: AppTokens.s1h), Flexible(child: Text(note.by.isUnknown ? folderName : '· $folderName', maxLines: 1, overflow: TextOverflow.ellipsis, style: style))],
         if (note.collab > 0) ...[
           const SizedBox(width: AppTokens.s1h),
           Container(width: AppTokens.s2, height: AppTokens.s2, decoration: BoxDecoration(color: t.success, shape: BoxShape.circle)),

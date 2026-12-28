@@ -72,15 +72,22 @@ class _ExportPageState extends ConsumerState<ExportPage> {
     }
   }
 
+  /// Hộp chia sẻ của hệ điều hành đang mở: bấm thêm lúc đó không mở hộp thứ hai (máy chậm thì người dùng hay bấm hai lần).
+  var _sharing = false;
+
   Future<void> _share(Rect? origin) async {
+    if (_sharing) return;
     final sink = ref.read(noteFileSinkProvider);
     if (sink == null) return setState(() => _msg = context.l10n.settingsPrefsExportUnavailable);
     final l = context.l10n;
     String msg;
+    _sharing = true;
     try {
       msg = await sink.share(_file!, origin: origin) ? l.settingsPrefsExportShared : l.settingsPrefsExportNotShared;
     } on ExportFileException catch (e) {
       msg = l.errMsg(e.message);
+    } finally {
+      _sharing = false;
     }
     if (mounted) setState(() => _msg = msg);
   }
