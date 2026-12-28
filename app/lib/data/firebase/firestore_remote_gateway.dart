@@ -234,6 +234,9 @@ class FirestoreRemoteGateway implements RemoteGateway {
     final path = '$_base/notes/$noteId/comments/${op.entityId}';
     try {
       if (op.kind == OutboxKind.create) {
+        // Gửi lại (Q370) mà tài liệu đã có: lượt đầu đã tới (mã bình luận là ngẫu nhiên), có thể đã được sửa hay xóa từ máy khác. Ghi lại là làm nó
+        // sống lại hay đè; Rules từ chối việc đó và người dùng thấy mục "bị từ chối" giả (Q390).
+        if ((op.attempts > 0 || op.lastError != null) && await store.get(path) != null) return const PushOk(0);
         await store.commit([DocWrite.set(path, {...set, 'at': serverTimestamp}, merge: false)]);
       } else {
         await store.commit([

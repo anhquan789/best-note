@@ -60,7 +60,7 @@ class DriftTasksRepository implements TasksRepository, TaskRemover, TaskRangeSou
         if (cur.revision != task.revision) throw TaskException.conflict(cur);
         final saved = task.copyWith(revision: cur.revision + 1);
         await db.tasks.upsert(saved);
-        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: taskSyncPayload(saved), baseRevision: task.revision, baseDoc: await _baseDoc(saved.id, taskSyncPayload(cur)));
+        await outbox?.record(entity: 'task', entityId: saved.id, kind: OutboxKind.update, payload: changedFields(taskSyncPayload(saved), taskSyncPayload(cur)), baseRevision: task.revision, baseDoc: await _baseDoc(saved.id, taskSyncPayload(cur)));
         return saved;
       });
 

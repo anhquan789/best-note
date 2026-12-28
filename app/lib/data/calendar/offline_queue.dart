@@ -17,7 +17,7 @@ class OfflineItem {
 
 /// Các thay đổi SỰ KIỆN trong hàng đợi gửi, theo thứ tự thực hiện (cũ trước). Bỏ qua mọi loại bản ghi khác.
 /// Tiêu đề lấy từ nội dung thao tác; thao tác xóa không có nội dung nên tra [titleOf] (sự kiện đã biết), không có thì [fallbackTitle].
-List<OfflineItem> offlineItems(List<OutboxOp> ops, {String Function(String eventId)? titleOf, String fallbackTitle = ''}) {
+List<OfflineItem> offlineItems(List<OutboxOp> ops, {String Function(String eventId)? titleOf, int? Function(String eventId)? colorOf, String fallbackTitle = ''}) {
   final events = [for (final o in ops) if (o.entity == 'event') o]..sort((a, b) => a.seq.compareTo(b.seq));
   return [
     for (final o in events)
@@ -31,7 +31,7 @@ List<OfflineItem> offlineItems(List<OutboxOp> ops, {String Function(String event
         }
         final fromPayload = p['title'];
         final known = (fromPayload is String && fromPayload.isNotEmpty) ? fromPayload : (titleOf?.call(o.entityId) ?? '');
-        final color = p['colorIndex'];
+        final color = p['colorIndex'] ?? colorOf?.call(o.entityId); // thao tác sửa chỉ mang trường đã đổi
         return OfflineItem(
           opId: o.opId,
           eventId: o.entityId,
