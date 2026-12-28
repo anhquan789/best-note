@@ -83,8 +83,8 @@ class CloudWorkspaceAdminRepository implements WorkspaceAdminRepository, SharedW
     final out = <WorkspaceSummary>[];
     for (final m in await store.list('users/$uid/memberships', limit: _listLimit)) {
       if (isPersonalCloudId(m.id)) continue;
-      // Vai bản app mới hơn thêm vào: hiện với quyền thấp nhất, như danh sách thành viên; bỏ qua thì cả không gian biến mất (Q388).
-      final role = m.data['role'] is String ? WorkspaceRole.values.asNameMap()[m.data['role']] ?? WorkspaceRole.viewer : null;
+      // Vai bản app mới hơn thêm vào là người xem, như danh sách thành viên; bỏ qua thì cả không gian biến mất (Q388).
+      final role = WorkspaceRole.fromCloud(m.data['role']);
       final Map<String, Object?>? ws;
       try {
         ws = await store.get('workspaces/${m.id}');
