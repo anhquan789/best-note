@@ -52,7 +52,7 @@ class _FakeTimer implements Timer {
 Future<void> _pump() => Future<void>.delayed(const Duration(milliseconds: 20));
 
 Future<void> _put(InMemoryDocStore s, String id, String body) =>
-    s.commit([DocWrite.set('$_root/$id', {'threadId': id, 'blockId': 'b1', 'quote': 'Đoạn', 'by': 'u2', 'body': body, 'at': DateTime.utc(2026, 5, 1)}, merge: false)]);
+    s.seed([DocWrite.set('$_root/$id', {'threadId': id, 'blockId': 'b1', 'quote': 'Đoạn', 'by': 'u2', 'body': body, 'at': DateTime.utc(2026, 5, 1)}, merge: false)]);
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;

@@ -54,15 +54,22 @@ class _NoteExportPageState extends ConsumerState<NoteExportPage> {
     });
   }
 
+  /// Bảng chia sẻ đang mở: bấm thêm lúc đó không mở bảng thứ hai (Q392).
+  var _sharing = false;
+
   Future<void> _share(Rect? origin) async {
+    if (_sharing) return;
     final f = _file, sink = ref.read(noteFileSinkProvider);
     if (f == null || sink == null) return;
     final l = context.l10n, s = context.edExp;
     String msg;
+    _sharing = true;
     try {
       msg = await sink.share(f, origin: origin) ? s.shared : s.shareFailed;
     } on ExportFileException catch (e) {
       msg = l.errMsg(e.message);
+    } finally {
+      _sharing = false;
     }
     if (mounted) _toast(msg);
   }

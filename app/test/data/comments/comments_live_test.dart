@@ -52,7 +52,7 @@ class _Store extends InMemoryDocStore {
 class _Odd {}
 
 Future<void> put(InMemoryDocStore store, String id, String body, {String thread = '', String by = 'u2', int minute = 0}) =>
-    store.commit([DocWrite.set('$root/$id', {'threadId': thread.isEmpty ? id : thread, 'blockId': 'b1', 'quote': 'Đoạn', 'by': by, 'body': body, 'at': DateTime.utc(2026, 5, 1, 9, minute)}, merge: false)]);
+    store.seed([DocWrite.set('$root/$id', {'threadId': thread.isEmpty ? id : thread, 'blockId': 'b1', 'quote': 'Đoạn', 'by': by, 'body': body, 'at': DateTime.utc(2026, 5, 1, 9, minute)}, merge: false)]);
 
 AppDatabase memory() {
   final db = AppDatabase(NativeDatabase.memory(), workspaceId: w);
@@ -75,7 +75,7 @@ void main() {
   test('bản đã tải lưu trong DB: mở app lúc mất mạng (kho mới) vẫn đọc được, đủ trạng thái', () async {
     final db = memory(), store = _Store();
     await put(store, 't1', 'Xem giúp');
-    await store.commit([DocWrite.set('$root/t1', {'resolvedBy': 'u2', 'resolvedAt': DateTime.utc(2026, 5, 3)})]);
+    await store.seed([DocWrite.set('$root/t1', {'resolvedBy': 'u2', 'resolvedAt': DateTime.utc(2026, 5, 3)})]);
     await repoOn(db, store).load('n1');
     store.offline = true;
     final again = (await repoOn(db, store).load('n1')).single;
@@ -86,7 +86,7 @@ void main() {
     final db = memory(), store = _Store();
     await put(store, 't1', 'Sẽ bị dọn');
     await repoOn(db, store).load('n1');
-    await store.commit([const DocWrite.delete('$root/t1')]);
+    await store.seed([const DocWrite.delete('$root/t1')]);
     await repoOn(db, store).load('n1');
     store.offline = true;
     expect(await repoOn(db, store).load('n1'), isEmpty);
@@ -158,9 +158,9 @@ void main() {
     final sub = repoOn(db, store).watch('n1').listen((t) => seen.add(bodies(t)));
     addTearDown(sub.cancel);
     await pumpEvents();
-    await store.commit([DocWrite.set('$root/x', {'threadId': 'x', 'by': 'u2', 'body': 'hỏng', 'at': DateTime.utc(2026), 'la': _Odd()}, merge: false)]);
+    await store.seed([DocWrite.set('$root/x', {'threadId': 'x', 'by': 'u2', 'body': 'hỏng', 'at': DateTime.utc(2026), 'la': _Odd()}, merge: false)]);
     await pumpEvents();
-    await store.commit([const DocWrite.delete('$root/x')]);
+    await store.seed([const DocWrite.delete('$root/x')]);
     await put(store, 't2', 'Hai');
     await pumpEvents();
     expect(seen.last, ['Hai']);
