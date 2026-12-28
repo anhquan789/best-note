@@ -64,7 +64,7 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
         if (cur.revision != event.revision) throw CalendarException.conflict(cur);
         final saved = event.copyWith(revision: cur.revision + 1);
         await db.events.upsert(saved);
-        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: eventSyncPayload(saved), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventSyncPayload(cur)));
+        await outbox?.record(entity: 'event', entityId: saved.id, kind: OutboxKind.update, payload: changedFields(eventSyncPayload(saved), eventSyncPayload(cur)), baseRevision: event.revision, baseDoc: await _baseDoc(saved.id, eventSyncPayload(cur)));
         return saved;
       });
 
@@ -96,7 +96,7 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
           if (e.id == sid) {
             final s = e.copyWith(revision: cur!.revision + 1);
             await db.events.upsert(s);
-            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: eventSyncPayload(s), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventSyncPayload(cur)));
+            await outbox?.record(entity: 'event', entityId: s.id, kind: OutboxKind.update, payload: changedFields(eventSyncPayload(s), eventSyncPayload(cur)), baseRevision: cur.revision, baseDoc: await _baseDoc(s.id, eventSyncPayload(cur)));
             saved.add(s);
             continue;
           }
