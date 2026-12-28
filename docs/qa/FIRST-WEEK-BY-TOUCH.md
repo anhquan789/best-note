@@ -28,7 +28,7 @@ Cả ba ngôn ngữ xanh, **không tìm ra lỗi mới**, nên không có PR s�
 - Đổi DB đĩa thành bộ nhớ (như bài `first_week_journey_test.dart`) thì đỏ ở bước mở lại.
 
 ## Điều ghi nhận (không phải lỗi)
-- Lần đầu vào danh sách trống, biểu ngữ "Tùy chỉnh nhanh" phủ lên nút "Tạo ghi chú"; phải bấm "Để sau" trước. Danh sách trống không có nút nổi (chỉ hiện khi đã có ghi chú).
+- Lần đầu vào danh sách trống, bảng hỏi "Tùy chỉnh nhanh" hiện một lần ở cuối màn (bảng kéo lên, đóng bằng "Để sau", vuốt hay bấm ra ngoài); đóng rồi mới bấm được "Tạo ghi chú". Danh sách trống không có nút nổi (chỉ hiện khi đã có ghi chú).
 - Thông báo "đã tạo sự kiện" phủ lên nút "Thêm vào ngày này" của trang ngày trong vài giây đầu.
 - Trình mô phỏng vòng đời của test phải đi từng bậc (resumed → inactive → hidden → paused và ngược lại), nếu không Flutter báo chuyển trạng thái sai.
 

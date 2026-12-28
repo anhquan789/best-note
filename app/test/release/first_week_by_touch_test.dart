@@ -142,7 +142,7 @@ void main() {
       clean('vào danh sách');
 
       // ── Ghi chú: nút tạo → Trống → gõ tiêu đề và nội dung → TẮT NGAY khi vừa gõ xong.
-      await tester.tap(find.text(l.setupOfferLater)); // biểu ngữ "Tùy chỉnh nhanh" che nút tạo ở lần đầu
+      await tester.tap(find.text(l.setupOfferLater)); // bảng hỏi "Tùy chỉnh nhanh" hiện một lần sau khi vào app
       await settle(3);
       await tester.tap(find.text(l.notesCreate)); // danh sách trống: nút nằm giữa màn, chưa có nút nổi
       await settle();
