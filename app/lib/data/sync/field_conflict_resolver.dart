@@ -11,7 +11,10 @@ import 'payloads.dart';
 ///
 /// Người dùng đã xóa bản ghi thì lệnh xóa thắng, không gộp trường.
 ///
-/// Không có bản gốc (thao tác cũ) hoặc không có bản máy chủ thì KHÔNG tự gộp (trả false): người dùng/bản sau quyết, không mất dữ liệu.
+/// Sự kiện và việc KHÔNG có màn gỡ xung đột nên không đường nào được để thao tác kẹt (Q394):
+/// - không có bản gốc (thao tác cũ, hoặc lệnh tạo trùng mã với bản đã có): trường tôi gửi thắng, trường tôi không gửi theo máy chủ;
+/// - máy chủ đã xóa hẳn: gửi thành lệnh sửa để bị từ chối và hiện cho người dùng, không lặng lẽ mất;
+/// - không có bản máy chủ (trả false): [SyncEngine] đưa lại vào hàng đợi ở lượt sau để lấy bản mới.
 class FieldConflictResolver {
   FieldConflictResolver(this.db, {required this.recorder, required this.now});
   final AppDatabase db;
@@ -57,7 +60,14 @@ class FieldConflictResolver {
       });
       return true;
     }
-    if (op.kind != OutboxKind.update) return false;
+    // Lệnh xóa không còn là ý cuối (đã hoàn tác): bỏ nó, các thao tác sau tự đi.
+    if (op.kind == OutboxKind.delete) {
+      await db.transaction(() async {
+        await db.outbox.markDone(op.opId);
+        await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: 'restore', at: now());
+      });
+      return true;
+    }
     // Đọc hàng đợi và thay nó trong CÙNG giao dịch: lần sửa ghi xen giữa không bị bỏ theo.
     return db.transaction(() async {
       final base = _map(op.baseDoc);
@@ -71,13 +81,15 @@ class FieldConflictResolver {
         }
       }
       final rev = remote?['revision'];
-      if (remote == null || base == null || mine == null || rev is! int) return false;
+      if (remote == null || mine == null || rev is! int) return false;
+      final purged = remote['purged'] == true;
       final fields = op.entity == 'event' ? _eventFields : _taskFields;
       String j(Object? v) => jsonEncode(v);
-      // Trường tôi đã đổi so với bản gốc; trường khác lấy của máy chủ.
-      final changed = <String, Object?>{for (final f in fields) if (mine.containsKey(f) && j(mine[f]) != j(base[f])) f: mine[f]};
+      // Trường tôi đã đổi so với bản gốc (không có bản gốc: mọi trường tôi gửi); trường khác lấy của máy chủ.
+      final changed = <String, Object?>{for (final f in fields) if (mine.containsKey(f) && (base == null || j(mine[f]) != j(base[f]))) f: mine[f]};
       final merged = <String, Object?>{'id': op.entityId, for (final f in fields) if (remote.containsKey(f)) f: remote[f], ...changed};
-      final effective = <String, Object?>{for (final e in changed.entries) if (j(remote[e.key]) != j(e.value)) e.key: e.value};
+      // Máy chủ đã xóa hẳn: giữ nguyên mọi trường để mục bị từ chối còn đủ nội dung.
+      final effective = <String, Object?>{for (final e in changed.entries) if (purged || j(remote[e.key]) != j(e.value)) e.key: e.value};
       await db.outbox.removeForEntity(op.entity, op.entityId);
       final newRev = effective.isEmpty ? rev : rev + 1;
       if (op.entity == 'event') {
