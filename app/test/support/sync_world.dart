@@ -557,7 +557,7 @@ class World {
         for (final inShared in [false, true]) {
           final db = d.view(inShared);
           for (final o in await db.outbox.byStatus(OutboxStatus.conflict)) {
-            if (o.entity == 'note') await resolveConflict(d, db, o, int.parse(o.opId.substring(1)));
+            if (o.entity == 'note') await resolveConflict(d, db, o, o.opId.codeUnits.fold(0, (a, b) => a + b));
           }
         }
       }
