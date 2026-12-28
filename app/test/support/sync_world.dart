@@ -42,7 +42,7 @@ class Step {
 }
 
 const _kinds = {
-  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'delFolder': 1,
+  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'renameFolder': 3, 'delFolder': 1,
   'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
@@ -232,6 +232,7 @@ class Device {
         world.excused.addAll(held); // đã báo mất quyền (kèm số thay đổi chưa gửi)
         world.attrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.tagAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
+        world.folderAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.deleted.removeWhere((_, v) => v.wid == shared && v.device == name);
       }
     } catch (e) {
@@ -255,7 +256,10 @@ class World {
   void changed(Device d, AppDatabase db, String noteId, String field, Object? value) =>
       attrs[(noteId, field)] = (devices: {...?attrs[(noteId, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
 
-  /// Sự kiện, việc người dùng đã xóa (mã → nơi và máy): không bao giờ sống lại.
+  /// Tên, màu thư mục người dùng đã đổi.
+  final folderAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
+
+  /// Sự kiện, việc, thư mục người dùng đã xóa (mã → nơi và máy): không bao giờ sống lại.
   final deleted = <String, ({String wid, String collection, String device})>{};
 
   /// Ghi chú → những máy đã đổi nó.
@@ -469,7 +473,26 @@ class World {
         }
       case 'delFolder':
         final f = pick(await db.folders.all(), s.a);
-        if (f != null) await folders.delete(f.id, notesToTrash: s.b.isEven);
+        if (f != null) {
+          await folders.delete(f.id, notesToTrash: s.b.isEven);
+          // Giới hạn đã biết (Q380): máy nào còn lệnh TẠO thư mục đã gửi mà mất phản hồi thì lần gửi lại làm nó sống lại.
+          var resend = false;
+          for (final other in devices) {
+            for (final o in await other.view(db.workspaceId == shared).outbox.byStatus(OutboxStatus.pending)) {
+              resend |= o.entity == 'folder' && o.kind == OutboxKind.create && o.entityId == f.id && o.lastError != null;
+            }
+          }
+          if (!resend) deleted[f.id] = (wid: db.workspaceId, collection: 'folders', device: d.name);
+        }
+      case 'renameFolder':
+        final f = pick(await db.folders.all(), s.a);
+        if (f != null) {
+          final name = s.b.isEven ? 'F${s.b % 5}' : f.name, color = s.b % 8;
+          await folders.update(f.id, name: name, colorIndex: color);
+          for (final (field, value, old) in [('name', name as Object, f.name as Object), ('colorIndex', color, f.colorIndex)]) {
+            if (value != old) folderAttrs[(f.id, field)] = (devices: {...?folderAttrs[(f.id, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
+          }
+        }
       case 'tag':
         final n = pick(active, s.a);
         final tag = pick(await db.tags.all(), s.b) ?? await DriftTagsRepository(db, newId: id, outbox: rec).create('t${s.b % 5}', 1);
@@ -641,11 +664,13 @@ class World {
       if (jsonEncode(got) != jsonEncode(value)) return '${change.devices.single} đổi $field của $noteId thành $value, không máy nào khác đổi, mà máy chủ là $got';
     }
 
-    for (final MapEntry(key: (tagId, field), value: change) in tagAttrs.entries) {
-      if (change.devices.length != 1 || waiting.contains(tagId)) continue;
-      final doc = await server.get('workspaces/${change.wid}/tags/$tagId');
-      if (doc == null || doc['purged'] == true) continue;
-      if (doc[field] != change.value) return '${change.devices.single} đổi $field của thẻ $tagId thành ${change.value}, không máy nào khác đổi, mà máy chủ là ${doc[field]}';
+    for (final (collection, changes) in [('tags', tagAttrs), ('folders', folderAttrs)]) {
+      for (final MapEntry(key: (recordId, field), value: change) in changes.entries) {
+        if (change.devices.length != 1 || waiting.contains(recordId)) continue;
+        final doc = await server.get('workspaces/${change.wid}/$collection/$recordId');
+        if (doc == null || doc['purged'] == true) continue;
+        if (doc[field] != change.value) return '${change.devices.single} đổi $field của $collection $recordId thành ${change.value}, không máy nào khác đổi, mà máy chủ là ${doc[field]}';
+      }
     }
 
     // 1c. Đã xóa hẳn thì máy chủ xóa và không máy nào còn. Chỉ được có lại khi máy KHÁC cũng đã sửa nó (về thùng rác với chữ của máy kia).
@@ -679,7 +704,12 @@ class World {
         for (final s in [false, true]) {
           final db = d.view(s);
           if (db.workspaceId != gone.wid) continue;
-          if (await (gone.collection == 'events' ? db.events.byId(recordId) : db.tasks.byId(recordId)) != null) return '${gone.collection} $recordId đã xóa mà ${d.name} vẫn còn';
+          final still = switch (gone.collection) {
+            'events' => await db.events.byId(recordId) != null,
+            'tasks' => await db.tasks.byId(recordId) != null,
+            _ => (await db.folders.all()).any((f) => f.id == recordId),
+          };
+          if (still) return '${gone.collection} $recordId đã xóa mà ${d.name} vẫn còn';
         }
       }
     }
