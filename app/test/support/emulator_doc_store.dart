@@ -220,19 +220,25 @@ class EmulatorDocStore implements LiveDocStore, PagedDocStore {
 
   @override
   Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
-    final begin = await _post(_url(':beginTransaction'), <String, Object?>{});
-    final id = ((begin['_'] as Map)['transaction']) as String;
-    final txn = _EmuTxn(this, id);
-    final T out;
-    try {
-      out = await body(txn);
-    } catch (_) {
-      // Emulator khóa các tài liệu đã đọc tới khi giao dịch kết thúc: phải hủy, nếu không các lần ghi sau chờ hết hạn khóa.
-      await _post(_url(':rollback'), {'transaction': id});
-      rethrow;
+    String? aborted;
+    for (var attempt = 1;; attempt++) {
+      final begin = await _post(_url(':beginTransaction'), <String, Object?>{if (aborted != null) 'options': {'readWrite': {'retryTransaction': aborted}}});
+      final id = ((begin['_'] as Map)['transaction']) as String;
+      final txn = _EmuTxn(this, id);
+      try {
+        final out = await body(txn);
+        await _post(_url(':commit'), {'writes': _encodeWrites(txn.writes), 'transaction': id});
+        return out;
+      } catch (e) {
+        // Emulator khóa các tài liệu đã đọc tới khi giao dịch kết thúc: phải hủy, nếu không các lần ghi sau chờ hết hạn khóa.
+        try {
+          await _post(_url(':rollback'), {'transaction': id});
+        } catch (_) {}
+        // Như SDK: giao dịch bị hủy vì tranh chấp (409 ABORTED) thì chạy lại thân, có giới hạn.
+        if (e is! StateError || !e.message.startsWith('Emulator 409') || attempt >= 5) rethrow;
+        aborted = id;
+      }
     }
-    await _post(_url(':commit'), {'writes': _encodeWrites(txn.writes), 'transaction': id});
-    return out;
   }
 
   void close() => _client.close(force: true);

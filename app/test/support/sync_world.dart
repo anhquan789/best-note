@@ -69,7 +69,7 @@ class Step {
 
 const _kinds = {
   'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'renameFolder': 3, 'newTemplate': 2, 'editTemplate': 2, 'delTemplate': 1, 'undoTemplate': 1, 'editEvent': 5, 'editTask': 5, 'comment': 6, 'reply': 6, 'editComment': 6, 'delComment': 4, 'resolveComment': 3, 'delFolder': 1,
-  'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
+  'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'race': 8, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
 List<Step> script(int seed, {int length = 40}) {
@@ -121,6 +121,17 @@ class Net implements LiveDocStore, PagedDocStore {
 
   late final Device device;
 
+  /// Khác null: trước mỗi lời gọi (và sau mỗi lần đọc trong giao dịch) nhường một số lượt ngẫu nhiên, để hai lượt đồng bộ chạy xen nhau (Q399).
+  /// Số lượt lấy từ hạt giống nên chạy lại ra đúng thứ tự cũ.
+  Random? interleave;
+  Future<void> _pause() async {
+    final r = interleave;
+    if (r == null) return;
+    for (var i = r.nextInt(4); i > 0; i--) {
+      await Future<void>.delayed(Duration.zero);
+    }
+  }
+
   void heal() {
     failFrom = -1;
     loseReplyAt = -1;
@@ -166,24 +177,28 @@ class Net implements LiveDocStore, PagedDocStore {
 
   @override
   Future<Map<String, Object?>?> get(String path) async {
+    await _pause();
     _call(path);
     return _checked([path], false, () => _store.get(path));
   }
 
   @override
   Future<List<DocSnap>> where(String collectionPath, String field, Object? isEqualTo) async {
+    await _pause();
     _call(collectionPath);
     return _checked([collectionPath], false, () => _store.where(collectionPath, field, isEqualTo));
   }
 
   @override
   Future<List<DocSnap>> list(String collectionPath, {required int limit}) async {
+    await _pause();
     _call(collectionPath);
     return _checked([collectionPath], false, () => _store.list(collectionPath, limit: limit));
   }
 
   @override
   Future<List<DocSnap>> pageByUpdated(String collectionPath, {DocCursor? after, required int limit}) async {
+    await _pause();
     if (noPull) throw const DocUnavailable();
     _call(collectionPath);
     return _checked([collectionPath], false, () => _paged.pageByUpdated(collectionPath, after: after, limit: limit));
@@ -191,6 +206,7 @@ class Net implements LiveDocStore, PagedDocStore {
 
   @override
   Future<List<DocSnap>> pageById(String collectionPath, {String? afterId, required int limit}) async {
+    await _pause();
     if (noPull) throw const DocUnavailable();
     _call(collectionPath);
     return _checked([collectionPath], false, () => _paged.pageById(collectionPath, afterId: afterId, limit: limit));
@@ -198,6 +214,7 @@ class Net implements LiveDocStore, PagedDocStore {
 
   @override
   Future<void> commit(List<DocWrite> writes) async {
+    await _pause();
     var lose = false;
     for (final w in writes) {
       lose |= _call(w.path, write: true);
@@ -215,6 +232,13 @@ class Net implements LiveDocStore, PagedDocStore {
       if (w.path.contains('/comments/') && w.data.containsKey('body')) onDeleted |= (await world.server.get(w.path))?['deleted'] == true;
     }
     if (onDeleted) throw DocPermissionDenied(op: 'write', path: writes.first.path);
+    // Lệnh tạo bình luận gửi trùng (hai lượt đồng bộ chồng nhau, Q399): Rules không cho ghi đè, cổng đẩy đọc lại thấy đã tới thì coi là xong.
+    for (final w in writes) {
+      if (w.path.contains('/comments/') && w.data.containsKey('threadId')) {
+        final cur = await world.server.get(w.path);
+        if (cur != null && cur['body'] == w.data['body'] && cur['by'] == uid) throw DocPermissionDenied(op: 'write', path: w.path);
+      }
+    }
     await _checked([for (final w in writes) w.path], true, () => _store.commit(writes));
     if (lose) {
       _die();
@@ -262,7 +286,11 @@ class _Txn implements DocTxn {
   Future<Map<String, Object?>?> get(String path) {
     net._call(path);
     touched(path);
-    return inner.get(path).then((data) => _seen[path] = data);
+    return inner.get(path).then((data) async {
+      _seen[path] = data;
+      await net._pause(); // khe đọc → ghi: máy khác ghi xen thì giao dịch chạy lại
+      return data;
+    });
   }
 
   @override
@@ -608,6 +636,19 @@ class World {
         await d.sync();
         await d.net.restart();
         d.net.heal();
+      case 'race':
+        // Hai lượt đồng bộ chạy cùng lúc, xen nhau từng lời gọi: hai máy, hoặc (b chia hết cho 4) hai lượt chồng nhau trên một máy.
+        final other = s.b % 4 == 0 ? d : devices[(s.device + 1 + s.a % 2) % devices.length];
+        final order = Random(s.a * 31 + s.b);
+        for (final x in {d, other}) {
+          x.net.heal();
+          x.net.interleave = order;
+        }
+        try {
+          await Future.wait([d.sync(), other.sync()]);
+        } finally {
+          d.net.interleave = other.net.interleave = null;
+        }
       case 'send':
         d.net.heal();
         d.net.noPull = true;
