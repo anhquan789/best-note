@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import '../../core/utils/text_fold.dart';
+import '../../core/utils/zoned_time.dart' show wallTime;
 import '../db/note_record.dart';
 import '../models/note_document.dart';
 import '../models/calendar_event.dart';
@@ -88,9 +89,9 @@ String _readme(WorkspaceExport e, {required ExportInclude include, required Expo
   return b.toString();
 }
 
-/// Tên tệp zip: tên không gian bỏ dấu + ngày xuất (UTC).
-String archiveName(String workspaceName, DateTime now) {
-  final d = now.toUtc();
+/// Tên tệp zip: tên không gian bỏ dấu + ngày xuất theo đồng hồ ở múi giờ [zone] của người dùng (Q369).
+String archiveName(String workspaceName, DateTime now, {String zone = 'UTC'}) {
+  final d = wallTime(now.toUtc(), zone);
   String two(int n) => n.toString().padLeft(2, '0');
   return '${_slug(workspaceName, 'khong-gian', max: 40)}-${d.year}-${two(d.month)}-${two(d.day)}.zip';
 }

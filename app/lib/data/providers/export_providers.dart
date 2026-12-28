@@ -18,7 +18,7 @@ import '../export/workspace_archive.dart';
 import '../fake/fake_note_file_sink.dart';
 import 'database_providers.dart';
 import 'note_lock_providers.dart';
-import '../../core/state/app_state.dart' show clockProvider;
+import '../../core/state/app_state.dart' show clockProvider, viewerTzProvider;
 import 'reminder_providers.dart' show releaseModeProvider;
 import 'workspace_admin_providers.dart';
 
@@ -105,5 +105,5 @@ final workspaceImportLimitsProvider = Provider<WorkspaceLimitChecker>((ref) {
 final workspaceArchiveRunnerProvider = Provider<WorkspaceArchiveRunner>((ref) => (include, format) async {
       final x = await _loadExport(ref, include, format);
       final bytes = await _run(ref, zipExport, x.job);
-      return ExportedNote(fileName: archiveName(x.name, x.now), bytes: bytes, mimeType: 'application/zip');
+      return ExportedNote(fileName: archiveName(x.name, x.now, zone: ref.read(viewerTzProvider)), bytes: bytes, mimeType: 'application/zip');
     });
