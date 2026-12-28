@@ -154,6 +154,7 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
 
   void _apply(List<DocWrite> writes, DateTime stamp) {
     for (final w in writes) {
+      _versions[w.path] = (_versions[w.path] ?? 0) + 1;
       if (w.isDelete) {
         _docs.remove(w.path);
         continue;
@@ -172,21 +173,37 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
   }
 
   @override
-  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
-    final txn = _MemTxn(this);
-    final out = await body(txn);
-    await commit(txn.writes);
-    return out;
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => transact(body, get, commit);
+
+  /// Số lần tối đa thân giao dịch được chạy (Firestore mặc định 5).
+  static const maxTransactionAttempts = 5;
+  final _versions = <String, int>{};
+
+  /// Giao dịch lạc quan như Firestore (Q399): tài liệu đã đọc bị ghi trước khi lô này ghi thì chạy lại [body]; đổi mãi thì [DocUnavailable].
+  /// [read], [write] là đường đọc, ghi của người gọi (kho theo người dùng chèn phép kiểm quyền). Kiểm phiên bản và ghi không có `await` xen giữa.
+  Future<T> transact<T>(Future<T> Function(DocTxn txn) body, Future<Map<String, Object?>?> Function(String path) read, Future<void> Function(List<DocWrite> writes) write) async {
+    for (var attempt = 0; attempt < maxTransactionAttempts; attempt++) {
+      final seen = <String, int>{};
+      final txn = _MemTxn((path) {
+        seen.putIfAbsent(path, () => _versions[path] ?? 0);
+        return read(path);
+      });
+      final out = await body(txn);
+      if (seen.entries.any((e) => (_versions[e.key] ?? 0) != e.value)) continue;
+      await write(txn.writes);
+      return out;
+    }
+    throw const DocUnavailable();
   }
 }
 
 class _MemTxn implements DocTxn {
-  _MemTxn(this._store);
-  final InMemoryDocStore _store;
+  _MemTxn(this._read);
+  final Future<Map<String, Object?>?> Function(String path) _read;
   final writes = <DocWrite>[];
 
   @override
-  Future<Map<String, Object?>?> get(String path) => _store.get(path);
+  Future<Map<String, Object?>?> get(String path) => _read(path);
 
   @override
   void set(String path, Map<String, Object?> data, {bool merge = true}) => writes.add(DocWrite.set(path, data, merge: merge));

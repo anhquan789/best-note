@@ -75,22 +75,5 @@ class RulesUserStore implements LiveDocStore, PagedDocStore {
   }
 
   @override
-  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
-    final txn = _UserTxn(this);
-    final out = await body(txn);
-    await commit(txn.writes);
-    return out;
-  }
-}
-
-class _UserTxn implements DocTxn {
-  _UserTxn(this.store);
-  final RulesUserStore store;
-  final writes = <DocWrite>[];
-
-  @override
-  Future<Map<String, Object?>?> get(String path) => store.get(path);
-
-  @override
-  void set(String path, Map<String, Object?> data, {bool merge = true}) => writes.add(DocWrite.set(path, data, merge: merge));
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => inner.transact(body, get, commit);
 }
