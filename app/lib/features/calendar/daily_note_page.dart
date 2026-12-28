@@ -24,7 +24,6 @@ import '../../data/models/note_document.dart';
 import '../../data/providers/daily_providers.dart';
 import '../../data/providers/database_providers.dart';
 import '../../data/providers/workspace_admin_providers.dart';
-import '../../data/providers/workspace_guard_providers.dart';
 import '../../data/providers/editor_providers.dart';
 import '../../data/providers/silent_reload.dart';
 import '../../data/providers/tasks_providers.dart';
@@ -248,8 +247,14 @@ class _DailyBodyState extends ConsumerState<_DailyBody> with WidgetsBindingObser
 
   /// Ghi chú ngày đã bị xóa hẳn: tạo lại (cùng mã ngày) từ chữ đang có.
   Future<void> _recreate() async {
-    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi.
-    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw const DocumentException('', noAccess: true);
+    final repo = ref.read(keepTextRepositoryProvider)(_wid, _repo);
+    if (!identical(repo, _repo)) {
+      // Mất quyền ở không gian này: cứu chữ sang không gian cá nhân bằng mã MỚI, vì ở đó có thể đã có ghi chú của chính ngày này.
+      final copy = await repo.create(dailyDocument(id: _newBlockId(), title: _title, text: _ctl.text, newBlockId: _newBlockId));
+      if (!mounted) return;
+      widget.onBlocked(false);
+      return context.pushReplacement('/notes/edit/${copy.id}');
+    }
     _done(await _repo.create(dailyDocument(id: _id, title: _title, text: _ctl.text, newBlockId: _newBlockId)));
     setState(() => _fate = NoteFate.active);
     widget.onBlocked(false);

@@ -42,6 +42,16 @@ final noteDocumentsRepositoryProvider = Provider<NoteDocumentsRepository>((ref) 
 /// Sinh id ghi chú mới ở máy khách (thay được trong test).
 final noteIdProvider = Provider<String Function()>((ref) => newUuid);
 
+/// Nơi tạo ghi chú khi người dùng bấm "Giữ thành ghi chú mới": [own] là kho của không gian [wid] mà màn đã mở. Đã mất quyền ở [wid] thì tạo ở đó
+/// sẽ thành thao tác chờ mồ côi, nên dùng không gian cá nhân mà app vừa chuyển về; không đang ở không gian cá nhân thì từ chối (Q386).
+final keepTextRepositoryProvider = Provider<NoteDocumentsRepository Function(String wid, NoteDocumentsRepository own)>((ref) => (wid, own) {
+      final lost = ref.read(lostWorkspaceIdsProvider);
+      if (!lost.contains(wid)) return own;
+      final now = ref.read(currentWorkspaceIdProvider);
+      if (!isPersonalWorkspaceId(now) || lost.contains(now)) throw DocumentException(ErrCode.noPermEditNote.msg, noAccess: true);
+      return ref.read(noteDocumentsRepositoryProvider);
+    });
+
 /// Tham số mở trình soạn thảo: ghi chú có sẵn ([noteId]) hoặc ghi chú mới ([start]: blank|checklist|template).
 class EditorArgs {
   const EditorArgs({this.noteId = '', this.start = 'blank', this.folderId = '', this.templateId = ''});
@@ -201,15 +211,7 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   Future<String?> keepAsNew() async {
     _requireEdit();
     if (_s.fate != NoteFate.purged) return null;
-    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi. Việc "giữ chữ" là để cứu chữ chưa mất: app đã chuyển về không gian
-    // cá nhân, nên tạo ghi chú mới ở đó; đang ở nơi khác đã mất quyền thì thôi.
-    var repo = _repo;
-    final lost = ref.read(lostWorkspaceIdsProvider);
-    if (lost.contains(_wid)) {
-      final now = ref.read(currentWorkspaceIdProvider);
-      if (!isPersonalWorkspaceId(now) || lost.contains(now)) throw DocumentException(ErrCode.noPermEditNote.msg);
-      repo = ref.read(noteDocumentsRepositoryProvider);
-    }
+    final repo = ref.read(keepTextRepositoryProvider)(_wid, _repo);
     final copy = await repo.create(_s.doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
     _savedVersion = _version;
     state = AsyncData(_s.copyWith(save: SaveStatus.saved));

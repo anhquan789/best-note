@@ -8,8 +8,8 @@
 ## Sửa
 Khi không gian của ghi chú đã mất, `keepAsNew` tạo ghi chú mới ở không gian đang mở nếu đó là không gian cá nhân (nơi app vừa chuyển về), không tạo vào nơi đã mất (tránh thao tác chờ mồ côi). Đang ở nơi khác cũng đã mất quyền thì vẫn từ chối như trước.
 
-## Chưa làm
-Màn họp (`meeting_mode_page.dart`) có `_keepAsNew` riêng, chưa xem kỹ có cùng lỗi không.
+## Ba màn cùng một cách
+Màn họp và ghi chú ngày có đúng lỗi này, nên cả ba màn hỏi chung `keepTextRepositoryProvider`. Ghi chú ngày được cứu bằng **mã mới**: ở không gian cá nhân có thể đã có ghi chú của chính ngày đó, không được đè. Cứu xong thì mở ghi chú vừa tạo.
 
 ## Bài kiểm
-`app/test/data/providers/content_by_workspace_test.dart` (đỏ trước): sau khi bị gỡ và dữ liệu bị xóa, "Giữ thành ghi chú mới" tạo ghi chú ở không gian cá nhân, không có gì ở không gian đã mất.
+`app/test/data/providers/content_by_workspace_test.dart` (đỏ trước): sau khi bị gỡ và dữ liệu bị xóa, "Giữ thành ghi chú mới" tạo ghi chú ở không gian cá nhân, không có gì ở không gian đã mất. Màn họp và ghi chú ngày: `app/test/calendar/daily_note_trashed_test.dart`.

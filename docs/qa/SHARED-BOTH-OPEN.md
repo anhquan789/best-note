@@ -18,5 +18,4 @@ Nhánh này gồm cả hai bản sửa (đã gộp) nên bài xanh; thứ tự g
 ## Hạn chế / chưa làm
 - Vai chỉ đổi ở lượt đồng bộ kế tiếp, không tức thời (cần `watch` dòng thành viên; kết nối thường trực, chờ chủ dự án quyết).
 - Máy kia (Lan) chỉ là lệnh lên máy chủ giả, không có app thứ hai chạy đầy đủ.
-- `meeting_mode_page` có `_keepAsNew` riêng, chưa kiểm cùng lỗi.
 - Dòng chữ thông báo "Bạn không còn ở …" có hai bản (kèm hoặc không kèm số thay đổi chưa gửi): chữ đang gõ có thể bị tính là "chưa gửi" dù vẫn giữ được bằng nút "Giữ thành ghi chú mới"; câu "không được lưu" lúc đó dễ gây hiểu lầm (chờ chủ dự án xem).
