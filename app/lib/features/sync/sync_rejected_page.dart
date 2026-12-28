@@ -211,6 +211,20 @@ class _SyncRejectedPageState extends ConsumerState<SyncRejectedPage> {
               padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s3),
               decoration: BoxDecoration(color: t.bg, border: Border(top: BorderSide(color: t.line))),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
+                if (loaded.canRetry) ...[
+                  PillButton(
+                    label: context.l10n.syncRetry,
+                    leading: 'refresh',
+                    kind: BtnKind.tonal,
+                    onTap: _busy
+                        ? null
+                        : () => _run(() async {
+                              await actions.retry(widget.opId);
+                              if (mounted) _back();
+                            }),
+                  ),
+                  const SizedBox(height: AppTokens.s2),
+                ],
                 if (loaded.canKeepAsNote)
                   PillButton(
                     label: toPersonal ? context.l10n.syncKeepPersonal : context.l10n.syncKeepMine,

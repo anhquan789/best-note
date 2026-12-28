@@ -364,9 +364,11 @@ final sharedConflictCountProvider = FutureProvider<int>((ref) async {
 
 /// Các hành động của màn "Thay đổi bị từ chối"; thay được trong test. Sau mỗi hành động số đếm đồng bộ được làm mới.
 class RejectedActions {
-  const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy, this.keepAsPersonalNote = _none});
+  const RejectedActions({required this.keepAsNewNote, required this.discard, required this.copy, this.keepAsPersonalNote = _none, this.retry = _nothing});
   final Future<String?> Function(String opId) keepAsNewNote, keepAsPersonalNote;
   static Future<String?> _none(String _) async => null;
+  static Future<void> _nothing(String _) async {}
+  final Future<void> Function(String opId) retry;
   final Future<void> Function(String opId) discard;
   final Future<void> Function(String opId) copy;
 }
@@ -388,6 +390,12 @@ final rejectedActionsProvider = Provider<RejectedActions>((ref) {
     discard: (id) async {
       await resolver.discard(id);
       await refresh();
+    },
+    retry: (id) async {
+      await resolver.retry(id);
+      await refresh();
+      // Không chờ: lúc mạng chậm màn không đứng; bị từ chối nữa thì mục hiện lại ở trung tâm đồng bộ.
+      unawaited(ref.read(syncCoordinatorProvider).syncNow());
     },
     copy: (id) async {
       final text = await resolver.copyText(id);

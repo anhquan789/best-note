@@ -16,7 +16,7 @@ import 'payloads.dart';
 
 /// Một thay đổi bị máy chủ từ chối (mất quyền, ghi chú đã bị xóa...), dựng sẵn để hiển thị.
 class RejectedChange {
-  const RejectedChange({required this.opId, required this.title, required this.reason, required this.lines, required this.canKeepAsNote, this.isComment = false});
+  const RejectedChange({required this.opId, required this.title, required this.reason, required this.lines, required this.canKeepAsNote, this.isComment = false, this.canRetry = false});
   final String opId, title, reason;
 
   /// Nội dung người dùng đã nhập (mỗi khối một dòng; việc có "☐/☑" đầu dòng; bình luận là chính lời đã viết). Rỗng với loại khác.
@@ -27,6 +27,9 @@ class RejectedChange {
 
   /// Bình luận không có tiêu đề: màn gọi nó là "Bình luận".
   final bool isComment;
+
+  /// Gửi lại có thể thành công: nguyên nhân (quyền, app cũ, lỗi bất ngờ) có thể đã hết. Đã xóa hẳn, không tìm thấy, quá lớn, đang khóa thì không.
+  final bool canRetry;
 }
 
 /// Xử lý thay đổi bị từ chối: không bao giờ tự xóa chữ người dùng đã gõ; người dùng chọn giữ thành ghi chú mới, sao chép hoặc bỏ.
@@ -90,6 +93,7 @@ class RejectedResolver {
       lines: lines,
       canKeepAsNote: doc != null,
       isComment: op.entity == 'comment',
+      canRetry: !_hopeless(op.lastError ?? ''),
     );
   }
 
@@ -125,6 +129,11 @@ class RejectedResolver {
           if (b is Map && b['text'] is String) b['text']! as String,
     ].where((l) => l.trim().isNotEmpty).toList();
   }
+
+  static bool _hopeless(String reason) => reason == 'note_locked' || reason.endsWith('_purged') || reason.endsWith('_not_found') || reason.endsWith('_too_large');
+
+  /// Đưa mục về hàng đợi để gửi lại; các lần sửa sau của bản ghi đi theo sau nó như cũ.
+  Future<void> retry(String opId) => db.outbox.retryRejected(opId);
 
   /// Văn bản thuần để dán đi nơi khác: tiêu đề rồi từng dòng. null khi thao tác không còn bị từ chối.
   Future<String?> copyText(String opId) async {

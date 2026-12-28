@@ -269,6 +269,11 @@ class OutboxDao {
   Future<void> markRejected(String opId, {required String reason}) =>
       (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(status: Value(OutboxStatus.rejected.index), lastError: Value(reason)));
 
+  /// Người dùng bấm gửi lại một thao tác bị từ chối (Q401). Vẫn coi là ĐÃ TỪNG GỬI: máy chủ có thể đã nhận (lỗi lúc nhận phản hồi), lần sửa
+  /// sau gộp vào đây thì bị coi là trùng và mất (Q370). Thao tác không còn bị từ chối thì không làm gì (bấm hai lần).
+  Future<void> retryRejected(String opId) => (_db.update(_t)..where((r) => r.opId.equals(opId) & r.status.equals(OutboxStatus.rejected.index)))
+      .write(OutboxRowsCompanion(status: Value(OutboxStatus.pending.index), attempts: const Value(0), nextAttemptAt: const Value(null), lastError: const Value(_sending)));
+
   /// Đưa mọi thao tác xung đột của các loại [entities] về hàng đợi để gửi lại và gỡ với bản máy chủ mới nhất (Q394: loại không có màn gỡ).
   Future<void> requeueConflicts(Set<String> entities) async {
     for (final op in await byStatus(OutboxStatus.conflict)) {
