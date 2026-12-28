@@ -93,7 +93,7 @@ void main() {
     final opId = (await db.outbox.byStatus(OutboxStatus.rejected)).single.opId;
     final r = (await resolver.load(opId))!;
     expect((r.title, r.canKeepAsNote), ('Gửi báo giá', false));
-    expect(r.lines, isEmpty);
+    expect(r.lines, ['2026-11-20'], reason: 'ngày hạn là nội dung người dùng nhập (Q396)');
     expect(await resolver.keepAsNewNote(opId), isNull);
     expect((await db.outbox.byStatus(OutboxStatus.rejected)).length, 1, reason: 'không đổi gì');
   });

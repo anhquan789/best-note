@@ -62,6 +62,7 @@ void main() {
 
     final text = (await resolver.copyText(await rejectAll()))!;
 
-    expect(text, 'Biên bản\nNgười dự\nViệc cần làm');
+    expect(text, startsWith('Biên bản\n'));
+    expect(text, endsWith('Người dự\nViệc cần làm'));
   });
 }

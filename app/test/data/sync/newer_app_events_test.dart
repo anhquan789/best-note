@@ -89,6 +89,6 @@ void main() {
     final listed = await db.outbox.byStatus(OutboxStatus.rejected);
     final resolver = RejectedResolver(db, recorder: rec(), now: () => t0, newId: () => 'n');
     expect([for (final r in listed) (await resolver.load(r.opId))!.title], ['Họp', 'Việc']);
-    expect(await resolver.copyText(listed.first.opId), 'Họp');
+    expect(await resolver.copyText(listed.first.opId), 'Họp\nPhòng 2');
   });
 }
