@@ -348,8 +348,31 @@ void main() {
       await close();
       c = await openShared(devB, gwB, wid);
       expect(await snapshot(c), of(['A', 'B']), reason: '[$code] B thấy dữ liệu của A');
-      debugPrint('OK4');
+
+      // Dữ liệu chung nằm ở không gian chung trên máy chủ, không lẫn vào không gian cá nhân của ai.
+      Future<List<String>> serverTitles(String path, String field) async =>
+          [for (final d in (await T(store.list(path, limit: 100)))!) if (d.data['purged'] != true && d.data['deletedAt'] == null) '${d.data[field]}']..sort();
+      expect(await serverTitles('workspaces/$wid/notes', 'title'), ['Note A', 'Note B']);
+      for (final u in ['uid-1', 'uid-2']) {
+        expect(await serverTitles('workspaces/p_$u/notes', 'title'), isEmpty, reason: '[$code] dữ liệu chung không được lẫn vào không gian cá nhân của $u');
+      }
       await close();
+
+      // ── 5. B gõ thêm chữ vào ghi chú của mình nhưng CHƯA đồng bộ; A đổi B sang chỉ xem (qua màn); B mở lại.
+      c = await openShared(devB, gwB, wid);
+      final bDoc = (await T(c.read(noteDocumentsRepositoryProvider).load('n-B')))!;
+      await T(c.read(noteDocumentsRepositoryProvider).save(bDoc.copyWith(blocks: [DocBlock(id: 'b-B', kind: DocBlockKind.paragraph, text: 'text-B chua-gui')])));
+      await close();
+      c = await openShared(devA, gwA, wid);
+      c.read(routerProvider).go('/settings/members/uid-2');
+      await settle(8);
+      await tapKey('change-role');
+      await tapKey('role-viewer');
+      await tester.tap(find.text(l.membersPageSaveRole));
+      await settle(12);
+      expect(await members(wid), [('uid-1', 'owner'), ('uid-2', 'viewer')], reason: '[$code] B thành người chỉ xem');
+      await close();
+      debugPrint('OK5');
     });
   }
 }
