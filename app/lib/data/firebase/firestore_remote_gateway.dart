@@ -120,6 +120,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
     switch (op.kind) {
       case OutboxKind.create:
       case OutboxKind.update:
+        if (await _resentAfterDelete(op, p, path)) return const PushOk(0);
         final name = p['name'], color = p['colorIndex'];
         // Sửa thư mục đã có: chỉ ghi trường có trong payload và KHÔNG đụng `purged`, để không làm sống lại thư mục máy khác vừa xóa (Q380).
         final edit = op.kind == OutboxKind.update && await store.get(path) != null;
@@ -265,6 +266,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
       case OutboxKind.update:
         final p = _payload(op);
         if (utf8.encode(op.payload).length > noteMaxBytes) return PushRejected('${op.entity}_too_large');
+        // Liên kết sự kiện–ghi chú có mã cố định (nối lại là tạo hợp lệ) nên không áp dụng.
+        if (op.entity != 'event_note' && await _resentAfterDelete(op, p, path)) return const PushOk(0);
         await store.commit([DocWrite.set(path, {...fields(p), if (op.kind == OutboxKind.create) 'purged': false, ...stamp})]);
       case OutboxKind.delete:
         final p = _payload(op);
@@ -274,6 +277,11 @@ class FirestoreRemoteGateway implements RemoteGateway {
     }
     return const PushOk(0);
   }
+
+  /// Lệnh tạo GỬI LẠI (đã thử hay đã đánh dấu gửi, Q370) gặp tài liệu đã xóa: máy khác đã xóa sau khi lượt đầu tới nơi mà mất phản hồi. Không ghi gì,
+  /// để không làm nó sống lại (Q384). Trừ lệnh mang dấu `restore` (hoàn tác xóa, chuyển dữ liệu lại). Lượt đầu không thể là gửi lại nên không đọc.
+  Future<bool> _resentAfterDelete(OutboxOp op, Map<String, Object?> payload, String path) async =>
+      op.kind == OutboxKind.create && (op.attempts > 0 || op.lastError != null) && payload['restore'] != true && (await store.get(path))?['purged'] == true;
 
   Future<PushResult> _tag(OutboxOp op) => _stamped(op, collection: 'tags', docId: op.entityId, scrub: const {}, fields: (p) {
         final name = p['name'];
