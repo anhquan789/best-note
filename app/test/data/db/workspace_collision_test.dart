@@ -58,7 +58,7 @@ void main() {
     Map<String, Object?> task(String title) => {
           'title': title, 'done': false, 'dueDate': '2026-10-22', 'revision': 1, 'lastBumps': 1, 'opIds': ['o'], 'updatedAt': DateTime.utc(2026, 11), 'updatedBy': 'u2', 'purged': false,
         };
-    await store.commit([DocWrite.set('workspaces/w1/tasks/k1', task('Trùng mã'), merge: false), DocWrite.set('workspaces/w1/tasks/k2', task('Việc thường'), merge: false)]);
+    await store.seed([DocWrite.set('workspaces/w1/tasks/k1', task('Trùng mã'), merge: false), DocWrite.set('workspaces/w1/tasks/k2', task('Việc thường'), merge: false)]);
     final r = await PullEngine(db: shared, store: store, uid: 'u1', workspaceIdOverride: 'w1').pull();
     expect(r.skipped, greaterThanOrEqualTo(1));
     expect((await shared.tasks.byId('k2'))!.title, 'Việc thường');
