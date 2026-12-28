@@ -39,6 +39,8 @@ class OutboxDao {
     // mới mất không dấu vết (Q370). Xếp thành thao tác mới.
     if (last.status != OutboxStatus.pending.index || _inFlight.contains(last.opId) || _wasSent(last)) return false;
     if (last.kind != OutboxKind.update.index && last.kind != OutboxKind.create.index) return false;
+    // Lệnh tạo lại sau khi hoàn tác xóa có thể bị bỏ để giữ bản máy khác (Q391): lần sửa sau phải nằm riêng để không mất theo.
+    if (_isRestore(last)) return false;
     final merged = _mergePayload(last.payload, op.payload);
     if (merged == null) return false;
     await (_db.update(_t)..where((r) => r.opId.equals(last.opId))).write(OutboxRowsCompanion(payload: Value(merged)));
@@ -75,14 +77,17 @@ class OutboxDao {
   }
 
   /// Khóa dành riêng trong payload ĐÃ LƯU để nhớ số lần sửa đã gộp (không cần đổi lược đồ DB). [_toOp] tách nó ra khỏi payload.
-  static const _bumpsKey = '_bumps';
+  static const bumpsKey = '_bumps';
+
+  /// Số lần tăng revision lớn nhất Rules nhận trong một lần ghi (`casMeta`).
+  static const maxBumps = 100;
 
   static String? _mergePayload(String older, String newer) {
     try {
       final a = jsonDecode(older), b = jsonDecode(newer);
       if (a is Map<String, Object?> && b is Map<String, Object?>) {
-        final bumps = ((a[_bumpsKey] as int?) ?? 1) + ((b[_bumpsKey] as int?) ?? 1);
-        return jsonEncode({...a, ...b, _bumpsKey: bumps});
+        final bumps = ((a[bumpsKey] as int?) ?? 1) + ((b[bumpsKey] as int?) ?? 1);
+        return jsonEncode({...a, ...b, bumpsKey: bumps});
       }
     } catch (_) {}
     return null;
@@ -92,9 +97,9 @@ class OutboxDao {
   static (String, int) _splitBumps(String stored) {
     try {
       final m = jsonDecode(stored);
-      if (m is Map<String, Object?> && m[_bumpsKey] is int) {
-        final bumps = m[_bumpsKey]! as int;
-        return (jsonEncode({...m}..remove(_bumpsKey)), bumps);
+      if (m is Map<String, Object?> && m[bumpsKey] is int) {
+        final bumps = m[bumpsKey]! as int;
+        return (jsonEncode({...m}..remove(bumpsKey)), bumps);
       }
     } catch (_) {}
     return (stored, 1);
@@ -180,6 +185,41 @@ class OutboxDao {
           ..limit(1))
         .getSingleOrNull();
     return last?.kind == OutboxKind.delete.index;
+  }
+
+  /// Bỏ lệnh xóa của bản ghi nếu nó CHƯA HỀ rời máy (người dùng hoàn tác kịp): máy chủ còn nguyên bản ghi. Trả true nếu đã bỏ.
+  Future<bool> dropUnsentDelete(String entity, String entityId) async {
+    final last = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (last == null || last.kind != OutboxKind.delete.index || last.status != OutboxStatus.pending.index || _wasSent(last) || _inFlight.contains(last.opId)) return false;
+    await markDone(last.opId);
+    return true;
+  }
+
+  static bool _isRestore(OutboxRow r) {
+    if (r.kind != OutboxKind.create.index) return false;
+    try {
+      final p = jsonDecode(r.payload);
+      return p is Map && p['restore'] == true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Bản ghi đã bị xóa rồi được hoàn tác (lệnh tạo lại mang dấu `restore`): các lần sửa xếp SAU lệnh đó, cũ trước. null khi không phải vậy hoặc sau
+  /// đó lại bị xóa.
+  Future<List<OutboxOp>?> editsAfterRestore(String entity, String entityId) async {
+    final rows = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.asc(r.seq)]))
+        .get();
+    final at = rows.lastIndexWhere(_isRestore);
+    if (at < 0) return null;
+    final later = rows.sublist(at + 1);
+    return later.every((r) => r.kind == OutboxKind.update.index) ? [for (final r in later) _toOp(r)] : null;
   }
 
   /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
