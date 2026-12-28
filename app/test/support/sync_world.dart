@@ -475,14 +475,7 @@ class World {
         final f = pick(await db.folders.all(), s.a);
         if (f != null) {
           await folders.delete(f.id, notesToTrash: s.b.isEven);
-          // Giới hạn đã biết (Q380): máy nào còn lệnh TẠO thư mục đã gửi mà mất phản hồi thì lần gửi lại làm nó sống lại.
-          var resend = false;
-          for (final other in devices) {
-            for (final o in await other.view(db.workspaceId == shared).outbox.byStatus(OutboxStatus.pending)) {
-              resend |= o.entity == 'folder' && o.kind == OutboxKind.create && o.entityId == f.id && o.lastError != null;
-            }
-          }
-          if (!resend) deleted[f.id] = (wid: db.workspaceId, collection: 'folders', device: d.name);
+          deleted[f.id] = (wid: db.workspaceId, collection: 'folders', device: d.name);
         }
       case 'renameFolder':
         final f = pick(await db.folders.all(), s.a);
