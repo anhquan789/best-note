@@ -487,9 +487,15 @@ class World {
   }
 
   /// Thứ người dùng thấy, mỗi mục một dòng "loại mã nội dung".
-  Future<List<String>> shape(AppDatabase db, {Set<String> hidden = const {}}) async {
+  Future<List<String>> shape(AppDatabase db, {Set<String> hidden = const {}, Set<String> heldNames = const {}}) async {
     final folders = {for (final f in await db.folders.all()) f.id: f.name};
-    final tags = {for (final t in await db.tags.all()) t.id: t.name};
+    // Máy đang giữ một thẻ cùng tên chưa lên được máy chủ thì thẻ của máy chủ mang đuôi ở riêng máy đó: so theo tên gốc.
+    String plain(String name) {
+      final base = name.replaceFirst(RegExp(r' \(x\d+\)$'), '');
+      return heldNames.contains(base) ? base : name;
+    }
+
+    final tags = {for (final t in await db.tags.all()) t.id: plain(t.name)};
     return [
       for (final n in [...await db.notes.listActive(), ...await db.notes.listTrashed()])
         'G ${n.id} ${n.isTrashed ? 'thùng rác' : ''} "${n.doc.title}" ${[for (final b in n.doc.blocks) b.text]} @${hidden.contains(n.doc.folderId) ? '' : folders[n.doc.folderId] ?? ''} #${[for (final t in n.tagIds) if (!hidden.contains(t)) tags[t]]..sort()}',
@@ -562,7 +568,13 @@ class World {
         }
       }
     }
-    Future<List<String>> visible(AppDatabase db) async => [for (final line in await shape(db, hidden: held)) if (!line.split(' ').any(held.contains)) line];
+    final heldNames = {
+      for (final d in devices)
+        for (final s in [false, true])
+          for (final t in await d.view(s).tags.all())
+            if (held.contains(t.id)) t.name.replaceFirst(RegExp(r' \(x\d+\)$'), ''),
+    };
+    Future<List<String>> visible(AppDatabase db) async => [for (final line in await shape(db, hidden: held, heldNames: heldNames)) if (!line.split(' ').any(held.contains)) line];
     for (final (x, y, s) in [(0, 1, false), (0, 1, true), (0, 2, true)]) {
       final left = await visible(devices[x].view(s)), right = await visible(devices[y].view(s));
       if (jsonEncode(left) != jsonEncode(right)) {
