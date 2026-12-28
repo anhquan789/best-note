@@ -431,6 +431,7 @@ void main() {
       }
       semantics.dispose();
       debugPrint('TAPS $taps');
+      expect(taps, greaterThanOrEqualTo(60), reason: 'bộ duyệt gần như không bấm được gì (cây trợ năng rỗng?): bài xanh mà không kiểm gì');
       for (final pt in patterns) {
         debugPrint('${reached.keys.contains(pt) ? "REACH" : "MISS "} $pt ${reached[pt] ?? ""}');
       }
