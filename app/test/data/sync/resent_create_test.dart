@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/drift/drift_folders_repository.dart';
@@ -23,9 +25,13 @@ class _LoseReply implements RemoteGateway {
   final RemoteGateway real;
   var lose = false;
 
+  /// Máy chủ đã nhận nhưng app bị tắt trước khi có phản hồi: lượt gửi không bao giờ trả về.
+  var killed = false;
+
   @override
   Future<PushResult> push(OutboxOp op) async {
     final r = await real.push(op);
+    if (killed) await Completer<void>().future;
     if (lose) {
       lose = false;
       throw const RemoteUnavailable();
@@ -38,7 +44,10 @@ class _LoseReply implements RemoteGateway {
 }
 
 class _Device {
-  _Device(InMemoryDocStore store) : db = memoryDb() {
+  _Device(InMemoryDocStore store) : this.on(memoryDb(), store);
+
+  /// Mở lại app trên cùng cơ sở dữ liệu.
+  _Device.on(this.db, InMemoryDocStore store) {
     net = _LoseReply(FirestoreRemoteGateway(store: store, uid: 'u1'));
     pull = PullEngine(db: db, store: store, uid: 'u1');
   }
@@ -123,6 +132,36 @@ void main() {
       expect((await store.get('workspaces/p_u1/$collection/$id'))!['name'], edited);
       expect((await one.db.outbox.counts()).total, 0);
     });
+  }
+
+  // Khác ca mất phản hồi: chưa có lỗi hay số lần thử nào được ghi, chỉ có dấu ghi ngay trước khi gửi (Q370).
+  for (final MapEntry(key: collection, value: (create, delete, rename, ids)) in kinds.entries) {
+    for (final gone in [true, false]) {
+      test('$collection: app bị tắt giữa lúc gửi lệnh tạo, máy khác đã ${gone ? 'xóa' : 'sửa'}: mở lại không ${gone ? 'làm sống lại' : 'đè'}', () async {
+        final one = _Device(store), two = _Device(store);
+        final id = await create(one);
+        one.net.killed = true;
+        unawaited(SyncEngine(db: one.db, gateway: one.net, now: () => t0, jitter: () => 0.5).syncOnce());
+        for (var i = 0; i < 100 && await store.get('workspaces/p_u1/$collection/$id') == null; i++) {
+          await Future<void>.delayed(const Duration(milliseconds: 5));
+        }
+        expect((await one.db.select(one.db.outboxRows).getSingle()).attempts, 0, reason: 'app chết trước khi ghi nhận được lỗi');
+        await two.pull.pull();
+        await (gone ? delete(two, id) : rename(two, id));
+        await two.send();
+        final name = (await store.get('workspaces/p_u1/$collection/$id'))!['name'];
+
+        final reopened = _Device.on(one.db, store);
+        await reopened.sync();
+        await reopened.sync();
+
+        final doc = (await store.get('workspaces/p_u1/$collection/$id'))!;
+        expect(doc['purged'], gone);
+        expect(doc['name'], name);
+        expect(await ids(reopened), gone ? isNot(contains(id)) : contains(id));
+        expect((await one.db.outbox.counts()).total, 0);
+      });
+    }
   }
 
   test('mẫu: hoàn tác xóa vẫn hồi sinh, kể cả lượt gửi đầu mất phản hồi và đã đổi tên tiếp', () async {
