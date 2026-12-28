@@ -45,12 +45,19 @@ void main() {
     });
   }
 
-  test('không có trong danh sách (đọc lỗi, bị gỡ) hoặc vai lạ của bản mới hơn: giữ vai cũ', () async {
+  test('không có trong danh sách (đọc lỗi, bị gỡ): giữ vai cũ', () async {
     final c = await make();
-    for (final roles in [<String, String>{}, {'w2': 'viewer'}, {'w1': 'vai-moi'}]) {
+    for (final roles in [<String, String>{}, {'w2': 'viewer'}]) {
       c.read(openRoleRefreshProvider)(roles);
       expect(c.read(currentRoleProvider), WorkspaceRole.editor);
     }
+  });
+
+  test('vai lạ của bản app mới hơn: chỉ xem, đúng như danh sách không gian ghi', () async {
+    final c = await make();
+    c.read(openRoleRefreshProvider)({'w1': 'vai-moi'});
+    expect(c.read(currentRoleProvider), WorkspaceRole.viewer);
+    expect(LastWorkspace.read(prefs, 'u')!.role, WorkspaceRole.viewer);
   });
 
   test('đang ở không gian cá nhân: không đụng tới vai', () async {
