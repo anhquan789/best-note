@@ -74,6 +74,8 @@ class SyncEngine {
     SyncReport report({bool stopped = false}) => SyncReport(pushed: pushed, conflicts: conflicts, rejected: rejected, failed: failed, autoMerged: autoMerged, stoppedOffline: stopped, error: error, errorStack: errorStack);
     // Dọn thao tác cũ của loại chưa có đường lên máy chủ (đã xếp trước Q193); sau lượt đầu không còn gì để dọn.
     await db.outbox.removeEntities(localOnlyEntities);
+    // Sự kiện, việc còn kẹt xung đột (bản trước, tắt app giữa lúc gộp): gửi lại để tự gỡ (Q394).
+    if (autoMerge != null) await db.outbox.requeueConflicts(const {'event', 'task'});
     while (true) {
       final ops = [for (final o in await db.outbox.ready(now())) if (!skipped.contains(o.opId)) o];
       if (ops.isEmpty) return report();
