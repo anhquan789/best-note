@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import '../db/app_database.dart';
 import '../drift/attachment_cleanup.dart';
+import '../firebase/firestore_remote_gateway.dart' show encodeEventNoteDocId;
 import '../db/note_record.dart';
 import '../db/outbox_op.dart';
 import '../models/note_document.dart';
@@ -113,6 +114,7 @@ class RejectedResolver {
       // Chuyển đính kèm TRƯỚC khi gỡ ghi chú cũ: khóa ngoài xóa theo sẽ cuốn mất hàng đính kèm.
       await _moveAttachments(op.entityId, fresh.id);
       await db.notes.purge(op.entityId);
+      if (op.kind != OutboxKind.create) await db.syncDeferred.add('notes', op.entityId); // ghi chú của máy chủ về lại
       await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: noteCreatePayload(record), baseRevision: 0);
       return fresh.id;
     });
@@ -153,6 +155,38 @@ class RejectedResolver {
     return fresh.id;
   }
 
+  /// Loại có đường kéo về → bộ sưu tập trên máy chủ.
+  static const _collections = {'note': 'notes', 'event': 'events', 'task': 'tasks', 'tag': 'tags', 'template': 'templates', 'folder': 'folders', 'event_note': 'eventNotes'};
+
+  /// Bỏ THAY ĐỔI chứ không bỏ bản của máy chủ (Q396): ghi chú, và bản máy chủ không có (tạo mới bị từ chối, không tìm thấy), thì gỡ khỏi máy;
+  /// rồi nhớ đọc lại để lượt kéo sau đưa bản máy chủ (nếu có) về, kể cả khi con trỏ đã đi qua nó.
+  Future<void> _backToServer(OutboxOp op) async {
+    final collection = _collections[op.entity];
+    if (collection == null) return;
+    final id = op.entityId;
+    if (op.entity == 'note' || op.kind == OutboxKind.create || (op.lastError?.endsWith('_not_found') ?? false)) {
+      switch (op.entity) {
+        case 'note':
+          await db.notes.purge(id);
+        case 'event':
+          await db.events.delete(id);
+          await db.eventNotes.deleteForEvent(id);
+        case 'task':
+          await db.tasks.delete(id);
+        case 'tag':
+          await db.tags.delete(id);
+        case 'template':
+          await db.templates.delete(id);
+        case 'folder':
+          await db.folders.delete(id);
+        case 'event_note':
+          final [eventId, occurrence] = id.split('|');
+          await db.eventNotes.deleteLink(eventId, occurrence == 'series' ? null : DateTime.fromMillisecondsSinceEpoch(int.parse(occurrence), isUtc: true));
+      }
+    }
+    await db.syncDeferred.add(collection, op.entity == 'event_note' ? encodeEventNoteDocId(id) : id);
+  }
+
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
   Future<void> discard(String opId) async {
     final op = await _op(opId);
@@ -160,7 +194,7 @@ class RejectedResolver {
     final files = await db.transaction(() async {
       final dropped = op.entity == 'note' ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
       await db.outbox.removeForEntity(op.entity, op.entityId);
-      if (op.entity == 'note') await db.notes.purge(op.entityId);
+      await _backToServer(op);
       return dropped;
     });
     await AttachmentCleanup.removeAfterCommit(removeFiles, files);
