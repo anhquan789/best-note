@@ -38,16 +38,26 @@ class FieldConflictResolver {
       return true;
     }
     if (op.kind != OutboxKind.update) return false;
-    final base = _map(op.baseDoc), mine = _map(op.payload);
-    final rev = remote?['revision'];
-    if (remote == null || base == null || mine == null || rev is! int) return false;
-    final fields = op.entity == 'event' ? _eventFields : _taskFields;
-    String j(Object? v) => jsonEncode(v);
-    // Trường tôi đã đổi so với bản gốc; trường khác lấy của máy chủ.
-    final changed = <String, Object?>{for (final f in fields) if (mine.containsKey(f) && j(mine[f]) != j(base[f])) f: mine[f]};
-    final merged = <String, Object?>{'id': op.entityId, for (final f in fields) if (remote.containsKey(f)) f: remote[f], ...changed};
-    final effective = <String, Object?>{for (final e in changed.entries) if (j(remote[e.key]) != j(e.value)) e.key: e.value};
-    await db.transaction(() async {
+    // Đọc hàng đợi và thay nó trong CÙNG giao dịch: lần sửa ghi xen giữa không bị bỏ theo.
+    return db.transaction(() async {
+      final base = _map(op.baseDoc);
+      // Mọi lần sửa đang chờ của bản ghi, lần sau đè lần trước: thao tác đã thử gửi không được gộp thêm (Q370) nên lần sửa tiếp nằm ở thao tác riêng,
+      // và chúng bị bỏ cả ở dưới đây. Chỉ lấy thao tác đầu là mất các lần sau.
+      final queued = [for (final s in [OutboxStatus.conflict, OutboxStatus.pending]) ...await db.outbox.byStatus(s)].where((o) => o.entity == op.entity && o.entityId == op.entityId).toList()..sort((a, b) => a.seq.compareTo(b.seq));
+      final mine = _map(op.payload);
+      if (mine != null) {
+        for (final o in queued) {
+          mine.addAll(_map(o.payload) ?? const {});
+        }
+      }
+      final rev = remote?['revision'];
+      if (remote == null || base == null || mine == null || rev is! int) return false;
+      final fields = op.entity == 'event' ? _eventFields : _taskFields;
+      String j(Object? v) => jsonEncode(v);
+      // Trường tôi đã đổi so với bản gốc; trường khác lấy của máy chủ.
+      final changed = <String, Object?>{for (final f in fields) if (mine.containsKey(f) && j(mine[f]) != j(base[f])) f: mine[f]};
+      final merged = <String, Object?>{'id': op.entityId, for (final f in fields) if (remote.containsKey(f)) f: remote[f], ...changed};
+      final effective = <String, Object?>{for (final e in changed.entries) if (j(remote[e.key]) != j(e.value)) e.key: e.value};
       await db.outbox.removeForEntity(op.entity, op.entityId);
       final newRev = effective.isEmpty ? rev : rev + 1;
       if (op.entity == 'event') {
@@ -57,8 +67,8 @@ class FieldConflictResolver {
       }
       if (effective.isNotEmpty) await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.update, payload: effective, baseRevision: rev, baseDoc: remote);
       await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: effective.keys.join(','), at: now());
+      return true;
     });
-    return true;
   }
 
   Map<String, Object?>? _map(String? raw) {
