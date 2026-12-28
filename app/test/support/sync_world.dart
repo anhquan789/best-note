@@ -65,7 +65,7 @@ class Step {
 }
 
 const _kinds = {
-  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'renameFolder': 3, 'newTemplate': 2, 'editTemplate': 2, 'delTemplate': 1, 'undoTemplate': 1, 'comment': 6, 'reply': 6, 'editComment': 6, 'delComment': 4, 'resolveComment': 3, 'delFolder': 1,
+  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delEvent': 2, 'delTask': 2, 'renameFolder': 3, 'newTemplate': 2, 'editTemplate': 2, 'delTemplate': 1, 'undoTemplate': 1, 'editEvent': 5, 'editTask': 5, 'comment': 6, 'reply': 6, 'editComment': 6, 'delComment': 4, 'resolveComment': 3, 'delFolder': 1,
   'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
@@ -278,6 +278,8 @@ class Device {
         world.folderAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.templateAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.comments.removeWhere((_, v) => v.devices.contains(name));
+        world.eventAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
+        world.taskAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.deleted.removeWhere((_, v) => v.wid == shared && v.device == name);
       }
     } catch (e) {
@@ -308,6 +310,13 @@ class World {
 
   /// Tên, màu thư mục người dùng đã đổi.
   final folderAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
+
+  /// Trường sự kiện, việc người dùng đã đổi.
+  final eventAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{}, taskAttrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
+
+  void _field(Map<(String, String), ({Set<String> devices, Object? value, String wid})> into, Device d, AppDatabase db, String recordId, String field, Object? value, Object? old) {
+    if (value != old) into[(recordId, field)] = (devices: {...?into[(recordId, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
+  }
 
   /// Bình luận đã ghi được vào máy: mã → ghi chú, người viết, lời của từng lần viết và những máy đã viết.
   final comments = <String, ({String noteId, String uid, List<String> bodies, Set<String> devices})>{};
@@ -751,6 +760,7 @@ class World {
           deleted[e.id] = (wid: db.workspaceId, collection: 'events', device: d.name);
         } else {
           await repo.updateEvent(e.copyWith(title: 'S${s.a % 100}'));
+          _field(eventAttrs, d, db, e.id, 'title', 'S${s.a % 100}', e.title);
         }
       case 'task':
         final repo = DriftTasksRepository(db, outbox: rec, timeZone: () => 'UTC');
@@ -762,6 +772,29 @@ class World {
           deleted[t.id] = (wid: db.workspaceId, collection: 'tasks', device: d.name);
         } else {
           await repo.update(t.copyWith(done: !t.done));
+          _field(taskAttrs, d, db, t.id, 'done', !t.done, t.done);
+        }
+      case 'editEvent':
+        final repo = DriftCalendarRepository(db, outbox: rec, timeZone: () => 'UTC');
+        final e = pick(await db.events.all(), s.a);
+        if (e == null) return;
+        final field = const ['title', 'location', 'colorIndex'][s.b % 3];
+        final Object value = field == 'colorIndex' ? (s.b >> 2) % 8 : '${field[0]}${(s.b >> 2) % 50}';
+        await repo.updateEvent(e.copyWith(title: field == 'title' ? value as String : null, location: field == 'location' ? value as String : null, colorIndex: field == 'colorIndex' ? value as int : null));
+        _field(eventAttrs, d, db, e.id, field, value, {'title': e.title, 'location': e.location, 'colorIndex': e.colorIndex}[field]);
+      case 'editTask':
+        final repo = DriftTasksRepository(db, outbox: rec, timeZone: () => 'UTC');
+        final t = pick(await db.tasks.all(), s.a);
+        if (t == null || t.dueDate == null) return;
+        if (s.b % 3 == 0) {
+          await repo.update(t.copyWith(done: !t.done));
+          _field(taskAttrs, d, db, t.id, 'done', !t.done, t.done);
+        } else {
+          final title = s.b % 3 == 1 ? 'V${(s.b >> 2) % 50}' : t.title;
+          final due = s.b % 3 == 2 ? DateTime.utc(2026, 4, 1 + (s.b >> 2) % 25) : t.dueDate!;
+          await repo.update(DayTask.dated(id: t.id, title: title, dueDate: due, done: t.done, revision: t.revision, assigneeId: t.assigneeId, noteId: t.noteId, blockId: t.blockId, remindMinutes: t.remindMinutes));
+          _field(taskAttrs, d, db, t.id, 'title', title, t.title);
+          _field(taskAttrs, d, db, t.id, 'dueDate', due.toIso8601String().substring(0, 10), t.dueDate!.toIso8601String().substring(0, 10));
         }
       case 'link':
         final e = pick(await db.events.all(), s.a), n = pick(active, s.b);
@@ -867,7 +900,7 @@ class World {
       if (jsonEncode(got) != jsonEncode(value)) return '${change.devices.single} đổi $field của $noteId thành $value, không máy nào khác đổi, mà máy chủ là $got';
     }
 
-    for (final (collection, changes) in [('tags', tagAttrs), ('folders', folderAttrs), ('templates', templateAttrs)]) {
+    for (final (collection, changes) in [('tags', tagAttrs), ('folders', folderAttrs), ('templates', templateAttrs), ('events', eventAttrs), ('tasks', taskAttrs)]) {
       for (final MapEntry(key: (recordId, field), value: change) in changes.entries) {
         if (change.devices.length != 1 || waiting.contains(recordId)) continue;
         final doc = await server.get('workspaces/${change.wid}/$collection/$recordId');
