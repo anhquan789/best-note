@@ -31,6 +31,7 @@
 | [auth-firebase-email](auth-firebase-email/README.md) | Đăng nhập Email/Password bằng Firebase Auth (LOGIC-FIRST L2 = Q148) |  |  |
 | [auth-google](auth-google/README.md) | Đăng nhập Google thật — lát 2: adapter google_sign_in, URL scheme iOS theo flavor, Android |  |  |
 | [auth-providers](auth-providers/README.md) | Đăng nhập Google/Apple — lát 1: cổng nhà cung cấp, lỗi có kiểu, liên kết, nút trên màn đăng nhập |  |  |
+| [author-names-offline](author-names-offline/README.md) | Tên người viết ở không gian chung khi không có mạng (Q385) |  |  |
 | [backlog-lint](backlog-lint/README.md) | Lint khuôn docs/BACKLOG.md |  |  |
 | [calendar-default-view](calendar-default-view/README.md) | Kiểu xem mặc định của Lịch | WP-19 |  |
 | [calendar-editor-shortcuts](calendar-editor-shortcuts/README.md) | Q89: phím tắt màn Lịch (và phần soạn thảo) | WP-15/WP-08/WP-02 | `SCR-SET-SHORTCUTS`, `SCR-CAL-MONTH` |
