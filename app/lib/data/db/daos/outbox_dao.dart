@@ -226,6 +226,8 @@ class OutboxDao {
 
   static bool _isRestore(OutboxRow r) {
     if (r.kind != OutboxKind.create.index) return false;
+    // Bản app trước hoàn tác xóa bằng lệnh tạo mang revision cũ, không có dấu (cổng đẩy cũng coi vậy).
+    if (r.baseRevision > 0) return true;
     try {
       final p = jsonDecode(r.payload);
       return p is Map && p['restore'] == true;
@@ -266,6 +268,13 @@ class OutboxDao {
   /// Máy chủ từ chối (mất quyền...): kèm lý do, không tự gửi lại.
   Future<void> markRejected(String opId, {required String reason}) =>
       (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(status: Value(OutboxStatus.rejected.index), lastError: Value(reason)));
+
+  /// Đưa mọi thao tác xung đột của các loại [entities] về hàng đợi để gửi lại và gỡ với bản máy chủ mới nhất (Q394: loại không có màn gỡ).
+  Future<void> requeueConflicts(Set<String> entities) async {
+    for (final op in await byStatus(OutboxStatus.conflict)) {
+      if (entities.contains(op.entity)) await requeue(op.opId, baseRevision: op.baseRevision);
+    }
+  }
 
   /// Đưa lại vào hàng đợi (sau khi người dùng xử lý xung đột) với revision mới nhất đã thấy; số lần thử về 0.
   Future<void> requeue(String opId, {required int baseRevision}) => (_db.update(_t)..where((r) => r.opId.equals(opId))).write(OutboxRowsCompanion(
