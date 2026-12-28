@@ -32,6 +32,8 @@ import 'package:drift/native.dart';
 
 import 'disk_full.dart';
 
+import 'rules_user_store.dart';
+
 /// Q370: thế giới nhỏ để chạy ngẫu nhiên: ba máy, hai người (u1 có hai máy), mỗi người một không gian cá nhân, chung một không gian `wS`.
 var shared = 'wS';
 
@@ -51,7 +53,8 @@ class Backend {
 
 Backend memoryBackend() {
   final store = InMemoryDocStore();
-  return Backend(admin: store, userStore: (_) => store, account: (label) async => label);
+  final users = <String, RulesUserStore>{};
+  return Backend(admin: store, userStore: (uid) => users[uid] ??= RulesUserStore(store, uid), account: (label) async => label);
 }
 
 /// Một bước của kịch bản: sinh sẵn từ hạt giống, nên bỏ bớt bước để rút gọn mà các bước còn lại không đổi.
