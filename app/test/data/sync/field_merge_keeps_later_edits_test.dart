@@ -69,6 +69,37 @@ void main() {
     expect((await one.db.outbox.counts()).total, 0);
   });
 
+  // Lượt gửi hỏng giữa hai lần sửa nên mỗi lần là một thao tác; ý cuối của người dùng phải thắng ở từng trường.
+  for (final (name, titles, want) in [
+    ('sửa cùng một trường hai lần: lần sau thắng', ['Họp nhóm', 'Họp cả phòng'], 'Họp cả phòng'),
+    ('đổi rồi đổi lại như cũ: coi như không đổi, lấy tên máy khác vừa đặt', ['Họp nhóm', 'Họp'], 'Tên của máy kia'),
+    ('ba lần sửa', ['Một', 'Hai', 'Ba'], 'Ba'),
+  ]) {
+    test('sự kiện: $name', () async {
+      final one = device(), two = device();
+      await one.events.createEvent(CalendarEvent.allDay(id: 'e', title: 'Họp', startDate: DateTime.utc(2026, 3, 1)));
+      final id = (await one.db.events.all()).single.id;
+      await one.sync();
+      await two.sync();
+      for (final t in titles) {
+        await one.events.updateEvent((await one.db.events.byId(id))!.copyWith(title: t));
+        await one.sync(offline: true);
+      }
+      await one.events.updateEvent((await one.db.events.byId(id))!.copyWith(location: 'Phòng 2'));
+      await two.events.updateEvent((await two.db.events.byId(id))!.copyWith(title: 'Tên của máy kia'));
+      await two.sync();
+
+      await one.sync();
+      await one.sync();
+      await two.sync();
+      for (final db in [one.db, two.db]) {
+        final e = (await db.events.byId(id))!;
+        expect([e.title, e.location], [want, 'Phòng 2']);
+      }
+      expect((await one.db.outbox.counts()).total, 0);
+    });
+  }
+
   test('việc: đánh dấu xong rồi đổi tên lúc mất mạng, máy khác đổi ngày: còn cả ba', () async {
     final one = device(), two = device();
     await one.tasks.create(DayTask.dated(id: 'k', title: 'Việc', dueDate: DateTime.utc(2026, 3, 1)));
