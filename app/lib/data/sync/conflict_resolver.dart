@@ -81,7 +81,7 @@ class ConflictResolver {
   Future<_Mine> _gather(String id) async {
     final ops = [for (final s in [OutboxStatus.pending, OutboxStatus.conflict]) ...await db.outbox.byStatus(s)].where((o) => o.entity == 'note' && o.entityId == id).toList()..sort((a, b) => a.seq.compareTo(b.seq));
     var content = false;
-    String? base;
+    String? base, folder;
     final attrs = <String, Object?>{};
     for (final o in ops) {
       Map<String, Object?> p = const {};
@@ -96,11 +96,12 @@ class ConflictResolver {
         if (!content) base = o.baseDoc;
         content = true;
       }
+      if (p['folderId'] case final String f) folder = f;
       for (final e in p.entries) {
         if (_attrKeys.contains(e.key) && !(isContent && e.key == 'folderId')) attrs[e.key] = e.value;
       }
     }
-    return _Mine(content: content, attrs: attrs, baseDoc: base);
+    return _Mine(content: content, attrs: attrs, baseDoc: base, folder: folder);
   }
 
   Future<NoteConflict> _require(String opId) async => await load(opId) ?? (throw StateError(ErrCode.conflictNoLonger.msg));
@@ -144,9 +145,10 @@ class ConflictResolver {
         };
         final attrs = {...mine.attrs};
         if (enqueue && mine.content) {
-          // Nội dung tôi sửa mang theo thư mục của tôi; chỉ coi là "tôi đổi thư mục" khi khác bản gốc (hoặc không có bản gốc).
+          // Nội dung tôi sửa luôn mang theo thư mục; chỉ coi là "tôi đổi thư mục" khi khác bản gốc. Không có bản gốc thì theo máy chủ.
           final base = mine.baseDoc == null ? null : _decodeBase(mine.baseDoc!, rev);
-          if (base == null || merged.folderId != base.folderId) attrs['folderId'] = merged.folderId;
+          final folder = mine.folder;
+          if (folder != null && base != null && folder != base.folderId) attrs['folderId'] = folder;
         }
         if (enqueue) {
           for (final e in attrs.entries) {
@@ -224,8 +226,11 @@ class ConflictResolver {
 
 /// Những gì tôi đã đổi và chưa gửi cho một ghi chú (xem [ConflictResolver._gather]).
 class _Mine {
-  const _Mine({required this.content, required this.attrs, required this.baseDoc});
+  const _Mine({required this.content, required this.attrs, required this.baseDoc, this.folder});
   final bool content;
   final Map<String, Object?> attrs;
   final String? baseDoc;
+
+  /// Thư mục trong lần ghi cuối của tôi (thao tác nội dung nào cũng mang theo, kể cả khi tôi không chuyển).
+  final String? folder;
 }
