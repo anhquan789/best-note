@@ -42,8 +42,8 @@ class _SpyStore implements DocStore {
 const uid = 'u1';
 const ws = 'workspaces/p_u1';
 
-Future<void> seed(DocStore s, {int notes = 3}) async {
-  await s.commit([
+Future<void> seed(InMemoryDocStore s, {int notes = 3}) async {
+  await s.seed([
     DocWrite.set('users/$uid', {'name': 'Lan'}),
     DocWrite.set('users/khac', {'name': 'Người khác'}),
     DocWrite.set(ws, {'name': 'Nhà', 'ownerUid': uid, 'plan': 'free', 'kind': 'personal'}),
@@ -117,7 +117,7 @@ void main() {
   });
 
   test('xóa theo từng lô không quá batchSize', () async {
-    await mem.commit([for (var i = 0; i < 7; i++) DocWrite.set('$ws/tags/t$i', {'name': '$i'})]);
+    await mem.seed([for (var i = 0; i < 7; i++) DocWrite.set('$ws/tags/t$i', {'name': '$i'})]);
     final sizes = <int>[];
     final counting = _CountingStore(mem, sizes);
     await AccountDeletionService(store: counting, uid: uid, batchSize: 3).run();
@@ -160,7 +160,7 @@ void main() {
 
   test('chưa từng đồng bộ (không có không gian trên máy chủ): chỉ ghi cờ rồi xóa hồ sơ, không lỗi', () async {
     mem = InMemoryDocStore();
-    await mem.commit([DocWrite.set('users/$uid', {'name': 'Lan'})]);
+    await mem.seed([DocWrite.set('users/$uid', {'name': 'Lan'})]);
     store = _SpyStore(mem);
     await svc().run();
     expect(await mem.get('users/$uid'), isNull);

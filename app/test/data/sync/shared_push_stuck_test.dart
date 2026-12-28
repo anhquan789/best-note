@@ -58,7 +58,7 @@ void main() {
     store = _Store();
     db = memoryDb();
     view = AppDatabase.view(db, 'w1');
-    await store.commit([
+    await store.seed([
       DocWrite.set('workspaces/w1', {'name': 'w1', 'ownerUid': 'u2', 'kind': 'shared'}, merge: false),
       DocWrite.set('workspaces/w1/members/u1', {'role': 'editor'}, merge: false),
       DocWrite.set('users/u1/memberships/w1', {'wid': 'w1', 'role': 'editor'}, merge: false),

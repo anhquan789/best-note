@@ -82,7 +82,7 @@ void main() {
   for (final existing in [false, true]) {
     test('kéo ghi chú ${existing ? 'đã có' : 'mới'} trước thẻ và thư mục: lượt sau gắn lại', () async {
       final d = device();
-      Future<void> put(String path, Map<String, Object?> data) => store.commit([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp}, merge: false)]);
+      Future<void> put(String path, Map<String, Object?> data) => store.seed([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp}, merge: false)]);
       Map<String, Object?> doc(int rev, {List<String> tags = const [], String folder = ''}) => {'title': 'G', 'revision': rev, 'blocks': <Object?>[], 'tagIds': tags, 'folderId': folder};
       if (existing) {
         await put('notes/n', doc(1));
@@ -98,7 +98,7 @@ void main() {
     });
   }
 
-  Future<void> put(String path, Map<String, Object?> data) => store.commit([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp}, merge: false)]);
+  Future<void> put(String path, Map<String, Object?> data) => store.seed([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp}, merge: false)]);
   Map<String, Object?> doc(int rev, {List<String> tags = const [], String folder = ''}) =>
       {'title': 'G', 'revision': rev, 'blocks': [{'id': 'b', 'kind': 'paragraph', 'text': 'một'}], 'tagIds': tags, 'folderId': folder};
 

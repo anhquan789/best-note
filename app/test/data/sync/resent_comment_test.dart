@@ -19,7 +19,7 @@ void main() {
       final store = InMemoryDocStore();
       final gateway = FirestoreRemoteGateway(store: store, uid: 'u1', workspaceIdOverride: 'w');
       expect(await gateway.push(create()), isA<PushOk>());
-      await store.commit([DocWrite.set(path, change)]);
+      await store.seed([DocWrite.set(path, change)]);
       final before = await store.get(path);
       expect(await gateway.push(create(lastError: 'sending')), isA<PushOk>());
       expect(await store.get(path), before);
