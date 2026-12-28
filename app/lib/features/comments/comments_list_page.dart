@@ -205,7 +205,7 @@ class _ThreadCard extends StatelessWidget {
     final author = authorName(context.l10n, members, first.authorId, me, sure: sure);
     return Semantics(
       button: true,
-      label: '$author, ${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}${orphan ? ', ${context.l10n.commentsOrphanBadge}' : ''}',
+      label: '${author.isEmpty ? '' : '$author, '}${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}${orphan ? ', ${context.l10n.commentsOrphanBadge}' : ''}',
       excludeSemantics: true, onTap: onTap,
       child: GestureDetector(
         key: Key('cmt-thread-${thread.id}'),

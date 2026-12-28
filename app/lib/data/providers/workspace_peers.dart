@@ -44,6 +44,15 @@ class PeersCache {
   Future<void> save(String uid, String wid, Iterable<Member> members) async => _prefs?.setString(_key(uid, wid), jsonEncode([for (final m in members) {'id': m.id, 'n': m.name, 'i': m.initial, 'c': m.colorIndex, 'r': m.role.name}]));
 
   Future<void> forget(String uid, String wid) async => _prefs?.remove(_key(uid, wid));
+
+  /// Tài khoản [uid] bị xóa: quên người ở mọi không gian của nó.
+  Future<void> forgetAccount(String uid) async {
+    final p = _prefs;
+    if (p == null) return;
+    for (final k in p.getKeys().where((k) => k.startsWith('$_prefix$uid.')).toList()) {
+      await p.remove(k);
+    }
+  }
 }
 
 final peersCacheProvider = Provider<PeersCache>((ref) => PeersCache(ref.watch(sharedPreferencesProvider)));
@@ -75,7 +84,9 @@ class WorkspacePeersNotifier extends Notifier<KnownPeers> {
   }
 
   /// Nhận danh sách mới nhất từ máy chủ (màn đã tải sẵn): hiện tên và nhớ lại, không đọc thêm.
-  void adopt(List<Member> list) {
+  /// [wid] là nơi danh sách thuộc về: đã đổi không gian trong lúc đó thì bỏ, không ghi người của nơi này vào nơi kia.
+  void adopt(String wid, List<Member> list) {
+    if (wid != _wid) return;
     final members = {for (final m in list) m.id: m};
     final same = members.length == state.members.length && members.entries.every((e) => state.members[e.key]?.name == e.value.name && state.members[e.key]?.role == e.value.role);
     if (same && state.sure) return;
@@ -121,9 +132,10 @@ class AuthorDirectory {
 
 final authorDirectoryProvider = Provider<AuthorDirectory>((ref) {
   final live = ref.watch(membersProvider).asData?.value;
-  final shared = ref.watch(cloudAdminUidProvider) != null && ref.watch(currentWorkspaceIdProvider) != localWorkspaceId;
+  final wid = ref.watch(currentWorkspaceIdProvider);
+  final shared = ref.watch(cloudAdminUidProvider) != null && wid != localWorkspaceId;
   if (!shared) return AuthorDirectory({for (final m in live ?? const <Member>[]) m.id: m}, sure: true);
   final peers = ref.watch(workspacePeersProvider);
-  if (live != null) Future.microtask(() => ref.mounted ? ref.read(workspacePeersProvider.notifier).adopt(live) : null);
+  if (live != null) Future.microtask(() => ref.mounted ? ref.read(workspacePeersProvider.notifier).adopt(wid, live) : null);
   return AuthorDirectory({...peers.members, if (live != null) for (final m in live) m.id: m}, sure: live != null || peers.sure);
 });

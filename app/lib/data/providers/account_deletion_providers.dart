@@ -16,6 +16,7 @@ import '../sync/account_deletion.dart';
 import '../workspace/workspace_policy.dart' show WorkspaceSummary;
 import 'auth_providers.dart';
 import 'sync_providers.dart';
+import 'workspace_peers.dart' show peersCacheProvider;
 
 /// Đăng nhập thật (Firebase email/mật khẩu) có thể xác minh lại và xóa; null ở phiên cục bộ và bản giả.
 final accountAuthProvider = Provider<AccountAuth?>((ref) {
@@ -58,7 +59,7 @@ final accountDeleterProvider = Provider<AccountDeleter?>((ref) {
   return AccountDeleter(
     leaveShared: functions == null ? null : () => leaveSharedWorkspaces(store: store, functions: functions, uid: user.id),
     service: AccountDeletionService(store: store, uid: user.id),
-    auth: _ExpectedExitAuth(auth, ref.read(sessionProvider.notifier)),
+    auth: _ExpectedExitAuth(auth, ref.read(sessionProvider.notifier), () => ref.read(peersCacheProvider).forgetAccount(user.id)),
     marker: PrefsPendingDeletionMarker(
       ref.read(sharedPreferencesProvider),
       user.id,
@@ -69,9 +70,12 @@ final accountDeleterProvider = Provider<AccountDeleter?>((ref) {
 
 /// Bọc [AccountAuth]: xóa tài khoản làm mất phiên do chính người dùng, nên báo trước để không bị coi là hết phiên (Q217).
 class _ExpectedExitAuth implements AccountAuth {
-  _ExpectedExitAuth(this._inner, this._session);
+  _ExpectedExitAuth(this._inner, this._session, this._forgetPeers);
   final AccountAuth _inner;
   final SessionNotifier _session;
+
+  /// Quên tên người khác đã nhớ trên máy (Q385).
+  final Future<void> Function() _forgetPeers;
 
   @override
   List<AuthProviderKind> get reauthMethods => _inner.reauthMethods;
@@ -87,6 +91,7 @@ class _ExpectedExitAuth implements AccountAuth {
   Future<void> deleteAccount() async {
     _session.expectSessionLoss();
     try {
+      await _forgetPeers(); // trước khi mất phiên; việc xóa có hỏng thì chỉ phải hỏi lại máy chủ
       await _inner.deleteAccount();
     } catch (_) {
       _session.cancelExpectedLoss();
