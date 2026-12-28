@@ -43,4 +43,4 @@ Lần cứu dữ liệu này đọc lại được đủ 302 ghi chú; chỗ b�
 
 ## Ghi nhận thêm
 
-Tên tệp xuất lấy ngày theo giờ UTC (`archiveName`): ở Việt Nam xuất trước 7 giờ sáng thì tên mang ngày hôm trước. Chưa sửa, chờ Tech Lead quyết.
+Tên tệp xuất từng lấy ngày theo giờ UTC, nên ở Việt Nam xuất trước 7 giờ sáng thì tên mang ngày hôm trước. Đã sửa: lấy ngày theo múi giờ của người dùng (`export_local_date_test.dart`).
