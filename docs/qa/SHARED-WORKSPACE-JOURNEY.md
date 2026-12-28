@@ -29,7 +29,7 @@ Mỗi bước còn kiểm không có ngoại lệ chưa bắt và không có ch�
 - Trước khi có #793, bước 4 đỏ vì ghi chú của thành viên khác hiện "Thành viên cũ".
 
 ## Lỗi tìm ra (mỗi lỗi một PR)
-1. **#792** `fix/subpage-toast`: 22 màn con (Chi tiết thành viên, Cài đặt không gian, Mời, Quyền riêng tư...) chạy không có `Scaffold`, nên mọi thông báo của chúng (kết quả, "Hoàn tác" sau đổi vai, lỗi) không hiện. Bản debug ném lỗi, bản phát hành lặng lẽ không hiện gì.
+1. **#792** `fix/subpage-toast`: màn Cài đặt không gian, Vai trò và quyền, Chi tiết thành viên chạy không có `Scaffold` (màn trong khung có thanh tab thì có sẵn), nên mọi thông báo của chúng (kết quả, "Hoàn tác" sau đổi vai, lỗi) không hiện. Bản debug ném lỗi, bản phát hành lặng lẽ không hiện gì.
 2. **#793** `fix/shared-note-author`: ghi chú của thành viên khác ở không gian chung hiện "Thành viên cũ" (tác giả chỉ tra ở bảng thành viên trên máy). Nhánh nối tiếp #789.
 
 Hành trình này chạy xanh khi đã có cả hai bản sửa (nhánh này gộp #792 và #793). Merge #792, #789, #793 trước.

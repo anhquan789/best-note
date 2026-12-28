@@ -359,6 +359,7 @@ void main() {
       c.read(routerProvider).go('/notes');
       await settle(8);
       expect(find.text('Note B'), findsOneWidget, reason: '[$code] danh sách của A hiện ghi chú của B');
+      expect(find.text(l.membersPageNoName), findsWidgets, reason: '[$code] hàng của người kia hiện tác giả là thành viên (chưa đặt tên), không để trống');
       clean('A xem danh sách có ghi chú của B');
       await addData(c, 'A');
       await sync(c);
@@ -369,6 +370,7 @@ void main() {
       c.read(routerProvider).go('/notes');
       await settle(8);
       expect(find.text('Note A'), findsOneWidget, reason: '[$code] danh sách của B hiện ghi chú của A');
+      expect(find.text(l.membersPageNoName), findsWidgets, reason: '[$code] hàng của người kia hiện tác giả là thành viên (chưa đặt tên), không để trống');
       clean('B xem danh sách có ghi chú của A');
 
       // Dữ liệu chung nằm ở không gian chung trên máy chủ, không lẫn vào không gian cá nhân của ai.
