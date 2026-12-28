@@ -120,11 +120,18 @@ class FirestoreRemoteGateway implements RemoteGateway {
     switch (op.kind) {
       case OutboxKind.create:
       case OutboxKind.update:
-        final name = p['name'];
-        if (name is! String || name.isEmpty) throw const _BadPayload('folder_name_missing');
-        final color = p['colorIndex'];
+        final name = p['name'], color = p['colorIndex'];
+        // Sửa thư mục đã có: chỉ ghi trường có trong payload và KHÔNG đụng `purged`, để không làm sống lại thư mục máy khác vừa xóa (Q380).
+        final edit = op.kind == OutboxKind.update && await store.get(path) != null;
+        if ((!edit || p.containsKey('name')) && (name is! String || name.isEmpty)) throw const _BadPayload('folder_name_missing');
         await store.commit([
-          DocWrite.set(path, {'name': name, 'colorIndex': color is int ? color : 0, 'purged': false, 'updatedAt': serverTimestamp, 'updatedBy': uid}),
+          DocWrite.set(path, {
+            if (!edit || p.containsKey('name')) 'name': name,
+            if (!edit || p.containsKey('colorIndex')) 'colorIndex': color is int ? color : 0,
+            if (!edit) 'purged': false,
+            'updatedAt': serverTimestamp,
+            'updatedBy': uid,
+          }),
         ]);
       case OutboxKind.delete:
         final existing = await store.get(path);

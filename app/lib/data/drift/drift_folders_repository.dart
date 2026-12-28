@@ -32,9 +32,14 @@ class DriftFoldersRepository implements FoldersRepository {
 
   @override
   Future<void> update(String id, {required String name, required int colorIndex}) => db.transaction(() async {
-        if (!(await db.folders.all()).any((f) => f.id == id)) return;
+        final found = (await db.folders.all()).where((f) => f.id == id);
+        if (found.isEmpty) return;
+        final cur = found.first;
+        // Chỉ gửi trường người dùng thật sự đổi (Q380), để không đè phần máy khác vừa đổi.
+        final changed = <String, Object?>{if (name != cur.name) 'name': name, if (colorIndex != cur.colorIndex) 'colorIndex': colorIndex};
+        if (changed.isEmpty) return;
         await db.folders.update(id, name: name, colorIndex: colorIndex);
-        await outbox?.record(entity: 'folder', entityId: id, kind: OutboxKind.update, payload: folderPayload(Folder(id: id, name: name, count: 0, colorIndex: colorIndex)), baseRevision: -1);
+        await outbox?.record(entity: 'folder', entityId: id, kind: OutboxKind.update, payload: {'id': id, ...changed}, baseRevision: -1);
       });
 
   @override
