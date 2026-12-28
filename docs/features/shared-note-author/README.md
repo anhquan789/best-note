@@ -7,7 +7,8 @@
 
 ## Sửa
 - `DriftNotesRepository` nhận thêm `peers`: danh sách thành viên của không gian chung (cùng nguồn với màn Thành viên). Có tên thì hiện tên; thành viên chưa đặt tên hiện "Chưa đặt tên" như màn Thành viên (trước đây hàng này trống); chỉ người không còn trong danh sách mới là "Thành viên cũ".
-- Không đọc được danh sách (mất mạng) thì dùng bảng trên máy, danh sách ghi chú vẫn mở, không báo lỗi.
+- Tên được hỏi máy chủ **ngầm** (`workspacePeersProvider`), chỉ khi gặp người viết chưa biết: danh sách ghi chú mở ngay, không chờ mạng; ghi hay kéo về không đọc lại danh sách thành viên. Có tên thì danh sách tự cập nhật.
+- Chưa hỏi được (đang tải, mất mạng) thì hàng không hiện tác giả, thay vì đoán là "Thành viên cũ".
 - Không gian cá nhân không đổi (không đọc thêm gì).
 
 ## Bài kiểm

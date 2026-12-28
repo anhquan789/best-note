@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'stored_texts_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,9 +12,9 @@ import '../fake/fake_notes_repository.dart';
 import 'database_providers.dart';
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
-import 'members_providers.dart' show membersRepositoryProvider;
 import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'note_lock_providers.dart';
+import 'workspace_peers.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
 import '../search/note_bodies.dart';
@@ -22,7 +24,13 @@ final notesRepositoryProvider = Provider<NotesRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
     // Ở không gian chung, người viết là thành viên trên máy chủ.
     final shared = ref.watch(cloudAdminUidProvider) != null && ref.watch(currentWorkspaceIdProvider) != localWorkspaceId;
-    return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider), peers: shared ? () => ref.read(membersRepositoryProvider).load() : null);
+    return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider), peers: !shared
+        ? null
+        : (ids) {
+            unawaited(ref.read(workspacePeersProvider.notifier).need(ids)); // ngầm; có tên thì danh sách tự đọc lại
+            final known = ref.read(workspacePeersProvider);
+            return (members: known.members, gone: known.asked.difference(known.members.keys.toSet()));
+          });
   }
   return ref.watch(fakeNotesStoreProvider);
 });
@@ -36,6 +44,7 @@ final notesProvider = FutureProvider.autoDispose<NotesSnapshot>(
   (ref) async {
     // Ghi vào DB cục bộ hay kéo từ máy chủ → đọc lại NGẦM: `invalidateSelf` giữ dữ liệu đang có (refresh), còn `watch` coi là tải mới và màn nháy khung xương.
     ref.listen(localWriteTickProvider, (_, _) => ref.invalidateSelf());
+    ref.listen(workspacePeersProvider, (_, _) => ref.invalidateSelf()); // vừa biết tên người viết ở không gian chung
     final snap = await ref.watch(notesRepositoryProvider).loadNotes();
     final locks = ref.watch(noteLockSettingsProvider);
     if (locks.isEmpty) return snap;
