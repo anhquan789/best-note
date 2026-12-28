@@ -109,7 +109,7 @@ void main() {
         expect(e, isNull, reason: '[$code] $step: ngoại lệ chưa bắt');
         for (final t in tester.widgetList<Text>(find.byType(Text))) {
           final s = (t.data ?? '').toLowerCase();
-          for (final bad in ['giả lập', 'simulated', 'シミュレーション', 'lorem', l.errFeatureUnavailable.toLowerCase()]) {
+          for (final bad in ['giả lập', 'simulated', 'シミュレーション', 'lorem', l.commentsUnknownAuthor.toLowerCase(), l.errFeatureUnavailable.toLowerCase()]) {
             expect(s.contains(bad), isFalse, reason: '[$code] $step: có chữ "$s"');
           }
         }
