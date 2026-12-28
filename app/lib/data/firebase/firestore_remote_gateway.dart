@@ -120,11 +120,19 @@ class FirestoreRemoteGateway implements RemoteGateway {
     switch (op.kind) {
       case OutboxKind.create:
       case OutboxKind.update:
-        final name = p['name'];
-        if (name is! String || name.isEmpty) throw const _BadPayload('folder_name_missing');
-        final color = p['colorIndex'];
+        if (await _alreadyCreated(op, p, path)) return const PushOk(0);
+        final name = p['name'], color = p['colorIndex'];
+        // Sửa thư mục đã có: chỉ ghi trường có trong payload và KHÔNG đụng `purged`, để không làm sống lại thư mục máy khác vừa xóa (Q380).
+        final edit = op.kind == OutboxKind.update && await store.get(path) != null;
+        if ((!edit || p.containsKey('name')) && (name is! String || name.isEmpty)) throw const _BadPayload('folder_name_missing');
         await store.commit([
-          DocWrite.set(path, {'name': name, 'colorIndex': color is int ? color : 0, 'purged': false, 'updatedAt': serverTimestamp, 'updatedBy': uid}),
+          DocWrite.set(path, {
+            if (!edit || p.containsKey('name')) 'name': name,
+            if (!edit || p.containsKey('colorIndex')) 'colorIndex': color is int ? color : 0,
+            if (!edit) 'purged': false,
+            'updatedAt': serverTimestamp,
+            'updatedBy': uid,
+          }),
         ]);
       case OutboxKind.delete:
         final existing = await store.get(path);
@@ -258,6 +266,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
       case OutboxKind.update:
         final p = _payload(op);
         if (utf8.encode(op.payload).length > noteMaxBytes) return PushRejected('${op.entity}_too_large');
+        // Liên kết sự kiện–ghi chú có mã cố định (nối lại là tạo hợp lệ) nên không áp dụng.
+        if (op.entity != 'event_note' && await _alreadyCreated(op, p, path)) return const PushOk(0);
         await store.commit([DocWrite.set(path, {...fields(p), if (op.kind == OutboxKind.create) 'purged': false, ...stamp})]);
       case OutboxKind.delete:
         final p = _payload(op);
@@ -266,6 +276,15 @@ class FirestoreRemoteGateway implements RemoteGateway {
         ]);
     }
     return const PushOk(0);
+  }
+
+  /// Lệnh tạo GỬI LẠI (đã thử hay đã đánh dấu gửi, Q370) gặp tài liệu đã có: lượt đầu đã tới nơi mà mất phản hồi, và thao tác đã gửi không được gộp
+  /// thêm nên nội dung y nguyên. Không ghi gì, để không đè thay đổi hay làm sống lại thứ máy khác vừa xóa (Q384). Lệnh mang dấu `restore` (hoàn tác
+  /// xóa, chuyển dữ liệu lại) vẫn hồi sinh tài liệu đã xóa. Lượt đầu không thể là gửi lại nên không đọc.
+  Future<bool> _alreadyCreated(OutboxOp op, Map<String, Object?> payload, String path) async {
+    if (op.kind != OutboxKind.create || (op.attempts == 0 && op.lastError == null)) return false;
+    final cur = await store.get(path);
+    return cur != null && !(payload['restore'] == true && cur['purged'] == true);
   }
 
   Future<PushResult> _tag(OutboxOp op) => _stamped(op, collection: 'tags', docId: op.entityId, scrub: const {}, fields: (p) {

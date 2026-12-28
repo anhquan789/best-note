@@ -244,11 +244,16 @@ class OutboxDao {
     return _named([for (final seq in rows.keys.toList()..sort()) rows[seq]!]);
   }
 
-  /// Thao tác để HIỆN: thẻ chỉ đổi màu không mang tên trong payload nên lấy tên trên máy (mã thẻ là duy nhất trong mọi không gian).
+  /// Thao tác để HIỆN: thẻ, thư mục, mẫu chỉ đổi một phần không mang tên trong payload nên lấy tên trên máy (mã là duy nhất trong mọi không gian).
   Future<List<OutboxOp>> _named(List<OutboxRow> rows) async {
-    final ids = {for (final r in rows) if (r.entity == 'tag' && r.kind == OutboxKind.update.index) r.entityId};
-    final names = ids.isEmpty ? const <String, String>{} : {for (final t in await (_db.select(_db.tagRows)..where((t) => t.id.isIn(ids))).get()) t.id: t.name};
-    return [for (final r in rows) _toOp(r, label: r.entity == 'tag' ? names[r.entityId] : null)];
+    Set<String> ids(String entity) => {for (final r in rows) if (r.entity == entity && r.kind == OutboxKind.update.index) r.entityId};
+    final tags = ids('tag'), folders = ids('folder'), templates = ids('template');
+    final names = <(String, String), String>{
+      if (tags.isNotEmpty) for (final t in await (_db.select(_db.tagRows)..where((t) => t.id.isIn(tags))).get()) ('tag', t.id): t.name,
+      if (folders.isNotEmpty) for (final f in await (_db.select(_db.folderRows)..where((t) => t.id.isIn(folders))).get()) ('folder', f.id): f.name,
+      if (templates.isNotEmpty) for (final t in await (_db.select(_db.templateRows)..where((t) => t.id.isIn(templates))).get()) ('template', t.id): t.name,
+    };
+    return [for (final r in rows) _toOp(r, label: names[(r.entity, r.entityId)])];
   }
 
   /// Số thao tác SỰ KIỆN đang chờ gửi của mọi không gian (đếm trong SQL, không đọc hàng).

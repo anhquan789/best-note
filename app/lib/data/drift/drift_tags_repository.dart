@@ -35,6 +35,7 @@ class DriftTagsRepository implements TagsRepository {
         final changed = <String, Object?>{if (name != cur.name) 'name': name, if (colorIndex != cur.colorIndex) 'colorIndex': colorIndex};
         if (changed.isEmpty) return;
         await db.tags.update(id, name: name, colorIndex: colorIndex);
+        if (name != cur.name) await db.tags.releaseName(cur.name);
         await outbox?.record(entity: 'tag', entityId: id, kind: OutboxKind.update, payload: {'id': id, ...changed}, baseRevision: -1);
       });
 

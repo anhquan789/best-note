@@ -8,6 +8,7 @@ import '../fake/fake_workspace_admin_repository.dart';
 import '../local/local_workspace_admin_repository.dart';
 import '../local/local_workspace_store.dart';
 import '../workspace/cloud_workspace_repositories.dart';
+import 'workspace_peers.dart' show peersCacheProvider;
 import 'cloud_workspace_providers.dart';
 import 'database_providers.dart';
 import 'sync_providers.dart' show docStoreProvider;
@@ -164,6 +165,8 @@ class WorkspacesNotifier extends AsyncNotifier<List<WorkspaceSummary>> {
     }
     final id = ref.read(currentWorkspaceIdProvider);
     await _call(() => repo.leave(id, wipeLocal: wipeLocal));
+    final uid = ref.read(cloudAdminUidProvider);
+    if (uid != null) await ref.read(peersCacheProvider).forget(uid, id); // đã rời: quên tên người trong không gian đó
     final rest = [for (final w in state.asData?.value ?? const <WorkspaceSummary>[]) if (w.id != id) w];
     final next = switchable(rest).firstOrNull?.id ?? '';
     ref.read(currentWorkspaceIdProvider.notifier).set(next); // đặt nơi mới TRƯỚC khi bỏ nơi cũ khỏi danh sách (guard không báo "mất quyền" khi tự rời)
