@@ -12,6 +12,15 @@ Future<String> _tag(Device d, String name, String id) async => (await DriftTagsR
 
 Future<Map<String, String>> _tags(AppDatabase db) async => {for (final t in await db.tags.all()) t.id: t.name};
 
+Future<void> _settle(List<Device> devices) async {
+  for (var i = 0; i < 2; i++) {
+    for (final d in devices) {
+      await d.sync();
+      await d.pull.pull();
+    }
+  }
+}
+
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
 
@@ -71,5 +80,60 @@ void main() {
       expect(names['aaaa1111'], 'việc', reason: d.name);
       expect(names.values.toSet(), hasLength(4), reason: d.name);
     }
+  });
+
+  /// Hai máy đều thấy "việc" và "việc (2222)".
+  Future<(Device, Device)> twins() async {
+    final store = InMemoryDocStore();
+    final a = Device('A', store), b = Device('B', store);
+    await _tag(a, 'việc', 'aaaa1111');
+    await _tag(b, 'việc', 'bbbb2222');
+    await _settle([a, b]);
+    expect(await _tags(a.db), {'aaaa1111': 'việc', 'bbbb2222': 'việc (2222)'});
+    return (a, b);
+  }
+
+  final frees = <String, Future<void> Function(DriftTagsRepository)>{
+    'xóa': (r) => r.delete('aaaa1111'),
+    'đổi tên': (r) => r.update('aaaa1111', name: 'nhà', colorIndex: 1),
+    'gộp vào thẻ kia': (r) => r.merge('aaaa1111', 'bbbb2222'),
+  };
+  for (final MapEntry(key: name, value: free) in frees.entries) {
+    for (final byA in [true, false]) {
+      test('$name thẻ giữ tên gốc ở máy ${byA ? 'A' : 'B'}: thẻ còn lại lấy lại tên gốc trên cả hai máy, không gửi gì thêm', () async {
+        final (a, b) = await twins();
+        final who = byA ? a : b;
+        await free(DriftTagsRepository(who.db, newId: () => 'z', outbox: who.rec));
+        expect((await _tags(who.db))['bbbb2222'], 'việc', reason: 'ngay trên máy vừa làm');
+        expect((await who.db.outbox.counts()).total, 1, reason: 'trả tên chỉ là cách hiện, không thành thao tác gửi đi');
+        await _settle([a, b]);
+        for (final d in [a, b]) {
+          expect((await _tags(d.db))['bbbb2222'], 'việc', reason: d.name);
+        }
+      });
+    }
+  }
+
+  test('ba thẻ trùng tên: xóa thẻ giữ tên gốc thì mã nhỏ kế tiếp nhận tên, thẻ thứ ba giữ đuôi', () async {
+    final store = InMemoryDocStore();
+    final all = [for (final n in ['A', 'B', 'C']) Device(n, store)];
+    await _tag(all[0], 'việc', 'aaaa1111');
+    await _tag(all[1], 'việc', 'bbbb2222');
+    await _tag(all[2], 'việc', 'cccc3333');
+    await _settle(all);
+    await DriftTagsRepository(all[2].db, newId: () => 'z', outbox: all[2].rec).delete('aaaa1111');
+    await _settle(all);
+    for (final d in all) {
+      expect(await _tags(d.db), {'bbbb2222': 'việc', 'cccc3333': 'việc (3333)'}, reason: d.name);
+    }
+  });
+
+  test('thẻ người dùng tự đặt tên có ngoặc thì không bị đổi khi xóa thẻ khác', () async {
+    final store = InMemoryDocStore();
+    final a = Device('A', store);
+    await _tag(a, 'việc', 'aaaa1111');
+    await _tag(a, 'việc (nhà)', 'bbbb2222');
+    await DriftTagsRepository(a.db, newId: () => 'z', outbox: a.rec).delete('aaaa1111');
+    expect(await _tags(a.db), {'bbbb2222': 'việc (nhà)'});
   });
 }
