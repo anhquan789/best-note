@@ -26,6 +26,26 @@ class FieldConflictResolver {
     final op = (await db.outbox.byStatus(OutboxStatus.conflict)).where((o) => o.opId == opId).firstOrNull;
     if (op == null || (op.entity != 'event' && op.entity != 'task')) return false;
     final remote = _map(op.remote);
+    // Lệnh xóa đụng sửa đổi của máy khác nhưng người dùng đã hoàn tác (lệnh tạo lại xếp sau): không xóa nữa, giữ bản máy chủ và
+    // các trường người dùng sửa SAU khi hoàn tác (Q391).
+    if (op.kind == OutboxKind.delete && remote?['revision'] is int && await db.outbox.editsAfterRestore(op.entity, op.entityId) != null) {
+      await db.transaction(() async {
+        final edits = await db.outbox.editsAfterRestore(op.entity, op.entityId) ?? const <OutboxOp>[];
+        final fields = op.entity == 'event' ? _eventFields : _taskFields;
+        final mine = <String, Object?>{for (final e in edits) ...?_map(e.payload)};
+        final effective = <String, Object?>{for (final f in fields) if (mine.containsKey(f) && jsonEncode(mine[f]) != jsonEncode(remote![f])) f: mine[f]};
+        await db.outbox.removeForEntity(op.entity, op.entityId);
+        final seen = remote!['revision']! as int, rev = effective.isEmpty ? seen : seen + 1, doc = {...remote, ...effective, 'id': op.entityId};
+        if (op.entity == 'event') {
+          await db.events.upsert(eventFromPayload(doc, revision: rev));
+        } else {
+          await db.tasks.upsert(taskFromPayload(doc, revision: rev));
+        }
+        if (effective.isNotEmpty) await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.update, payload: effective, baseRevision: seen, baseDoc: remote);
+        await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: 'restore', at: now());
+      });
+      return true;
+    }
     // Người dùng đã xóa: lệnh xóa thắng, gửi lại trên revision máy chủ vừa thấy. Không có màn gỡ xung đột cho sự kiện và việc nên không để kẹt (Q377).
     if (await db.outbox.endsWithDelete(op.entity, op.entityId)) {
       final seen = remote?['revision'];
