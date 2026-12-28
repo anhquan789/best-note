@@ -171,14 +171,27 @@ void main() {
         }
       }
 
+      /// Ghi chú phải còn cả chữ, thư mục và thẻ đã gắn, không chỉ còn tên.
+      Future<void> intact(ProviderContainer c) async {
+        for (final n in (await T(c.read(notesRepositoryProvider).loadNotes()))!.notes) {
+          final doc = (await T(c.read(noteDocumentsRepositoryProvider).load(n.id)))!;
+          final folders = {for (final f in (await T(c.read(foldersRepositoryProvider).load()))!) f.id: f.name};
+          final tags = {for (final t in (await T(c.read(tagsRepositoryProvider).load()))!) t.id: t.name};
+          expect([doc.blocks.map((b) => b.text).join(), folders[doc.folderId], [for (final t in n.tagIds) tags[t]]], ['banana-split', 'Work', ['plan']], reason: '[$code] nội dung, thư mục, thẻ của ghi chú');
+        }
+      }
+
       /// Những gì người dùng thấy ở không gian đang mở (đọc qua kho).
-      Future<Map<String, List<String>>> snapshot(ProviderContainer c) async => {
+      Future<Map<String, List<String>>> snapshot(ProviderContainer c) async {
+        await intact(c);
+        return {
             'notes': ((await T(c.read(notesRepositoryProvider).loadNotes()))!.notes.map((n) => n.title).toList()..sort()),
             'folders': ((await T(c.read(foldersRepositoryProvider).load()))!.map((f) => f.name).toList()..sort()),
             'tags': ((await T(c.read(tagsRepositoryProvider).load()))!.map((x) => x.name).toList()..sort()),
             'events': ((await T(c.read(calendarProvider.future)))!.events.map((e) => e.title).toList()..sort()),
             'tasks': (((await T(c.read(tasksRepositoryProvider).load(today: DateTime.now(), from: DateTime.now().subtract(const Duration(days: 7)), to: DateTime.now().add(const Duration(days: 7)))))!.tasks.map((x) => x.title).toList())..sort()),
           };
+      }
       const mine = {
         'notes': ['Weekly plan'],
         'folders': ['Work'],
