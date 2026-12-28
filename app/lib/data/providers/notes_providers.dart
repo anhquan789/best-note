@@ -15,7 +15,7 @@ import '../search/note_bodies.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final notesRepositoryProvider = Provider<NotesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftNotesRepository(ref.watch(appDatabaseProvider));
+  if (ref.watch(useLocalDataProvider)) return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider));
   return ref.watch(fakeNotesStoreProvider);
 });
 
