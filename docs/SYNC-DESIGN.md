@@ -77,6 +77,16 @@ allow create: if canWrite(wid) && coll in [...] && request.resource.data.revisio
 ### 1.6 Tệp đính kèm: hoãn
 Metadata đính kèm nằm trong Drift (`NoteAttachmentRows`, `localPath`), nội dung trên đĩa máy. Đưa lên cần **Cloud Storage**; theo chính sách Firebase hiện hành bucket mặc định của project mới yêu cầu gói Blaze (**cần chủ dự án xác minh trên Console, tôi không kiểm được**). Vì vậy: lát đồng bộ đính kèm **chờ quyết định Blaze**. Trong lúc chờ, máy thứ hai thấy ghi chú nhưng không thấy tệp; giao diện đã có trạng thái "chưa tải" (`editor-not-downloaded`) nên cần thêm nhãn "Tệp ở máy khác" thay vì lỗi.
 
+### 1.7 Hai bản app khác nhau cùng đồng bộ (Q388)
+
+Rules của ghi chú, sự kiện, việc, thẻ, mẫu và liên kết sự kiện–ghi chú dùng `keys().hasOnly([...])` trên **tài liệu sau khi ghi**. Vì vậy, khi một bản app mới thêm trường:
+
+- **Phải thêm trường vào Rules và deploy TRƯỚC khi phát hành bản app đó.** Không thì bản mới bị từ chối ghi.
+- Sau khi Rules đã nhận trường mới, bản cũ sửa tài liệu vẫn được (ghi gộp, trường lạ còn nguyên và nằm trong danh sách cho phép).
+- Nếu Rules bị hạ về bản không biết trường đó, mọi lần sửa tài liệu đang mang trường ấy bị từ chối, kể cả từ bản cũ.
+
+Thư mục dùng luật chung nên không bị ràng buộc trường. Bản app chỉ gửi trường người dùng đã đổi, để giá trị nó đọc không hết không bị ghi đè.
+
 ## 2. Khởi tạo không gian cá nhân
 
 ### 2.1 Vấn đề
