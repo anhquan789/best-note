@@ -97,6 +97,7 @@
 | [firebase-project-best-note](firebase-project-best-note/README.md) | App nối project Firebase mới `best-note-cfce7` |  |  |
 | [first-download-status](first-download-status/README.md) | Màn đồng bộ cho biết đang tải dữ liệu lần đầu (Q303) |  |  |
 | [first-sync-permission](first-sync-permission/README.md) | Lượt đồng bộ đầu tiên bị Rules từ chối (`DocPermissionDenied`) |  |  |
+| [first-week-release](first-week-release/README.md) | Tuần đầu của người dùng mới ở bản phát hành (Q375) |  |  |
 | [flutter-token-scan-ratchet](flutter-token-scan-ratchet/README.md) | Bộ quét token phía Flutter: kết quả kiểm và bánh cóc cho ngoài `lib/features` | WP-19 |  |
 | [folder-drag-order](folder-drag-order/README.md) | Q280: kéo thả đổi thứ tự thư mục |  |  |
 | [folders-real-count](folders-real-count/README.md) | Màn Thư mục đếm ghi chú thật |  |  |
