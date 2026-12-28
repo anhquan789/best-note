@@ -286,6 +286,7 @@ class World {
           attrs.removeWhere((k, v) => k.$1 == o.entityId && v.devices.contains(d.name));
       }
       excused.addAll(dropped);
+      purged.remove(o.entityId); // người dùng vừa quyết ở màn xung đột: lệnh xóa hẳn xếp sau (nếu có) bị bỏ theo
     } on StateError {
       // không còn gộp được (bản chụp đã bị bỏ)
     }
