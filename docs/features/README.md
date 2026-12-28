@@ -260,6 +260,7 @@
 | [settings-quick-chips](settings-quick-chips/README.md) | Cài đặt: chip nhanh đúng thứ tự prototype và làm đúng việc | WP-19 | `SCR-SET-HOME` |
 | [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
+| [shared-note-author](shared-note-author/README.md) | Ghi chú của người khác ở không gian chung không hiện "Thành viên cũ" |  |  |
 | [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
 | [small-label-polish](small-label-polish/README.md) | Ba lỗi chữ nhỏ: tên không gian ở màn hẹp, nút liên kết mời, ngày sự kiện |  |  |
 | [start-fresh-after-damage](start-fresh-after-damage/README.md) | Bắt đầu với dữ liệu trống sau khi tệp dữ liệu hỏng (Q336) |  |  |
