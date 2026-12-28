@@ -5,7 +5,10 @@ import 'package:best_note/data/daily/daily_note.dart';
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/note_record.dart';
 import 'package:best_note/data/models/note_document.dart';
+import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
 import 'package:best_note/data/providers/database_providers.dart';
+import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
+import 'package:best_note/data/providers/workspace_guard_providers.dart' show lostWorkspaceIdsProvider;
 import 'package:best_note/features/calendar/daily_note_page.dart';
 import 'package:best_note/features/editor/meeting_mode_page.dart';
 import 'package:best_note/l10n/app_localizations.dart';
@@ -31,6 +34,7 @@ void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
   setUpAll(loadTestFonts);
   late AppDatabase db;
+  late AppDatabase active; // khung nhìn của không gian đang mở
   late ProviderContainer c;
 
   NoteRecord rec(String id, String text, {int revision = 1, DateTime? deletedAt}) => NoteRecord(
@@ -46,20 +50,22 @@ void main() {
     }
   }
 
-  Future<void> open(WidgetTester tester, Widget page, NoteRecord start) async {
+  Future<void> open(WidgetTester tester, Widget page, NoteRecord start, {String workspace = ''}) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     db = AppDatabase(NativeDatabase.memory(), workspaceId: 'p_u1');
     addTearDown(db.close);
+    active = workspace.isEmpty ? db : AppDatabase.view(db, workspace);
     c = ProviderContainer(overrides: [
       useLocalDataProvider.overrideWithValue(true),
       currentRoleProvider.overrideWith(_Owner.new),
       currentUserIdProvider.overrideWithValue('u1'),
-      appDatabaseProvider.overrideWithValue(db),
+      appDatabaseProvider.overrideWith((ref) => active),
       clockProvider.overrideWithValue(() => _day),
     ]);
-    await tester.runAsync(() => db.notes.upsert(start));
-    final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => Scaffold(body: page))]);
+    if (workspace.isNotEmpty) c.read(currentWorkspaceIdProvider.notifier).set(workspace);
+    await tester.runAsync(() => active.notes.upsert(start));
+    final router = GoRouter(routes: [GoRoute(path: '/', builder: (_, _) => Scaffold(body: page)), GoRoute(path: '/notes/edit/:id', builder: (_, s) => Text('SUA ${s.pathParameters['id']}'))]);
     await tester.pumpWidget(UncontrolledProviderScope(container: c, child: MaterialApp.router(theme: buildTheme(Brightness.light), routerConfig: router)));
     await settle(tester);
   }
@@ -76,8 +82,8 @@ void main() {
 
   Future<void> purge(WidgetTester tester, String id) async {
     await tester.runAsync(() async {
-      await db.notes.softDelete(id, at: _day, by: 'u2');
-      await db.notes.purge(id);
+      await active.notes.softDelete(id, at: _day, by: 'u2');
+      await active.notes.purge(id);
     });
     await tick(tester);
   }
@@ -195,6 +201,46 @@ void main() {
     expect(r.isTrashed, isFalse);
     expect(text(r), contains('Chốt giá mới'));
     expect(find.text(l.edGoneTrashed), findsNothing);
+    await close(tester);
+  });
+
+  testWidgets('ghi chú ngày ở không gian chung, bị gỡ khi đang gõ: chữ thành ghi chú mới ở không gian cá nhân, không đụng ghi chú ngày sẵn có', (tester) async {
+    await open(tester, DailyNotePage(day: _day), rec(daily, 'cũ'), workspace: 'w1');
+    await tester.enterText(field, 'chữ đang gõ');
+    c.read(lostWorkspaceIdsProvider.notifier).add('w1');
+    await purge(tester, daily);
+    c.read(currentWorkspaceIdProvider.notifier).set(localWorkspaceId);
+    final mine = AppDatabase.view(db, 'p_u1');
+    await tester.runAsync(() => mine.notes.upsert(rec(daily, 'của riêng tôi')));
+    active = mine;
+    c.invalidate(appDatabaseProvider);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('gone-keep')));
+    await settle(tester);
+    final all = (await tester.runAsync(mine.notes.listActive))!;
+    expect({for (final n in all) if (n.id == daily) text(n)}, {'của riêng tôi'});
+    expect([for (final n in all) if (n.id != daily) text(n)], ['chữ đang gõ']);
+    expect(await tester.runAsync(AppDatabase.view(db, 'w1').notes.listActive), isEmpty);
+    expect(find.textContaining('SUA '), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('chế độ họp ở không gian chung, bị gỡ khi đang họp: "Giữ thành ghi chú mới" cứu quyết định sang không gian cá nhân', (tester) async {
+    await open(tester, const MeetingModePage(noteId: 'm1'), rec('m1', 'họp'), workspace: 'w1');
+    c.read(lostWorkspaceIdsProvider.notifier).add('w1');
+    await purge(tester, 'm1');
+    await decide(tester, 'Chốt giá mới');
+    c.read(currentWorkspaceIdProvider.notifier).set(localWorkspaceId); // app đưa về không gian cá nhân
+    final mine = AppDatabase.view(db, 'p_u1');
+    active = mine;
+    c.invalidate(appDatabaseProvider);
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('gone-keep')));
+    await settle(tester);
+    final kept = (await tester.runAsync(mine.notes.listActive))!;
+    expect(kept.map(text), [contains('Chốt giá mới')]);
+    expect(await tester.runAsync(AppDatabase.view(db, 'w1').notes.listActive), isEmpty, reason: 'không tạo gì ở nơi đã mất quyền');
+    expect(find.textContaining('SUA '), findsOneWidget, reason: 'mở ghi chú vừa cứu');
     await close(tester);
   });
 
