@@ -159,6 +159,7 @@
 | [large-text-profile](large-text-profile/README.md) | Hồ sơ ở cỡ chữ lớn (200%) |  |  |
 | [legal-delete-truth](legal-delete-truth/README.md) | "Trước khi xóa" nói đủ, điều khoản không còn nút giả (Q371) |  |  |
 | [legal-draft-wording](legal-draft-wording/README.md) | Màn điều khoản: bỏ mã nội bộ, ghi chú bản nháp đúng (Q367) |  |  |
+| [live-role](live-role/README.md) | Vai của mình theo máy chủ khi app đang mở (Q386) |  |  |
 | [local-migration-core](local-migration-core/README.md) | Đưa dữ liệu `local` vào tài khoản: lõi `LocalDataMigrator` (lát M1, chỉ nội bộ) |  |  |
 | [local-migration-prompt](local-migration-prompt/README.md) | Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2) |  |  |
 | [local-migration-settings](local-migration-settings/README.md) | Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức |  |  |
