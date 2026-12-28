@@ -212,11 +212,13 @@
 - App không báo "đã nhắn" khi chưa gửi gì. _(nguồn: docs/features/invite-ask-honest)_
 - Liên kết mời dạng scheme riêng của app. _(nguồn: docs/features/invite-deep-link)_
 - Người bị hạ xuống vai xem (hoặc bình luận) giữ được chữ đã gõ mà không phải chép tay. _(nguồn: docs/features/keep-rejected-personal)_
+- Đang gõ dở ở màn sửa của một không gian chung thì bị gỡ: app báo "Bạn không còn ở …", chuyển về không gian cá nhân, màn sửa báo ghi chú đã xóa hẳn và đưa nút **"Giữ thành ghi ch… _(nguồn: docs/features/keep-text-after-removal)_
 - Bản dữ liệu hỏng được giữ lại. _(nguồn: docs/features/kept-damaged-files)_
 - Quét bốn chỗ ghi ở (chiều cao cố định) và sửa những chỗ thật sự cắt chữ hoặc tràn ở cỡ chữ 200%. _(nguồn: docs/features/large-text-auth)_
 - Ở cỡ chữ 200%, màn Hồ sơ không cắt "Tiếng Việt" thành "Tiếng" và chữ trong ô nhập không sát mép. _(nguồn: docs/features/large-text-profile)_
 - "Trước khi xóa" nói đủ, điều khoản không còn nút giả. _(nguồn: docs/features/legal-delete-truth)_
 - Màn điều khoản: bỏ mã nội bộ, ghi chú bản nháp đúng. _(nguồn: docs/features/legal-draft-wording)_
+- Ở không gian chung, khi người khác **hạ vai** của mình (xuống chỉ xem), **nâng vai** hoặc **chuyển quyền chủ** cho mình lúc app đang mở, vai ở máy không đổi cho tới khi chuyển k… _(nguồn: docs/features/live-role)_
 - **Không.** Không có mã nào xóa tệp DB khi đăng xuất hay đổi tài khoản (DB tách theo uid, người sau không thấy dữ liệu người trước nhưng tệp vẫn nằm trên đĩa). _(nguồn: docs/features/local-migration-core)_
 - Hộp hỏi "Đưa dữ liệu trên máy này vào tài khoản?" (lát M2). _(nguồn: docs/features/local-migration-prompt)_
 - Cài đặt "Dữ liệu trên máy này": đưa vào sau, hoàn tác 7 ngày, tạm dừng khi hạn mức. _(nguồn: docs/features/local-migration-settings)_
