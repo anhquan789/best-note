@@ -1,10 +1,14 @@
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/drift/drift_tags_repository.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/sync/pull_engine.dart';
+import 'package:best_note/data/sync/rejected_resolver.dart';
 import 'package:best_note/data/sync/sync_engine.dart';
+import 'package:best_note/core/widgets/sync_text.dart';
+import 'package:best_note/l10n/app_localizations_vi.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../db/db_helper.dart';
@@ -72,5 +76,22 @@ void main() {
     await mine.sync();
     final doc = await server('tag-9999');
     expect([doc['name'], doc['colorIndex']], ['họp', 5]);
+  });
+
+  // Thao tác chỉ đổi màu không mang tên: các màn liệt kê vẫn phải nói được đó là thẻ nào.
+  test('danh sách chờ gửi, bảng đăng xuất và màn bị từ chối vẫn hiện tên thẻ khi chỉ đổi màu', () async {
+    await mine.tags.update('tag-9999', name: 'việc (9999)', colorIndex: 5);
+    final outbox = mine.db.outbox, l = AppLocalizationsVi();
+    expect([for (final o in await outbox.pendingShown(10)) describeOp(l, o).title], ['#việc (9999)']);
+    expect([for (final o in await outbox.unsentAll(limit: 10)) describeOp(l, o).title], ['#việc (9999)']);
+    final op = (await outbox.byStatus(OutboxStatus.pending)).single;
+    await outbox.markRejected(op.opId, reason: 'permission_denied');
+    final resolver = RejectedResolver(mine.db, recorder: OutboxRecorder(mine.db, now: () => t0, newOpId: () => 'x'), now: () => t0, newId: () => 'n');
+    expect((await resolver.load(op.opId))!.title, 'việc (9999)');
+  });
+
+  test('xóa thẻ thì không còn tên để hiện, danh sách vẫn đọc được', () async {
+    await mine.tags.delete('tag-9999');
+    expect(describeOp(AppLocalizationsVi(), (await mine.db.outbox.pendingShown(10)).single).title, 'Thẻ');
   });
 }
