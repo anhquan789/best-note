@@ -42,7 +42,7 @@ class Step {
 }
 
 const _kinds = {
-  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delFolder': 1,
+  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delTag': 1, 'renameTag': 2, 'purge': 2, 'resolve': 3, 'delFolder': 1,
   'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
@@ -253,6 +253,40 @@ class World {
   void changed(Device d, AppDatabase db, String noteId, String field, Object? value) =>
       attrs[(noteId, field)] = (devices: {...?attrs[(noteId, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
 
+  /// Ghi chú người dùng đã xóa hẳn (mã → không gian): máy chủ phải xóa và không máy nào được có lại.
+  final purged = <String, String>{};
+
+  /// Gỡ xung đột ghi chú [o] theo một trong ba lựa chọn của người dùng; phần bị bỏ theo lựa chọn thì không tính là mất.
+  Future<void> resolveConflict(Device d, AppDatabase db, OutboxOp o, int choice) async {
+    final resolver = ConflictResolver(db, recorder: OutboxRecorder(db, now: now, newOpId: id), now: now);
+    final dropped = <String>{};
+    void scan(String x) => dropped.addAll(_token.allMatches(x).map((m) => m[0]!));
+    if (choice % 3 == 1) scan(o.remote ?? '');
+    if (choice % 3 == 2) {
+      final local = await db.notes.byId(o.entityId);
+      if (local != null) scan('${local.doc.title} ${[for (final b in local.doc.blocks) b.text]}');
+      for (final status in OutboxStatus.values) {
+        for (final x in await db.outbox.byStatus(status)) {
+          if (x.entity == 'note' && x.entityId == o.entityId) scan(x.payload);
+        }
+      }
+    }
+    try {
+      switch (choice % 3) {
+        case 0:
+          await resolver.resolve(o.opId);
+        case 1:
+          await resolver.keepMine(o.opId);
+        case 2:
+          await resolver.keepTheirs(o.opId);
+          attrs.removeWhere((k, v) => k.$1 == o.entityId && v.devices.contains(d.name));
+      }
+      excused.addAll(dropped);
+    } on StateError {
+      // không còn gộp được (bản chụp đã bị bỏ)
+    }
+  }
+
   /// Chữ nằm trong dữ liệu máy đã bị xóa kèm thông báo mất quyền.
   final excused = <String>{};
   final log = <String>[];
@@ -420,6 +454,22 @@ class World {
           await actions.setTags(n.id, [tag.id]);
           if (n.tagIds.join(',') != tag.id) changed(d, db, n.id, 'tagIds', [tag.id]);
         }
+      case 'delTag':
+        final tag = pick(await db.tags.all(), s.a);
+        if (tag != null) await DriftTagsRepository(db, newId: id, outbox: rec).delete(tag.id);
+      case 'renameTag':
+        final tag = pick(await db.tags.all(), s.a);
+        if (tag != null) await DriftTagsRepository(db, newId: id, outbox: rec).update(tag.id, name: s.b.isEven ? 't${s.b % 5}' : tag.name, colorIndex: s.b % 3);
+      case 'purge':
+        final n = pick(await db.notes.listTrashed(), s.a);
+        if (n == null) return;
+        await DriftTrashRepository(db, now: now, actorId: () => d.uid, outbox: rec).purge(n.id);
+        excused.addAll(_token.allMatches('${n.doc.title} ${[for (final b in n.doc.blocks) b.text]}').map((m) => m[0]!));
+        attrs.removeWhere((k, _) => k.$1 == n.id);
+        purged[n.id] = db.workspaceId;
+      case 'resolve':
+        final o = pick([for (final x in await db.outbox.byStatus(OutboxStatus.conflict)) if (x.entity == 'note') x], s.a);
+        if (o != null) await resolveConflict(d, db, o, s.b);
       case 'color':
         final n = pick(active, s.a);
         if (n != null) {
@@ -464,13 +514,8 @@ class World {
         await d.sync();
         for (final inShared in [false, true]) {
           final db = d.view(inShared);
-          final resolver = ConflictResolver(db, recorder: OutboxRecorder(db, now: now, newOpId: id), now: now);
           for (final o in await db.outbox.byStatus(OutboxStatus.conflict)) {
-            try {
-              if (o.entity == 'note') await resolver.resolve(o.opId);
-            } on StateError {
-              // không còn gộp được (bản chụp đã bị bỏ)
-            }
+            if (o.entity == 'note') await resolveConflict(d, db, o, int.parse(o.opId.substring(1)));
           }
         }
       }
@@ -547,8 +592,22 @@ class World {
       final value = change.value;
       if (field == 'folderId' && value != '' && (await server.get('workspaces/${change.wid}/folders/$value'))?['purged'] != false) continue;
       if (value is List && waiting.any(value.contains)) continue;
+      if (value is List && value.isNotEmpty && (await server.get('workspaces/${change.wid}/tags/${value.first}'))?['purged'] != false) continue; // thẻ đã xóa
       final got = doc[field] ?? (field == 'folderId' ? '' : field == 'tagIds' ? const <Object?>[] : 0);
       if (jsonEncode(got) != jsonEncode(value)) return '${change.devices.single} đổi $field của $noteId thành $value, không máy nào khác đổi, mà máy chủ là $got';
+    }
+
+    // 1c. Đã xóa hẳn thì máy chủ xóa và không máy nào còn (trừ khi lệnh xóa còn chờ người dùng quyết).
+    for (final MapEntry(key: noteId, value: wid) in purged.entries) {
+      if (waiting.contains(noteId)) continue;
+      final doc = await server.get('workspaces/$wid/notes/$noteId');
+      if (doc != null && doc['purged'] != true) return 'ghi chú $noteId đã xóa hẳn mà máy chủ vẫn còn';
+      for (final d in devices) {
+        for (final s in [false, true]) {
+          final db = d.view(s);
+          if (db.workspaceId == wid && await db.notes.byId(noteId) != null) return 'ghi chú $noteId đã xóa hẳn mà ${d.name} vẫn còn';
+        }
+      }
     }
 
     // 2. Hàng đợi rỗng hoặc có lý do; 3. các máy giống nhau (trừ bản ghi còn chờ người dùng quyết).
