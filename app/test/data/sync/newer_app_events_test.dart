@@ -21,7 +21,7 @@ void main() {
   var seq = 0;
 
   setUp(() async {
-    store = InMemoryDocStore();
+    store = InMemoryDocStore(checked: false); // tài liệu của app MỚI hơn có trường mà Rules hiện tại chưa liệt kê (Rules đi cùng bản mới sẽ cho)
     db = memoryDb();
     await FirestoreRemoteGateway(store: store, uid: 'u1').ensurePersonalWorkspace('Nhà');
   });

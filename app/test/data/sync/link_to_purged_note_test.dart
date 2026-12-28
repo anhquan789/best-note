@@ -26,7 +26,7 @@ void main() {
   late _CountingStore store;
   var seq = 0;
 
-  Future<void> put(String path, Map<String, Object?> data) => store.commit([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp})]);
+  Future<void> put(String path, Map<String, Object?> data) => store.seed([DocWrite.set('workspaces/p_u1/$path', {...data, 'updatedAt': serverTimestamp})]);
   Map<String, Object?> note(String title) => {'title': title, 'revision': 1, 'purged': false, 'blocks': <Object?>[]};
 
   setUp(() async {
