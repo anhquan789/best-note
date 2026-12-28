@@ -103,6 +103,7 @@ class PullEngine {
           throw const RemoteUnavailable();
         }
         if (page.isEmpty) break;
+        if (entity == 'folders' || entity == 'tags') _purgedRefs.addAll([for (final d in page) if (d.data['purged'] == true) d.id]);
         final last = page.last;
         final next = DocCursor(last.data['updatedAt']! as DateTime, last.id);
         await db.transaction(() async {
@@ -116,6 +117,9 @@ class PullEngine {
               switch (outcome) {
                 case _Outcome.applied:
                   applied++;
+                case _Outcome.partial:
+                  applied++;
+                  await db.syncDeferred.add(SyncDeferredDao.noteRefs, d.id);
                 case _Outcome.removed:
                   removed++;
                 case _Outcome.skipped:
@@ -194,6 +198,7 @@ class PullEngine {
     for (final d in docs) {
       final data = d.data, rev = data['revision'];
       if (taken.contains(d.id) || (isSyncExcluded?.call('note', d.id) ?? false) || rev is! int || data['title'] is! String && data['title'] != null) continue;
+      if (_missingRefs(data, folders, tags)) continue; // đường từng mục ghi và nhớ tải lại
       try {
         records.add(_noteRecord(d.id, data, rev, existing: null, folderIds: folders, tagIds: tags));
       } catch (_) {
@@ -272,7 +277,11 @@ class PullEngine {
   /// Tài liệu không còn trên máy chủ thì quên; mất mạng thì giữ nguyên danh sách và báo [RemoteUnavailable].
   Future<({int applied, int removed})> _retryDeferred(String entity) async {
     var applied = 0, removed = 0;
-    for (final id in await db.syncDeferred.all(entity)) {
+    final waiting = [
+      for (final key in [entity, if (entity == 'notes') SyncDeferredDao.noteRefs])
+        for (final id in await db.syncDeferred.all(key)) (key, id),
+    ];
+    for (final (key, id) in waiting) {
       final owner = _outboxEntity[entity];
       if (owner != null && await db.outbox.hasOps(owner, id)) continue;
       final path = '$_base/$entity/$id';
@@ -283,19 +292,25 @@ class PullEngine {
         throw const RemoteUnavailable();
       }
       if (data == null) {
-        await db.syncDeferred.remove(entity, id);
+        await db.syncDeferred.remove(key, id);
         continue;
       }
       await db.transaction(() async {
         _checkCancelled();
         try {
           final o = await _apply(entity, DocSnap(path: path, data: data!), force: true);
-          if (o == _Outcome.applied) applied++;
+          if (o == _Outcome.applied || o == _Outcome.partial) applied++;
+          if (o == _Outcome.partial) {
+            // Lại có bản mới hơn mà vẫn thiếu: nhớ tiếp cho lượt sau.
+            await db.syncDeferred.add(SyncDeferredDao.noteRefs, id);
+            if (key != SyncDeferredDao.noteRefs) await db.syncDeferred.remove(key, id);
+            return;
+          }
           if (o == _Outcome.removed) removed++;
-          if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(entity, id);
+          if (o != _Outcome.deferred && o != _Outcome.skipped) await db.syncDeferred.remove(key, id);
         } on Exception catch (e) {
           if (isDiskFull(e)) rethrow;
-          await db.syncDeferred.remove(entity, id); // tài liệu hỏng: không thử lại mãi
+          await db.syncDeferred.remove(key, id); // tài liệu hỏng: không thử lại mãi
         }
       });
     }
@@ -321,7 +336,18 @@ class PullEngine {
     final wantTags = [for (final t in (data['tagIds'] as List? ?? const [])) if (t is String) t];
     final haveTags = wantTags.isEmpty ? const <String>{} : {for (final r in await (db.select(db.tagRows)..where((t) => t.id.isIn(wantTags) & t.workspaceId.equals(db.workspaceId))).get()) r.id};
     await db.notes.upsert(_noteRecord(id, data, rev, existing: existing, folderIds: {if (folderOk) folderId}, tagIds: haveTags));
-    return _Outcome.applied;
+    // Thẻ, thư mục tạo trên máy khác giữa lúc kéo: ghi chú giữ số revision này nên không nhớ thì không bao giờ gắn lại (Q370).
+    // Mỗi bản chỉ tải lại một lần: tham chiếu tới thứ đã xóa thật thì thôi.
+    return (!force || existing?.doc.revision != rev) && _missingRefs(data, {if (folderOk) folderId}, haveTags) ? _Outcome.partial : _Outcome.applied;
+  }
+
+  /// Thư mục, thẻ mà lượt kéo này thấy đã xóa hẳn: ghi chú còn trỏ tới chúng thì không cần chờ (máy mới kéo lần đầu khỏi đọc lại từng ghi chú).
+  final _purgedRefs = <String>{};
+
+  bool _missingRefs(Map<String, Object?> data, Set<String> folders, Set<String> tags) {
+    bool missing(Object? id, Set<String> have) => id is String && id.isNotEmpty && !have.contains(id) && !_purgedRefs.contains(id);
+    final wanted = data['tagIds'];
+    return missing(data['folderId'], folders) || wanted is List && wanted.any((t) => missing(t, tags));
   }
 
   Future<_Outcome> _tag(DocSnap d, {bool force = false}) async {
@@ -474,4 +500,5 @@ class PullEngine {
   }
 }
 
-enum _Outcome { applied, removed, skipped, deferred, unchanged }
+/// [partial]: đã ghi nhưng thiếu thẻ hay thư mục chưa kéo về, lượt sau tải lại.
+enum _Outcome { applied, partial, removed, skipped, deferred, unchanged }
