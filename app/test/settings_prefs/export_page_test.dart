@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'dart:async';
 import 'dart:convert';
-import 'dart:ui' show Rect;
 import 'dart:typed_data';
 
 import 'package:best_note/core/models/workspace_role.dart';
