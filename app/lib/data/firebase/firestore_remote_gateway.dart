@@ -185,9 +185,30 @@ class FirestoreRemoteGateway implements RemoteGateway {
 
   Future<PushResult> _note(OutboxOp op) => _revisioned(op, _Kind.note);
 
+  /// Số lần sửa tối đa một lần ghi được gánh (Rules `casMeta`).
+  static const _maxBumps = 100;
+
+  /// Thao tác do bản trước xếp đã gộp quá [_maxBumps] lần sửa (bản nay không gộp quá): chia thành nhiều lần ghi nối tiếp, cùng nội dung. Mỗi phần có
+  /// mã riêng nên gửi lại giữa chừng không tăng revision hai lần.
+  Future<PushResult> _inParts(OutboxOp op, _Kind k, int bumps) async {
+    var base = op.baseRevision < 0 ? 0 : op.baseRevision;
+    PushResult result = const PushOk(0);
+    for (var part = 0, left = bumps; left > 0; part++, left -= _maxBumps) {
+      final last = left <= _maxBumps;
+      result = await _revisioned(
+        OutboxOp(opId: last ? op.opId : '${op.opId}~$part', entity: op.entity, entityId: op.entityId, kind: part == 0 ? op.kind : OutboxKind.update, payload: op.payload, baseRevision: base, createdAt: op.createdAt, baseDoc: op.baseDoc, attempts: op.attempts, lastError: op.lastError, bumps: last ? left : _maxBumps),
+        k,
+      );
+      if (result is! PushOk) return result;
+      base += _maxBumps;
+    }
+    return result;
+  }
+
   /// Đẩy một bản ghi CÓ revision (ghi chú, sự kiện, việc) bằng giao dịch so sánh-và-đặt (SYNC-DESIGN §1.3–§1.5).
   Future<PushResult> _revisioned(OutboxOp op, _Kind k) async {
     final bumps = op.bumps < 1 ? 1 : op.bumps;
+    if (bumps > _maxBumps) return _inParts(op, k, bumps);
     if (isSyncExcluded?.call(op.entity, op.entityId) ?? false) return PushOk(op.baseRevision < 0 ? 0 : op.baseRevision + bumps);
     final path = '$_base/${k.collection}/${op.entityId}';
     final isDelete = op.kind == OutboxKind.delete;
@@ -195,7 +216,9 @@ class FirestoreRemoteGateway implements RemoteGateway {
     if (!isDelete && utf8.encode(op.payload).length > noteMaxBytes) return PushRejected('${k.name}_too_large');
     final fields = isDelete ? const <String, Object?>{} : k.fields(this, p);
     // Hoàn tác xóa (Q391): tài liệu đã xóa không cập nhật được (Rules), nên gỡ nó rồi tạo mới. Lượt gửi lại của chính lệnh này (đã áp dụng) thì thôi.
-    if (op.kind == OutboxKind.create && p['restore'] == true) {
+    // Bản app trước hoàn tác xóa bằng lệnh tạo mang revision cũ (> 0) và không có dấu: cũng là tạo lại.
+    final restoring = op.kind == OutboxKind.create && (p['restore'] == true || op.baseRevision > 0);
+    if (restoring) {
       final old = await store.get(path);
       if (old != null && old['purged'] == true && !(old['opIds'] as List? ?? const []).contains(op.opId)) await store.commit([DocWrite.delete(path)]);
     }
@@ -203,7 +226,8 @@ class FirestoreRemoteGateway implements RemoteGateway {
       final cur = await txn.get(path);
       final ids = [for (final e in (cur?['opIds'] as List? ?? const [])) '$e'];
       if (cur != null && ids.contains(op.opId)) return PushOk((cur['revision'] as int?) ?? 0); // gửi trùng: đã áp dụng
-      final base = op.baseRevision < 0 ? 0 : op.baseRevision;
+      // Tạo mới luôn từ revision 0 (Rules đòi revision == lastBumps).
+      final base = op.kind == OutboxKind.create || op.baseRevision < 0 ? 0 : op.baseRevision;
       final next = [...ids, op.opId];
       final opIds = next.length > maxOpIds ? next.sublist(next.length - maxOpIds) : next;
       final meta = <String, Object?>{'revision': base + bumps, 'lastBumps': bumps, 'opIds': opIds, 'updatedAt': serverTimestamp, 'updatedBy': uid};
