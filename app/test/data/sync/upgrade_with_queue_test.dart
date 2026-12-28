@@ -83,6 +83,19 @@ void main() {
     await expectDrained();
     expect((await doc('events/e'))['purged'], false);
     expect((await db.events.byId('e'))?.title, 'Họp');
+    // Số lớn hơn bản trước khi xóa: máy khác còn giữ bản đó mới thấy là đã đổi.
+    expect((await doc('events/e'))['revision'], 2);
+  });
+
+  test('hoàn tác kiểu cũ của sự kiện đã sửa hơn 100 lần: vẫn trong giới hạn của Rules', () async {
+    await old('event', 'e', OutboxKind.create, event('Họp'), base: 0);
+    await sync();
+    await old('event', 'e', OutboxKind.delete, const {}, base: 1);
+    await old('event', 'e', OutboxKind.create, event('Họp'), base: 150);
+    await sync();
+    await expectDrained();
+    expect((await db.events.byId('e'))?.title, 'Họp');
+    expect((await doc('events/e'))['revision'], (await db.events.byId('e'))!.revision);
   });
 
   test('sửa sự kiện cũ gửi đủ trường kèm baseDoc: giữ trường máy khác vừa đổi', () async {
