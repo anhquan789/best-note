@@ -54,7 +54,8 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
       });
 
   /// Thêm sự kiện chưa có ở máy. `draft.revision > 0` là tạo LẠI một bản đã lưu (hoàn tác xóa, Q391): lệnh xóa chưa rời máy thì bỏ nó là xong;
-  /// đã rời máy thì xếp lệnh tạo mang dấu `restore` (cổng đẩy gỡ tài liệu đã xóa rồi tạo mới, từ revision 1 như Rules đòi).
+  /// đã rời máy thì xếp lệnh tạo mang dấu `restore` (cổng đẩy gỡ tài liệu đã xóa rồi tạo mới). Revision phải LỚN HƠN mọi bản cũ (bản đã lưu, rồi lệnh xóa):
+  /// máy khác còn giữ bản cũ trùng số thì tưởng là không đổi. Rules nhận bản tạo có revision == số lần tăng, tối đa [OutboxDao.maxBumps].
   Future<CalendarEvent> _insert(CalendarEvent draft) async {
     final queue = outbox;
     if (queue == null) {
@@ -67,9 +68,10 @@ class DriftCalendarRepository implements CalendarRepository, CalendarRangeSource
         await db.events.upsert(draft);
         return draft;
       }
-      final saved = draft.copyWith(revision: 1);
+      final next = draft.revision + 2, revision = next <= OutboxDao.maxBumps ? next : 1;
+      final saved = draft.copyWith(revision: revision);
       await db.events.upsert(saved);
-      await queue.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: {...eventSyncPayload(saved), 'restore': true}, baseRevision: 0);
+      await queue.record(entity: 'event', entityId: saved.id, kind: OutboxKind.create, payload: {...eventSyncPayload(saved), 'restore': true, OutboxDao.bumpsKey: revision}, baseRevision: 0);
       return saved;
     }
     final saved = draft.copyWith(revision: 1);
