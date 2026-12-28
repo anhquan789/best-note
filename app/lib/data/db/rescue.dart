@@ -42,7 +42,7 @@ class Rescue {
 
 /// Đọc từng mục còn đọc được của MỌI không gian trong [source] và đóng gói zip. Chỉ làm việc trên bản chép trong [tempDir]
 /// (xóa khi xong) nên [source] không bao giờ bị mở để ghi: còn y nguyên từng byte.
-Future<Rescue> rescueDatabase(File source, {required Directory tempDir, required Set<String> lockedNoteIds, required DateTime now}) async {
+Future<Rescue> rescueDatabase(File source, {required Directory tempDir, required Set<String> lockedNoteIds, required DateTime now, String zone = 'UTC'}) async {
   // Tiền tố `export_`: cùng chỗ với tệp xuất, nên được dọn chung nếu app bị tắt giữa chừng.
   final work = await tempDir.createTemp('export_rescue_');
   try {
@@ -54,7 +54,7 @@ Future<Rescue> rescueDatabase(File source, {required Directory tempDir, required
     }
     final db = AppDatabase(NativeDatabase.createInBackground(copy));
     try {
-      return await _Reader(db, lockedNoteIds, now).run();
+      return await _Reader(db, lockedNoteIds, now, zone).run();
     } finally {
       await db.close().catchError((Object _) {});
     }
@@ -64,10 +64,11 @@ Future<Rescue> rescueDatabase(File source, {required Directory tempDir, required
 }
 
 class _Reader {
-  _Reader(this.db, this.lockedIds, this.now);
+  _Reader(this.db, this.lockedIds, this.now, this.zone);
   final AppDatabase db;
   final Set<String> lockedIds;
   final DateTime now;
+  final String zone;
 
   int notes = 0, events = 0, tasks = 0, unreadable = 0, partial = 0, locked = 0;
   bool unknown = false;
@@ -139,7 +140,7 @@ class _Reader {
     final unsent = await _try(() async => (await db.customSelect('SELECT COUNT(*) AS n FROM outbox').getSingle()).read<int>('n'));
     return Rescue(
       unsent: unsent,
-      file: files.isEmpty ? null : ExportedNote(fileName: archiveName('best-note-data', now), bytes: zipStore(files), mimeType: 'application/zip'),
+      file: files.isEmpty ? null : ExportedNote(fileName: archiveName('best-note-data', now, zone: zone), bytes: zipStore(files), mimeType: 'application/zip'),
       notes: notes,
       events: events,
       tasks: tasks,

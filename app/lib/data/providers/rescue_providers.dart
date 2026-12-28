@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart' show getApplicationDocumentsDirectory;
 
-import '../../core/state/app_state.dart' show clockProvider;
+import '../../core/state/app_state.dart' show clockProvider, viewerTzProvider;
 import '../db/database_file_name.dart';
 import '../db/kept_copies.dart';
 import '../db/rescue.dart';
@@ -23,6 +23,7 @@ final rescueFileProvider = Provider<Future<Rescue> Function(File)>((ref) => (sou
       tempDir: await ref.read(exportTempDirProvider)(),
       lockedNoteIds: {for (final e in ref.read(noteLockSettingsProvider).entries) if (e.value.enabled) e.key},
       now: ref.read(clockProvider)(),
+      zone: ref.read(viewerTzProvider),
     ));
 
 final rescueRunnerProvider = Provider<Future<Rescue> Function()>((ref) => () async {
