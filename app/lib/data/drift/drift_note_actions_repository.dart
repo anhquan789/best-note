@@ -51,7 +51,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         final n = await _active(id);
         await db.notes.moveToFolder(id, folderId);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'folderId': folderId}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'folderId': folderId}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 
   @override
@@ -60,7 +60,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         final tags = tagIds.toSet().toList();
         await db.notes.setTags(id, tags);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'tagIds': tags}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 
   @override
@@ -69,7 +69,7 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         final s = normalizeNoteStyle(colorIndex, icon);
         await db.notes.setStyle(id, s.colorIndex, s.icon);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': s.colorIndex, 'icon': s.icon}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'colorIndex': s.colorIndex, 'icon': s.icon}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 
   @override
@@ -90,6 +90,6 @@ class DriftNoteActionsRepository implements NoteActionsRepository {
         await db.notes.softDelete(id, by: by, at: at);
         await db.notes.setPinned(id, false);
         await _bump(id);
-        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'deletedAt': at.toIso8601String(), 'deletedBy': by}, baseRevision: n.doc.revision);
+        await outbox?.record(entity: 'note', entityId: id, kind: OutboxKind.update, payload: {'deletedAt': at.toIso8601String(), 'deletedBy': by}, baseRevision: n.doc.revision, baseDoc: await noteBaseDoc(db, n.doc));
       });
 }
