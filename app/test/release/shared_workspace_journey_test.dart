@@ -18,7 +18,6 @@ import 'package:best_note/core/state/app_state.dart' show currentRoleProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
 import 'package:best_note/data/repositories/workspace_admin_repository.dart' show WorkspaceAdminException;
 import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
-import 'package:best_note/data/models/note_document.dart' show DocBlock, DocBlockKind;
 import 'package:best_note/data/sync/sync_coordinator.dart' show SyncScheduler, SyncTimer;
 import 'package:best_note/data/migration/local_data_migrator.dart';
 import 'package:best_note/data/models/note_document.dart';
@@ -87,7 +86,7 @@ void main() {
     ('ja', LanguageChoice.ja, AppLocalizationsJa()),
   ]) {
     final (code, choice, l) = spec;
-    testWidgets('dùng thử rồi đăng nhập, $code', (tester) async {
+    testWidgets('không gian chung hai người, $code', (tester) async {
       Future<_Device> newDevice(String name) async {
         SharedPreferences.setMockInitialValues({'pref.language': choice.name});
         final d = Directory(p.join(tmp.path, name))..createSync();
@@ -483,11 +482,10 @@ void main() {
       expect(find.byKey(const Key('leave-blocked')), findsOneWidget, reason: '[$code] chủ duy nhất không rời được, phải chuyển quyền hoặc xóa');
       expect(await members(wid), [('uid-1', 'owner')]);
       // Cuối hành trình: không gian cá nhân của A không lẫn dữ liệu chung.
-      await T(c.read(workspacesProvider.notifier).switchTo(localWorkspaceId));
+      c.read(currentWorkspaceIdProvider.notifier).set(localWorkspaceId);
       await settle(6);
       expect((await snapshot(c))['notes'], isEmpty, reason: '[$code] không gian cá nhân của A không có ghi chú của không gian chung');
       await close();
-      debugPrint('OK9');
     });
   }
 }
