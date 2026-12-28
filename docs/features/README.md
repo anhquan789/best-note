@@ -265,6 +265,7 @@
 | [start-fresh-after-damage](start-fresh-after-damage/README.md) | Bắt đầu với dữ liệu trống sau khi tệp dữ liệu hỏng (Q336) |  |  |
 | [state-block-center](state-block-center/README.md) | Khối trạng thái nằm giữa màn (Q246) |  |  |
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
+| [subpage-toast](subpage-toast/README.md) | Thông báo ở các màn con hiện ra |  |  |
 | [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
 | [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |
 | [sync-error-log-release](sync-error-log-release/README.md) | Lỗi đồng bộ ở bản release không lộ uid (Q166) |  |  |
