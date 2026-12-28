@@ -73,6 +73,8 @@ class RejectedResolver {
         final v = jsonDecode(op.payload);
         final raw = v is Map ? (v['title'] ?? v['name']) : null;
         if (raw is String) title = raw;
+        // Chỉ đổi màu thẻ thì thao tác không mang tên (Q376).
+        if (raw is! String && op.entity == 'tag') title = (await db.tags.all()).where((t) => t.id == op.entityId).firstOrNull?.name ?? '';
         // Bình luận: lời nằm ở `set.body`; không hiện ra thì người dùng mất chữ khi bấm Bỏ.
         final set = v is Map ? v['set'] : null;
         final body = op.entity == 'comment' && set is Map ? set['body'] : null;

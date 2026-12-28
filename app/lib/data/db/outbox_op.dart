@@ -22,6 +22,7 @@ class OutboxOp {
     this.remote,
     this.baseDoc,
     this.bumps = 1,
+    this.label,
   });
   final String opId, entity, entityId, payload;
   final OutboxKind kind;
@@ -43,6 +44,9 @@ class OutboxOp {
   /// Số lần revision cục bộ đã tăng mà thao tác này gánh (>1 khi nhiều lần sửa liên tiếp đã được gộp thành một, SYNC-DESIGN §3.3).
   /// Máy chủ phải đặt revision mới = `baseRevision + bumps` để revision cục bộ và máy chủ luôn bằng nhau sau khi gửi (tránh xung đột giả).
   final int bumps;
+
+  /// Tên bản ghi lấy từ máy, chỉ để hiện trong danh sách khi payload không mang tên (thẻ chỉ đổi màu, Q376). Không lưu, không gửi.
+  final String? label;
 }
 
 class OutboxCounts {
