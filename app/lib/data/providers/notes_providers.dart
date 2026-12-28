@@ -22,7 +22,7 @@ final notesRepositoryProvider = Provider<NotesRepository>((ref) {
   if (ref.watch(useLocalDataProvider)) {
     // Ở không gian chung, người viết là thành viên trên máy chủ.
     final shared = ref.watch(cloudAdminUidProvider) != null && ref.watch(currentWorkspaceIdProvider) != localWorkspaceId;
-    return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider), peers: shared ? ref.watch(membersRepositoryProvider).load : null);
+    return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider), peers: shared ? () => ref.read(membersRepositoryProvider).load() : null);
   }
   return ref.watch(fakeNotesStoreProvider);
 });
