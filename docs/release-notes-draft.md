@@ -237,6 +237,7 @@
 - Ghi chú bị xóa hẳn trước có thể để lại tệp trong kho attachments/ mà không bản ghi nào trỏ tới (tốn chỗ). _(nguồn: docs/features/orphan-attachment-files)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Trước đây mọi lỗi khi gửi đều dừng cả lượt đồng bộ, nên một thay đổi luôn lỗi làm mọi thay đổi khác không lên được và không tải về được. _(nguồn: docs/features/outbox-stuck-op)_
+- Ở danh sách ghi chú, dòng tác giả của ghi chú do **chính người dùng** viết hiện ảnh "?" và chữ **"Thành viên cũ"**, kể cả ở bản dùng thử một người. _(nguồn: docs/features/own-note-author)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - **Lỗi:** chạm giờ, múi giờ, "Thêm chi tiết" ở tạo nhanh và "Nhân bản" sự kiện chỉ báo "sẽ có ở bước sau". _(nguồn: docs/features/quick-event-details)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
