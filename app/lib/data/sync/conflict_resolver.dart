@@ -68,8 +68,7 @@ class ConflictResolver {
   Future<bool> tryAutoMerge(String opId) async {
     final c = await load(opId);
     if (c == null) return false;
-    // Còn lệnh xóa đang xếp sau thì để người dùng quyết: tự gộp sẽ làm bản ghi sống lại mà không ai hỏi (Q377).
-    if (await db.outbox.hasDelete('note', c.op.entityId)) return false;
+    // Lệnh xóa hẳn đang xếp sau (hay chính nó xung đột) thì bỏ: máy kia vừa viết chữ mà người xóa chưa thấy, giữ trong thùng rác để xóa lại được (Q377).
     final g = await _gather(c.op.entityId);
     if (g.content && (g.baseDoc == null || c.merge.conflictCount != 0)) return false;
     await resolve(opId);
