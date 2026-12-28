@@ -106,6 +106,25 @@ void main() {
     }
   }
 
+  for (final MapEntry(key: collection, value: (create, _, rename, _)) in kinds.entries) {
+    test('$collection: gửi lại lệnh tạo không đè thay đổi máy khác vừa làm', () async {
+      final one = _Device(store), two = _Device(store);
+      final id = await create(one);
+      one.net.lose = true;
+      await one.send();
+      await two.pull.pull();
+      await rename(two, id);
+      await two.send();
+      final edited = (await store.get('workspaces/p_u1/$collection/$id'))!['name'];
+
+      await one.sync();
+      await one.sync();
+
+      expect((await store.get('workspaces/p_u1/$collection/$id'))!['name'], edited);
+      expect((await one.db.outbox.counts()).total, 0);
+    });
+  }
+
   test('mẫu: hoàn tác xóa vẫn hồi sinh, kể cả lượt gửi đầu mất phản hồi và đã đổi tên tiếp', () async {
     final d = _Device(store);
     final t = await d.templates.create('Họp', const []);
