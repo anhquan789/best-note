@@ -16,7 +16,6 @@ import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart' show currentRoleProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
-import 'package:best_note/data/repositories/workspace_admin_repository.dart' show WorkspaceAdminException;
 import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
 import 'package:best_note/data/sync/sync_coordinator.dart' show SyncScheduler, SyncTimer;
 import 'package:best_note/data/migration/local_data_migrator.dart';
@@ -272,30 +271,11 @@ void main() {
           };
 
 
-      void clean(String step) {
-        expect(tester.takeException(), isNull, reason: '[$code] $step: ngoại lệ chưa bắt');
-        for (final t in tester.widgetList<Text>(find.byType(Text))) {
-          final s = (t.data ?? '').toLowerCase();
-          for (final bad in ['giả lập', 'simulated', 'シミュレーション', l.commentsUnknownAuthor.toLowerCase(), l.errFeatureUnavailable.toLowerCase()]) {
-            expect(s.contains(bad), isFalse, reason: '[$code] $step: có chữ "$s"');
-          }
-        }
-      }
-
       Future<void> sync(ProviderContainer c) async {
         await T(c.read(syncCoordinatorProvider).syncNow());
         await T(c.read(syncCoordinatorProvider).syncNow());
       }
 
-      /// Mở app, vào không gian chung [wid] (đăng nhập lại nếu cần) rồi đồng bộ.
-      Future<ProviderContainer> openShared(_Device d, FakeFirebaseAuthGateway gw, String wid) async {
-        final c = await launch(d, gw);
-        await answerSheets();
-        if (c.read(currentWorkspaceIdProvider) != wid) await T(c.read(workspacesProvider.notifier).switchTo(wid));
-        await settle(6);
-        await sync(c);
-        return c;
-      }
 
 
       Future<List<(String, String)>> members(String wid) async =>
@@ -363,7 +343,8 @@ void main() {
       }
 
       List<String> allText() => [for (final t in tester.widgetList<Text>(find.byType(Text))) t.data ?? ''];
-      bool shows(String s) => allText().any((t) => t.contains(s));
+      // Thông báo mất quyền: bản thường hoặc bản kèm số thay đổi chưa gửi (chữ đang gõ có thể được tính là chưa gửi).
+      bool lostNotice() => allText().any((t) => t == l.wsLostNotice('Team') || t.startsWith(l.wsLostNoticeUnsent('Team', 0).split('0').first));
       c.read(routerProvider).go('/notes/edit/n-B');
       await settle(10);
       expect(c.read(currentRoleProvider), WorkspaceRole.editor);
@@ -415,7 +396,7 @@ void main() {
         await sync(c);
         for (var q = 0; q < 6; q++) {
           await pump(1);
-          told |= shows(l.wsLostNotice('Team'));
+          told |= lostNotice();
         }
       }
       expect(told, isTrue, reason: '[$code] B được báo đã không còn ở không gian');
@@ -425,10 +406,39 @@ void main() {
       await tester.tap(find.text(l.edGoneKeep));
       await settle(10);
       await settle(10);
-      debugPrint('KEEP loc=${loc(c)} ws=${c.read(currentWorkspaceIdProvider)} texts=${allText().where((t) => t.length > 3).take(14).toList()} exc=${tester.takeException()}');
       final mine = (await T(c.read(notesRepositoryProvider).loadNotes()))!.notes;
       expect(mine.any((n) => n.preview.contains('chu truoc khi bi go') || n.title.contains('chu truoc khi bi go')), isTrue, reason: '[$code] chữ chưa gửi thành ghi chú mới ở không gian cá nhân: ${mine.map((n) => n.title)}');
       expect(tester.takeException(), isNull);
+
+      // ── S4. Lan mời B lại, B vào; Lan xóa không gian khi B đang mở nó: B được báo đang chờ xóa, rồi khi máy chủ dọn xong B về cá nhân có báo, không kẹt.
+      final inv = await a.call('createInvite', {'workspaceId': wid, 'role': 'editor'});
+      await b.call('acceptInvite', {'token': inv['token']});
+      c.invalidate(workspacesProvider); // B mở bộ chuyển không gian: danh sách đọc lại
+      await T(c.read(workspacesProvider.future));
+      await T(c.read(workspacesProvider.notifier).switchTo(wid));
+      await sync(c);
+      await pump(4);
+      expect(c.read(currentWorkspaceIdProvider), wid);
+      c.read(routerProvider).go('/notes');
+      await pump(6);
+      await a.call('scheduleDeleteWorkspace', {'workspaceId': wid, 'confirmName': 'Team'});
+      await sync(c);
+      await pump(6);
+      expect(tester.takeException(), isNull, reason: '[$code] chờ xóa không gây ngoại lệ');
+      expect(c.read(currentWorkspaceIdProvider), wid, reason: '[$code] đang chờ xóa vẫn còn ở đó (còn hoàn tác được)');
+      await cloud.purge(wid);
+      var told2 = false;
+      for (var k = 0; k < 3 && !told2; k++) {
+        await sync(c);
+        for (var q = 0; q < 6; q++) {
+          await pump(1);
+          told2 |= lostNotice();
+        }
+      }
+      expect(told2, isTrue, reason: '[$code] không gian bị xóa hẳn: B được báo');
+      expect(c.read(currentWorkspaceIdProvider), localWorkspaceId, reason: '[$code] về không gian cá nhân');
+      expect(tester.takeException(), isNull);
+      expect(loc(c), '/notes');
       await close();
     });
   }
