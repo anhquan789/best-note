@@ -237,6 +237,19 @@ class Net implements LiveDocStore, PagedDocStore {
 
 class _Txn implements DocTxn {
   _Txn(this.inner, this.net, this.lost, this.touched);
+  final _seen = <String, Map<String, Object?>?>{};
+
+  /// Phần `casMeta` của Rules cho ghi chú, sự kiện, việc, để bài trong bộ nhớ cũng bắt được: `lastBumps` 1..100, `opIds` tối đa 20,
+  /// revision mới bằng revision cũ (tạo mới: 0) cộng `lastBumps`.
+  void _casMeta(String path, Map<String, Object?> data) {
+    final parts = path.split('/');
+    if (parts.length != 4 || !const ['notes', 'events', 'tasks'].contains(parts[2]) || !_seen.containsKey(path)) return;
+    final bumps = data['lastBumps'], revision = data['revision'], ids = data['opIds'];
+    final old = (_seen[path]?['revision'] as int?) ?? 0;
+    if (bumps is! int || bumps < 1 || bumps > 100 || (ids != null && (ids is! List || ids.length > 20)) || revision != old + bumps) {
+      net.world.violations.add('${net.device.name}: ghi $path sai casMeta (revision $old → $revision, lastBumps $bumps, opIds ${ids is List ? ids.length : ids})');
+    }
+  }
   final void Function(String) touched;
   final DocTxn inner;
   final Net net;
@@ -246,13 +259,14 @@ class _Txn implements DocTxn {
   Future<Map<String, Object?>?> get(String path) {
     net._call(path);
     touched(path);
-    return inner.get(path);
+    return inner.get(path).then((data) => _seen[path] = data);
   }
 
   @override
   void set(String path, Map<String, Object?> data, {bool merge = true}) {
     lost(net._call(path, write: true));
     touched(path);
+    _casMeta(path, data);
     inner.set(path, data, merge: merge);
   }
 }
