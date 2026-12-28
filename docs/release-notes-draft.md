@@ -190,7 +190,6 @@
 - Trước khi tạo tệp xuất, người dùng biết phần nào của tệp sẽ không nhập lại được vào Best Note. _(nguồn: docs/features/export-import-limits)_
 - Trước đây màn Tìm trong ghi chú bỏ qua ô bảng nên báo "Không có" dù chữ nằm trong bảng. _(nguồn: docs/features/find-replace-tables)_
 - Máy mới cài hoặc máy thứ hai: trong lúc kéo toàn bộ dữ liệu về, Trung tâm đồng bộ và màn hàng đợi ghi "Đang tải dữ liệu lần đầu" thay vì "đang gửi" hay "đã đồng bộ hết". _(nguồn: docs/features/first-download-status)_
-- Tuần đầu của người dùng mới ở bản phát hành. _(nguồn: docs/features/first-week-release)_
 - Màn Thư mục có tay cầm ở cuối mỗi dòng: giữ và kéo để đổi thứ tự; kéo sát mép thì danh sách tự cuộn. _(nguồn: docs/features/folder-drag-order)_
 - "Không thư mục" và "Tất cả ghi chú" là số thật, không phải số mẫu 4 của prototype. _(nguồn: docs/features/folders-real-count)_
 - Số ghi chú của từng thư mục đổi theo khi ghi chú được thêm, chuyển, xóa; thư mục và thẻ kéo từ máy chủ về tự hiện. _(nguồn: docs/features/folders-tags-refresh)_
