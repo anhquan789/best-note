@@ -256,6 +256,7 @@ void main() {
           });
         }
 
+        // ignore: deprecated_member_use
         final root = tester.binding.pipelineOwner.semanticsOwner?.rootSemanticsNode;
         if (root != null) visit(root, Matrix4.identity());
         return out;
@@ -338,10 +339,19 @@ void main() {
         }
         var before = texts();
         final labelsBefore = {for (final x in tappables()) x.$2};
-        await tester.tapAt(here.first.$1);
-        taps++;
-        await settle(3);
+        // Mục bung tại chỗ (nhóm ở Cài đặt) giữ nguyên trạng thái mở khi quay lại trang: bấm lần nữa là đóng, mục con biến mất. Đã thấy mục con thì thôi.
+        if (sub == null || !labelsBefore.contains(sub)) {
+          await tester.tapAt(here.first.$1);
+          taps++;
+          await settle(3);
+        }
         if (sub != null) {
+          // Mục con có thể nằm dưới màn hình.
+          for (var q = 0; q < 4 && !tappables().any((x) => x.$2 == sub); q++) {
+            await tester.dragFrom(const Offset(201, 600), const Offset(0, -300));
+            await settle(2);
+            scrolled++;
+          }
           final inner = tappables().where((x) => x.$2 == sub).toList();
           if (inner.isEmpty) return null;
           before = texts();
@@ -352,7 +362,18 @@ void main() {
         final err = tester.takeException();
         if (err != null) errors.add('$loc0 "$label"${sub == null ? '' : ' → "$sub"'}: ${err.toString().split('\n').first}');
         final overlay = find.byType(AnimatedModalBarrier).evaluate().isNotEmpty || tappables().any((x) => x.$2 == ml(2));
-        return (next: loc(c), changed: texts() != before, overlay: overlay, fresh: {for (final x in tappables()) x.$2}.difference(labelsBefore));
+        final next = loc(c), changed = texts() != before;
+        final after = {for (final x in tappables()) x.$2};
+        if (sub == null && !overlay && next == loc0 && after.difference(labelsBefore).isNotEmpty) {
+          // Vừa bung tại chỗ: phần dưới của nó có thể nằm ngoài màn hình.
+          for (var q = 0; q < 2; q++) {
+            await tester.dragFrom(const Offset(201, 600), const Offset(0, -300));
+            await settle(2);
+            scrolled++;
+            after.addAll([for (final x in tappables()) x.$2]);
+          }
+        }
+        return (next: next, changed: changed, overlay: overlay, fresh: after.difference(labelsBefore));
       }
 
       var guard = 0;
@@ -399,8 +420,11 @@ void main() {
             for (final sub in subs.take(30)) {
               final r2 = await press(loc0, sc, label, sub: sub);
               if (r2 == null) continue;
-              if (r2.next != loc0) note(loc0, '$label → $sub', r2.next);
-              else if (!r2.changed && !r2.overlay) dead.add('$loc0 "$label" → "$sub"');
+              if (r2.next != loc0) {
+                note(loc0, '$label → $sub', r2.next);
+              } else if (!r2.changed && !r2.overlay) {
+                dead.add('$loc0 "$label" → "$sub"');
+              }
             }
           }
         }
