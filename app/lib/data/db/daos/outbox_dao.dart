@@ -182,6 +182,28 @@ class OutboxDao {
     return last?.kind == OutboxKind.delete.index;
   }
 
+  /// Bỏ lệnh xóa của bản ghi nếu nó CHƯA HỀ rời máy (người dùng hoàn tác kịp): máy chủ còn nguyên bản ghi. Trả true nếu đã bỏ.
+  Future<bool> dropUnsentDelete(String entity, String entityId) async {
+    final last = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    if (last == null || last.kind != OutboxKind.delete.index || last.status != OutboxStatus.pending.index || _wasSent(last) || _inFlight.contains(last.opId)) return false;
+    await markDone(last.opId);
+    return true;
+  }
+
+  /// Thao tác xếp sau cùng của bản ghi là lệnh tạo lại sau khi xóa (mang dấu `restore`).
+  Future<bool> endsWithRestore(String entity, String entityId) async {
+    final last = await (_db.select(_t)
+          ..where((r) => _ws(r) & r.entity.equals(entity) & r.entityId.equals(entityId))
+          ..orderBy([(r) => OrderingTerm.desc(r.seq)])
+          ..limit(1))
+        .getSingleOrNull();
+    return last != null && last.kind == OutboxKind.create.index && last.payload.contains('"restore":true');
+  }
+
   /// Gửi xong (hoặc người dùng chọn bỏ): xóa khỏi hàng đợi, mở khóa thao tác sau của bản ghi.
   Future<void> markDone(String opId) => (_db.delete(_t)..where((r) => r.opId.equals(opId))).go();
 

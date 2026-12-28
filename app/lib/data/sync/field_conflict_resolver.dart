@@ -26,6 +26,20 @@ class FieldConflictResolver {
     final op = (await db.outbox.byStatus(OutboxStatus.conflict)).where((o) => o.opId == opId).firstOrNull;
     if (op == null || (op.entity != 'event' && op.entity != 'task')) return false;
     final remote = _map(op.remote);
+    // Lệnh xóa đụng sửa đổi của máy khác nhưng người dùng đã hoàn tác (lệnh tạo lại xếp sau): không xóa nữa, giữ bản máy chủ (Q391).
+    if (op.kind == OutboxKind.delete && remote?['revision'] is int && await db.outbox.endsWithRestore(op.entity, op.entityId)) {
+      await db.transaction(() async {
+        await db.outbox.removeForEntity(op.entity, op.entityId);
+        final rev = remote!['revision']! as int, doc = {...remote, 'id': op.entityId};
+        if (op.entity == 'event') {
+          await db.events.upsert(eventFromPayload(doc, revision: rev));
+        } else {
+          await db.tasks.upsert(taskFromPayload(doc, revision: rev));
+        }
+        await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: 'restore', at: now());
+      });
+      return true;
+    }
     // Người dùng đã xóa: lệnh xóa thắng, gửi lại trên revision máy chủ vừa thấy. Không có màn gỡ xung đột cho sự kiện và việc nên không để kẹt (Q377).
     if (await db.outbox.endsWithDelete(op.entity, op.entityId)) {
       final seen = remote?['revision'];

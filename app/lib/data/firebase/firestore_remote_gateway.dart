@@ -194,6 +194,11 @@ class FirestoreRemoteGateway implements RemoteGateway {
     final p = isDelete ? const <String, Object?>{} : _payload(op);
     if (!isDelete && utf8.encode(op.payload).length > noteMaxBytes) return PushRejected('${k.name}_too_large');
     final fields = isDelete ? const <String, Object?>{} : k.fields(this, p);
+    // Hoàn tác xóa (Q391): tài liệu đã xóa không cập nhật được (Rules), nên gỡ nó rồi tạo mới. Lượt gửi lại của chính lệnh này (đã áp dụng) thì thôi.
+    if (op.kind == OutboxKind.create && p['restore'] == true) {
+      final old = await store.get(path);
+      if (old != null && old['purged'] == true && !(old['opIds'] as List? ?? const []).contains(op.opId)) await store.commit([DocWrite.delete(path)]);
+    }
     return store.runTransaction<PushResult>((txn) async {
       final cur = await txn.get(path);
       final ids = [for (final e in (cur?['opIds'] as List? ?? const [])) '$e'];
