@@ -13,7 +13,8 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
 import '../../data/models/member.dart';
-import '../../data/providers/members_providers.dart';
+import '../../data/providers/workspace_peers.dart' show authorDirectoryProvider;
+import '../../l10n/l10n.dart';
 import '../../data/providers/versions_providers.dart';
 import '../../data/versions/version_history.dart';
 import 'note_version_widgets.dart';
@@ -79,7 +80,7 @@ class _NoteVersionsPageState extends ConsumerState<NoteVersionsPage> {
     final t = context.tokens;
     final async = ref.watch(versionHistoryProvider(noteId));
     final canEdit = ref.watch(currentRoleProvider).canEdit;
-    final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
+    final dir = ref.watch(authorDirectoryProvider), members = dir.members;
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
     void back() => context.canPop() ? context.pop() : context.go('/notes/edit/$noteId');
@@ -168,7 +169,7 @@ class _NoteVersionsPageState extends ConsumerState<NoteVersionsPage> {
                   time: labels.hm(wallTime(v.createdAt, tz)),
                   when: whenOf[v.id]!,
                   member: members[v.authorId],
-                  author: members[v.authorId]?.name ?? context.edVer.unknownAuthor,
+                  author: dir.nameOf(v.authorId, unnamed: context.l10n.membersPageNoName, former: context.edVer.unknownAuthor),
                   restoredFrom: v.restoredFromId == null ? null : whenOf[v.restoredFromId],
                   summary: summaryOf(v),
                   delta: deltas[v.id] ?? (added: 0, removed: 0),

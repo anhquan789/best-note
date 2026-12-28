@@ -8,6 +8,7 @@ import '../local/local_workspace_store.dart';
 import '../workspace/workspace_policy.dart';
 import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
+import 'workspace_peers.dart' show peersCacheProvider;
 import 'sync_providers.dart' show syncCoordinatorProvider, docStoreProvider;
 import 'workspace_admin_providers.dart';
 import '../workspace/last_workspace.dart';
@@ -55,7 +56,12 @@ class LostWorkspaceIdsNotifier extends Notifier<Set<String>> {
     return const {};
   }
 
-  void add(String id) => state = {...state, id};
+  void add(String id) {
+    state = {...state, id};
+    // Không còn là thành viên: quên tên những người ở đó (bị gỡ, hoặc không gian bị xóa).
+    final uid = ref.read(cloudAdminUidProvider);
+    if (uid != null) unawaited(ref.read(peersCacheProvider).forget(uid, id));
+  }
 
   /// Được mời lại: các không gian [ids] có quyền trở lại.
   void restore(Set<String> ids) {
