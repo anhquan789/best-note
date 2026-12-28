@@ -90,7 +90,7 @@ void main() {
     final mine = (await w.base.notes.byId('moi'))!;
     expect((mine.doc.title, mine.doc.blocks.single.text), ('Kế hoạch quý', 'Chữ tôi đã gõ'));
     expect((await w.base.attachments.forNote('moi')).single.localPath, '/tmp/bao-gia.pdf');
-    expect(await w.shared.notes.byId('n1'), isNull);
+    expect(await w.shared.notes.byId('n1'), isNotNull, reason: 'ghi chú của nhóm ở lại máy, lượt kéo sau đưa bản máy chủ về (Q400)');
     expect(await w.shared.outbox.byStatus(OutboxStatus.rejected), isEmpty);
     expect(await w.shared.outbox.byStatus(OutboxStatus.pending), isEmpty);
     expect(await w.shared.syncDeferred.all('notes'), ['n1'], reason: 'người xem vẫn phải thấy ghi chú của nhóm');
@@ -130,7 +130,7 @@ void main() {
     final id = await c.read(rejectedActionsProvider).keepAsPersonalNote(op);
     expect((await w.base.notes.byId(id!))!.doc.blocks.single.text, 'Chữ tôi đã gõ');
     expect((await w.base.outbox.byStatus(OutboxStatus.pending)).single.entityId, id);
-    expect(await w.shared.notes.byId('n1'), isNull);
+    expect(await w.shared.notes.byId('n1'), isNotNull);
   });
 
   Future<(ProviderContainer, List<String>)> page(WidgetTester tester, WorkspaceRole role, {bool dark = false}) async {

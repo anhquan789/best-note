@@ -156,14 +156,25 @@ void main() {
       expect(files.removed, ['/data/a1.pdf']);
     });
 
-    test('bỏ thay đổi bị từ chối của ghi chú (RejectedResolver.discard) xóa đính kèm và tệp', () async {
+    test('bỏ thay đổi bị từ chối của ghi chú không còn trên máy chủ (RejectedResolver.discard) xóa đính kèm và tệp', () async {
       await db.outbox.enqueue(OutboxOp(opId: 'r1', entity: 'note', entityId: 'n1', kind: OutboxKind.update, payload: '{}', baseRevision: 1, createdAt: t0));
-      await db.outbox.markRejected('r1', reason: 'mất quyền');
+      await db.outbox.markRejected('r1', reason: 'note_purged');
       final resolver = RejectedResolver(db, recorder: rec, now: () => t0, newId: () => 'new', removeFiles: files.call);
       await resolver.discard('r1');
       expect(await db.notes.byId('n1'), isNull);
       expect(await db.attachments.forNote('n1'), isEmpty);
       expect(files.removed, ['/data/a1.pdf']);
+    });
+  });
+
+  group('bỏ lần sửa của ghi chú còn trên máy chủ (Q400)', () {
+    test('đính kèm và tệp chỉ có trên máy được giữ', () async {
+      await db.outbox.enqueue(OutboxOp(opId: 'r2', entity: 'note', entityId: 'n1', kind: OutboxKind.update, payload: '{}', baseRevision: 1, createdAt: t0));
+      await db.outbox.markRejected('r2', reason: 'permission_denied');
+      await RejectedResolver(db, recorder: rec, now: () => t0, newId: () => 'new', removeFiles: files.call).discard('r2');
+      expect(await db.notes.byId('n1'), isNotNull);
+      expect((await db.attachments.forNote('n1')).map((a) => a.id).toSet(), {'a1', 'a2'});
+      expect(files.removed, isEmpty);
     });
   });
 
