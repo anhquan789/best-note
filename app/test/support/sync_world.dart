@@ -278,6 +278,7 @@ class Device {
         world.folderAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.templateAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.comments.removeWhere((_, v) => v.devices.contains(name));
+        world.purged.removeWhere((id, wid) => wid == shared && world.purger[id] == name);
         world.eventAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.taskAttrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
         world.deleted.removeWhere((_, v) => v.wid == shared && v.device == name);
