@@ -91,6 +91,12 @@ void main() {
   });
 
   group('nội dung', () {
+    testWidgets('mục không có chữ nào (liên kết, lệnh xóa): không có nút "Sao chép" để đè bảng tạm bằng chuỗi rỗng, vẫn bỏ được', (tester) async {
+      await pump(tester, change: const RejectedChange(opId: 'op1', title: '', reason: 'permission_denied', lines: [], canKeepAsNote: false));
+      expect(find.text('Sao chép'), findsNothing);
+      expect(find.text('Bỏ'), findsOneWidget);
+    });
+
     testWidgets('hiện tiêu đề, lý do bị từ chối và đủ nội dung đã nhập; có ghi chú trấn an', (tester) async {
       await pump(tester);
       expect(find.text('Thay đổi bị từ chối'), findsWidgets);
