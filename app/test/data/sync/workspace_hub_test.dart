@@ -93,6 +93,15 @@ void main() {
     expect(r.failed, isEmpty);
   });
 
+  test('vai ở từng không gian có ngay từ danh sách vừa đọc, kể cả khi kéo không gian đó bị lỗi', () async {
+    await join('u1', 'w1', role: 'viewer');
+    await join('u1', 'w2', role: 'admin');
+    store.failWorkspace = 'w2';
+    final r = await hub(a, 'u1').syncAll();
+    expect(r.failed.keys, ['w2']);
+    expect(r.roles, {'w1': 'viewer', 'w2': 'admin'});
+  });
+
   test('thành viên kéo dữ liệu của không gian chung về khung nhìn riêng; p_<uid> không lẫn', () async {
     await join('u2', 'w1', role: 'owner');
     await join('u1', 'w1');

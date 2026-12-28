@@ -369,7 +369,7 @@ class LocalDataMigrator {
         return;
       }
       await target.folders.insert(f);
-      await outbox.record(entity: 'folder', entityId: f.id, kind: OutboxKind.create, payload: folderPayload(f), baseRevision: -1);
+      await outbox.record(entity: 'folder', entityId: f.id, kind: OutboxKind.create, payload: {...folderPayload(f), 'restore': true}, baseRevision: -1);
       _made('folder', f.id);
       r.folders++;
     });
@@ -391,7 +391,7 @@ class LocalDataMigrator {
         return;
       }
       await target.tags.insert(t);
-      await outbox.record(entity: 'tag', entityId: t.id, kind: OutboxKind.create, payload: tagPayload(t), baseRevision: -1);
+      await outbox.record(entity: 'tag', entityId: t.id, kind: OutboxKind.create, payload: {...tagPayload(t), 'restore': true}, baseRevision: -1);
       _made('tag', t.id);
       r.tags++;
     });
@@ -413,7 +413,7 @@ class LocalDataMigrator {
       }
       final mine = NoteTemplate(id: t.id, name: t.name, description: t.description, icon: t.icon, colorIndex: t.colorIndex, blocks: t.blocks, custom: t.custom, createdBy: _creator(t.createdBy));
       await target.templates.insert(mine);
-      await outbox.record(entity: 'template', entityId: mine.id, kind: OutboxKind.create, payload: templatePayload(mine), baseRevision: -1);
+      await outbox.record(entity: 'template', entityId: mine.id, kind: OutboxKind.create, payload: {...templatePayload(mine), 'restore': true}, baseRevision: -1);
       _made('template', mine.id);
       r.templates++;
     });

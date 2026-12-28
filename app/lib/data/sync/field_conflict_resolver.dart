@@ -31,10 +31,10 @@ class FieldConflictResolver {
       final seen = remote?['revision'];
       if (seen is! int) return false;
       await db.transaction(() async {
-      await db.outbox.removeForEntity(op.entity, op.entityId);
-      await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.delete, payload: const {}, baseRevision: seen);
-      await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: 'delete', at: now());
-    });
+        await db.outbox.removeForEntity(op.entity, op.entityId);
+        await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.delete, payload: const {}, baseRevision: seen);
+        await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: 'delete', at: now());
+      });
       return true;
     }
     if (op.kind != OutboxKind.update) return false;
@@ -58,15 +58,15 @@ class FieldConflictResolver {
       final changed = <String, Object?>{for (final f in fields) if (mine.containsKey(f) && j(mine[f]) != j(base[f])) f: mine[f]};
       final merged = <String, Object?>{'id': op.entityId, for (final f in fields) if (remote.containsKey(f)) f: remote[f], ...changed};
       final effective = <String, Object?>{for (final e in changed.entries) if (j(remote[e.key]) != j(e.value)) e.key: e.value};
-        await db.outbox.removeForEntity(op.entity, op.entityId);
-        final newRev = effective.isEmpty ? rev : rev + 1;
-        if (op.entity == 'event') {
-          await db.events.upsert(eventFromPayload(merged, revision: newRev));
-        } else {
-          await db.tasks.upsert(taskFromPayload(merged, revision: newRev));
-        }
-        if (effective.isNotEmpty) await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.update, payload: effective, baseRevision: rev, baseDoc: remote);
-        await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: effective.keys.join(','), at: now());
+      await db.outbox.removeForEntity(op.entity, op.entityId);
+      final newRev = effective.isEmpty ? rev : rev + 1;
+      if (op.entity == 'event') {
+        await db.events.upsert(eventFromPayload(merged, revision: newRev));
+      } else {
+        await db.tasks.upsert(taskFromPayload(merged, revision: newRev));
+      }
+      if (effective.isNotEmpty) await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.update, payload: effective, baseRevision: rev, baseDoc: remote);
+      await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: effective.keys.join(','), at: now());
       return true;
     });
   }

@@ -132,7 +132,13 @@ class OutboxDao {
           // Hẹn xa hơn mức lùi tối đa là do giờ máy lúc đặt chạy nhanh: coi như đã tới hạn, không thì kẹt tới hàng năm (Q321).
           (r.nextAttemptAt.isNull() | r.nextAttemptAt.isSmallerOrEqualValue(now.toUtc()) | r.nextAttemptAt.isBiggerThanValue(now.toUtc().add(retryHorizon))) &
           CustomExpression<bool>('outbox.seq = (SELECT MIN(o2.seq) FROM outbox o2 WHERE o2.workspace_id = outbox.workspace_id AND o2.entity = outbox.entity AND o2.entity_id = outbox.entity_id)') &
-          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))");
+          CustomExpression<bool>("(outbox.entity <> 'comment' OR NOT EXISTS (SELECT 1 FROM outbox o3 WHERE o3.workspace_id = outbox.workspace_id AND o3.entity = 'note' AND o3.kind = ${OutboxKind.create.index} AND o3.entity_id = CASE WHEN json_valid(outbox.payload) THEN json_extract(outbox.payload, '\$.noteId') END))") &
+          // Xóa thư mục tăng revision của mọi ghi chú trong đó, nên phải chờ thao tác cũ hơn của các ghi chú còn chưa tới lượt (đang xếp sau thao tác
+          // khác của chính nó, hoặc đang lùi giờ thử lại); gửi trước thì máy tự xung đột với chính mình và ghi chú đã xóa hẳn hiện lại. Ghi chú đang
+          // kẹt chờ người dùng quyết thì không giữ.
+          CustomExpression<bool>("(outbox.entity <> 'folder' OR outbox.kind <> ${OutboxKind.delete.index} OR NOT EXISTS (SELECT 1 FROM outbox o4 WHERE o4.workspace_id = outbox.workspace_id AND o4.entity = 'note' AND o4.seq < outbox.seq "
+              "AND (o4.next_attempt_at IS NOT NULL OR EXISTS (SELECT 1 FROM outbox o5 WHERE o5.workspace_id = o4.workspace_id AND o5.entity = 'note' AND o5.entity_id = o4.entity_id AND o5.seq < o4.seq)) "
+              "AND NOT EXISTS (SELECT 1 FROM outbox o6 WHERE o6.workspace_id = o4.workspace_id AND o6.entity = 'note' AND o6.entity_id = o4.entity_id AND o6.status <> ${OutboxStatus.pending.index})))");
     var rows = await (_db.select(_t)
           ..where(sendable)
           ..orderBy([(r) => OrderingTerm.asc(r.seq)])

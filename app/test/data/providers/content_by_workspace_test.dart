@@ -12,6 +12,8 @@ import 'package:best_note/data/providers/workspace_guard_providers.dart';
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:best_note/data/local/local_workspace_store.dart' show localWorkspaceId;
+import 'package:best_note/data/repositories/note_documents_repository.dart' show NoteFate;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqlite3/sqlite3.dart' as sql;
@@ -154,6 +156,33 @@ void main() {
       expect(await w1.outbox.byStatus(OutboxStatus.pending), isEmpty);
       expect(c.read(editorProvider(args)).requireValue.save, SaveStatus.failed);
       expect(c.read(editorProvider(args)).requireValue.doc.title, 'Ghi chú mới');
+    });
+
+    test('"Giữ thành ghi chú mới" sau khi bị gỡ: chữ thành ghi chú ở không gian cá nhân, không vào không gian đã mất', () async {
+      final c = make();
+      open(c, 'w1');
+      await c.read(appDatabaseProvider).notes.insert(rec('nw', 'Gốc'));
+      const args = EditorArgs(noteId: 'nw');
+      final sub = c.listen(editorProvider(args), (_, _) {});
+      addTearDown(sub.close);
+      await c.read(editorProvider(args).future);
+      // Bị gỡ: hub xóa dữ liệu không gian, app về không gian cá nhân.
+      c.read(lostWorkspaceIdsProvider.notifier).add('w1');
+      await c.read(baseDatabaseProvider).purgeWorkspace('w1');
+      final ed = c.read(editorProvider(args).notifier);
+      ed.setTitle('Chữ đang gõ');
+      await ed.flush(); // lưu lỗi vì đã mất quyền
+      c.read(localWriteTickProvider.notifier).bump(); // hub vừa xóa dữ liệu: màn sửa đọc lại số phận ghi chú, thấy đã xóa hẳn
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(c.read(editorProvider(args)).requireValue.fate, NoteFate.purged);
+      open(c, localWorkspaceId);
+      final id = await ed.keepAsNew();
+      expect(id, isNotNull, reason: 'chữ phải giữ lại được, không báo "chưa làm được"');
+      final personal = c.read(baseDatabaseProvider);
+      expect([for (final n in await personal.notes.listActive()) n.doc.title], ['Chữ đang gõ']);
+      final w1 = AppDatabase.view(c.read(baseDatabaseProvider), 'w1');
+      expect(await w1.notes.listActive(), isEmpty);
+      expect(await w1.outbox.byStatus(OutboxStatus.pending), isEmpty, reason: 'không có thao tác chờ mồ côi ở không gian đã mất');
     });
 
     test('không gian khác (còn quyền) vẫn lưu bình thường', () async {
