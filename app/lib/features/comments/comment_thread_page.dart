@@ -15,10 +15,10 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
 import '../../data/comments/comments.dart';
-import '../../data/models/member.dart';
 import '../../data/providers/comments_providers.dart';
 import '../../data/providers/event_note_series_providers.dart' show noteDocumentProvider;
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/workspace_peers.dart' show authorDirectoryProvider;
 import '../../data/repositories/comments_repository.dart';
 import 'comments_widgets.dart';
 import '../../l10n/l10n.dart';
@@ -101,10 +101,11 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
     final doc = ref.watch(noteDocumentProvider(widget.noteId));
     final role = ref.watch(currentRoleProvider);
     final offline = ref.watch(offlineProvider);
-    final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
+    final dir = ref.watch(authorDirectoryProvider), members = dir.members;
     final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = watchToday(ref);
     final th = threads.asData?.value.where((x) => x.id == widget.threadId).firstOrNull;
     final blocks = doc.asData?.value.blocks;
+    final resolver = th == null ? '' : authorName(context.l10n, members, th.resolvedBy ?? '', me, sure: dir.sure);
 
     Widget body;
     if ((threads.isLoading && !threads.hasValue) || (doc.isLoading && !doc.hasValue)) {
@@ -135,8 +136,8 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
             })),
           ],
           const SizedBox(height: AppTokens.s3),
-          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me), when: context.l10n.noteTimeText(commentWhen(c.createdAt, now, tz)), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
-          if (th.resolved) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Row(children: [AppIcon.sm('check', color: t.success), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.commentsResolvedBy(authorName(context.l10n, members, th.resolvedBy ?? '', me)), key: const Key('cmt-resolved-by'), style: ts(t.success, AppTokens.tSm, w: FontWeight.w700)))])),
+          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me, sure: dir.sure), when: context.l10n.noteTimeText(commentWhen(c.createdAt, now, tz)), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
+          if (th.resolved) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Row(children: [AppIcon.sm('check', color: t.success), const SizedBox(width: AppTokens.s2), Expanded(child: Text(resolver.isEmpty ? context.l10n.commentsResolvedBadge : context.l10n.commentsResolvedBy(resolver), key: const Key('cmt-resolved-by'), style: ts(t.success, AppTokens.tSm, w: FontWeight.w700)))])),
           if (canResolveThread(role)) ...[
             const SizedBox(height: AppTokens.s3),
             Align(alignment: Alignment.centerLeft, child: PillButton(key: const Key('cmt-resolve'), label: th.resolved ? context.l10n.commentsReopen : context.l10n.commentsResolve, kind: th.resolved ? BtnKind.outline : BtnKind.tonal, leading: th.resolved ? 'refresh' : 'check', small: true, height: AppTokens.touchMin, expand: false, onTap: _busy ? null : () => _run(() => _n.setThreadResolved(th.id, !th.resolved)))),
@@ -201,7 +202,7 @@ class _Message extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Wrap(spacing: AppTokens.s2, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text(author, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
+              if (author.isNotEmpty) Text(author, style: ts(t.ink, AppTokens.tSm, w: FontWeight.w700)),
               Text(when, style: ts(t.ink3, AppTokens.tXs)),
               if (comment.editedAt != null && !comment.deleted) Text('· ${context.l10n.commentsEdited}', style: ts(t.ink3, AppTokens.tXs)),
             ]),
