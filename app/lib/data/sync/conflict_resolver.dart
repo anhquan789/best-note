@@ -77,7 +77,7 @@ class ConflictResolver {
 
   static const _attrKeys = {'tagIds', 'colorIndex', 'icon', 'folderId', 'deletedAt', 'deletedBy'};
 
-  /// Thay đổi của tôi đang chờ gửi cho một ghi chú: có sửa nội dung không, thuộc tính nào đã đổi (bản sau thắng), và bản gốc chung (của lần sửa nội dung đầu).
+  /// Thay đổi của tôi đang chờ gửi cho một ghi chú: có sửa nội dung không, thuộc tính nào đã đổi (bản sau thắng), và bản gốc chung (chỉ của lần sửa nội dung đầu).
   Future<_Mine> _gather(String id) async {
     final ops = [for (final s in [OutboxStatus.pending, OutboxStatus.conflict]) ...await db.outbox.byStatus(s)].where((o) => o.entity == 'note' && o.entityId == id).toList()..sort((a, b) => a.seq.compareTo(b.seq));
     var content = false;
@@ -91,8 +91,10 @@ class ConflictResolver {
       } catch (_) {}
       final isContent = o.kind == OutboxKind.create || p.containsKey('title') || p.containsKey('blocks');
       if (isContent) {
+        // Chỉ bản gốc của lần sửa nội dung ĐẦU, kể cả khi nó không có (lần sửa gộp vào thao tác chuyển thư mục): bản gốc của lần SAU đã chứa
+        // chữ của lần trước, lấy làm gốc chung thì chữ đó bị coi là máy kia đã xóa (Q370). Không có gốc thì gộp hai bên, giữ cả hai.
+        if (!content) base = o.baseDoc;
         content = true;
-        base ??= o.baseDoc;
       }
       for (final e in p.entries) {
         if (_attrKeys.contains(e.key) && !(isContent && e.key == 'folderId')) attrs[e.key] = e.value;
