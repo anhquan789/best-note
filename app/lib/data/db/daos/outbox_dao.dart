@@ -250,6 +250,9 @@ class OutboxDao {
     return _named([for (final seq in rows.keys.toList()..sort()) rows[seq]!]);
   }
 
+  /// Tên trên máy của bản ghi mà thao tác [opId] sửa, khi payload không mang tên (xem [_named]).
+  Future<String?> labelOf(String opId) async => (await _named(await (_db.select(_t)..where((r) => r.opId.equals(opId))).get())).firstOrNull?.label;
+
   /// Thao tác để HIỆN: thẻ, thư mục, mẫu, sự kiện, việc chỉ đổi một phần không mang tên trong payload nên lấy tên trên máy (mã là duy nhất trong mọi không gian).
   Future<List<OutboxOp>> _named(List<OutboxRow> rows) async {
     Set<String> ids(String entity) => {for (final r in rows) if (r.entity == entity && r.kind == OutboxKind.update.index) r.entityId};
