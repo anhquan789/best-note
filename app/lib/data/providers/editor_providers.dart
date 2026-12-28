@@ -28,6 +28,7 @@ import '../sync/payloads.dart';
 import 'silent_reload.dart';
 import 'templates_providers.dart';
 import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
+import '../firebase/firestore_remote_gateway.dart' show isPersonalWorkspaceId;
 import 'workspace_guard_providers.dart' show lostWorkspaceIdsProvider;
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
@@ -200,9 +201,16 @@ class EditorNotifier extends AsyncNotifier<EditorState> {
   Future<String?> keepAsNew() async {
     _requireEdit();
     if (_s.fate != NoteFate.purged) return null;
-    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi, như lúc lưu.
-    if (ref.read(lostWorkspaceIdsProvider).contains(_wid)) throw DocumentException(ErrCode.noPermEditNote.msg);
-    final copy = await _repo.create(_s.doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
+    // Mất quyền vào không gian: tạo ở đó sẽ thành thao tác chờ mồ côi. Việc "giữ chữ" là để cứu chữ chưa mất: app đã chuyển về không gian
+    // cá nhân, nên tạo ghi chú mới ở đó; đang ở nơi khác đã mất quyền thì thôi.
+    var repo = _repo;
+    final lost = ref.read(lostWorkspaceIdsProvider);
+    if (lost.contains(_wid)) {
+      final now = ref.read(currentWorkspaceIdProvider);
+      if (!isPersonalWorkspaceId(now) || lost.contains(now)) throw DocumentException(ErrCode.noPermEditNote.msg);
+      repo = ref.read(noteDocumentsRepositoryProvider);
+    }
+    final copy = await repo.create(_s.doc.copyWith(id: ref.read(noteIdProvider)(), revision: 0, folderId: ''));
     _savedVersion = _version;
     state = AsyncData(_s.copyWith(save: SaveStatus.saved));
     return copy.id;
