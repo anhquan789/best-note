@@ -256,7 +256,7 @@ void main() {
           });
         }
 
-        final root = tester.binding.pipelineOwner.semanticsOwner?.rootSemanticsNode;
+        final root = tester.binding.rootPipelineOwner.semanticsOwner?.rootSemanticsNode;
         if (root != null) visit(root, Matrix4.identity());
         return out;
       }
@@ -399,8 +399,11 @@ void main() {
             for (final sub in subs.take(30)) {
               final r2 = await press(loc0, sc, label, sub: sub);
               if (r2 == null) continue;
-              if (r2.next != loc0) note(loc0, '$label → $sub', r2.next);
-              else if (!r2.changed && !r2.overlay) dead.add('$loc0 "$label" → "$sub"');
+              if (r2.next != loc0) {
+                note(loc0, '$label → $sub', r2.next);
+              } else if (!r2.changed && !r2.overlay) {
+                dead.add('$loc0 "$label" → "$sub"');
+              }
             }
           }
         }
