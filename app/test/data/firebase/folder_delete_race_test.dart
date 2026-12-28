@@ -44,7 +44,7 @@ void main() {
   setUp(() async {
     store = _RacyStore();
     gw = FirestoreRemoteGateway(store: store, uid: 'u1');
-    await store.commit([
+    await store.seed([
       DocWrite.set('$base/notes/a', {'title': 'A', 'folderId': 'f1', 'revision': 3, 'lastBumps': 1, 'opIds': ['x'], 'trashedAt': null}),
       DocWrite.set('$base/notes/b', {'title': 'B', 'folderId': 'f1', 'revision': 1, 'lastBumps': 1, 'opIds': ['y'], 'trashedAt': null}),
     ]);
@@ -54,7 +54,7 @@ void main() {
   });
 
   test('ghi chú bị người khác sửa (revision tăng) giữa lúc đọc và lúc ghi: đọc lại, giữ lần sửa của họ, cộng thêm đúng một revision', () async {
-    store.afterList = () => store.commit([DocWrite.set('$base/notes/a', {'title': 'A (người khác sửa)', 'revision': 4, 'lastBumps': 1})]);
+    store.afterList = () => store.seed([DocWrite.set('$base/notes/a', {'title': 'A (người khác sửa)', 'revision': 4, 'lastBumps': 1})]);
     expect(await deleteFolder(), isA<PushOk>());
     final a = (await doc('notes/a'))!;
     expect(a['title'], 'A (người khác sửa)', reason: 'không mất lần sửa của người kia');
@@ -63,7 +63,7 @@ void main() {
   });
 
   test('ghi chú bị xóa hẳn giữa lúc đọc và lúc ghi: tombstone nguyên vẹn, lệnh vẫn thành công', () async {
-    store.afterList = () => store.commit([DocWrite.set('$base/notes/a', {'purged': true, 'title': '', 'revision': 4})]);
+    store.afterList = () => store.seed([DocWrite.set('$base/notes/a', {'purged': true, 'title': '', 'revision': 4})]);
     expect(await deleteFolder(), isA<PushOk>());
     final a = (await doc('notes/a'))!;
     expect((a['purged'], a['revision'], a['folderId']), (true, 4, 'f1'));
@@ -71,14 +71,14 @@ void main() {
   });
 
   test('ghi chú bị chuyển sang thư mục khác giữa lúc đọc và lúc ghi: không bị kéo ra khỏi thư mục mới', () async {
-    store.afterList = () => store.commit([DocWrite.set('$base/notes/a', {'folderId': 'f2', 'revision': 4})]);
+    store.afterList = () => store.seed([DocWrite.set('$base/notes/a', {'folderId': 'f2', 'revision': 4})]);
     expect(await deleteFolder(), isA<PushOk>());
     expect((await doc('notes/a'))!['folderId'], 'f2');
     expect((await doc('notes/a'))!['revision'], 4);
   });
 
   test('ghi chú mới được chuyển VÀO thư mục trong lúc đang xóa: vòng đọc lại bắt được, có giới hạn số vòng', () async {
-    store.afterList = () => store.commit([DocWrite.set('$base/notes/c', {'title': 'C', 'folderId': 'f1', 'revision': 1, 'lastBumps': 1, 'opIds': ['z']})]);
+    store.afterList = () => store.seed([DocWrite.set('$base/notes/c', {'title': 'C', 'folderId': 'f1', 'revision': 1, 'lastBumps': 1, 'opIds': ['z']})]);
     expect(await deleteFolder(), isA<PushOk>());
     expect((await doc('notes/c'))!['folderId'], isNull);
     expect(store.lists, lessThanOrEqualTo(4), reason: 'giới hạn vòng đọc lại');
@@ -92,7 +92,7 @@ void main() {
   });
 
   test('thư mục 60 ghi chú xóa được; gửi lại không tăng revision lần hai', () async {
-    await store.commit([
+    await store.seed([
       for (var i = 0; i < 60; i++) DocWrite.set('$base/notes/m$i', {'title': 'm$i', 'folderId': 'f1', 'revision': 1, 'lastBumps': 1, 'opIds': ['o$i']}),
     ]);
     expect(await deleteFolder(), isA<PushOk>());

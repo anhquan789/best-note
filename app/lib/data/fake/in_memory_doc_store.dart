@@ -146,6 +146,9 @@ class InMemoryDocStore implements LiveDocStore, PagedDocStore {
     _apply(writes, stamp);
   }
 
+  /// Đọc ngay (không chờ) cho phép kiểm quyền của test: phải xong trước khi lô được ghi.
+  Map<String, Object?>? peek(String path) => _docs[path];
+
   /// Dựng dữ liệu máy chủ cho test, bỏ qua [defaultCheck] (như "Bearer owner" của Emulator).
   Future<void> seed(List<DocWrite> writes) async => _apply(writes, _now());
 
