@@ -42,7 +42,7 @@ class Step {
 }
 
 const _kinds = {
-  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'delFolder': 1,
+  'create': 8, 'edit': 12, 'addBlock': 5, 'title': 3, 'trash': 4, 'restore': 3, 'folder': 3, 'move': 3, 'tag': 2, 'color': 2, 'delFolder': 1,
   'event': 4, 'task': 4, 'link': 2, 'sync': 22, 'send': 6, 'role': 2, 'remove': 1, 'invite': 2, 'fullWrite': 2, 'fullSync': 1,
 };
 
@@ -228,7 +228,10 @@ class Device {
     final held = await world.tokensIn(view(true));
     try {
       final report = await WorkspaceSyncHub(base: db, store: net, uid: uid, now: now).syncAll();
-      if (report.purged.contains(shared)) world.excused.addAll(held); // đã báo mất quyền (kèm số thay đổi chưa gửi)
+      if (report.purged.contains(shared)) {
+        world.excused.addAll(held); // đã báo mất quyền (kèm số thay đổi chưa gửi)
+        world.attrs.removeWhere((_, v) => v.wid == shared && v.devices.contains(name));
+      }
     } catch (e) {
       world.note('$name: chung: $e');
     }
@@ -244,6 +247,11 @@ class World {
 
   /// Mọi chữ người dùng đã gõ và ghi được vào máy.
   final written = <String>{};
+
+  /// Thuộc tính ghi chú người dùng đã đổi (khóa: mã ghi chú và tên trường): những máy nào đổi và giá trị cuối cùng.
+  final attrs = <(String, String), ({Set<String> devices, Object? value, String wid})>{};
+  void changed(Device d, AppDatabase db, String noteId, String field, Object? value) =>
+      attrs[(noteId, field)] = (devices: {...?attrs[(noteId, field)]?.devices, d.name}, value: value, wid: db.workspaceId);
 
   /// Chữ nằm trong dữ liệu máy đã bị xóa kèm thông báo mất quyền.
   final excused = <String>{};
@@ -398,14 +406,27 @@ class World {
         await folders.create('F${s.a % 5}', s.b % 8);
       case 'move':
         final n = pick(active, s.a), f = pick(await db.folders.all(), s.b);
-        if (n != null) await actions.moveToFolder(n.id, f?.id ?? '');
+        if (n != null) {
+          await actions.moveToFolder(n.id, f?.id ?? '');
+          if ((f?.id ?? '') != n.doc.folderId) changed(d, db, n.id, 'folderId', f?.id ?? '');
+        }
       case 'delFolder':
         final f = pick(await db.folders.all(), s.a);
         if (f != null) await folders.delete(f.id, notesToTrash: s.b.isEven);
       case 'tag':
         final n = pick(active, s.a);
         final tag = pick(await db.tags.all(), s.b) ?? await DriftTagsRepository(db, newId: id, outbox: rec).create('t${s.b % 5}', 1);
-        if (n != null) await actions.setTags(n.id, [tag.id]);
+        if (n != null) {
+          await actions.setTags(n.id, [tag.id]);
+          if (n.tagIds.join(',') != tag.id) changed(d, db, n.id, 'tagIds', [tag.id]);
+        }
+      case 'color':
+        final n = pick(active, s.a);
+        if (n != null) {
+          final color = 1 + s.b % 5;
+          await actions.setStyle(n.id, colorIndex: color, icon: n.icon);
+          if (color != n.colorIndex) changed(d, db, n.id, 'colorIndex', color);
+        }
       case 'event':
         final repo = DriftCalendarRepository(db, outbox: rec, timeZone: () => 'UTC');
         final e = s.a % 3 == 0 ? null : pick(await db.events.all(), s.b);
@@ -501,6 +522,28 @@ class World {
     }
     final lost = written.difference(found);
     if (lost.isNotEmpty) return 'mất chữ ${lost.join(' ')} mà không có xung đột, bị từ chối hay báo mất quyền';
+
+    // 1b. Thuộc tính chỉ MỘT máy đổi thì máy chủ phải có giá trị cuối của máy đó, trừ khi còn chờ người dùng quyết hay thư mục đã bị xóa.
+    final waiting = <String>{};
+    for (final d in devices) {
+      for (final s in [false, true]) {
+        for (final status in [OutboxStatus.conflict, OutboxStatus.rejected]) {
+          for (final o in await d.view(s).outbox.byStatus(status)) {
+            waiting.addAll(o.entityId.split('|'));
+          }
+        }
+      }
+    }
+    for (final MapEntry(key: (noteId, field), value: change) in attrs.entries) {
+      if (change.devices.length != 1 || waiting.contains(noteId)) continue;
+      final doc = await server.get('workspaces/${change.wid}/notes/$noteId');
+      if (doc == null || doc['purged'] == true) continue;
+      final value = change.value;
+      if (field == 'folderId' && value != '' && (await server.get('workspaces/${change.wid}/folders/$value'))?['purged'] != false) continue;
+      if (value is List && waiting.any(value.contains)) continue;
+      final got = doc[field] ?? (field == 'folderId' ? '' : field == 'tagIds' ? const <Object?>[] : 0);
+      if (jsonEncode(got) != jsonEncode(value)) return '${change.devices.single} đổi $field của $noteId thành $value, không máy nào khác đổi, mà máy chủ là $got';
+    }
 
     // 2. Hàng đợi rỗng hoặc có lý do; 3. các máy giống nhau (trừ bản ghi còn chờ người dùng quyết).
     final held = <String>{};
