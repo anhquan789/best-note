@@ -17,6 +17,7 @@ import '../../data/models/member.dart';
 import '../../data/providers/comments_providers.dart';
 import '../../data/providers/event_note_series_providers.dart' show noteDocumentProvider;
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/workspace_peers.dart' show authorDirectoryProvider;
 import '../../data/repositories/comments_repository.dart';
 import '../../data/repositories/note_documents_repository.dart';
 import 'comments_widgets.dart';
@@ -59,7 +60,7 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
     final doc = ref.watch(noteDocumentProvider(widget.noteId));
     final role = ref.watch(currentRoleProvider);
     final offline = ref.watch(offlineProvider);
-    final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
+    final dir = ref.watch(authorDirectoryProvider), members = dir.members;
     final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = watchToday(ref);
 
     Widget? state;
@@ -118,7 +119,7 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
             ),
           for (final g in groups.blocks) ...[
             Padding(key: Key('cmt-block-${g.block.id}'), padding: const EdgeInsets.only(bottom: AppTokens.s2), child: QuoteCard(text: quoteOf(g.block))),
-            for (final th in g.threads) _ThreadCard(thread: th, members: members, me: me, now: now, tz: tz, orphan: false, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
+            for (final th in g.threads) _ThreadCard(thread: th, members: members, sure: dir.sure, me: me, now: now, tz: tz, orphan: false, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
             const SizedBox(height: AppTokens.s3),
           ],
           if (groups.orphans.isNotEmpty) ...[
@@ -128,7 +129,7 @@ class _CommentsListPageState extends ConsumerState<CommentsListPage> {
             const SizedBox(height: AppTokens.s2),
             for (final th in groups.orphans) ...[
               QuoteCard(key: Key('cmt-quote-orphan-${th.id}'), text: th.quote, orphan: true),
-              _ThreadCard(thread: th, members: members, me: me, now: now, tz: tz, orphan: true, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
+              _ThreadCard(thread: th, members: members, sure: dir.sure, me: me, now: now, tz: tz, orphan: true, onTap: () => context.push('/notes/edit/${widget.noteId}/comments/${th.id}')),
               const SizedBox(height: AppTokens.s3),
             ],
           ],
@@ -187,9 +188,10 @@ class _Filter extends StatelessWidget {
 }
 
 class _ThreadCard extends StatelessWidget {
-  const _ThreadCard({required this.thread, required this.members, required this.me, required this.now, required this.tz, required this.orphan, required this.onTap});
+  const _ThreadCard({required this.thread, required this.members, required this.sure, required this.me, required this.now, required this.tz, required this.orphan, required this.onTap});
   final CommentThread thread;
   final Map<String, Member> members;
+  final bool sure;
   final String me, tz;
   final DateTime now;
   final bool orphan;
@@ -200,7 +202,7 @@ class _ThreadCard extends StatelessWidget {
     final t = context.tokens;
     final first = thread.comments.firstWhere((c) => !c.deleted, orElse: () => thread.comments.first);
     final replies = thread.comments.where((c) => !c.deleted).length - 1;
-    final author = authorName(context.l10n, members, first.authorId, me);
+    final author = authorName(context.l10n, members, first.authorId, me, sure: sure);
     return Semantics(
       button: true,
       label: '$author, ${first.body}, ${context.l10n.commentsRepliesText(replies < 0 ? 0 : replies)}${thread.resolved ? ', ${context.l10n.commentsResolvedBadge}' : ''}${orphan ? ', ${context.l10n.commentsOrphanBadge}' : ''}',

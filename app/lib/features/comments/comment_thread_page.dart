@@ -15,10 +15,10 @@ import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
 import '../../data/comments/comments.dart';
-import '../../data/models/member.dart';
 import '../../data/providers/comments_providers.dart';
 import '../../data/providers/event_note_series_providers.dart' show noteDocumentProvider;
 import '../../data/providers/members_providers.dart';
+import '../../data/providers/workspace_peers.dart' show authorDirectoryProvider;
 import '../../data/repositories/comments_repository.dart';
 import 'comments_widgets.dart';
 import '../../l10n/l10n.dart';
@@ -101,7 +101,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
     final doc = ref.watch(noteDocumentProvider(widget.noteId));
     final role = ref.watch(currentRoleProvider);
     final offline = ref.watch(offlineProvider);
-    final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
+    final dir = ref.watch(authorDirectoryProvider), members = dir.members;
     final me = ref.watch(meIdProvider), tz = ref.watch(viewerTzProvider), now = watchToday(ref);
     final th = threads.asData?.value.where((x) => x.id == widget.threadId).firstOrNull;
     final blocks = doc.asData?.value.blocks;
@@ -135,7 +135,7 @@ class _CommentThreadPageState extends ConsumerState<CommentThreadPage> {
             })),
           ],
           const SizedBox(height: AppTokens.s3),
-          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me), when: context.l10n.noteTimeText(commentWhen(c.createdAt, now, tz)), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
+          for (final c in th.comments) _Message(key: Key('cmt-msg-${c.id}'), comment: c, author: authorName(context.l10n, members, c.authorId, me, sure: dir.sure), when: context.l10n.noteTimeText(commentWhen(c.createdAt, now, tz)), canEdit: canEditComment(role, c, me), onEdit: () => _edit(th, c), onDelete: () => _delete(th, c)),
           if (th.resolved) Padding(padding: const EdgeInsets.only(top: AppTokens.s2), child: Row(children: [AppIcon.sm('check', color: t.success), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.commentsResolvedBy(authorName(context.l10n, members, th.resolvedBy ?? '', me)), key: const Key('cmt-resolved-by'), style: ts(t.success, AppTokens.tSm, w: FontWeight.w700)))])),
           if (canResolveThread(role)) ...[
             const SizedBox(height: AppTokens.s3),

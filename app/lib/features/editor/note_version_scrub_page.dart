@@ -9,8 +9,8 @@ import '../../core/widgets/app_widgets.dart';
 import '../../core/widgets/skeleton.dart';
 import '../../core/widgets/state_block.dart';
 import '../../core/widgets/subpage_bar.dart';
-import '../../data/models/member.dart';
-import '../../data/providers/members_providers.dart';
+import '../../data/providers/workspace_peers.dart' show authorDirectoryProvider;
+import '../../l10n/l10n.dart';
 import '../../data/providers/versions_providers.dart';
 import '../../data/versions/version_history.dart';
 import 'note_version_widgets.dart';
@@ -38,7 +38,7 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
     final async = ref.watch(versionHistoryProvider(widget.noteId));
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
-    final members = {for (final m in ref.watch(membersProvider).asData?.value ?? const <Member>[]) m.id: m};
+    final dir = ref.watch(authorDirectoryProvider);
     final Widget body = async.when(
       skipLoadingOnRefresh: true,
       loading: () => const SingleChildScrollView(child: NotesSkeleton()),
@@ -55,7 +55,7 @@ class _NoteVersionScrubPageState extends ConsumerState<NoteVersionScrubPage> {
         final i = (_index ?? (start >= 0 ? start : points.length - 1)).clamp(0, points.length - 1);
         final p = points[i], v = p.version;
         final maxDelta = points.map((x) => x.delta).fold<int>(1, (a, b) => b > a ? b : a);
-        final author = members[v.authorId]?.name ?? context.edVer.unknownAuthor;
+        final author = dir.nameOf(v.authorId, unnamed: context.l10n.membersPageNoName, former: context.edVer.unknownAuthor);
         return Column(children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, 0),

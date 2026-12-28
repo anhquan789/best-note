@@ -1,4 +1,3 @@
-import 'dart:async';
 
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/prefs.dart' show sharedPreferencesProvider;
@@ -20,7 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../db/db_helper.dart';
 
-Member _m(String id, String name) => Member(id: id, name: name, initial: name[0], colorIndex: 1, role: WorkspaceRole.editor, email: '$id@example.com');
+Member _m(String id, String name) => Member(id: id, name: name, initial: name.isEmpty ? '?' : name[0], colorIndex: 1, role: WorkspaceRole.editor, email: '$id@example.com');
 
 class _Server extends FakeMembersRepository {
   List<Member> members = [];
@@ -62,7 +61,7 @@ void main() {
   });
 
   /// Một lần mở app: cùng prefs và DB, có hay không có mạng.
-  ProviderContainer session({String wid = 'w1', String uid = 'a'}) {
+  ProviderContainer session({String wid = 'w1', String uid = 'a', bool notes = true}) {
     final c = ProviderContainer(overrides: [
       useLocalDataProvider.overrideWithValue(true),
       appDatabaseProvider.overrideWithValue(db),
@@ -73,7 +72,7 @@ void main() {
       membersRepositoryProvider.overrideWithValue(server),
     ]);
     addTearDown(c.dispose);
-    c.listen(notesProvider, (_, _) {});
+    if (notes) c.listen(notesProvider, (_, _) {});
     return c;
   }
 
@@ -120,7 +119,7 @@ void main() {
 
   test('bị gỡ hoặc rời: danh sách đã nhớ bị xóa', () async {
     await online();
-    final c = session();
+    final c = session(notes: false); // đã bị gỡ thì không còn mở danh sách ghi chú của nơi đó
     c.read(lostWorkspaceIdsProvider.notifier).add('w1');
     await idle();
     expect(prefs.getKeys().where((k) => k.startsWith('peers.')), isEmpty);
