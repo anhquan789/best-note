@@ -80,6 +80,7 @@ class RejectedResolver {
         final body = op.entity == 'comment' && set is Map ? set['body'] : null;
         if (body is String && body.trim().isNotEmpty) lines = body.split('\n');
       } catch (_) {}
+      lines = [...lines, ...await _typedLines(op)];
     }
     return RejectedChange(
       opId: opId,
@@ -89,6 +90,39 @@ class RejectedResolver {
       canKeepAsNote: doc != null,
       isComment: op.entity == 'comment',
     );
+  }
+
+  /// Những gì người dùng đã nhập cho sự kiện, việc, mẫu (Q396), gộp mọi thao tác của bản ghi vì "Bỏ" bỏ tất cả: ngày giờ, địa điểm,
+  /// mô tả, chữ trong các khối. Tên đã là tiêu đề.
+  Future<List<String>> _typedLines(OutboxOp op) async {
+    if (op.entity != 'event' && op.entity != 'task' && op.entity != 'template') return const [];
+    final queued = [for (final s in OutboxStatus.values) ...await db.outbox.byStatus(s)].where((o) => o.entity == op.entity && o.entityId == op.entityId).toList()..sort((a, b) => a.seq.compareTo(b.seq));
+    final p = <String, Object?>{};
+    for (final o in queued) {
+      try {
+        final v = jsonDecode(o.payload);
+        if (v is Map<String, Object?>) p.addAll(v);
+      } catch (_) {}
+    }
+    String? day(Object? v) => v is String && v.length >= 10 ? v.substring(0, 10) : null;
+    String? time(Object? v) {
+      final t = v is String ? DateTime.tryParse(v)?.toLocal() : null;
+      if (t == null) return null;
+      String two(int n) => '$n'.padLeft(2, '0');
+      return '${t.year}-${two(t.month)}-${two(t.day)} ${two(t.hour)}:${two(t.minute)}';
+    }
+
+    String range(String? from, String? to) => from == null ? (to ?? '') : (to == null || to == from ? from : '$from – $to');
+    final blocks = p['blocks'];
+    return [
+      if (op.entity == 'event') range(time(p['startUtc']) ?? day(p['startDate']), time(p['endUtc']) ?? day(p['endDate'])),
+      if (op.entity == 'task') time(p['dueUtc']) ?? day(p['dueDate']) ?? '',
+      for (final key in ['location', 'description'])
+        if (p[key] case final String s) s,
+      if (op.entity == 'template' && blocks is List)
+        for (final b in blocks)
+          if (b is Map && b['text'] is String) b['text']! as String,
+    ].where((l) => l.trim().isNotEmpty).toList();
   }
 
   /// Văn bản thuần để dán đi nơi khác: tiêu đề rồi từng dòng. null khi thao tác không còn bị từ chối.
