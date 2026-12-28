@@ -199,6 +199,12 @@ class Net implements LiveDocStore, PagedDocStore {
     for (final w in writes) {
       lose |= _call(w.path, write: true);
     }
+    // Như Rules: không bình luận được vào ghi chú đã xóa hẳn (người dùng thấy mục bị từ chối, không phải từ chối oan).
+    var purgedNote = false;
+    for (final w in writes) {
+      if (w.path.contains('/comments/')) purgedNote |= (await world.server.get(w.path.split('/comments/').first))?['purged'] == true;
+    }
+    if (purgedNote) throw DocPermissionDenied(op: 'write', path: writes.first.path);
     await _checked([for (final w in writes) w.path], true, () => _store.commit(writes));
     if (lose) {
       _die();
