@@ -205,7 +205,12 @@ class Net implements LiveDocStore, PagedDocStore {
       if (w.path.contains('/comments/')) purgedNote |= (await world.server.get(w.path.split('/comments/').first))?['purged'] == true;
     }
     if (purgedNote) throw DocPermissionDenied(op: 'write', path: writes.first.path);
-    await _checked([for (final w in writes) w.path], true, () => _store.commit(writes));
+    // Gửi lại lệnh xóa bình luận đã xóa: Rules từ chối và cổng đẩy hiểu là đã gửi, nên không phải từ chối oan.
+    var deletedAlready = false;
+    for (final w in writes) {
+      if (w.path.contains('/comments/') && w.data['deleted'] == true) deletedAlready |= (await world.server.get(w.path))?['deleted'] == true;
+    }
+    deletedAlready ? await _store.commit(writes) : await _checked([for (final w in writes) w.path], true, () => _store.commit(writes));
     if (lose) {
       _die();
       throw const DocUnavailable();
