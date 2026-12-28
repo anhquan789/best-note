@@ -23,6 +23,7 @@ class FieldConflictResolver {
   Future<bool> tryAutoMerge(String opId) async {
     final op = (await db.outbox.byStatus(OutboxStatus.conflict)).where((o) => o.opId == opId).firstOrNull;
     if (op == null || (op.entity != 'event' && op.entity != 'task') || op.kind != OutboxKind.update) return false;
+    if (await db.outbox.hasDelete(op.entity, op.entityId)) return false; // như ghi chú: không tự bỏ lệnh xóa (Q377)
     final remote = _map(op.remote), base = _map(op.baseDoc), mine = _map(op.payload);
     final rev = remote?['revision'];
     if (remote == null || base == null || mine == null || rev is! int) return false;
