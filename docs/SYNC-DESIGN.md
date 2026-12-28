@@ -71,6 +71,7 @@ allow create: if canWrite(wid) && coll in [...] && request.resource.data.revisio
 - Thứ tự = `seq` của outbox (đã có). Một thao tác lỗi tạm thời dừng cả lượt (`stoppedOffline`) nên **thứ tự không bị đảo**: thư mục được tạo trước ghi chú tham chiếu nó. Rules không ép toàn vẹn tham chiếu; app đã chịu được ghi chú trỏ tới thư mục chưa có (hiện "không thư mục").
 - **Thùng rác** = `trashedAt` trên ghi chú (đồng bộ như một thuộc tính; mọi máy thấy ghi chú vào thùng rác). Dọn thùng rác 30 ngày: máy khách làm lúc mở app (R2), Function `emptyTrash` để R7.
 - **Xóa hẳn** = tombstone (`purged=true`, nội dung bị xóa). Lý do: máy ngoại tuyến lâu cần biết "đã xóa". Tombstone được dọn bởi máy khách sau 90 ngày (R2) hoặc job (R7).
+- **Xóa gặp sửa đổi vừa tới từ máy khác (Q377):** sự kiện và việc thì lệnh xóa thắng (xếp lại trên revision máy chủ vừa thấy; không có màn gỡ xung đột cho hai loại này). Ghi chú thì giữ bản máy chủ trong thùng rác, vì có thể có chữ mà người xóa chưa từng thấy; xóa hẳn lại được.
 - Xóa thư mục kèm ghi chú (`notesToTrash`): đưa các ghi chú đó vào thùng rác bằng các ghi chú `trashedAt`, thư mục thành tombstone, **cùng một batch** để máy khác không thấy thư mục mất mà ghi chú vẫn trỏ vào.
 
 ### 1.6 Tệp đính kèm: hoãn

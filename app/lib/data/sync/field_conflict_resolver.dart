@@ -9,6 +9,8 @@ import 'payloads.dart';
 /// lưu ở `baseDoc` của thao tác) thắng, kể cả khi máy chủ cũng đổi trường đó (bản đẩy sau thắng); trường tôi không đổi lấy theo máy chủ.
 /// Gộp xong xếp MỘT thao tác `update` chỉ mang các trường tôi đổi, cơ sở là revision máy chủ, và ghi một dòng vào nhật ký đồng bộ.
 ///
+/// Người dùng đã xóa bản ghi thì lệnh xóa thắng, không gộp trường.
+///
 /// Không có bản gốc (thao tác cũ) hoặc không có bản máy chủ thì KHÔNG tự gộp (trả false): người dùng/bản sau quyết, không mất dữ liệu.
 class FieldConflictResolver {
   FieldConflictResolver(this.db, {required this.recorder, required this.now});
@@ -22,9 +24,21 @@ class FieldConflictResolver {
 
   Future<bool> tryAutoMerge(String opId) async {
     final op = (await db.outbox.byStatus(OutboxStatus.conflict)).where((o) => o.opId == opId).firstOrNull;
-    if (op == null || (op.entity != 'event' && op.entity != 'task') || op.kind != OutboxKind.update) return false;
-    if (await db.outbox.hasDelete(op.entity, op.entityId)) return false; // như ghi chú: không tự bỏ lệnh xóa (Q377)
-    final remote = _map(op.remote), base = _map(op.baseDoc), mine = _map(op.payload);
+    if (op == null || (op.entity != 'event' && op.entity != 'task')) return false;
+    final remote = _map(op.remote);
+    // Người dùng đã xóa: lệnh xóa thắng, gửi lại trên revision máy chủ vừa thấy. Không có màn gỡ xung đột cho sự kiện và việc nên không để kẹt (Q377).
+    if (await db.outbox.endsWithDelete(op.entity, op.entityId)) {
+      final seen = remote?['revision'];
+      if (seen is! int) return false;
+      await db.transaction(() async {
+        await db.outbox.removeForEntity(op.entity, op.entityId);
+        await recorder.record(entity: op.entity, entityId: op.entityId, kind: OutboxKind.delete, payload: const {}, baseRevision: seen);
+        await db.syncLog.add('auto_merged', op.entity, op.entityId, detail: 'delete', at: now());
+      });
+      return true;
+    }
+    if (op.kind != OutboxKind.update) return false;
+    final base = _map(op.baseDoc), mine = _map(op.payload);
     final rev = remote?['revision'];
     if (remote == null || base == null || mine == null || rev is! int) return false;
     final fields = op.entity == 'event' ? _eventFields : _taskFields;
