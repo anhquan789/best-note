@@ -44,7 +44,10 @@ class ConflictResolver {
     final theirs = documentFromPayload(decoded, revision: rev);
     final local = await db.notes.byId(op.entityId);
     final Object? mineJson = local == null ? jsonDecode(op.payload) : null;
-    final mine = local?.doc ?? documentFromPayload(mineJson is Map<String, Object?> ? mineJson : const {}, revision: op.baseRevision);
+    // Máy không còn ghi chú (đã xóa hẳn) và thao tác không mang nội dung (chỉ đổi thuộc tính) thì tôi không đổi nội dung gì: lấy của máy chủ,
+    // không dựng bản rỗng (gộp ba bên sẽ coi là tôi đã xóa tiêu đề, Q377).
+    final mineMap = mineJson is Map<String, Object?> ? mineJson : const <String, Object?>{};
+    final mine = local?.doc ?? (mineMap.containsKey('title') || mineMap.containsKey('blocks') ? documentFromPayload(mineMap, revision: op.baseRevision) : theirs);
     // Có bản gốc chung (lưu lúc sửa) thì gộp ba bên: biết ai sửa, ai xóa. Thao tác cũ không có bản gốc thì gộp hai bên như trước.
     final gathered = await _gather(op.entityId);
     final base = gathered.baseDoc == null ? _baseOf(op) : _decodeBase(gathered.baseDoc!, op.baseRevision);

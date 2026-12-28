@@ -13,8 +13,11 @@ String _blockText(DocBlock b) => b.plainText.replaceAll(_spaces, ' ').trim();
 
 /// Danh sách ghi chú đọc từ Drift. Nhãn giờ tính lúc vẽ (`NoteItem.timeAt`).
 class DriftNotesRepository implements NotesRepository {
-  DriftNotesRepository(this.db);
+  DriftNotesRepository(this.db, {this.meId = ''});
   final AppDatabase db;
+
+  /// Mã người đang dùng app: ghi chú của mình luôn hiện là "Bạn" (hoặc tên đã đặt), kể cả khi bảng thành viên chưa có mình.
+  final String meId;
 
   static const _previewMax = 140;
 
@@ -25,6 +28,12 @@ class DriftNotesRepository implements NotesRepository {
     return NotesSnapshot(notes: [for (final r in records) _item(r, members[r.authorId])]);
   }
 
+  NoteUser _by(String authorId, Member? author) {
+    final mine = meId.isNotEmpty && authorId == meId;
+    if (author != null && !(mine && author.name.trim().isEmpty)) return NoteUser(author.name, author.initial, author.colorIndex);
+    return mine ? const NoteUser.me() : const NoteUser.former();
+  }
+
   NoteItem _item(NoteRecord r, Member? author) => NoteItem(
         id: r.id,
         title: r.doc.title,
@@ -32,7 +41,7 @@ class DriftNotesRepository implements NotesRepository {
         pinned: r.pinned,
         folderId: r.doc.folderId,
         tagIds: r.tagIds,
-        by: author == null ? const NoteUser.former() : NoteUser(author.name, author.initial, author.colorIndex),
+        by: _by(r.authorId, author),
         // Hiện diện cộng tác chỉ có khi online (A3/M1).
         collab: 0,
         colorIndex: r.colorIndex,

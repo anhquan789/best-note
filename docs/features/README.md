@@ -202,6 +202,7 @@
 | [orphan-attachment-files](orphan-attachment-files/README.md) | Dọn tệp đính kèm mồ côi trên máy |  |  |
 | [outbox-coalesce](outbox-coalesce/README.md) | Gộp thao tác outbox `update` liên tiếp |  |  |
 | [outbox-stuck-op](outbox-stuck-op/README.md) | Q274: một thay đổi lỗi không giữ cả hàng đợi |  |  |
+| [own-note-author](own-note-author/README.md) | Ghi chú của chính mình không còn hiện "Thành viên cũ" |  |  |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
 | [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |
 | [parity-audit-3](parity-audit-3/README.md) | Đối chiếu prototype và app, đợt 3 (soạn thảo cộng tác, lịch gắn ghi chú, Google Calendar, cài đặt mở rộng) | WP-19 |  |
