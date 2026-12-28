@@ -107,6 +107,7 @@
 | [golden-multilang-key-screens](golden-multilang-key-screens/README.md) | Q70: golden 8 màn chính ở vi/en/ja | WP-18/WP-19 |  |
 | [golden-new-screens](golden-new-screens/README.md) | Q91: golden cho các màn đổi giao diện ở Q76–Q89 | WP-19 |  |
 | [haptics-setting-effect](haptics-setting-effect/README.md) | Rung và âm thanh thao tác theo đúng cài đặt (Q257) |  |  |
+| [help-copy-truth](help-copy-truth/README.md) | Trợ giúp, câu hỏi thường gặp, điều khoản, dòng phụ Cài đặt: đối chiếu với app (Q372) |  |  |
 | [help-faq](help-faq/README.md) | Trợ giúp (câu hỏi thường gặp) |  |  |
 | [hide-demo-screens](hide-demo-screens/README.md) | Ẩn màn thử và bỏ tên mẫu ở lời mời |  |  |
 | [hide-unavailable-entries](hide-unavailable-entries/README.md) | Q262: ẩn lối vào dẫn tới "chưa khả dụng ở bản này" |  |  |

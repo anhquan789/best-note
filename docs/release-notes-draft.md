@@ -194,6 +194,7 @@
 - "Không thư mục" và "Tất cả ghi chú" là số thật, không phải số mẫu 4 của prototype. _(nguồn: docs/features/folders-real-count)_
 - Số ghi chú của từng thư mục đổi theo khi ghi chú được thêm, chuyển, xóa; thư mục và thẻ kéo từ máy chủ về tự hiện. _(nguồn: docs/features/folders-tags-refresh)_
 - **Lỗi:** tắt "Rung phản hồi" không có tác dụng; "Âm thanh thao tác" được lưu nhưng không nơi nào phát tiếng. _(nguồn: docs/features/haptics-setting-effect)_
+- Trợ giúp, câu hỏi thường gặp, điều khoản, dòng phụ Cài đặt: đối chiếu với app. _(nguồn: docs/features/help-copy-truth)_
 - Người dùng tự tìm câu trả lời cho các thắc mắc phổ biến và lấy được địa chỉ email hỗ trợ khi cần liên hệ. _(nguồn: docs/features/help-faq)_
 - Bản phát hành không đưa người dùng tới màn dùng dữ liệu bịa, và lời mời không hiện tên, email mẫu. _(nguồn: docs/features/hide-demo-screens)_
 - Ẩn lối vào dẫn tới "chưa khả dụng ở bản này". _(nguồn: docs/features/hide-unavailable-entries)_
