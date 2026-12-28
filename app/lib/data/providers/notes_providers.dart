@@ -8,6 +8,10 @@ import '../fake/fake_note_actions_repository.dart';
 import '../repositories/note_actions_repository.dart';
 import '../fake/fake_notes_repository.dart';
 import 'database_providers.dart';
+import '../local/local_workspace_store.dart' show localWorkspaceId;
+import 'cloud_workspace_providers.dart' show cloudAdminUidProvider;
+import 'members_providers.dart' show membersRepositoryProvider;
+import 'workspace_admin_providers.dart' show currentWorkspaceIdProvider;
 import 'note_lock_providers.dart';
 import '../models/note.dart';
 import '../repositories/notes_repository.dart';
@@ -15,7 +19,11 @@ import '../search/note_bodies.dart';
 
 /// Release dùng repository Drift (dữ liệu thật trong máy); debug/test dùng bản giả.
 final notesRepositoryProvider = Provider<NotesRepository>((ref) {
-  if (ref.watch(useLocalDataProvider)) return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider));
+  if (ref.watch(useLocalDataProvider)) {
+    // Ở không gian chung, người viết là thành viên trên máy chủ.
+    final shared = ref.watch(cloudAdminUidProvider) != null && ref.watch(currentWorkspaceIdProvider) != localWorkspaceId;
+    return DriftNotesRepository(ref.watch(appDatabaseProvider), meId: ref.watch(currentUserIdProvider), peers: shared ? () => ref.read(membersRepositoryProvider).load() : null);
+  }
   return ref.watch(fakeNotesStoreProvider);
 });
 
