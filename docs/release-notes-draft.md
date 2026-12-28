@@ -189,6 +189,7 @@
 - Từ Tìm kiếm thấy sự kiện của mọi năm, nên mỗi dòng kết quả phải cho biết đúng ngày. _(nguồn: docs/features/event-search-dates)_
 - Xuất ghi chú ra tệp thật ở bản release. _(nguồn: docs/features/export-file-sink)_
 - Trước khi tạo tệp xuất, người dùng biết phần nào của tệp sẽ không nhập lại được vào Best Note. _(nguồn: docs/features/export-import-limits)_
+- Ở màn "Xuất dữ liệu", khi tệp đã tạo xong, bấm **Chia sẻ** hai lần liền (máy chậm, hộp chia sẻ của hệ điều hành chưa kịp hiện) gọi chia sẻ hai lần: hai hộp chia sẻ nối nhau (hoặ… _(nguồn: docs/features/export-share-once)_
 - Trước đây màn Tìm trong ghi chú bỏ qua ô bảng nên báo "Không có" dù chữ nằm trong bảng. _(nguồn: docs/features/find-replace-tables)_
 - Máy mới cài hoặc máy thứ hai: trong lúc kéo toàn bộ dữ liệu về, Trung tâm đồng bộ và màn hàng đợi ghi "Đang tải dữ liệu lần đầu" thay vì "đang gửi" hay "đã đồng bộ hết". _(nguồn: docs/features/first-download-status)_
 - Màn Thư mục có tay cầm ở cuối mỗi dòng: giữ và kéo để đổi thứ tự; kéo sát mép thì danh sách tự cuộn. _(nguồn: docs/features/folder-drag-order)_

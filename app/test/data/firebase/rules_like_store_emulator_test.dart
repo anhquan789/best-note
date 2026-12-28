@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../support/emulator_doc_store.dart';
 import '../../support/rules_check.dart';
+import '../../support/rules_user_store.dart';
 
 /// Q393: cùng một loạt lần ghi thì kho giả (kiểm bằng [RulesCheck]) và Rules thật trên Emulator cùng cho hoặc cùng từ chối.
 void main() {
@@ -142,5 +143,82 @@ void main() {
     expect(differences, isEmpty);
     expect(allowed, greaterThan(20), reason: 'bài không được rỗng: phải có nhiều lần ghi được cho');
     expect(denied, greaterThan(40));
+  }, skip: emulatorSkipReason);
+
+  test('theo vai (chủ, người sửa, người xem, người ngoài): kho giả theo người dùng và Rules thật cùng cho, cùng từ chối', () async {
+    final run = 'q395${DateTime.now().microsecondsSinceEpoch}';
+    final ws = 'workspaces/$run';
+    final admin = EmulatorDocStore();
+    final fake = InMemoryDocStore();
+    final opened = <EmulatorDocStore>[];
+    addTearDown(() {
+      admin.close();
+      for (final s in opened) {
+        s.close();
+      }
+    });
+    Future<void> seed(List<DocWrite> writes) async {
+      await admin.commit(writes);
+      await fake.seed(writes);
+    }
+
+    final roles = {'owner': '$run-o', 'editor': '$run-e', 'commenter': '$run-c', 'viewer': '$run-v', 'stranger': '$run-s'};
+    await seed([
+      DocWrite.set(ws, {'name': 'chung', 'ownerUid': roles['owner'], 'plan': 'free', 'kind': 'shared'}, merge: false),
+      for (final MapEntry(key: role, value: uid) in roles.entries)
+        if (role != 'stranger') DocWrite.set('$ws/members/$uid', {'role': role}, merge: false),
+      DocWrite.set('users/${roles['owner']}', {'name': 'Chủ'}, merge: false),
+    ]);
+
+    var allowed = 0, denied = 0;
+    final differences = <String>[];
+    for (final MapEntry(key: role, value: uid) in roles.entries) {
+      final real = EmulatorDocStore(asUid: uid);
+      opened.add(real);
+      final mine = RulesUserStore(fake, uid);
+      Future<void> step(String label, Future<Object?> Function(DocStore s) call) async {
+        Future<bool> ok(DocStore s) async {
+          try {
+            await call(s);
+            return true;
+          } on DocPermissionDenied {
+            return false;
+          }
+        }
+
+        final r = await ok(real), f = await ok(mine);
+        r ? allowed++ : denied++;
+        if (r != f) differences.add('$role $label: Rules thật ${r ? "cho" : "từ chối"}, kho giả ${f ? "cho" : "từ chối"}');
+      }
+
+      Map<String, Object?> cas(int revision, String by) => {'revision': revision, 'lastBumps': 1, 'opIds': <Object?>[], 'updatedAt': serverTimestamp, 'updatedBy': by, 'purged': false};
+      Map<String, Object?> comment(String thread, String by) => {'threadId': thread, 'blockId': 'b', 'quote': 'q', 'by': by, 'body': 'lời', 'at': serverTimestamp};
+      final note = '$ws/notes/n-$role';
+      await seed([
+        DocWrite.set(note, {'title': 'n', ...cas(1, 'x'), 'updatedAt': DateTime.utc(2026)}, merge: false),
+        DocWrite.set('$note/comments/khac', {...comment('khac', 'x'), 'at': DateTime.utc(2026)}, merge: false),
+      ]);
+      await step('đọc không gian', (s) => s.get(ws));
+      await step('đọc ghi chú', (s) => s.get(note));
+      await step('liệt kê ghi chú', (s) => s.list('$ws/notes', limit: 10));
+      await step('đọc thành viên', (s) => s.list('$ws/members', limit: 10));
+      await step('đọc lời mời', (s) => s.list('$ws/invites', limit: 10));
+      await step('đọc hồ sơ chủ', (s) => s.get('users/${roles['owner']}'));
+      await step('sửa ghi chú', (s) => s.commit([DocWrite.set(note, {'title': 'mới', ...cas(2, uid)})]));
+      await step('ghi tên người khác', (s) => s.commit([DocWrite.set('$ws/tasks/t-$role', cas(1, 'x'), merge: false)]));
+      await step('tạo việc', (s) => s.commit([DocWrite.set('$ws/tasks/t-$role', cas(1, uid), merge: false)]));
+      await step('tạo thẻ', (s) => s.commit([DocWrite.set('$ws/tags/g-$role', {'name': 'g', 'updatedAt': serverTimestamp, 'updatedBy': uid}, merge: false)]));
+      await step('tạo thư mục', (s) => s.commit([DocWrite.set('$ws/folders/f-$role', {'name': 'f'}, merge: false)]));
+      await step('bình luận', (s) => s.commit([DocWrite.set('$note/comments/$role', comment(role, uid), merge: false)]));
+      await step('bình luận tên người khác', (s) => s.commit([DocWrite.set('$note/comments/$role-x', comment('$role-x', 'x'), merge: false)]));
+      await step('sửa lời người khác', (s) => s.commit([DocWrite.set('$note/comments/khac', {'body': 'đổi', 'editedAt': serverTimestamp})]));
+      await step('đánh dấu xong', (s) => s.commit([DocWrite.set('$note/comments/khac', {'resolvedBy': uid, 'resolvedAt': serverTimestamp})]));
+      await step('đánh dấu xong hộ người khác', (s) => s.commit([DocWrite.set('$note/comments/khac', {'resolvedBy': 'x', 'resolvedAt': serverTimestamp})]));
+      await step('tự đổi vai', (s) => s.commit([DocWrite.set('$ws/members/$uid', {'role': 'owner'})]));
+    }
+
+    expect(differences, isEmpty);
+    expect(allowed, greaterThan(25));
+    expect(denied, greaterThan(35));
   }, skip: emulatorSkipReason);
 }

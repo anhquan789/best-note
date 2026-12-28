@@ -22,15 +22,22 @@ class SendButton extends ConsumerStatefulWidget {
 class _SendButtonState extends ConsumerState<SendButton> {
   bool _failed = false;
 
+  /// Bảng chia sẻ đang mở: bấm thêm lúc đó không mở bảng thứ hai (Q392).
+  var _sending = false;
+
   Future<void> _send(BuildContext button) async {
+    if (_sending) return;
     final port = ref.read(sharePortProvider);
     if (port == null) return;
     final text = widget.text(), origin = shareOriginOf(button);
     setState(() => _failed = false);
+    _sending = true;
     try {
       await port.shareText(text, origin: origin);
     } catch (_) {
       if (mounted) setState(() => _failed = true);
+    } finally {
+      _sending = false;
     }
   }
 

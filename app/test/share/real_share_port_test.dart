@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
@@ -27,6 +29,17 @@ class _Role extends CurrentRoleNotifier {
 class _BrokenPort extends FakeSharePort {
   @override
   Future<bool> shareText(String text, {Rect? origin}) async => throw PlatformException(code: 'share');
+}
+
+/// Bảng chia sẻ mở lâu (người dùng chưa chọn xong).
+class _HeldPort extends FakeSharePort {
+  final gate = Completer<void>();
+  @override
+  Future<bool> shareText(String text, {Rect? origin}) async {
+    final r = await super.shareText(text, origin: origin);
+    await gate.future;
+    return r;
+  }
 }
 
 final _vi = lookupAppLocalizations(const Locale('vi'));
@@ -102,6 +115,25 @@ void main() {
       expect(port.origins.single, rect);
       expect(find.byType(SnackBar), findsNothing);
       expect(find.byKey(const Key('send-error')), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 5));
+    });
+
+    testWidgets('$name: bấm Gửi hai lần khi bảng chia sẻ đang mở chỉ mở một bảng; đóng rồi thì gửi lại được (Q392)', (tester) async {
+      final port = _HeldPort();
+      final send = await open(tester, port);
+      await tester.ensureVisible(send.first);
+      await tester.pump();
+      await tester.tap(send.first);
+      await tester.pump(const Duration(milliseconds: 16));
+      await tester.tap(send.first);
+      await _settle(tester);
+      expect(port.sent, hasLength(1));
+      port.gate.complete();
+      await _settle(tester);
+      await tester.tap(send.first);
+      await _settle(tester);
+      expect(port.sent, hasLength(2));
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 5));
     });
