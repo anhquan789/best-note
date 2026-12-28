@@ -41,7 +41,10 @@ extension NoteTextL10n on AppLocalizations {
   }
 
   /// Tên tác giả hiện ở danh sách: từ cuối của tên, hoặc "Thành viên cũ" khi đã rời.
-  String noteAuthorName(NoteUser u) => u.isFormer ? commentsUnknownAuthor : u.displayName;
+  String noteAuthorName(NoteUser u) => u.isMe ? commentsMe : (u.isFormer ? commentsUnknownAuthor : (u.name.trim().isEmpty ? membersPageNoName : u.displayName));
+
+  /// Chữ cái đầu trong ảnh đại diện: của chữ "Bạn" khi là mình, ngược lại chữ viết tắt đã lưu.
+  String noteAuthorInitial(NoteUser u) => u.isMe ? String.fromCharCode(commentsMe.runes.first) : u.short;
 
   /// Hai thư mục thông minh gợi ý (chưa lưu) có tên tiếng Việt cố định ở tầng dữ liệu; thư mục người dùng tạo giữ nguyên tên.
   String smartFolderName(SmartFolder f) {

@@ -202,6 +202,7 @@
 | [orphan-attachment-files](orphan-attachment-files/README.md) | Dọn tệp đính kèm mồ côi trên máy |  |  |
 | [outbox-coalesce](outbox-coalesce/README.md) | Gộp thao tác outbox `update` liên tiếp |  |  |
 | [outbox-stuck-op](outbox-stuck-op/README.md) | Q274: một thay đổi lỗi không giữ cả hàng đợi |  |  |
+| [own-note-author](own-note-author/README.md) | Ghi chú của chính mình không còn hiện "Thành viên cũ" |  |  |
 | [parity-audit-1](parity-audit-1/README.md) | Đối chiếu prototype và app, đợt 1 (6 màn dùng nhiều nhất) | WP-19 |  |
 | [parity-audit-2](parity-audit-2/README.md) | Đối chiếu prototype và app, đợt 2 (5 nhóm màn: đăng nhập, không gian, thông báo/đồng bộ, chia sẻ, gói) | WP-19 |  |
 | [parity-audit-3](parity-audit-3/README.md) | Đối chiếu prototype và app, đợt 3 (soạn thảo cộng tác, lịch gắn ghi chú, Google Calendar, cài đặt mở rộng) | WP-19 |  |
@@ -259,11 +260,13 @@
 | [settings-quick-chips](settings-quick-chips/README.md) | Cài đặt: chip nhanh đúng thứ tự prototype và làm đúng việc | WP-19 | `SCR-SET-HOME` |
 | [settings-reach](settings-reach/README.md) | Vùng với tới của ngón cái |  |  |
 | [share-links](share-links/README.md) | Chia sẻ liên kết: mời qua liên kết, chia sẻ sự kiện, mở liên kết, thẻ xem trước |  |  |
+| [shared-note-author](shared-note-author/README.md) | Ghi chú của người khác ở không gian chung không hiện "Thành viên cũ" |  |  |
 | [sheet-grabber-token](sheet-grabber-token/README.md) | Widget `SheetGrabber` bằng token và bộ dò `Container(width/height)` cứng | WP-19 |  |
 | [small-label-polish](small-label-polish/README.md) | Ba lỗi chữ nhỏ: tên không gian ở màn hẹp, nút liên kết mời, ngày sự kiện |  |  |
 | [start-fresh-after-damage](start-fresh-after-damage/README.md) | Bắt đầu với dữ liệu trống sau khi tệp dữ liệu hỏng (Q336) |  |  |
 | [state-block-center](state-block-center/README.md) | Khối trạng thái nằm giữa màn (Q246) |  |  |
 | [storage-usage](storage-usage/README.md) | Dung lượng trên máy |  |  |
+| [subpage-toast](subpage-toast/README.md) | Thông báo ở các màn con hiện ra |  |  |
 | [sync-calendar-tasks](sync-calendar-tasks/README.md) | Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú |  |  |
 | [sync-conflicts](sync-conflicts/README.md) | Gộp xung đột giữa hai máy và kéo lại tài liệu bị bỏ qua |  |  |
 | [sync-error-log-release](sync-error-log-release/README.md) | Lỗi đồng bộ ở bản release không lộ uid (Q166) |  |  |
