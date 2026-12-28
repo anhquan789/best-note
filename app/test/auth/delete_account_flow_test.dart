@@ -55,7 +55,7 @@ void main() {
     await auth.signUpWithEmail(email, pw);
     uid = auth.currentUser!.id;
     store = _FlakyStore();
-    await store.commit([
+    await store.seed([
       DocWrite.set('users/$uid', {'name': 'Lan'}),
       DocWrite.set('workspaces/p_$uid', {'name': 'Nhà'}),
       DocWrite.set('workspaces/p_$uid/members/$uid', {'role': 'owner'}),

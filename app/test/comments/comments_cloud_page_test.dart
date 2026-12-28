@@ -83,7 +83,7 @@ CloudCommentsRepository cloud(DocStore store, String uid) {
 }
 
 Future<void> put(InMemoryDocStore store, String id, String thread, String by, String block, String quote, String body, int minute) =>
-    store.commit([DocWrite.set('workspaces/w1/notes/n1/comments/$id', {'threadId': thread, 'blockId': block, 'quote': quote, 'by': by, 'body': body, 'at': DateTime.utc(2026, 12, 25, 1, minute)}, merge: false)]);
+    store.seed([DocWrite.set('workspaces/w1/notes/n1/comments/$id', {'threadId': thread, 'blockId': block, 'quote': quote, 'by': by, 'body': body, 'at': DateTime.utc(2026, 12, 25, 1, minute)}, merge: false)]);
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -145,7 +145,7 @@ void main() {
 
   testWidgets('mất quyền khi màn đang mở: khối "không có quyền", không còn chữ bình luận cũ', (tester) async {
     final store = InMemoryDocStore();
-    await store.commit([DocWrite.set('workspaces/w1/notes/n1/comments/t1', {'threadId': 't1', 'blockId': 'b', 'quote': 'Chốt', 'by': 'u2', 'body': 'Lời riêng của nhóm', 'at': DateTime.utc(2026, 12, 24)}, merge: false)]);
+    await store.seed([DocWrite.set('workspaces/w1/notes/n1/comments/t1', {'threadId': 't1', 'blockId': 'b', 'quote': 'Chốt', 'by': 'u2', 'body': 'Lời riêng của nhóm', 'at': DateTime.utc(2026, 12, 24)}, merge: false)]);
     await pump(tester, repo: cloud(store, 'u1'));
     expect(find.text('Lời riêng của nhóm'), findsOneWidget);
     store.revoke();

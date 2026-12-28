@@ -212,7 +212,7 @@ void main() {
   });
 
   test('tài liệu hỏng trên máy chủ bị bỏ qua, không làm sập danh sách', () async {
-    await store.commit([DocWrite.set('$root/la', {'body': 3}, merge: false), DocWrite.set('$root/mocoi', {'threadId': 'khong-co', 'by': 'x', 'body': 'trả lời mồ côi', 'blockId': 'b1', 'quote': '', 'at': serverTimestamp}, merge: false)]);
+    await store.seed([DocWrite.set('$root/la', {'body': 3}, merge: false), DocWrite.set('$root/mocoi', {'threadId': 'khong-co', 'by': 'x', 'body': 'trả lời mồ côi', 'blockId': 'b1', 'quote': '', 'at': serverTimestamp}, merge: false)]);
     final a = _Device('e1', store);
     expect(await a.load(), isEmpty);
   });
