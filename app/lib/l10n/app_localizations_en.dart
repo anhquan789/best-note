@@ -4163,8 +4163,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatGroupAccountTitle => 'Account';
 
   @override
-  String get settingsCatGroupAccountDesc =>
-      'Profile, sign-in, signed-in devices';
+  String get settingsCatGroupAccountDesc => 'Profile, sign-in, security';
 
   @override
   String get settingsCatItemProfileTitle => 'Profile';
@@ -4493,8 +4492,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatGroupCalendarTitle => 'Calendar';
 
   @override
-  String get settingsCatGroupCalendarDesc =>
-      'View style, duration, reminders, Google Calendar';
+  String get settingsCatGroupCalendarDesc => 'View style, duration, reminders';
 
   @override
   String get settingsCatItemCalTitle => 'Calendar settings';
@@ -4570,13 +4568,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCatGroupPrivacyDesc =>
-      'Analytics consent, policy, review the intro, my data';
+      'Analytics consent, policy, review the intro';
 
   @override
-  String get settingsCatItemPrivacyTitle => 'Privacy and my data';
+  String get settingsCatItemPrivacyTitle => 'Privacy';
 
   @override
-  String get settingsCatItemPrivacyDesc => 'View, download or delete your data';
+  String get settingsCatItemPrivacyDesc =>
+      'Usage sharing, crash reports, policy';
 
   @override
   String get settingsCatItemUsageTitle => 'Share usage data';
@@ -4589,13 +4588,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCatGroupHelpDesc =>
-      'Contact, app version, terms, what\'s new, report abuse';
+      'Help, app version, terms, what\'s new';
 
   @override
   String get settingsCatItemHelpTitle => 'Help';
 
   @override
-  String get settingsCatItemHelpDesc => 'FAQ, contact support';
+  String get settingsCatItemHelpDesc => 'FAQ';
 
   @override
   String get settingsCatItemImeLabTitle => 'Try typing Vietnamese and Japanese';
@@ -5002,6 +5001,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSecNewDeviceText =>
       'A device that has never signed in must verify via Google or Apple. You\'ll see it in the device list and can sign it out remotely.';
+
+  @override
+  String get settingsSecNewDeviceTextNoList =>
+      'A device that has never signed in must verify via Google or Apple.';
 
   @override
   String get settingsSecNewDeviceFixed =>
@@ -8737,11 +8740,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Email us and include the version number below so we can help faster. Support in Tiếng Việt, English and 日本語 (business hours).';
 
   @override
+  String get authLegalS1TextNoEmail =>
+      'This version doesn\'t have a support email yet. When it does, the address will appear here; include the version number below when you write.';
+
+  @override
   String get authLegalS2Title => 'Report abusive content';
 
   @override
   String get authLegalS2Text =>
-      'Seen abusive content or users? Use Settings › Report in the app to send it to support.';
+      'Seen abusive content or users? Sending a report from inside the app is not available in this version.';
 
   @override
   String get authLegalS3Text =>

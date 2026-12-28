@@ -1,6 +1,7 @@
 import 'package:best_note/core/env/app_env.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/features/auth/legal_page.dart';
+import 'package:best_note/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,5 +34,14 @@ void main() {
     expect(find.textContaining('teamnotes.example'), findsNothing);
     expect(find.text('Sao chép email'), findsNothing);
     expect(find.textContaining('Sao chép phiên bản'), findsOneWidget);
+  });
+
+  testWidgets('prod chưa có email thật: không bảo người dùng gửi email (Q372)', (tester) async {
+    await open(tester, AppEnv.prod);
+    final l = lookupAppLocalizations(const Locale('vi'));
+    expect(find.text(l.authLegalS1Text), findsNothing);
+    expect(find.text(l.authLegalS1TextNoEmail), findsOneWidget);
+    await open(tester, AppEnv.dev);
+    expect(find.text(l.authLegalS1Text), findsOneWidget);
   });
 }

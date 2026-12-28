@@ -7428,7 +7428,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatGroupAccountDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Hồ sơ, đăng nhập, thiết bị đã đăng nhập'**
+  /// **'Hồ sơ, đăng nhập, bảo mật'**
   String get settingsCatGroupAccountDesc;
 
   /// No description provided for @settingsCatItemProfileTitle.
@@ -7920,7 +7920,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatGroupCalendarDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Kiểu xem, thời lượng, lời nhắc, lịch Google'**
+  /// **'Kiểu xem, thời lượng, lời nhắc'**
   String get settingsCatGroupCalendarDesc;
 
   /// No description provided for @settingsCatItemCalTitle.
@@ -8064,19 +8064,19 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatGroupPrivacyDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi'**
+  /// **'Đồng ý đo lường, chính sách, xem lại giới thiệu'**
   String get settingsCatGroupPrivacyDesc;
 
   /// No description provided for @settingsCatItemPrivacyTitle.
   ///
   /// In vi, this message translates to:
-  /// **'Quyền riêng tư và dữ liệu của tôi'**
+  /// **'Quyền riêng tư'**
   String get settingsCatItemPrivacyTitle;
 
   /// No description provided for @settingsCatItemPrivacyDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Xem, tải về hoặc xóa dữ liệu của bạn'**
+  /// **'Chia sẻ dữ liệu sử dụng, báo lỗi, chính sách'**
   String get settingsCatItemPrivacyDesc;
 
   /// No description provided for @settingsCatItemUsageTitle.
@@ -8100,7 +8100,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatGroupHelpDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng'**
+  /// **'Trợ giúp, phiên bản app, điều khoản, có gì mới'**
   String get settingsCatGroupHelpDesc;
 
   /// No description provided for @settingsCatItemHelpTitle.
@@ -8112,7 +8112,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsCatItemHelpDesc.
   ///
   /// In vi, this message translates to:
-  /// **'Câu hỏi thường gặp, liên hệ hỗ trợ'**
+  /// **'Câu hỏi thường gặp'**
   String get settingsCatItemHelpDesc;
 
   /// No description provided for @settingsCatItemImeLabTitle.
@@ -8852,6 +8852,12 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị và có thể đăng xuất từ xa.'**
   String get settingsSecNewDeviceText;
+
+  /// No description provided for @settingsSecNewDeviceTextNoList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple.'**
+  String get settingsSecNewDeviceTextNoList;
 
   /// No description provided for @settingsSecNewDeviceFixed.
   ///
@@ -15111,6 +15117,12 @@ abstract class AppLocalizations {
   /// **'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).'**
   String get authLegalS1Text;
 
+  /// No description provided for @authLegalS1TextNoEmail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản này chưa có địa chỉ email hỗ trợ. Khi có, địa chỉ sẽ hiện ở đây; hãy gửi kèm số phiên bản bên dưới.'**
+  String get authLegalS1TextNoEmail;
+
   /// No description provided for @authLegalS2Title.
   ///
   /// In vi, this message translates to:
@@ -15120,7 +15132,7 @@ abstract class AppLocalizations {
   /// No description provided for @authLegalS2Text.
   ///
   /// In vi, this message translates to:
-  /// **'Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.'**
+  /// **'Gặp nội dung hoặc người dùng lạm dụng? Gửi báo cáo từ trong app chưa mở ở bản này.'**
   String get authLegalS2Text;
 
   /// No description provided for @authLegalS3Text.

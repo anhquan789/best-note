@@ -3951,7 +3951,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupAccountTitle => 'アカウント';
 
   @override
-  String get settingsCatGroupAccountDesc => 'プロフィール、サインイン、サインイン済みの端末';
+  String get settingsCatGroupAccountDesc => 'プロフィール、サインイン、セキュリティ';
 
   @override
   String get settingsCatItemProfileTitle => 'プロフィール';
@@ -4229,7 +4229,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupCalendarTitle => 'カレンダー';
 
   @override
-  String get settingsCatGroupCalendarDesc => '表示形式、長さ、リマインダー、Googleカレンダー';
+  String get settingsCatGroupCalendarDesc => '表示形式、長さ、リマインダー';
 
   @override
   String get settingsCatItemCalTitle => 'カレンダー設定';
@@ -4301,13 +4301,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupPrivacyTitle => 'プライバシー';
 
   @override
-  String get settingsCatGroupPrivacyDesc => '分析への同意、ポリシー、紹介の再表示、自分のデータ';
+  String get settingsCatGroupPrivacyDesc => '分析への同意、ポリシー、紹介の再表示';
 
   @override
-  String get settingsCatItemPrivacyTitle => 'プライバシーと自分のデータ';
+  String get settingsCatItemPrivacyTitle => 'プライバシー';
 
   @override
-  String get settingsCatItemPrivacyDesc => 'データの表示、ダウンロード、削除';
+  String get settingsCatItemPrivacyDesc => '利用データの共有、クラッシュ報告、ポリシー';
 
   @override
   String get settingsCatItemUsageTitle => '利用データを共有';
@@ -4319,13 +4319,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupHelpTitle => 'サポート';
 
   @override
-  String get settingsCatGroupHelpDesc => '問い合わせ、アプリのバージョン、利用規約、新機能、不正の報告';
+  String get settingsCatGroupHelpDesc => 'ヘルプ、アプリのバージョン、利用規約、新機能';
 
   @override
   String get settingsCatItemHelpTitle => 'ヘルプ';
 
   @override
-  String get settingsCatItemHelpDesc => 'よくある質問、サポートへの連絡';
+  String get settingsCatItemHelpDesc => 'よくある質問';
 
   @override
   String get settingsCatItemImeLabTitle => 'ベトナム語と日本語の入力を試す';
@@ -4710,6 +4710,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsSecNewDeviceText =>
       '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。端末の一覧に表示され、リモートでサインアウトできます。';
+
+  @override
+  String get settingsSecNewDeviceTextNoList =>
+      '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。';
 
   @override
   String get settingsSecNewDeviceFixed => 'オフにできません — アカウントのセキュリティの土台です。';
@@ -8111,11 +8115,15 @@ class AppLocalizationsJa extends AppLocalizations {
       '下記のバージョン番号を添えてメールをお送りください。対応が早くなります。ベトナム語、英語、日本語に対応（営業時間内）。';
 
   @override
+  String get authLegalS1TextNoEmail =>
+      'このバージョンにはまだサポート用メールアドレスがありません。用意でき次第ここに表示します。ご連絡の際は下記のバージョン番号を添えてください。';
+
+  @override
   String get authLegalS2Title => '不適切なコンテンツの報告';
 
   @override
   String get authLegalS2Text =>
-      '不適切なコンテンツやユーザーを見つけましたか？アプリの設定 › 報告からサポートに送信してください。';
+      '不適切なコンテンツやユーザーを見つけましたか？アプリ内からの報告送信は、このバージョンではまだ利用できません。';
 
   @override
   String get authLegalS3Text =>

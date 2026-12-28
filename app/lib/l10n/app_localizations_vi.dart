@@ -4093,8 +4093,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatGroupAccountTitle => 'Tài khoản';
 
   @override
-  String get settingsCatGroupAccountDesc =>
-      'Hồ sơ, đăng nhập, thiết bị đã đăng nhập';
+  String get settingsCatGroupAccountDesc => 'Hồ sơ, đăng nhập, bảo mật';
 
   @override
   String get settingsCatItemProfileTitle => 'Hồ sơ';
@@ -4390,8 +4389,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatGroupCalendarTitle => 'Lịch';
 
   @override
-  String get settingsCatGroupCalendarDesc =>
-      'Kiểu xem, thời lượng, lời nhắc, lịch Google';
+  String get settingsCatGroupCalendarDesc => 'Kiểu xem, thời lượng, lời nhắc';
 
   @override
   String get settingsCatItemCalTitle => 'Cài đặt lịch';
@@ -4468,14 +4466,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCatGroupPrivacyDesc =>
-      'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi';
+      'Đồng ý đo lường, chính sách, xem lại giới thiệu';
 
   @override
-  String get settingsCatItemPrivacyTitle => 'Quyền riêng tư và dữ liệu của tôi';
+  String get settingsCatItemPrivacyTitle => 'Quyền riêng tư';
 
   @override
   String get settingsCatItemPrivacyDesc =>
-      'Xem, tải về hoặc xóa dữ liệu của bạn';
+      'Chia sẻ dữ liệu sử dụng, báo lỗi, chính sách';
 
   @override
   String get settingsCatItemUsageTitle => 'Chia sẻ dữ liệu sử dụng';
@@ -4488,13 +4486,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCatGroupHelpDesc =>
-      'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng';
+      'Trợ giúp, phiên bản app, điều khoản, có gì mới';
 
   @override
   String get settingsCatItemHelpTitle => 'Trợ giúp';
 
   @override
-  String get settingsCatItemHelpDesc => 'Câu hỏi thường gặp, liên hệ hỗ trợ';
+  String get settingsCatItemHelpDesc => 'Câu hỏi thường gặp';
 
   @override
   String get settingsCatItemImeLabTitle => 'Thử gõ tiếng Việt và tiếng Nhật';
@@ -4897,6 +4895,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsSecNewDeviceText =>
       'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị và có thể đăng xuất từ xa.';
+
+  @override
+  String get settingsSecNewDeviceTextNoList =>
+      'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple.';
 
   @override
   String get settingsSecNewDeviceFixed =>
@@ -8442,11 +8444,15 @@ class AppLocalizationsVi extends AppLocalizations {
       'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).';
 
   @override
+  String get authLegalS1TextNoEmail =>
+      'Bản này chưa có địa chỉ email hỗ trợ. Khi có, địa chỉ sẽ hiện ở đây; hãy gửi kèm số phiên bản bên dưới.';
+
+  @override
   String get authLegalS2Title => 'Báo cáo nội dung lạm dụng';
 
   @override
   String get authLegalS2Text =>
-      'Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.';
+      'Gặp nội dung hoặc người dùng lạm dụng? Gửi báo cáo từ trong app chưa mở ở bản này.';
 
   @override
   String get authLegalS3Text =>
