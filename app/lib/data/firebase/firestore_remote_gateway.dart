@@ -191,7 +191,7 @@ class FirestoreRemoteGateway implements RemoteGateway {
   /// Thao tác do bản trước xếp đã gộp quá [_maxBumps] lần sửa (bản nay không gộp quá): chia thành nhiều lần ghi nối tiếp, cùng nội dung. Mỗi phần có
   /// mã riêng nên gửi lại giữa chừng không tăng revision hai lần.
   Future<PushResult> _inParts(OutboxOp op, _Kind k, int bumps) async {
-    var base = op.baseRevision < 0 ? 0 : op.baseRevision;
+    var base = op.kind == OutboxKind.create || op.baseRevision < 0 ? 0 : op.baseRevision;
     PushResult result = const PushOk(0);
     for (var part = 0, left = bumps; left > 0; part++, left -= _maxBumps) {
       final last = left <= _maxBumps;
@@ -207,8 +207,10 @@ class FirestoreRemoteGateway implements RemoteGateway {
 
   /// Đẩy một bản ghi CÓ revision (ghi chú, sự kiện, việc) bằng giao dịch so sánh-và-đặt (SYNC-DESIGN §1.3–§1.5).
   Future<PushResult> _revisioned(OutboxOp op, _Kind k) async {
-    final bumps = op.bumps < 1 ? 1 : op.bumps;
+    var bumps = op.bumps < 1 ? 1 : op.bumps;
     if (bumps > _maxBumps) return _inParts(op, k, bumps);
+    // Tạo lại của bản trước (hoàn tác xóa, revision > 0): giữ số lớn hơn bản đã xóa để máy khác còn giữ bản cũ thấy là đã đổi, nếu Rules còn nhận.
+    if (op.kind == OutboxKind.create && op.baseRevision > 0 && op.baseRevision + bumps <= _maxBumps) bumps += op.baseRevision;
     if (isSyncExcluded?.call(op.entity, op.entityId) ?? false) return PushOk(op.baseRevision < 0 ? 0 : op.baseRevision + bumps);
     final path = '$_base/${k.collection}/${op.entityId}';
     final isDelete = op.kind == OutboxKind.delete;
