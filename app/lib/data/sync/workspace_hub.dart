@@ -23,6 +23,9 @@ class WorkspaceSyncReport {
   /// Tổng thao tác chưa gửi đã bị xóa theo các không gian [purged] (Q319).
   var unsentLost = 0;
 
+  /// Vai của mình ở từng không gian theo danh sách vừa đọc (Functions ghi vai vào chỉ mục cùng giao dịch với dòng thành viên).
+  final roles = <String, String>{};
+
   /// Không gian lỗi (mã → lỗi); các không gian khác vẫn chạy.
   final failed = <String, Object>{};
 
@@ -102,7 +105,9 @@ class WorkspaceSyncHub {
       purgesAtStart[wid] = base.purgeCount(wid);
     }
     try {
-      ids = [for (final d in await store.list('users/$uid/memberships', limit: _limit)) d.id];
+      final docs = await store.list('users/$uid/memberships', limit: _limit);
+      ids = [for (final d in docs) d.id];
+      report.roles.addAll({for (final d in docs) if (d.data['role'] case final String role) d.id: role});
     } catch (e) {
       report.listFailed = true;
       report.listError = e;

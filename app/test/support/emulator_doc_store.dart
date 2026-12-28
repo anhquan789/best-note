@@ -13,7 +13,7 @@ String? get emulatorSkipReason => emulatorHost == null ? 'cần FIRESTORE_EMULAT
 
 class EmulatorDocStore implements LiveDocStore, PagedDocStore {
   /// [asUid] null: "Bearer owner" (bỏ qua Rules). Có giá trị: gửi thẻ đăng nhập không ký của người dùng đó nên Emulator ÁP DỤNG Rules như máy thật.
-  EmulatorDocStore({String? host, this.project = 'demo-best-note', this.asUid}) : _host = host ?? emulatorHost! {
+  EmulatorDocStore({String? host, this.project = 'demo-best-note', this.asUid, this.idToken}) : _host = host ?? emulatorHost! {
     // flutter_test chặn mọi HttpClient (trả 400); Emulator là máy cục bộ nên gỡ chặn cho riêng nhóm test gắn tag `emulator`.
     HttpOverrides.global = null;
     _client = HttpClient();
@@ -21,7 +21,11 @@ class EmulatorDocStore implements LiveDocStore, PagedDocStore {
   final String _host, project;
   final String? asUid;
 
+  /// Thẻ của tài khoản thật trên Auth Emulator (thay cho thẻ không ký của [asUid]).
+  final String? idToken;
+
   String get _bearer {
+    if (idToken != null) return 'Bearer $idToken';
     final uid = asUid;
     if (uid == null) return 'Bearer owner';
     String b64(Object o) => base64Url.encode(utf8.encode(jsonEncode(o))).replaceAll('=', '');
