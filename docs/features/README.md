@@ -321,5 +321,6 @@
 | [workspace-danger](workspace-danger/README.md) | Không gian làm việc: chuyển quyền, xóa, rời (WP-13 lát 2) |  |  |
 | [workspace-info-real](workspace-info-real/README.md) | Đổi tên, màu không gian chung và đồng bộ tên hiển thị |  |  |
 | [workspace-settings](workspace-settings/README.md) | Không gian làm việc: cài đặt, vai trò, chi tiết thành viên, chuyển nhanh |  |  |
+| [ws-settings-back](ws-settings-back/README.md) | "Quay lại" ở Cài đặt không gian làm việc về đúng chỗ (Q397) |  |  |
 | [ws-settings-header-card](ws-settings-header-card/README.md) | Cài đặt không gian: thẻ đầu trang gộp avatar, tên, số thành viên, vai trò, ô tên và bảng màu | WP-19 | `SCR-WS-SETTINGS` |
 | [ws-settings-rows-wired](ws-settings-rows-wired/README.md) | Cài đặt không gian: nối hai hàng "Liên kết mời" và "Xuất dữ liệu" | WP-19 | `SCR-WS-SETTINGS` |
