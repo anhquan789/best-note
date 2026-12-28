@@ -12,7 +12,10 @@ class FakeCloud {
   final InMemoryDocStore store;
 
   /// Kho của người đang đăng nhập ở một máy (chặn như Rules).
-  DocStore storeFor(String? Function() uid) => RulesDocStore(store, uid);
+  DocStore storeFor(String? Function() uid) => RulesDocStore(store, uid, offline);
+
+  /// Người đang mất mạng: kho báo [DocUnavailable] cho họ (Functions giả không đi qua mạng nên vẫn gọi được; chỉ dùng cho việc ghi dữ liệu).
+  final offline = <String>{};
   var _seq = 0;
   final calls = <(String uid, String name)>[];
 
@@ -172,8 +175,9 @@ class _Gateway implements FunctionsGateway {
 /// thẻ, sự kiện, việc...) cần vai owner/admin/editor; thành viên và lời mời chỉ Functions ghi (Functions ghi thẳng vào kho chung nên không
 /// qua lớp này). Không gian cá nhân `p_<uid>` và `users/<uid>` chỉ chính chủ. Bị chặn thì ném [DocPermissionDenied] như Firestore.
 class RulesDocStore implements LiveDocStore, PagedDocStore {
-  RulesDocStore(this._base, this._uid);
+  RulesDocStore(this._base, this._uid, this._offline);
   final InMemoryDocStore _base;
+  final Set<String> _offline;
   final String? Function() _uid;
 
   static const _writers = {'owner', 'admin', 'editor'};
@@ -182,6 +186,7 @@ class RulesDocStore implements LiveDocStore, PagedDocStore {
   String get _me => _uid() ?? '';
 
   Future<void> _check(String path, {required bool write}) async {
+    if (_offline.contains(_me)) throw const DocUnavailable();
     final parts = path.split('/');
     if (parts.first == 'users') {
       if (parts.length > 1 && parts[1] == _me && !(write && parts.length > 2 && (parts[2] == 'memberships' || parts[2] == 'limits'))) return;
@@ -247,13 +252,32 @@ class RulesDocStore implements LiveDocStore, PagedDocStore {
   }
 
   @override
-  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) => _base.runTransaction((txn) => body(_Txn(this, txn)));
+  Future<T> runTransaction<T>(Future<T> Function(DocTxn txn) body) async {
+    // Ghi trong giao dịch kiểm đồng bộ: nạp trước vai của mình ở mọi không gian chung.
+    final roles = <String, String>{
+      for (final m in await _base.list('users/$_me/memberships', limit: 500)) m.id: '${m.data['role']}',
+    };
+    return _base.runTransaction((txn) => body(_Txn(this, txn, roles)));
+  }
+
+  void _checkTxnWrite(String path, Map<String, String> roles) {
+    if (_offline.contains(_me)) throw const DocUnavailable();
+    final parts = path.split('/');
+    if (parts.first != 'workspaces' || parts.length < 3) throw DocPermissionDenied(op: 'write', path: path);
+    final wid = parts[1];
+    if (wid.startsWith('p_')) {
+      if (wid == 'p_$_me') return;
+      throw DocPermissionDenied(op: 'write', path: path);
+    }
+    if (!_writers.contains(roles[wid]) || _functionsOnly.contains(parts[2])) throw DocPermissionDenied(op: 'write', path: path);
+  }
 }
 
 class _Txn implements DocTxn {
-  _Txn(this.s, this.t);
+  _Txn(this.s, this.t, this.roles);
   final RulesDocStore s;
   final DocTxn t;
+  final Map<String, String> roles;
 
   @override
   Future<Map<String, Object?>?> get(String path) async {
@@ -262,5 +286,8 @@ class _Txn implements DocTxn {
   }
 
   @override
-  void set(String path, Map<String, Object?> data, {bool merge = true}) => t.set(path, data, merge: merge);
+  void set(String path, Map<String, Object?> data, {bool merge = true}) {
+    s._checkTxnWrite(path, roles);
+    t.set(path, data, merge: merge);
+  }
 }

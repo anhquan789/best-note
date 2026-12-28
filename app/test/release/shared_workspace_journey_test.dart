@@ -13,6 +13,8 @@ import 'package:best_note/features/workspace/join_page.dart' show SlideToJoin;
 import 'package:best_note/data/providers/cloud_workspace_providers.dart';
 import 'package:best_note/data/providers/local_migration_providers.dart';
 import 'package:best_note/data/providers/sync_providers.dart';
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart' show currentRoleProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
 import 'package:best_note/data/models/note_document.dart' show DocBlock, DocBlockKind;
 import 'package:best_note/data/sync/sync_coordinator.dart' show SyncScheduler, SyncTimer;
@@ -360,8 +362,10 @@ void main() {
 
       // ── 5. B gõ thêm chữ vào ghi chú của mình nhưng CHƯA đồng bộ; A đổi B sang chỉ xem (qua màn); B mở lại.
       c = await openShared(devB, gwB, wid);
+      cloud.offline.add('uid-2'); // B mất mạng khi gõ: chữ chỉ có trên máy
       final bDoc = (await T(c.read(noteDocumentsRepositoryProvider).load('n-B')))!;
       await T(c.read(noteDocumentsRepositoryProvider).save(bDoc.copyWith(blocks: [DocBlock(id: 'b-B', kind: DocBlockKind.paragraph, text: 'text-B chua-gui')])));
+      await settle(4);
       await close();
       c = await openShared(devA, gwA, wid);
       c.read(routerProvider).go('/settings/members/uid-2');
@@ -372,7 +376,26 @@ void main() {
       await settle(12);
       expect(await members(wid), [('uid-1', 'owner'), ('uid-2', 'viewer')], reason: '[$code] B thành người chỉ xem');
       await close();
-      debugPrint('OK5');
+
+      // ── 6. B có mạng lại, mở app khi đã là người chỉ xem: chữ chưa gửi bị máy chủ từ chối nhưng KHÔNG mất; B không sửa được nữa.
+      cloud.offline.remove('uid-2');
+      c = await openShared(devB, gwB, wid);
+      await settle(6);
+      expect(c.read(currentRoleProvider), WorkspaceRole.viewer, reason: '[$code] B thấy mình là người chỉ xem');
+      final stillMine = (await T(c.read(noteDocumentsRepositoryProvider).load('n-B')))!;
+      expect(stillMine.blocks.map((b) => b.text).join(), 'text-B chua-gui', reason: '[$code] chữ chưa gửi của B vẫn còn trên máy');
+      final serverNote = (await T(store.get('workspaces/$wid/notes/n-B')))!;
+      expect('$serverNote', isNot(contains('chua-gui')), reason: '[$code] máy chủ không nhận thay đổi của người chỉ xem');
+      expect((await T(c.read(rejectedOpIdsProvider.future)))!, isNotEmpty, reason: '[$code] thay đổi bị từ chối được giữ lại để B sao chép');
+      c.read(routerProvider).go('/notes/edit/n-B');
+      await settle(10);
+      expect(find.text(l.edEdBannerViewer), findsOneWidget, reason: '[$code] màn sửa báo "chỉ xem"');
+      expect(find.text(l.edEdRejectedTitle), findsOneWidget, reason: '[$code] hiện thẻ "thay đổi bị từ chối" kèm chữ để sao chép');
+      for (final e in tester.widgetList<EditableText>(find.byType(EditableText))) {
+        expect(e.readOnly, isTrue, reason: '[$code] ô nhập phải khóa');
+      }
+      await close();
+      debugPrint('OK6');
     });
   }
 }
