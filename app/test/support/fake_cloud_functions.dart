@@ -25,6 +25,18 @@ class FakeCloud {
   /// Mã mời thô mỗi lần `createInvite` trả về (giao diện chỉ đưa cho người gửi, bài kiểm lấy ở đây để máy kia mở).
   final tokens = <String>[];
 
+  /// Việc dọn của máy chủ sau hạn xóa: gỡ không gian, mọi thành viên và chỉ mục (dữ liệu con cũng mất).
+  Future<void> purge(String wid) async {
+    for (final sub in ['notes', 'folders', 'tags', 'events', 'tasks', 'members', 'invites']) {
+      final docs = await store.list('workspaces/$wid/$sub', limit: 1000);
+      if (sub == 'members') {
+        await store.commit([for (final d in docs) DocWrite.delete('users/${d.id}/memberships/$wid')]);
+      }
+      await store.commit([for (final d in docs) DocWrite.delete(d.path)]);
+    }
+    await store.commit([DocWrite.delete('workspaces/$wid')]);
+  }
+
   String _id(String prefix) => '$prefix${++_seq}';
 }
 
@@ -146,6 +158,31 @@ class _Gateway implements FunctionsGateway {
         await s.commit([DocWrite.delete(_member(wid, uid)), DocWrite.delete(_ms(uid, wid))]);
         await _count(wid, -1);
         return {'ok': true};
+      case 'transferOwnership':
+        final wid = '${data['workspaceId']}', target = '${data['targetUid']}';
+        if (await _role(wid, uid) != 'owner') _no('permission-denied');
+        final ws = await s.get(_ws(wid));
+        if (ws == null) _no('not-found');
+        if (ws['deleteAt'] != null) _no('failed-precondition', 'pendingDeletion');
+        if (target == uid) _no('invalid-argument');
+        if (await _role(wid, target) == null) _no('not-found');
+        await s.commit([
+          DocWrite.set(_ws(wid), {'ownerUid': target}),
+          DocWrite.set(_member(wid, uid), {'role': 'admin'}),
+          DocWrite.set(_member(wid, target), {'role': 'owner'}),
+          DocWrite.set(_ms(uid, wid), {'role': 'admin'}),
+          DocWrite.set(_ms(target, wid), {'role': 'owner'}),
+        ]);
+        return {'ok': true};
+      case 'scheduleDeleteWorkspace':
+        final wid = '${data['workspaceId']}';
+        if (await _role(wid, uid) != 'owner') _no('permission-denied');
+        final ws = await s.get(_ws(wid));
+        if (ws == null) _no('not-found');
+        if (ws['name'] != '${data['confirmName']}'.trim()) _no('failed-precondition', 'nameMismatch');
+        final at = DateTime.now().toUtc().add(const Duration(days: 7));
+        await s.commit([DocWrite.set(_ws(wid), {'deleteAt': at})]);
+        return {'deleteAt': at.millisecondsSinceEpoch};
       case 'syncMemberProfile':
         return {'ok': true};
     }

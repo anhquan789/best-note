@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'package:drift/drift.dart' show BooleanExpressionOperators, GeneratedColumn, Table, TableInfo, Value;
 
 import '../db/db_health.dart';
@@ -10,7 +9,6 @@ import '../meeting/meeting_notes.dart' show EventNoteLink;
 import '../models/folder.dart';
 import '../models/note_template.dart';
 import '../models/tag.dart';
-import '../providers/tags_providers.dart' show maxTagName;
 import 'note_merge.dart' show documentFromPayload;
 import 'payloads.dart' show eventFromPayload, eventNoteKey, taskFromPayload;
 import 'remote_gateway.dart' show RemoteUnavailable;
@@ -369,6 +367,7 @@ class PullEngine {
       return _Outcome.unchanged;
     } else {
       await db.tags.update(id, name: shown, colorIndex: color);
+      if (existing.name != shown) await db.tags.releaseName(existing.name);
     }
     return _Outcome.applied;
   }
@@ -383,8 +382,7 @@ class PullEngine {
     // Tên kèm đuôi có thể cũng đã có người dùng: lấy đuôi dài thêm tới khi trống, không thì chèn vỡ ràng buộc và thẻ bị bỏ qua.
     Future<String> suffixed(String of) async {
       for (var n = 4;; n += 4) {
-        final tail = ' (${of.length <= n ? of : of.substring(of.length - n)})';
-        final candidate = '${String.fromCharCodes(name.runes.take(math.max(0, maxTagName - tail.length)))}$tail';
+        final candidate = TagsDao.suffixed(name, of, n);
         final taken = await (db.select(db.tagRows)..where((t) => t.workspaceId.equals(db.workspaceId) & t.name.equals(candidate) & t.id.equals(of).not())).getSingleOrNull();
         if (taken == null || of.length <= n) return candidate;
       }
