@@ -13,8 +13,11 @@ String _blockText(DocBlock b) => b.plainText.replaceAll(_spaces, ' ').trim();
 
 /// Danh sách ghi chú đọc từ Drift. Nhãn giờ tính lúc vẽ (`NoteItem.timeAt`).
 class DriftNotesRepository implements NotesRepository {
-  DriftNotesRepository(this.db, {this.meId = ''});
+  DriftNotesRepository(this.db, {this.meId = '', this.peers});
   final AppDatabase db;
+
+  /// Thành viên của không gian chung (nằm trên máy chủ, không có ở bảng thành viên trên máy). Không đọc được (mất mạng) thì chỉ dùng bảng trên máy.
+  final Future<List<Member>> Function()? peers;
 
   /// Mã người đang dùng app: ghi chú của mình luôn hiện là "Bạn" (hoặc tên đã đặt), kể cả khi bảng thành viên chưa có mình.
   final String meId;
@@ -25,6 +28,13 @@ class DriftNotesRepository implements NotesRepository {
   Future<NotesSnapshot> loadNotes() async {
     final records = await db.notes.listActive();
     final members = {for (final m in await db.members.all()) m.id: m};
+    try {
+      for (final m in await peers?.call() ?? const <Member>[]) {
+        if (m.id != meId) members[m.id] = m;
+      }
+    } catch (_) {
+      // Không có mạng: giữ bản trên máy, danh sách vẫn phải mở được.
+    }
     return NotesSnapshot(notes: [for (final r in records) _item(r, members[r.authorId])]);
   }
 
