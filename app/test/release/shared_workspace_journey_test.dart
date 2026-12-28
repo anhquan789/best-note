@@ -16,6 +16,7 @@ import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart' show currentRoleProvider;
 import 'package:best_note/data/providers/workspace_admin_providers.dart' show currentWorkspaceIdProvider, workspacesProvider;
+import 'package:best_note/data/repositories/workspace_admin_repository.dart' show WorkspaceAdminException;
 import 'package:best_note/data/models/note_document.dart' show DocBlock, DocBlockKind;
 import 'package:best_note/data/sync/sync_coordinator.dart' show SyncScheduler, SyncTimer;
 import 'package:best_note/data/migration/local_data_migrator.dart';
@@ -395,7 +396,53 @@ void main() {
         expect(e.readOnly, isTrue, reason: '[$code] ô nhập phải khóa');
       }
       await close();
-      debugPrint('OK6');
+
+      // ── 7. A gỡ B khỏi không gian (qua màn); B mở lại: không còn thấy dữ liệu chung, dữ liệu cá nhân còn nguyên.
+      c = await openShared(devA, gwA, wid);
+      c.read(routerProvider).go('/settings/members/uid-2');
+      await settle(8);
+      await tapKey('remove-member');
+      await tapKey('remove-confirm');
+      await settle(10);
+      expect(await members(wid), [('uid-1', 'owner')], reason: '[$code] B đã bị gỡ');
+      expect((await T(store.get('users/uid-2/memberships/$wid'))), isNull, reason: '[$code] chỉ mục "không gian của tôi" của B cũng bị gỡ');
+      final adminAfter = (await T(store.get('workspaces/$wid')))!;
+      expect(adminAfter['memberCount'], 1);
+      await close();
+      c = await launch(devB, gwB);
+      await answerSheets();
+      await settle(10);
+      expect((await T(c.read(workspacesProvider.future)))!.map((w) => w.id), isNot(contains(wid)), reason: '[$code] B không còn thấy không gian chung trong danh sách');
+      await expectLater(T(c.read(workspacesProvider.notifier).switchTo(wid)), throwsA(isA<WorkspaceAdminException>()), reason: '[$code] B không vào lại được bằng cách chuyển');
+      final personalB = await snapshot(c);
+      expect(personalB['notes'], isNot(contains('Note A')), reason: '[$code] không còn dữ liệu chung trong không gian cá nhân của B');
+      expect(personalB['notes'], isNot(contains('Note B')));
+      await close();
+
+      // ── 8. A mời lại (người sửa); B mở liên kết mới và trượt tham gia: thấy lại dữ liệu chung.
+      c = await openShared(devA, gwA, wid);
+      c.read(routerProvider).go('/settings/members/invite');
+      await settle(6);
+      await tapKey('role-editor');
+      await tapKey('invite-create');
+      expect(cloud.tokens, hasLength(2));
+      final token2 = cloud.tokens.last;
+      await close();
+      c = await launch(devB, gwB);
+      await answerSheets();
+      c.read(routerProvider).go('/join/$token2');
+      await settle(8);
+      await tester.ensureVisible(find.byType(SlideToJoin));
+      await tester.tap(find.bySemanticsLabel(l.wsfSlideOrTap));
+      await settle(12);
+      await tester.tap(find.text(l.wsfOpenNotes));
+      await settle(10);
+      expect(await members(wid), [('uid-1', 'owner'), ('uid-2', 'editor')], reason: '[$code] B vào lại với vai người sửa');
+      expect(c.read(currentWorkspaceIdProvider), wid);
+      await sync(c);
+      expect((await snapshot(c))['notes'], containsAll(['Note A', 'Note B']), reason: '[$code] B thấy lại dữ liệu chung');
+      await close();
+      debugPrint('OK8');
     });
   }
 }
