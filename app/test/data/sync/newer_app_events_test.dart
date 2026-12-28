@@ -1,4 +1,5 @@
 import 'package:best_note/data/db/app_database.dart';
+import 'package:best_note/data/db/outbox_op.dart';
 import 'package:best_note/data/calendar/offline_queue.dart';
 import 'package:best_note/data/drift/drift_calendar_repository.dart';
 import 'package:best_note/data/drift/drift_tasks_repository.dart';
@@ -7,6 +8,7 @@ import 'package:best_note/data/firebase/doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
 import 'package:best_note/data/sync/outbox_recorder.dart';
 import 'package:best_note/data/sync/pull_engine.dart';
+import 'package:best_note/data/sync/rejected_resolver.dart';
 import 'package:best_note/data/sync/sync_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -73,5 +75,20 @@ void main() {
     expect([for (final o in ops) o.label], ['Họp', 'Việc']);
     final items = offlineItems(ops, titleOf: (_) => 'Họp', colorOf: (_) => 3);
     expect([items.single.title, items.single.colorIndex], ['Họp', 3]);
+  });
+
+  test('bị từ chối: màn xem và chữ sao chép vẫn có tên, dù chỉ đổi địa điểm hay đánh dấu xong', () async {
+    await put('events/e', event());
+    await put('tasks/k', task());
+    await pull();
+    await DriftCalendarRepository(db, outbox: rec(), timeZone: () => 'UTC').updateEvent((await db.events.byId('e'))!.copyWith(location: 'Phòng 2'));
+    await DriftTasksRepository(db, outbox: rec(), timeZone: () => 'UTC').update((await db.tasks.byId('k'))!.copyWith(done: true));
+    for (final op in await db.outbox.byStatus(OutboxStatus.pending)) {
+      await db.outbox.markRejected(op.opId, reason: 'permission');
+    }
+    final listed = await db.outbox.byStatus(OutboxStatus.rejected);
+    final resolver = RejectedResolver(db, recorder: rec(), now: () => t0, newId: () => 'n');
+    expect([for (final r in listed) (await resolver.load(r.opId))!.title], ['Họp', 'Việc']);
+    expect(await resolver.copyText(listed.first.opId), 'Họp');
   });
 }
