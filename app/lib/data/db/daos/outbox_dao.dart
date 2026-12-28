@@ -42,7 +42,8 @@ class OutboxDao {
     // Lệnh tạo lại sau khi hoàn tác xóa có thể bị bỏ để giữ bản máy khác (Q391): lần sửa sau phải nằm riêng để không mất theo.
     if (_isRestore(last)) return false;
     final merged = _mergePayload(last.payload, op.payload);
-    if (merged == null) return false;
+    // Rules từ chối một lần ghi gánh quá [maxBumps] lần sửa (gõ lâu khi mất mạng): lần sửa này mở thao tác mới.
+    if (merged == null || _splitBumps(merged).$2 > maxBumps) return false;
     await (_db.update(_t)..where((r) => r.opId.equals(last.opId))).write(OutboxRowsCompanion(payload: Value(merged)));
     return true;
   }
@@ -71,8 +72,32 @@ class OutboxDao {
       payload = payload == null ? null : _mergePayload(payload, next);
     }
     if (payload == null) return false;
+    // Nội dung phải nằm hết trong thao tác đầu mới hết "quá lớn", còn số lần tăng vượt mức Rules nhận thì chia cho các thao tác theo sau.
+    var (clean, left) = _splitBumps(payload);
+    if (left > maxBumps) {
+      payload = jsonEncode({...jsonDecode(clean) as Map<String, Object?>, bumpsKey: maxBumps});
+      left -= maxBumps;
+    } else {
+      left = 0;
+    }
     await (_db.delete(_t)..where((r) => r.opId.isIn([for (final r in later) r.opId]))).go();
     await (_db.update(_t)..where((r) => r.opId.equals(stuck.opId))).write(OutboxRowsCompanion(payload: Value(payload), status: Value(OutboxStatus.pending.index), attempts: const Value(0), nextAttemptAt: const Value(null), lastError: const Value(null)));
+    var base = (stuck.baseRevision < 0 ? 0 : stuck.baseRevision) + maxBumps;
+    for (var part = 0; left > 0; part++) {
+      final bumps = left > maxBumps ? maxBumps : left;
+      await enqueue(OutboxOp(
+        opId: part == 0 ? op.opId : '${op.opId}-$part',
+        entity: op.entity,
+        entityId: op.entityId,
+        kind: OutboxKind.update,
+        payload: jsonEncode({...jsonDecode(_splitBumps(op.payload).$1) as Map<String, Object?>, bumpsKey: bumps}),
+        baseRevision: base,
+        createdAt: op.createdAt,
+        baseDoc: op.baseDoc,
+      ));
+      base += bumps;
+      left -= bumps;
+    }
     return true;
   }
 
