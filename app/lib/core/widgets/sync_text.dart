@@ -52,7 +52,7 @@ SyncItem describeOp(AppLocalizations l, OutboxOp op) {
   final (icon, tone, noun, general) = known;
   // Bình luận: hiện chính lời đã viết, để thao tác bị từ chối vẫn đọc và chép lại được.
   final set = body['set'];
-  final raw = body['title'] ?? body['name'] ?? (op.entity == 'comment' && set is Map ? set['body'] : null);
+  final raw = body['title'] ?? body['name'] ?? (op.entity == 'comment' && set is Map ? set['body'] : null) ?? op.label;
   final named = raw is String && raw.trim().isNotEmpty ? raw.trim() : null;
   final title = named == null ? general : (op.entity == 'tag' ? '#$named' : named);
 

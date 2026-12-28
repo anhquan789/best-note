@@ -231,7 +231,14 @@ class OutboxDao {
     final rows = {
       for (final r in [...await first((_) => const Constant(true)), ...await first((r) => r.entity.equals('event'))]) r.seq: r,
     };
-    return [for (final seq in rows.keys.toList()..sort()) _toOp(rows[seq]!)];
+    return _named([for (final seq in rows.keys.toList()..sort()) rows[seq]!]);
+  }
+
+  /// Thao tác để HIỆN: thẻ chỉ đổi màu không mang tên trong payload nên lấy tên trên máy (mã thẻ là duy nhất trong mọi không gian).
+  Future<List<OutboxOp>> _named(List<OutboxRow> rows) async {
+    final ids = {for (final r in rows) if (r.entity == 'tag' && r.kind == OutboxKind.update.index) r.entityId};
+    final names = ids.isEmpty ? const <String, String>{} : {for (final t in await (_db.select(_db.tagRows)..where((t) => t.id.isIn(ids))).get()) t.id: t.name};
+    return [for (final r in rows) _toOp(r, label: r.entity == 'tag' ? names[r.entityId] : null)];
   }
 
   /// Số thao tác SỰ KIỆN đang chờ gửi của mọi không gian (đếm trong SQL, không đọc hàng).
@@ -295,13 +302,10 @@ class OutboxDao {
   }
 
   /// Tối đa [limit] thao tác chưa lên máy chủ của mọi không gian, cũ trước.
-  Future<List<OutboxOp>> unsentAll({required int limit}) async => [
-        for (final r in await (_db.select(_t)
-              ..orderBy([(r) => OrderingTerm.asc(r.seq)])
-              ..limit(limit))
-            .get())
-          _toOp(r),
-      ];
+  Future<List<OutboxOp>> unsentAll({required int limit}) async => _named(await (_db.select(_t)
+            ..orderBy([(r) => OrderingTerm.asc(r.seq)])
+            ..limit(limit))
+          .get());
 
   /// Bỏ thời gian chờ lùi của mọi không gian (người dùng bấm gửi ngay).
   Future<void> clearBackoffAll() => _db.customUpdate('UPDATE outbox SET next_attempt_at = NULL', updates: {_t});
@@ -312,12 +316,13 @@ class OutboxDao {
     return OutboxCounts(pending: of(OutboxStatus.pending), conflict: of(OutboxStatus.conflict), rejected: of(OutboxStatus.rejected));
   }
 
-  OutboxOp _toOp(OutboxRow r) {
+  OutboxOp _toOp(OutboxRow r, {String? label}) {
     final (payload, bumps) = _splitBumps(r.payload);
-    return _build(r, payload, bumps);
+    return _build(r, payload, bumps, label);
   }
 
-  OutboxOp _build(OutboxRow r, String payload, int bumps) => OutboxOp(
+  OutboxOp _build(OutboxRow r, String payload, int bumps, String? label) => OutboxOp(
+        label: label,
         bumps: bumps,
         seq: r.seq,
         opId: r.opId,
