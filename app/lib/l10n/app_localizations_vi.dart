@@ -1221,7 +1221,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get calLocationNote =>
-      'Địa điểm chỉ là chữ (chưa có bản đồ). Liên kết web sẽ hỏi xác nhận trước khi mở.';
+      'Địa điểm chỉ là chữ (chưa có bản đồ). App chưa mở được liên kết web, nên liên kết chỉ được lưu lại.';
 
   @override
   String get calLocationLink => 'Liên kết họp trực tuyến';
@@ -4093,8 +4093,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatGroupAccountTitle => 'Tài khoản';
 
   @override
-  String get settingsCatGroupAccountDesc =>
-      'Hồ sơ, đăng nhập, thiết bị đã đăng nhập';
+  String get settingsCatGroupAccountDesc => 'Hồ sơ, đăng nhập, bảo mật';
 
   @override
   String get settingsCatItemProfileTitle => 'Hồ sơ';
@@ -4390,8 +4389,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCatGroupCalendarTitle => 'Lịch';
 
   @override
-  String get settingsCatGroupCalendarDesc =>
-      'Kiểu xem, thời lượng, lời nhắc, lịch Google';
+  String get settingsCatGroupCalendarDesc => 'Kiểu xem, thời lượng, lời nhắc';
 
   @override
   String get settingsCatItemCalTitle => 'Cài đặt lịch';
@@ -4468,14 +4466,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCatGroupPrivacyDesc =>
-      'Đồng ý đo lường, chính sách, xem lại giới thiệu, dữ liệu của tôi';
+      'Đồng ý đo lường, chính sách, xem lại giới thiệu';
 
   @override
-  String get settingsCatItemPrivacyTitle => 'Quyền riêng tư và dữ liệu của tôi';
+  String get settingsCatItemPrivacyTitle => 'Quyền riêng tư';
 
   @override
   String get settingsCatItemPrivacyDesc =>
-      'Xem, tải về hoặc xóa dữ liệu của bạn';
+      'Chia sẻ dữ liệu sử dụng, báo lỗi, chính sách';
 
   @override
   String get settingsCatItemUsageTitle => 'Chia sẻ dữ liệu sử dụng';
@@ -4488,13 +4486,13 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsCatGroupHelpDesc =>
-      'Liên hệ, phiên bản app, điều khoản, có gì mới, báo cáo lạm dụng';
+      'Trợ giúp, phiên bản app, điều khoản, có gì mới';
 
   @override
   String get settingsCatItemHelpTitle => 'Trợ giúp';
 
   @override
-  String get settingsCatItemHelpDesc => 'Câu hỏi thường gặp, liên hệ hỗ trợ';
+  String get settingsCatItemHelpDesc => 'Câu hỏi thường gặp';
 
   @override
   String get settingsCatItemImeLabTitle => 'Thử gõ tiếng Việt và tiếng Nhật';
@@ -4897,6 +4895,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsSecNewDeviceText =>
       'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple. Bạn sẽ thấy nó trong danh sách thiết bị và có thể đăng xuất từ xa.';
+
+  @override
+  String get settingsSecNewDeviceTextNoList =>
+      'Máy chưa từng đăng nhập phải xác minh qua Google hoặc Apple.';
 
   @override
   String get settingsSecNewDeviceFixed =>
@@ -7896,7 +7898,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get imageLater => 'Để sau';
 
   @override
-  String get imageOpenSettings => 'Mở Cài đặt';
+  String get imageHowToEnable => 'Xem cách bật';
 
   @override
   String get imageSettingsHint =>
@@ -8201,6 +8203,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authDelDoneBack => 'Về màn hình đăng nhập';
 
   @override
+  String get authDelInfo0Title => 'Ghi chú, lịch và việc của riêng bạn bị xóa';
+
+  @override
+  String get authDelInfo0Text =>
+      'Ghi chú, sự kiện, việc, thẻ, mẫu và thư mục trong không gian cá nhân của bạn trên máy chủ bị xóa vĩnh viễn, không khôi phục được. Muốn giữ bản sao, hãy chọn “Xuất dữ liệu trước” bên dưới.';
+
+  @override
   String get authDelInfo1Title => 'Hồ sơ, ảnh và email của bạn bị xóa';
 
   @override
@@ -8435,24 +8444,22 @@ class AppLocalizationsVi extends AppLocalizations {
       'Gửi email và kèm số phiên bản bên dưới để chúng tôi hỗ trợ nhanh hơn. Hỗ trợ bằng tiếng Việt, English, 日本語 (giờ làm việc).';
 
   @override
+  String get authLegalS1TextNoEmail =>
+      'Bản này chưa có địa chỉ email hỗ trợ. Khi có, địa chỉ sẽ hiện ở đây; hãy gửi kèm số phiên bản bên dưới.';
+
+  @override
   String get authLegalS2Title => 'Báo cáo nội dung lạm dụng';
 
   @override
   String get authLegalS2Text =>
-      'Gặp nội dung hoặc người dùng lạm dụng? Dùng Cài đặt › Báo cáo trong app để gửi cho hỗ trợ.';
+      'Gặp nội dung hoặc người dùng lạm dụng? Gửi báo cáo từ trong app chưa mở ở bản này.';
 
   @override
   String get authLegalS3Text =>
-      'Xóa trong app (Hồ sơ › Xóa tài khoản) hoặc qua trang web nếu bạn không còn thiết bị.';
+      'Xóa trong app (Hồ sơ › Xóa tài khoản). Nếu không còn thiết bị, cài lại app trên máy khác, đăng nhập rồi xóa; gửi yêu cầu xóa qua web chưa mở.';
 
   @override
   String get authLegalTitle => 'Pháp lý và hỗ trợ';
-
-  @override
-  String get authLegalOpenWeb => 'Mở bản web';
-
-  @override
-  String get authLegalOpenWebToast => 'Mở bản web trong trình duyệt (giả lập)';
 
   @override
   String get authLegalDraftNote =>
@@ -8465,16 +8472,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get authLegalAddressNote => 'Địa chỉ thử — chờ tên miền thật';
 
   @override
-  String get authLegalSendEmail => 'Gửi email';
+  String get authLegalCopyEmail => 'Sao chép email';
 
   @override
-  String get authLegalSendEmailToast => 'Mở ứng dụng email (giả lập)';
+  String authLegalCopyVersion(String v) {
+    return 'Sao chép phiên bản: $v';
+  }
 
   @override
-  String get authLegalCopyVersion => 'Sao chép phiên bản: v1.0.0 (100)';
-
-  @override
-  String get authLegalCopiedVersion => 'Đã sao chép phiên bản v1.0.0 (100)';
+  String authLegalCopiedVersion(String v) {
+    return 'Đã sao chép phiên bản $v';
+  }
 
   @override
   String get authLoginErrNetwork =>

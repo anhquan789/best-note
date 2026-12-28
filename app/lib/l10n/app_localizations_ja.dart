@@ -1182,7 +1182,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get calLocationLocked => '場所は閲覧のみで、編集はできません。';
 
   @override
-  String get calLocationNote => '場所はテキストのみです（地図は未対応）。Webリンクは開く前に確認します。';
+  String get calLocationNote =>
+      '場所はテキストのみです（地図は未対応）。アプリはまだWebリンクを開けないため、リンクは保存されるだけです。';
 
   @override
   String get calLocationLink => 'オンライン会議のリンク';
@@ -3950,7 +3951,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupAccountTitle => 'アカウント';
 
   @override
-  String get settingsCatGroupAccountDesc => 'プロフィール、サインイン、サインイン済みの端末';
+  String get settingsCatGroupAccountDesc => 'プロフィール、サインイン、セキュリティ';
 
   @override
   String get settingsCatItemProfileTitle => 'プロフィール';
@@ -4228,7 +4229,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupCalendarTitle => 'カレンダー';
 
   @override
-  String get settingsCatGroupCalendarDesc => '表示形式、長さ、リマインダー、Googleカレンダー';
+  String get settingsCatGroupCalendarDesc => '表示形式、長さ、リマインダー';
 
   @override
   String get settingsCatItemCalTitle => 'カレンダー設定';
@@ -4300,13 +4301,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupPrivacyTitle => 'プライバシー';
 
   @override
-  String get settingsCatGroupPrivacyDesc => '分析への同意、ポリシー、紹介の再表示、自分のデータ';
+  String get settingsCatGroupPrivacyDesc => '分析への同意、ポリシー、紹介の再表示';
 
   @override
-  String get settingsCatItemPrivacyTitle => 'プライバシーと自分のデータ';
+  String get settingsCatItemPrivacyTitle => 'プライバシー';
 
   @override
-  String get settingsCatItemPrivacyDesc => 'データの表示、ダウンロード、削除';
+  String get settingsCatItemPrivacyDesc => '利用データの共有、クラッシュ報告、ポリシー';
 
   @override
   String get settingsCatItemUsageTitle => '利用データを共有';
@@ -4318,13 +4319,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsCatGroupHelpTitle => 'サポート';
 
   @override
-  String get settingsCatGroupHelpDesc => '問い合わせ、アプリのバージョン、利用規約、新機能、不正の報告';
+  String get settingsCatGroupHelpDesc => 'ヘルプ、アプリのバージョン、利用規約、新機能';
 
   @override
   String get settingsCatItemHelpTitle => 'ヘルプ';
 
   @override
-  String get settingsCatItemHelpDesc => 'よくある質問、サポートへの連絡';
+  String get settingsCatItemHelpDesc => 'よくある質問';
 
   @override
   String get settingsCatItemImeLabTitle => 'ベトナム語と日本語の入力を試す';
@@ -4709,6 +4710,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get settingsSecNewDeviceText =>
       '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。端末の一覧に表示され、リモートでサインアウトできます。';
+
+  @override
+  String get settingsSecNewDeviceTextNoList =>
+      '一度もサインインしたことのない端末は、GoogleまたはAppleで確認する必要があります。';
 
   @override
   String get settingsSecNewDeviceFixed => 'オフにできません — アカウントのセキュリティの土台です。';
@@ -7581,7 +7586,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get imageLater => 'あとで';
 
   @override
-  String get imageOpenSettings => '設定を開く';
+  String get imageHowToEnable => '有効にする方法';
 
   @override
   String get imageSettingsHint => 'システム設定でカメラと写真へのアクセスをオンにしてください。';
@@ -7874,6 +7879,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authDelDoneBack => 'ログイン画面へ戻る';
 
   @override
+  String get authDelInfo0Title => 'あなた個人のノート、予定、タスクが削除されます';
+
+  @override
+  String get authDelInfo0Text =>
+      'サーバー上の個人ワークスペースにあるノート、予定、タスク、タグ、テンプレート、フォルダは完全に削除され、元に戻せません。コピーを残すには、下の「先にデータをエクスポート」を選んでください。';
+
+  @override
   String get authDelInfo1Title => 'プロフィール、写真、メールが削除されます';
 
   @override
@@ -8103,24 +8115,22 @@ class AppLocalizationsJa extends AppLocalizations {
       '下記のバージョン番号を添えてメールをお送りください。対応が早くなります。ベトナム語、英語、日本語に対応（営業時間内）。';
 
   @override
+  String get authLegalS1TextNoEmail =>
+      'このバージョンにはまだサポート用メールアドレスがありません。用意でき次第ここに表示します。ご連絡の際は下記のバージョン番号を添えてください。';
+
+  @override
   String get authLegalS2Title => '不適切なコンテンツの報告';
 
   @override
   String get authLegalS2Text =>
-      '不適切なコンテンツやユーザーを見つけましたか？アプリの設定 › 報告からサポートに送信してください。';
+      '不適切なコンテンツやユーザーを見つけましたか？アプリ内からの報告送信は、このバージョンではまだ利用できません。';
 
   @override
   String get authLegalS3Text =>
-      'アプリ（プロフィール › アカウントを削除）で削除するか、端末がない場合はWebサイトから削除してください。';
+      'アプリ（プロフィール › アカウントを削除）で削除します。端末がない場合は、別の端末にアプリを入れ直してログインしてから削除してください。Webからの削除リクエストはまだ利用できません。';
 
   @override
   String get authLegalTitle => '法務とサポート';
-
-  @override
-  String get authLegalOpenWeb => 'Web版を開く';
-
-  @override
-  String get authLegalOpenWebToast => 'ブラウザでWeb版を開きます（シミュレーション）';
 
   @override
   String get authLegalDraftNote =>
@@ -8133,16 +8143,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get authLegalAddressNote => 'テスト用アドレス — 本番ドメイン待ち';
 
   @override
-  String get authLegalSendEmail => 'メールを送る';
+  String get authLegalCopyEmail => 'メールアドレスをコピー';
 
   @override
-  String get authLegalSendEmailToast => 'メールアプリを開きます（シミュレーション）';
+  String authLegalCopyVersion(String v) {
+    return 'バージョンをコピー：$v';
+  }
 
   @override
-  String get authLegalCopyVersion => 'バージョンをコピー：v1.0.0 (100)';
-
-  @override
-  String get authLegalCopiedVersion => 'バージョン v1.0.0 (100) をコピーしました';
+  String authLegalCopiedVersion(String v) {
+    return 'バージョン $v をコピーしました';
+  }
 
   @override
   String get authLoginErrNetwork => 'ネットワークに接続されていません。接続を確認してもう一度お試しください。';

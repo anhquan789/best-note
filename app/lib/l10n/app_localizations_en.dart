@@ -1224,7 +1224,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get calLocationNote =>
-      'The location is plain text (no map yet). Web links ask for confirmation before opening.';
+      'The location is plain text (no map yet). The app cannot open web links yet, so a link is only saved.';
 
   @override
   String get calLocationLink => 'Online meeting link';
@@ -4163,8 +4163,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatGroupAccountTitle => 'Account';
 
   @override
-  String get settingsCatGroupAccountDesc =>
-      'Profile, sign-in, signed-in devices';
+  String get settingsCatGroupAccountDesc => 'Profile, sign-in, security';
 
   @override
   String get settingsCatItemProfileTitle => 'Profile';
@@ -4493,8 +4492,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCatGroupCalendarTitle => 'Calendar';
 
   @override
-  String get settingsCatGroupCalendarDesc =>
-      'View style, duration, reminders, Google Calendar';
+  String get settingsCatGroupCalendarDesc => 'View style, duration, reminders';
 
   @override
   String get settingsCatItemCalTitle => 'Calendar settings';
@@ -4570,13 +4568,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCatGroupPrivacyDesc =>
-      'Analytics consent, policy, review the intro, my data';
+      'Analytics consent, policy, review the intro';
 
   @override
-  String get settingsCatItemPrivacyTitle => 'Privacy and my data';
+  String get settingsCatItemPrivacyTitle => 'Privacy';
 
   @override
-  String get settingsCatItemPrivacyDesc => 'View, download or delete your data';
+  String get settingsCatItemPrivacyDesc =>
+      'Usage sharing, crash reports, policy';
 
   @override
   String get settingsCatItemUsageTitle => 'Share usage data';
@@ -4589,13 +4588,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsCatGroupHelpDesc =>
-      'Contact, app version, terms, what\'s new, report abuse';
+      'Help, app version, terms, what\'s new';
 
   @override
   String get settingsCatItemHelpTitle => 'Help';
 
   @override
-  String get settingsCatItemHelpDesc => 'FAQ, contact support';
+  String get settingsCatItemHelpDesc => 'FAQ';
 
   @override
   String get settingsCatItemImeLabTitle => 'Try typing Vietnamese and Japanese';
@@ -5002,6 +5001,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsSecNewDeviceText =>
       'A device that has never signed in must verify via Google or Apple. You\'ll see it in the device list and can sign it out remotely.';
+
+  @override
+  String get settingsSecNewDeviceTextNoList =>
+      'A device that has never signed in must verify via Google or Apple.';
 
   @override
   String get settingsSecNewDeviceFixed =>
@@ -8164,7 +8167,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get imageLater => 'Later';
 
   @override
-  String get imageOpenSettings => 'Open Settings';
+  String get imageHowToEnable => 'How to turn on';
 
   @override
   String get imageSettingsHint =>
@@ -8493,6 +8496,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authDelDoneBack => 'Back to sign in';
 
   @override
+  String get authDelInfo0Title =>
+      'Your own notes, calendar and tasks are deleted';
+
+  @override
+  String get authDelInfo0Text =>
+      'Notes, events, tasks, tags, templates and folders in your personal workspace on the server are permanently deleted and cannot be restored. To keep a copy, choose “Export data first” below.';
+
+  @override
   String get authDelInfo1Title => 'Your profile, photo and email are deleted';
 
   @override
@@ -8729,25 +8740,22 @@ class AppLocalizationsEn extends AppLocalizations {
       'Email us and include the version number below so we can help faster. Support in Tiếng Việt, English and 日本語 (business hours).';
 
   @override
+  String get authLegalS1TextNoEmail =>
+      'This version doesn\'t have a support email yet. When it does, the address will appear here; include the version number below when you write.';
+
+  @override
   String get authLegalS2Title => 'Report abusive content';
 
   @override
   String get authLegalS2Text =>
-      'Seen abusive content or users? Use Settings › Report in the app to send it to support.';
+      'Seen abusive content or users? Sending a report from inside the app is not available in this version.';
 
   @override
   String get authLegalS3Text =>
-      'Delete in the app (Profile › Delete account) or on the website if you no longer have the device.';
+      'Delete in the app (Profile › Delete account). If you no longer have the device, reinstall the app on another one, sign in, then delete; sending a deletion request on the web is not available yet.';
 
   @override
   String get authLegalTitle => 'Legal and support';
-
-  @override
-  String get authLegalOpenWeb => 'Open web version';
-
-  @override
-  String get authLegalOpenWebToast =>
-      'Opening the web version in the browser (simulated)';
 
   @override
   String get authLegalDraftNote =>
@@ -8761,16 +8769,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Test address — waiting for the real domain';
 
   @override
-  String get authLegalSendEmail => 'Send email';
+  String get authLegalCopyEmail => 'Copy email';
 
   @override
-  String get authLegalSendEmailToast => 'Opening the email app (simulated)';
+  String authLegalCopyVersion(String v) {
+    return 'Copy version: $v';
+  }
 
   @override
-  String get authLegalCopyVersion => 'Copy version: v1.0.0 (100)';
-
-  @override
-  String get authLegalCopiedVersion => 'Copied version v1.0.0 (100)';
+  String authLegalCopiedVersion(String v) {
+    return 'Copied version $v';
+  }
 
   @override
   String get authLoginErrNetwork =>

@@ -32,7 +32,7 @@ List<(String, String)> _tabs(AppLocalizations l) => [('privacy', l.authLegalTabP
 
 const _secIds = <String, List<String>>{'privacy': ['p1', 'p2', 'p3', 'p4'], 'terms': ['t1', 't2', 't3', 't4'], 'support': ['s1', 's2', 's3']};
 
-Map<String, List<_Sec>> _secs(AppLocalizations l) => {
+Map<String, List<_Sec>> _secs(AppLocalizations l, {required bool hasEmail}) => {
   'privacy': [
     _Sec('p1', l.authLegalP1Title, l.authLegalP1Text),
     _Sec('p2', l.authLegalP2Title, l.authLegalP2Text),
@@ -46,7 +46,7 @@ Map<String, List<_Sec>> _secs(AppLocalizations l) => {
     _Sec('t4', l.authLegalT4Title, l.authLegalT4Text),
   ],
   'support': [
-    _Sec('s1', l.authLegalS1Title, l.authLegalS1Text),
+    _Sec('s1', l.authLegalS1Title, hasEmail ? l.authLegalS1Text : l.authLegalS1TextNoEmail),
     _Sec('s2', l.authLegalS2Title, l.authLegalS2Text),
     _Sec('s3', l.authDelInfoTitle, l.authLegalS3Text),
   ],
@@ -87,7 +87,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
 
   void _spy() {
     if (!_scroll.hasClients) return;
-    final list = _secs(context.l10n)[_tab]!;
+    final list = _secs(context.l10n, hasEmail: ref.read(appEnvProvider).supportEmail != null)[_tab]!;
     final vp = _viewport.currentContext?.findRenderObject() as RenderBox?;
     if (vp == null) return;
     final top = vp.localToGlobal(Offset.zero).dy + 24;
@@ -117,6 +117,11 @@ class _LegalPageState extends ConsumerState<LegalPage> {
     }
   }
 
+  Future<void> _copy(String text, String done) async {
+    await Clipboard.setData(ClipboardData(text: text));
+    if (mounted) _toast(done);
+  }
+
   void _toast(String m) => ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(m), duration: AppMotion.toastBrief));
@@ -124,7 +129,7 @@ class _LegalPageState extends ConsumerState<LegalPage> {
   @override
   Widget build(BuildContext context) {
     final t = context.tokens;
-    final list = _secs(context.l10n)[_tab]!;
+    final list = _secs(context.l10n, hasEmail: ref.watch(appEnvProvider).supportEmail != null)[_tab]!;
     final cur = _current ?? list.first.id;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_current == null) _spy();
@@ -146,15 +151,8 @@ class _LegalPageState extends ConsumerState<LegalPage> {
                 ),
               ),
               Expanded(child: Text(context.l10n.authLegalTitle, style: ts(t.ink, AppTokens.tH, w: FontWeight.w800))),
-              Semantics(
-                button: true,
-                label: context.l10n.authLegalOpenWeb,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _toast(context.l10n.authLegalOpenWebToast),
-                  child: SizedBox(width: AppTokens.touchLg, height: AppTokens.touchLg, child: Center(child: AppIcon('globe', color: t.ink))),
-                ),
-              ),
+              // Chưa có trang web nên không có nút mở web (Q371). Chỗ để lại cho nút khi có địa chỉ thật.
+              const SizedBox(width: AppTokens.touchLg),
             ]),
           ),
           SizedBox(height: AppTokens.d3, child: Align(alignment: Alignment.centerLeft, child: Container(color: t.surface3, width: double.infinity, alignment: Alignment.centerLeft, child: FractionallySizedBox(widthFactor: _progress, child: Container(color: t.primary))))),
@@ -277,18 +275,15 @@ class _LegalPageState extends ConsumerState<LegalPage> {
           const SizedBox(height: AppTokens.s4),
           ],
           Wrap(spacing: 8, runSpacing: 8, children: [
-            if (email != null) PillButton(label: context.l10n.authLegalSendEmail, leading: 'mail', small: true, height: 44, expand: false, onTap: () => _toast(context.l10n.authLegalSendEmailToast)),
+            if (email != null) PillButton(label: context.l10n.authLegalCopyEmail, leading: 'copy', small: true, height: 44, expand: false, onTap: () => _copy(email, context.l10n.aboutCopiedMail)),
             PillButton(
-              label: context.l10n.authLegalCopyVersion,
+              label: context.l10n.authLegalCopyVersion(ref.watch(appInfoProvider).label),
               kind: BtnKind.tonal,
               leading: 'copy',
               small: true,
               height: 44,
               expand: false,
-              onTap: () {
-                Clipboard.setData(const ClipboardData(text: 'v1.0.0 (100)'));
-                _toast(context.l10n.authLegalCopiedVersion);
-              },
+              onTap: () => _copy(ref.read(appInfoProvider).label, context.l10n.authLegalCopiedVersion(ref.read(appInfoProvider).label)),
             ),
           ]),
         ]),
