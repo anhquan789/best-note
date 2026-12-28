@@ -1,5 +1,6 @@
 import 'package:best_note/data/db/app_database.dart';
 import 'package:best_note/data/db/outbox_op.dart';
+import 'package:best_note/data/drift/drift_note_actions_repository.dart';
 import 'package:best_note/data/drift/drift_note_documents_repository.dart';
 import 'package:best_note/data/fake/in_memory_doc_store.dart';
 import 'package:best_note/data/firebase/firestore_remote_gateway.dart';
@@ -17,11 +18,18 @@ class _Gateway implements RemoteGateway {
   _Gateway(this.real);
   final RemoteGateway real;
 
+  /// Số lượt kế tiếp đứt TRƯỚC khi tới máy chủ.
+  var dropBefore = 0;
+
   /// Chạy sau khi máy chủ đã nhận, trước khi "phản hồi về"; ném = mất phản hồi.
   Future<void> Function()? afterApply;
 
   @override
   Future<PushResult> push(OutboxOp op) async {
+    if (dropBefore > 0) {
+      dropBefore--;
+      throw const RemoteUnavailable();
+    }
     final r = await real.push(op);
     final hook = afterApply;
     afterApply = null;
@@ -120,6 +128,56 @@ void main() {
     await sync();
     expect((await store.get('workspaces/p_u1/notes/${n.id}'))!['purged'], isTrue);
     expect((await db.outbox.counts()).pending, 0);
+  });
+
+  for (final received in [true, false]) {
+    test('lượt đã gộp ba lần sửa bị đứt, máy chủ ${received ? 'đã' : 'chưa'} nhận: sửa tiếp không sinh xung đột', () async {
+      final n = await create('một');
+      await edit(n.id, 'hai');
+      await edit(n.id, 'ba');
+      if (received) {
+        net.afterApply = () async => throw const RemoteUnavailable();
+      } else {
+        net.dropBefore = 1;
+      }
+      await sync();
+      await edit(n.id, 'bốn');
+      await edit(n.id, 'năm');
+      await expectBothSay(n.id, 'năm');
+      expect((await db.outbox.counts()).pending, 0);
+    });
+  }
+
+  test('mất phản hồi hai lần liên tiếp, sửa xen giữa: vẫn đủ', () async {
+    final n = await create('một');
+    net.afterApply = () async => throw const RemoteUnavailable();
+    await sync();
+    await edit(n.id, 'hai');
+    net.afterApply = () async => throw const RemoteUnavailable();
+    await sync();
+    await edit(n.id, 'ba');
+    await expectBothSay(n.id, 'ba');
+  });
+
+  test('mất phản hồi rồi sửa và đưa vào thùng rác: máy chủ có chữ mới và đã vào thùng rác', () async {
+    final n = await create('một');
+    net.afterApply = () async => throw const RemoteUnavailable();
+    await sync();
+    await edit(n.id, 'hai');
+    await DriftNoteActionsRepository(db, newId: () => 'k${seq++}', now: () => t0, actorId: () => 'u1', outbox: OutboxRecorder(db, now: () => t0, newOpId: () => 'op${seq++}')).trash(n.id);
+    await sync();
+    final doc = (await store.get('workspaces/p_u1/notes/${n.id}'))!;
+    expect('${(doc['blocks']! as List).single['text']}', 'hai');
+    expect(doc['trashedAt'], isNotNull);
+    expect((await db.outbox.counts()).pending, 0);
+  });
+
+  test('thao tác tạo đã gửi thì không còn tính là "chưa gửi" (bộ chuyển dữ liệu dựa vào đó để gửi lệnh xóa)', () async {
+    final n = await create('một');
+    expect(await db.outbox.neverSent('note', n.id), isTrue);
+    net.afterApply = () async => throw const RemoteUnavailable();
+    await sync();
+    expect(await db.outbox.neverSent('note', n.id), isFalse);
   });
 
   test('chưa gửi lần nào thì các lần sửa vẫn gộp thành một thao tác', () async {
