@@ -4,6 +4,16 @@ import '../../core/utils/note_time.dart';
 class NoteUser {
   const NoteUser(this.name, this.short, this.colorIndex)
       : isFormer = false,
+        isUnknown = false,
+        isMe = false;
+
+  /// Người viết ở không gian chung mà máy này chưa hỏi được máy chủ là ai (đang tải, mất mạng): giao diện không hiện tác giả, không khẳng định họ đã rời.
+  const NoteUser.unknown()
+      : name = '',
+        short = '',
+        colorIndex = 0,
+        isFormer = false,
+        isUnknown = true,
         isMe = false;
 
   /// Chính người đang dùng app, khi chưa có tên hiển thị (bản dùng thử một người, hoặc chưa đặt tên ở Hồ sơ): giao diện hiện "Bạn" theo ngôn ngữ.
@@ -12,6 +22,7 @@ class NoteUser {
         short = '',
         colorIndex = 0,
         isFormer = false,
+        isUnknown = false,
         isMe = true;
 
   /// Tác giả đã rời không gian: không có tên; giao diện hiện "Thành viên cũ" theo ngôn ngữ.
@@ -20,9 +31,10 @@ class NoteUser {
         short = '?',
         colorIndex = 0,
         isFormer = true,
+        isUnknown = false,
         isMe = false;
   final String name, short;
-  final bool isFormer, isMe;
+  final bool isFormer, isMe, isUnknown;
 
   /// Chỉ số màu trong bảng màu theo token (`eventColors`), cùng quy ước với avatar thành viên.
   final int colorIndex;

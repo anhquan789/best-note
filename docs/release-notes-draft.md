@@ -257,6 +257,7 @@
 - Trình soạn thảo › Thêm › "Lưu thành mẫu": đặt tên (gợi ý sẵn tiêu đề ghi chú) rồi lưu vào mẫu của không gian đang mở. _(nguồn: docs/features/save-note-as-template)_
 - **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_
 - Mất phiên ngoài ý muốn → màn "Phiên hết hạn". _(nguồn: docs/features/session-expired-route)_
+- Ở không gian chung, ghi chú do **một thành viên khác** viết hiện ảnh "?" và chữ **"Thành viên cũ"** trên máy mọi người, dù người đó vẫn đang là thành viên. _(nguồn: docs/features/shared-note-author)_
 - Chữ quan trọng đọc được ở máy hẹp; không lệch nút, không lặp thông tin. _(nguồn: docs/features/small-label-polish)_
 - Trên màn báo tệp hỏng, sau khi đã lưu phần còn đọc được, hoặc không có gì để lưu, hiện thêm "Bắt đầu với dữ liệu trống". _(nguồn: docs/features/start-fresh-after-damage)_
 - **Lỗi:** ở Tìm kiếm khi không có kết quả, khối biểu tượng và chữ lệch về bên trái nếu chữ ngắn hơn bề ngang màn. _(nguồn: docs/features/state-block-center)_

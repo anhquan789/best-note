@@ -13,8 +13,12 @@ String _blockText(DocBlock b) => b.plainText.replaceAll(_spaces, ' ').trim();
 
 /// Danh sách ghi chú đọc từ Drift. Nhãn giờ tính lúc vẽ (`NoteItem.timeAt`).
 class DriftNotesRepository implements NotesRepository {
-  DriftNotesRepository(this.db, {this.meId = ''});
+  DriftNotesRepository(this.db, {this.meId = '', this.peers});
   final AppDatabase db;
+
+  /// Tra người viết ở không gian chung (thành viên nằm trên máy chủ, không có ở bảng thành viên trên máy). Trả ngay thứ đang biết, không chờ mạng:
+  /// nhận mã của mọi tác giả trong danh sách, trả thành viên đã biết và các mã chắc chắn đã rời. null ở không gian cá nhân.
+  final ({Map<String, Member> members, Set<String> gone}) Function(Set<String> authorIds)? peers;
 
   /// Mã người đang dùng app: ghi chú của mình luôn hiện là "Bạn" (hoặc tên đã đặt), kể cả khi bảng thành viên chưa có mình.
   final String meId;
@@ -25,23 +29,27 @@ class DriftNotesRepository implements NotesRepository {
   Future<NotesSnapshot> loadNotes() async {
     final records = await db.notes.listActive();
     final members = {for (final m in await db.members.all()) m.id: m};
-    return NotesSnapshot(notes: [for (final r in records) _item(r, members[r.authorId])]);
+    final others = {for (final r in records) if (r.authorId.isNotEmpty && r.authorId != meId) r.authorId};
+    final known = peers == null || others.isEmpty ? null : peers!(others);
+    if (known != null) members.addAll({for (final e in known.members.entries) if (e.key != meId) e.key: e.value});
+    return NotesSnapshot(notes: [for (final r in records) _item(r, members[r.authorId], unsure: known != null && others.contains(r.authorId) && !known.gone.contains(r.authorId))]);
   }
 
-  NoteUser _by(String authorId, Member? author) {
+  NoteUser _by(String authorId, Member? author, {required bool unsure}) {
     final mine = meId.isNotEmpty && authorId == meId;
     if (author != null && !(mine && author.name.trim().isEmpty)) return NoteUser(author.name, author.initial, author.colorIndex);
-    return mine ? const NoteUser.me() : const NoteUser.former();
+    if (mine) return const NoteUser.me();
+    return unsure ? const NoteUser.unknown() : const NoteUser.former();
   }
 
-  NoteItem _item(NoteRecord r, Member? author) => NoteItem(
+  NoteItem _item(NoteRecord r, Member? author, {required bool unsure}) => NoteItem(
         id: r.id,
         title: r.doc.title,
         preview: _preview(r),
         pinned: r.pinned,
         folderId: r.doc.folderId,
         tagIds: r.tagIds,
-        by: _by(r.authorId, author),
+        by: _by(r.authorId, author, unsure: unsure),
         // Hiện diện cộng tác chỉ có khi online (A3/M1).
         collab: 0,
         colorIndex: r.colorIndex,
