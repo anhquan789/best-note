@@ -237,6 +237,7 @@
 - Ghi chú bị xóa hẳn trước có thể để lại tệp trong kho attachments/ mà không bản ghi nào trỏ tới (tốn chỗ). _(nguồn: docs/features/orphan-attachment-files)_
 - Gộp thao tác outbox update liên tiếp. _(nguồn: docs/features/outbox-coalesce)_
 - Trước đây mọi lỗi khi gửi đều dừng cả lượt đồng bộ, nên một thay đổi luôn lỗi làm mọi thay đổi khác không lên được và không tải về được. _(nguồn: docs/features/outbox-stuck-op)_
+- Ở danh sách ghi chú, dòng tác giả của ghi chú do **chính người dùng** viết hiện ảnh "?" và chữ **"Thành viên cũ"**, kể cả ở bản dùng thử một người. _(nguồn: docs/features/own-note-author)_
 - Người có vai Người xem, Người bình luận hoặc Người chỉnh sửa mở Hồ sơ vẫn thấy email của mình (trước đây ô trống dù dòng dưới ghi "Lấy từ tài khoản Google"). _(nguồn: docs/features/profile-own-email)_
 - **Lỗi:** chạm giờ, múi giờ, "Thêm chi tiết" ở tạo nhanh và "Nhân bản" sự kiện chỉ báo "sẽ có ở bước sau". _(nguồn: docs/features/quick-event-details)_
 - Thành viên không gian chung bình luận vào từng đoạn của ghi chú và thấy bình luận của nhau. _(nguồn: docs/features/r4-comments)_
@@ -256,10 +257,12 @@
 - Trình soạn thảo › Thêm › "Lưu thành mẫu": đặt tên (gợi ý sẵn tiêu đề ghi chú) rồi lưu vào mẫu của không gian đang mở. _(nguồn: docs/features/save-note-as-template)_
 - **Lỗi:** tìm ghi chú chỉ dò tiêu đề, thẻ và 140 ký tự đầu: từ nằm sâu hơn thì báo "Không có kết quả". _(nguồn: docs/features/search-full-text)_
 - Mất phiên ngoài ý muốn → màn "Phiên hết hạn". _(nguồn: docs/features/session-expired-route)_
+- Ở không gian chung, ghi chú do **một thành viên khác** viết hiện ảnh "?" và chữ **"Thành viên cũ"** trên máy mọi người, dù người đó vẫn đang là thành viên. _(nguồn: docs/features/shared-note-author)_
 - Chữ quan trọng đọc được ở máy hẹp; không lệch nút, không lặp thông tin. _(nguồn: docs/features/small-label-polish)_
 - Trên màn báo tệp hỏng, sau khi đã lưu phần còn đọc được, hoặc không có gì để lưu, hiện thêm "Bắt đầu với dữ liệu trống". _(nguồn: docs/features/start-fresh-after-damage)_
 - **Lỗi:** ở Tìm kiếm khi không có kết quả, khối biểu tượng và chữ lệch về bên trái nếu chữ ngắn hơn bề ngang màn. _(nguồn: docs/features/state-block-center)_
 - Người dùng xem app đang chiếm bao nhiêu dung lượng trên máy và có bao nhiêu ghi chú, sự kiện, việc, thay đổi chưa đồng bộ. _(nguồn: docs/features/storage-usage)_
+- Thông báo ở các màn con hiện ra. _(nguồn: docs/features/subpage-toast)_
 - Đẩy sự kiện, việc, thẻ, mẫu, liên kết sự kiện–ghi chú. _(nguồn: docs/features/sync-calendar-tasks)_
 - Hai máy sửa cùng một bản ghi khi ngoại tuyến rồi đồng bộ lại thì hội tụ mà **không mất chữ của người dùng**; chỉ khi hai bên sửa CÙNG một khối nội dung mới chờ người dùng chọn. _(nguồn: docs/features/sync-conflicts)_
 - Lỗi đồng bộ ở bản release không lộ uid. _(nguồn: docs/features/sync-error-log-release)_
