@@ -20,6 +20,11 @@ abstract class TasksRepository {
   Future<DayTask> update(DayTask task);
 }
 
+/// Tra một việc theo id, kể cả ngoài khoảng đã tải (chạm thông báo nhắc). null = không còn.
+abstract class TaskLookup {
+  Future<DayTask?> find(String id);
+}
+
 /// Kho xóa được việc (người dùng xóa, hoặc hoàn tác lượt nhập).
 abstract class TaskRemover {
   Future<void> remove(String id);

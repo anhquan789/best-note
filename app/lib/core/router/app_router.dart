@@ -291,7 +291,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                 appRoute(path: 'day-done', redirect: (_, _) => _labsOnly(ref, '/calendar'), builder: (_, _) => const TaskDonePage()),
                 appRoute(path: 'list', builder: (_, state) => CalendarListPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
                 appRoute(path: 'week', builder: (_, state) => CalendarWeekPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
-                appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']))),
+                appRoute(path: 'day', builder: (_, state) => CalendarDayPage(scenario: state.uri.queryParameters['state'] ?? '', initialDay: parseDateKey(state.uri.queryParameters['d']), jump: state.uri.queryParameters['j'] ?? '')),
               ],
             ),
           ]),

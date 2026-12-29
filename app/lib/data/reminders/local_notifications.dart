@@ -44,6 +44,15 @@ Map<String, dynamic>? _decode(String? payload) {
   }
 }
 
+// `task:<id>@<giờ xảy ra>@<số phút>@<dấu nội dung>[@q<giờ nhắc>]`, xem `Reminder.id`.
+final _taskRid = RegExp(r'^task:(.+?)@-?\d+@\d+@[0-9a-f]{8}(@q-?\d+)?$');
+
+/// Id việc của thông báo nhắc việc, đọc từ `rid` nên thông báo đặt từ bản cũ cũng có; null nếu không phải nhắc việc.
+String? taskIdForPayload(String? payload) {
+  final rid = _decode(payload)?['rid'];
+  return rid is String ? _taskRid.firstMatch(rid)?.group(1) : null;
+}
+
 /// Đường dẫn trong payload, CHỈ khi là đường dẫn nội bộ đã biết (sự kiện hoặc lịch ngày); payload lạ/hỏng/trỏ ra ngoài → null.
 String? routeForPayload(String? payload) {
   final route = _decode(payload)?['route'];

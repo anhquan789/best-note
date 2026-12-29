@@ -33,9 +33,12 @@ import '../../l10n/l10n.dart';
 /// [scenario] chỉ có tác dụng ở debug (prototype `?state=`).
 /// TODO(chờ chủ dự án): panel bên (máy tính bảng), việc đến hạn.
 class CalendarDayPage extends StatelessWidget {
-  const CalendarDayPage({super.key, this.scenario = '', this.initialDay});
+  const CalendarDayPage({super.key, this.scenario = '', this.initialDay, this.jump = ''});
   final String scenario;
   final DateTime? initialDay;
+
+  /// Đổi giá trị = một lần "nhảy tới" mới (chạm thông báo): màn đang mở chọn lại [initialDay], trống thì hôm nay.
+  final String jump;
 
   static const _scenarios = {
     'empty': FakeCalendarScenario.empty,
@@ -47,14 +50,15 @@ class CalendarDayPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = _scenarios[scenario];
-    if (!kDebugMode || s == null) return _DayView(initialDay: initialDay);
-    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _DayView(initialDay: initialDay));
+    if (!kDebugMode || s == null) return _DayView(initialDay: initialDay, jump: jump);
+    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _DayView(initialDay: initialDay, jump: jump));
   }
 }
 
 class _DayView extends ConsumerStatefulWidget {
-  const _DayView({this.initialDay});
+  const _DayView({this.initialDay, this.jump = ''});
   final DateTime? initialDay;
+  final String jump;
 
   @override
   ConsumerState<_DayView> createState() => _DayViewState();
@@ -70,6 +74,13 @@ class _DayViewState extends ConsumerState<_DayView> {
     super.initState();
     _selected = dayOf(widget.initialDay ?? ref.read(viewerNowProvider));
     _scroll = ScrollController();
+  }
+
+  @override
+  void didUpdateWidget(_DayView old) {
+    super.didUpdateWidget(old);
+    if (widget.jump == old.jump && widget.initialDay == old.initialDay) return;
+    _selected = dayOf(widget.initialDay ?? ref.read(viewerNowProvider));
   }
 
   @override
