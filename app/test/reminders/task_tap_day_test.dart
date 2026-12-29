@@ -116,11 +116,13 @@ void main() {
   testWidgets('đang ở lịch ngày mà chạm thông báo: chuyển sang ngày của việc, kể cả chạm lại cùng ngày sau khi đã lật trang', (tester) async {
     await tester.binding.setSurfaceSize(const Size(402, 874));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    Widget page(DateTime? day, String jump) => ProviderScope(
-          overrides: [
-            calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
-            clockProvider.overrideWithValue(() => DateTime(2026, 12, 29, 10)),
-          ],
+    // Một container cho cả bài: mỗi lần dựng lại chỉ đổi tham số của trang, như router.
+    final c = ProviderContainer(overrides: [
+      calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
+      clockProvider.overrideWithValue(() => DateTime(2026, 12, 29, 10)),
+    ]);
+    Widget page(DateTime? day, String jump) => UncontrolledProviderScope(
+          container: c,
           child: MaterialApp(
             theme: buildTheme(Brightness.light),
             locale: const Locale('vi'),
@@ -149,5 +151,7 @@ void main() {
     expect(title(), isNot(second), reason: 'dựng lại không phải một lần chạm mới thì giữ ngày đang xem');
     await show(DateTime(2027, 1, 5), '3');
     expect(title(), second);
+    await tester.pumpWidget(const SizedBox());
+    c.dispose(); // hủy hẹn giờ của đồng hồ trước khi bài kết thúc
   });
 }
