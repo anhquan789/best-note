@@ -4,7 +4,9 @@ import 'package:best_note/core/router/app_router.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_workspace_admin_repository.dart';
+import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/models/day_task.dart';
+import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/data/providers/cloud_workspace_providers.dart' show cloudAdminUidProvider;
 import 'package:best_note/data/providers/database_providers.dart';
 import 'package:best_note/data/providers/reminder_providers.dart';
@@ -84,7 +86,7 @@ void main() {
     final c = make();
     final old = _dated('note-1:block-2', DateTime(2026, 12, 20));
     final saved = await c.read(tasksRepositoryProvider).create(old);
-    await c.read(tasksRepositoryProvider).update(_dated(saved.id, DateTime(2026, 12, 24))); // cùng revision đã lưu
+    await c.read(tasksRepositoryProvider).update(DayTask.dated(id: saved.id, title: saved.title, dueDate: DateTime(2026, 12, 24), remindMinutes: 0, revision: saved.revision));
     await tap(c, encodePayload(taskReminder(old, viewerTz: 'Asia/Ho_Chi_Minh')!.keyedByFireTime()));
     expect(at().queryParameters['d'], '2026-12-24');
   });
@@ -112,7 +114,13 @@ void main() {
   });
 
   testWidgets('đang ở lịch ngày mà chạm thông báo: chuyển sang ngày của việc, kể cả chạm lại cùng ngày sau khi đã lật trang', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(402, 874));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     Widget page(DateTime? day, String jump) => ProviderScope(
+          overrides: [
+            calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
+            clockProvider.overrideWithValue(() => DateTime(2026, 12, 29, 10)),
+          ],
           child: MaterialApp(
             theme: buildTheme(Brightness.light),
             locale: const Locale('vi'),
@@ -124,7 +132,9 @@ void main() {
     String title() => tester.widget<CalendarTitleRow>(find.byType(CalendarTitleRow)).title;
     Future<void> show(DateTime? day, String jump) async {
       await tester.pumpWidget(page(day, jump));
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump();
     }
 
     await show(DateTime(2026, 12, 31), '1');
@@ -133,7 +143,7 @@ void main() {
     final second = title();
     expect(second, isNot(first));
     tester.widget<CalendarTitleRow>(find.byType(CalendarTitleRow)).onNext();
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(title(), isNot(second));
     await show(DateTime(2027, 1, 5), '2');
     expect(title(), isNot(second), reason: 'dựng lại không phải một lần chạm mới thì giữ ngày đang xem');
