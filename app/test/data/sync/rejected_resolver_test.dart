@@ -104,7 +104,7 @@ void main() {
     expect(await resolver.copyText('khong-co'), isNull);
   });
 
-  test('giữ thành ghi chú mới: ghi chú mới có đủ chữ, hàng đợi cũ của ghi chú bị bỏ, chỉ còn lệnh tạo ghi chú mới; ghi chú cũ không còn trên máy', () async {
+  test('giữ thành ghi chú mới: ghi chú mới có đủ chữ, hàng đợi cũ của ghi chú bị bỏ, chỉ còn lệnh tạo ghi chú mới; ghi chú cũ ở lại máy với nội dung trước lần sửa', () async {
     final opId = await rejected(twoEdits: true);
     final newId = await resolver.keepAsNewNote(opId);
     expect(newId, 'new-0');
@@ -115,7 +115,7 @@ void main() {
     final q = await db.outbox.byStatus(OutboxStatus.pending);
     expect(q.map((o) => (o.entity, o.entityId, o.kind, o.baseRevision)), [('note', 'new-0', OutboxKind.create, 0)]);
     expect(await db.outbox.byStatus(OutboxStatus.rejected), isEmpty);
-    expect(await db.notes.byId('n1'), isNull);
+    expect((await db.notes.byId('n1'))!.doc.blocks.map((x) => x.text), ['Khoảng 24 người.', 'Gọi món']);
   });
 
   test('đầu-cuối: sau khi giữ thành ghi chú mới, đồng bộ gửi được ghi chú mới (ghi chú cũ vẫn bị cấm)', () async {
@@ -126,11 +126,13 @@ void main() {
     expect(g.revisionOf('note', 'new-0'), 1);
   });
 
-  test('bỏ: xóa mọi thao tác chờ của bản ghi và ghi chú cục bộ; bản ghi khác không bị đụng', () async {
+  test('bỏ: xóa mọi thao tác chờ của bản ghi, ghi chú về nội dung trước lần sửa; bản ghi khác không bị đụng', () async {
     final opId = await rejected(twoEdits: true);
     await notes.create(const NoteDocument(id: 'n2', title: 'Khác', blocks: []));
     await resolver.discard(opId);
-    expect(await db.notes.byId('n1'), isNull);
+    final back = (await db.notes.byId('n1'))!.doc;
+    expect(back.title, 'Menu tiệc cuối năm');
+    expect(back.blocks.map((x) => x.text), ['Khoảng 24 người.', 'Gọi món']);
     expect(await db.notes.byId('n2'), isNotNull);
     final left = await db.outbox.byStatus(OutboxStatus.pending);
     expect(left.map((o) => o.entityId), ['n2']);

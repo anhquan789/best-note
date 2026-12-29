@@ -142,13 +142,13 @@ class RejectedResolver {
     return db.transaction(() async {
       final old = await db.notes.byId(op.entityId);
       final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
+      if (_serverKeeps(op)) await _rollBackNote(op);
       await db.outbox.removeForEntity('note', op.entityId);
-      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '', tagIds: old?.tagIds ?? const []);
+      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '', tagIds: old?.tagIds ?? const [], pinned: old?.pinned ?? false);
       await db.notes.insert(record);
       // Chuyển đính kèm TRƯỚC khi gỡ ghi chú cũ: khóa ngoài xóa theo sẽ cuốn mất hàng đính kèm.
       await _moveAttachments(op.entityId, fresh.id);
-      await db.notes.purge(op.entityId);
-      if (op.kind != OutboxKind.create) await db.syncDeferred.add('notes', op.entityId); // ghi chú của máy chủ về lại
+      await _leaveOriginal(op);
       await recorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: noteCreatePayload(record), baseRevision: 0);
       return fresh.id;
     });
@@ -176,17 +176,23 @@ class RejectedResolver {
     final old = await db.notes.byId(op.entityId);
     final fresh = NoteDocument(id: newId(), title: doc.title, blocks: doc.blocks, revision: 1);
     await home.transaction(() async {
-      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '');
+      final record = NoteRecord(doc: fresh, updatedAt: now().toUtc(), authorId: old?.authorId ?? '', colorIndex: old?.colorIndex ?? 0, icon: old?.icon ?? '', pinned: old?.pinned ?? false);
       await home.notes.insert(record);
       await home.attachments.moveToNote(op.entityId, fresh.id);
       await homeRecorder.record(entity: 'note', entityId: fresh.id, kind: OutboxKind.create, payload: noteCreatePayload(record), baseRevision: 0);
     });
     await db.transaction(() async {
+      if (_serverKeeps(op)) await _rollBackNote(op);
       await db.outbox.removeForEntity('note', op.entityId);
-      await db.notes.purge(op.entityId);
-      if (op.kind != OutboxKind.create) await db.syncDeferred.add('notes', op.entityId);
+      await _leaveOriginal(op);
     });
     return fresh.id;
+  }
+
+  /// Ghi chú gốc sau khi nội dung đã được giữ riêng: máy chủ còn thì ở lại máy, không thì gỡ; bản máy chủ về ở lượt kéo sau.
+  Future<void> _leaveOriginal(OutboxOp op) async {
+    if (!_serverKeeps(op)) await db.notes.purge(op.entityId);
+    if (op.kind != OutboxKind.create) await db.syncDeferred.add('notes', op.entityId);
   }
 
   /// Loại có đường kéo về → bộ sưu tập trên máy chủ.
@@ -198,7 +204,7 @@ class RejectedResolver {
     final collection = _collections[op.entity];
     if (collection == null) return;
     final id = op.entityId;
-    if (op.entity == 'note' || op.kind == OutboxKind.create || (op.lastError?.endsWith('_not_found') ?? false)) {
+    if ((op.entity == 'note' && !_serverKeeps(op)) || op.kind == OutboxKind.create || (op.lastError?.endsWith('_not_found') ?? false)) {
       switch (op.entity) {
         case 'note':
           await db.notes.purge(id);
@@ -221,12 +227,42 @@ class RejectedResolver {
     await db.syncDeferred.add(collection, op.entity == 'event_note' ? encodeEventNoteDocId(id) : id);
   }
 
+  /// Lần SỬA ghi chú bị từ chối mà ghi chú vẫn còn trên máy chủ (Q400): ghi chú ở lại máy.
+  bool _serverKeeps(OutboxOp op) {
+    final reason = op.lastError ?? '';
+    return op.entity == 'note' && op.kind == OutboxKind.update && !reason.endsWith('_not_found') && !reason.endsWith('_purged');
+  }
+
+  /// Gỡ phần sửa nội dung khỏi bản ở máy, TRƯỚC khi xóa hàng đợi: tiêu đề, khối, thư mục về bản gốc của lần sửa nội dung đầu chưa đồng bộ,
+  /// để lần sửa tiếp (trước khi kéo về) không gửi lại phần đã bỏ. Tệp, ghim, màu, thẻ giữ nguyên; lượt kéo sau đưa bản máy chủ về.
+  /// Thao tác của bản app cũ không có bản gốc thì giữ nội dung đang có (không xóa gì của người dùng), lượt kéo sau thay.
+  Future<void> _rollBackNote(OutboxOp op) async {
+    final local = await db.notes.byId(op.entityId);
+    if (local == null) return;
+    final queued = [for (final s in OutboxStatus.values) ...await db.outbox.byStatus(s)].where((o) => o.entity == 'note' && o.entityId == op.entityId).toList()..sort((a, b) => a.seq.compareTo(b.seq));
+    for (final o in queued) {
+      try {
+        final payload = jsonDecode(o.payload), base = o.baseDoc == null ? null : jsonDecode(o.baseDoc!);
+        if (payload is! Map || !(payload.containsKey('title') || payload.containsKey('blocks') || payload.containsKey('folderId'))) continue;
+        if (base is Map<String, Object?>) {
+          final doc = documentFromPayload({...base, 'id': op.entityId}, revision: o.baseRevision < 0 ? local.doc.revision : o.baseRevision);
+          await db.notes.upsert(local.copyWith(doc: doc));
+        }
+        return;
+      } catch (_) {
+        return; // bản gốc hỏng: như thao tác không có bản gốc
+      }
+    }
+  }
+
   /// Bỏ thay đổi: xóa mọi thao tác chờ của bản ghi (kể cả các thao tác bị chặn phía sau) và, với ghi chú, xóa bản cục bộ.
   Future<void> discard(String opId) async {
     final op = await _op(opId);
     if (op == null) throw StateError(ErrCode.notRejectedAnymore.msg);
     final files = await db.transaction(() async {
-      final dropped = op.entity == 'note' ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
+      final keep = _serverKeeps(op);
+      if (keep) await _rollBackNote(op);
+      final dropped = op.entity == 'note' && !keep ? await AttachmentCleanup(db, recorder).dropForNote(op.entityId) : const <String>[];
       await db.outbox.removeForEntity(op.entity, op.entityId);
       await _backToServer(op);
       return dropped;

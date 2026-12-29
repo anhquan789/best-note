@@ -33,5 +33,3 @@ Nội dung sự kiện, việc, mẫu trong cột "Sao chép" và việc đọc 
 ## Chưa có: thử lại
 
 Màn này **không có nút "Thử lại"**. Mục bị từ chối đứng đầu hàng đợi của bản ghi nên các lần sửa sau của cùng bản ghi cũng đợi; trừ "quá lớn", sửa thêm không làm nó được gửi lại, dù nguyên nhân đã hết (vd. được cấp lại quyền). Lối duy nhất với sự kiện, việc là "Sao chép", "Bỏ" rồi nhập lại. Câu lý do của `unexpected_error` ("cập nhật ứng dụng rồi thử gửi lại"), `invalid_data` và lý do lạ ("thử sửa lại") đang hứa điều chưa làm được. Tech Lead đã quyết: thêm nút bằng chữ sẵn có "Thử lại" (Q401).
-
-Lỗi còn lại đã biết: "Bỏ" một lần sửa ghi chú làm mất tệp đính kèm chỉ có trên máy và dấu ghim (Q400).
