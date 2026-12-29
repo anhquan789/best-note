@@ -84,7 +84,7 @@ void main() {
     final c = make();
     final old = _dated('note-1:block-2', DateTime(2026, 12, 20));
     final saved = await c.read(tasksRepositoryProvider).create(old);
-    await c.read(tasksRepositoryProvider).update(saved.copyWith(dueDate: DateTime(2026, 12, 24)));
+    await c.read(tasksRepositoryProvider).update(_dated(saved.id, DateTime(2026, 12, 24))); // cùng revision đã lưu
     await tap(c, encodePayload(taskReminder(old, viewerTz: 'Asia/Ho_Chi_Minh')!.keyedByFireTime()));
     expect(at().queryParameters['d'], '2026-12-24');
   });
