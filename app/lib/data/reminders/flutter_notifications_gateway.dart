@@ -19,7 +19,7 @@ class FlutterNotificationsGateway implements NotificationsGateway {
   Future<void> initialize() => _init ??= _plugin
       .initialize(
         settings: const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_stat_reminder'),
           // Quyền hỏi bằng luồng riêng của app (có màn giải thích trước), không hỏi lúc khởi tạo.
           iOS: DarwinInitializationSettings(requestAlertPermission: false, requestBadgePermission: false, requestSoundPermission: false),
         ),
