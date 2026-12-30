@@ -13,9 +13,12 @@ import 'task_reminders.dart';
 
 /// Điều phối nhắc hẹn: kiểm quyền rồi đưa lịch nhắc của hệ điều hành về đúng kế hoạch tính từ các sự kiện.
 class ReminderCoordinator {
-  ReminderCoordinator({required this.scheduler, required this.gate});
+  ReminderCoordinator({required this.scheduler, required this.gate, this.onGranted});
   final ReminderScheduler scheduler;
   final ReminderPermissionGate gate;
+
+  /// Gọi khi một lần xin quyền (hay vào Cài đặt) kết thúc với quyền đã cấp: nhắc đặt từ trước phải được lập lịch.
+  final void Function()? onGranted;
 
   int _generation = 0;
   Future<void> _tail = Future.value();
@@ -35,8 +38,14 @@ class ReminderCoordinator {
   }
 
   Future<GateOutcome> permission() => gate.check();
-  Future<GateOutcome> requestAfterPrimer() => gate.requestAfterPrimer();
-  Future<GateOutcome> openSettings() => gate.openSettingsAndRecheck();
+  Future<GateOutcome> requestAfterPrimer() => _told(gate.requestAfterPrimer());
+  Future<GateOutcome> openSettings() => _told(gate.openSettingsAndRecheck());
+
+  Future<GateOutcome> _told(Future<GateOutcome> outcome) async {
+    final o = await outcome;
+    if (o == GateOutcome.granted) onGranted?.call();
+    return o;
+  }
 }
 
 /// Kế hoạch chung cho sự kiện và việc có hạn: sắp theo giờ nhắc (hòa thì theo id), giữ [limit] lần gần nhất
