@@ -25,20 +25,24 @@ flutter build apk --release --flavor staging -t lib/main_prod.dart
 | Nhập tệp Markdown | Đạt | |
 | Đính kèm tệp | Đạt | |
 | Nền tối, tiếng Nhật | Đạt | |
+| Nhắc **việc** (đặt trong "Việc có hạn" của ghi chú), app đã đóng | Đạt | Giờ đích 20:45, thấy lúc 20:49:42 (báo thức không chính xác) |
+| Bấm thông báo của việc | **Chưa kiểm trên mã hiện tại** | APK này build trước Q404, nên mở `/calendar/day` như hành vi cũ |
 | Log lỗi thiếu lớp/tài nguyên | Không thấy | Lọc `ClassNotFound`, `NoClassDef`, `Resources.NotFound`, `FATAL EXCEPTION`, `E flutter`, `PlatformException`, `MissingPlugin` |
 
 Không cần thêm quy tắc giữ mã R8 cho các luồng trên.
 
 ## Lỗi và điểm cần xem
 
-- **Lỗi:** bảng chọn nhắc và tóm tắt nhắc trên form sự kiện hiện tiếng Việt khi app chạy tiếng Anh (`reminderLabel` gọi không truyền ngôn ngữ trong `reminder_sheet.dart`, `calendar_event_edit_page.dart`). Không riêng bản release. Sửa ở PR `fix/` riêng.
+- **Lỗi (đã sửa, PR #831):** mức nhắc hiện tiếng Việt khi app chạy tiếng Anh.
+- **Lỗi:** trong ghi chú vừa tạo, chip Tệp đính kèm, Ảnh, "Việc có hạn" mở ra trang "Not found: /notes/edit//…" (mã ghi chú rỗng). Rời rồi mở lại thì dùng được. Không riêng bản release.
+- **Lỗi:** bật quyền thông báo ngay trong app không đặt lịch cho các nhắc đã có; ra nền rồi vào lại cũng không. Tắt hẳn rồi mở lại mới có báo thức. Không riêng bản release.
 - Ô tiêu đề ghi chú mới không tự nhận con trỏ dù màn ghi "Cursor starts in the title". Chưa so với bản debug.
 - Chế độ "chỉ máy này": tệp đính kèm ghi "đang chờ có mạng để tải lên" dù không có tài khoản nào để tải. Chưa so với bản debug.
 
 ## Chưa thử
 
-- Nhắc **việc** trên bản release (việc tạo nhanh từ màn Ngày không kèm mức nhắc).
+- Bấm thông báo của việc trên APK có Q404.
 - Liên kết mời: bản thử trộn Dart `prod` với scheme `staging` nên app bỏ qua liên kết.
 - Màn chỉ dành cho debug: chưa rà đủ từng màn.
-- iOS (bản profile).
+- iOS: Simulator không chạy được bản release lẫn profile (Flutter từ chối build), nên tiêu chí "bản profile cho iOS" cần máy thật.
 - Đăng nhập, đồng bộ, Firebase thật; khóa ký thật; máy thật.
