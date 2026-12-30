@@ -71,7 +71,8 @@ void main() {
     for (final (zone, silent) in [(hanoi, false), (tokyo, true), (hanoi, false)]) {
       await c.sync([event], now: DateTime.utc(2026, 11, 1), viewerTz: zone, prefs: prefs);
       final r = s.scheduledReminders.single;
-      expect((r.fireAtUtc, r.silent), (utcFromWall(DateTime(2026, 11, 2, 21), hanoi), silent), reason: zone);
+      expect(r.fireAtUtc.millisecondsSinceEpoch, utcFromWall(DateTime(2026, 11, 2, 21), hanoi).millisecondsSinceEpoch, reason: zone);
+      expect(r.silent, silent, reason: zone);
     }
   });
 
