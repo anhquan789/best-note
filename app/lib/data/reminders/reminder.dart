@@ -5,7 +5,7 @@ import '../models/calendar_event.dart';
 
 /// Một lần nhắc hẹn đã tính sẵn: nhắc [minutesBefore] phút trước LẦN XẢY RA bắt đầu lúc [occurrenceStartUtc].
 class Reminder {
-  const Reminder({required this.eventId, required this.title, required this.occurrenceStartUtc, required this.fireAtUtc, required this.minutesBefore, this.idOverride, this.workspaceId});
+  const Reminder({required this.eventId, required this.title, required this.occurrenceStartUtc, required this.fireAtUtc, required this.minutesBefore, this.idOverride, this.workspaceId, this.silent = false});
   final String eventId, title;
   final DateTime occurrenceStartUtc, fireAtUtc;
   final int minutesBefore;
@@ -13,11 +13,16 @@ class Reminder {
   /// Không gian chứa sự kiện/việc (để chạm thông báo chuyển đúng không gian). Không nằm trong [id]: đổi nó không lập lại lịch hàng loạt.
   final String? workspaceId;
 
-  Reminder withWorkspace(String? wid) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: idOverride, workspaceId: wid);
+  /// Đến trong giờ yên lặng: hiện đúng giờ nhưng không tiếng, không rung.
+  final bool silent;
 
-  /// Bản mang id theo cả giờ nhắc, dùng khi giờ nhắc đã bị dời (giờ yên lặng): bộ lập lịch chỉ so id nên id phải đổi theo giờ, không thì
-  /// đổi múi giờ hay đổi giờ yên lặng vẫn giữ lịch cũ (Q316).
+  Reminder withWorkspace(String? wid) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: idOverride, workspaceId: wid, silent: silent);
+
+  /// Id kiểu cũ của nhắc đã bị dời vì giờ yên lặng (trước Q407); còn lại trên máy người dùng cho tới lần đồng bộ sau.
   Reminder keyedByFireTime() => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: '$id@q${fireAtUtc.millisecondsSinceEpoch}', workspaceId: workspaceId);
+
+  /// Bản im lặng. Id đổi theo để bộ lập lịch (chỉ so id) đặt lại khi người dùng bật, tắt hay đổi giờ yên lặng.
+  Reminder asSilent() => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireAtUtc, minutesBefore: minutesBefore, idOverride: '$id@s', workspaceId: workspaceId, silent: true);
 
   /// Bản đổi giờ nhắc (giữ id đã tính sẵn, không đổi theo giờ mới) — chỉ để test.
   Reminder withFire(DateTime fireUtc) => Reminder(eventId: eventId, title: title, occurrenceStartUtc: occurrenceStartUtc, fireAtUtc: fireUtc, minutesBefore: minutesBefore, idOverride: id, workspaceId: workspaceId);

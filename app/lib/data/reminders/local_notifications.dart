@@ -81,7 +81,7 @@ class LocalNotificationScheduler implements ReminderScheduler {
   @override
   Future<void> schedule(Reminder r) async {
     await gateway.initialize();
-    await gateway.schedule(id: notificationIdOf(r.id), title: r.title, fireAtUtc: r.fireAtUtc.toUtc(), payload: encodePayload(r));
+    await gateway.schedule(id: notificationIdOf(r.id), title: r.title, fireAtUtc: r.fireAtUtc.toUtc(), payload: encodePayload(r), silent: r.silent);
   }
 
   @override

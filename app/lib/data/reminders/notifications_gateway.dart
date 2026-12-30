@@ -14,7 +14,8 @@ abstract class NotificationsGateway {
   Future<List<PendingNotification>> pending();
 
   /// Lên lịch (hoặc thay thế nếu đã có cùng [id]) một thông báo hiện lúc [fireAtUtc] với [payload] trả lại khi người dùng chạm vào.
-  Future<void> schedule({required int id, required String title, required DateTime fireAtUtc, required String payload});
+  /// [silent]: hiện không tiếng, không rung.
+  Future<void> schedule({required int id, required String title, required DateTime fireAtUtc, required String payload, bool silent = false});
 
   Future<void> cancel(int id);
 
