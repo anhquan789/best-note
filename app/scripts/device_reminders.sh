@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Q374: chạy một bước thử lời nhắc trên iOS Simulator hoặc Android Emulator (bản staging, dữ liệu giả, không đăng nhập).
 # Dùng:  scripts/device_reminders.sh ios <UDID>|android <serial> <bước>
-# Bước:  build | install | grant (chỉ Android) | ask | denied | fire | later | check | tz | tapped (chỉ ghi bước, rồi TỰ BẤM thông báo)
+# Bước:  build | install | grant (chỉ Android) | ask | denied | fire | later | check | move | wait | tz | tapped (chỉ ghi bước, rồi TỰ BẤM thông báo)
 #        kill (tắt app như hệ điều hành) | report <bước>
 # Dùng máy ảo riêng cho việc thử: `install` gỡ app cũ cùng dữ liệu của nó.
 set -euo pipefail
@@ -49,7 +49,7 @@ case $step in
   kill) quit ;;
   report) report "${4:?bước}" ;;
   tapped) quit; put_phase tapped; echo "App đã tắt. Bấm một thông báo, đợi khoảng 15 giây rồi chạy: $0 $os $dev report tapped" ;;
-  ask|denied|fire|later|check|tz)
+  ask|denied|fire|later|check|move|wait|tz)
     quit; put_phase "$step"; launch
     for _ in $(seq 270); do report "$step" | grep -q '^XONG' && break; sleep 2; done
     report "$step"
