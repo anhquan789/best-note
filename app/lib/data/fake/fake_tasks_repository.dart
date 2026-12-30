@@ -6,7 +6,7 @@ import '../models/day_task.dart';
 import '../repositories/tasks_repository.dart';
 
 /// Dữ liệu mẫu theo prototype (sinh tương đối quanh "hôm nay"), chỉ dùng cho debug và test.
-class FakeTasksRepository implements TasksRepository, TaskRemover, TaskLookup {
+class FakeTasksRepository implements TasksRepository, TaskRemover {
   FakeTasksRepository({this.failSave = false, this.empty = false});
 
   /// Không sinh dữ liệu mẫu (lịch/ngày trống).
@@ -16,9 +16,6 @@ class FakeTasksRepository implements TasksRepository, TaskRemover, TaskLookup {
   bool failSave;
   final _items = <String, DayTask>{};
   bool _seeded = false;
-
-  @override
-  Future<DayTask?> find(String id) async => _items[id];
 
   @override
   Future<TasksData> load({required DateTime today, required DateTime from, required DateTime to}) async {
