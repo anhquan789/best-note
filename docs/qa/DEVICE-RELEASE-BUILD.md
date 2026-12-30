@@ -26,22 +26,34 @@ flutter build apk --release --flavor staging -t lib/main_prod.dart
 | Đính kèm tệp | Đạt | |
 | Nền tối, tiếng Nhật | Đạt | |
 | Nhắc **việc** (đặt trong "Việc có hạn" của ghi chú), app đã đóng | Đạt | Giờ đích 20:45, thấy lúc 20:49:42 (báo thức không chính xác) |
-| Bấm thông báo của việc | **Chưa kiểm trên mã hiện tại** | APK này build trước Q404, nên mở `/calendar/day` như hành vi cũ |
+| Bấm thông báo của việc | Đạt (đợt 3) | Mở màn Ngày và thấy việc |
+
+## Đợt 3: thử lại sau khi sửa
+
+31/12/2026, APK release flavor `staging` (`main_prod`) build từ `staging` có #830, #832, #833 (và nhánh #834, không đổi phần được thử), Android Emulator Pixel 7a chỉ đọc.
+
+| Bước | Kết quả | Ghi chú |
+|---|---|---|
+| Ghi chú vừa tạo: mở Tệp đính kèm, Ảnh, "Việc có hạn" (#832) | Đạt | Đúng ghi chú, không còn "Not found" |
+| Đặt nhắc khi thông báo tắt, bật quyền **trong app** (#833) | Đạt | Có báo thức ngay, không mở lại app |
+| Thu quyền, đổi giờ, cấp quyền **bên ngoài app** rồi quay lại (#833) | Đạt | Lúc còn ở nền vẫn là báo thức cũ; quay lại thì đổi sang giờ mới |
+| Nhắc việc khi app đã bị hệ điều hành đóng | Đạt | Giờ đích 00:47, thấy lúc 00:48:22 |
+| Bấm thông báo nhắc việc (#830) | Đạt | Màn Ngày, việc hiện ở giờ hạn |
 | Log lỗi thiếu lớp/tài nguyên | Không thấy | Lọc `ClassNotFound`, `NoClassDef`, `Resources.NotFound`, `FATAL EXCEPTION`, `E flutter`, `PlatformException`, `MissingPlugin` |
 
 Không cần thêm quy tắc giữ mã R8 cho các luồng trên.
 
 ## Lỗi và điểm cần xem
 
+- **Cần quyết định (chưa sửa):** giờ yên lặng mặc định 22:00–07:00. Màn Thông báo ghi "không tiếng, không rung, thông báo vẫn vào danh sách", nhưng nhắc rơi vào khoảng đó bị dời tới 07:00, hoặc bị **bỏ hẳn** nếu 07:00 đã sau giờ hạn (`quiet_hours_plan.dart`). Ví dụ lúc 00:44 đặt việc hạn 01:02, nhắc trước 15 phút: app hiện "remind 15 minutes before" nhưng không có báo thức nào, cũng không báo gì.
 - **Lỗi (đã sửa, PR #831):** mức nhắc hiện tiếng Việt khi app chạy tiếng Anh.
-- **Lỗi:** trong ghi chú vừa tạo, chip Tệp đính kèm, Ảnh, "Việc có hạn" mở ra trang "Not found: /notes/edit//…" (mã ghi chú rỗng). Rời rồi mở lại thì dùng được. Không riêng bản release.
-- **Lỗi:** bật quyền thông báo ngay trong app không đặt lịch cho các nhắc đã có; ra nền rồi vào lại cũng không. Tắt hẳn rồi mở lại mới có báo thức. Không riêng bản release.
+- **Lỗi (đã sửa, PR #832):** trong ghi chú vừa tạo, chip Tệp đính kèm, Ảnh, "Việc có hạn" mở ra trang "Not found: /notes/edit//…" (mã ghi chú rỗng). Rời rồi mở lại thì dùng được. Không riêng bản release.
+- **Lỗi (đã sửa, PR #833):** bật quyền thông báo ngay trong app không đặt lịch cho các nhắc đã có; ra nền rồi vào lại cũng không. Tắt hẳn rồi mở lại mới có báo thức. Không riêng bản release.
 - Ô tiêu đề ghi chú mới không tự nhận con trỏ dù màn ghi "Cursor starts in the title". Chưa so với bản debug.
 - Chế độ "chỉ máy này": tệp đính kèm ghi "đang chờ có mạng để tải lên" dù không có tài khoản nào để tải. Chưa so với bản debug.
 
 ## Chưa thử
 
-- Bấm thông báo của việc trên APK có Q404.
 - Liên kết mời: bản thử trộn Dart `prod` với scheme `staging` nên app bỏ qua liên kết.
 - Màn chỉ dành cho debug: chưa rà đủ từng màn.
 - iOS: Simulator không chạy được bản release lẫn profile (Flutter từ chối build), nên tiêu chí "bản profile cho iOS" cần máy thật.
