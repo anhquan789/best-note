@@ -148,6 +148,20 @@ void main() {
           final due = DateTime.fromMillisecondsSinceEpoch(int.parse(rid.split('@')[1]), isUtc: true);
           say('múi giờ ${c.read(viewerTzProvider)}; nhắc lúc ${due.toIso8601String()}');
         }
+      } else if (phase == 'move') {
+        // Q402: dời việc vừa nhắc sang 5 ngày sau; thông báo đã hiện vẫn nằm đó, chạm vào phải mở ngày MỚI.
+        final t = (await c.read(tasksProvider.future)).tasks.firstWhere((t) => t.title == 'Nhắc sau khi tắt app');
+        final d = DateTime(now.year, now.month, now.day + 5);
+        await tasks.edit(t.id, day: d);
+        await run(3);
+        say('đã dời việc sang ${d.year}-${d.month}-${d.day}; đã hiện: ${await shown()}');
+      } else if (phase == 'wait') {
+        // App chạy nền chờ người (hoặc script) chạm thông báo.
+        say('đang chờ chạm, ở ${where()}');
+        for (var i = 0; i < 180 && !where().startsWith('/calendar/day'); i++) {
+          await run(1);
+        }
+        say('sau khi chạm thông báo app ở: ${where()}');
       } else if (phase == 'check') {
         await run(3);
         say('đã hiện: ${await shown()}');
@@ -156,7 +170,7 @@ void main() {
         await run(8);
         say('sau khi chạm thông báo app ở: ${where()}');
       } else {
-        fail('qa_phase.txt phải ghi ask, denied, fire, later, check, tz hoặc tapped');
+        fail('qa_phase.txt phải ghi ask, denied, fire, later, check, move, wait, tz hoặc tapped');
       }
     }
     say('XONG');
