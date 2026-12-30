@@ -42,11 +42,20 @@ final reminderSchedulerProvider = Provider<ReminderScheduler?>((ref) => ref.watc
 
 final reminderPermissionServiceProvider = Provider<ReminderPermissionService?>((ref) => !ref.watch(allowFakeRemindersProvider) ? LocalNotificationPermissionService(ref.watch(notificationsGatewayProvider), store: PrefsAskedStore(ref.watch(sharedPreferencesProvider))) : FakeReminderPermissionService(ReminderPermission.notDetermined, afterSettings: ReminderPermission.granted, interactive: true));
 
+/// Tăng mỗi khi quyền thông báo CÓ THỂ đã đổi (cấp trong app, quay lại từ Cài đặt của máy) để lịch nhắc được lập lại.
+final reminderPermissionEpochProvider = NotifierProvider<ReminderPermissionEpoch, int>(ReminderPermissionEpoch.new);
+
+class ReminderPermissionEpoch extends Notifier<int> {
+  @override
+  int build() => 0;
+  void bump() => state++;
+}
+
 /// null khi lời nhắc chưa khả dụng.
 final reminderCoordinatorProvider = Provider<ReminderCoordinator?>((ref) {
   final scheduler = ref.watch(reminderSchedulerProvider), permission = ref.watch(reminderPermissionServiceProvider);
   if (scheduler == null || permission == null) return null;
-  return ReminderCoordinator(scheduler: scheduler, gate: ReminderPermissionGate(permission));
+  return ReminderCoordinator(scheduler: scheduler, gate: ReminderPermissionGate(permission), onGranted: () => ref.read(reminderPermissionEpochProvider.notifier).bump());
 });
 
 /// Lời nhắc có chạy được không; false thì giao diện ghi rõ "chưa khả dụng" thay vì để người dùng đặt lời nhắc không bao giờ đến.
@@ -92,6 +101,7 @@ final reminderAutoSyncProvider = Provider<void>((ref) {
   }
 
   // watch (không phải listen): mỗi lần lịch đổi provider dựng lại nên chạy lại đồng bộ.
+  ref.watch(reminderPermissionEpochProvider); // vừa được cấp quyền thì đặt các nhắc đã có
   ref.watch(noteLockSettingsProvider); // khóa/mở khóa ghi chú thì lập lịch lại để che/hiện nội dung nhắc
   ref.watch(viewerTzProvider); // đổi múi giờ thì nhắc theo ngày (cả ngày, việc chỉ có ngày, giờ yên lặng) phải đặt lại
   ref.watch(localeProvider); // đổi ngôn ngữ thì lập lịch lại để nội dung thông báo theo ngôn ngữ mới
