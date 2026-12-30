@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../state/app_state.dart';
 import '../state/prefs.dart';
 import '../state/today.dart';
+import '../../data/providers/reminder_providers.dart' show reminderPermissionEpochProvider;
 
 /// Đặt một lần ở gốc app: mỗi đầu phút và khi mở lại từ nền thì đọc lại múi giờ máy và kiểm xem đã sang ngày mới chưa.
 /// Hẹn giờ nằm ở widget nên tự hủy cùng cây widget; ở nền thì dừng.
@@ -51,6 +52,7 @@ class _DayWatcherState extends ConsumerState<DayWatcher> with WidgetsBindingObse
     if (state == AppLifecycleState.resumed) {
       ref.read(deviceTzProvider.notifier).refresh(); // máy có thể vừa đổi múi giờ
       ref.read(dayProvider.notifier).refresh();
+      ref.read(reminderPermissionEpochProvider.notifier).bump(); // quyền thông báo có thể vừa được bật trong Cài đặt của máy
       _schedule();
     } else if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
       _timer?.cancel();
