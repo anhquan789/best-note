@@ -39,7 +39,7 @@ flutter build apk --release --flavor staging -t lib/main_prod.dart
 | Thu quyền, đổi giờ, cấp quyền **bên ngoài app** rồi quay lại (#833) | Đạt | Lúc còn ở nền vẫn là báo thức cũ; quay lại thì đổi sang giờ mới |
 | Nhắc việc khi app đã bị hệ điều hành đóng | Đạt | Giờ đích 00:47, thấy lúc 00:48:22 |
 | Bấm thông báo nhắc việc (#830) | Đạt | Màn Ngày, việc hiện ở giờ hạn |
-| Log lỗi thiếu lớp/tài nguyên | Không thấy | Lọc `ClassNotFound`, `NoClassDef`, `Resources.NotFound`, `FATAL EXCEPTION`, `E flutter`, `PlatformException`, `MissingPlugin` |
+| Log máy | Xem một phần | Giữa đợt, lọc `E flutter`, `PlatformException`, `FATAL` không thấy gì; đợt này không lọc lỗi thiếu lớp hay tài nguyên (hai đợt trước không thấy) |
 
 Không cần thêm quy tắc giữ mã R8 cho các luồng trên.
 
