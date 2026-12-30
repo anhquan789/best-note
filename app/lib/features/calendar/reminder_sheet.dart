@@ -144,11 +144,11 @@ class _ReminderSheetState extends State<ReminderSheet> {
           padding: EdgeInsets.only(left: AppTokens.d14, right: edit ? 0 : AppTokens.d14),
           decoration: BoxDecoration(color: t.primarySoft, borderRadius: BorderRadius.circular(AppTokens.rPill)),
           child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Text(reminderLabel(m), style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
+            Text(reminderLabel(m, context.l10n), style: ts(t.primary, AppTokens.tSm, w: FontWeight.w700)),
             if (edit)
               Semantics(
                 button: true,
-                label: '${context.l10n.calReminderRemove} ${reminderLabel(m)}',
+                label: '${context.l10n.calReminderRemove} ${reminderLabel(m, context.l10n)}',
                 child: GestureDetector(
                   key: Key('rm-rm-$m'),
                   behavior: HitTestBehavior.opaque,
@@ -167,7 +167,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
         child: Row(children: [
           AppIcon.sm('bell', color: past ? t.ink3 : t.primary),
           const SizedBox(width: AppTokens.s3),
-          Expanded(child: Text('${reminderLabel(m)} · ${_fire(m)}', style: ts(past ? t.ink3 : t.ink, AppTokens.tSm))),
+          Expanded(child: Text('${reminderLabel(m, context.l10n)} · ${_fire(m)}', style: ts(past ? t.ink3 : t.ink, AppTokens.tSm))),
           if (past) Text(context.l10n.calReminderPast, style: ts(t.ink3, AppTokens.tXs, w: FontWeight.w700)),
         ]),
       );
@@ -179,7 +179,7 @@ class _ReminderSheetState extends State<ReminderSheet> {
         if (!edit) ...[NoteBox(icon: 'lock', text: context.l10n.calReminderLocked), const SizedBox(height: AppTokens.s3)],
         Text(context.l10n.calReminderBefore, style: ts(t.ink2, AppTokens.tSm, w: FontWeight.w600)),
         const SizedBox(height: AppTokens.s2),
-        Wrap(spacing: 8, runSpacing: 8, children: [for (final m in _presets) chip('rm-chip-$m', reminderLabel(m), _sel.contains(m), () => _toggle(m), check: true, m: m)]),
+        Wrap(spacing: 8, runSpacing: 8, children: [for (final m in _presets) chip('rm-chip-$m', reminderLabel(m, context.l10n), _sel.contains(m), () => _toggle(m), check: true, m: m)]),
         if (edit) ...[
           const SizedBox(height: AppTokens.s3),
           Container(

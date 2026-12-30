@@ -616,7 +616,7 @@ class _EditFormState extends ConsumerState<_EditForm> with CloseWhenShown {
                           trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                             AppIcon.sm('bell', color: t.ink3),
                             const SizedBox(width: AppTokens.s2),
-                            Flexible(child: Text(!remindersAvailable ? context.l10n.calRemindersUnavailable : (_reminders.isEmpty ? context.l10n.calNoReminders : _reminders.map(reminderLabel).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600))),
+                            Flexible(child: Text(!remindersAvailable ? context.l10n.calRemindersUnavailable : (_reminders.isEmpty ? context.l10n.calNoReminders : _reminders.map((m) => reminderLabel(m, context.l10n)).join(', ')), key: const Key('edit-reminders-summary'), style: ts(_reminders.isEmpty || !remindersAvailable ? t.ink3 : t.ink, AppTokens.tBody, w: FontWeight.w600))),
                           ]),
                           onTap: _busy ? null : _pickReminders,
                         ),
