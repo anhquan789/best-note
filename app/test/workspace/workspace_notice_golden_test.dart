@@ -1,3 +1,4 @@
+import 'package:best_note/core/state/app_state.dart' show clockProvider;
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/core/widgets/workspace_notice_host.dart';
 import 'package:best_note/data/providers/workspace_guard_providers.dart';
@@ -19,7 +20,7 @@ void main() {
     testWidgets('thông báo mất không gian (${dark ? 'tối' : 'sáng'})', (tester) async {
       await tester.binding.setSurfaceSize(const Size(402, 874));
       addTearDown(() => tester.binding.setSurfaceSize(null));
-      final c = ProviderContainer();
+      final c = ProviderContainer(overrides: [clockProvider.overrideWithValue(() => DateTime(2026, 12, 30, 10))]);
       addTearDown(c.dispose);
       await tester.pumpWidget(UncontrolledProviderScope(
         container: c,

@@ -9,8 +9,8 @@ Bài thử: `app/integration_test/reminders_test.dart`; script: `app/scripts/dev
 |---|---|---|---|
 | Đặt nhắc cho việc và sự kiện → thông báo hiện, đúng tiêu đề | Đạt | Đạt, **muộn khoảng 1,5 đến 2,5 phút** | Thông báo chỉ có tiêu đề (chủ ý). Độ muộn xem mục dưới. |
 | Đánh dấu xong, xóa, dời sang ngày khác → nhắc cũ không hiện | Đạt | Đạt | Cả việc và sự kiện; danh sách đang chờ của hệ điều hành cập nhật ngay. |
-| Bấm thông báo (app đã tắt) mở đúng mục | Đạt (sự kiện; việc → đúng ngày hạn) | Đạt (sự kiện → chi tiết; việc → đúng ngày hạn) | Q402: việc đã dời 5 ngày sau khi thông báo hiện, bấm vào mở ngày mới (2026-12-30). |
-| Bấm thông báo của việc khi app chạy nền | Chưa thử | Đạt | Mở lịch đúng ngày hạn. |
+| Bấm thông báo (app đã tắt) mở đúng mục | Đạt (sự kiện; việc → màn "Ngày" của ngày hạn) | Đạt (sự kiện → chi tiết; việc → màn "Ngày") | Q404: việc đã dời 5 ngày sau khi thông báo hiện; màn mở ngày mới (2027-01-04) và thấy tên việc. |
+| Bấm thông báo của việc khi app chạy nền | Đạt | Đạt | Mở màn "Ngày", thấy tên việc (Q404). |
 | Tắt app rồi vẫn nhắc | Đạt | Đạt | Android tắt bằng `am kill` (như bị hệ điều hành dọn). |
 | Khởi động lại máy ảo Android | — | Đạt | Nhắc hiện mà không mở app. |
 | Đổi múi giờ (Asia/Ho_Chi_Minh → Asia/Tokyo), việc chỉ có ngày | Đạt | Đạt | Giờ nhắc dời về 9:00 múi giờ mới khi mở app. |
@@ -23,7 +23,6 @@ Bài thử: `app/integration_test/reminders_test.dart`; script: `app/scripts/dev
 ## Nên biết
 
 - **Android nhắc muộn**: app dùng báo thức không chính xác (`inexactAllowWhileIdle`, để khỏi xin quyền riêng). Đo được thông báo đã có sau giờ đích 96, 118 và 138 giây. Máy thật ở chế độ tiết kiệm pin có thể muộn hơn. Nếu cần đúng phút thì phải xin quyền báo thức chính xác: quyết định sản phẩm.
-- **Lịch ngày chỉ vẽ sự kiện, không vẽ việc**: bấm thông báo của việc mở đúng ngày hạn (Q402) nhưng trên màn không thấy việc đó. Hiện việc trên lịch ngày, hoặc mở màn khác, là quyết định sản phẩm.
 - **Đổi múi giờ khi app đang tắt** (suy từ mã, chưa thử): lịch đã đặt giữ nguyên thời điểm UTC cho tới khi mở lại app.
 - **Buộc dừng trong Cài đặt Android** (chưa thử): theo cách Android hoạt động thì báo thức bị hủy cho tới khi mở lại app.
 
