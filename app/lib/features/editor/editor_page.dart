@@ -458,7 +458,9 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     final tz = ref.watch(viewerTzProvider);
     final labels = ref.watch(calendarLabelsProvider);
     // Quyền bị hạ lúc ngoại tuyến: thao tác sửa bị từ chối, bản nháp vẫn giữ trên máy.
-    final rejected = widget.args.isNew ? null : ref.watch(noteRejectedProvider(widget.args.noteId)).asData?.value;
+    // Theo mã THẬT của ghi chú: ghi chú vừa tạo chưa có mã ở đường dẫn.
+    final savedId = st.asData?.value.persisted ?? false ? st.asData!.value.doc.id : widget.args.noteId;
+    final rejected = savedId.isEmpty ? null : ref.watch(noteRejectedProvider(savedId)).asData?.value;
     // Ghi chú đổi (tích/đổi chữ) thì kéo trạng thái về các việc đã giao từ nó (chỉ khi danh sách việc đã tải).
     ref.listen(editorProvider(widget.args), (prev, next) {
       final d = next.asData?.value.doc;
@@ -654,14 +656,14 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
                   ? SingleChildScrollView(child: body)
                   : isLong && doc != null
                       ? _longBody(doc, head: [
-                          if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
+                          if (!canEdit && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
                           ...headOf(doc),
                         ], rowFor: rowFor)
                       : SingleChildScrollView(
                       controller: _scroll,
                       padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s3, AppTokens.s4, AppTokens.s4),
                       child: Column(children: [
-                        if (!canEdit && !widget.args.isNew && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
+                        if (!canEdit && rejected != null) _RejectedCard(change: rejected, onCopy: () => _copyDraft(rejected), onDetails: () => context.push('/notes/sync/rejected/${rejected.opId}')),
                         Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(AppTokens.s4),
