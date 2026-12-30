@@ -518,13 +518,13 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     final prefs = ref.watch(notesPrefsProvider);
     // Luồng bình luận ĐANG MỞ theo khối (đã xử lý/đã xóa hết không đánh dấu). Chỉ dùng cho ghi chú đã lưu.
     final persisted = state?.persisted ?? false;
-    final threads = persisted ? ref.watch(commentThreadsProvider(widget.args.noteId)).asData?.value ?? const <CommentThread>[] : const <CommentThread>[];
+    final threads = persisted ? ref.watch(commentThreadsProvider(state!.doc.id)).asData?.value ?? const <CommentThread>[] : const <CommentThread>[];
     final openByBlock = <String, List<CommentThread>>{};
     for (final th in threads) {
       if (!th.resolved && !th.isEmpty) (openByBlock[th.blockId] ??= []).add(th);
     }
     final commentsOn = ref.watch(entryAvailableProvider(Entry.comments));
-    void openComments(List<CommentThread> ts) => context.push(ts.length == 1 ? '/notes/edit/${widget.args.noteId}/comments/${ts.first.id}' : '/notes/edit/${widget.args.noteId}/comments');
+    void openComments(List<CommentThread> ts) => context.push(ts.length == 1 ? '/notes/edit/${state!.doc.id}/comments/${ts.first.id}' : '/notes/edit/${state!.doc.id}/comments');
     Widget rowFor(NoteDocument doc, DocBlock b, {bool compact = false}) {
       if (b.isTable) {
         return KeyedSubtree(
@@ -600,11 +600,11 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     }
 
     List<Widget> headOf(NoteDocument doc) => [
-        if (state?.persisted ?? false) PresenceBar(noteId: widget.args.noteId),
-        if (state?.persisted ?? false) EventNoteHeader(noteId: widget.args.noteId),
-        if (state?.persisted ?? false) EventDeletedCard(noteId: widget.args.noteId),
+        if (state?.persisted ?? false) PresenceBar(noteId: doc.id),
+        if (state?.persisted ?? false) EventNoteHeader(noteId: doc.id),
+        if (state?.persisted ?? false) EventDeletedCard(noteId: doc.id),
         if (stats != null) _ReadBadges(stats: stats),
-        if (state?.persisted ?? false) _AttachChips(noteId: widget.args.noteId, hasTasks: doc.blocks.any((b) => b.kind == DocBlockKind.task)),
+        if (state?.persisted ?? false) _AttachChips(noteId: doc.id, hasTasks: doc.blocks.any((b) => b.kind == DocBlockKind.task)),
         if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
         TextField(
           controller: _title,
