@@ -62,16 +62,17 @@ ReminderCoordinator _coordinator(FakeReminderScheduler s) => ReminderCoordinator
 void main() {
   setUpAll(loadTestFonts);
 
-  test('giờ yên lặng: đổi múi giờ thì lời nhắc đã dời được đặt lại theo giờ mới, không trùng', () async {
-    // 23:00 Hà Nội = 01:00 hôm sau ở Tokyo: nằm trong giờ yên lặng ở cả hai nơi, hết yên lặng 07:00 địa phương.
-    final event = CalendarEvent.timed(id: 'e', title: 'Họp', startUtc: DateTime.utc(2026, 11, 3, 3), endUtc: DateTime.utc(2026, 11, 3, 4), tz: hanoi, reminders: const [660]);
+  test('giờ yên lặng: đổi múi giờ thì lời nhắc được đặt lại đúng kiểu (kêu hay im), giữ giờ, không trùng', () async {
+    // 21:00 Hà Nội (ngoài giờ yên lặng) = 23:00 ở Tokyo (trong giờ yên lặng).
+    final event = CalendarEvent.timed(id: 'e', title: 'Họp', startUtc: DateTime.utc(2026, 11, 3, 3), endUtc: DateTime.utc(2026, 11, 3, 4), tz: hanoi, reminders: const [780]);
     final prefs = const NotificationPrefs().withQuiet(const QuietHours(enabled: true, start: 22, end: 7));
     final s = FakeReminderScheduler();
     final c = _coordinator(s);
-    await c.sync([event], now: DateTime.utc(2026, 11, 1), viewerTz: hanoi, prefs: prefs);
-    expect(s.scheduledReminders.single.fireAtUtc, utcFromWall(DateTime(2026, 11, 3, 7), hanoi));
-    await c.sync([event], now: DateTime.utc(2026, 11, 1), viewerTz: tokyo, prefs: prefs);
-    expect(s.scheduledReminders.single.fireAtUtc, utcFromWall(DateTime(2026, 11, 3, 7), tokyo));
+    for (final (zone, silent) in [(hanoi, false), (tokyo, true), (hanoi, false)]) {
+      await c.sync([event], now: DateTime.utc(2026, 11, 1), viewerTz: zone, prefs: prefs);
+      final r = s.scheduledReminders.single;
+      expect((r.fireAtUtc, r.silent), (utcFromWall(DateTime(2026, 11, 2, 21), hanoi), silent), reason: zone);
+    }
   });
 
   test('đổi múi giờ máy khi app đang mở: sự kiện cả ngày được đặt lại 09:00 giờ địa phương mới', () async {
