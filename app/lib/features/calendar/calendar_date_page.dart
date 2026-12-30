@@ -35,9 +35,12 @@ import '../../l10n/l10n.dart';
 /// TODO(SCR-DAY-ASSIGN): kéo thả việc vào dòng thời gian, giao việc, việc có hạn (SCR-DAY-DUE),
 /// xóa việc, vuốt ngang đổi ngày.
 class CalendarDatePage extends StatelessWidget {
-  const CalendarDatePage({super.key, required this.day, this.scenario = ''});
+  const CalendarDatePage({super.key, required this.day, this.scenario = '', this.jump = ''});
   final DateTime day;
   final String scenario;
+
+  /// Đổi giá trị = một lần "nhảy tới" mới (chạm thông báo): màn đang mở chọn lại [day].
+  final String jump;
 
   static const _scenarios = {
     'empty': FakeCalendarScenario.empty,
@@ -49,14 +52,15 @@ class CalendarDatePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = _scenarios[scenario];
-    if (!kDebugMode || s == null) return _DateView(day: day);
-    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _DateView(day: day));
+    if (!kDebugMode || s == null) return _DateView(day: day, jump: jump);
+    return ProviderScope(overrides: [calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository(s))], child: _DateView(day: day, jump: jump));
   }
 }
 
 class _DateView extends ConsumerStatefulWidget {
-  const _DateView({required this.day});
+  const _DateView({required this.day, required this.jump});
   final DateTime day;
+  final String jump;
 
   @override
   ConsumerState<_DateView> createState() => _DateViewState();
@@ -64,6 +68,12 @@ class _DateView extends ConsumerStatefulWidget {
 
 class _DateViewState extends ConsumerState<_DateView> {
   late DateTime _day = dayOf(widget.day);
+
+  @override
+  void didUpdateWidget(_DateView old) {
+    super.didUpdateWidget(old);
+    if (widget.jump != old.jump || !sameDay(widget.day, old.day)) _day = dayOf(widget.day);
+  }
 
   void _shift(int n) => setState(() => _day = addDays(_day, n));
 

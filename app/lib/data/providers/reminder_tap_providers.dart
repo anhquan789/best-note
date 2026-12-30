@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/router/app_router.dart';
-import '../../core/state/app_state.dart' show viewerTzProvider;
+import '../../core/state/app_state.dart' show clockProvider, viewerTzProvider;
+import '../../core/state/now.dart' show viewerWall;
+import '../../core/state/prefs.dart' show profileTzProvider;
 import '../../core/utils/calendar_dates.dart';
 import '../local/local_workspace_store.dart' show localWorkspaceId;
 import '../reminders/local_notifications.dart';
@@ -45,7 +47,7 @@ Future<ReminderTapNotice?> _switchForReminder(Ref ref, String target) async {
   }
 }
 
-/// Lịch ngày đúng ngày hạn HIỆN TẠI của việc (Q402). Việc đã xóa, không đọc được: lịch hôm nay.
+/// Màn "Ngày" (có danh sách việc) của ngày hạn HIỆN TẠI (Q402, Q404). Việc đã xóa, không đọc được: hôm nay.
 /// `j` khác nhau mỗi lần chạm để màn đang mở cũng nhảy lại đúng ngày.
 Future<String> _taskDayRoute(Ref ref, String? payload) async {
   DateTime? day;
@@ -56,8 +58,8 @@ Future<String> _taskDayRoute(Ref ref, String? payload) async {
       day = (await (repo as TaskLookup).find(id))?.dayIn(ref.read(viewerTzProvider));
     } catch (_) {}
   }
-  final jump = DateTime.now().microsecondsSinceEpoch;
-  return '/calendar/day?${day == null ? '' : 'd=${dateKey(day)}&'}j=$jump';
+  day ??= viewerWall(ref.read(clockProvider)(), ref.read(profileTzProvider));
+  return '/calendar/date/${dateKey(day)}?j=${DateTime.now().microsecondsSinceEpoch}';
 }
 
 /// Xử lý một lần chạm thông báo nhắc: payload lạ bị bỏ; nhắc của không gian khác không gian đang mở thì chuyển sang đúng không gian

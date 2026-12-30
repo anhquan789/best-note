@@ -158,17 +158,18 @@ void main() {
       } else if (phase == 'wait') {
         // App chạy nền chờ người (hoặc script) chạm thông báo.
         say('đang chờ chạm, ở ${where()}');
-        for (var i = 0; i < 180 && !where().startsWith('/calendar/day'); i++) {
+        for (var i = 0; i < 180 && !where().startsWith('/calendar/date'); i++) {
           await run(1);
         }
-        say('sau khi chạm thông báo app ở: ${where()}');
+        await run(3);
+        say('sau khi chạm thông báo app ở: ${where()}; thấy tên việc: ${find.text('Nhắc sau khi tắt app').evaluate().length}');
       } else if (phase == 'check') {
         await run(3);
         say('đã hiện: ${await shown()}');
         say('đang chờ: ${await pending()}');
       } else if (phase == 'tapped') {
         await run(8);
-        say('sau khi chạm thông báo app ở: ${where()}');
+        say('sau khi chạm thông báo app ở: ${where()}; thấy tên việc: ${find.text('Nhắc sau khi tắt app').evaluate().length}');
       } else {
         fail('qa_phase.txt phải ghi ask, denied, fire, later, check, move, wait, tz hoặc tapped');
       }
