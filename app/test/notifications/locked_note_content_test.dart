@@ -147,7 +147,8 @@ void main() {
     test('kết hợp với lựa chọn thông báo: vẫn che nội dung và áp giờ yên lặng', () {
       final late = DayTask.timed(id: 't9', title: secretTitle, dueUtc: DateTime.utc(2026, 12, 10, 23), tz: vn, noteId: 'secret', remindMinutes: 0); // 06:00 giờ VN ngày 11 = trong giờ yên lặng
       final p = planAllReminders(const [], [late], now: now, viewerTz: vn, prefs: const NotificationPrefs(), hiddenNoteIds: {'secret'});
-      expect(p, isEmpty, reason: 'sự kiện bắt đầu ngay trong giờ yên lặng nên bỏ');
+      expect(p.single.title, isNot(secretTitle));
+      expect(p.single.silent, isTrue, reason: 'đến trong giờ yên lặng nên im lặng, không bỏ');
     });
   });
 }
