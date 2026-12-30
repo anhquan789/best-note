@@ -1,5 +1,6 @@
 // Mức nhắc theo ngôn ngữ đang chọn, ở bảng chọn nhắc và dòng tóm tắt của form sự kiện (thấy trên bản phát hành, Q405).
-import 'package:best_note/core/state/app_state.dart' show clockProvider;
+import 'package:best_note/core/models/workspace_role.dart';
+import 'package:best_note/core/state/app_state.dart' show clockProvider, currentRoleProvider, localeProvider, CurrentRoleNotifier;
 import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/fake/fake_reminder_permission_service.dart';
@@ -13,6 +14,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+class _Owner extends CurrentRoleNotifier {
+  @override
+  WorkspaceRole build() => WorkspaceRole.owner;
+}
+
 void main() {
   for (final (lang, ten, hour) in [('en', '10 min', '1 hour'), ('ja', '10分', '1時間')]) {
     testWidgets('$lang: chip, thẻ đã chọn, dòng xem trước và tóm tắt không còn tiếng Việt', (tester) async {
@@ -25,6 +31,8 @@ void main() {
       await tester.pumpWidget(ProviderScope(
         overrides: [
           calendarRepositoryProvider.overrideWithValue(FakeCalendarRepository()),
+          localeProvider.overrideWithValue(Locale(lang)),
+          currentRoleProvider.overrideWith(_Owner.new),
           clockProvider.overrideWithValue(() => DateTime(2026, 10, 26, 10, 40)),
           reminderPermissionServiceProvider.overrideWithValue(FakeReminderPermissionService(ReminderPermission.granted)),
         ],
