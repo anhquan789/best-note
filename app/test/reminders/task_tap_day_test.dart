@@ -87,6 +87,14 @@ void main() {
     expect(day(), '2026-12-24');
   });
 
+  test('thông báo im lặng trong giờ yên lặng (id có @s) cũng mở đúng ngày của việc (Q407)', () async {
+    final c = make();
+    final t = _dated('note-1:block-2', DateTime(2027, 1, 4));
+    await c.read(tasksRepositoryProvider).create(t);
+    await tap(c, encodePayload(taskReminder(t, viewerTz: 'Asia/Ho_Chi_Minh')!.asSilent()));
+    expect(day(), '2027-01-04');
+  });
+
   test('việc đã xóa hoặc payload không có id việc: mở ngày hôm nay, không lỗi', () async {
     final c = make();
     for (final p in [_payload(_dated('gone', DateTime(2026, 12, 31))), '{"rid":"x","route":"/calendar/day"}', '{"route":"/calendar/day"}']) {
