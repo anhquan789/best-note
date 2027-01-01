@@ -611,6 +611,8 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
         TextField(
           controller: _title,
           readOnly: !canEdit,
+          // Ghi chú trống mới: con trỏ bắt đầu ở tiêu đề (Q409). Chỉ một lần lúc mở, quay lại hay xoay máy không giật bàn phím.
+          autofocus: canEdit && widget.args.noteId.isEmpty && widget.args.start == 'blank',
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
           onChanged: (v) {
