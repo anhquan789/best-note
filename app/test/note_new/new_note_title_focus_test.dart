@@ -85,4 +85,19 @@ void main() {
     await tester.pump(const Duration(milliseconds: 600));
     expect(titleHasFocus(tester), isFalse, reason: 'quay lại');
   });
+
+  testWidgets('bàn phím đã ẩn mà con trỏ còn ở tiêu đề: mở màn khác rồi quay lại không bật bàn phím', (tester) async {
+    final c = await pumpApp(tester, WorkspaceRole.editor);
+    await go(tester, c, '/notes/editor?start=blank');
+    tester.testTextInput.hide(); // như bấm nút quay lại của Android: bàn phím ẩn, con trỏ vẫn còn
+    final nav = Navigator.of(tester.element(find.byType(EditorPage)));
+    nav.push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    nav.pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(titleHasFocus(tester), isFalse);
+    expect(tester.testTextInput.isVisible, isFalse);
+  });
 }
