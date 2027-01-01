@@ -4,10 +4,11 @@ import '../reminders/notifications_gateway.dart';
 
 /// Thông báo đã lên lịch ở cổng giả; [body] luôn null (thông báo chỉ có tiêu đề).
 class ScheduledNotification {
-  const ScheduledNotification({required this.id, required this.title, required this.fireAtUtc, required this.payload, this.body});
+  const ScheduledNotification({required this.id, required this.title, required this.fireAtUtc, required this.payload, this.body, this.silent = false});
   final int id;
   final String title, payload;
   final String? body;
+  final bool silent;
   final DateTime fireAtUtc;
 }
 
@@ -42,8 +43,8 @@ class FakeNotificationsGateway implements NotificationsGateway {
       ];
 
   @override
-  Future<void> schedule({required int id, required String title, required DateTime fireAtUtc, required String payload}) async {
-    _items[id] = ScheduledNotification(id: id, title: title, fireAtUtc: fireAtUtc, payload: payload);
+  Future<void> schedule({required int id, required String title, required DateTime fireAtUtc, required String payload, bool silent = false}) async {
+    _items[id] = ScheduledNotification(id: id, title: title, fireAtUtc: fireAtUtc, payload: payload, silent: silent);
   }
 
   @override

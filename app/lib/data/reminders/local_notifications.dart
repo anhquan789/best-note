@@ -44,8 +44,8 @@ Map<String, dynamic>? _decode(String? payload) {
   }
 }
 
-// `task:<id>@<giờ xảy ra>@<số phút>@<dấu nội dung>[@q<giờ nhắc>]`, xem `Reminder.id`.
-final _taskRid = RegExp(r'^task:(.+?)@-?\d+@\d+@[0-9a-f]{8}(@q-?\d+)?$');
+// `task:<id>@<giờ xảy ra>@<số phút>@<dấu nội dung>[@q<giờ nhắc>][@s]`, xem `Reminder.id` và `Reminder.asSilent`.
+final _taskRid = RegExp(r'^task:(.+?)@-?\d+@\d+@[0-9a-f]{8}(@q-?\d+)?(@s)?$');
 
 /// Id việc của thông báo nhắc việc, đọc từ `rid` nên thông báo đặt từ bản cũ cũng có; null nếu không phải nhắc việc.
 String? taskIdForPayload(String? payload) {
@@ -81,7 +81,7 @@ class LocalNotificationScheduler implements ReminderScheduler {
   @override
   Future<void> schedule(Reminder r) async {
     await gateway.initialize();
-    await gateway.schedule(id: notificationIdOf(r.id), title: r.title, fireAtUtc: r.fireAtUtc.toUtc(), payload: encodePayload(r));
+    await gateway.schedule(id: notificationIdOf(r.id), title: r.title, fireAtUtc: r.fireAtUtc.toUtc(), payload: encodePayload(r), silent: r.silent);
   }
 
   @override

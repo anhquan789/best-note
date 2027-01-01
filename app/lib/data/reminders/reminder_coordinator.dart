@@ -56,10 +56,7 @@ List<Reminder> planAllReminders(List<CalendarEvent> events, List<DayTask> tasks,
   final lockedTitle = (l10n ?? viLocalizations()).reminderLockedTitle;
   final safeTasks = [for (final t in tasks) t.noteId.isNotEmpty && hiddenNoteIds.contains(t.noteId) ? t.copyWith(title: lockedTitle) : t];
   var all = [...planEventReminders(events, now: now, viewerTz: viewerTz, limit: limit), ...planTaskReminders(safeTasks, now: now, viewerTz: viewerTz, limit: limit)];
-  if (prefs != null) {
-    final natural = {for (final r in all) r.id: r.fireAtUtc};
-    all = [for (final r in applyNotificationPrefs(all, prefs, viewerTz: viewerTz)) r.fireAtUtc == natural[r.id] ? r : r.keyedByFireTime()];
-  }
+  if (prefs != null) all = applyNotificationPrefs(all, prefs, viewerTz: viewerTz);
   all.sort((a, b) {
     final c = a.fireAtUtc.compareTo(b.fireAtUtc);
     return c != 0 ? c : a.id.compareTo(b.id);

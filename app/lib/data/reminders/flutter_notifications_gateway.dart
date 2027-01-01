@@ -7,8 +7,17 @@ import 'package:timezone/timezone.dart' as tz;
 
 import 'notifications_gateway.dart';
 
-/// Kênh thông báo duy nhất của lời nhắc.
+/// Kênh của lời nhắc; bản im lặng là kênh riêng vì Android không cho đổi âm thanh của kênh sau khi đã tạo.
 const _channelId = 'reminders';
+const _silentChannelId = 'reminders_silent';
+
+/// Cách hiện một lời nhắc; [silent] (giờ yên lặng) thì vẫn vào danh sách thông báo nhưng không tiếng, không rung.
+NotificationDetails reminderNotificationDetails({required bool silent}) => NotificationDetails(
+      android: silent
+          ? const AndroidNotificationDetails(_silentChannelId, 'Reminders (silent)', importance: Importance.low, priority: Priority.low, playSound: false, enableVibration: false, silent: true)
+          : const AndroidNotificationDetails(_channelId, 'Reminders', importance: Importance.high, priority: Priority.high),
+      iOS: DarwinNotificationDetails(presentSound: !silent),
+    );
 
 class FlutterNotificationsGateway implements NotificationsGateway {
   final _plugin = FlutterLocalNotificationsPlugin();
@@ -34,14 +43,11 @@ class FlutterNotificationsGateway implements NotificationsGateway {
   Future<List<PendingNotification>> pending() async => [for (final p in await _plugin.pendingNotificationRequests()) PendingNotification(id: p.id, payload: p.payload)];
 
   @override
-  Future<void> schedule({required int id, required String title, required DateTime fireAtUtc, required String payload}) => _plugin.zonedSchedule(
+  Future<void> schedule({required int id, required String title, required DateTime fireAtUtc, required String payload, bool silent = false}) => _plugin.zonedSchedule(
         id: id,
         title: title,
         scheduledDate: tz.TZDateTime.from(fireAtUtc, tz.UTC),
-        notificationDetails: const NotificationDetails(
-          android: AndroidNotificationDetails(_channelId, 'Reminders', importance: Importance.high, priority: Priority.high),
-          iOS: DarwinNotificationDetails(),
-        ),
+        notificationDetails: reminderNotificationDetails(silent: silent),
         // Không dùng báo thức chính xác (cần quyền riêng): có thể lệch vài phút khi máy ở chế độ tiết kiệm pin.
         androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         payload: payload,
