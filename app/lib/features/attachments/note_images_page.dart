@@ -136,6 +136,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
     final t = context.tokens;
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
+    final uploads = ref.watch(fileUploadAvailableProvider);
     final att = ref.watch(attachmentsProvider(widget.noteId));
     final images = [for (final a in att.asData?.value ?? const <NoteAttachment>[]) if (isImageName(a.name)) a];
 
@@ -216,7 +217,7 @@ class _NoteImagesPageState extends ConsumerState<NoteImagesPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(context.l10n.imageOffline, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(uploads ? context.l10n.imageOffline : context.l10n.offlineLocalOnly, style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [

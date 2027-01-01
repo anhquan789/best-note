@@ -23,7 +23,7 @@ import '../../l10n/collab_l10n.dart';
 import '../../core/widgets/sync_text.dart';
 import '../../data/providers/sync_providers.dart';
 
-/// SCR-NOTE-ATTACH (Gói WP-02, lát 1) — Tệp đính kèm của một ghi chú: lưu cục bộ, chờ tải lên khi có mạng (chưa nối Storage).
+/// SCR-NOTE-ATTACH (Gói WP-02, lát 1) — Tệp đính kèm của một ghi chú: lưu cục bộ; chỉ nói tới tải lên khi có nơi tải ([fileUploadAvailableProvider]).
 /// Kiểm cỡ/loại/tên khi thêm; tệp thất bại giữ lại để thử lại. Thêm/gỡ/thử lại từ editor; mọi vai trò xem được danh sách.
 /// Trạng thái: default, rỗng, đang tải, lỗi, ngoại tuyến, chỉ xem. Chưa có nút tải xuống (cần Storage).
 class AttachmentsPage extends ConsumerStatefulWidget {
@@ -87,6 +87,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
     final t = context.tokens;
     final canEdit = ref.watch(currentRoleProvider).canEdit;
     final offline = ref.watch(offlineProvider);
+    final uploads = ref.watch(fileUploadAvailableProvider);
     final att = ref.watch(attachmentsProvider(widget.noteId));
     final title = ref.watch(notesProvider).asData?.value.notes.where((n) => n.id == widget.noteId).firstOrNull?.title ?? context.l10n.attachmentNoteFallback;
     final notifier = ref.read(attachmentsProvider(widget.noteId).notifier);
@@ -117,6 +118,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
               if (i > 0) Divider(height: 1, thickness: 1, color: t.line),
               _Row(
                 a: list[i],
+                uploads: uploads,
                 canEdit: canEdit,
                 onRemove: () => _guard(() => notifier.remove(list[i].id)),
                 onRetry: () => _guard(() => notifier.retry(list[i].id)),
@@ -147,7 +149,7 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
               margin: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s1, AppTokens.s4, AppTokens.s2),
               padding: const EdgeInsets.all(AppTokens.s3),
               decoration: BoxDecoration(color: t.warnSoft, borderRadius: BorderRadius.circular(AppTokens.rMd)),
-              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.attachmentOffline), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
+              child: Row(children: [AppIcon.sm('cloud_off', color: t.warn), const SizedBox(width: AppTokens.s2), Expanded(child: Text(!uploads ? context.l10n.offlineLocalOnly : offlineCopy(context.l10n, ref.watch(syncBlockProvider), context.l10n.attachmentOffline), style: ts(t.warn, AppTokens.tSm, w: FontWeight.w600, h: 1.4)))]),
             ),
           Expanded(
             child: ListView(padding: const EdgeInsets.fromLTRB(AppTokens.s4, AppTokens.s2, AppTokens.s4, AppTokens.s8), children: [
@@ -181,9 +183,9 @@ class _AttachmentsPageState extends ConsumerState<AttachmentsPage> {
 }
 
 class _Row extends StatelessWidget {
-  const _Row({required this.a, required this.canEdit, required this.onRemove, required this.onRetry});
+  const _Row({required this.a, required this.uploads, required this.canEdit, required this.onRemove, required this.onRetry});
   final NoteAttachment a;
-  final bool canEdit;
+  final bool uploads, canEdit;
   final VoidCallback onRemove, onRetry;
 
   @override
@@ -201,7 +203,7 @@ class _Row extends StatelessWidget {
     final size = formatBytes(a.sizeBytes, lang: context.l10n.localeName);
     final (String meta, Color metaColor) = switch (a.status) {
       AttachmentStatus.uploaded => ('$size · ${a.addedBy} · ${a.addedAt.toLocal().day}/${a.addedAt.toLocal().month}', t.ink3),
-      AttachmentStatus.local => ('$size · ${context.l10n.attachmentWaiting}', t.warn),
+      AttachmentStatus.local => uploads ? ('$size · ${context.l10n.attachmentWaiting}', t.warn) : (size, t.ink3),
       AttachmentStatus.failed => (context.l10n.attachmentFailed, t.danger),
     };
     return Container(

@@ -29,6 +29,10 @@ final attachmentsRepositoryProvider = Provider<AttachmentsRepository>((ref) {
   return FakeAttachmentsRepository();
 });
 
+/// Có nơi để tải tệp đính kèm lên không. Dữ liệu thật trong máy chưa nối Storage nên không: giao diện không được ghi "chờ tải lên"
+/// hay hứa tự tải. Bản giả (debug/test) mô phỏng đủ các trạng thái.
+final fileUploadAvailableProvider = Provider<bool>((ref) => !ref.watch(useLocalDataProvider));
+
 /// Thư mục kho tệp đính kèm hiện tại (đổi được trong test).
 final attachmentStoreDirProvider = Provider<Future<Directory> Function()>((_) => attachmentsStoreDir);
 
