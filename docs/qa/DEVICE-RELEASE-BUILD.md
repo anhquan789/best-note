@@ -45,7 +45,7 @@ Không cần thêm quy tắc giữ mã R8 cho các luồng trên.
 
 ## Lỗi và điểm cần xem
 
-- **Cần quyết định (chưa sửa):** giờ yên lặng mặc định 22:00–07:00. Màn Thông báo ghi "không tiếng, không rung, thông báo vẫn vào danh sách", nhưng nhắc rơi vào khoảng đó bị dời tới 07:00, hoặc bị **bỏ hẳn** nếu 07:00 đã sau giờ hạn (`quiet_hours_plan.dart`). Ví dụ lúc 00:44 đặt việc hạn 01:02, nhắc trước 15 phút: app hiện "remind 15 minutes before" nhưng không có báo thức nào, cũng không báo gì.
+- **Lỗi (đã sửa, Q407):** nhắc rơi vào giờ yên lặng 22:00–07:00 bị dời hoặc bỏ hẳn mà app không báo. Nay đến đúng giờ, không tiếng, không rung (xem `DEVICE-REMINDERS.md`).
 - **Lỗi (đã sửa, PR #831):** mức nhắc hiện tiếng Việt khi app chạy tiếng Anh.
 - **Lỗi (đã sửa, PR #832):** trong ghi chú vừa tạo, chip Tệp đính kèm, Ảnh, "Việc có hạn" mở ra trang "Not found: /notes/edit//…" (mã ghi chú rỗng). Rời rồi mở lại thì dùng được. Không riêng bản release.
 - **Lỗi (đã sửa, PR #833):** bật quyền thông báo ngay trong app không đặt lịch cho các nhắc đã có; ra nền rồi vào lại cũng không. Tắt hẳn rồi mở lại mới có báo thức. Không riêng bản release.
@@ -55,6 +55,6 @@ Không cần thêm quy tắc giữ mã R8 cho các luồng trên.
 ## Chưa thử
 
 - Liên kết mời: bản thử trộn Dart `prod` với scheme `staging` nên app bỏ qua liên kết.
-- Màn chỉ dành cho debug: chưa rà đủ từng màn.
+- Màn chỉ dành cho debug: rà trong mã (Q407), không có đường dẫn riêng; ba khối "thử/đề xuất" (Cài đặt nhanh, Thiết lập, Gói) bị `releaseModeProvider` chặn, tham số `?state=` bị `kDebugMode` chặn. Chưa bấm kiểm từng màn trên máy.
 - iOS: Simulator không chạy được bản release lẫn profile (Flutter từ chối build), nên tiêu chí "bản profile cho iOS" cần máy thật.
 - Đăng nhập, đồng bộ, Firebase thật; khóa ký thật; máy thật.

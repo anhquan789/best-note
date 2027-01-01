@@ -16,6 +16,15 @@ Bài thử: `app/integration_test/reminders_test.dart`; script: `app/scripts/dev
 | Đổi múi giờ (Asia/Ho_Chi_Minh → Asia/Tokyo), việc chỉ có ngày | Đạt | Đạt | Giờ nhắc dời về 9:00 múi giờ mới khi mở app. |
 | Từ chối quyền → app nói rõ | Đạt | Đạt | Cài đặt > Thông báo hiện "tắt trên máy này" và lối mở lại. |
 
+## Giờ yên lặng (Q407, 31/12/2026)
+
+Giờ yên lặng mặc định 22:00–07:00, thử đúng trong khoảng đó.
+
+| Việc kiểm | iOS | Android | Ghi chú |
+|---|---|---|---|
+| Nhắc trong giờ yên lặng đến đúng giờ đã đặt, app đã đóng | Đạt (đặt 6:28, hiện 6:28) | Đạt (đặt 1:42, hiện 1:45 vì báo thức không chính xác) | iOS: bản debug, `integration_test` bước `later`. Android: bản release. |
+| Không tiếng, không rung | **Chưa kiểm được** trên Simulator; bài test giữ `presentSound: false` | Đạt: kênh `reminders_silent`, `sound=null`, `vibrate=null` | |
+
 ## Lỗi tìm ra
 
 - Android: biểu tượng nhỏ của thông báo hiện thành vòng tròn rỗng vì dùng biểu tượng launcher. Sửa ở PR riêng ([#827](https://github.com/anhquan789/best-note/pull/827)).

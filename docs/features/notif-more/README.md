@@ -3,12 +3,12 @@
 > Nhánh: `feat/notif-more` · Ngày: 2026-12-05 · Gói WP-11 lát 2 (Q31) · PR: sẽ ghi sau khi mở
 
 ## Mục tiêu
-- Lời nhắc **không bao giờ** đến trong giờ yên lặng, kể cả khi đổi giờ mùa hè.
+- Lời nhắc rơi vào giờ yên lặng vẫn đến **đúng giờ đã đặt**, chỉ không tiếng, không rung (Q407, theo prototype `notif-settings.html`); đúng cả khi đổi giờ mùa hè.
 - Màn **Thông báo** (`SCR-NOTIF-LIST`): xem lời mời họp, đổi giờ, @nhắc đến, việc được giao, trả lời; không lộ nội dung khi mất quyền.
 - `SCR-NOTIF-REMINDER` (sheet "Nhắc tôi trước") đã có từ trước, nay được gắn mã màn trong chú thích; `SCR-NOTIF-PUSH` là xem thử trên màn hình khóa đã nằm trong màn giải thích quyền thông báo.
 
 ## Cách hoạt động
-- `data/reminders/quiet_hours_plan.dart`: `applyQuietHours` đổi giờ nhắc rơi vào giờ yên lặng (giờ tường của người xem, đúng qua giờ mùa hè) sang lúc hết giờ yên lặng nếu vẫn kịp trước giờ sự kiện bắt đầu; không kịp (sự kiện cũng bắt đầu trong giờ ngủ) thì bỏ. `applyNotificationPrefs`: loại "lời nhắc" tắt thì không lời nhắc nào.
+- `data/reminders/quiet_hours_plan.dart`: `applyQuietHours` đánh dấu `silent` cho nhắc rơi vào giờ yên lặng (giờ tường của người xem); không dời, không bỏ. `applyNotificationPrefs`: loại "lời nhắc" tắt thì không lời nhắc nào. Android dùng kênh `reminders_silent` (không âm thanh, không rung, mức thấp; âm thanh của kênh không đổi được sau khi tạo), iOS đặt `presentSound: false`. Id nhắc im lặng khác bản kêu nên bật/tắt/đổi giờ yên lặng thì lịch được đặt lại.
 - `planAllReminders(..., prefs:)` áp lựa chọn đó; `reminderAutoSyncProvider` truyền `notificationPrefsProvider` và lập lịch lại khi đổi giờ yên lặng/loại nhắc.
 - `data/notifications/inbox.dart`: sắp xếp, đếm chưa đọc, đánh dấu đã đọc, nhóm Hôm nay/Hôm qua/Trước đó theo ngày của người xem (múi giờ, không phải UTC), lọc theo loại đang bật, `displayText` chỉ trả câu bảo vệ cho mục mất quyền.
 - `NotificationInboxRepository` (bản giả; release báo "chưa khả dụng"), `inboxProvider` (đánh dấu lạc quan, lỗi thì hoàn lại), màn `/notifications` mở từ biểu tượng chuông ở thanh Ghi chú: biểu ngữ ngoại tuyến, "thông báo đẩy đang tắt" + "Cách bật", chạm chấm xanh hoặc vuốt phải để đánh dấu đã đọc, chạm mục mất quyền mở bảng giải thích.
@@ -21,7 +21,7 @@
 | Thông báo | ![](screenshots/inbox-light.png) | ![](screenshots/inbox-dark.png) |
 
 ## Kiểm thử
-- `test/reminders/quiet_hours_plan_test.dart` (đỏ trước): giờ Việt Nam (mốc 07:00 nửa mở, dời qua nửa đêm, bỏ khi không kịp), New York qua 08/03 và 01/11, khoảng yên lặng trùng khoảng nhảy giờ, quét mọi mốc 15 phút trên 5 múi giờ/ngày đổi giờ để chứng minh không kết quả nào nằm trong giờ yên lặng, không sớm hơn dự định, không sau giờ sự kiện, và `planAllReminders` áp lựa chọn.
+- `test/reminders/quiet_hours_plan_test.dart`, `quiet_hours_silent_test.dart`: mốc 22:00/07:00, qua nửa đêm, New York qua 08/03 và 01/11, quét mọi mốc 15 phút trên 5 múi giờ/ngày đổi giờ (giữ đúng giờ, im lặng đúng khi trong khoảng), đặt lại không trùng khi đổi giờ yên lặng, thay nhắc đã dời từ bản cũ, kênh Android/iOS không phát tiếng.
 - `test/notifications/locked_note_content_test.dart` (đỏ trước): ghi chú khóa + ẩn xem trước không lộ nội dung ở hộp thư và ở lời nhắc; tắt ẩn xem trước, không khóa, ghi chú khác: như cũ.
 - `test/notifications/inbox_test.dart` (đỏ trước), `notifications_page_test.dart`: logic hộp thư, provider (lỗi, hoàn lại), màn (nhóm ngày, đã đọc, vuốt, mất quyền không lộ nội dung, ngoại tuyến/đẩy tắt, rỗng, lỗi, đang tải, chữ 200%).
 
