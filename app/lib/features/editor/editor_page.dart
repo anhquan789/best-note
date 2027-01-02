@@ -119,7 +119,13 @@ class EditorPage extends ConsumerStatefulWidget {
 
 class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObserver {
   final _title = TextEditingController();
-  final _titleNode = FocusNode();
+  /// Tiêu đề chỉ tự nhận con trỏ tới khi đã nhận lần đầu: ô bị dựng lại (đổi giữa thân ngắn và thân dài) không giành lại (Q409).
+  bool _titleMayAutofocus = true;
+  late final _titleNode = FocusNode()..addListener(_onTitleFocus);
+  void _onTitleFocus() {
+    if (_titleNode.hasFocus) _titleMayAutofocus = false;
+  }
+
   final _ctrls = <String, InlineStyleController>{};
   final _nodes = <String, FocusNode>{};
   String? _focused;
@@ -622,7 +628,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
           focusNode: _titleNode,
           readOnly: !canEdit,
           // Ghi chú trống mới: con trỏ bắt đầu ở tiêu đề (Q409). Chỉ một lần lúc mở, quay lại hay xoay máy không giật bàn phím.
-          autofocus: canEdit && widget.args.noteId.isEmpty && widget.args.start == 'blank',
+          autofocus: _titleMayAutofocus && canEdit && widget.args.noteId.isEmpty && widget.args.start == 'blank',
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
           onChanged: (v) {
