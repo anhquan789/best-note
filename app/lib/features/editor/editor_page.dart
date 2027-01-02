@@ -119,6 +119,13 @@ class EditorPage extends ConsumerStatefulWidget {
 
 class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObserver {
   final _title = TextEditingController();
+  /// Tiêu đề chỉ tự nhận con trỏ tới khi đã nhận lần đầu: ô bị dựng lại (đổi giữa thân ngắn và thân dài) không giành lại (Q409).
+  bool _titleMayAutofocus = true;
+  late final _titleNode = FocusNode()..addListener(_onTitleFocus);
+  void _onTitleFocus() {
+    if (_titleNode.hasFocus) _titleMayAutofocus = false;
+  }
+
   final _ctrls = <String, InlineStyleController>{};
   final _nodes = <String, FocusNode>{};
   String? _focused;
@@ -154,6 +161,7 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
     _scroll.removeListener(_onScroll);
     _scroll.dispose();
     _title.dispose();
+    _titleNode.dispose();
     for (final c in _ctrls.values) {
       c.dispose();
     }
@@ -161,6 +169,13 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
       n.dispose();
     }
     super.dispose();
+  }
+
+  /// Bị màn khác che (màn con, bảng trượt) thì tiêu đề bỏ con trỏ: Android ẩn bàn phím không bỏ con trỏ, quay lại sẽ bật lại (Q409).
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (ModalRoute.isCurrentOf(context) == false && _titleNode.hasFocus) _titleNode.unfocus();
   }
 
   /// Xuống nền thì hệ điều hành có thể đóng app trước khi hẹn giờ tự lưu chạy: ghi ngay phần đang chờ (Q293).
@@ -610,7 +625,10 @@ class _EditorPageState extends ConsumerState<EditorPage> with WidgetsBindingObse
         if (doc.taskTotal > 0) _Progress(done: doc.taskDone, total: doc.taskTotal),
         TextField(
           controller: _title,
+          focusNode: _titleNode,
           readOnly: !canEdit,
+          // Ghi chú trống mới: con trỏ bắt đầu ở tiêu đề (Q409). Chỉ một lần lúc mở, quay lại hay xoay máy không giật bàn phím.
+          autofocus: _titleMayAutofocus && canEdit && widget.args.noteId.isEmpty && widget.args.start == 'blank',
           maxLines: null,
           textCapitalization: TextCapitalization.sentences,
           onChanged: (v) {
