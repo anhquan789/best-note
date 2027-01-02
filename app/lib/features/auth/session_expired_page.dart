@@ -1,3 +1,4 @@
+import 'package:best_note/l10n/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,23 +10,46 @@ import '../../core/theme/app_motion.dart';
 import '../../core/theme/brand_colors.dart';
 import '../../core/theme/tokens.dart';
 import '../../core/widgets/app_icon.dart';
+import '../../data/providers/auth_providers.dart' show authControllerProvider, expiredAccountProvider;
+import '../../data/repositories/auth_repository.dart';
 import 'widgets/auth_widgets.dart';
+import 'widgets/email_auth_form.dart' show authErrorMessage;
 
 /// SCR-AUTH-SESSION-EXPIRED — vòng đếm ngược rồi khóa lại; `deleted` = tài khoản đã bị xóa.
-/// TODO(M1): "Tiếp tục với …" gọi đăng nhập lại Firebase thật; hiện vào thẳng /notes.
-class SessionExpiredPage extends StatefulWidget {
+/// "Tiếp tục với …" nêu đúng email và nhà cung cấp (Google/Apple) của tài khoản vừa hết phiên rồi đăng nhập lại thật;
+/// tài khoản mật khẩu hoặc chưa biết tài khoản thì chỉ có "Dùng tài khoản khác".
+class SessionExpiredPage extends ConsumerStatefulWidget {
   const SessionExpiredPage({super.key, this.deleted = false});
   final bool deleted;
 
   @override
-  State<SessionExpiredPage> createState() => _SessionExpiredPageState();
+  ConsumerState<SessionExpiredPage> createState() => _SessionExpiredPageState();
 }
 
-class _SessionExpiredPageState extends State<SessionExpiredPage>
+class _SessionExpiredPageState extends ConsumerState<SessionExpiredPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _arc = AnimationController(vsync: this);
   Timer? _lockTimer;
   bool _closed = false, _busy = false, _started = false;
+  AuthErrorCode? _error;
+
+  /// Đăng nhập lại thật bằng nhà cung cấp của tài khoản vừa hết phiên. Hủy: ở lại, không lỗi; lỗi khác: báo và ở lại.
+  Future<void> _continue() async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    final router = GoRouter.of(context);
+    final ok = await ref.read(authControllerProvider.notifier).reauthenticate();
+    if (!mounted) return;
+    // Đúng tài khoản: về màn đang mở lúc mất phiên (đích đã lưu); tài khoản khác: đích đã bị xóa nên về /notes rồi cổng tự dẫn tiếp.
+    if (ok) return router.go(ref.read(sessionProvider.notifier).takePending('/notes'));
+    setState(() {
+      _busy = false;
+      _error = ref.read(authControllerProvider).error;
+    });
+  }
 
   @override
   void didChangeDependencies() {
@@ -62,25 +86,30 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
     final t = context.tokens;
     final d = widget.deleted;
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final gFg = BrandPalette.googleFg(dark);
+    final acct = ref.watch(expiredAccountProvider);
+    final kind = acct?.provider;
+    final canContinue = !d && acct != null && (kind == AuthProviderKind.google || kind == AuthProviderKind.apple);
+    final apple = kind == AuthProviderKind.apple;
+    final gBg = apple ? BrandPalette.appleBg(dark) : BrandPalette.googleBg(dark);
+    final gFg = apple ? BrandPalette.appleFg(dark) : BrandPalette.googleFg(dark);
     return Scaffold(
       backgroundColor: t.bg,
       body: AuthStage(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 56, 20, 24),
+          padding: const EdgeInsets.fromLTRB(AppTokens.s5, AppTokens.touchLg, AppTokens.s5, AppTokens.s6),
           child: Column(
             children: [
               GestureDetector(
                 onTap: _replay,
                 child: SizedBox(
-                  width: 132,
-                  height: 132,
+                  width: AppTokens.d132,
+                  height: AppTokens.d132,
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
                       SizedBox(
-                        width: 132,
-                        height: 132,
+                        width: AppTokens.d132,
+                        height: AppTokens.d132,
                         child: AnimatedBuilder(
                           animation: _arc,
                           builder: (_, _) => CircularProgressIndicator(
@@ -104,7 +133,7 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: _closed ? t.dangerSoft : t.warnSoft,
-                            borderRadius: BorderRadius.circular(20),
+                            borderRadius: BorderRadius.circular(AppTokens.d20),
                           ),
                           child: AppIcon(
                             d ? 'x' : (_closed ? 'lock' : 'unlock'),
@@ -117,129 +146,97 @@ class _SessionExpiredPageState extends State<SessionExpiredPage>
                   ),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               Text(
                 d
-                    ? 'Tài khoản không còn tồn tại'
-                    : 'Phiên đăng nhập đã hết hạn',
+                    ? context.l10n.authExpiredDeletedTitle
+                    : context.l10n.authExpiredTitle,
                 textAlign: TextAlign.center,
-                style: ts(t.ink, 26, w: FontWeight.w800, h: 1.12, ls: -0.7),
+                style: ts(t.ink, AppTokens.tHeadline, w: FontWeight.w800, h: 1.12, ls: -0.7),
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: AppTokens.s2),
               ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 300),
                 child: Text(
                   d
-                      ? 'Tài khoản này đã bị xóa nên không thể vào tiếp. Bạn có thể đăng nhập bằng tài khoản khác.'
-                      : 'Hãy đăng nhập lại để tiếp tục. Chỉ mất vài giây.',
+                      ? context.l10n.authExpiredDeletedLead
+                      : context.l10n.authExpiredLead,
                   textAlign: TextAlign.center,
-                  style: ts(t.ink2, 16, h: 1.5),
+                  style: ts(t.ink2, AppTokens.tBody, h: 1.5),
                 ),
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               if (!d) ...[
-                const NoteBox(
+                NoteBox(
                   tone: NoteTone.ok,
                   icon: 'shield',
-                  text: 'Dữ liệu trên máy vẫn còn. 2 thay đổi chưa đồng bộ sẽ được gửi sau khi bạn đăng nhập lại.',
+                  text: context.l10n.authExpiredKept,
                 ),
-                const SizedBox(height: 20),
-                GestureDetector(
-                  onTap: _busy
-                      ? null
-                      : () {
-                          setState(() => _busy = true);
-                          final router = GoRouter.of(context);
-                          Future<void>.delayed(
-                            const Duration(milliseconds: 1300),
-                            () {
-                              if (mounted) router.go('/notes');
-                            },
-                          );
-                        },
-                  child: Container(
-                    height: 54,
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    decoration: BoxDecoration(
-                      color: BrandPalette.googleBg(dark),
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: BrandPalette.googleLine(dark),
-                          spreadRadius: 1.5,
+                const SizedBox(height: AppTokens.s5),
+                if (canContinue)
+                  Semantics(
+                    button: true,
+                    enabled: !_busy,
+                    child: GestureDetector(
+                      key: Key('expired-continue-${kind!.name}'),
+                      behavior: HitTestBehavior.opaque,
+                      onTap: _busy ? null : _continue,
+                      child: Container(
+                        constraints: const BoxConstraints(minHeight: 54),
+                        padding: const EdgeInsets.symmetric(horizontal: AppTokens.s5),
+                        decoration: BoxDecoration(
+                          color: gBg,
+                          borderRadius: BorderRadius.circular(AppTokens.rLg),
+                          boxShadow: [if (!apple) BoxShadow(color: BrandPalette.googleLine(dark), spreadRadius: 1.5), ...t.elev1],
                         ),
-                        ...t.elev1,
-                      ],
+                        child: _busy
+                            ? Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(width: AppTokens.s5, height: AppTokens.s5, child: CircularProgressIndicator(strokeWidth: 2.5, color: gFg)),
+                                  const SizedBox(width: AppTokens.s3),
+                                  Text(context.l10n.authExpiredSigningIn, style: ts(gFg, AppTokens.tBody, w: FontWeight.w700)),
+                                ],
+                              )
+                            : Row(
+                                children: [
+                                  apple ? ProviderButton.appleMark(gFg) : ProviderButton.mark(),
+                                  const SizedBox(width: AppTokens.s3),
+                                  Expanded(
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(context.l10n.authExpiredContinueWith, style: ts(gFg.withValues(alpha: .7), AppTokens.tSm, h: 1.1)),
+                                        Text(acct.email, overflow: TextOverflow.ellipsis, style: ts(gFg, AppTokens.tBody, w: FontWeight.w700, h: 1.2)),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                      ),
                     ),
-                    child: _busy
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2.5,
-                                  color: gFg,
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Text(
-                                'Đang đăng nhập…',
-                                style: ts(gFg, 16, w: FontWeight.w700),
-                              ),
-                            ],
-                          )
-                        : Row(
-                            children: [
-                              ProviderButton.mark(),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      'Tiếp tục với',
-                                      style: ts(
-                                        gFg.withValues(alpha: .7),
-                                        14,
-                                        h: 1.1,
-                                      ),
-                                    ),
-                                    Text(
-                                      'quan@example.com',
-                                      overflow: TextOverflow.ellipsis,
-                                      style: ts(
-                                        gFg,
-                                        16,
-                                        w: FontWeight.w700,
-                                        h: 1.2,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
                   ),
-                ),
-                const SizedBox(height: 12),
+                if (_error != null) ...[
+                  const SizedBox(height: AppTokens.s3),
+                  Semantics(liveRegion: true, child: Text(authErrorMessage(context, _error!), key: const Key('expired-error'), textAlign: TextAlign.center, style: ts(t.danger, AppTokens.tSm, w: FontWeight.w700))),
+                ],
+                const SizedBox(height: AppTokens.s3),
               ],
               PillButton(
-                label: d ? 'Về màn hình đăng nhập' : 'Dùng cách đăng nhập khác',
+                label: d ? context.l10n.authDelDoneBack : context.l10n.authExpiredOther,
                 kind: d ? BtnKind.primary : BtnKind.tonal,
                 onTap: () {
                   ProviderScope.containerOf(context).read(sessionProvider.notifier).signOut();
                   context.go('/login');
                 },
               ),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppTokens.s5),
               if (!d)
                 Text(
-                  'Phiên hết hạn lúc 14:02 · vì lý do an toàn, app hỏi lại sau một thời gian dài không dùng.',
+                  context.l10n.authExpiredFooter,
                   textAlign: TextAlign.center,
-                  style: ts(t.ink3, 12),
+                  style: ts(t.ink3, AppTokens.tXs),
                 ),
             ],
           ),

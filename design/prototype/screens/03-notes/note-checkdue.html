@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checklist có hạn và nhắc</title>
+<meta name="scr-id" content="SCR-NOTE-CHECKDUE">
+<meta name="scr-title" content="Checklist có hạn và nhắc">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-02">
+<meta name="scr-priority" content="Could">
+<meta name="scr-states" content="default,overdue">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.cd-wrap{max-width:640px;margin:0 auto}
+.cd-title{font-size:var(--t-display);font-weight:800;line-height:1.2;padding:var(--s2) 0 var(--s3)}
+.cd-row{display:flex;align-items:center;gap:var(--s1);min-height:52px;border-bottom:1px solid var(--line)}
+.cd-row .tx{flex:1;min-width:0;font-size:var(--t-body);line-height:1.4;padding:var(--s2) 0}
+.cd-row.done .tx{text-decoration:line-through;color:var(--ink-3)}
+.cd-due{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 var(--s3);border-radius:var(--r-pill);font-size:var(--t-xs);font-weight:700;background:var(--surface-2);color:var(--ink-2)}
+.cd-due.today{background:var(--primary-soft);color:var(--primary)}
+.cd-due.over{background:var(--danger-soft);color:var(--danger)}
+.cd-due.none{color:var(--ink-3);background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
+.cd-add{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s3)}
+.cd-add .input{flex:1}
+.cd-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:var(--s2);margin-bottom:var(--s4)}
+.cd-opts .chip{justify-content:center}
+.cd-sum{display:flex;gap:var(--s2);flex-wrap:wrap;margin:0 0 var(--s3)}
+.cd-link{margin-top:var(--s4)}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Checklist có hạn" data-en="Checklist with due dates" data-ja="期限付きチェックリスト">Checklist có hạn</h1>
+    <button class="btn text" data-go="SCR-DAY-DUE" data-vi="Việc đến hạn" data-en="Due items" data-ja="期限一覧">Việc đến hạn</button>
+  </header>
+  <div class="content pad"><div class="cd-wrap">
+    <div class="cd-title" data-vi="Danh sách việc tuần này" data-en="This week’s to-do list" data-ja="今週のやることリスト">Danh sách việc tuần này</div>
+    <div class="cd-sum" id="sum"></div>
+    <div id="rows"></div>
+    <div class="cd-add"><input class="input" id="newTx" data-ph-vi="Thêm việc… (gõ [] để tạo ô tick)" data-ph-en="Add a task… (type [] for a checkbox)" data-ph-ja="タスクを追加…（[] でチェックボックス）" placeholder="Thêm việc… (gõ [] để tạo ô tick)" aria-label="Thêm việc mới" data-al-vi="Thêm việc mới" data-al-en="Add a new task" data-al-ja="タスクを追加"><button class="btn primary" id="addBtn" aria-label="Thêm" data-al-vi="Thêm" data-al-en="Add" data-al-ja="追加"><i data-icon="plus" data-c="sm"></i></button></div>
+    <p class="t-xs muted cd-link" data-vi="Việc có hạn tự xuất hiện trong Việc đến hạn của Lịch và nhắc theo giờ bạn chọn." data-en="Tasks with a due date appear in Calendar’s Due list and remind you at the time you choose." data-ja="期限付きのタスクはカレンダーの期限一覧に表示され、指定時刻に通知します。">Việc có hạn tự xuất hiện trong Việc đến hạn của Lịch và nhắc theo giờ bạn chọn.</p>
+  </div></div>
+</div></div>
+
+<div class="sheet" id="sDue"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Đặt hạn" data-en="Set due date" data-ja="期限を設定">Đặt hạn</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body">
+    <p class="soft t-sm" id="dueFor" style="margin-bottom:var(--s3)"></p>
+    <div class="cd-opts" id="dueOpts"></div>
+    <div class="field"><label data-vi="Giờ nhắc" data-en="Reminder" data-ja="リマインダー">Giờ nhắc</label>
+      <div class="segmented" id="rem"><button data-r="0" class="on" data-vi="Đúng giờ" data-en="On time" data-ja="定刻">Đúng giờ</button><button data-r="15" data-vi="Trước 15 phút" data-en="15 min before" data-ja="15分前">Trước 15 phút</button><button data-r="60" data-vi="Trước 1 giờ" data-en="1 h before" data-ja="1時間前">Trước 1 giờ</button></div></div>
+  </div>
+  <div class="sheet-actions"><button class="btn outline" id="clearDue" data-vi="Bỏ hạn" data-en="Remove due date" data-ja="期限を削除">Bỏ hạn</button><button class="btn primary" id="saveDue" data-vi="Lưu" data-en="Save" data-ja="保存">Lưu</button></div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var items=[{t:'Gửi báo giá cho khách',d:0,done:false},{t:'Đặt phòng họp tầng 3',d:1,done:false},{t:'Cập nhật website',d:null,done:true},{t:'Chốt phạm vi beta',d:-1,done:false},{t:'Mua quà tiệc cuối năm',d:5,done:false}];
+var cur=-1,pick=null,rem=0;
+function lab(d){if(d===null)return null;if(d<0)return{c:'over',t:S('Quá hạn '+(-d)+' ngày','Overdue '+(-d)+' d',(-d)+'日超過')};if(d===0)return{c:'today',t:S('Hôm nay','Today','今日')};if(d===1)return{c:'',t:S('Ngày mai','Tomorrow','明日')};return{c:'',t:S('Sau '+d+' ngày','In '+d+' days',d+'日後')}}
+function render(){
+  var open=items.filter(function(i){return !i.done}).length,over=items.filter(function(i){return !i.done&&i.d!==null&&i.d<0}).length,today=items.filter(function(i){return !i.done&&i.d===0}).length;
+  TCN.render('#sum','<span class="badge">'+S(open+' việc đang mở',open+' open',open+'件未完了')+'</span>'+(today?'<span class="badge primary">'+S(today+' hôm nay',today+' today','今日'+today+'件')+'</span>':'')+(over?'<span class="badge danger">'+S(over+' quá hạn',over+' overdue','期限超過'+over+'件')+'</span>':''));
+  TCN.render('#rows',items.map(function(it,i){var l=lab(it.d);
+    return '<div class="cd-row'+(it.done?' done':'')+'"><span class="check-hit" data-tick="'+i+'" role="checkbox" aria-checked="'+it.done+'" tabindex="0"><span class="check round'+(it.done?' on':'')+'" data-lock="1"><i data-icon="check" data-c="sm"></i></span></span><span class="tx">'+it.t+'</span>'+
+    '<button class="cd-due '+(l?l.c:'none')+'" data-due="'+i+'" aria-label="'+S('Đặt hạn cho','Set due date for','期限を設定：')+' '+it.t+'"><i data-icon="'+(l?'alarm':'calendar')+'" data-c="sm"></i>'+(l?l.t:S('Đặt hạn','Add date','期限'))+'</button></div>'}).join(''));
+}
+function opts(){
+  var o=[[0,S('Hôm nay','Today','今日')],[1,S('Ngày mai','Tomorrow','明日')],[7,S('Tuần sau','Next week','来週')],[3,S('Sau 3 ngày','In 3 days','3日後')]];
+  TCN.render('#dueOpts',o.map(function(x){return '<button class="chip tap'+(pick===x[0]?' sel':'')+'" data-pick="'+x[0]+'">'+x[1]+'</button>'}).join(''));
+}
+document.addEventListener('click',function(e){
+  var t=e.target;
+  var k=t.closest('[data-tick]');if(k){var i=+k.getAttribute('data-tick');items[i].done=!items[i].done;render();TCN.toast(items[i].done?{vi:'Đã hoàn thành',en:'Done',ja:'完了'}:{vi:'Mở lại việc',en:'Reopened',ja:'再開'});return}
+  var d=t.closest('[data-due]');if(d){cur=+d.getAttribute('data-due');pick=items[cur].d;document.getElementById('dueFor').textContent=items[cur].t;opts();TCN.open('sDue');return}
+  var p=t.closest('[data-pick]');if(p){pick=+p.getAttribute('data-pick');opts();return}
+  var r=t.closest('#rem button');if(r){rem=+r.getAttribute('data-r')}
+  if(t.closest('#saveDue')){if(cur>=0){items[cur].d=pick;render();TCN.close();TCN.toast(pick===null?{vi:'Đã bỏ hạn',en:'Due date removed',ja:'期限を削除しました'}:{vi:'Đã đặt hạn · hiện trong Việc đến hạn',en:'Due date set · shown in Due items',ja:'期限を設定しました・期限一覧に表示'},pick===null?undefined:{act:{vi:'Xem',en:'View',ja:'見る'},fn:function(){TCN.go('SCR-DAY-DUE','push')}});TCN.goal('note-due-set')}return}
+  if(t.closest('#clearDue')){pick=null;items[cur].d=null;render();TCN.close();TCN.toast({vi:'Đã bỏ hạn',en:'Due date removed',ja:'期限を削除しました'});return}
+  if(t.closest('#addBtn'))add();
+});
+function add(){var el=document.getElementById('newTx'),v=el.value.replace(/^\s*\[\]\s*/,'').trim();if(!v)return;items.push({t:v,d:null,done:false});el.value='';render()}
+document.getElementById('newTx').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
+window.addEventListener('tcn:params',function(){render()});
+render();
+})();
+</script>
+</body>
+</html>

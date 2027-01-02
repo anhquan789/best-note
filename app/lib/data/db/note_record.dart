@@ -8,6 +8,7 @@ class NoteRecord {
     required this.updatedAt,
     this.pinned = false,
     this.colorIndex = 0,
+    this.icon = '',
     this.authorId = '',
     this.deletedAt,
     this.deletedBy = '',
@@ -16,6 +17,9 @@ class NoteRecord {
   final NoteDocument doc;
   final bool pinned;
   final int colorIndex;
+
+  /// Biểu tượng ghi chú (tên trong `AppIcon`); rỗng = mặc định.
+  final String icon;
   final String authorId, deletedBy;
 
   /// UTC. Dùng để sắp xếp và hiển thị "sửa lần cuối".
@@ -28,11 +32,12 @@ class NoteRecord {
   String get id => doc.id;
   bool get isTrashed => deletedAt != null;
 
-  NoteRecord copyWith({NoteDocument? doc, bool? pinned, int? colorIndex, DateTime? updatedAt, DateTime? deletedAt, String? deletedBy, List<String>? tagIds, bool clearDeleted = false}) => NoteRecord(
+  NoteRecord copyWith({NoteDocument? doc, bool? pinned, int? colorIndex, String? icon, DateTime? updatedAt, DateTime? deletedAt, String? deletedBy, List<String>? tagIds, bool clearDeleted = false}) => NoteRecord(
         doc: doc ?? this.doc,
         updatedAt: updatedAt ?? this.updatedAt,
         pinned: pinned ?? this.pinned,
         colorIndex: colorIndex ?? this.colorIndex,
+        icon: icon ?? this.icon,
         authorId: authorId,
         deletedAt: clearDeleted ? null : (deletedAt ?? this.deletedAt),
         deletedBy: clearDeleted ? '' : (deletedBy ?? this.deletedBy),

@@ -1,3 +1,5 @@
+import '../../core/utils/inline_spans.dart';
+import '../../core/utils/note_table.dart';
 import '../models/note_document.dart';
 
 /// Cách gộp một chỗ trùng: giữ cả hai (mặc định, không mất chữ nào), chỉ bản của tôi, hoặc chỉ bản máy chủ ("của họ").
@@ -35,6 +37,23 @@ class MergeResult {
   int get autoMerged => segments.whereType<AutoBlock>().where((s) => s.fromOneSide).length;
 }
 
+/// Một khối từ JSON của nó; null khi không có id. Kiểu chưa biết thì giữ nguyên mọi trường trong [DocBlock.foreign] (Q328).
+DocBlock? blockFromPayload(Map<Object?, Object?> e) {
+  String str(Object? v) => v is String ? v : '';
+  final id = e['id'];
+  if (id is! String || id.isEmpty) return null;
+  final known = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull;
+  if (known == null && e['kind'] is String) {
+    return DocBlock(id: id, kind: DocBlockKind.paragraph, text: str(e['text']), foreign: {for (final f in e.entries) '${f.key}': f.value});
+  }
+  final kind = known ?? DocBlockKind.paragraph;
+  final h = e['highlight'];
+  final highlight = h is int && h >= 0 && h <= highlightColors ? h : 0;
+  return kind == DocBlockKind.table
+      ? DocBlock(id: id, kind: kind, cells: tableCellsFromJson(e['cells']), headerRow: e['header'] is bool ? e['header'] as bool : true)
+      : DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true, highlight: highlight, spans: decodeSpans(str(e['spans']), str(e['text']).length));
+}
+
 /// Dựng tài liệu từ JSON của thao tác/bản máy chủ (xem `documentPayload`). Dữ liệu sai kiểu không làm sập: khối không hợp lệ bị bỏ, giá trị thiếu dùng mặc định.
 NoteDocument documentFromPayload(Map<String, Object?> payload, {required int revision}) {
   String str(Object? v) => v is String ? v : '';
@@ -42,17 +61,15 @@ NoteDocument documentFromPayload(Map<String, Object?> payload, {required int rev
   final raw = payload['blocks'];
   if (raw is List) {
     for (final e in raw) {
-      if (e is! Map) continue;
-      final id = e['id'];
-      if (id is! String || id.isEmpty) continue;
-      final kind = DocBlockKind.values.where((k) => k.name == e['kind']).firstOrNull ?? DocBlockKind.paragraph;
-      blocks.add(DocBlock(id: id, kind: kind, text: str(e['text']), done: e['done'] == true));
+      if (e is Map) {
+        if (blockFromPayload(e) case final b?) blocks.add(b);
+      }
     }
   }
   return NoteDocument(id: str(payload['id']), title: str(payload['title']), folderId: str(payload['folderId']), blocks: blocks, revision: revision);
 }
 
-bool _same(DocBlock a, DocBlock b) => a.text == b.text && a.kind == b.kind && a.done == b.done;
+bool _same(DocBlock a, DocBlock b) => a.sameContentAs(b);
 
 /// Gộp hai bản của cùng một ghi chú theo khối (id khối). Không có bản gốc chung nên khối chỉ một bên có được coi là thêm mới (giữ lại).
 /// Khung thứ tự là bản [theirs]; khối chỉ có ở [mine] được chèn ngay sau khối đứng trước nó trong bản của tôi.
@@ -101,7 +118,7 @@ NoteDocument applyMerge(MergeResult r, Map<String, MergeChoice> choices, {MergeC
     while (!used.add(id)) {
       id = '$id~';
     }
-    blocks.add(id == b.id ? b : DocBlock(id: id, kind: b.kind, text: b.text, done: b.done));
+    blocks.add(id == b.id ? b : b.withId(id));
   }
 
   for (final s in r.segments) {
@@ -115,11 +132,11 @@ NoteDocument applyMerge(MergeResult r, Map<String, MergeChoice> choices, {MergeC
           case MergeChoice.theirs:
             add(theirs);
           case MergeChoice.both:
-            if (mine.text == theirs.text) {
+            if (mine.kind == theirs.kind && mine.plainText == theirs.plainText && mine.highlight == theirs.highlight && mine.sameContentAs(theirs.withId(mine.id).copyWith(done: mine.done))) {
               add(mine.copyWith(done: mine.done || theirs.done));
             } else {
               add(mine);
-              add(DocBlock(id: '$blockId~theirs', kind: theirs.kind, text: theirs.text, done: theirs.done));
+              add(theirs.withId('$blockId~theirs'));
             }
         }
     }

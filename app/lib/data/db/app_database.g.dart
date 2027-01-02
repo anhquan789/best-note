@@ -9,6 +9,17 @@ class $FolderRowsTable extends FolderRows
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $FolderRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -51,7 +62,13 @@ class $FolderRowsTable extends FolderRows
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, name, colorIndex, position];
+  List<GeneratedColumn> get $columns => [
+    workspaceId,
+    id,
+    name,
+    colorIndex,
+    position,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -64,6 +81,17 @@ class $FolderRowsTable extends FolderRows
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -100,6 +128,10 @@ class $FolderRowsTable extends FolderRows
   FolderRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return FolderRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -126,6 +158,8 @@ class $FolderRowsTable extends FolderRows
 }
 
 class FolderRow extends DataClass implements Insertable<FolderRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
   final String id;
   final String name;
   final int colorIndex;
@@ -133,6 +167,7 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   /// Thứ tự thêm (hiển thị theo thứ tự tạo).
   final int position;
   const FolderRow({
+    required this.workspaceId,
     required this.id,
     required this.name,
     required this.colorIndex,
@@ -141,6 +176,7 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['color_index'] = Variable<int>(colorIndex);
@@ -150,6 +186,7 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
 
   FolderRowsCompanion toCompanion(bool nullToAbsent) {
     return FolderRowsCompanion(
+      workspaceId: Value(workspaceId),
       id: Value(id),
       name: Value(name),
       colorIndex: Value(colorIndex),
@@ -163,6 +200,7 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return FolderRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       colorIndex: serializer.fromJson<int>(json['colorIndex']),
@@ -173,6 +211,7 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'colorIndex': serializer.toJson<int>(colorIndex),
@@ -181,11 +220,13 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   }
 
   FolderRow copyWith({
+    String? workspaceId,
     String? id,
     String? name,
     int? colorIndex,
     int? position,
   }) => FolderRow(
+    workspaceId: workspaceId ?? this.workspaceId,
     id: id ?? this.id,
     name: name ?? this.name,
     colorIndex: colorIndex ?? this.colorIndex,
@@ -193,6 +234,9 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   );
   FolderRow copyWithCompanion(FolderRowsCompanion data) {
     return FolderRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       colorIndex: data.colorIndex.present
@@ -205,6 +249,7 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   @override
   String toString() {
     return (StringBuffer('FolderRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('colorIndex: $colorIndex, ')
@@ -214,11 +259,12 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
   }
 
   @override
-  int get hashCode => Object.hash(id, name, colorIndex, position);
+  int get hashCode => Object.hash(workspaceId, id, name, colorIndex, position);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is FolderRow &&
+          other.workspaceId == this.workspaceId &&
           other.id == this.id &&
           other.name == this.name &&
           other.colorIndex == this.colorIndex &&
@@ -226,12 +272,14 @@ class FolderRow extends DataClass implements Insertable<FolderRow> {
 }
 
 class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
+  final Value<String> workspaceId;
   final Value<String> id;
   final Value<String> name;
   final Value<int> colorIndex;
   final Value<int> position;
   final Value<int> rowid;
   const FolderRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.colorIndex = const Value.absent(),
@@ -239,15 +287,18 @@ class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
     this.rowid = const Value.absent(),
   });
   FolderRowsCompanion.insert({
+    required String workspaceId,
     required String id,
     required String name,
     this.colorIndex = const Value.absent(),
     required int position,
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
+  }) : workspaceId = Value(workspaceId),
+       id = Value(id),
        name = Value(name),
        position = Value(position);
   static Insertable<FolderRow> custom({
+    Expression<String>? workspaceId,
     Expression<String>? id,
     Expression<String>? name,
     Expression<int>? colorIndex,
@@ -255,6 +306,7 @@ class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (colorIndex != null) 'color_index': colorIndex,
@@ -264,6 +316,7 @@ class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
   }
 
   FolderRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<String>? id,
     Value<String>? name,
     Value<int>? colorIndex,
@@ -271,6 +324,7 @@ class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
     Value<int>? rowid,
   }) {
     return FolderRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       id: id ?? this.id,
       name: name ?? this.name,
       colorIndex: colorIndex ?? this.colorIndex,
@@ -282,6 +336,9 @@ class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -303,6 +360,7 @@ class FolderRowsCompanion extends UpdateCompanion<FolderRow> {
   @override
   String toString() {
     return (StringBuffer('FolderRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('colorIndex: $colorIndex, ')
@@ -318,6 +376,17 @@ class $TagRowsTable extends TagRows with TableInfo<$TagRowsTable, TagRow> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $TagRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -335,7 +404,6 @@ class $TagRowsTable extends TagRows with TableInfo<$TagRowsTable, TagRow> {
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
   );
   static const VerificationMeta _colorIndexMeta = const VerificationMeta(
     'colorIndex',
@@ -361,7 +429,13 @@ class $TagRowsTable extends TagRows with TableInfo<$TagRowsTable, TagRow> {
     requiredDuringInsert: true,
   );
   @override
-  List<GeneratedColumn> get $columns => [id, name, colorIndex, position];
+  List<GeneratedColumn> get $columns => [
+    workspaceId,
+    id,
+    name,
+    colorIndex,
+    position,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -374,6 +448,17 @@ class $TagRowsTable extends TagRows with TableInfo<$TagRowsTable, TagRow> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -407,9 +492,17 @@ class $TagRowsTable extends TagRows with TableInfo<$TagRowsTable, TagRow> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {workspaceId, name},
+  ];
+  @override
   TagRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TagRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -436,11 +529,14 @@ class $TagRowsTable extends TagRows with TableInfo<$TagRowsTable, TagRow> {
 }
 
 class TagRow extends DataClass implements Insertable<TagRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
   final String id;
   final String name;
   final int colorIndex;
   final int position;
   const TagRow({
+    required this.workspaceId,
     required this.id,
     required this.name,
     required this.colorIndex,
@@ -449,6 +545,7 @@ class TagRow extends DataClass implements Insertable<TagRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['color_index'] = Variable<int>(colorIndex);
@@ -458,6 +555,7 @@ class TagRow extends DataClass implements Insertable<TagRow> {
 
   TagRowsCompanion toCompanion(bool nullToAbsent) {
     return TagRowsCompanion(
+      workspaceId: Value(workspaceId),
       id: Value(id),
       name: Value(name),
       colorIndex: Value(colorIndex),
@@ -471,6 +569,7 @@ class TagRow extends DataClass implements Insertable<TagRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TagRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       colorIndex: serializer.fromJson<int>(json['colorIndex']),
@@ -481,6 +580,7 @@ class TagRow extends DataClass implements Insertable<TagRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'colorIndex': serializer.toJson<int>(colorIndex),
@@ -488,15 +588,24 @@ class TagRow extends DataClass implements Insertable<TagRow> {
     };
   }
 
-  TagRow copyWith({String? id, String? name, int? colorIndex, int? position}) =>
-      TagRow(
-        id: id ?? this.id,
-        name: name ?? this.name,
-        colorIndex: colorIndex ?? this.colorIndex,
-        position: position ?? this.position,
-      );
+  TagRow copyWith({
+    String? workspaceId,
+    String? id,
+    String? name,
+    int? colorIndex,
+    int? position,
+  }) => TagRow(
+    workspaceId: workspaceId ?? this.workspaceId,
+    id: id ?? this.id,
+    name: name ?? this.name,
+    colorIndex: colorIndex ?? this.colorIndex,
+    position: position ?? this.position,
+  );
   TagRow copyWithCompanion(TagRowsCompanion data) {
     return TagRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       colorIndex: data.colorIndex.present
@@ -509,6 +618,7 @@ class TagRow extends DataClass implements Insertable<TagRow> {
   @override
   String toString() {
     return (StringBuffer('TagRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('colorIndex: $colorIndex, ')
@@ -518,11 +628,12 @@ class TagRow extends DataClass implements Insertable<TagRow> {
   }
 
   @override
-  int get hashCode => Object.hash(id, name, colorIndex, position);
+  int get hashCode => Object.hash(workspaceId, id, name, colorIndex, position);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is TagRow &&
+          other.workspaceId == this.workspaceId &&
           other.id == this.id &&
           other.name == this.name &&
           other.colorIndex == this.colorIndex &&
@@ -530,12 +641,14 @@ class TagRow extends DataClass implements Insertable<TagRow> {
 }
 
 class TagRowsCompanion extends UpdateCompanion<TagRow> {
+  final Value<String> workspaceId;
   final Value<String> id;
   final Value<String> name;
   final Value<int> colorIndex;
   final Value<int> position;
   final Value<int> rowid;
   const TagRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.colorIndex = const Value.absent(),
@@ -543,15 +656,18 @@ class TagRowsCompanion extends UpdateCompanion<TagRow> {
     this.rowid = const Value.absent(),
   });
   TagRowsCompanion.insert({
+    required String workspaceId,
     required String id,
     required String name,
     this.colorIndex = const Value.absent(),
     required int position,
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
+  }) : workspaceId = Value(workspaceId),
+       id = Value(id),
        name = Value(name),
        position = Value(position);
   static Insertable<TagRow> custom({
+    Expression<String>? workspaceId,
     Expression<String>? id,
     Expression<String>? name,
     Expression<int>? colorIndex,
@@ -559,6 +675,7 @@ class TagRowsCompanion extends UpdateCompanion<TagRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (colorIndex != null) 'color_index': colorIndex,
@@ -568,6 +685,7 @@ class TagRowsCompanion extends UpdateCompanion<TagRow> {
   }
 
   TagRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<String>? id,
     Value<String>? name,
     Value<int>? colorIndex,
@@ -575,6 +693,7 @@ class TagRowsCompanion extends UpdateCompanion<TagRow> {
     Value<int>? rowid,
   }) {
     return TagRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       id: id ?? this.id,
       name: name ?? this.name,
       colorIndex: colorIndex ?? this.colorIndex,
@@ -586,6 +705,9 @@ class TagRowsCompanion extends UpdateCompanion<TagRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -607,6 +729,7 @@ class TagRowsCompanion extends UpdateCompanion<TagRow> {
   @override
   String toString() {
     return (StringBuffer('TagRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('colorIndex: $colorIndex, ')
@@ -622,6 +745,17 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $NoteRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -678,6 +812,16 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
     type: DriftSqlType.int,
     requiredDuringInsert: false,
     defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _iconMeta = const VerificationMeta('icon');
+  @override
+  late final GeneratedColumn<String> icon = GeneratedColumn<String>(
+    'icon',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
   );
   static const VerificationMeta _authorIdMeta = const VerificationMeta(
     'authorId',
@@ -739,11 +883,13 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
   );
   @override
   List<GeneratedColumn> get $columns => [
+    workspaceId,
     id,
     title,
     folderId,
     pinned,
     colorIndex,
+    icon,
     authorId,
     revision,
     updatedAt,
@@ -762,6 +908,17 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -791,6 +948,12 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
       context.handle(
         _colorIndexMeta,
         colorIndex.isAcceptableOrUnknown(data['color_index']!, _colorIndexMeta),
+      );
+    }
+    if (data.containsKey('icon')) {
+      context.handle(
+        _iconMeta,
+        icon.isAcceptableOrUnknown(data['icon']!, _iconMeta),
       );
     }
     if (data.containsKey('author_id')) {
@@ -834,6 +997,10 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
   NoteRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return NoteRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -853,6 +1020,10 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
       colorIndex: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}color_index'],
+      )!,
+      icon: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}icon'],
       )!,
       authorId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -884,11 +1055,16 @@ class $NoteRowsTable extends NoteRows with TableInfo<$NoteRowsTable, NoteRow> {
 }
 
 class NoteRow extends DataClass implements Insertable<NoteRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
   final String id;
   final String title;
   final String? folderId;
   final bool pinned;
   final int colorIndex;
+
+  /// v10: biểu tượng ghi chú (tên trong AppIcon); rỗng = mặc định.
+  final String icon;
   final String authorId;
   final int revision;
   final DateTime updatedAt;
@@ -897,11 +1073,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   final DateTime? deletedAt;
   final String deletedBy;
   const NoteRow({
+    required this.workspaceId,
     required this.id,
     required this.title,
     this.folderId,
     required this.pinned,
     required this.colorIndex,
+    required this.icon,
     required this.authorId,
     required this.revision,
     required this.updatedAt,
@@ -911,6 +1089,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     if (!nullToAbsent || folderId != null) {
@@ -918,6 +1097,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
     }
     map['pinned'] = Variable<bool>(pinned);
     map['color_index'] = Variable<int>(colorIndex);
+    map['icon'] = Variable<String>(icon);
     map['author_id'] = Variable<String>(authorId);
     map['revision'] = Variable<int>(revision);
     map['updated_at'] = Variable<DateTime>(updatedAt);
@@ -930,6 +1110,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
 
   NoteRowsCompanion toCompanion(bool nullToAbsent) {
     return NoteRowsCompanion(
+      workspaceId: Value(workspaceId),
       id: Value(id),
       title: Value(title),
       folderId: folderId == null && nullToAbsent
@@ -937,6 +1118,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
           : Value(folderId),
       pinned: Value(pinned),
       colorIndex: Value(colorIndex),
+      icon: Value(icon),
       authorId: Value(authorId),
       revision: Value(revision),
       updatedAt: Value(updatedAt),
@@ -953,11 +1135,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return NoteRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       folderId: serializer.fromJson<String?>(json['folderId']),
       pinned: serializer.fromJson<bool>(json['pinned']),
       colorIndex: serializer.fromJson<int>(json['colorIndex']),
+      icon: serializer.fromJson<String>(json['icon']),
       authorId: serializer.fromJson<String>(json['authorId']),
       revision: serializer.fromJson<int>(json['revision']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
@@ -969,11 +1153,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'folderId': serializer.toJson<String?>(folderId),
       'pinned': serializer.toJson<bool>(pinned),
       'colorIndex': serializer.toJson<int>(colorIndex),
+      'icon': serializer.toJson<String>(icon),
       'authorId': serializer.toJson<String>(authorId),
       'revision': serializer.toJson<int>(revision),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
@@ -983,22 +1169,26 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   }
 
   NoteRow copyWith({
+    String? workspaceId,
     String? id,
     String? title,
     Value<String?> folderId = const Value.absent(),
     bool? pinned,
     int? colorIndex,
+    String? icon,
     String? authorId,
     int? revision,
     DateTime? updatedAt,
     Value<DateTime?> deletedAt = const Value.absent(),
     String? deletedBy,
   }) => NoteRow(
+    workspaceId: workspaceId ?? this.workspaceId,
     id: id ?? this.id,
     title: title ?? this.title,
     folderId: folderId.present ? folderId.value : this.folderId,
     pinned: pinned ?? this.pinned,
     colorIndex: colorIndex ?? this.colorIndex,
+    icon: icon ?? this.icon,
     authorId: authorId ?? this.authorId,
     revision: revision ?? this.revision,
     updatedAt: updatedAt ?? this.updatedAt,
@@ -1007,6 +1197,9 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   );
   NoteRow copyWithCompanion(NoteRowsCompanion data) {
     return NoteRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       folderId: data.folderId.present ? data.folderId.value : this.folderId,
@@ -1014,6 +1207,7 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
       colorIndex: data.colorIndex.present
           ? data.colorIndex.value
           : this.colorIndex,
+      icon: data.icon.present ? data.icon.value : this.icon,
       authorId: data.authorId.present ? data.authorId.value : this.authorId,
       revision: data.revision.present ? data.revision.value : this.revision,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
@@ -1025,11 +1219,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   @override
   String toString() {
     return (StringBuffer('NoteRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('folderId: $folderId, ')
           ..write('pinned: $pinned, ')
           ..write('colorIndex: $colorIndex, ')
+          ..write('icon: $icon, ')
           ..write('authorId: $authorId, ')
           ..write('revision: $revision, ')
           ..write('updatedAt: $updatedAt, ')
@@ -1041,11 +1237,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
 
   @override
   int get hashCode => Object.hash(
+    workspaceId,
     id,
     title,
     folderId,
     pinned,
     colorIndex,
+    icon,
     authorId,
     revision,
     updatedAt,
@@ -1056,11 +1254,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is NoteRow &&
+          other.workspaceId == this.workspaceId &&
           other.id == this.id &&
           other.title == this.title &&
           other.folderId == this.folderId &&
           other.pinned == this.pinned &&
           other.colorIndex == this.colorIndex &&
+          other.icon == this.icon &&
           other.authorId == this.authorId &&
           other.revision == this.revision &&
           other.updatedAt == this.updatedAt &&
@@ -1069,11 +1269,13 @@ class NoteRow extends DataClass implements Insertable<NoteRow> {
 }
 
 class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
+  final Value<String> workspaceId;
   final Value<String> id;
   final Value<String> title;
   final Value<String?> folderId;
   final Value<bool> pinned;
   final Value<int> colorIndex;
+  final Value<String> icon;
   final Value<String> authorId;
   final Value<int> revision;
   final Value<DateTime> updatedAt;
@@ -1081,11 +1283,13 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
   final Value<String> deletedBy;
   final Value<int> rowid;
   const NoteRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.folderId = const Value.absent(),
     this.pinned = const Value.absent(),
     this.colorIndex = const Value.absent(),
+    this.icon = const Value.absent(),
     this.authorId = const Value.absent(),
     this.revision = const Value.absent(),
     this.updatedAt = const Value.absent(),
@@ -1094,26 +1298,31 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     this.rowid = const Value.absent(),
   });
   NoteRowsCompanion.insert({
+    required String workspaceId,
     required String id,
     required String title,
     this.folderId = const Value.absent(),
     this.pinned = const Value.absent(),
     this.colorIndex = const Value.absent(),
+    this.icon = const Value.absent(),
     this.authorId = const Value.absent(),
     this.revision = const Value.absent(),
     required DateTime updatedAt,
     this.deletedAt = const Value.absent(),
     this.deletedBy = const Value.absent(),
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
+  }) : workspaceId = Value(workspaceId),
+       id = Value(id),
        title = Value(title),
        updatedAt = Value(updatedAt);
   static Insertable<NoteRow> custom({
+    Expression<String>? workspaceId,
     Expression<String>? id,
     Expression<String>? title,
     Expression<String>? folderId,
     Expression<bool>? pinned,
     Expression<int>? colorIndex,
+    Expression<String>? icon,
     Expression<String>? authorId,
     Expression<int>? revision,
     Expression<DateTime>? updatedAt,
@@ -1122,11 +1331,13 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (folderId != null) 'folder_id': folderId,
       if (pinned != null) 'pinned': pinned,
       if (colorIndex != null) 'color_index': colorIndex,
+      if (icon != null) 'icon': icon,
       if (authorId != null) 'author_id': authorId,
       if (revision != null) 'revision': revision,
       if (updatedAt != null) 'updated_at': updatedAt,
@@ -1137,11 +1348,13 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
   }
 
   NoteRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<String>? id,
     Value<String>? title,
     Value<String?>? folderId,
     Value<bool>? pinned,
     Value<int>? colorIndex,
+    Value<String>? icon,
     Value<String>? authorId,
     Value<int>? revision,
     Value<DateTime>? updatedAt,
@@ -1150,11 +1363,13 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     Value<int>? rowid,
   }) {
     return NoteRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       id: id ?? this.id,
       title: title ?? this.title,
       folderId: folderId ?? this.folderId,
       pinned: pinned ?? this.pinned,
       colorIndex: colorIndex ?? this.colorIndex,
+      icon: icon ?? this.icon,
       authorId: authorId ?? this.authorId,
       revision: revision ?? this.revision,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -1167,6 +1382,9 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -1181,6 +1399,9 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
     }
     if (colorIndex.present) {
       map['color_index'] = Variable<int>(colorIndex.value);
+    }
+    if (icon.present) {
+      map['icon'] = Variable<String>(icon.value);
     }
     if (authorId.present) {
       map['author_id'] = Variable<String>(authorId.value);
@@ -1206,11 +1427,13 @@ class NoteRowsCompanion extends UpdateCompanion<NoteRow> {
   @override
   String toString() {
     return (StringBuffer('NoteRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('folderId: $folderId, ')
           ..write('pinned: $pinned, ')
           ..write('colorIndex: $colorIndex, ')
+          ..write('icon: $icon, ')
           ..write('authorId: $authorId, ')
           ..write('revision: $revision, ')
           ..write('updatedAt: $updatedAt, ')
@@ -1294,6 +1517,28 @@ class $NoteBlockRowsTable extends NoteBlockRows
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _highlightMeta = const VerificationMeta(
+    'highlight',
+  );
+  @override
+  late final GeneratedColumn<int> highlight = GeneratedColumn<int>(
+    'highlight',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _spansMeta = const VerificationMeta('spans');
+  @override
+  late final GeneratedColumn<String> spans = GeneratedColumn<String>(
+    'spans',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     noteId,
@@ -1302,6 +1547,8 @@ class $NoteBlockRowsTable extends NoteBlockRows
     kind,
     body,
     done,
+    highlight,
+    spans,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1359,6 +1606,18 @@ class $NoteBlockRowsTable extends NoteBlockRows
         done.isAcceptableOrUnknown(data['done']!, _doneMeta),
       );
     }
+    if (data.containsKey('highlight')) {
+      context.handle(
+        _highlightMeta,
+        highlight.isAcceptableOrUnknown(data['highlight']!, _highlightMeta),
+      );
+    }
+    if (data.containsKey('spans')) {
+      context.handle(
+        _spansMeta,
+        spans.isAcceptableOrUnknown(data['spans']!, _spansMeta),
+      );
+    }
     return context;
   }
 
@@ -1392,6 +1651,14 @@ class $NoteBlockRowsTable extends NoteBlockRows
         DriftSqlType.bool,
         data['${effectivePrefix}done'],
       )!,
+      highlight: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}highlight'],
+      )!,
+      spans: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}spans'],
+      )!,
     );
   }
 
@@ -1408,6 +1675,12 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
   final int kind;
   final String body;
   final bool done;
+
+  /// Màu tô sáng cả khối (0 = không). Khối bảng lưu ô dạng JSON ở [body].
+  final int highlight;
+
+  /// Định dạng chữ trong dòng (đậm/nghiêng/gạch chân) dạng JSON `[[bắt đầu, kết thúc, cờ], ...]` (xem `encodeSpans`); rỗng = không có.
+  final String spans;
   const NoteBlockRow({
     required this.noteId,
     required this.position,
@@ -1415,6 +1688,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     required this.kind,
     required this.body,
     required this.done,
+    required this.highlight,
+    required this.spans,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1425,6 +1700,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     map['kind'] = Variable<int>(kind);
     map['body'] = Variable<String>(body);
     map['done'] = Variable<bool>(done);
+    map['highlight'] = Variable<int>(highlight);
+    map['spans'] = Variable<String>(spans);
     return map;
   }
 
@@ -1436,6 +1713,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       kind: Value(kind),
       body: Value(body),
       done: Value(done),
+      highlight: Value(highlight),
+      spans: Value(spans),
     );
   }
 
@@ -1451,6 +1730,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       kind: serializer.fromJson<int>(json['kind']),
       body: serializer.fromJson<String>(json['body']),
       done: serializer.fromJson<bool>(json['done']),
+      highlight: serializer.fromJson<int>(json['highlight']),
+      spans: serializer.fromJson<String>(json['spans']),
     );
   }
   @override
@@ -1463,6 +1744,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       'kind': serializer.toJson<int>(kind),
       'body': serializer.toJson<String>(body),
       'done': serializer.toJson<bool>(done),
+      'highlight': serializer.toJson<int>(highlight),
+      'spans': serializer.toJson<String>(spans),
     };
   }
 
@@ -1473,6 +1756,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     int? kind,
     String? body,
     bool? done,
+    int? highlight,
+    String? spans,
   }) => NoteBlockRow(
     noteId: noteId ?? this.noteId,
     position: position ?? this.position,
@@ -1480,6 +1765,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
     kind: kind ?? this.kind,
     body: body ?? this.body,
     done: done ?? this.done,
+    highlight: highlight ?? this.highlight,
+    spans: spans ?? this.spans,
   );
   NoteBlockRow copyWithCompanion(NoteBlockRowsCompanion data) {
     return NoteBlockRow(
@@ -1489,6 +1776,8 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
       kind: data.kind.present ? data.kind.value : this.kind,
       body: data.body.present ? data.body.value : this.body,
       done: data.done.present ? data.done.value : this.done,
+      highlight: data.highlight.present ? data.highlight.value : this.highlight,
+      spans: data.spans.present ? data.spans.value : this.spans,
     );
   }
 
@@ -1500,13 +1789,24 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
           ..write('blockId: $blockId, ')
           ..write('kind: $kind, ')
           ..write('body: $body, ')
-          ..write('done: $done')
+          ..write('done: $done, ')
+          ..write('highlight: $highlight, ')
+          ..write('spans: $spans')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(noteId, position, blockId, kind, body, done);
+  int get hashCode => Object.hash(
+    noteId,
+    position,
+    blockId,
+    kind,
+    body,
+    done,
+    highlight,
+    spans,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1516,7 +1816,9 @@ class NoteBlockRow extends DataClass implements Insertable<NoteBlockRow> {
           other.blockId == this.blockId &&
           other.kind == this.kind &&
           other.body == this.body &&
-          other.done == this.done);
+          other.done == this.done &&
+          other.highlight == this.highlight &&
+          other.spans == this.spans);
 }
 
 class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
@@ -1526,6 +1828,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
   final Value<int> kind;
   final Value<String> body;
   final Value<bool> done;
+  final Value<int> highlight;
+  final Value<String> spans;
   final Value<int> rowid;
   const NoteBlockRowsCompanion({
     this.noteId = const Value.absent(),
@@ -1534,6 +1838,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     this.kind = const Value.absent(),
     this.body = const Value.absent(),
     this.done = const Value.absent(),
+    this.highlight = const Value.absent(),
+    this.spans = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   NoteBlockRowsCompanion.insert({
@@ -1543,6 +1849,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     required int kind,
     this.body = const Value.absent(),
     this.done = const Value.absent(),
+    this.highlight = const Value.absent(),
+    this.spans = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : noteId = Value(noteId),
        position = Value(position),
@@ -1555,6 +1863,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     Expression<int>? kind,
     Expression<String>? body,
     Expression<bool>? done,
+    Expression<int>? highlight,
+    Expression<String>? spans,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1564,6 +1874,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
       if (kind != null) 'kind': kind,
       if (body != null) 'body': body,
       if (done != null) 'done': done,
+      if (highlight != null) 'highlight': highlight,
+      if (spans != null) 'spans': spans,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1575,6 +1887,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     Value<int>? kind,
     Value<String>? body,
     Value<bool>? done,
+    Value<int>? highlight,
+    Value<String>? spans,
     Value<int>? rowid,
   }) {
     return NoteBlockRowsCompanion(
@@ -1584,6 +1898,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
       kind: kind ?? this.kind,
       body: body ?? this.body,
       done: done ?? this.done,
+      highlight: highlight ?? this.highlight,
+      spans: spans ?? this.spans,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1609,6 +1925,12 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
     if (done.present) {
       map['done'] = Variable<bool>(done.value);
     }
+    if (highlight.present) {
+      map['highlight'] = Variable<int>(highlight.value);
+    }
+    if (spans.present) {
+      map['spans'] = Variable<String>(spans.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1624,6 +1946,8 @@ class NoteBlockRowsCompanion extends UpdateCompanion<NoteBlockRow> {
           ..write('kind: $kind, ')
           ..write('body: $body, ')
           ..write('done: $done, ')
+          ..write('highlight: $highlight, ')
+          ..write('spans: $spans, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1850,6 +2174,17 @@ class $TemplateRowsTable extends TemplateRows
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $TemplateRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -1938,6 +2273,7 @@ class $TemplateRowsTable extends TemplateRows
   );
   @override
   List<GeneratedColumn> get $columns => [
+    workspaceId,
     id,
     name,
     description,
@@ -1959,6 +2295,17 @@ class $TemplateRowsTable extends TemplateRows
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -2024,6 +2371,10 @@ class $TemplateRowsTable extends TemplateRows
   TemplateRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TemplateRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -2066,6 +2417,8 @@ class $TemplateRowsTable extends TemplateRows
 }
 
 class TemplateRow extends DataClass implements Insertable<TemplateRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
   final String id;
   final String name;
   final String description;
@@ -2075,6 +2428,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   final String blocksJson;
   final int position;
   const TemplateRow({
+    required this.workspaceId,
     required this.id,
     required this.name,
     required this.description,
@@ -2087,6 +2441,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['description'] = Variable<String>(description);
@@ -2100,6 +2455,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
 
   TemplateRowsCompanion toCompanion(bool nullToAbsent) {
     return TemplateRowsCompanion(
+      workspaceId: Value(workspaceId),
       id: Value(id),
       name: Value(name),
       description: Value(description),
@@ -2117,6 +2473,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TemplateRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       description: serializer.fromJson<String>(json['description']),
@@ -2131,6 +2488,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'description': serializer.toJson<String>(description),
@@ -2143,6 +2501,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   }
 
   TemplateRow copyWith({
+    String? workspaceId,
     String? id,
     String? name,
     String? description,
@@ -2152,6 +2511,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
     String? blocksJson,
     int? position,
   }) => TemplateRow(
+    workspaceId: workspaceId ?? this.workspaceId,
     id: id ?? this.id,
     name: name ?? this.name,
     description: description ?? this.description,
@@ -2163,6 +2523,9 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   );
   TemplateRow copyWithCompanion(TemplateRowsCompanion data) {
     return TemplateRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       description: data.description.present
@@ -2183,6 +2546,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   @override
   String toString() {
     return (StringBuffer('TemplateRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
@@ -2197,6 +2561,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
 
   @override
   int get hashCode => Object.hash(
+    workspaceId,
     id,
     name,
     description,
@@ -2210,6 +2575,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is TemplateRow &&
+          other.workspaceId == this.workspaceId &&
           other.id == this.id &&
           other.name == this.name &&
           other.description == this.description &&
@@ -2221,6 +2587,7 @@ class TemplateRow extends DataClass implements Insertable<TemplateRow> {
 }
 
 class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
+  final Value<String> workspaceId;
   final Value<String> id;
   final Value<String> name;
   final Value<String> description;
@@ -2231,6 +2598,7 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
   final Value<int> position;
   final Value<int> rowid;
   const TemplateRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.description = const Value.absent(),
@@ -2242,6 +2610,7 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
     this.rowid = const Value.absent(),
   });
   TemplateRowsCompanion.insert({
+    required String workspaceId,
     required String id,
     required String name,
     this.description = const Value.absent(),
@@ -2251,11 +2620,13 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
     required String blocksJson,
     required int position,
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
+  }) : workspaceId = Value(workspaceId),
+       id = Value(id),
        name = Value(name),
        blocksJson = Value(blocksJson),
        position = Value(position);
   static Insertable<TemplateRow> custom({
+    Expression<String>? workspaceId,
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? description,
@@ -2267,6 +2638,7 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (description != null) 'description': description,
@@ -2280,6 +2652,7 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
   }
 
   TemplateRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<String>? id,
     Value<String>? name,
     Value<String>? description,
@@ -2291,6 +2664,7 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
     Value<int>? rowid,
   }) {
     return TemplateRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       id: id ?? this.id,
       name: name ?? this.name,
       description: description ?? this.description,
@@ -2306,6 +2680,9 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -2339,6 +2716,7 @@ class TemplateRowsCompanion extends UpdateCompanion<TemplateRow> {
   @override
   String toString() {
     return (StringBuffer('TemplateRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('description: $description, ')
@@ -2359,6 +2737,17 @@ class $EventRowsTable extends EventRows
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $EventRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<String> id = GeneratedColumn<String>(
@@ -2530,6 +2919,7 @@ class $EventRowsTable extends EventRows
   );
   @override
   List<GeneratedColumn> get $columns => [
+    workspaceId,
     id,
     title,
     colorIndex,
@@ -2559,6 +2949,17 @@ class $EventRowsTable extends EventRows
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     } else if (isInserting) {
@@ -2664,6 +3065,10 @@ class $EventRowsTable extends EventRows
   EventRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return EventRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -2738,6 +3143,8 @@ class $EventRowsTable extends EventRows
 }
 
 class EventRow extends DataClass implements Insertable<EventRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
   final String id;
   final String title;
   final int colorIndex;
@@ -2761,6 +3168,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   /// v5: nhắc trước N phút (JSON mảng số nguyên; NULL = không nhắc).
   final String? reminders;
   const EventRow({
+    required this.workspaceId,
     required this.id,
     required this.title,
     required this.colorIndex,
@@ -2781,6 +3189,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     map['color_index'] = Variable<int>(colorIndex);
@@ -2820,6 +3229,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
 
   EventRowsCompanion toCompanion(bool nullToAbsent) {
     return EventRowsCompanion(
+      workspaceId: Value(workspaceId),
       id: Value(id),
       title: Value(title),
       colorIndex: Value(colorIndex),
@@ -2861,6 +3271,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return EventRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       colorIndex: serializer.fromJson<int>(json['colorIndex']),
@@ -2883,6 +3294,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'colorIndex': serializer.toJson<int>(colorIndex),
@@ -2903,6 +3315,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   }
 
   EventRow copyWith({
+    String? workspaceId,
     String? id,
     String? title,
     int? colorIndex,
@@ -2920,6 +3333,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
     Value<String?> attendees = const Value.absent(),
     Value<String?> reminders = const Value.absent(),
   }) => EventRow(
+    workspaceId: workspaceId ?? this.workspaceId,
     id: id ?? this.id,
     title: title ?? this.title,
     colorIndex: colorIndex ?? this.colorIndex,
@@ -2939,6 +3353,9 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   );
   EventRow copyWithCompanion(EventRowsCompanion data) {
     return EventRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       colorIndex: data.colorIndex.present
@@ -2963,6 +3380,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   @override
   String toString() {
     return (StringBuffer('EventRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('colorIndex: $colorIndex, ')
@@ -2985,6 +3403,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
 
   @override
   int get hashCode => Object.hash(
+    workspaceId,
     id,
     title,
     colorIndex,
@@ -3006,6 +3425,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is EventRow &&
+          other.workspaceId == this.workspaceId &&
           other.id == this.id &&
           other.title == this.title &&
           other.colorIndex == this.colorIndex &&
@@ -3025,6 +3445,7 @@ class EventRow extends DataClass implements Insertable<EventRow> {
 }
 
 class EventRowsCompanion extends UpdateCompanion<EventRow> {
+  final Value<String> workspaceId;
   final Value<String> id;
   final Value<String> title;
   final Value<int> colorIndex;
@@ -3043,6 +3464,7 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
   final Value<String?> reminders;
   final Value<int> rowid;
   const EventRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.colorIndex = const Value.absent(),
@@ -3062,6 +3484,7 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     this.rowid = const Value.absent(),
   });
   EventRowsCompanion.insert({
+    required String workspaceId,
     required String id,
     required String title,
     this.colorIndex = const Value.absent(),
@@ -3079,10 +3502,12 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     this.attendees = const Value.absent(),
     this.reminders = const Value.absent(),
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
+  }) : workspaceId = Value(workspaceId),
+       id = Value(id),
        title = Value(title),
        allDay = Value(allDay);
   static Insertable<EventRow> custom({
+    Expression<String>? workspaceId,
     Expression<String>? id,
     Expression<String>? title,
     Expression<int>? colorIndex,
@@ -3102,6 +3527,7 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (colorIndex != null) 'color_index': colorIndex,
@@ -3123,6 +3549,7 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
   }
 
   EventRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<String>? id,
     Value<String>? title,
     Value<int>? colorIndex,
@@ -3142,6 +3569,7 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
     Value<int>? rowid,
   }) {
     return EventRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       id: id ?? this.id,
       title: title ?? this.title,
       colorIndex: colorIndex ?? this.colorIndex,
@@ -3165,6 +3593,9 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
     }
@@ -3222,6 +3653,7 @@ class EventRowsCompanion extends UpdateCompanion<EventRow> {
   @override
   String toString() {
     return (StringBuffer('EventRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('colorIndex: $colorIndex, ')
@@ -3249,6 +3681,17 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $TaskRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _assigneeIdMeta = const VerificationMeta(
     'assigneeId',
   );
@@ -3282,6 +3725,17 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _remindMinutesMeta = const VerificationMeta(
+    'remindMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> remindMinutes = GeneratedColumn<int>(
+    'remind_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
   );
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
@@ -3357,9 +3811,11 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   );
   @override
   List<GeneratedColumn> get $columns => [
+    workspaceId,
     assigneeId,
     noteId,
     blockId,
+    remindMinutes,
     id,
     title,
     done,
@@ -3380,6 +3836,17 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('assignee_id')) {
       context.handle(
         _assigneeIdMeta,
@@ -3396,6 +3863,15 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
       context.handle(
         _blockIdMeta,
         blockId.isAcceptableOrUnknown(data['block_id']!, _blockIdMeta),
+      );
+    }
+    if (data.containsKey('remind_minutes')) {
+      context.handle(
+        _remindMinutesMeta,
+        remindMinutes.isAcceptableOrUnknown(
+          data['remind_minutes']!,
+          _remindMinutesMeta,
+        ),
       );
     }
     if (data.containsKey('id')) {
@@ -3447,6 +3923,10 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
   TaskRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return TaskRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       assigneeId: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}assignee_id'],
@@ -3459,6 +3939,10 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
         DriftSqlType.string,
         data['${effectivePrefix}block_id'],
       )!,
+      remindMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}remind_minutes'],
+      ),
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}id'],
@@ -3497,10 +3981,16 @@ class $TaskRowsTable extends TaskRows with TableInfo<$TaskRowsTable, TaskRow> {
 }
 
 class TaskRow extends DataClass implements Insertable<TaskRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
+
   /// v6: người được giao và liên kết tới khối việc trong ghi chú (rỗng = chưa giao / việc tự do).
   final String assigneeId;
   final String noteId;
   final String blockId;
+
+  /// v10: nhắc trước hạn bao nhiêu phút (null = không nhắc).
+  final int? remindMinutes;
   final String id;
   final String title;
   final bool done;
@@ -3509,9 +3999,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   final DateTime? dueUtc;
   final String? tz;
   const TaskRow({
+    required this.workspaceId,
     required this.assigneeId,
     required this.noteId,
     required this.blockId,
+    this.remindMinutes,
     required this.id,
     required this.title,
     required this.done,
@@ -3523,9 +4015,13 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['assignee_id'] = Variable<String>(assigneeId);
     map['note_id'] = Variable<String>(noteId);
     map['block_id'] = Variable<String>(blockId);
+    if (!nullToAbsent || remindMinutes != null) {
+      map['remind_minutes'] = Variable<int>(remindMinutes);
+    }
     map['id'] = Variable<String>(id);
     map['title'] = Variable<String>(title);
     map['done'] = Variable<bool>(done);
@@ -3544,9 +4040,13 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
 
   TaskRowsCompanion toCompanion(bool nullToAbsent) {
     return TaskRowsCompanion(
+      workspaceId: Value(workspaceId),
       assigneeId: Value(assigneeId),
       noteId: Value(noteId),
       blockId: Value(blockId),
+      remindMinutes: remindMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(remindMinutes),
       id: Value(id),
       title: Value(title),
       done: Value(done),
@@ -3567,9 +4067,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return TaskRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       assigneeId: serializer.fromJson<String>(json['assigneeId']),
       noteId: serializer.fromJson<String>(json['noteId']),
       blockId: serializer.fromJson<String>(json['blockId']),
+      remindMinutes: serializer.fromJson<int?>(json['remindMinutes']),
       id: serializer.fromJson<String>(json['id']),
       title: serializer.fromJson<String>(json['title']),
       done: serializer.fromJson<bool>(json['done']),
@@ -3583,9 +4085,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'assigneeId': serializer.toJson<String>(assigneeId),
       'noteId': serializer.toJson<String>(noteId),
       'blockId': serializer.toJson<String>(blockId),
+      'remindMinutes': serializer.toJson<int?>(remindMinutes),
       'id': serializer.toJson<String>(id),
       'title': serializer.toJson<String>(title),
       'done': serializer.toJson<bool>(done),
@@ -3597,9 +4101,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   }
 
   TaskRow copyWith({
+    String? workspaceId,
     String? assigneeId,
     String? noteId,
     String? blockId,
+    Value<int?> remindMinutes = const Value.absent(),
     String? id,
     String? title,
     bool? done,
@@ -3608,9 +4114,13 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
     Value<DateTime?> dueUtc = const Value.absent(),
     Value<String?> tz = const Value.absent(),
   }) => TaskRow(
+    workspaceId: workspaceId ?? this.workspaceId,
     assigneeId: assigneeId ?? this.assigneeId,
     noteId: noteId ?? this.noteId,
     blockId: blockId ?? this.blockId,
+    remindMinutes: remindMinutes.present
+        ? remindMinutes.value
+        : this.remindMinutes,
     id: id ?? this.id,
     title: title ?? this.title,
     done: done ?? this.done,
@@ -3621,11 +4131,17 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   );
   TaskRow copyWithCompanion(TaskRowsCompanion data) {
     return TaskRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       assigneeId: data.assigneeId.present
           ? data.assigneeId.value
           : this.assigneeId,
       noteId: data.noteId.present ? data.noteId.value : this.noteId,
       blockId: data.blockId.present ? data.blockId.value : this.blockId,
+      remindMinutes: data.remindMinutes.present
+          ? data.remindMinutes.value
+          : this.remindMinutes,
       id: data.id.present ? data.id.value : this.id,
       title: data.title.present ? data.title.value : this.title,
       done: data.done.present ? data.done.value : this.done,
@@ -3639,9 +4155,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   @override
   String toString() {
     return (StringBuffer('TaskRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('assigneeId: $assigneeId, ')
           ..write('noteId: $noteId, ')
           ..write('blockId: $blockId, ')
+          ..write('remindMinutes: $remindMinutes, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
@@ -3655,9 +4173,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
 
   @override
   int get hashCode => Object.hash(
+    workspaceId,
     assigneeId,
     noteId,
     blockId,
+    remindMinutes,
     id,
     title,
     done,
@@ -3670,9 +4190,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is TaskRow &&
+          other.workspaceId == this.workspaceId &&
           other.assigneeId == this.assigneeId &&
           other.noteId == this.noteId &&
           other.blockId == this.blockId &&
+          other.remindMinutes == this.remindMinutes &&
           other.id == this.id &&
           other.title == this.title &&
           other.done == this.done &&
@@ -3683,9 +4205,11 @@ class TaskRow extends DataClass implements Insertable<TaskRow> {
 }
 
 class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
+  final Value<String> workspaceId;
   final Value<String> assigneeId;
   final Value<String> noteId;
   final Value<String> blockId;
+  final Value<int?> remindMinutes;
   final Value<String> id;
   final Value<String> title;
   final Value<bool> done;
@@ -3695,9 +4219,11 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   final Value<String?> tz;
   final Value<int> rowid;
   const TaskRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.assigneeId = const Value.absent(),
     this.noteId = const Value.absent(),
     this.blockId = const Value.absent(),
+    this.remindMinutes = const Value.absent(),
     this.id = const Value.absent(),
     this.title = const Value.absent(),
     this.done = const Value.absent(),
@@ -3708,9 +4234,11 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     this.rowid = const Value.absent(),
   });
   TaskRowsCompanion.insert({
+    required String workspaceId,
     this.assigneeId = const Value.absent(),
     this.noteId = const Value.absent(),
     this.blockId = const Value.absent(),
+    this.remindMinutes = const Value.absent(),
     required String id,
     required String title,
     this.done = const Value.absent(),
@@ -3719,12 +4247,15 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     this.dueUtc = const Value.absent(),
     this.tz = const Value.absent(),
     this.rowid = const Value.absent(),
-  }) : id = Value(id),
+  }) : workspaceId = Value(workspaceId),
+       id = Value(id),
        title = Value(title);
   static Insertable<TaskRow> custom({
+    Expression<String>? workspaceId,
     Expression<String>? assigneeId,
     Expression<String>? noteId,
     Expression<String>? blockId,
+    Expression<int>? remindMinutes,
     Expression<String>? id,
     Expression<String>? title,
     Expression<bool>? done,
@@ -3735,9 +4266,11 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (assigneeId != null) 'assignee_id': assigneeId,
       if (noteId != null) 'note_id': noteId,
       if (blockId != null) 'block_id': blockId,
+      if (remindMinutes != null) 'remind_minutes': remindMinutes,
       if (id != null) 'id': id,
       if (title != null) 'title': title,
       if (done != null) 'done': done,
@@ -3750,9 +4283,11 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   }
 
   TaskRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<String>? assigneeId,
     Value<String>? noteId,
     Value<String>? blockId,
+    Value<int?>? remindMinutes,
     Value<String>? id,
     Value<String>? title,
     Value<bool>? done,
@@ -3763,9 +4298,11 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     Value<int>? rowid,
   }) {
     return TaskRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       assigneeId: assigneeId ?? this.assigneeId,
       noteId: noteId ?? this.noteId,
       blockId: blockId ?? this.blockId,
+      remindMinutes: remindMinutes ?? this.remindMinutes,
       id: id ?? this.id,
       title: title ?? this.title,
       done: done ?? this.done,
@@ -3780,6 +4317,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (assigneeId.present) {
       map['assignee_id'] = Variable<String>(assigneeId.value);
     }
@@ -3788,6 +4328,9 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
     }
     if (blockId.present) {
       map['block_id'] = Variable<String>(blockId.value);
+    }
+    if (remindMinutes.present) {
+      map['remind_minutes'] = Variable<int>(remindMinutes.value);
     }
     if (id.present) {
       map['id'] = Variable<String>(id.value);
@@ -3819,9 +4362,11 @@ class TaskRowsCompanion extends UpdateCompanion<TaskRow> {
   @override
   String toString() {
     return (StringBuffer('TaskRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('assigneeId: $assigneeId, ')
           ..write('noteId: $noteId, ')
           ..write('blockId: $blockId, ')
+          ..write('remindMinutes: $remindMinutes, ')
           ..write('id: $id, ')
           ..write('title: $title, ')
           ..write('done: $done, ')
@@ -4245,6 +4790,17 @@ class $OutboxRowsTable extends OutboxRows
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $OutboxRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _seqMeta = const VerificationMeta('seq');
   @override
   late final GeneratedColumn<int> seq = GeneratedColumn<int>(
@@ -4384,8 +4940,20 @@ class $OutboxRowsTable extends OutboxRows
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _baseDocMeta = const VerificationMeta(
+    'baseDoc',
+  );
+  @override
+  late final GeneratedColumn<String> baseDoc = GeneratedColumn<String>(
+    'base_doc',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
+    workspaceId,
     seq,
     opId,
     entity,
@@ -4399,6 +4967,7 @@ class $OutboxRowsTable extends OutboxRows
     nextAttemptAt,
     lastError,
     remote,
+    baseDoc,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -4412,6 +4981,17 @@ class $OutboxRowsTable extends OutboxRows
   }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
     if (data.containsKey('seq')) {
       context.handle(
         _seqMeta,
@@ -4510,6 +5090,12 @@ class $OutboxRowsTable extends OutboxRows
         remote.isAcceptableOrUnknown(data['remote']!, _remoteMeta),
       );
     }
+    if (data.containsKey('base_doc')) {
+      context.handle(
+        _baseDocMeta,
+        baseDoc.isAcceptableOrUnknown(data['base_doc']!, _baseDocMeta),
+      );
+    }
     return context;
   }
 
@@ -4519,6 +5105,10 @@ class $OutboxRowsTable extends OutboxRows
   OutboxRow map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return OutboxRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
       seq: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}seq'],
@@ -4571,6 +5161,10 @@ class $OutboxRowsTable extends OutboxRows
         DriftSqlType.string,
         data['${effectivePrefix}remote'],
       ),
+      baseDoc: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}base_doc'],
+      ),
     );
   }
 
@@ -4581,6 +5175,8 @@ class $OutboxRowsTable extends OutboxRows
 }
 
 class OutboxRow extends DataClass implements Insertable<OutboxRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
   final int seq;
   final String opId;
   final String entity;
@@ -4598,7 +5194,11 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
   final DateTime? nextAttemptAt;
   final String? lastError;
   final String? remote;
+
+  /// Bản gốc chung của ghi chú (JSON như `payload`): bản người dùng đã thấy NGAY TRƯỚC lần sửa chưa đồng bộ đầu tiên. Dùng để gộp ba bên khi xung đột; rỗng ở thao tác cũ hoặc không phải ghi chú.
+  final String? baseDoc;
   const OutboxRow({
+    required this.workspaceId,
     required this.seq,
     required this.opId,
     required this.entity,
@@ -4612,10 +5212,12 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     this.nextAttemptAt,
     this.lastError,
     this.remote,
+    this.baseDoc,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
     map['seq'] = Variable<int>(seq);
     map['op_id'] = Variable<String>(opId);
     map['entity'] = Variable<String>(entity);
@@ -4635,11 +5237,15 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     if (!nullToAbsent || remote != null) {
       map['remote'] = Variable<String>(remote);
     }
+    if (!nullToAbsent || baseDoc != null) {
+      map['base_doc'] = Variable<String>(baseDoc);
+    }
     return map;
   }
 
   OutboxRowsCompanion toCompanion(bool nullToAbsent) {
     return OutboxRowsCompanion(
+      workspaceId: Value(workspaceId),
       seq: Value(seq),
       opId: Value(opId),
       entity: Value(entity),
@@ -4659,6 +5265,9 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       remote: remote == null && nullToAbsent
           ? const Value.absent()
           : Value(remote),
+      baseDoc: baseDoc == null && nullToAbsent
+          ? const Value.absent()
+          : Value(baseDoc),
     );
   }
 
@@ -4668,6 +5277,7 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return OutboxRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
       seq: serializer.fromJson<int>(json['seq']),
       opId: serializer.fromJson<String>(json['opId']),
       entity: serializer.fromJson<String>(json['entity']),
@@ -4681,12 +5291,14 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       nextAttemptAt: serializer.fromJson<DateTime?>(json['nextAttemptAt']),
       lastError: serializer.fromJson<String?>(json['lastError']),
       remote: serializer.fromJson<String?>(json['remote']),
+      baseDoc: serializer.fromJson<String?>(json['baseDoc']),
     );
   }
   @override
   Map<String, dynamic> toJson({ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
       'seq': serializer.toJson<int>(seq),
       'opId': serializer.toJson<String>(opId),
       'entity': serializer.toJson<String>(entity),
@@ -4700,10 +5312,12 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
       'nextAttemptAt': serializer.toJson<DateTime?>(nextAttemptAt),
       'lastError': serializer.toJson<String?>(lastError),
       'remote': serializer.toJson<String?>(remote),
+      'baseDoc': serializer.toJson<String?>(baseDoc),
     };
   }
 
   OutboxRow copyWith({
+    String? workspaceId,
     int? seq,
     String? opId,
     String? entity,
@@ -4717,7 +5331,9 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     Value<DateTime?> nextAttemptAt = const Value.absent(),
     Value<String?> lastError = const Value.absent(),
     Value<String?> remote = const Value.absent(),
+    Value<String?> baseDoc = const Value.absent(),
   }) => OutboxRow(
+    workspaceId: workspaceId ?? this.workspaceId,
     seq: seq ?? this.seq,
     opId: opId ?? this.opId,
     entity: entity ?? this.entity,
@@ -4733,9 +5349,13 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
         : this.nextAttemptAt,
     lastError: lastError.present ? lastError.value : this.lastError,
     remote: remote.present ? remote.value : this.remote,
+    baseDoc: baseDoc.present ? baseDoc.value : this.baseDoc,
   );
   OutboxRow copyWithCompanion(OutboxRowsCompanion data) {
     return OutboxRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
       seq: data.seq.present ? data.seq.value : this.seq,
       opId: data.opId.present ? data.opId.value : this.opId,
       entity: data.entity.present ? data.entity.value : this.entity,
@@ -4753,12 +5373,14 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           : this.nextAttemptAt,
       lastError: data.lastError.present ? data.lastError.value : this.lastError,
       remote: data.remote.present ? data.remote.value : this.remote,
+      baseDoc: data.baseDoc.present ? data.baseDoc.value : this.baseDoc,
     );
   }
 
   @override
   String toString() {
     return (StringBuffer('OutboxRow(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('seq: $seq, ')
           ..write('opId: $opId, ')
           ..write('entity: $entity, ')
@@ -4771,13 +5393,15 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           ..write('attempts: $attempts, ')
           ..write('nextAttemptAt: $nextAttemptAt, ')
           ..write('lastError: $lastError, ')
-          ..write('remote: $remote')
+          ..write('remote: $remote, ')
+          ..write('baseDoc: $baseDoc')
           ..write(')'))
         .toString();
   }
 
   @override
   int get hashCode => Object.hash(
+    workspaceId,
     seq,
     opId,
     entity,
@@ -4791,11 +5415,13 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
     nextAttemptAt,
     lastError,
     remote,
+    baseDoc,
   );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is OutboxRow &&
+          other.workspaceId == this.workspaceId &&
           other.seq == this.seq &&
           other.opId == this.opId &&
           other.entity == this.entity &&
@@ -4808,10 +5434,12 @@ class OutboxRow extends DataClass implements Insertable<OutboxRow> {
           other.attempts == this.attempts &&
           other.nextAttemptAt == this.nextAttemptAt &&
           other.lastError == this.lastError &&
-          other.remote == this.remote);
+          other.remote == this.remote &&
+          other.baseDoc == this.baseDoc);
 }
 
 class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
+  final Value<String> workspaceId;
   final Value<int> seq;
   final Value<String> opId;
   final Value<String> entity;
@@ -4825,7 +5453,9 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
   final Value<DateTime?> nextAttemptAt;
   final Value<String?> lastError;
   final Value<String?> remote;
+  final Value<String?> baseDoc;
   const OutboxRowsCompanion({
+    this.workspaceId = const Value.absent(),
     this.seq = const Value.absent(),
     this.opId = const Value.absent(),
     this.entity = const Value.absent(),
@@ -4839,8 +5469,10 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     this.nextAttemptAt = const Value.absent(),
     this.lastError = const Value.absent(),
     this.remote = const Value.absent(),
+    this.baseDoc = const Value.absent(),
   });
   OutboxRowsCompanion.insert({
+    required String workspaceId,
     this.seq = const Value.absent(),
     required String opId,
     required String entity,
@@ -4854,7 +5486,9 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     this.nextAttemptAt = const Value.absent(),
     this.lastError = const Value.absent(),
     this.remote = const Value.absent(),
-  }) : opId = Value(opId),
+    this.baseDoc = const Value.absent(),
+  }) : workspaceId = Value(workspaceId),
+       opId = Value(opId),
        entity = Value(entity),
        entityId = Value(entityId),
        kind = Value(kind),
@@ -4862,6 +5496,7 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
        baseRevision = Value(baseRevision),
        createdAt = Value(createdAt);
   static Insertable<OutboxRow> custom({
+    Expression<String>? workspaceId,
     Expression<int>? seq,
     Expression<String>? opId,
     Expression<String>? entity,
@@ -4875,8 +5510,10 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     Expression<DateTime>? nextAttemptAt,
     Expression<String>? lastError,
     Expression<String>? remote,
+    Expression<String>? baseDoc,
   }) {
     return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
       if (seq != null) 'seq': seq,
       if (opId != null) 'op_id': opId,
       if (entity != null) 'entity': entity,
@@ -4890,10 +5527,12 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
       if (nextAttemptAt != null) 'next_attempt_at': nextAttemptAt,
       if (lastError != null) 'last_error': lastError,
       if (remote != null) 'remote': remote,
+      if (baseDoc != null) 'base_doc': baseDoc,
     });
   }
 
   OutboxRowsCompanion copyWith({
+    Value<String>? workspaceId,
     Value<int>? seq,
     Value<String>? opId,
     Value<String>? entity,
@@ -4907,8 +5546,10 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     Value<DateTime?>? nextAttemptAt,
     Value<String?>? lastError,
     Value<String?>? remote,
+    Value<String?>? baseDoc,
   }) {
     return OutboxRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
       seq: seq ?? this.seq,
       opId: opId ?? this.opId,
       entity: entity ?? this.entity,
@@ -4922,12 +5563,16 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
       nextAttemptAt: nextAttemptAt ?? this.nextAttemptAt,
       lastError: lastError ?? this.lastError,
       remote: remote ?? this.remote,
+      baseDoc: baseDoc ?? this.baseDoc,
     );
   }
 
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
     if (seq.present) {
       map['seq'] = Variable<int>(seq.value);
     }
@@ -4967,12 +5612,16 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
     if (remote.present) {
       map['remote'] = Variable<String>(remote.value);
     }
+    if (baseDoc.present) {
+      map['base_doc'] = Variable<String>(baseDoc.value);
+    }
     return map;
   }
 
   @override
   String toString() {
     return (StringBuffer('OutboxRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
           ..write('seq: $seq, ')
           ..write('opId: $opId, ')
           ..write('entity: $entity, ')
@@ -4985,7 +5634,8 @@ class OutboxRowsCompanion extends UpdateCompanion<OutboxRow> {
           ..write('attempts: $attempts, ')
           ..write('nextAttemptAt: $nextAttemptAt, ')
           ..write('lastError: $lastError, ')
-          ..write('remote: $remote')
+          ..write('remote: $remote, ')
+          ..write('baseDoc: $baseDoc')
           ..write(')'))
         .toString();
   }
@@ -5258,6 +5908,1815 @@ class EventNoteRowsCompanion extends UpdateCompanion<EventNoteRow> {
   }
 }
 
+class $NoteAttachmentRowsTable extends NoteAttachmentRows
+    with TableInfo<$NoteAttachmentRowsTable, NoteAttachmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $NoteAttachmentRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES notes (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sizeBytesMeta = const VerificationMeta(
+    'sizeBytes',
+  );
+  @override
+  late final GeneratedColumn<int> sizeBytes = GeneratedColumn<int>(
+    'size_bytes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _localPathMeta = const VerificationMeta(
+    'localPath',
+  );
+  @override
+  late final GeneratedColumn<String> localPath = GeneratedColumn<String>(
+    'local_path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<int> status = GeneratedColumn<int>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _addedByMeta = const VerificationMeta(
+    'addedBy',
+  );
+  @override
+  late final GeneratedColumn<String> addedBy = GeneratedColumn<String>(
+    'added_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _addedAtMeta = const VerificationMeta(
+    'addedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> addedAt = GeneratedColumn<DateTime>(
+    'added_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    noteId,
+    name,
+    sizeBytes,
+    localPath,
+    status,
+    addedBy,
+    addedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'note_attachments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<NoteAttachmentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('size_bytes')) {
+      context.handle(
+        _sizeBytesMeta,
+        sizeBytes.isAcceptableOrUnknown(data['size_bytes']!, _sizeBytesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sizeBytesMeta);
+    }
+    if (data.containsKey('local_path')) {
+      context.handle(
+        _localPathMeta,
+        localPath.isAcceptableOrUnknown(data['local_path']!, _localPathMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('added_by')) {
+      context.handle(
+        _addedByMeta,
+        addedBy.isAcceptableOrUnknown(data['added_by']!, _addedByMeta),
+      );
+    }
+    if (data.containsKey('added_at')) {
+      context.handle(
+        _addedAtMeta,
+        addedAt.isAcceptableOrUnknown(data['added_at']!, _addedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_addedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  NoteAttachmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return NoteAttachmentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      sizeBytes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}size_bytes'],
+      )!,
+      localPath: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}local_path'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}status'],
+      )!,
+      addedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}added_by'],
+      )!,
+      addedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}added_at'],
+      )!,
+    );
+  }
+
+  @override
+  $NoteAttachmentRowsTable createAlias(String alias) {
+    return $NoteAttachmentRowsTable(attachedDatabase, alias);
+  }
+}
+
+class NoteAttachmentRow extends DataClass
+    implements Insertable<NoteAttachmentRow> {
+  final String id;
+  final String noteId;
+  final String name;
+  final int sizeBytes;
+  final String localPath;
+  final int status;
+  final String addedBy;
+  final DateTime addedAt;
+  const NoteAttachmentRow({
+    required this.id,
+    required this.noteId,
+    required this.name,
+    required this.sizeBytes,
+    required this.localPath,
+    required this.status,
+    required this.addedBy,
+    required this.addedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['note_id'] = Variable<String>(noteId);
+    map['name'] = Variable<String>(name);
+    map['size_bytes'] = Variable<int>(sizeBytes);
+    map['local_path'] = Variable<String>(localPath);
+    map['status'] = Variable<int>(status);
+    map['added_by'] = Variable<String>(addedBy);
+    map['added_at'] = Variable<DateTime>(addedAt);
+    return map;
+  }
+
+  NoteAttachmentRowsCompanion toCompanion(bool nullToAbsent) {
+    return NoteAttachmentRowsCompanion(
+      id: Value(id),
+      noteId: Value(noteId),
+      name: Value(name),
+      sizeBytes: Value(sizeBytes),
+      localPath: Value(localPath),
+      status: Value(status),
+      addedBy: Value(addedBy),
+      addedAt: Value(addedAt),
+    );
+  }
+
+  factory NoteAttachmentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return NoteAttachmentRow(
+      id: serializer.fromJson<String>(json['id']),
+      noteId: serializer.fromJson<String>(json['noteId']),
+      name: serializer.fromJson<String>(json['name']),
+      sizeBytes: serializer.fromJson<int>(json['sizeBytes']),
+      localPath: serializer.fromJson<String>(json['localPath']),
+      status: serializer.fromJson<int>(json['status']),
+      addedBy: serializer.fromJson<String>(json['addedBy']),
+      addedAt: serializer.fromJson<DateTime>(json['addedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'noteId': serializer.toJson<String>(noteId),
+      'name': serializer.toJson<String>(name),
+      'sizeBytes': serializer.toJson<int>(sizeBytes),
+      'localPath': serializer.toJson<String>(localPath),
+      'status': serializer.toJson<int>(status),
+      'addedBy': serializer.toJson<String>(addedBy),
+      'addedAt': serializer.toJson<DateTime>(addedAt),
+    };
+  }
+
+  NoteAttachmentRow copyWith({
+    String? id,
+    String? noteId,
+    String? name,
+    int? sizeBytes,
+    String? localPath,
+    int? status,
+    String? addedBy,
+    DateTime? addedAt,
+  }) => NoteAttachmentRow(
+    id: id ?? this.id,
+    noteId: noteId ?? this.noteId,
+    name: name ?? this.name,
+    sizeBytes: sizeBytes ?? this.sizeBytes,
+    localPath: localPath ?? this.localPath,
+    status: status ?? this.status,
+    addedBy: addedBy ?? this.addedBy,
+    addedAt: addedAt ?? this.addedAt,
+  );
+  NoteAttachmentRow copyWithCompanion(NoteAttachmentRowsCompanion data) {
+    return NoteAttachmentRow(
+      id: data.id.present ? data.id.value : this.id,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      name: data.name.present ? data.name.value : this.name,
+      sizeBytes: data.sizeBytes.present ? data.sizeBytes.value : this.sizeBytes,
+      localPath: data.localPath.present ? data.localPath.value : this.localPath,
+      status: data.status.present ? data.status.value : this.status,
+      addedBy: data.addedBy.present ? data.addedBy.value : this.addedBy,
+      addedAt: data.addedAt.present ? data.addedAt.value : this.addedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteAttachmentRow(')
+          ..write('id: $id, ')
+          ..write('noteId: $noteId, ')
+          ..write('name: $name, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('localPath: $localPath, ')
+          ..write('status: $status, ')
+          ..write('addedBy: $addedBy, ')
+          ..write('addedAt: $addedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    noteId,
+    name,
+    sizeBytes,
+    localPath,
+    status,
+    addedBy,
+    addedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is NoteAttachmentRow &&
+          other.id == this.id &&
+          other.noteId == this.noteId &&
+          other.name == this.name &&
+          other.sizeBytes == this.sizeBytes &&
+          other.localPath == this.localPath &&
+          other.status == this.status &&
+          other.addedBy == this.addedBy &&
+          other.addedAt == this.addedAt);
+}
+
+class NoteAttachmentRowsCompanion extends UpdateCompanion<NoteAttachmentRow> {
+  final Value<String> id;
+  final Value<String> noteId;
+  final Value<String> name;
+  final Value<int> sizeBytes;
+  final Value<String> localPath;
+  final Value<int> status;
+  final Value<String> addedBy;
+  final Value<DateTime> addedAt;
+  final Value<int> rowid;
+  const NoteAttachmentRowsCompanion({
+    this.id = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.name = const Value.absent(),
+    this.sizeBytes = const Value.absent(),
+    this.localPath = const Value.absent(),
+    this.status = const Value.absent(),
+    this.addedBy = const Value.absent(),
+    this.addedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  NoteAttachmentRowsCompanion.insert({
+    required String id,
+    required String noteId,
+    required String name,
+    required int sizeBytes,
+    this.localPath = const Value.absent(),
+    this.status = const Value.absent(),
+    this.addedBy = const Value.absent(),
+    required DateTime addedAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       noteId = Value(noteId),
+       name = Value(name),
+       sizeBytes = Value(sizeBytes),
+       addedAt = Value(addedAt);
+  static Insertable<NoteAttachmentRow> custom({
+    Expression<String>? id,
+    Expression<String>? noteId,
+    Expression<String>? name,
+    Expression<int>? sizeBytes,
+    Expression<String>? localPath,
+    Expression<int>? status,
+    Expression<String>? addedBy,
+    Expression<DateTime>? addedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (noteId != null) 'note_id': noteId,
+      if (name != null) 'name': name,
+      if (sizeBytes != null) 'size_bytes': sizeBytes,
+      if (localPath != null) 'local_path': localPath,
+      if (status != null) 'status': status,
+      if (addedBy != null) 'added_by': addedBy,
+      if (addedAt != null) 'added_at': addedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  NoteAttachmentRowsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? noteId,
+    Value<String>? name,
+    Value<int>? sizeBytes,
+    Value<String>? localPath,
+    Value<int>? status,
+    Value<String>? addedBy,
+    Value<DateTime>? addedAt,
+    Value<int>? rowid,
+  }) {
+    return NoteAttachmentRowsCompanion(
+      id: id ?? this.id,
+      noteId: noteId ?? this.noteId,
+      name: name ?? this.name,
+      sizeBytes: sizeBytes ?? this.sizeBytes,
+      localPath: localPath ?? this.localPath,
+      status: status ?? this.status,
+      addedBy: addedBy ?? this.addedBy,
+      addedAt: addedAt ?? this.addedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (sizeBytes.present) {
+      map['size_bytes'] = Variable<int>(sizeBytes.value);
+    }
+    if (localPath.present) {
+      map['local_path'] = Variable<String>(localPath.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<int>(status.value);
+    }
+    if (addedBy.present) {
+      map['added_by'] = Variable<String>(addedBy.value);
+    }
+    if (addedAt.present) {
+      map['added_at'] = Variable<DateTime>(addedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('NoteAttachmentRowsCompanion(')
+          ..write('id: $id, ')
+          ..write('noteId: $noteId, ')
+          ..write('name: $name, ')
+          ..write('sizeBytes: $sizeBytes, ')
+          ..write('localPath: $localPath, ')
+          ..write('status: $status, ')
+          ..write('addedBy: $addedBy, ')
+          ..write('addedAt: $addedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncCursorRowsTable extends SyncCursorRows
+    with TableInfo<$SyncCursorRowsTable, SyncCursorRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncCursorRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtUsMeta = const VerificationMeta(
+    'updatedAtUs',
+  );
+  @override
+  late final GeneratedColumn<int> updatedAtUs = GeneratedColumn<int>(
+    'updated_at_us',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _docIdMeta = const VerificationMeta('docId');
+  @override
+  late final GeneratedColumn<String> docId = GeneratedColumn<String>(
+    'doc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    workspaceId,
+    entity,
+    updatedAtUs,
+    docId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_cursors';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncCursorRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('updated_at_us')) {
+      context.handle(
+        _updatedAtUsMeta,
+        updatedAtUs.isAcceptableOrUnknown(
+          data['updated_at_us']!,
+          _updatedAtUsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtUsMeta);
+    }
+    if (data.containsKey('doc_id')) {
+      context.handle(
+        _docIdMeta,
+        docId.isAcceptableOrUnknown(data['doc_id']!, _docIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_docIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {workspaceId, entity};
+  @override
+  SyncCursorRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncCursorRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      updatedAtUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_at_us'],
+      )!,
+      docId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}doc_id'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncCursorRowsTable createAlias(String alias) {
+    return $SyncCursorRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncCursorRow extends DataClass implements Insertable<SyncCursorRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
+  final String entity;
+  final int updatedAtUs;
+  final String docId;
+  const SyncCursorRow({
+    required this.workspaceId,
+    required this.entity,
+    required this.updatedAtUs,
+    required this.docId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['entity'] = Variable<String>(entity);
+    map['updated_at_us'] = Variable<int>(updatedAtUs);
+    map['doc_id'] = Variable<String>(docId);
+    return map;
+  }
+
+  SyncCursorRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncCursorRowsCompanion(
+      workspaceId: Value(workspaceId),
+      entity: Value(entity),
+      updatedAtUs: Value(updatedAtUs),
+      docId: Value(docId),
+    );
+  }
+
+  factory SyncCursorRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncCursorRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      updatedAtUs: serializer.fromJson<int>(json['updatedAtUs']),
+      docId: serializer.fromJson<String>(json['docId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'entity': serializer.toJson<String>(entity),
+      'updatedAtUs': serializer.toJson<int>(updatedAtUs),
+      'docId': serializer.toJson<String>(docId),
+    };
+  }
+
+  SyncCursorRow copyWith({
+    String? workspaceId,
+    String? entity,
+    int? updatedAtUs,
+    String? docId,
+  }) => SyncCursorRow(
+    workspaceId: workspaceId ?? this.workspaceId,
+    entity: entity ?? this.entity,
+    updatedAtUs: updatedAtUs ?? this.updatedAtUs,
+    docId: docId ?? this.docId,
+  );
+  SyncCursorRow copyWithCompanion(SyncCursorRowsCompanion data) {
+    return SyncCursorRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      updatedAtUs: data.updatedAtUs.present
+          ? data.updatedAtUs.value
+          : this.updatedAtUs,
+      docId: data.docId.present ? data.docId.value : this.docId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncCursorRow(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('entity: $entity, ')
+          ..write('updatedAtUs: $updatedAtUs, ')
+          ..write('docId: $docId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(workspaceId, entity, updatedAtUs, docId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncCursorRow &&
+          other.workspaceId == this.workspaceId &&
+          other.entity == this.entity &&
+          other.updatedAtUs == this.updatedAtUs &&
+          other.docId == this.docId);
+}
+
+class SyncCursorRowsCompanion extends UpdateCompanion<SyncCursorRow> {
+  final Value<String> workspaceId;
+  final Value<String> entity;
+  final Value<int> updatedAtUs;
+  final Value<String> docId;
+  final Value<int> rowid;
+  const SyncCursorRowsCompanion({
+    this.workspaceId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.updatedAtUs = const Value.absent(),
+    this.docId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncCursorRowsCompanion.insert({
+    required String workspaceId,
+    required String entity,
+    required int updatedAtUs,
+    required String docId,
+    this.rowid = const Value.absent(),
+  }) : workspaceId = Value(workspaceId),
+       entity = Value(entity),
+       updatedAtUs = Value(updatedAtUs),
+       docId = Value(docId);
+  static Insertable<SyncCursorRow> custom({
+    Expression<String>? workspaceId,
+    Expression<String>? entity,
+    Expression<int>? updatedAtUs,
+    Expression<String>? docId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (entity != null) 'entity': entity,
+      if (updatedAtUs != null) 'updated_at_us': updatedAtUs,
+      if (docId != null) 'doc_id': docId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncCursorRowsCompanion copyWith({
+    Value<String>? workspaceId,
+    Value<String>? entity,
+    Value<int>? updatedAtUs,
+    Value<String>? docId,
+    Value<int>? rowid,
+  }) {
+    return SyncCursorRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
+      entity: entity ?? this.entity,
+      updatedAtUs: updatedAtUs ?? this.updatedAtUs,
+      docId: docId ?? this.docId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (updatedAtUs.present) {
+      map['updated_at_us'] = Variable<int>(updatedAtUs.value);
+    }
+    if (docId.present) {
+      map['doc_id'] = Variable<String>(docId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncCursorRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('entity: $entity, ')
+          ..write('updatedAtUs: $updatedAtUs, ')
+          ..write('docId: $docId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncDeferredRowsTable extends SyncDeferredRows
+    with TableInfo<$SyncDeferredRowsTable, SyncDeferredRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncDeferredRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _docIdMeta = const VerificationMeta('docId');
+  @override
+  late final GeneratedColumn<String> docId = GeneratedColumn<String>(
+    'doc_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [workspaceId, entity, docId];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_deferred';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncDeferredRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('doc_id')) {
+      context.handle(
+        _docIdMeta,
+        docId.isAcceptableOrUnknown(data['doc_id']!, _docIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_docIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {workspaceId, entity, docId};
+  @override
+  SyncDeferredRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncDeferredRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      docId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}doc_id'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncDeferredRowsTable createAlias(String alias) {
+    return $SyncDeferredRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncDeferredRow extends DataClass implements Insertable<SyncDeferredRow> {
+  /// v15: không gian chứa hàng này (`p_<uid>` hoặc mã không gian chung). Mọi truy vấn của DAO lọc theo `AppDatabase.workspaceId`.
+  final String workspaceId;
+  final String entity;
+  final String docId;
+  const SyncDeferredRow({
+    required this.workspaceId,
+    required this.entity,
+    required this.docId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['entity'] = Variable<String>(entity);
+    map['doc_id'] = Variable<String>(docId);
+    return map;
+  }
+
+  SyncDeferredRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncDeferredRowsCompanion(
+      workspaceId: Value(workspaceId),
+      entity: Value(entity),
+      docId: Value(docId),
+    );
+  }
+
+  factory SyncDeferredRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncDeferredRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      entity: serializer.fromJson<String>(json['entity']),
+      docId: serializer.fromJson<String>(json['docId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'entity': serializer.toJson<String>(entity),
+      'docId': serializer.toJson<String>(docId),
+    };
+  }
+
+  SyncDeferredRow copyWith({
+    String? workspaceId,
+    String? entity,
+    String? docId,
+  }) => SyncDeferredRow(
+    workspaceId: workspaceId ?? this.workspaceId,
+    entity: entity ?? this.entity,
+    docId: docId ?? this.docId,
+  );
+  SyncDeferredRow copyWithCompanion(SyncDeferredRowsCompanion data) {
+    return SyncDeferredRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      docId: data.docId.present ? data.docId.value : this.docId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncDeferredRow(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('entity: $entity, ')
+          ..write('docId: $docId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(workspaceId, entity, docId);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncDeferredRow &&
+          other.workspaceId == this.workspaceId &&
+          other.entity == this.entity &&
+          other.docId == this.docId);
+}
+
+class SyncDeferredRowsCompanion extends UpdateCompanion<SyncDeferredRow> {
+  final Value<String> workspaceId;
+  final Value<String> entity;
+  final Value<String> docId;
+  final Value<int> rowid;
+  const SyncDeferredRowsCompanion({
+    this.workspaceId = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.docId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SyncDeferredRowsCompanion.insert({
+    required String workspaceId,
+    required String entity,
+    required String docId,
+    this.rowid = const Value.absent(),
+  }) : workspaceId = Value(workspaceId),
+       entity = Value(entity),
+       docId = Value(docId);
+  static Insertable<SyncDeferredRow> custom({
+    Expression<String>? workspaceId,
+    Expression<String>? entity,
+    Expression<String>? docId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (entity != null) 'entity': entity,
+      if (docId != null) 'doc_id': docId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SyncDeferredRowsCompanion copyWith({
+    Value<String>? workspaceId,
+    Value<String>? entity,
+    Value<String>? docId,
+    Value<int>? rowid,
+  }) {
+    return SyncDeferredRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
+      entity: entity ?? this.entity,
+      docId: docId ?? this.docId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (docId.present) {
+      map['doc_id'] = Variable<String>(docId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncDeferredRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('entity: $entity, ')
+          ..write('docId: $docId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SyncLogRowsTable extends SyncLogRows
+    with TableInfo<$SyncLogRowsTable, SyncLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SyncLogRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _atUsMeta = const VerificationMeta('atUs');
+  @override
+  late final GeneratedColumn<int> atUs = GeneratedColumn<int>(
+    'at_us',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityMeta = const VerificationMeta('entity');
+  @override
+  late final GeneratedColumn<String> entity = GeneratedColumn<String>(
+    'entity',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _entityIdMeta = const VerificationMeta(
+    'entityId',
+  );
+  @override
+  late final GeneratedColumn<String> entityId = GeneratedColumn<String>(
+    'entity_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _detailMeta = const VerificationMeta('detail');
+  @override
+  late final GeneratedColumn<String> detail = GeneratedColumn<String>(
+    'detail',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    atUs,
+    kind,
+    entity,
+    entityId,
+    detail,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sync_log';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SyncLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at_us')) {
+      context.handle(
+        _atUsMeta,
+        atUs.isAcceptableOrUnknown(data['at_us']!, _atUsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_atUsMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('entity')) {
+      context.handle(
+        _entityMeta,
+        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityMeta);
+    }
+    if (data.containsKey('entity_id')) {
+      context.handle(
+        _entityIdMeta,
+        entityId.isAcceptableOrUnknown(data['entity_id']!, _entityIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_entityIdMeta);
+    }
+    if (data.containsKey('detail')) {
+      context.handle(
+        _detailMeta,
+        detail.isAcceptableOrUnknown(data['detail']!, _detailMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SyncLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SyncLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      atUs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}at_us'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      entity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity'],
+      )!,
+      entityId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}entity_id'],
+      )!,
+      detail: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}detail'],
+      )!,
+    );
+  }
+
+  @override
+  $SyncLogRowsTable createAlias(String alias) {
+    return $SyncLogRowsTable(attachedDatabase, alias);
+  }
+}
+
+class SyncLogRow extends DataClass implements Insertable<SyncLogRow> {
+  final int id;
+  final int atUs;
+  final String kind;
+  final String entity;
+  final String entityId;
+  final String detail;
+  const SyncLogRow({
+    required this.id,
+    required this.atUs,
+    required this.kind,
+    required this.entity,
+    required this.entityId,
+    required this.detail,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at_us'] = Variable<int>(atUs);
+    map['kind'] = Variable<String>(kind);
+    map['entity'] = Variable<String>(entity);
+    map['entity_id'] = Variable<String>(entityId);
+    map['detail'] = Variable<String>(detail);
+    return map;
+  }
+
+  SyncLogRowsCompanion toCompanion(bool nullToAbsent) {
+    return SyncLogRowsCompanion(
+      id: Value(id),
+      atUs: Value(atUs),
+      kind: Value(kind),
+      entity: Value(entity),
+      entityId: Value(entityId),
+      detail: Value(detail),
+    );
+  }
+
+  factory SyncLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SyncLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      atUs: serializer.fromJson<int>(json['atUs']),
+      kind: serializer.fromJson<String>(json['kind']),
+      entity: serializer.fromJson<String>(json['entity']),
+      entityId: serializer.fromJson<String>(json['entityId']),
+      detail: serializer.fromJson<String>(json['detail']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'atUs': serializer.toJson<int>(atUs),
+      'kind': serializer.toJson<String>(kind),
+      'entity': serializer.toJson<String>(entity),
+      'entityId': serializer.toJson<String>(entityId),
+      'detail': serializer.toJson<String>(detail),
+    };
+  }
+
+  SyncLogRow copyWith({
+    int? id,
+    int? atUs,
+    String? kind,
+    String? entity,
+    String? entityId,
+    String? detail,
+  }) => SyncLogRow(
+    id: id ?? this.id,
+    atUs: atUs ?? this.atUs,
+    kind: kind ?? this.kind,
+    entity: entity ?? this.entity,
+    entityId: entityId ?? this.entityId,
+    detail: detail ?? this.detail,
+  );
+  SyncLogRow copyWithCompanion(SyncLogRowsCompanion data) {
+    return SyncLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      atUs: data.atUs.present ? data.atUs.value : this.atUs,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      entity: data.entity.present ? data.entity.value : this.entity,
+      entityId: data.entityId.present ? data.entityId.value : this.entityId,
+      detail: data.detail.present ? data.detail.value : this.detail,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncLogRow(')
+          ..write('id: $id, ')
+          ..write('atUs: $atUs, ')
+          ..write('kind: $kind, ')
+          ..write('entity: $entity, ')
+          ..write('entityId: $entityId, ')
+          ..write('detail: $detail')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, atUs, kind, entity, entityId, detail);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SyncLogRow &&
+          other.id == this.id &&
+          other.atUs == this.atUs &&
+          other.kind == this.kind &&
+          other.entity == this.entity &&
+          other.entityId == this.entityId &&
+          other.detail == this.detail);
+}
+
+class SyncLogRowsCompanion extends UpdateCompanion<SyncLogRow> {
+  final Value<int> id;
+  final Value<int> atUs;
+  final Value<String> kind;
+  final Value<String> entity;
+  final Value<String> entityId;
+  final Value<String> detail;
+  const SyncLogRowsCompanion({
+    this.id = const Value.absent(),
+    this.atUs = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.entity = const Value.absent(),
+    this.entityId = const Value.absent(),
+    this.detail = const Value.absent(),
+  });
+  SyncLogRowsCompanion.insert({
+    this.id = const Value.absent(),
+    required int atUs,
+    required String kind,
+    required String entity,
+    required String entityId,
+    this.detail = const Value.absent(),
+  }) : atUs = Value(atUs),
+       kind = Value(kind),
+       entity = Value(entity),
+       entityId = Value(entityId);
+  static Insertable<SyncLogRow> custom({
+    Expression<int>? id,
+    Expression<int>? atUs,
+    Expression<String>? kind,
+    Expression<String>? entity,
+    Expression<String>? entityId,
+    Expression<String>? detail,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (atUs != null) 'at_us': atUs,
+      if (kind != null) 'kind': kind,
+      if (entity != null) 'entity': entity,
+      if (entityId != null) 'entity_id': entityId,
+      if (detail != null) 'detail': detail,
+    });
+  }
+
+  SyncLogRowsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? atUs,
+    Value<String>? kind,
+    Value<String>? entity,
+    Value<String>? entityId,
+    Value<String>? detail,
+  }) {
+    return SyncLogRowsCompanion(
+      id: id ?? this.id,
+      atUs: atUs ?? this.atUs,
+      kind: kind ?? this.kind,
+      entity: entity ?? this.entity,
+      entityId: entityId ?? this.entityId,
+      detail: detail ?? this.detail,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (atUs.present) {
+      map['at_us'] = Variable<int>(atUs.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (entity.present) {
+      map['entity'] = Variable<String>(entity.value);
+    }
+    if (entityId.present) {
+      map['entity_id'] = Variable<String>(entityId.value);
+    }
+    if (detail.present) {
+      map['detail'] = Variable<String>(detail.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SyncLogRowsCompanion(')
+          ..write('id: $id, ')
+          ..write('atUs: $atUs, ')
+          ..write('kind: $kind, ')
+          ..write('entity: $entity, ')
+          ..write('entityId: $entityId, ')
+          ..write('detail: $detail')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $CommentCacheRowsTable extends CommentCacheRows
+    with TableInfo<$CommentCacheRowsTable, CommentCacheRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CommentCacheRowsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _workspaceIdMeta = const VerificationMeta(
+    'workspaceId',
+  );
+  @override
+  late final GeneratedColumn<String> workspaceId = GeneratedColumn<String>(
+    'workspace_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteIdMeta = const VerificationMeta('noteId');
+  @override
+  late final GeneratedColumn<String> noteId = GeneratedColumn<String>(
+    'note_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commentIdMeta = const VerificationMeta(
+    'commentId',
+  );
+  @override
+  late final GeneratedColumn<String> commentId = GeneratedColumn<String>(
+    'comment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dataMeta = const VerificationMeta('data');
+  @override
+  late final GeneratedColumn<String> data = GeneratedColumn<String>(
+    'data',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [workspaceId, noteId, commentId, data];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'comment_cache';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CommentCacheRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('workspace_id')) {
+      context.handle(
+        _workspaceIdMeta,
+        workspaceId.isAcceptableOrUnknown(
+          data['workspace_id']!,
+          _workspaceIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_workspaceIdMeta);
+    }
+    if (data.containsKey('note_id')) {
+      context.handle(
+        _noteIdMeta,
+        noteId.isAcceptableOrUnknown(data['note_id']!, _noteIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_noteIdMeta);
+    }
+    if (data.containsKey('comment_id')) {
+      context.handle(
+        _commentIdMeta,
+        commentId.isAcceptableOrUnknown(data['comment_id']!, _commentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commentIdMeta);
+    }
+    if (data.containsKey('data')) {
+      context.handle(
+        _dataMeta,
+        this.data.isAcceptableOrUnknown(data['data']!, _dataMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dataMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {workspaceId, noteId, commentId};
+  @override
+  CommentCacheRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CommentCacheRow(
+      workspaceId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}workspace_id'],
+      )!,
+      noteId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note_id'],
+      )!,
+      commentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment_id'],
+      )!,
+      data: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}data'],
+      )!,
+    );
+  }
+
+  @override
+  $CommentCacheRowsTable createAlias(String alias) {
+    return $CommentCacheRowsTable(attachedDatabase, alias);
+  }
+}
+
+class CommentCacheRow extends DataClass implements Insertable<CommentCacheRow> {
+  final String workspaceId;
+  final String noteId;
+  final String commentId;
+
+  /// Tài liệu dạng JSON; giờ lưu chuỗi ISO 8601 UTC.
+  final String data;
+  const CommentCacheRow({
+    required this.workspaceId,
+    required this.noteId,
+    required this.commentId,
+    required this.data,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['workspace_id'] = Variable<String>(workspaceId);
+    map['note_id'] = Variable<String>(noteId);
+    map['comment_id'] = Variable<String>(commentId);
+    map['data'] = Variable<String>(data);
+    return map;
+  }
+
+  CommentCacheRowsCompanion toCompanion(bool nullToAbsent) {
+    return CommentCacheRowsCompanion(
+      workspaceId: Value(workspaceId),
+      noteId: Value(noteId),
+      commentId: Value(commentId),
+      data: Value(data),
+    );
+  }
+
+  factory CommentCacheRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CommentCacheRow(
+      workspaceId: serializer.fromJson<String>(json['workspaceId']),
+      noteId: serializer.fromJson<String>(json['noteId']),
+      commentId: serializer.fromJson<String>(json['commentId']),
+      data: serializer.fromJson<String>(json['data']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'workspaceId': serializer.toJson<String>(workspaceId),
+      'noteId': serializer.toJson<String>(noteId),
+      'commentId': serializer.toJson<String>(commentId),
+      'data': serializer.toJson<String>(data),
+    };
+  }
+
+  CommentCacheRow copyWith({
+    String? workspaceId,
+    String? noteId,
+    String? commentId,
+    String? data,
+  }) => CommentCacheRow(
+    workspaceId: workspaceId ?? this.workspaceId,
+    noteId: noteId ?? this.noteId,
+    commentId: commentId ?? this.commentId,
+    data: data ?? this.data,
+  );
+  CommentCacheRow copyWithCompanion(CommentCacheRowsCompanion data) {
+    return CommentCacheRow(
+      workspaceId: data.workspaceId.present
+          ? data.workspaceId.value
+          : this.workspaceId,
+      noteId: data.noteId.present ? data.noteId.value : this.noteId,
+      commentId: data.commentId.present ? data.commentId.value : this.commentId,
+      data: data.data.present ? data.data.value : this.data,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CommentCacheRow(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('noteId: $noteId, ')
+          ..write('commentId: $commentId, ')
+          ..write('data: $data')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(workspaceId, noteId, commentId, data);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CommentCacheRow &&
+          other.workspaceId == this.workspaceId &&
+          other.noteId == this.noteId &&
+          other.commentId == this.commentId &&
+          other.data == this.data);
+}
+
+class CommentCacheRowsCompanion extends UpdateCompanion<CommentCacheRow> {
+  final Value<String> workspaceId;
+  final Value<String> noteId;
+  final Value<String> commentId;
+  final Value<String> data;
+  final Value<int> rowid;
+  const CommentCacheRowsCompanion({
+    this.workspaceId = const Value.absent(),
+    this.noteId = const Value.absent(),
+    this.commentId = const Value.absent(),
+    this.data = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CommentCacheRowsCompanion.insert({
+    required String workspaceId,
+    required String noteId,
+    required String commentId,
+    required String data,
+    this.rowid = const Value.absent(),
+  }) : workspaceId = Value(workspaceId),
+       noteId = Value(noteId),
+       commentId = Value(commentId),
+       data = Value(data);
+  static Insertable<CommentCacheRow> custom({
+    Expression<String>? workspaceId,
+    Expression<String>? noteId,
+    Expression<String>? commentId,
+    Expression<String>? data,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (workspaceId != null) 'workspace_id': workspaceId,
+      if (noteId != null) 'note_id': noteId,
+      if (commentId != null) 'comment_id': commentId,
+      if (data != null) 'data': data,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CommentCacheRowsCompanion copyWith({
+    Value<String>? workspaceId,
+    Value<String>? noteId,
+    Value<String>? commentId,
+    Value<String>? data,
+    Value<int>? rowid,
+  }) {
+    return CommentCacheRowsCompanion(
+      workspaceId: workspaceId ?? this.workspaceId,
+      noteId: noteId ?? this.noteId,
+      commentId: commentId ?? this.commentId,
+      data: data ?? this.data,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (workspaceId.present) {
+      map['workspace_id'] = Variable<String>(workspaceId.value);
+    }
+    if (noteId.present) {
+      map['note_id'] = Variable<String>(noteId.value);
+    }
+    if (commentId.present) {
+      map['comment_id'] = Variable<String>(commentId.value);
+    }
+    if (data.present) {
+      map['data'] = Variable<String>(data.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CommentCacheRowsCompanion(')
+          ..write('workspaceId: $workspaceId, ')
+          ..write('noteId: $noteId, ')
+          ..write('commentId: $commentId, ')
+          ..write('data: $data, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5272,6 +7731,16 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $MemberRowsTable memberRows = $MemberRowsTable(this);
   late final $OutboxRowsTable outboxRows = $OutboxRowsTable(this);
   late final $EventNoteRowsTable eventNoteRows = $EventNoteRowsTable(this);
+  late final $NoteAttachmentRowsTable noteAttachmentRows =
+      $NoteAttachmentRowsTable(this);
+  late final $SyncCursorRowsTable syncCursorRows = $SyncCursorRowsTable(this);
+  late final $SyncDeferredRowsTable syncDeferredRows = $SyncDeferredRowsTable(
+    this,
+  );
+  late final $SyncLogRowsTable syncLogRows = $SyncLogRowsTable(this);
+  late final $CommentCacheRowsTable commentCacheRows = $CommentCacheRowsTable(
+    this,
+  );
   late final Index idxNotesFolder = Index(
     'idx_notes_folder',
     'CREATE INDEX idx_notes_folder ON notes (folder_id)',
@@ -5304,6 +7773,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'idx_outbox_entity',
     'CREATE INDEX idx_outbox_entity ON outbox (entity, entity_id, seq)',
   );
+  late final Index idxNoteAttachmentsNote = Index(
+    'idx_note_attachments_note',
+    'CREATE INDEX idx_note_attachments_note ON note_attachments (note_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5320,6 +7793,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     memberRows,
     outboxRows,
     eventNoteRows,
+    noteAttachmentRows,
+    syncCursorRows,
+    syncDeferredRows,
+    syncLogRows,
+    commentCacheRows,
     idxNotesFolder,
     idxNotesDeletedAt,
     idxNoteTagsTag,
@@ -5328,6 +7806,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     idxTasksDueUtc,
     idxTasksDueDate,
     idxOutboxEntity,
+    idxNoteAttachmentsNote,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -5359,10 +7838,18 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       ),
       result: [TableUpdate('note_tags', kind: UpdateKind.delete)],
     ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'notes',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('note_attachments', kind: UpdateKind.delete)],
+    ),
   ]);
 }
 
 typedef $$FolderRowsTableCreateCompanionBuilder = FolderRowsCompanion Function({
+  required String workspaceId,
   required String id,
   required String name,
   Value<int> colorIndex,
@@ -5370,6 +7857,7 @@ typedef $$FolderRowsTableCreateCompanionBuilder = FolderRowsCompanion Function({
   Value<int> rowid,
 });
 typedef $$FolderRowsTableUpdateCompanionBuilder = FolderRowsCompanion Function({
+  Value<String> workspaceId,
   Value<String> id,
   Value<String> name,
   Value<int> colorIndex,
@@ -5410,6 +7898,11 @@ class $$FolderRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -5465,6 +7958,11 @@ class $$FolderRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -5495,6 +7993,11 @@ class $$FolderRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -5563,12 +8066,14 @@ class $$FolderRowsTableTableManager
               $$FolderRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
                 Value<int> position = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => FolderRowsCompanion(
+                workspaceId: workspaceId,
                 id: id,
                 name: name,
                 colorIndex: colorIndex,
@@ -5577,12 +8082,14 @@ class $$FolderRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 required String id,
                 required String name,
                 Value<int> colorIndex = const Value.absent(),
                 required int position,
                 Value<int> rowid = const Value.absent(),
               }) => FolderRowsCompanion.insert(
+                workspaceId: workspaceId,
                 id: id,
                 name: name,
                 colorIndex: colorIndex,
@@ -5647,6 +8154,7 @@ typedef $$FolderRowsTableProcessedTableManager =
       PrefetchHooks Function({bool noteRowsRefs})
     >;
 typedef $$TagRowsTableCreateCompanionBuilder = TagRowsCompanion Function({
+  required String workspaceId,
   required String id,
   required String name,
   Value<int> colorIndex,
@@ -5654,6 +8162,7 @@ typedef $$TagRowsTableCreateCompanionBuilder = TagRowsCompanion Function({
   Value<int> rowid,
 });
 typedef $$TagRowsTableUpdateCompanionBuilder = TagRowsCompanion Function({
+  Value<String> workspaceId,
   Value<String> id,
   Value<String> name,
   Value<int> colorIndex,
@@ -5693,6 +8202,11 @@ class $$TagRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -5748,6 +8262,11 @@ class $$TagRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -5778,6 +8297,11 @@ class $$TagRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -5846,12 +8370,14 @@ class $$TagRowsTableTableManager
               $$TagRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
                 Value<int> position = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TagRowsCompanion(
+                workspaceId: workspaceId,
                 id: id,
                 name: name,
                 colorIndex: colorIndex,
@@ -5860,12 +8386,14 @@ class $$TagRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 required String id,
                 required String name,
                 Value<int> colorIndex = const Value.absent(),
                 required int position,
                 Value<int> rowid = const Value.absent(),
               }) => TagRowsCompanion.insert(
+                workspaceId: workspaceId,
                 id: id,
                 name: name,
                 colorIndex: colorIndex,
@@ -5929,11 +8457,13 @@ typedef $$TagRowsTableProcessedTableManager =
       PrefetchHooks Function({bool noteTagRowsRefs})
     >;
 typedef $$NoteRowsTableCreateCompanionBuilder = NoteRowsCompanion Function({
+  required String workspaceId,
   required String id,
   required String title,
   Value<String?> folderId,
   Value<bool> pinned,
   Value<int> colorIndex,
+  Value<String> icon,
   Value<String> authorId,
   Value<int> revision,
   required DateTime updatedAt,
@@ -5942,11 +8472,13 @@ typedef $$NoteRowsTableCreateCompanionBuilder = NoteRowsCompanion Function({
   Value<int> rowid,
 });
 typedef $$NoteRowsTableUpdateCompanionBuilder = NoteRowsCompanion Function({
+  Value<String> workspaceId,
   Value<String> id,
   Value<String> title,
   Value<String?> folderId,
   Value<bool> pinned,
   Value<int> colorIndex,
+  Value<String> icon,
   Value<String> authorId,
   Value<int> revision,
   Value<DateTime> updatedAt,
@@ -6011,6 +8543,27 @@ final class $$NoteRowsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$NoteAttachmentRowsTable, List<NoteAttachmentRow>>
+  _noteAttachmentRowsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.noteAttachmentRows,
+        aliasName: 'notes__id__note_attachments__note_id',
+      );
+
+  $$NoteAttachmentRowsTableProcessedTableManager get noteAttachmentRowsRefs {
+    final manager = $$NoteAttachmentRowsTableTableManager(
+      $_db,
+      $_db.noteAttachmentRows,
+    ).filter((f) => f.noteId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _noteAttachmentRowsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$NoteRowsTableFilterComposer
@@ -6022,6 +8575,11 @@ class $$NoteRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -6039,6 +8597,11 @@ class $$NoteRowsTableFilterComposer
 
   ColumnFilters<int> get colorIndex => $composableBuilder(
     column: $table.colorIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get icon => $composableBuilder(
+    column: $table.icon,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -6139,6 +8702,31 @@ class $$NoteRowsTableFilterComposer
     );
     return f(composer);
   }
+
+  Expression<bool> noteAttachmentRowsRefs(
+    Expression<bool> Function($$NoteAttachmentRowsTableFilterComposer f) f,
+  ) {
+    final $$NoteAttachmentRowsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.noteAttachmentRows,
+      getReferencedColumn: (t) => t.noteId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteAttachmentRowsTableFilterComposer(
+            $db: $db,
+            $table: $db.noteAttachmentRows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$NoteRowsTableOrderingComposer
@@ -6150,6 +8738,11 @@ class $$NoteRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -6167,6 +8760,11 @@ class $$NoteRowsTableOrderingComposer
 
   ColumnOrderings<int> get colorIndex => $composableBuilder(
     column: $table.colorIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get icon => $composableBuilder(
+    column: $table.icon,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -6228,6 +8826,11 @@ class $$NoteRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -6241,6 +8844,9 @@ class $$NoteRowsTableAnnotationComposer
     column: $table.colorIndex,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get icon =>
+      $composableBuilder(column: $table.icon, builder: (column) => column);
 
   GeneratedColumn<String> get authorId =>
       $composableBuilder(column: $table.authorId, builder: (column) => column);
@@ -6329,6 +8935,32 @@ class $$NoteRowsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> noteAttachmentRowsRefs<T extends Object>(
+    Expression<T> Function($$NoteAttachmentRowsTableAnnotationComposer a) f,
+  ) {
+    final $$NoteAttachmentRowsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.noteAttachmentRows,
+          getReferencedColumn: (t) => t.noteId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$NoteAttachmentRowsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.noteAttachmentRows,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$NoteRowsTableTableManager
@@ -6348,6 +8980,7 @@ class $$NoteRowsTableTableManager
             bool folderId,
             bool noteBlockRowsRefs,
             bool noteTagRowsRefs,
+            bool noteAttachmentRowsRefs,
           })
         > {
   $$NoteRowsTableTableManager(_$AppDatabase db, $NoteRowsTable table)
@@ -6363,11 +8996,13 @@ class $$NoteRowsTableTableManager
               $$NoteRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<String?> folderId = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
+                Value<String> icon = const Value.absent(),
                 Value<String> authorId = const Value.absent(),
                 Value<int> revision = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
@@ -6375,11 +9010,13 @@ class $$NoteRowsTableTableManager
                 Value<String> deletedBy = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NoteRowsCompanion(
+                workspaceId: workspaceId,
                 id: id,
                 title: title,
                 folderId: folderId,
                 pinned: pinned,
                 colorIndex: colorIndex,
+                icon: icon,
                 authorId: authorId,
                 revision: revision,
                 updatedAt: updatedAt,
@@ -6389,11 +9026,13 @@ class $$NoteRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 required String id,
                 required String title,
                 Value<String?> folderId = const Value.absent(),
                 Value<bool> pinned = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
+                Value<String> icon = const Value.absent(),
                 Value<String> authorId = const Value.absent(),
                 Value<int> revision = const Value.absent(),
                 required DateTime updatedAt,
@@ -6401,11 +9040,13 @@ class $$NoteRowsTableTableManager
                 Value<String> deletedBy = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NoteRowsCompanion.insert(
+                workspaceId: workspaceId,
                 id: id,
                 title: title,
                 folderId: folderId,
                 pinned: pinned,
                 colorIndex: colorIndex,
+                icon: icon,
                 authorId: authorId,
                 revision: revision,
                 updatedAt: updatedAt,
@@ -6426,12 +9067,14 @@ class $$NoteRowsTableTableManager
                 folderId = false,
                 noteBlockRowsRefs = false,
                 noteTagRowsRefs = false,
+                noteAttachmentRowsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (noteBlockRowsRefs) db.noteBlockRows,
                     if (noteTagRowsRefs) db.noteTagRows,
+                    if (noteAttachmentRowsRefs) db.noteAttachmentRows,
                   ],
                   addJoins:
                       <
@@ -6505,6 +9148,26 @@ class $$NoteRowsTableTableManager
                           referencedColumn: 'note_id',
                           typedResults: items,
                         ),
+                      if (noteAttachmentRowsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          NoteRow,
+                          $NoteRowsTable,
+                          NoteAttachmentRow,
+                          $NoteAttachmentRowsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$NoteRowsTableReferences
+                              ._noteAttachmentRowsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$NoteRowsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).noteAttachmentRowsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'note_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -6529,6 +9192,7 @@ typedef $$NoteRowsTableProcessedTableManager =
         bool folderId,
         bool noteBlockRowsRefs,
         bool noteTagRowsRefs,
+        bool noteAttachmentRowsRefs,
       })
     >;
 typedef $$NoteBlockRowsTableCreateCompanionBuilder =
@@ -6539,6 +9203,8 @@ typedef $$NoteBlockRowsTableCreateCompanionBuilder =
       required int kind,
       Value<String> body,
       Value<bool> done,
+      Value<int> highlight,
+      Value<String> spans,
       Value<int> rowid,
     });
 typedef $$NoteBlockRowsTableUpdateCompanionBuilder =
@@ -6549,6 +9215,8 @@ typedef $$NoteBlockRowsTableUpdateCompanionBuilder =
       Value<int> kind,
       Value<String> body,
       Value<bool> done,
+      Value<int> highlight,
+      Value<String> spans,
       Value<int> rowid,
     });
 
@@ -6612,6 +9280,16 @@ class $$NoteBlockRowsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get highlight => $composableBuilder(
+    column: $table.highlight,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get spans => $composableBuilder(
+    column: $table.spans,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$NoteRowsTableFilterComposer get noteId {
     final $$NoteRowsTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -6670,6 +9348,16 @@ class $$NoteBlockRowsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get highlight => $composableBuilder(
+    column: $table.highlight,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get spans => $composableBuilder(
+    column: $table.spans,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$NoteRowsTableOrderingComposer get noteId {
     final $$NoteRowsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -6717,6 +9405,12 @@ class $$NoteBlockRowsTableAnnotationComposer
 
   GeneratedColumn<bool> get done =>
       $composableBuilder(column: $table.done, builder: (column) => column);
+
+  GeneratedColumn<int> get highlight =>
+      $composableBuilder(column: $table.highlight, builder: (column) => column);
+
+  GeneratedColumn<String> get spans =>
+      $composableBuilder(column: $table.spans, builder: (column) => column);
 
   $$NoteRowsTableAnnotationComposer get noteId {
     final $$NoteRowsTableAnnotationComposer composer = $composerBuilder(
@@ -6776,6 +9470,8 @@ class $$NoteBlockRowsTableTableManager
                 Value<int> kind = const Value.absent(),
                 Value<String> body = const Value.absent(),
                 Value<bool> done = const Value.absent(),
+                Value<int> highlight = const Value.absent(),
+                Value<String> spans = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NoteBlockRowsCompanion(
                 noteId: noteId,
@@ -6784,6 +9480,8 @@ class $$NoteBlockRowsTableTableManager
                 kind: kind,
                 body: body,
                 done: done,
+                highlight: highlight,
+                spans: spans,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -6794,6 +9492,8 @@ class $$NoteBlockRowsTableTableManager
                 required int kind,
                 Value<String> body = const Value.absent(),
                 Value<bool> done = const Value.absent(),
+                Value<int> highlight = const Value.absent(),
+                Value<String> spans = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => NoteBlockRowsCompanion.insert(
                 noteId: noteId,
@@ -6802,6 +9502,8 @@ class $$NoteBlockRowsTableTableManager
                 kind: kind,
                 body: body,
                 done: done,
+                highlight: highlight,
+                spans: spans,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -7213,6 +9915,7 @@ typedef $$NoteTagRowsTableProcessedTableManager =
     >;
 typedef $$TemplateRowsTableCreateCompanionBuilder =
     TemplateRowsCompanion Function({
+      required String workspaceId,
       required String id,
       required String name,
       Value<String> description,
@@ -7225,6 +9928,7 @@ typedef $$TemplateRowsTableCreateCompanionBuilder =
     });
 typedef $$TemplateRowsTableUpdateCompanionBuilder =
     TemplateRowsCompanion Function({
+      Value<String> workspaceId,
       Value<String> id,
       Value<String> name,
       Value<String> description,
@@ -7245,6 +9949,11 @@ class $$TemplateRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -7295,6 +10004,11 @@ class $$TemplateRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -7345,6 +10059,11 @@ class $$TemplateRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -7407,6 +10126,7 @@ class $$TemplateRowsTableTableManager
               $$TemplateRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> description = const Value.absent(),
@@ -7417,6 +10137,7 @@ class $$TemplateRowsTableTableManager
                 Value<int> position = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TemplateRowsCompanion(
+                workspaceId: workspaceId,
                 id: id,
                 name: name,
                 description: description,
@@ -7429,6 +10150,7 @@ class $$TemplateRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 required String id,
                 required String name,
                 Value<String> description = const Value.absent(),
@@ -7439,6 +10161,7 @@ class $$TemplateRowsTableTableManager
                 required int position,
                 Value<int> rowid = const Value.absent(),
               }) => TemplateRowsCompanion.insert(
+                workspaceId: workspaceId,
                 id: id,
                 name: name,
                 description: description,
@@ -7484,6 +10207,7 @@ typedef $$TemplateRowsTableProcessedTableManager =
       PrefetchHooks Function()
     >;
 typedef $$EventRowsTableCreateCompanionBuilder = EventRowsCompanion Function({
+  required String workspaceId,
   required String id,
   required String title,
   Value<int> colorIndex,
@@ -7503,6 +10227,7 @@ typedef $$EventRowsTableCreateCompanionBuilder = EventRowsCompanion Function({
   Value<int> rowid,
 });
 typedef $$EventRowsTableUpdateCompanionBuilder = EventRowsCompanion Function({
+  Value<String> workspaceId,
   Value<String> id,
   Value<String> title,
   Value<int> colorIndex,
@@ -7531,6 +10256,11 @@ class $$EventRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnFilters(column),
@@ -7621,6 +10351,11 @@ class $$EventRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get id => $composableBuilder(
     column: $table.id,
     builder: (column) => ColumnOrderings(column),
@@ -7711,6 +10446,11 @@ class $$EventRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
 
@@ -7790,6 +10530,7 @@ class $$EventRowsTableTableManager
               $$EventRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<int> colorIndex = const Value.absent(),
@@ -7808,6 +10549,7 @@ class $$EventRowsTableTableManager
                 Value<String?> reminders = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EventRowsCompanion(
+                workspaceId: workspaceId,
                 id: id,
                 title: title,
                 colorIndex: colorIndex,
@@ -7828,6 +10570,7 @@ class $$EventRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 required String id,
                 required String title,
                 Value<int> colorIndex = const Value.absent(),
@@ -7846,6 +10589,7 @@ class $$EventRowsTableTableManager
                 Value<String?> reminders = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => EventRowsCompanion.insert(
+                workspaceId: workspaceId,
                 id: id,
                 title: title,
                 colorIndex: colorIndex,
@@ -7896,9 +10640,11 @@ typedef $$EventRowsTableProcessedTableManager =
       PrefetchHooks Function()
     >;
 typedef $$TaskRowsTableCreateCompanionBuilder = TaskRowsCompanion Function({
+  required String workspaceId,
   Value<String> assigneeId,
   Value<String> noteId,
   Value<String> blockId,
+  Value<int?> remindMinutes,
   required String id,
   required String title,
   Value<bool> done,
@@ -7909,9 +10655,11 @@ typedef $$TaskRowsTableCreateCompanionBuilder = TaskRowsCompanion Function({
   Value<int> rowid,
 });
 typedef $$TaskRowsTableUpdateCompanionBuilder = TaskRowsCompanion Function({
+  Value<String> workspaceId,
   Value<String> assigneeId,
   Value<String> noteId,
   Value<String> blockId,
+  Value<int?> remindMinutes,
   Value<String> id,
   Value<String> title,
   Value<bool> done,
@@ -7931,6 +10679,11 @@ class $$TaskRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<String> get assigneeId => $composableBuilder(
     column: $table.assigneeId,
     builder: (column) => ColumnFilters(column),
@@ -7943,6 +10696,11 @@ class $$TaskRowsTableFilterComposer
 
   ColumnFilters<String> get blockId => $composableBuilder(
     column: $table.blockId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get remindMinutes => $composableBuilder(
+    column: $table.remindMinutes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7991,6 +10749,11 @@ class $$TaskRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get assigneeId => $composableBuilder(
     column: $table.assigneeId,
     builder: (column) => ColumnOrderings(column),
@@ -8003,6 +10766,11 @@ class $$TaskRowsTableOrderingComposer
 
   ColumnOrderings<String> get blockId => $composableBuilder(
     column: $table.blockId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get remindMinutes => $composableBuilder(
+    column: $table.remindMinutes,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -8051,6 +10819,11 @@ class $$TaskRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get assigneeId => $composableBuilder(
     column: $table.assigneeId,
     builder: (column) => column,
@@ -8061,6 +10834,11 @@ class $$TaskRowsTableAnnotationComposer
 
   GeneratedColumn<String> get blockId =>
       $composableBuilder(column: $table.blockId, builder: (column) => column);
+
+  GeneratedColumn<int> get remindMinutes => $composableBuilder(
+    column: $table.remindMinutes,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<String> get id =>
       $composableBuilder(column: $table.id, builder: (column) => column);
@@ -8112,9 +10890,11 @@ class $$TaskRowsTableTableManager
               $$TaskRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<String> assigneeId = const Value.absent(),
                 Value<String> noteId = const Value.absent(),
                 Value<String> blockId = const Value.absent(),
+                Value<int?> remindMinutes = const Value.absent(),
                 Value<String> id = const Value.absent(),
                 Value<String> title = const Value.absent(),
                 Value<bool> done = const Value.absent(),
@@ -8124,9 +10904,11 @@ class $$TaskRowsTableTableManager
                 Value<String?> tz = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TaskRowsCompanion(
+                workspaceId: workspaceId,
                 assigneeId: assigneeId,
                 noteId: noteId,
                 blockId: blockId,
+                remindMinutes: remindMinutes,
                 id: id,
                 title: title,
                 done: done,
@@ -8138,9 +10920,11 @@ class $$TaskRowsTableTableManager
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 Value<String> assigneeId = const Value.absent(),
                 Value<String> noteId = const Value.absent(),
                 Value<String> blockId = const Value.absent(),
+                Value<int?> remindMinutes = const Value.absent(),
                 required String id,
                 required String title,
                 Value<bool> done = const Value.absent(),
@@ -8150,9 +10934,11 @@ class $$TaskRowsTableTableManager
                 Value<String?> tz = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TaskRowsCompanion.insert(
+                workspaceId: workspaceId,
                 assigneeId: assigneeId,
                 noteId: noteId,
                 blockId: blockId,
+                remindMinutes: remindMinutes,
                 id: id,
                 title: title,
                 done: done,
@@ -8419,6 +11205,7 @@ typedef $$MemberRowsTableProcessedTableManager =
       PrefetchHooks Function()
     >;
 typedef $$OutboxRowsTableCreateCompanionBuilder = OutboxRowsCompanion Function({
+  required String workspaceId,
   Value<int> seq,
   required String opId,
   required String entity,
@@ -8432,8 +11219,10 @@ typedef $$OutboxRowsTableCreateCompanionBuilder = OutboxRowsCompanion Function({
   Value<DateTime?> nextAttemptAt,
   Value<String?> lastError,
   Value<String?> remote,
+  Value<String?> baseDoc,
 });
 typedef $$OutboxRowsTableUpdateCompanionBuilder = OutboxRowsCompanion Function({
+  Value<String> workspaceId,
   Value<int> seq,
   Value<String> opId,
   Value<String> entity,
@@ -8447,6 +11236,7 @@ typedef $$OutboxRowsTableUpdateCompanionBuilder = OutboxRowsCompanion Function({
   Value<DateTime?> nextAttemptAt,
   Value<String?> lastError,
   Value<String?> remote,
+  Value<String?> baseDoc,
 });
 
 class $$OutboxRowsTableFilterComposer
@@ -8458,6 +11248,11 @@ class $$OutboxRowsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<int> get seq => $composableBuilder(
     column: $table.seq,
     builder: (column) => ColumnFilters(column),
@@ -8522,6 +11317,11 @@ class $$OutboxRowsTableFilterComposer
     column: $table.remote,
     builder: (column) => ColumnFilters(column),
   );
+
+  ColumnFilters<String> get baseDoc => $composableBuilder(
+    column: $table.baseDoc,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$OutboxRowsTableOrderingComposer
@@ -8533,6 +11333,11 @@ class $$OutboxRowsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get seq => $composableBuilder(
     column: $table.seq,
     builder: (column) => ColumnOrderings(column),
@@ -8597,6 +11402,11 @@ class $$OutboxRowsTableOrderingComposer
     column: $table.remote,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get baseDoc => $composableBuilder(
+    column: $table.baseDoc,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$OutboxRowsTableAnnotationComposer
@@ -8608,6 +11418,11 @@ class $$OutboxRowsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<int> get seq =>
       $composableBuilder(column: $table.seq, builder: (column) => column);
 
@@ -8650,6 +11465,9 @@ class $$OutboxRowsTableAnnotationComposer
 
   GeneratedColumn<String> get remote =>
       $composableBuilder(column: $table.remote, builder: (column) => column);
+
+  GeneratedColumn<String> get baseDoc =>
+      $composableBuilder(column: $table.baseDoc, builder: (column) => column);
 }
 
 class $$OutboxRowsTableTableManager
@@ -8683,6 +11501,7 @@ class $$OutboxRowsTableTableManager
               $$OutboxRowsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
               ({
+                Value<String> workspaceId = const Value.absent(),
                 Value<int> seq = const Value.absent(),
                 Value<String> opId = const Value.absent(),
                 Value<String> entity = const Value.absent(),
@@ -8696,7 +11515,9 @@ class $$OutboxRowsTableTableManager
                 Value<DateTime?> nextAttemptAt = const Value.absent(),
                 Value<String?> lastError = const Value.absent(),
                 Value<String?> remote = const Value.absent(),
+                Value<String?> baseDoc = const Value.absent(),
               }) => OutboxRowsCompanion(
+                workspaceId: workspaceId,
                 seq: seq,
                 opId: opId,
                 entity: entity,
@@ -8710,9 +11531,11 @@ class $$OutboxRowsTableTableManager
                 nextAttemptAt: nextAttemptAt,
                 lastError: lastError,
                 remote: remote,
+                baseDoc: baseDoc,
               ),
           createCompanionCallback:
               ({
+                required String workspaceId,
                 Value<int> seq = const Value.absent(),
                 required String opId,
                 required String entity,
@@ -8726,7 +11549,9 @@ class $$OutboxRowsTableTableManager
                 Value<DateTime?> nextAttemptAt = const Value.absent(),
                 Value<String?> lastError = const Value.absent(),
                 Value<String?> remote = const Value.absent(),
+                Value<String?> baseDoc = const Value.absent(),
               }) => OutboxRowsCompanion.insert(
+                workspaceId: workspaceId,
                 seq: seq,
                 opId: opId,
                 entity: entity,
@@ -8740,6 +11565,7 @@ class $$OutboxRowsTableTableManager
                 nextAttemptAt: nextAttemptAt,
                 lastError: lastError,
                 remote: remote,
+                baseDoc: baseDoc,
               ),
           withReferenceMapper: (p0) => p0
               .map(
@@ -8945,6 +11771,1189 @@ typedef $$EventNoteRowsTableProcessedTableManager =
       EventNoteRow,
       PrefetchHooks Function()
     >;
+typedef $$NoteAttachmentRowsTableCreateCompanionBuilder =
+    NoteAttachmentRowsCompanion Function({
+      required String id,
+      required String noteId,
+      required String name,
+      required int sizeBytes,
+      Value<String> localPath,
+      Value<int> status,
+      Value<String> addedBy,
+      required DateTime addedAt,
+      Value<int> rowid,
+    });
+typedef $$NoteAttachmentRowsTableUpdateCompanionBuilder =
+    NoteAttachmentRowsCompanion Function({
+      Value<String> id,
+      Value<String> noteId,
+      Value<String> name,
+      Value<int> sizeBytes,
+      Value<String> localPath,
+      Value<int> status,
+      Value<String> addedBy,
+      Value<DateTime> addedAt,
+      Value<int> rowid,
+    });
+
+final class $$NoteAttachmentRowsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $NoteAttachmentRowsTable,
+          NoteAttachmentRow
+        > {
+  $$NoteAttachmentRowsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $NoteRowsTable _noteIdTable(_$AppDatabase db) =>
+      db.noteRows.createAlias('note_attachments__note_id__notes__id');
+
+  $$NoteRowsTableProcessedTableManager get noteId {
+    final $_column = $_itemColumn<String>('note_id')!;
+
+    final manager = $$NoteRowsTableTableManager(
+      $_db,
+      $_db.noteRows,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_noteIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$NoteAttachmentRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $NoteAttachmentRowsTable> {
+  $$NoteAttachmentRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get localPath => $composableBuilder(
+    column: $table.localPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get addedBy => $composableBuilder(
+    column: $table.addedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$NoteRowsTableFilterComposer get noteId {
+    final $$NoteRowsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.noteRows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteRowsTableFilterComposer(
+            $db: $db,
+            $table: $db.noteRows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteAttachmentRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $NoteAttachmentRowsTable> {
+  $$NoteAttachmentRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sizeBytes => $composableBuilder(
+    column: $table.sizeBytes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get localPath => $composableBuilder(
+    column: $table.localPath,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get addedBy => $composableBuilder(
+    column: $table.addedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get addedAt => $composableBuilder(
+    column: $table.addedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$NoteRowsTableOrderingComposer get noteId {
+    final $$NoteRowsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.noteRows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteRowsTableOrderingComposer(
+            $db: $db,
+            $table: $db.noteRows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteAttachmentRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $NoteAttachmentRowsTable> {
+  $$NoteAttachmentRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<int> get sizeBytes =>
+      $composableBuilder(column: $table.sizeBytes, builder: (column) => column);
+
+  GeneratedColumn<String> get localPath =>
+      $composableBuilder(column: $table.localPath, builder: (column) => column);
+
+  GeneratedColumn<int> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get addedBy =>
+      $composableBuilder(column: $table.addedBy, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get addedAt =>
+      $composableBuilder(column: $table.addedAt, builder: (column) => column);
+
+  $$NoteRowsTableAnnotationComposer get noteId {
+    final $$NoteRowsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.noteId,
+      referencedTable: $db.noteRows,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$NoteRowsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.noteRows,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$NoteAttachmentRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $NoteAttachmentRowsTable,
+          NoteAttachmentRow,
+          $$NoteAttachmentRowsTableFilterComposer,
+          $$NoteAttachmentRowsTableOrderingComposer,
+          $$NoteAttachmentRowsTableAnnotationComposer,
+          $$NoteAttachmentRowsTableCreateCompanionBuilder,
+          $$NoteAttachmentRowsTableUpdateCompanionBuilder,
+          (NoteAttachmentRow, $$NoteAttachmentRowsTableReferences),
+          NoteAttachmentRow,
+          PrefetchHooks Function({bool noteId})
+        > {
+  $$NoteAttachmentRowsTableTableManager(
+    _$AppDatabase db,
+    $NoteAttachmentRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$NoteAttachmentRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$NoteAttachmentRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$NoteAttachmentRowsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<int> sizeBytes = const Value.absent(),
+                Value<String> localPath = const Value.absent(),
+                Value<int> status = const Value.absent(),
+                Value<String> addedBy = const Value.absent(),
+                Value<DateTime> addedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => NoteAttachmentRowsCompanion(
+                id: id,
+                noteId: noteId,
+                name: name,
+                sizeBytes: sizeBytes,
+                localPath: localPath,
+                status: status,
+                addedBy: addedBy,
+                addedAt: addedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String noteId,
+                required String name,
+                required int sizeBytes,
+                Value<String> localPath = const Value.absent(),
+                Value<int> status = const Value.absent(),
+                Value<String> addedBy = const Value.absent(),
+                required DateTime addedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => NoteAttachmentRowsCompanion.insert(
+                id: id,
+                noteId: noteId,
+                name: name,
+                sizeBytes: sizeBytes,
+                localPath: localPath,
+                status: status,
+                addedBy: addedBy,
+                addedAt: addedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$NoteAttachmentRowsTable, NoteAttachmentRow>(
+                    table,
+                  ),
+                  $$NoteAttachmentRowsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({noteId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (noteId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.noteId,
+                        referencedTable: $$NoteAttachmentRowsTableReferences
+                            ._noteIdTable(db),
+                        referencedColumn: $$NoteAttachmentRowsTableReferences
+                            ._noteIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$NoteAttachmentRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $NoteAttachmentRowsTable,
+      NoteAttachmentRow,
+      $$NoteAttachmentRowsTableFilterComposer,
+      $$NoteAttachmentRowsTableOrderingComposer,
+      $$NoteAttachmentRowsTableAnnotationComposer,
+      $$NoteAttachmentRowsTableCreateCompanionBuilder,
+      $$NoteAttachmentRowsTableUpdateCompanionBuilder,
+      (NoteAttachmentRow, $$NoteAttachmentRowsTableReferences),
+      NoteAttachmentRow,
+      PrefetchHooks Function({bool noteId})
+    >;
+typedef $$SyncCursorRowsTableCreateCompanionBuilder =
+    SyncCursorRowsCompanion Function({
+      required String workspaceId,
+      required String entity,
+      required int updatedAtUs,
+      required String docId,
+      Value<int> rowid,
+    });
+typedef $$SyncCursorRowsTableUpdateCompanionBuilder =
+    SyncCursorRowsCompanion Function({
+      Value<String> workspaceId,
+      Value<String> entity,
+      Value<int> updatedAtUs,
+      Value<String> docId,
+      Value<int> rowid,
+    });
+
+class $$SyncCursorRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncCursorRowsTable> {
+  $$SyncCursorRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedAtUs => $composableBuilder(
+    column: $table.updatedAtUs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncCursorRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncCursorRowsTable> {
+  $$SyncCursorRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedAtUs => $composableBuilder(
+    column: $table.updatedAtUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncCursorRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncCursorRowsTable> {
+  $$SyncCursorRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedAtUs => $composableBuilder(
+    column: $table.updatedAtUs,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get docId =>
+      $composableBuilder(column: $table.docId, builder: (column) => column);
+}
+
+class $$SyncCursorRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncCursorRowsTable,
+          SyncCursorRow,
+          $$SyncCursorRowsTableFilterComposer,
+          $$SyncCursorRowsTableOrderingComposer,
+          $$SyncCursorRowsTableAnnotationComposer,
+          $$SyncCursorRowsTableCreateCompanionBuilder,
+          $$SyncCursorRowsTableUpdateCompanionBuilder,
+          (
+            SyncCursorRow,
+            BaseReferences<_$AppDatabase, $SyncCursorRowsTable, SyncCursorRow>,
+          ),
+          SyncCursorRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncCursorRowsTableTableManager(
+    _$AppDatabase db,
+    $SyncCursorRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncCursorRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncCursorRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncCursorRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> workspaceId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<int> updatedAtUs = const Value.absent(),
+                Value<String> docId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncCursorRowsCompanion(
+                workspaceId: workspaceId,
+                entity: entity,
+                updatedAtUs: updatedAtUs,
+                docId: docId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String workspaceId,
+                required String entity,
+                required int updatedAtUs,
+                required String docId,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncCursorRowsCompanion.insert(
+                workspaceId: workspaceId,
+                entity: entity,
+                updatedAtUs: updatedAtUs,
+                docId: docId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncCursorRowsTable, SyncCursorRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncCursorRowsTable,
+                    SyncCursorRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncCursorRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncCursorRowsTable,
+      SyncCursorRow,
+      $$SyncCursorRowsTableFilterComposer,
+      $$SyncCursorRowsTableOrderingComposer,
+      $$SyncCursorRowsTableAnnotationComposer,
+      $$SyncCursorRowsTableCreateCompanionBuilder,
+      $$SyncCursorRowsTableUpdateCompanionBuilder,
+      (
+        SyncCursorRow,
+        BaseReferences<_$AppDatabase, $SyncCursorRowsTable, SyncCursorRow>,
+      ),
+      SyncCursorRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncDeferredRowsTableCreateCompanionBuilder =
+    SyncDeferredRowsCompanion Function({
+      required String workspaceId,
+      required String entity,
+      required String docId,
+      Value<int> rowid,
+    });
+typedef $$SyncDeferredRowsTableUpdateCompanionBuilder =
+    SyncDeferredRowsCompanion Function({
+      Value<String> workspaceId,
+      Value<String> entity,
+      Value<String> docId,
+      Value<int> rowid,
+    });
+
+class $$SyncDeferredRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncDeferredRowsTable> {
+  $$SyncDeferredRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncDeferredRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncDeferredRowsTable> {
+  $$SyncDeferredRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get docId => $composableBuilder(
+    column: $table.docId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncDeferredRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncDeferredRowsTable> {
+  $$SyncDeferredRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get docId =>
+      $composableBuilder(column: $table.docId, builder: (column) => column);
+}
+
+class $$SyncDeferredRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncDeferredRowsTable,
+          SyncDeferredRow,
+          $$SyncDeferredRowsTableFilterComposer,
+          $$SyncDeferredRowsTableOrderingComposer,
+          $$SyncDeferredRowsTableAnnotationComposer,
+          $$SyncDeferredRowsTableCreateCompanionBuilder,
+          $$SyncDeferredRowsTableUpdateCompanionBuilder,
+          (
+            SyncDeferredRow,
+            BaseReferences<
+              _$AppDatabase,
+              $SyncDeferredRowsTable,
+              SyncDeferredRow
+            >,
+          ),
+          SyncDeferredRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncDeferredRowsTableTableManager(
+    _$AppDatabase db,
+    $SyncDeferredRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncDeferredRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncDeferredRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncDeferredRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> workspaceId = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> docId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SyncDeferredRowsCompanion(
+                workspaceId: workspaceId,
+                entity: entity,
+                docId: docId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String workspaceId,
+                required String entity,
+                required String docId,
+                Value<int> rowid = const Value.absent(),
+              }) => SyncDeferredRowsCompanion.insert(
+                workspaceId: workspaceId,
+                entity: entity,
+                docId: docId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncDeferredRowsTable, SyncDeferredRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $SyncDeferredRowsTable,
+                    SyncDeferredRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncDeferredRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncDeferredRowsTable,
+      SyncDeferredRow,
+      $$SyncDeferredRowsTableFilterComposer,
+      $$SyncDeferredRowsTableOrderingComposer,
+      $$SyncDeferredRowsTableAnnotationComposer,
+      $$SyncDeferredRowsTableCreateCompanionBuilder,
+      $$SyncDeferredRowsTableUpdateCompanionBuilder,
+      (
+        SyncDeferredRow,
+        BaseReferences<_$AppDatabase, $SyncDeferredRowsTable, SyncDeferredRow>,
+      ),
+      SyncDeferredRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SyncLogRowsTableCreateCompanionBuilder =
+    SyncLogRowsCompanion Function({
+      Value<int> id,
+      required int atUs,
+      required String kind,
+      required String entity,
+      required String entityId,
+      Value<String> detail,
+    });
+typedef $$SyncLogRowsTableUpdateCompanionBuilder =
+    SyncLogRowsCompanion Function({
+      Value<int> id,
+      Value<int> atUs,
+      Value<String> kind,
+      Value<String> entity,
+      Value<String> entityId,
+      Value<String> detail,
+    });
+
+class $$SyncLogRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $SyncLogRowsTable> {
+  $$SyncLogRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get atUs => $composableBuilder(
+    column: $table.atUs,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SyncLogRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SyncLogRowsTable> {
+  $$SyncLogRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get atUs => $composableBuilder(
+    column: $table.atUs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entity => $composableBuilder(
+    column: $table.entity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get entityId => $composableBuilder(
+    column: $table.entityId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get detail => $composableBuilder(
+    column: $table.detail,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SyncLogRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SyncLogRowsTable> {
+  $$SyncLogRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get atUs =>
+      $composableBuilder(column: $table.atUs, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => column);
+
+  GeneratedColumn<String> get entityId =>
+      $composableBuilder(column: $table.entityId, builder: (column) => column);
+
+  GeneratedColumn<String> get detail =>
+      $composableBuilder(column: $table.detail, builder: (column) => column);
+}
+
+class $$SyncLogRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SyncLogRowsTable,
+          SyncLogRow,
+          $$SyncLogRowsTableFilterComposer,
+          $$SyncLogRowsTableOrderingComposer,
+          $$SyncLogRowsTableAnnotationComposer,
+          $$SyncLogRowsTableCreateCompanionBuilder,
+          $$SyncLogRowsTableUpdateCompanionBuilder,
+          (
+            SyncLogRow,
+            BaseReferences<_$AppDatabase, $SyncLogRowsTable, SyncLogRow>,
+          ),
+          SyncLogRow,
+          PrefetchHooks Function()
+        > {
+  $$SyncLogRowsTableTableManager(_$AppDatabase db, $SyncLogRowsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SyncLogRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SyncLogRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SyncLogRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> atUs = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> entity = const Value.absent(),
+                Value<String> entityId = const Value.absent(),
+                Value<String> detail = const Value.absent(),
+              }) => SyncLogRowsCompanion(
+                id: id,
+                atUs: atUs,
+                kind: kind,
+                entity: entity,
+                entityId: entityId,
+                detail: detail,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int atUs,
+                required String kind,
+                required String entity,
+                required String entityId,
+                Value<String> detail = const Value.absent(),
+              }) => SyncLogRowsCompanion.insert(
+                id: id,
+                atUs: atUs,
+                kind: kind,
+                entity: entity,
+                entityId: entityId,
+                detail: detail,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SyncLogRowsTable, SyncLogRow>(table),
+                  BaseReferences<_$AppDatabase, $SyncLogRowsTable, SyncLogRow>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SyncLogRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SyncLogRowsTable,
+      SyncLogRow,
+      $$SyncLogRowsTableFilterComposer,
+      $$SyncLogRowsTableOrderingComposer,
+      $$SyncLogRowsTableAnnotationComposer,
+      $$SyncLogRowsTableCreateCompanionBuilder,
+      $$SyncLogRowsTableUpdateCompanionBuilder,
+      (
+        SyncLogRow,
+        BaseReferences<_$AppDatabase, $SyncLogRowsTable, SyncLogRow>,
+      ),
+      SyncLogRow,
+      PrefetchHooks Function()
+    >;
+typedef $$CommentCacheRowsTableCreateCompanionBuilder =
+    CommentCacheRowsCompanion Function({
+      required String workspaceId,
+      required String noteId,
+      required String commentId,
+      required String data,
+      Value<int> rowid,
+    });
+typedef $$CommentCacheRowsTableUpdateCompanionBuilder =
+    CommentCacheRowsCompanion Function({
+      Value<String> workspaceId,
+      Value<String> noteId,
+      Value<String> commentId,
+      Value<String> data,
+      Value<int> rowid,
+    });
+
+class $$CommentCacheRowsTableFilterComposer
+    extends Composer<_$AppDatabase, $CommentCacheRowsTable> {
+  $$CommentCacheRowsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commentId => $composableBuilder(
+    column: $table.commentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CommentCacheRowsTableOrderingComposer
+    extends Composer<_$AppDatabase, $CommentCacheRowsTable> {
+  $$CommentCacheRowsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get noteId => $composableBuilder(
+    column: $table.noteId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commentId => $composableBuilder(
+    column: $table.commentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get data => $composableBuilder(
+    column: $table.data,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CommentCacheRowsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CommentCacheRowsTable> {
+  $$CommentCacheRowsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get workspaceId => $composableBuilder(
+    column: $table.workspaceId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get noteId =>
+      $composableBuilder(column: $table.noteId, builder: (column) => column);
+
+  GeneratedColumn<String> get commentId =>
+      $composableBuilder(column: $table.commentId, builder: (column) => column);
+
+  GeneratedColumn<String> get data =>
+      $composableBuilder(column: $table.data, builder: (column) => column);
+}
+
+class $$CommentCacheRowsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CommentCacheRowsTable,
+          CommentCacheRow,
+          $$CommentCacheRowsTableFilterComposer,
+          $$CommentCacheRowsTableOrderingComposer,
+          $$CommentCacheRowsTableAnnotationComposer,
+          $$CommentCacheRowsTableCreateCompanionBuilder,
+          $$CommentCacheRowsTableUpdateCompanionBuilder,
+          (
+            CommentCacheRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CommentCacheRowsTable,
+              CommentCacheRow
+            >,
+          ),
+          CommentCacheRow,
+          PrefetchHooks Function()
+        > {
+  $$CommentCacheRowsTableTableManager(
+    _$AppDatabase db,
+    $CommentCacheRowsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CommentCacheRowsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CommentCacheRowsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CommentCacheRowsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> workspaceId = const Value.absent(),
+                Value<String> noteId = const Value.absent(),
+                Value<String> commentId = const Value.absent(),
+                Value<String> data = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CommentCacheRowsCompanion(
+                workspaceId: workspaceId,
+                noteId: noteId,
+                commentId: commentId,
+                data: data,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String workspaceId,
+                required String noteId,
+                required String commentId,
+                required String data,
+                Value<int> rowid = const Value.absent(),
+              }) => CommentCacheRowsCompanion.insert(
+                workspaceId: workspaceId,
+                noteId: noteId,
+                commentId: commentId,
+                data: data,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CommentCacheRowsTable, CommentCacheRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CommentCacheRowsTable,
+                    CommentCacheRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CommentCacheRowsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CommentCacheRowsTable,
+      CommentCacheRow,
+      $$CommentCacheRowsTableFilterComposer,
+      $$CommentCacheRowsTableOrderingComposer,
+      $$CommentCacheRowsTableAnnotationComposer,
+      $$CommentCacheRowsTableCreateCompanionBuilder,
+      $$CommentCacheRowsTableUpdateCompanionBuilder,
+      (
+        CommentCacheRow,
+        BaseReferences<_$AppDatabase, $CommentCacheRowsTable, CommentCacheRow>,
+      ),
+      CommentCacheRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8971,4 +12980,14 @@ class $AppDatabaseManager {
       $$OutboxRowsTableTableManager(_db, _db.outboxRows);
   $$EventNoteRowsTableTableManager get eventNoteRows =>
       $$EventNoteRowsTableTableManager(_db, _db.eventNoteRows);
+  $$NoteAttachmentRowsTableTableManager get noteAttachmentRows =>
+      $$NoteAttachmentRowsTableTableManager(_db, _db.noteAttachmentRows);
+  $$SyncCursorRowsTableTableManager get syncCursorRows =>
+      $$SyncCursorRowsTableTableManager(_db, _db.syncCursorRows);
+  $$SyncDeferredRowsTableTableManager get syncDeferredRows =>
+      $$SyncDeferredRowsTableTableManager(_db, _db.syncDeferredRows);
+  $$SyncLogRowsTableTableManager get syncLogRows =>
+      $$SyncLogRowsTableTableManager(_db, _db.syncLogRows);
+  $$CommentCacheRowsTableTableManager get commentCacheRows =>
+      $$CommentCacheRowsTableTableManager(_db, _db.commentCacheRows);
 }

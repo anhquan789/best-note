@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../models/note_document.dart';
 import '../repositories/note_documents_repository.dart';
 
@@ -40,8 +41,8 @@ class FakeNoteDocumentsRepository implements NoteDocumentsRepository {
   Future<NoteDocument> load(String id) async {
     if (scenario == FakeDocumentsScenario.loading) return Completer<NoteDocument>().future;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (scenario == FakeDocumentsScenario.error) throw const DocumentException('Có thể do mạng yếu. Bản đã lưu trên máy không bị mất. Thử lại khi có mạng.');
-    if (scenario == FakeDocumentsScenario.noAccess) throw const DocumentException('Bạn không có quyền xem ghi chú này', noAccess: true);
+    if (scenario == FakeDocumentsScenario.error) throw DocumentException(ErrCode.weakNetLocalSafe.msg);
+    if (scenario == FakeDocumentsScenario.noAccess) throw DocumentException(ErrCode.noPermViewNote.msg, noAccess: true);
     return _docs[id] ?? _fallback(id);
   }
 
@@ -61,7 +62,7 @@ class FakeNoteDocumentsRepository implements NoteDocumentsRepository {
   Future<NoteDocument> save(NoteDocument doc) async {
     await Future<void>.delayed(saveLatency);
     saves++;
-    if (failSaves) throw const DocumentException('Không lưu được');
+    if (failSaves) throw DocumentException(ErrCode.saveFailed.msg);
     final current = _docs[doc.id];
     if (current != null && current.revision != doc.revision) throw DocumentException.conflict(current);
     final saved = doc.copyWith(revision: doc.revision + 1);

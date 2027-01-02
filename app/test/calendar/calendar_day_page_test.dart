@@ -116,12 +116,9 @@ void main() {
     expect(find.textContaining('09:00 – 10:30'), findsOneWidget);
   });
 
-  testWidgets('thanh chuyển: đang ở Ngày; chạm Tìm sự kiện báo chưa có', (tester) async {
+  testWidgets('thanh chuyển: đang ở Ngày', (tester) async {
     await pump(tester);
     expect(find.text('Ngày'), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Tìm sự kiện'));
-    await tester.pump();
-    expect(find.text('Tìm sự kiện sẽ có ở bước sau'), findsOneWidget);
   });
 
   testWidgets('dải tuần: chạm ngày 28 chọn Thứ Tư, hiện sự kiện cả ngày ở hàng riêng', (tester) async {

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thư mục thông minh</title>
+<meta name="scr-id" content="SCR-NOTE-SMART">
+<meta name="scr-title" content="Thư mục thông minh">
+<meta name="scr-area" content="03-notes">
+<meta name="scr-us" content="NS-13">
+<meta name="scr-priority" content="Should">
+<meta name="scr-states" content="default">
+<meta name="scr-roles" content="owner,admin,editor,commenter,viewer">
+<link rel="stylesheet" href="../../assets/css/tokens.css">
+<link rel="stylesheet" href="../../assets/css/base.css">
+<link rel="stylesheet" href="../../assets/css/components.css">
+<style>
+.sm-wrap{max-width:640px;margin:0 auto}
+.sm-ico{width:44px;height:44px;border-radius:var(--r-md);background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.sm-sec{font-size:var(--t-xs);font-weight:700;color:var(--ink-3);margin:var(--s4) 0 var(--s2);text-transform:uppercase;letter-spacing:.04em}
+.sm-rule{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s3)}
+.sm-count{display:flex;align-items:center;gap:var(--s2);padding:var(--s3);border-radius:var(--r-md);background:var(--info-soft);color:var(--info);font-weight:700;margin:var(--s3) 0}
+.sm-res .list-item{min-height:60px}
+</style>
+</head>
+<body data-shell="none">
+<div class="app"><div class="main">
+  <header class="appbar">
+    <button class="icon-btn" data-back="SCR-NOTE-IDEAS" aria-label="Quay lại" data-al-vi="Quay lại" data-al-en="Back" data-al-ja="戻る"><i data-icon="arrow_l"></i></button>
+    <h1 class="title" data-vi="Thư mục thông minh" data-en="Smart folders" data-ja="スマートフォルダ">Thư mục thông minh</h1>
+    <button class="icon-btn" data-role-min="editor" data-open="sNew" aria-label="Tạo thư mục thông minh" data-al-vi="Tạo thư mục thông minh" data-al-en="New smart folder" data-al-ja="スマートフォルダを作成"><i data-icon="plus"></i></button>
+  </header>
+  <div class="content pad"><div class="sm-wrap">
+    <div class="list" id="list"></div>
+    <p class="t-xs muted mt4" data-vi="Thư mục thông minh tự cập nhật theo điều kiện. Ghi chú không bị chuyển đi, chỉ được gom để xem." data-en="Smart folders update automatically by rules. Notes aren’t moved, just gathered for viewing." data-ja="スマートフォルダは条件に応じて自動更新されます。ノートは移動されず、まとめて表示されるだけです。">Thư mục thông minh tự cập nhật theo điều kiện. Ghi chú không bị chuyển đi, chỉ được gom để xem.</p>
+  </div></div>
+</div></div>
+<div class="sheet" id="sNew"><div class="grab"></div>
+  <div class="sheet-h row"><span class="grow" data-vi="Thư mục thông minh mới" data-en="New smart folder" data-ja="新しいスマートフォルダ">Thư mục thông minh mới</span><button class="icon-btn" data-close aria-label="Đóng" data-al-vi="Đóng" data-al-en="Close" data-al-ja="閉じる"><i data-icon="x"></i></button></div>
+  <div class="sheet-body">
+    <div class="field"><label for="nm" data-vi="Tên" data-en="Name" data-ja="名前">Tên</label><input class="input" id="nm" data-ph-vi="Ví dụ: Việc cần làm" data-ph-en="e.g. To do" data-ph-ja="例：やること" placeholder="Ví dụ: Việc cần làm"></div>
+    <div class="sm-sec" data-vi="Gom các ghi chú thỏa" data-en="Gather notes that match" data-ja="次の条件に一致するノート">Gom các ghi chú thỏa</div>
+    <div class="segmented" id="mode"><button data-m="all" class="on" data-vi="Tất cả điều kiện" data-en="All rules" data-ja="すべて">Tất cả điều kiện</button><button data-m="any" data-vi="Một trong các điều kiện" data-en="Any rule" data-ja="いずれか">Một trong các điều kiện</button></div>
+    <div class="sm-sec" data-vi="Điều kiện" data-en="Rules" data-ja="条件">Điều kiện</div>
+    <div class="sm-rule" id="rules"></div>
+    <div class="sm-count" role="status"><i data-icon="notes" data-c="sm"></i><span id="cnt"></span></div>
+    <div class="sm-res list" id="res"></div>
+  </div>
+  <div class="sheet-actions"><button class="btn outline" data-close data-vi="Hủy" data-en="Cancel" data-ja="キャンセル">Hủy</button><button class="btn primary" id="create" data-vi="Tạo thư mục" data-en="Create folder" data-ja="フォルダを作成">Tạo thư mục</button></div>
+</div>
+<script src="../../assets/js/icons.js"></script>
+<script src="../../assets/js/data.js"></script>
+<script src="../../assets/js/manifest.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script>
+(function(){
+var D=TCN.data;
+function S(a,b,c){return TCN.t({vi:a,en:b,ja:c})}
+var meta={chk:['n1','n5'],att:['n3','n6'],rec:['n1','n2','n4','n5']};
+var preds={
+ chk:{l:['Có checklist','Has checklist','チェックリストあり'],f:function(n){return meta.chk.indexOf(n.id)>=0}},
+ att:{l:['Có đính kèm','Has attachments','添付あり'],f:function(n){return meta.att.indexOf(n.id)>=0}},
+ rec:{l:['Sửa trong 7 ngày','Edited in 7 days','7日以内に編集'],f:function(n){return meta.rec.indexOf(n.id)>=0}},
+ pri:{l:['Thẻ ưu-tiên','Tag priority','タグ：優先'],f:function(n){return n.tags.indexOf('ưu-tiên')>=0}},
+ pin:{l:['Đã ghim','Pinned','ピン留め'],f:function(n){return n.pinned}}};
+var folders=[{n:['Việc cần làm','To do','やること'],r:['chk'],m:'all',ic:'checklist'},{n:['Mới sửa tuần này','Edited this week','今週編集'],r:['rec'],m:'all',ic:'clock'},{n:['Có tệp đính kèm','With attachments','添付ファイル付き'],r:['att'],m:'all',ic:'paperclip'}];
+var draft={r:['chk'],m:'all'};
+function run(f){return D.notes.filter(function(n){var res=f.r.map(function(k){return preds[k].f(n)});return f.r.length?(f.m==='all'?res.every(Boolean):res.some(Boolean)):false})}
+function list(){TCN.render('#list',folders.map(function(f,i){return '<button class="list-item" data-go="SCR-NOTE-LIST" data-t="push" style="min-height:68px"><span class="sm-ico">'+TCN.icon(f.ic||'filter')+'</span><div class="txt"><div class="t1">'+S(f.n[0],f.n[1],f.n[2])+'</div><div class="t2">'+f.r.map(function(k){return S(preds[k].l[0],preds[k].l[1],preds[k].l[2])}).join(f.m==='all'?' + ':' / ')+'</div></div><span class="badge">'+run(f).length+'</span><i data-icon="chevron_r" style="color:var(--ink-3)"></i></button>'}).join(''))}
+function sheet(){
+  TCN.render('#rules',Object.keys(preds).map(function(k){var on=draft.r.indexOf(k)>=0;return '<button class="chip tap'+(on?' sel':'')+'" data-k="'+k+'" aria-pressed="'+on+'">'+(on?TCN.icon('check'):'')+S(preds[k].l[0],preds[k].l[1],preds[k].l[2])+'</button>'}).join(''));
+  var r=run(draft);document.getElementById('cnt').textContent=draft.r.length?S(r.length+' ghi chú khớp',r.length+' notes match',r.length+'件が一致'):S('Chọn ít nhất một điều kiện','Pick at least one rule','条件を1つ以上選んでください');
+  TCN.render('#res',r.slice(0,3).map(function(n){return '<div class="list-item"><span class="ev-bar" style="background:'+n.color+';min-height:32px;align-self:stretch"></span><div class="txt"><div class="t1 ellipsis">'+n.title+'</div></div></div>'}).join(''));
+  var b=document.getElementById('create');b.classList.toggle('disabled',!draft.r.length);
+}
+document.addEventListener('click',function(e){
+  var t=e.target,k=t.closest('[data-k]');
+  if(k){var x=k.getAttribute('data-k'),i=draft.r.indexOf(x);if(i>=0)draft.r.splice(i,1);else draft.r.push(x);sheet();return}
+  var m=t.closest('#mode button');if(m){draft.m=m.getAttribute('data-m');sheet();return}
+  if(t.closest('[data-open="sNew"]')){draft={r:['chk'],m:'all'};document.getElementById('nm').value='';sheet()}
+  if(t.closest('#create')){if(!draft.r.length)return;var nm=document.getElementById('nm').value.trim()||S('Thư mục thông minh','Smart folder','スマートフォルダ');folders.push({n:[nm,nm,nm],r:draft.r.slice(),m:draft.m,ic:'filter'});list();TCN.close();TCN.goal('smart-folder-created');TCN.toast({vi:'Đã tạo “'+nm+'”',en:'Created “'+nm+'”',ja:'「'+nm+'」を作成しました'})}
+});
+window.addEventListener('tcn:params',function(){list();sheet()});
+list();sheet();
+})();
+</script>
+</body>
+</html>

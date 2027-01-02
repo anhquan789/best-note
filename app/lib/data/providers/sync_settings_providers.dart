@@ -6,7 +6,7 @@ import '../sync/sync_policy.dart';
 
 const _key = 'pref.syncSettings';
 
-/// Cài đặt đồng bộ của thiết bị (lưu cục bộ). TODO: SyncEngine/SyncCoordinator dùng `decideSync` khi có loại mạng (connectivity_plus) và loại dữ liệu.
+/// Cài đặt đồng bộ của thiết bị (lưu cục bộ).
 class SyncSettingsNotifier extends Notifier<SyncSettings> {
   @override
   SyncSettings build() {
@@ -19,18 +19,12 @@ class SyncSettingsNotifier extends Notifier<SyncSettings> {
 
   void setWifiOnly(bool v) => _set(state.copyWith(wifiOnly: v));
   void setLowData(bool v) => _set(state.copyWith(lowData: v));
-  void pauseForOneHour() => _set(state.copyWith(pausedUntil: ref.read(clockProvider)().toUtc().add(const Duration(hours: 1))));
+  void pauseForOneHour() => _set(state.copyWith(pausedUntil: ref.read(clockProvider)().toUtc().add(pauseLength)));
   void resume() => _set(state.copyWith(clearPause: true));
 
   void _set(SyncSettings s) {
     state = s;
-    final prefs = ref.read(sharedPreferencesProvider);
-    if (prefs == null) return;
-    () async {
-      try {
-        await prefs.setString(_key, s.toJsonString());
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_key, s.toJsonString()));
   }
 }
 

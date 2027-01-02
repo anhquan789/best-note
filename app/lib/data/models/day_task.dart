@@ -5,13 +5,13 @@ import '../../core/utils/zoned_time.dart';
 /// - Có giờ ([DayTask.timed]): thời điểm UTC [dueUtc] kèm múi giờ IANA [tz] nơi đặt giờ; hiển thị theo múi giờ của người xem
 ///   (nhóm Việt–Nhật: "15:00 Việt Nam" là 17:00 ở Nhật).
 class DayTask {
-  const DayTask._({required this.id, required this.title, required this.done, required this.revision, this.dueDate, this.dueUtc, this.tz, this.assigneeId = '', this.noteId = '', this.blockId = ''});
+  const DayTask._({required this.id, required this.title, required this.done, required this.revision, this.dueDate, this.dueUtc, this.tz, this.assigneeId = '', this.noteId = '', this.blockId = '', this.remindMinutes});
 
-  factory DayTask.dated({required String id, required String title, required DateTime dueDate, bool done = false, int revision = 0, String assigneeId = '', String noteId = '', String blockId = ''}) =>
-      DayTask._(id: id, title: title, done: done, revision: revision, dueDate: DateTime.utc(dueDate.year, dueDate.month, dueDate.day), assigneeId: assigneeId, noteId: noteId, blockId: blockId);
+  factory DayTask.dated({required String id, required String title, required DateTime dueDate, bool done = false, int revision = 0, String assigneeId = '', String noteId = '', String blockId = '', int? remindMinutes}) =>
+      DayTask._(id: id, title: title, done: done, revision: revision, dueDate: DateTime.utc(dueDate.year, dueDate.month, dueDate.day), assigneeId: assigneeId, noteId: noteId, blockId: blockId, remindMinutes: remindMinutes);
 
-  factory DayTask.timed({required String id, required String title, required DateTime dueUtc, required String tz, bool done = false, int revision = 0, String assigneeId = '', String noteId = '', String blockId = ''}) =>
-      DayTask._(id: id, title: title, done: done, revision: revision, dueUtc: dueUtc.toUtc(), tz: tz, assigneeId: assigneeId, noteId: noteId, blockId: blockId);
+  factory DayTask.timed({required String id, required String title, required DateTime dueUtc, required String tz, bool done = false, int revision = 0, String assigneeId = '', String noteId = '', String blockId = '', int? remindMinutes}) =>
+      DayTask._(id: id, title: title, done: done, revision: revision, dueUtc: dueUtc.toUtc(), tz: tz, assigneeId: assigneeId, noteId: noteId, blockId: blockId, remindMinutes: remindMinutes);
 
   final String id, title;
   final bool done;
@@ -21,6 +21,8 @@ class DayTask {
 
   /// Số phiên bản do máy chủ/kho cục bộ cấp; ghi với revision cũ là xung đột (xem `TaskException.conflict`).
   final int revision;
+  /// Nhắc trước hạn bao nhiêu phút (0 = đúng hạn); null = không nhắc.
+  final int? remindMinutes;
   final DateTime? dueDate, dueUtc;
   final String? tz;
 
@@ -40,18 +42,18 @@ class DayTask {
     return w.hour * 60 + w.minute;
   }
 
-  DayTask copyWith({String? title, bool? done, int? revision, String? assigneeId, String? noteId, String? blockId}) => hasTime
-      ? DayTask.timed(id: id, title: title ?? this.title, dueUtc: dueUtc!, tz: tz!, done: done ?? this.done, revision: revision ?? this.revision, assigneeId: assigneeId ?? this.assigneeId, noteId: noteId ?? this.noteId, blockId: blockId ?? this.blockId)
-      : DayTask.dated(id: id, title: title ?? this.title, dueDate: dueDate!, done: done ?? this.done, revision: revision ?? this.revision, assigneeId: assigneeId ?? this.assigneeId, noteId: noteId ?? this.noteId, blockId: blockId ?? this.blockId);
+  DayTask copyWith({String? title, bool? done, int? revision, String? assigneeId, String? noteId, String? blockId, int? remindMinutes, bool clearRemind = false}) => hasTime
+      ? DayTask.timed(id: id, title: title ?? this.title, dueUtc: dueUtc!, tz: tz!, done: done ?? this.done, revision: revision ?? this.revision, assigneeId: assigneeId ?? this.assigneeId, noteId: noteId ?? this.noteId, blockId: blockId ?? this.blockId, remindMinutes: clearRemind ? null : (remindMinutes ?? this.remindMinutes))
+      : DayTask.dated(id: id, title: title ?? this.title, dueDate: dueDate!, done: done ?? this.done, revision: revision ?? this.revision, assigneeId: assigneeId ?? this.assigneeId, noteId: noteId ?? this.noteId, blockId: blockId ?? this.blockId, remindMinutes: clearRemind ? null : (remindMinutes ?? this.remindMinutes));
 
   /// Đặt giờ [minutes] (đồng hồ của người xem [viewerTz]) trên ngày hạn hiện tại của người xem; việc thành dạng có giờ với tz = [viewerTz].
   DayTask withTime(int minutes, String viewerTz) {
     final d = dayIn(viewerTz);
-    return DayTask.timed(id: id, title: title, dueUtc: utcFromWall(DateTime(d.year, d.month, d.day, minutes ~/ 60, minutes % 60), viewerTz), tz: viewerTz, done: done, revision: revision, assigneeId: assigneeId, noteId: noteId, blockId: blockId);
+    return DayTask.timed(id: id, title: title, dueUtc: utcFromWall(DateTime(d.year, d.month, d.day, minutes ~/ 60, minutes % 60), viewerTz), tz: viewerTz, done: done, revision: revision, assigneeId: assigneeId, noteId: noteId, blockId: blockId, remindMinutes: remindMinutes);
   }
 
   /// Bỏ giờ: giữ ngày hạn theo lịch của người xem, thành dạng chỉ có ngày.
-  DayTask withoutTime(String viewerTz) => hasTime ? DayTask.dated(id: id, title: title, dueDate: dayIn(viewerTz), done: done, revision: revision, assigneeId: assigneeId, noteId: noteId, blockId: blockId) : this;
+  DayTask withoutTime(String viewerTz) => hasTime ? DayTask.dated(id: id, title: title, dueDate: dayIn(viewerTz), done: done, revision: revision, assigneeId: assigneeId, noteId: noteId, blockId: blockId, remindMinutes: remindMinutes) : this;
 }
 
 /// Việc đã tải về máy trong khoảng [from, to] (cùng khoảng với lịch, ±2 tháng quanh hôm nay) cộng việc vừa tạo trong phiên.

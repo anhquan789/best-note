@@ -22,4 +22,13 @@ void main() {
     expect(AppEnv.fromDefine(''), AppEnv.dev);
     expect(() => AppEnv.fromDefine('production'), throwsArgumentError);
   });
+
+  test('email hỗ trợ: bản prod không dùng địa chỉ giữ chỗ .example; dev/staging có địa chỉ thử', () {
+    final prod = AppEnv.prod.supportEmail;
+    expect(prod == null || !prod.endsWith('.example'), isTrue, reason: 'prod=$prod');
+    for (final e in [AppEnv.dev, AppEnv.staging]) {
+      expect(e.supportEmail, isNotNull);
+      expect(e.supportEmail, contains('@'));
+    }
+  });
 }

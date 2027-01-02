@@ -35,3 +35,21 @@ class RemoteFlags {
 
   bool featureAvailable(String feature) => !disabledFeatures.contains(feature);
 }
+
+/// Tính năng có thể bị tắt từ xa (mã khớp [RemoteFlags.disabledFeatures]).
+const managedFeatures = ['gcal', 'sync'];
+
+/// Phần còn dùng được khi công tắc từ xa tắt vài tính năng.
+const baseFeatures = ['notes', 'calendar'];
+
+class KillSwitchView {
+  const KillSwitchView({required this.off, required this.working});
+  final List<String> off, working;
+  bool get anyOff => off.isNotEmpty;
+}
+
+/// Tính năng nào đang tắt / còn dùng bình thường. Cờ lạ bị bỏ qua; ghi chú và lịch của không gian luôn còn.
+KillSwitchView killSwitchView(RemoteFlags f) {
+  final off = [for (final m in managedFeatures) if (f.disabledFeatures.contains(m)) m];
+  return KillSwitchView(off: off, working: [...baseFeatures, for (final m in managedFeatures) if (!off.contains(m)) m]);
+}

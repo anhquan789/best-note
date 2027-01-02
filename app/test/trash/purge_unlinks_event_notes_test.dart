@@ -14,9 +14,11 @@ TrashedNote Function(String) pick(ProviderContainer c) => (id) => c.read(trashPr
 
 TrashedNote n(String id) => TrashedNote(id: id, title: id, preview: '', deletedBy: 'A', trashedAt: _t0.subtract(const Duration(days: 1)));
 
+/// Mô phỏng repository thật (Drift): xóa vĩnh viễn gỡ luôn liên kết của ghi chú ở cùng bước; lỗi gỡ liên kết = lỗi xóa.
 class _Trash implements TrashRepository {
-  _Trash(this.items);
+  _Trash(this.items, this.links);
   final List<TrashedNote> items;
+  final FakeEventNotesRepository links;
   bool fail = false;
   @override
   Future<List<TrashedNote>> load() async => items;
@@ -27,6 +29,7 @@ class _Trash implements TrashRepository {
   @override
   Future<void> purge(String id) async {
     if (fail) throw const TrashException('Mất mạng');
+    await links.unlinkNote(id);
   }
 }
 
@@ -48,7 +51,7 @@ Future<(ProviderContainer, FakeEventNotesRepository, _Trash)> make({FakeEventNot
   await repo.link(l('e1', 'a', DateTime.utc(2026, 11, 2)));
   await repo.link(l('e1', 'b'));
   await repo.link(l('e2', 'c'));
-  final trash = _Trash([n('a'), n('b')]);
+  final trash = _Trash([n('a'), n('b')], repo);
   final c = ProviderContainer(overrides: [trashRepositoryProvider.overrideWithValue(trash), eventNotesRepositoryProvider.overrideWithValue(repo), clockProvider.overrideWithValue(() => _t0), currentRoleProvider.overrideWith(_Owner.new)]);
   addTearDown(c.dispose);
   c.listen(eventNotesProvider, (_, _) {});
@@ -62,7 +65,7 @@ void main() {
   test('xóa vĩnh viễn một ghi chú: gỡ liên kết của nó khỏi mọi buổi, giữ liên kết khác', () async {
     final (c, repo, _) = await make();
     await c.read(trashProvider.notifier).purge(pick(c)('a'));
-    expect(ids(c.read(eventNotesProvider).value!), 'b,c');
+    expect(ids(await c.read(eventNotesProvider.future)), 'b,c', reason: 'trạng thái liên kết được nạp lại từ repository sau khi xóa');
     expect(ids(await repo.load()), 'b,c');
   });
 
@@ -79,10 +82,10 @@ void main() {
     expect(ids(await repo.load()), 'a,b,c');
   });
 
-  test('gỡ liên kết lỗi không làm hỏng việc xóa vĩnh viễn', () async {
+  test('gỡ liên kết lỗi KHÔNG bị nuốt: xóa vĩnh viễn báo lỗi và ghi chú còn trong danh sách thùng rác', () async {
     final (c, _, _) = await make(links: _BrokenLinks());
-    await c.read(trashProvider.notifier).purge(pick(c)('a'));
-    expect(c.read(trashProvider).value!.map((e) => e.id), ['b']);
+    await expectLater(c.read(trashProvider.notifier).purge(pick(c)('a')), throwsA(isA<TrashException>()));
+    expect(c.read(trashProvider).value!.map((e) => e.id).toSet(), {'a', 'b'});
   });
 
   test('khôi phục (không xóa hẳn) giữ liên kết', () async {

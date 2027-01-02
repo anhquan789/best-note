@@ -85,7 +85,7 @@ void main() {
 
     await tester.tap(find.text('Đăng nhập bằng Google'));
     await tester.pumpAndSettle();
-    expect(find.text('Bạn có muốn giúp cải thiện Team Notes?'), findsOneWidget);
+    expect(find.text('Bạn có muốn giúp cải thiện Best Note Dev?'), findsOneWidget);
 
     await tester.tap(find.text('Đồng ý'));
     await tester.pump(const Duration(seconds: 2));
@@ -100,7 +100,7 @@ void main() {
     c.read(sessionProvider.notifier).signIn();
     c.read(routerProvider).go('/notes');
     await tester.pumpAndSettle();
-    expect(find.text('Bạn có muốn giúp cải thiện Team Notes?'), findsOneWidget);
+    expect(find.text('Bạn có muốn giúp cải thiện Best Note Dev?'), findsOneWidget);
   });
 }
 

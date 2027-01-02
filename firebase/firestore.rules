@@ -14,35 +14,253 @@ service cloud.firestore {
         exists(/databases/$(database)/documents/workspaces/$(wid)/members/$(request.auth.uid));
     }
     function role(wid) { return memberDoc(wid).data.role; }
-    function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor']; }
+    // Phương án B (SYNC-DESIGN §2.3): mã không gian cá nhân gắn với uid nên không ai tạo được không gian mang mã của người khác.
+    function personalWid(uid) { return 'p_' + uid; }
+    function validName(n) { return n is string && n.size() >= 1 && n.size() <= 80; }
+    // Ghi chú (SYNC-DESIGN §1.4, Q158): so sánh-và-đặt theo revision; mỗi thao tác của outbox có thể gánh `lastBumps` lần sửa đã gộp (1..100).
+    function noteShape(d) {
+      return d.keys().hasOnly(['title', 'folderId', 'blocks', 'format', 'revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy', 'createdAt', 'purged', 'trashedAt', 'deletedBy', 'tagIds', 'colorIndex', 'icon'])
+        && d.keys().hasAll(['revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy'])
+        && d.revision is int && d.lastBumps is int && d.lastBumps >= 1 && d.lastBumps <= 100
+        && d.opIds is list && d.opIds.size() <= 20
+        && d.updatedAt == request.time
+        && d.updatedBy == request.auth.uid
+        && d.get('title', '') is string
+        && d.get('blocks', []) is list
+        && d.get('format', 'blocksV1') in ['blocksV1']
+        && d.get('purged', false) is bool;
+    }
+    // Sự kiện, việc (Q160): cùng kiểu CAS với ghi chú. Thẻ, mẫu, liên kết sự kiện–ghi chú: không revision, chỉ tem updatedAt/updatedBy.
+    function stamped(d) {
+      return d.keys().hasAll(['updatedAt', 'updatedBy']) && d.updatedAt == request.time && d.updatedBy == request.auth.uid && d.get('purged', false) is bool;
+    }
+    function casMeta(d) {
+      return d.keys().hasAll(['revision', 'lastBumps', 'opIds']) && stamped(d)
+        && d.revision is int && d.lastBumps is int && d.lastBumps >= 1 && d.lastBumps <= 100
+        && d.opIds is list && d.opIds.size() <= 20;
+    }
+    function eventShape(d) {
+      return d.keys().hasOnly(['title', 'colorIndex', 'noteId', 'allDay', 'startDate', 'endDate', 'startUtc', 'endUtc', 'tz', 'rrule', 'exdates', 'location', 'attendees', 'reminders', 'revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy', 'purged'])
+        && casMeta(d) && d.get('title', '') is string;
+    }
+    function taskShape(d) {
+      return d.keys().hasOnly(['title', 'done', 'dueDate', 'dueUtc', 'tz', 'assigneeId', 'noteId', 'blockId', 'remindMinutes', 'revision', 'lastBumps', 'opIds', 'updatedAt', 'updatedBy', 'purged'])
+        && casMeta(d) && d.get('title', '') is string;
+    }
+    function tagShape(d) {
+      return d.keys().hasOnly(['name', 'colorIndex', 'mergedInto', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('name', '') is string;
+    }
+    function templateShape(d) {
+      return d.keys().hasOnly(['name', 'description', 'icon', 'colorIndex', 'createdBy', 'blocks', 'index', 'updatedAt', 'updatedBy', 'purged'])
+        && stamped(d) && d.get('name', '') is string && d.get('blocks', []) is list;
+    }
+    function eventNoteShape(d) {
+      return d.keys().hasOnly(['eventId', 'occurrenceUtc', 'noteId', 'updatedAt', 'updatedBy', 'purged']) && stamped(d) && d.get('noteId', '') is string;
+    }
+    // Đang chờ xóa (Q182, R3-DESIGN mục 5): không gian chung có `deleteAt` (Functions đặt) thì chỉ còn đọc. Đường ghi của không gian cá nhân
+    // của chính mình thoát sớm nên không tốn thêm lượt đọc; ghi vào không gian chung tốn thêm MỘT tài liệu (exists + get cùng tài liệu tính một lần).
+    function notPendingDelete(wid) {
+      return wid == personalWid(request.auth.uid)
+        || !(exists(/databases/$(database)/documents/workspaces/$(wid))
+          && 'deleteAt' in get(/databases/$(database)/documents/workspaces/$(wid)).data);
+    }
+    function canWrite(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor'] && notPendingDelete(wid); }
+    function canAdmin(wid) { return isMember(wid) && role(wid) in ['owner', 'admin']; }
+    function canComment(wid) { return isMember(wid) && role(wid) in ['owner', 'admin', 'editor', 'commenter'] && notPendingDelete(wid); }
+    // Ghi chú đã xóa hẳn (tombstone) không nhận thêm nhánh con, để Function dọn xong là sạch. Ghi chú chưa đẩy lên thì cho (hàng đợi ngoại tuyến).
+    function noteNotPurged(wid, nid) {
+      return !exists(/databases/$(database)/documents/workspaces/$(wid)/notes/$(nid))
+        || get(/databases/$(database)/documents/workspaces/$(wid)/notes/$(nid)).data.get('purged', false) == false;
+    }
+    function shortId(v) { return v is string && v.size() >= 1 && v.size() <= 128; }
+    function commentBody(v) { return v is string && v.size() >= 1 && v.size() <= 4000; }
+    function commentAnchor(d) { return shortId(d.blockId) && d.quote is string && d.quote.size() <= 200; }
+    function versionName(v) { return v is string && v.size() >= 1 && v.size() <= 40; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    // Tác giả sửa lời hoặc xóa mềm (xóa thì chữ phải trống); đã xóa thì thôi.
+    function authorEdit() {
+      return resource.data.by == request.auth.uid
+        && resource.data.get('deleted', false) == false
+        && changed().hasOnly(['body', 'editedAt', 'deleted'])
+        && request.resource.data.editedAt == request.time
+        && (request.resource.data.get('deleted', false) == true
+          ? request.resource.data.body == ''
+          : request.resource.data.get('deleted', false) == false && commentBody(request.resource.data.body));
+    }
+    function resolveEdit() {
+      return changed().hasOnly(['resolvedBy', 'resolvedAt'])
+        && ((request.resource.data.get('resolvedBy', null) == request.auth.uid && request.resource.data.get('resolvedAt', null) == request.time)
+          || (request.resource.data.get('resolvedBy', null) == null && request.resource.data.get('resolvedAt', null) == null));
+    }
+    function reattachEdit() {
+      return changed().hasOnly(['blockId', 'quote']) && commentAnchor(request.resource.data);
+    }
+    // Xóa tài khoản ở máy khách (Q163, SYNC-DESIGN §5; Spark không có Functions): chỉ không gian cá nhân CỦA CHÍNH MÌNH và chỉ khi hồ sơ đã đặt cờ xóa.
+    function accountDeleting(wid) {
+      return signedIn() && wid == personalWid(request.auth.uid)
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('deletionRequestedAt', null) != null;
+    }
 
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
+
+      // R3 (Q178): chỉ mục ngược "các không gian của tôi" do Functions ghi; chính chủ chỉ ĐỌC, không ai ghi (không tự thêm/nâng vai).
+      match /memberships/{wid} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow write: if false;
+      }
+      // Bộ đếm giới hạn (số không gian làm chủ, tần suất mời): chỉ Functions; client không đọc, không ghi.
+      match /limits/{doc} {
+        allow read, write: if false;
+      }
     }
 
     match /workspaces/{wid} {
-      allow read: if isMember(wid);
-      allow write: if false; // chỉ Functions
+      // Đã đặt cờ xóa thì đọc được cả khi không gian chưa từng tạo (trả "không có") để biết không còn gì phải dọn.
+      allow read: if isMember(wid) || accountDeleting(wid);
+      // Lượt đồng bộ đầu tiên của người dùng mới: app đọc tài liệu không gian CỦA MÌNH để biết đã có chưa; khi chưa tồn tại isMember là false nên GET bị từ chối
+      // (DocPermissionDenied, hỏng cả lượt đồng bộ). Chỉ `get` và chỉ mã p_<uid> của chính mình: không lộ gì (đó là tài liệu của mình), người khác/không gian khác vẫn bị chặn.
+      allow get: if signedIn() && wid == personalWid(request.auth.uid);
+      // Tạo đúng một lần, chỉ cho chính mình, chỉ gói free/loại personal, giờ tạo do máy chủ, và phải kèm thành viên owner trong cùng batch.
+      allow create: if signedIn()
+        && wid == personalWid(request.auth.uid)
+        && request.resource.data.keys().hasOnly(['name', 'ownerUid', 'plan', 'kind', 'createdAt'])
+        && request.resource.data.keys().hasAll(['name', 'ownerUid', 'plan', 'kind', 'createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.plan == 'free'
+        && request.resource.data.kind == 'personal'
+        && validName(request.resource.data.name)
+        && request.resource.data.createdAt == request.time
+        && existsAfter(/databases/$(database)/documents/workspaces/$(wid)/members/$(request.auth.uid));
+      // Chỉ đổi tên không gian cá nhân của chính mình; gói, chủ, loại không đổi được từ client.
+      allow update: if signedIn()
+        && wid == personalWid(request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+        && validName(request.resource.data.name);
+      // Chỉ khi đang xóa tài khoản (cờ đã đặt, sau khi đã dọn hết dữ liệu): không xóa để tạo lại.
+      allow delete: if accountDeleting(wid);
 
       match /members/{uid} {
         allow read: if isMember(wid);
-        allow write: if false; // chỉ Functions
+        // Chỉ thành viên owner của chính mình, một lần (chưa có không gian trước batch), đi cùng không gian trong batch.
+        allow create: if signedIn()
+          && uid == request.auth.uid
+          && wid == personalWid(request.auth.uid)
+          && !exists(/databases/$(database)/documents/workspaces/$(wid))
+          && existsAfter(/databases/$(database)/documents/workspaces/$(wid))
+          && request.resource.data.keys().hasOnly(['role', 'joinedAt'])
+          && request.resource.data.keys().hasAll(['role', 'joinedAt'])
+          && request.resource.data.role == 'owner'
+          && request.resource.data.joinedAt == request.time;
+        allow update: if false; // đổi vai trò: chỉ Functions (R3)
+        allow delete: if accountDeleting(wid) && uid == request.auth.uid; // chỉ thành viên của chính mình, khi đang xóa tài khoản; xóa thành viên khác: Functions (R3)
       }
 
+      // Lời mời chỉ có băm token (không có token thô): owner/admin đọc để hiện "Liên kết đang dùng"; ghi chỉ Functions.
       match /invites/{id} {
-        allow read, write: if false; // chỉ Functions
+        allow read: if canAdmin(wid);
+        allow write: if false;
+      }
+
+      // Nhật ký kiểm toán (không nội dung): owner/admin đọc; ghi chỉ Functions.
+      match /audit/{id} {
+        allow read: if canAdmin(wid);
+        allow write: if false;
+      }
+
+      match /notes/{nid} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && noteShape(request.resource.data)
+          && request.resource.data.revision == request.resource.data.lastBumps
+          && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && noteShape(request.resource.data)
+          && resource.data.get('purged', false) == false
+          && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
+        // Chỉ dọn tombstone (tài liệu đã purged); ghi chú còn sống không xóa cứng được (xóa hẳn = tombstone, Q159).
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
+      }
+
+      match /events/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && eventShape(request.resource.data)
+          && request.resource.data.revision == request.resource.data.lastBumps && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && eventShape(request.resource.data) && resource.data.get('purged', false) == false
+          && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
+      }
+
+      match /tasks/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && taskShape(request.resource.data)
+          && request.resource.data.revision == request.resource.data.lastBumps && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && taskShape(request.resource.data) && resource.data.get('purged', false) == false
+          && request.resource.data.revision == resource.data.revision + request.resource.data.lastBumps;
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
+      }
+
+      match /tags/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && tagShape(request.resource.data) && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && tagShape(request.resource.data);
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
+      }
+
+      match /templates/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && templateShape(request.resource.data) && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && templateShape(request.resource.data);
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
+      }
+
+      match /eventNotes/{id} {
+        allow read: if isMember(wid);
+        allow create: if canWrite(wid) && eventNoteShape(request.resource.data) && request.resource.data.get('purged', false) == false;
+        allow update: if canWrite(wid) && eventNoteShape(request.resource.data);
+        allow delete: if (canWrite(wid) && resource.data.get('purged', false) == true) || accountDeleting(wid);
       }
 
       match /{coll}/{doc} {
-        allow read: if isMember(wid) && coll in ['folders', 'notes', 'events', 'tasks'];
-        allow write: if canWrite(wid) && coll in ['folders', 'notes', 'events', 'tasks'];
+        allow read: if isMember(wid) && coll in ['folders'];
+        allow write: if canWrite(wid) && coll in ['folders'];
+        allow delete: if accountDeleting(wid) && coll in ['folders'];
       }
 
       match /notes/{nid}/{sub}/{doc} {
         allow read: if isMember(wid) && sub in ['updates', 'snapshots', 'comments'];
         allow create: if canWrite(wid) && sub == 'updates';
-        allow create, update: if isMember(wid) && role(wid) != 'viewer' && sub == 'comments';
         allow write: if false;
+      }
+
+      // Bình luận (Q201, R4-DESIGN mục 5): mỗi bình luận một tài liệu; bình luận gốc có mã == threadId.
+      // Lời chỉ tác giả sửa/xóa mềm; "đã xử lý" và gắn lại khối là việc của mọi người được bình luận, chỉ trên bình luận gốc.
+      match /notes/{nid}/comments/{cid} {
+        allow create: if canComment(wid) && noteNotPurged(wid, nid)
+          && request.resource.data.keys().hasOnly(['threadId', 'blockId', 'quote', 'by', 'body', 'at'])
+          && request.resource.data.keys().hasAll(['threadId', 'blockId', 'quote', 'by', 'body', 'at'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time
+          && shortId(request.resource.data.threadId)
+          && commentAnchor(request.resource.data)
+          && commentBody(request.resource.data.body);
+        allow update: if canComment(wid) && noteNotPurged(wid, nid)
+          && (authorEdit() || (cid == resource.data.threadId && (resolveEdit() || reattachEdit())));
+      }
+
+      // Phiên bản (Q201): người được sửa tạo bản của chính mình và đặt tên; nội dung đã chụp không đổi; xóa chỉ Functions.
+      match /notes/{nid}/snapshots/{sid} {
+        allow create: if canWrite(wid) && noteNotPurged(wid, nid)
+          && request.resource.data.keys().hasOnly(['blocks', 'title', 'by', 'at', 'name', 'kind'])
+          && request.resource.data.keys().hasAll(['blocks', 'title', 'by', 'at', 'kind'])
+          && request.resource.data.by == request.auth.uid
+          && request.resource.data.at == request.time
+          && request.resource.data.blocks is list
+          && request.resource.data.title is string
+          && request.resource.data.kind in ['auto', 'named']
+          && (!('name' in request.resource.data) || versionName(request.resource.data.name));
+        allow update: if canWrite(wid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name'])
+          && versionName(request.resource.data.name);
       }
     }
 

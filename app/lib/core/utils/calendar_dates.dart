@@ -1,6 +1,5 @@
 /// Tiện ích tính toán ngày cho lịch (không có chữ hiển thị — nhãn nằm ở `calendar_labels.dart`).
 /// Ngày đầu tuần là tham số `firstDay` theo `DateTime.weekday` (mặc định Thứ Hai, NFR-012).
-/// TODO(prefs): lấy `firstDay` từ cài đặt vùng (`region.firstDay`).
 DateTime dayOf(DateTime d) => DateTime(d.year, d.month, d.day);
 
 bool sameDay(DateTime a, DateTime b) => a.year == b.year && a.month == b.month && a.day == b.day;
@@ -37,3 +36,18 @@ DateTime? parseDateKey(String? s) {
   final r = DateTime(y, mo, d);
   return r.year == y && r.month == mo && r.day == d ? r : null;
 }
+
+/// Số tuần ISO 8601 (1–53) của [d]: tuần tính theo ngày Thứ Năm của tuần Thứ Hai–Chủ Nhật chứa [d],
+/// nên 29/12 có thể thuộc tuần 1 của năm sau và 1/1 có thể thuộc tuần 52/53 của năm trước.
+int isoWeekNumber(DateTime d) {
+  final thursday = addDays(dayOf(d), DateTime.thursday - d.weekday);
+  // Dùng UTC để hiệu hai ngày không bị lệch giờ mùa hè.
+  final days = DateTime.utc(thursday.year, thursday.month, thursday.day).difference(DateTime.utc(thursday.year, 1, 1)).inDays;
+  return days ~/ 7 + 1;
+}
+
+/// Khoảng ngày của mọi bộ chọn ngày. Rộng hơn khoảng nhập được từ tệp (1970 đến 2200), nếu không mở bộ chọn với mục cũ sẽ lỗi.
+final pickerFirstDate = DateTime(1969), pickerLastDate = DateTime(2201);
+
+/// Số ngày lịch từ [a] tới [b] (âm nếu [b] trước [a]); không lệch vì đổi giờ mùa hè.
+int daysBetween(DateTime a, DateTime b) => DateTime.utc(b.year, b.month, b.day).difference(DateTime.utc(a.year, a.month, a.day)).inDays;

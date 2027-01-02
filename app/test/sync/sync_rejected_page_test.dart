@@ -91,6 +91,12 @@ void main() {
   });
 
   group('nội dung', () {
+    testWidgets('mục không có chữ nào (liên kết, lệnh xóa): không có nút "Sao chép" để đè bảng tạm bằng chuỗi rỗng, vẫn bỏ được', (tester) async {
+      await pump(tester, change: const RejectedChange(opId: 'op1', title: '', reason: 'permission_denied', lines: [], canKeepAsNote: false));
+      expect(find.text('Sao chép'), findsNothing);
+      expect(find.text('Bỏ'), findsOneWidget);
+    });
+
     testWidgets('hiện tiêu đề, lý do bị từ chối và đủ nội dung đã nhập; có ghi chú trấn an', (tester) async {
       await pump(tester);
       expect(find.text('Thay đổi bị từ chối'), findsWidgets);
@@ -127,11 +133,13 @@ void main() {
       expect(find.text('Về trung tâm đồng bộ'), findsOneWidget);
     });
 
-    testWidgets('người xem/bình luận không tạo được ghi chú: nút giữ bị khóa, vẫn sao chép và bỏ được', (tester) async {
+    // Q207: ở không gian chung, người không được sửa không tạo ghi chú ở đó; nút đổi thành lưu vào không gian cá nhân
+    // (keep_rejected_personal_test.dart).
+    testWidgets('người xem/bình luận không tạo được ghi chú ở không gian chung: nút ghi rõ nơi lưu khác, vẫn sao chép và bỏ được', (tester) async {
       for (final role in [WorkspaceRole.viewer, WorkspaceRole.commenter]) {
         final calls = await pump(tester, role: role);
-        await tester.tap(find.text('Giữ bản của tôi'), warnIfMissed: false);
-        await tester.pump();
+        expect(find.text('Giữ bản của tôi'), findsNothing, reason: role.name);
+        expect(find.text('Lưu vào không gian cá nhân'), findsOneWidget, reason: role.name);
         expect(calls.kept, isEmpty, reason: role.name);
         await tester.tap(find.text('Sao chép'));
         await tester.pump();

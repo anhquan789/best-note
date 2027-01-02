@@ -4,6 +4,7 @@ import 'package:best_note/core/theme/app_theme.dart';
 import 'package:best_note/data/fake/fake_calendar_repository.dart';
 import 'package:best_note/data/providers/calendar_providers.dart';
 import 'package:best_note/features/calendar/quick_event_sheet.dart';
+import 'package:best_note/data/providers/sync_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,6 +38,7 @@ Future<ProviderContainer> open(WidgetTester tester, {WorkspaceRole role = Worksp
       calendarRepositoryProvider.overrideWithValue(repo ?? FakeCalendarRepository()),
       clockProvider.overrideWithValue(() => _today),
       offlineProvider.overrideWith(() => _Offline(offline)),
+      syncBlockProvider.overrideWithValue(SyncBlock.none), // đồng bộ đang chạy: giữ câu hứa đồng bộ (chưa chạy được: sync/offline_copy_truth_test.dart)
       currentRoleProvider.overrideWith(() => _Role(role)),
     ],
     child: MaterialApp(
@@ -236,13 +238,6 @@ void main() {
   testWidgets('mở từ hôm nay: giờ bắt đầu là nửa tiếng kế tiếp (11:00)', (tester) async {
     await open(tester);
     expect(find.text('11:00 – 12:00'), findsOneWidget);
-  });
-
-  testWidgets('chạm giờ, múi giờ, Thêm chi tiết: hiện ghi chú "sẽ có ở bước sau" ngay trong sheet', (tester) async {
-    await open(tester);
-    await tester.tap(find.text('Thêm chi tiết'));
-    await tester.pump();
-    expect(find.textContaining('sẽ có ở bước sau'), findsOneWidget);
   });
 
   testWidgets('lưu lỗi rồi bấm Lưu lại thành công: chỉ có MỘT sự kiện (cùng mã, không trùng)', (tester) async {

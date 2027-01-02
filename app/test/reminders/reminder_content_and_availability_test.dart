@@ -12,6 +12,7 @@ import 'package:best_note/data/reminders/reminder_permission.dart';
 import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:best_note/data/fake/fake_notifications_gateway.dart';
 
 const vn = 'Asia/Ho_Chi_Minh';
 final now = DateTime.utc(2026, 11, 20, 8);
@@ -81,17 +82,21 @@ void main() {
     });
 
     test('release (kReleaseMode = true) thì không cho phép bản giả', () {
-      final c = ProviderContainer(overrides: [releaseModeProvider.overrideWithValue(true)]);
+      final c = ProviderContainer(overrides: [releaseModeProvider.overrideWithValue(true), notificationsGatewayProvider.overrideWithValue(FakeNotificationsGateway())]);
       addTearDown(c.dispose);
       expect(c.read(allowFakeRemindersProvider), isFalse);
-      expect(c.read(remindersAvailableProvider), isFalse);
+      expect(c.read(remindersAvailableProvider), isTrue); // đã có bản thật (Q149)
       final d = ProviderContainer(overrides: [releaseModeProvider.overrideWithValue(false)]);
       addTearDown(d.dispose);
       expect(d.read(allowFakeRemindersProvider), isTrue);
     });
 
-    test('không cho phép bản giả và chưa có bản thật: không có bộ điều phối, lời nhắc "chưa khả dụng", không tạo bản giả nào', () {
-      final c = ProviderContainer(overrides: [allowFakeRemindersProvider.overrideWithValue(false)]);
+    test('không cho phép bản giả và không có dịch vụ nào được cấp: không có bộ điều phối, lời nhắc "chưa khả dụng"', () {
+      final c = ProviderContainer(overrides: [
+        allowFakeRemindersProvider.overrideWithValue(false),
+        reminderSchedulerProvider.overrideWithValue(null),
+        reminderPermissionServiceProvider.overrideWithValue(null),
+      ]);
       addTearDown(c.dispose);
       expect(c.read(remindersAvailableProvider), isFalse);
       expect(c.read(reminderCoordinatorProvider), isNull);
@@ -121,6 +126,8 @@ void main() {
       final repo = FakeCalendarRepository(FakeCalendarScenario.empty);
       final c = ProviderContainer(overrides: [
         allowFakeRemindersProvider.overrideWithValue(false),
+        reminderSchedulerProvider.overrideWithValue(null),
+        reminderPermissionServiceProvider.overrideWithValue(null),
         calendarRepositoryProvider.overrideWithValue(repo),
         clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 15)),
         currentRoleProvider.overrideWith(_Role.new),

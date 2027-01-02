@@ -165,11 +165,8 @@ void main() {
     expect(tester.getTopLeft(find.text('CN')).dx, lessThan(tester.getTopLeft(find.text('T2')).dx));
   });
 
-  testWidgets('chạm Tìm sự kiện báo chưa có; lỗi và không quyền', (tester) async {
+  testWidgets('lỗi và không quyền', (tester) async {
     await pump(tester);
-    await tester.tap(find.bySemanticsLabel('Tìm sự kiện'));
-    await tester.pump();
-    expect(find.text('Tìm sự kiện sẽ có ở bước sau'), findsOneWidget);
     await pump(tester, scenario: FakeCalendarScenario.error);
     expect(find.text('Chưa tải được lịch'), findsOneWidget);
     await pump(tester, scenario: FakeCalendarScenario.noAccess);

@@ -25,13 +25,7 @@ class PrivacyNotifier extends Notifier<ps.PrivacyState> {
 
   void choose({required bool shareUsage, required bool crashReports}) {
     state = ps.choose(state, shareUsage: shareUsage, crashReports: shareUsage && crashReports, version: ref.read(privacyPolicyVersionProvider), now: ref.read(clockProvider)());
-    final p = ref.read(sharedPreferencesProvider);
-    if (p == null) return;
-    () async {
-      try {
-        await p.setString(_privacyKey, jsonEncode(state.toJson()));
-      } catch (_) {}
-    }();
+    persistPref(ref, (p) => p.setString(_privacyKey, jsonEncode(state.toJson())));
   }
 }
 

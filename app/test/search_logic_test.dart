@@ -1,3 +1,4 @@
+import 'package:best_note/core/utils/note_time.dart';
 import 'package:best_note/data/fake/fake_notes_repository.dart';
 import 'package:best_note/data/models/note.dart';
 import 'package:best_note/features/search/search_logic.dart';
@@ -57,7 +58,7 @@ void main() {
         id: title,
         title: title,
         preview: preview,
-        time: '',
+        time: NoteTime.none,
         pinned: false,
         folderId: '',
         tagIds: const [],

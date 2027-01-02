@@ -27,9 +27,16 @@ class DriftTagsRepository implements TagsRepository {
 
   @override
   Future<void> update(String id, {required String name, required int colorIndex}) => db.transaction(() async {
-        if (!(await db.tags.all()).any((t) => t.id == id)) return;
+        final found = (await db.tags.all()).where((t) => t.id == id);
+        if (found.isEmpty) return;
+        final cur = found.first;
+        // Chỉ gửi trường người dùng thật sự đổi: tên đang hiện có thể mang đuôi trùng tên của riêng máy này (Q376), và đổi màu không được
+        // đè tên máy khác vừa đổi.
+        final changed = <String, Object?>{if (name != cur.name) 'name': name, if (colorIndex != cur.colorIndex) 'colorIndex': colorIndex};
+        if (changed.isEmpty) return;
         await db.tags.update(id, name: name, colorIndex: colorIndex);
-        await outbox?.record(entity: 'tag', entityId: id, kind: OutboxKind.update, payload: tagPayload(Tag(id: id, name: name, colorIndex: colorIndex, count: 0)), baseRevision: -1);
+        if (name != cur.name) await db.tags.releaseName(cur.name);
+        await outbox?.record(entity: 'tag', entityId: id, kind: OutboxKind.update, payload: {'id': id, ...changed}, baseRevision: -1);
       });
 
   @override

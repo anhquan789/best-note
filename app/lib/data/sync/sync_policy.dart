@@ -1,13 +1,17 @@
 import 'dart:convert';
 
-/// Loại mạng hiện tại của thiết bị.
-enum NetworkKind { wifi, cellular, none }
+import '../../core/services/connectivity_service.dart' show NetworkKind;
+
+export '../../core/services/connectivity_service.dart' show NetworkKind;
 
 /// Loại dữ liệu cần gửi: chữ (nhẹ) hay ảnh/tệp lớn.
 enum PayloadKind { text, attachment }
 
 /// Kết quả quyết định: gửi ngay, hay chờ (mọi thay đổi vẫn được giữ trên máy, không bao giờ mất).
 enum SyncGate { allow, waitOnline, waitWifi, paused }
+
+/// Thời gian của nút "tạm dừng".
+const pauseLength = Duration(hours: 1);
 
 /// Cài đặt đồng bộ (SCR-SET-SYNC). Bất biến.
 class SyncSettings {
@@ -20,7 +24,8 @@ class SyncSettings {
   SyncSettings copyWith({bool? wifiOnly, bool? lowData, DateTime? pausedUntil, bool clearPause = false}) =>
       SyncSettings(wifiOnly: wifiOnly ?? this.wifiOnly, lowData: lowData ?? this.lowData, pausedUntil: clearPause ? null : (pausedUntil ?? this.pausedUntil));
 
-  bool isPaused(DateTime now) => pausedUntil != null && now.isBefore(pausedUntil!);
+  /// Chỉ có nút "tạm dừng một giờ": mốc xa hơn thế là do giờ máy lúc bấm chạy nhanh, coi như không tạm dừng (Q321).
+  bool isPaused(DateTime now) => pausedUntil != null && now.isBefore(pausedUntil!) && pausedUntil!.difference(now) <= pauseLength + const Duration(minutes: 1);
 
   String toJsonString() => jsonEncode({'wifiOnly': wifiOnly, 'lowData': lowData, 'pausedUntil': pausedUntil?.toUtc().toIso8601String()});
 

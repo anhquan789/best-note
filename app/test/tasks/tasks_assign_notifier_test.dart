@@ -1,6 +1,7 @@
 import 'package:best_note/core/models/workspace_role.dart';
 import 'package:best_note/core/state/app_state.dart';
 import 'package:best_note/data/fake/fake_tasks_repository.dart';
+import 'package:best_note/data/models/day_task.dart';
 import 'package:best_note/data/models/note_document.dart';
 import 'package:best_note/data/providers/tasks_providers.dart';
 import 'package:best_note/data/repositories/tasks_repository.dart';
@@ -12,6 +13,14 @@ class _Role extends CurrentRoleNotifier {
   final WorkspaceRole r;
   @override
   WorkspaceRole build() => r;
+}
+
+/// Kho lưu hỏng đúng một việc.
+class _FailOne extends FakeTasksRepository {
+  _FailOne() : super(empty: true);
+  String? badId;
+  @override
+  Future<DayTask> update(DayTask task) async => task.id == badId ? throw const TaskException('hỏng') : super.update(task);
 }
 
 const vn = 'Asia/Ho_Chi_Minh';
@@ -159,6 +168,23 @@ void main() {
       final data = c.read(tasksProvider).value!;
       expect((data.byId(a.id)!.done, data.byId(a.id)!.title), (true, 'Gửi báo giá!'));
       expect((data.byId(b.id)!.done, data.byId(b.id)!.title), (false, 'Chốt lịch'));
+    });
+
+    test('một việc lưu hỏng: các việc khác vẫn được cập nhật, rồi báo lỗi cho nơi gọi (Q312)', () async {
+      final repo = _FailOne();
+      final c = make(repo);
+      await c.read(tasksProvider.future);
+      final n = c.read(tasksProvider.notifier);
+      final a = await n.assignFromBlock(doc(), 't1', due: due, members: members);
+      final b = await n.assignFromBlock(doc(), 't2', due: due, members: members);
+      repo.badId = a.id;
+      final edited = doc(blocks: const [
+        DocBlock(id: 't1', kind: DocBlockKind.task, text: 'Gửi báo giá', done: true),
+        DocBlock(id: 't2', kind: DocBlockKind.task, text: 'Chốt lịch', done: true),
+      ]);
+      await expectLater(n.syncFromNote(edited), throwsA(isA<TaskException>()));
+      final data = c.read(tasksProvider).value!;
+      expect((data.byId(a.id)!.done, data.byId(b.id)!.done), (false, true));
     });
 
     test('không có gì đổi: không gọi repository (0)', () async {

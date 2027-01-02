@@ -21,11 +21,19 @@ class EventNotesDao {
   }
 
   /// Thêm hoặc thay theo (sự kiện, lần xảy ra).
-  Future<void> upsert(EventNoteLink l) => _db.into(_db.eventNoteRows).insertOnConflictUpdate(EventNoteRowsCompanion(eventId: Value(l.eventId), occurrenceMs: Value(occurrenceKey(l.occurrenceStartUtc)), noteId: Value(l.noteId)));
+  Future<void> upsert(EventNoteLink l) => _db.into(_db.eventNoteRows).insertOnConflictUpdate(_row(l));
+
+  /// Cả lô trong một lượt ghi.
+  Future<void> upsertAll(List<EventNoteLink> links) => _db.batch((b) => b.insertAllOnConflictUpdate(_db.eventNoteRows, [for (final l in links) _row(l)]));
+
+  EventNoteRowsCompanion _row(EventNoteLink l) => EventNoteRowsCompanion(eventId: Value(l.eventId), occurrenceMs: Value(occurrenceKey(l.occurrenceStartUtc)), noteId: Value(l.noteId));
 
   Future<List<EventNoteLink>> forEvent(String eventId) async => [for (final r in await (_db.select(_db.eventNoteRows)..where((t) => t.eventId.equals(eventId))).get()) _toModel(r)];
 
   Future<List<EventNoteLink>> forNote(String noteId) async => [for (final r in await (_db.select(_db.eventNoteRows)..where((t) => t.noteId.equals(noteId))).get()) _toModel(r)];
+
+  /// Xóa đúng liên kết (sự kiện, lần xảy ra); null = tờ của cả chuỗi.
+  Future<int> deleteLink(String eventId, DateTime? occurrenceStartUtc) => (_db.delete(_db.eventNoteRows)..where((t) => t.eventId.equals(eventId) & t.occurrenceMs.equals(occurrenceKey(occurrenceStartUtc)))).go();
 
   Future<int> deleteForEvent(String eventId) => (_db.delete(_db.eventNoteRows)..where((t) => t.eventId.equals(eventId))).go();
 

@@ -326,6 +326,24 @@ void main() {
       expect(h.location, '/');
     });
 
+    for (final (key, expectRule) in [(null, 'FREQ=WEEKLY;COUNT=8'), ('scope-future', 'FREQ=WEEKLY;COUNT=8'), ('scope-all', 'FREQ=WEEKLY;COUNT=8')]) {
+      testWidgets('xóa ${key ?? 'chỉ lần này'} rồi bấm Hoàn tác: chuỗi trở lại đủ (luật $expectRule, không ngoại lệ)', (tester) async {
+        final h = await open(tester);
+        await tester.tap(find.text('Xóa').last);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        if (key != null) await tapKey(tester, key);
+        await tester.tap(find.widgetWithText(GestureDetector, 'Xóa').last);
+        await settle(tester);
+        expect(find.text('Hoàn tác'), findsOneWidget, reason: 'xóa lặp theo phạm vi cũng có Hoàn tác');
+        await tester.tap(find.text('Hoàn tác'));
+        await settle(tester);
+        final s = h.data.eventById('ser')!;
+        expect(s.rrule, expectRule);
+        expect(s.exdates, isEmpty);
+      });
+    }
+
     testWidgets('Từ lần này trở đi: cắt chuỗi; Tất cả: xóa chuỗi', (tester) async {
       final h = await open(tester);
       await tester.tap(find.text('Xóa').last);
@@ -359,7 +377,7 @@ void main() {
       expect(struck(), 2);
     });
 
-    testWidgets('xóa sự kiện lặp: thông báo đã xóa nhưng không có Hoàn tác', (tester) async {
+    testWidgets('xóa sự kiện lặp: thông báo đã xóa kèm Hoàn tác', (tester) async {
       await open(tester);
       await tester.tap(find.text('Xóa').last);
       await tester.pump();
@@ -367,7 +385,7 @@ void main() {
       await tester.tap(find.widgetWithText(GestureDetector, 'Xóa').last);
       await settle(tester);
       expect(find.text('Đã xóa “Họp tuần”'), findsOneWidget);
-      expect(find.text('Hoàn tác'), findsNothing);
+      expect(find.text('Hoàn tác'), findsOneWidget);
     });
 
     for (final dark in [false, true]) {

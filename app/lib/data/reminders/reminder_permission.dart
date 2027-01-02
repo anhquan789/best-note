@@ -8,6 +8,12 @@ abstract class ReminderPermissionService {
   Future<void> openSettings();
 }
 
+/// Dịch vụ giả cho phép giao diện mô phỏng hộp thoại hệ điều hành (SCR-NOTIF-OSPROMPT, chỉ debug): giao diện hỏi người dùng rồi báo kết quả qua [answerNext].
+abstract interface class SimulatedPromptService {
+  bool get interactive;
+  void answerNext(ReminderPermission result);
+}
+
 /// Bước tiếp theo của luồng xin quyền: đã có quyền; cần màn giải thích trước (primer); chỉ đường vào Cài đặt; người dùng từ chối (đừng làm phiền nữa).
 enum GateOutcome { granted, showPrimer, openSettings, declined }
 

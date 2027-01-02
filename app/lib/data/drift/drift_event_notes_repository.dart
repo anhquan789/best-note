@@ -6,13 +6,21 @@ import '../sync/outbox_recorder.dart';
 import '../sync/payloads.dart';
 
 /// Liên kết sự kiện ⇄ ghi chú lưu trong Drift; mỗi thay đổi xếp một thao tác vào outbox TRONG CÙNG giao dịch (khi có [outbox]).
-class DriftEventNotesRepository implements EventNotesRepository {
+class DriftEventNotesRepository implements EventNotesRepository, BulkEventNoteImport {
   DriftEventNotesRepository(this.db, {this.outbox});
   final AppDatabase db;
   final OutboxRecorder? outbox;
 
   @override
   Future<List<EventNoteLink>> load() => db.eventNotes.all();
+
+  @override
+  Future<void> linkImported(List<EventNoteLink> links) => db.transaction(() async {
+        // Trùng (sự kiện, lần xảy ra) trong tệp thì cái sau thắng, như gắn lần lượt.
+        final byKey = {for (final l in links) eventNoteKey(l): l};
+        await db.eventNotes.upsertAll(byKey.values.toList());
+        await outbox?.recordCreates('event_note', [for (final e in byKey.entries) (id: e.key, payload: eventNotePayload(e.value), baseRevision: 0)]);
+      });
 
   @override
   Future<void> link(EventNoteLink link) => db.transaction(() async {

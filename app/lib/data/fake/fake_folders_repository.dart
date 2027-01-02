@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../models/folder.dart';
 import '../repositories/folders_repository.dart';
 
@@ -18,7 +19,7 @@ class FakeFoldersRepository implements FoldersRepository {
   Future<List<Folder>> load() async {
     if (scenario == FakeFoldersScenario.loading) return Completer<List<Folder>>().future;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (scenario == FakeFoldersScenario.error) throw const FolderException('Chưa tải được thư mục. Thử lại khi có mạng.');
+    if (scenario == FakeFoldersScenario.error) throw FolderException(ErrCode.foldersLoadFail.msg);
     return _items ??= scenario == FakeFoldersScenario.empty
         ? <Folder>[]
         : [

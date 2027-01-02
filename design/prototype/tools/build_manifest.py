@@ -46,14 +46,14 @@ proposals = {}
 for sid, s in screens.items():
     for u in s['us']:
         if u in cov: cov[u].append(sid)
-        elif re.match(r'^(LS|CS)-\d+$', u): proposals.setdefault(u, []).append(sid)
+        elif re.match(r'^(LS|CS|NS)-\d+$', u): proposals.setdefault(u, []).append(sid)
         else: unknown.add((sid, u))
 missing = [u for u, v in cov.items() if not v]
 lines = ['# COVERAGE — độ phủ user story của prototype', '',
  f'> Sinh tự động bởi `tools/build_manifest.py`. {len(screens)} màn hình · {len(stories)-len(missing)}/{len(stories)} story có màn hình.', '']
 lines += ['## Story chưa có màn hình', ''] + ([f'- {u} — {stories[u][0]} ({stories[u][1]}, {stories[u][2]})' for u in missing] or ['- (không có)']) + ['']
 lines += ['## Mã US không tồn tại', ''] + ([f'- {a}: {b}' for a, b in sorted(unknown)] or ['- (không có)']) + ['']
-lines += ['## Đề xuất mới (mã LS-xx, CS-xx, chưa nằm trong PRD/story)', ''] + ([f'- {u}: {", ".join(v)}' for u, v in sorted(proposals.items())] or ['- (không có)']) + ['']
+lines += ['## Đề xuất mới (mã LS-xx, CS-xx, NS-xx, chưa nằm trong PRD/story)', ''] + ([f'- {u}: {", ".join(v)}' for u, v in sorted(proposals.items())] or ['- (không có)']) + ['']
 lines += ['## Link `data-go` hỏng', ''] + ([f'- {b}' for b in bad] or ['- (không có)']) + ['']
 lines += ['## Bảng story → màn hình', '', '| Story | Tên | Epic | Màn hình |', '|---|---|---|---|']
 for u in sorted(cov): lines.append(f'| {u} | {stories[u][0]} | {stories[u][1]} | {", ".join(cov[u]) or "—"} |')

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import '../errors/err_code.dart';
 import '../models/builtin_templates.dart';
 import '../models/note_template.dart';
 import '../repositories/templates_repository.dart';
@@ -19,7 +20,7 @@ class FakeTemplatesRepository implements TemplatesRepository {
   Future<List<NoteTemplate>> load() async {
     if (scenario == FakeTemplatesScenario.loading) return Completer<List<NoteTemplate>>().future;
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    if (scenario == FakeTemplatesScenario.error) throw const TemplateException('Chưa tải được mẫu. Thử lại khi có mạng.');
+    if (scenario == FakeTemplatesScenario.error) throw TemplateException(ErrCode.templatesLoadFail.msg);
     return _items ??= scenario == FakeTemplatesScenario.empty
         ? <NoteTemplate>[]
         : [

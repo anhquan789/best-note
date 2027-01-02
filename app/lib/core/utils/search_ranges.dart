@@ -1,11 +1,11 @@
 import 'text_fold.dart';
 
-/// Các khoảng [bắt đầu, kết thúc) trong văn bản gốc khớp với [term] (đã chuẩn hóa), tối đa 20.
-List<(int, int)> findRanges(Folded f, String term) {
+/// Các khoảng [bắt đầu, kết thúc) trong văn bản gốc khớp với [term] (đã chuẩn hóa), tối đa [limit] (mặc định 20).
+List<(int, int)> findRanges(Folded f, String term, {int limit = 20}) {
   if (term.isEmpty) return const [];
   final out = <(int, int)>[];
   var i = 0;
-  while (out.length < 20) {
+  while (out.length < limit) {
     final idx = f.text.indexOf(term, i);
     if (idx < 0) break;
     out.add((f.starts[idx], f.ends[idx + term.length - 1]));
